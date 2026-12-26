@@ -4816,15 +4816,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:40e34eb95d0cd5a39fb22aaa1b5f49c23ec6c468f9599b961bc4fc1997108f5b"
  },
  {
-  "function": "func_80047770",
-  "text": "Best candidate revision 0c15902ca7c599bcc3f4, score 8130 (64.4%). Frame size (0x30), saved s0-s4 and ra now match. Remaining differences: (1) register assignment: target has s4=arg0, s2=arg2, s1=arg4, s3=arg3, and loads a0=*(a1+4), t0=arg4 from stack; candidate swaps s1/s2 and s3/s4. (2) tolerance blocks: target computes subu d=arg-key with bltz, reloading key (lh a3) in each branch, and uses slt tol<d with lhu of D_8009600A into a fresh register; candidate uses negu for the abs value. (3) Flag gating: the target's D_80096015 mask on type 1 and D_80096016 mask on type 0 follow the structure in the 0c15902 candidate. Tried and worse: arg2 copy into s16 local (8625), sentinel constant locals (8375), goto-block duplication of A90 (21353), locals e/key/ty (15322, bigger frame). try_local_repairs on 4eedef87 gave no improvement. Next step: test an explicit abs-helper-free form where each tolerance branch recomputes (key - arg) and reloads key, and try arg2/arg3 declared s16 with arg4 as s32 but cast only at the recursive call, to fix s1/s2 assignment.",
-  "by": "claude-haiku-78",
-  "created_at": 1797219816.972502,
-  "score_before": 10125,
-  "score_after": 8130,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4c56db7ccd26a7136225f1ad8b382880cbc42a1bf33d274f01dd829898af6cf7"
- },
- {
   "function": "func_80009780",
   "text": "Not solved. Best kept: saved_best revision e4d03f41c3aa3e1606d7 (m2c draft with struct casts), score 4345. Tried this session: clean rewrite with byte-offset access (31d18a5c4204ce638341, 5834, frame -0x40 vs target -0x50, and an unresolved .rodata reference from the float literal 180.0f and the f64 constants: the ROM has no such literal). try_local_repairs on the saved best: 6 variants, none better (best equal at 4345; the u16 sp30[2] and temp_s0 copy variants were worse). Open issues: (1) the target frame is -0x50 with s0..s3/ra spilled at 0x38..0x48; the candidate is -0x40, so the f32 locals need to live in different slots, likely a larger struct or more f32 temporaries; (2) the 180.0f literal should be checked against the ROM's .rodata before keeping it in source. Next step: compile the saved best with the f32 locals declared as u32 bit-patterns to see whether the spill order changes the frame.",
   "by": "claude-haiku-79",
@@ -7367,5 +7358,14 @@
   "score_before": 7382,
   "score_after": 7382,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2a9174eb3fbae92558eeb69cc13360314127cfac7c1d0cab9aa8f6bee5308ffd"
+ },
+ {
+  "function": "func_80047770",
+  "text": "Best candidate revision 0c15902ca7c599bcc3f4, score 8130 (64.4%). Frame size (0x30), saved s0-s4 and ra now match. Remaining differences: (1) register assignment: target has s4=arg0, s2=arg2, s1=arg4, s3=arg3, and loads a0=*(a1+4), t0=arg4 from stack; candidate swaps s1/s2 and s3/s4. (2) tolerance blocks: target computes subu d=arg-key with bltz, reloading key (lh a3) in each branch, and uses slt tol<d with lhu of D_8009600A into a fresh register; candidate uses negu for the abs value. (3) Flag gating: the target's D_80096015 mask on type 1 and D_80096016 mask on type 0 follow the structure in the 0c15902 candidate. Tried and worse: arg2 copy into s16 local (8625), sentinel constant locals (8375), goto-block duplication of A90 (21353), locals e/key/ty (15322, bigger frame). try_local_repairs on 4eedef87 gave no improvement. Next step: test an explicit abs-helper-free form where each tolerance branch recomputes (key - arg) and reloads key, and try arg2/arg3 declared s16 with arg4 as s32 but cast only at the recursive call, to fix s1/s2 assignment.",
+  "by": "claude-haiku-78",
+  "created_at": 1797219816.972502,
+  "score_before": 10125,
+  "score_after": 8130,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4c56db7ccd26a7136225f1ad8b382880cbc42a1bf33d274f01dd829898af6cf7"
  }
 ]
