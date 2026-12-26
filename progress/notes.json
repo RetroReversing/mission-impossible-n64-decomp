@@ -5817,15 +5817,6 @@
   "score_after": 131011
  },
  {
-  "function": "func_8002E4F8",
-  "text": "Re-release request with reason: this is a 1842-instruction function. The candidate's stack frame (-0x80) does not match the target (-0xB8), and the local-repair families (6 compiles) gave no improvement. Getting closer needs a full body rewrite from the assembly, which is well beyond this session's budget. Not matched; no shared knowledge. Next step: determine the true local/stack layout first (the target saves s0,s1,s3,s6,fp at 0x80-0xA0 and has large locals); then rewrite section by section. Note MULT_HI is undefined in the draft and must be expanded inline (mulhi of 0x51EB851F, i.e. divide-by-50/100 idiom) before compiling is meaningful.",
-  "by": "claude-haiku-79",
-  "created_at": 1797229189.677902,
-  "score_before": 103736,
-  "score_after": 103736,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:82687856708b6c2e9cf26d62977ea9e8a98e26db1547bd61bb182958ed974fc4"
- },
- {
   "function": "func_800341C0",
   "text": "Compiled once: score 465 (85% match). Remaining diff is register/control-flow order (target uses bnez $v0 with move $v0,$zero, candidate uses slt into $v1). The first word 0x800341C0 reloads $t0 from a stack slot in a function with no frame, and it also appears in func_80034158, so the start boundary is suspect (suggested start 0x800341C4). Not tuned further because the extent is likely wrong. A person should review the start boundary. Next step: after the boundary is reviewed, try the candidate with the start at 0x800341C4 and check whether the 85% match becomes exact.",
   "by": "claude-haiku-79",
@@ -7412,5 +7403,14 @@
   "score_before": 54568,
   "score_after": 54568,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ed7eec2be87b8aef6d71a624d73dec7e5eb0531ce11b7c3f303d74a6929fc3d6"
+ },
+ {
+  "function": "func_8002E4F8",
+  "text": "Re-release request with reason: this is a 1842-instruction function. The candidate's stack frame (-0x80) does not match the target (-0xB8), and the local-repair families (6 compiles) gave no improvement. Getting closer needs a full body rewrite from the assembly, which is well beyond this session's budget. Not matched; no shared knowledge. Next step: determine the true local/stack layout first (the target saves s0,s1,s3,s6,fp at 0x80-0xA0 and has large locals); then rewrite section by section. Note MULT_HI is undefined in the draft and must be expanded inline (mulhi of 0x51EB851F, i.e. divide-by-50/100 idiom) before compiling is meaningful.",
+  "by": "claude-haiku-79",
+  "created_at": 1797229189.677902,
+  "score_before": 103736,
+  "score_after": 103736,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:82687856708b6c2e9cf26d62977ea9e8a98e26db1547bd61bb182958ed974fc4"
  }
 ]
