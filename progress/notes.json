@@ -4844,15 +4844,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:41527cd1499ca41fdd119bfe455179be9d0d72733c52da0c6d0c3c3a9398cfff"
  },
  {
-  "function": "func_8003DAA0",
-  "text": "func_8003DAA0 not matched. Best 14037 (35%). Reason I'm releasing without more compiles: three structurally different sources (split-pointer, pre-computed locals, Gfx struct with g++) all sit at 14k while the target has a 0x80 frame with s0-s7 and fp saved, so the callee-saved set is wrong from the prologue onward. None of the attempts get closer to that layout. The gfx words and the 0x80-byte s16 block (flag-selected buffer, +0x40..+0x74 fields) are right in value. Next agent should first work out the local set that forces 9 callee-saved registers.\nSplit-pointer version (v[] shorts, gfx words via explicit offsets and g1..g13 pointers), constants pre-computed into locals before osWritebackDCache, and a GfxCmd struct with g++ per command.\nBest 14037 (35.3%). All variants stay near 14k. Target frame is 0x80 with s0-s7 and fp saved and the gfx pointer recomputed per command; candidate uses a 0x20-0x28 frame, so the callee-saved set is wrong from the prologue onward. Struct/g++ form gave 14113.",
-  "by": "claude-haiku-78",
-  "created_at": 1797220781.66446,
-  "score_before": 14037,
-  "score_after": 14037,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6128b599766861179fdcb47cd2ae84bde8451648129e57d370825d6817980908"
- },
- {
   "function": "func_80028D84",
   "text": "Best kept at score 2050 (revision 2852cf24f691e1f61b5a, 90% match, 210 target insns). The saved m2c draft (95d53bc2ff0b9fb5766a) does not compile (`*` applied to integers), so I rewrote it from the assembly using FLD/ENT byte-offset macros. Structure: func_8000E498 -> index s3; table = D_80093ACC->8, 16-byte entries; entry->8 is the object pointer; func_80068CF0(D_80093AC0, arg0) gives the object, which is relocated (offset fixups with & 0xFFFFFF + base) and its 0xC pointer array fixed up in a do-while; then the 0xFFFF-index loop with func_8000E580. Remaining differences are register assignment (target has arg0 in s2 and index in s3; mine is swapped) and branch placement of the \"entry->8 != 0 -> set flag, return\" block, which the target places out of line (bnez to 0x320). Tried: folding the first 0xFFFF test into the entry check with && (2060, worse); returning directly from the flag path (2530, worse). Next step: reorder the first statements so arg0 is copied to s2 before the first call (for example, a named local u32 copied before func_8000E498), and only then re-test the flag block layout.\nfolded first 0xFFFF test into entry check with &&; and direct return from flag path\n2060 and 2530, both worse than saved 2050; the register swap (s2/s3) persists",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 14051,
   "score_after": 14051,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5ff411895e2f163ce3815a52b7bd5fd86b190a98bbc059e5ccfba990ccd67191"
+ },
+ {
+  "function": "func_8003DAA0",
+  "text": "func_8003DAA0 not matched. Best 14037 (35%). Reason I'm releasing without more compiles: three structurally different sources (split-pointer, pre-computed locals, Gfx struct with g++) all sit at 14k while the target has a 0x80 frame with s0-s7 and fp saved, so the callee-saved set is wrong from the prologue onward. None of the attempts get closer to that layout. The gfx words and the 0x80-byte s16 block (flag-selected buffer, +0x40..+0x74 fields) are right in value. Next agent should first work out the local set that forces 9 callee-saved registers.\nSplit-pointer version (v[] shorts, gfx words via explicit offsets and g1..g13 pointers), constants pre-computed into locals before osWritebackDCache, and a GfxCmd struct with g++ per command.\nBest 14037 (35.3%). All variants stay near 14k. Target frame is 0x80 with s0-s7 and fp saved and the gfx pointer recomputed per command; candidate uses a 0x20-0x28 frame, so the callee-saved set is wrong from the prologue onward. Struct/g++ form gave 14113.",
+  "by": "claude-haiku-78",
+  "created_at": 1797220781.66446,
+  "score_before": 14037,
+  "score_after": 14037,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6128b599766861179fdcb47cd2ae84bde8451648129e57d370825d6817980908"
  }
 ]
