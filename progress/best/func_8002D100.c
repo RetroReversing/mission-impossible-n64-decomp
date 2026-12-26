@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -61,20 +62,21 @@ void func_8002D100(u16 *arg0, s16 arg1, s16 arg2) {
 
                     }
                     var_a0 = 0xBD;
-                    var_a1 = 0xBD;
+                    var_a1 = 0xFF;
                     goto block_148;
                 }
                 if (temp_s1 >= 0xB) {
                     if (D_80000300 != 0) {
 
                     }
-                    var_a0 = 0xC0;
+                    var_a0 = 0xFF;
                     var_a1 = 0xC0;
                     goto block_148;
                 }
                 if (D_80000300 != 0) {
                     func_80030490(0x6A, 0x6A, arg0, 0, 0xF, 0xF);
-                } else {
+                }
+ else {
                     var_a0 = 0x6A;
                     var_a1 = 0x6A;
 block_148:
@@ -82,7 +84,7 @@ block_148:
                 }
                 sp28 = M2C_FIELD(arg0, u16 *, 0) + (guRandom() % 20);
                 sp2A = M2C_FIELD(arg0, u16 *, 2) + (guRandom() % 20);
-                sp2C = M2C_FIELD(arg0, u16 *, 4) + (guRandom() % 20);
+
                 temp_s1_2 = guRandom() % 15;
                 if (temp_s1_2 < 5) {
                     if (D_80000300 != 0) {
@@ -91,9 +93,10 @@ block_148:
                     if (D_80000300 == 0) {
 
                     }
-                    var_a0_2 = 0xBE;
-                    var_a1_2 = 0xBE;
-                } else if (temp_s1_2 >= 0xB) {
+                    var_a0_2 = 0xBD;
+                    var_a1_2 = 0xFF;
+                }
+ else if (temp_s1_2 >= 0xB) {
                     if (D_80000300 != 0) {
 
                     }
@@ -101,16 +104,17 @@ block_148:
 
                     }
                     var_a0_2 = 0xC1;
-                    var_a1_2 = 0xC1;
-                } else {
+                    var_a1_2 = 0xF;
+                }
+ else {
                     if (D_80000300 != 0) {
 
                     }
                     if (D_80000300 == 0) {
 
                     }
-                    var_a0_2 = 0x6B;
-                    var_a1_2 = 0x6B;
+                    var_a0_2 = 0xFF;
+                    var_a1_2 = 0xC;
                 }
                 func_80030490(var_a0_2, var_a1_2, &sp28, 0);
                 sp28 = M2C_FIELD(arg0, u16 *, 0) + (guRandom() % 20);
@@ -124,9 +128,10 @@ block_148:
                     if (D_80000300 == 0) {
 
                     }
-                    var_a0_3 = 0xBF;
+                    var_a0_3 = 0xFF;
                     var_a1_3 = 0xBF;
-                } else if (temp_s1_3 >= 0xB) {
+                }
+ else if (temp_s1_3 >= 0xB) {
                     if (D_80000300 != 0) {
 
                     }
@@ -134,8 +139,9 @@ block_148:
 
                     }
                     var_a0_3 = 0xC2;
-                    var_a1_3 = 0xC2;
-                } else {
+                    var_a1_3 = 0xE;
+                }
+ else {
                     if (D_80000300 != 0) {
 
                     }
@@ -148,9 +154,10 @@ block_148:
             }
             guRandom();
             if (D_80000300 != 0) {
-                func_80030490(0xC2, 0xC2, arg0, 0, 0xF, 0xF);
-            } else {
-                func_80030490(0xC2, 0xC2, arg0, 0, 0xC, 0xF);
+
+            }
+ else {
+                func_80030490(0x3C, 0x32, arg0, 0, 0xC, 0xF);
             }
             sp28 = M2C_FIELD(arg0, u16 *, 0) + (guRandom() % 20);
             sp2A = M2C_FIELD(arg0, u16 *, 2) + (guRandom() % 20);
@@ -164,9 +171,10 @@ block_148:
                 if (D_80000300 == 0) {
 
                 }
-                var_a0_4 = 0xBE;
+                var_a0_4 = 0xFF;
                 var_a1_4 = 0xBE;
-            } else if (temp_s1_4 >= 0xB) {
+            }
+ else if (temp_s1_4 >= 0xB) {
                 if (D_80000300 != 0) {
 
                 }
@@ -174,8 +182,9 @@ block_148:
 
                 }
                 var_a0_4 = 0xC1;
-                var_a1_4 = 0xC1;
-            } else {
+                var_a1_4 = 0x15;
+            }
+ else {
                 if (D_80000300 != 0) {
 
                 }
@@ -183,9 +192,9 @@ block_148:
 
                 }
                 var_a0_4 = 0x6B;
-                var_a1_4 = 0x6B;
+                var_a1_4 = 0x12;
             }
-            func_80030490(var_a0_4, var_a1_4, &sp28, 0);
+            func_80030490(144, var_a1_4, &sp28, 0);
             sp28 = M2C_FIELD(arg0, u16 *, 0) + (guRandom() % 20);
             sp2A = M2C_FIELD(arg0, u16 *, 2) + (guRandom() % 20);
             sp2C = M2C_FIELD(arg0, u16 *, 4) + (guRandom() % 20);
@@ -198,7 +207,8 @@ block_148:
                 }
                 var_a0_3 = 0xBE;
                 var_a1_3 = 0xBE;
-            } else if (temp_s1_4 >= 0xB) {
+            }
+ else if (temp_s1_4 >= 0xB) {
                 if (D_80000300 != 0) {
 
                 }
@@ -207,7 +217,8 @@ block_148:
                 }
                 var_a0_3 = 0xC2;
                 var_a1_3 = 0xC1;
-            } else {
+            }
+ else {
                 if (D_80000300 != 0) {
 
                 }
@@ -227,8 +238,8 @@ block_148:
             if (D_80000300 != 0) {
 
             }
-            var_a0_5 = 0xBD;
-            var_a1_5 = 0xBD;
+            var_a0_5 = 0xFF;
+            var_a1_5 = 0xBE;
             goto block_22;
         }
         if (temp_s1_5 >= 0xB) {
@@ -241,7 +252,8 @@ block_148:
         }
         if (D_80000300 != 0) {
             func_80030490(0x6A, 0x6A, arg0, 0, 0xF, 0xF);
-        } else {
+        }
+ else {
             var_a0_5 = 0x6A;
             var_a1_5 = 0x6A;
 block_22:
@@ -260,7 +272,8 @@ block_22:
             }
             var_a0_6 = 0xBE;
             var_a1_6 = 0xBE;
-        } else if (temp_s1_6 >= 0xB) {
+        }
+ else if (temp_s1_6 >= 0xB) {
             if (D_80000300 != 0) {
 
             }
@@ -269,7 +282,8 @@ block_22:
             }
             var_a0_6 = 0xC1;
             var_a1_6 = 0xC1;
-        } else {
+        }
+ else {
             if (D_80000300 != 0) {
 
             }
@@ -337,7 +351,8 @@ block_188:
     }
     if (D_80000300 != 0) {
         func_80030490(0x6A, 0x6A, arg0, 0, 0xF, 0xF);
-    } else {
+    }
+ else {
         var_a0_7 = 0x6A;
         var_a1_7 = 0x6A;
 block_75:
