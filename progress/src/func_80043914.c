@@ -7,12 +7,10 @@ typedef struct { V a; V b; V best; V cur; V p30; u8 p3C[0x10]; V out; V hit; V d
 typedef struct { s16 x, y, z; Obj *obj; s16 area; u8 side; u8 frame; } Hit;
 typedef struct { u16 id; S3 a; S3 b; } Src;
 extern s32 D_80000300;
-extern Hit D_80095BC0[];
-extern s16 D_80095EE0;
-extern s16 D_80095EE2;
-extern Hit D_80095EE8[];
-extern s16 D_80095F58;
-extern s16 D_80095F5A;
+typedef struct { Hit e[50]; s16 n; s16 next; } Decals;
+typedef struct { Hit e[7]; s16 n; s16 next; } Flashes;
+extern Decals D_80095BC0;
+extern Flashes D_80095EE8;
 void func_80029B64(void *, f32, f32, s16, s16, s32);
 void func_8002E4F8(Obj *, s32, s16, s16, s16);
 void *func_80030490(s16, s16, S3 *, Trio *, s16, f32, s16, s16, s8);
@@ -23,22 +21,22 @@ f32 func_800671E0(f32);
 f32 func_800672E0(f32);
 s32 func_80082E90(void);
 
-#define TICKS(n) (D_80000300 ? (n) * 6 : (n) * 5)
+#define ADD_DECAL(h) \
+    D_80095BC0.e[D_80095BC0.next].x = h->x; \
+    D_80095BC0.e[D_80095BC0.next].y = h->y; \
+    D_80095BC0.e[D_80095BC0.next].z = h->z; \
+    D_80095BC0.e[D_80095BC0.next].side = h->side; \
+    D_80095BC0.e[D_80095BC0.next].area = h->area; \
+    D_80095BC0.e[D_80095BC0.next].obj = h->obj; \
+    if (++D_80095BC0.next == 50) { \
+        D_80095BC0.next = 0; \
+    } \
+    if (D_80095BC0.n < 50) { \
+        D_80095BC0.n++; \
+    }
 
-static inline void addDecal(Hit *h) {
-    D_80095BC0[D_80095EE2].x = h->x;
-    D_80095BC0[D_80095EE2].y = h->y;
-    D_80095BC0[D_80095EE2].z = h->z;
-    D_80095BC0[D_80095EE2].side = h->side;
-    D_80095BC0[D_80095EE2].area = h->area;
-    D_80095BC0[D_80095EE2].obj = h->obj;
-    if (++D_80095EE2 == 50) {
-        D_80095EE2 = 0;
-    }
-    if (D_80095EE0 < 50) {
-        D_80095EE0++;
-    }
-}
+#define TICKS(n) ((n) * (D_80000300 ? 6 : 5))
+
 
 void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
     V v;
@@ -127,15 +125,15 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
 
             col.r = col.g = col.b = 0xFF;
             pos.y = r->dir.y * 200.0f + r->a.y;
-            z = (s32) (r->dir.z * 225.0f + r->a.z) - 25;
-            pos.z = z;
+            pos.z = (s32) (r->dir.z * 225.0f + r->a.z) - 25;
             pos.x = r->dir.x * 200.0f + r->a.x + 30.0f;
+            z = pos.z;
             for (i = 0; i < 2; i++) {
                 func_80030490(0x22, 0x22, &pos, &col, 100, 1.1f, TICKS(i), TICKS(50), 4);
                 pos.z += 25;
             }
-            pos.z = z;
             pos.x = r->dir.x * 200.0f + r->a.x - 30.0f;
+            pos.z = z;
             for (i = 0; i < 2; i++) {
                 func_80030490(0x22, 0x22, &pos, &col, 100, 1.1f, TICKS(i), TICKS(50), 4);
                 pos.z += 25;
@@ -153,10 +151,10 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
         v.x = (s16) (h->x * rot.z + h->z * rot.x + h->obj->pos.x);
         v.z = (s16) (-h->x * rot.x + h->z * rot.z + h->obj->pos.z);
         v.y = (s16) (h->y + h->obj->pos.y);
-        t.kind = 0;
         t.pos.x = v.x;
         t.pos.y = v.y;
         t.pos.z = v.z;
+        t.kind = 0;
         func_8002E4F8(&t, -1, 0x78, 0, 1);
         return;
     }
@@ -192,18 +190,18 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
         }
     }
     if (h->side & 0xF0) {
-        D_80095EE8[D_80095F5A].x = h->x;
-        D_80095EE8[D_80095F5A].y = h->y;
-        D_80095EE8[D_80095F5A].z = h->z;
-        D_80095EE8[D_80095F5A].side = h->side;
-        D_80095EE8[D_80095F5A].area = h->area;
-        D_80095EE8[D_80095F5A].obj = h->obj;
-        D_80095EE8[D_80095F5A].frame = 0;
-        if (++D_80095F5A == 7) {
-            D_80095F5A = 0;
+        D_80095EE8.e[D_80095EE8.next].x = h->x;
+        D_80095EE8.e[D_80095EE8.next].y = h->y;
+        D_80095EE8.e[D_80095EE8.next].z = h->z;
+        D_80095EE8.e[D_80095EE8.next].side = h->side;
+        D_80095EE8.e[D_80095EE8.next].area = h->area;
+        D_80095EE8.e[D_80095EE8.next].obj = h->obj;
+        D_80095EE8.e[D_80095EE8.next].frame = 0;
+        if (++D_80095EE8.next == 7) {
+            D_80095EE8.next = 0;
         }
-        if (D_80095F58 < 7) {
-            D_80095F58++;
+        if (D_80095EE8.n < 7) {
+            D_80095EE8.n++;
         }
         if (h->side & 0x40) {
             return;
@@ -228,8 +226,8 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
                 }
             }
         }
-        addDecal(h);
+        ADD_DECAL(h)
     } else if (h->side & 4) {
-        addDecal(h);
+        ADD_DECAL(h)
     }
 }

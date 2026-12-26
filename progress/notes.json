@@ -5733,14 +5733,6 @@
   "score_after": 24714
  },
  {
-  "function": "func_80043914",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Claimed on automatic assignment and released without a compile. The m2c candidate (revision ee6ac41fd18ff5e266f3, 4244 bytes) is large and uses many raw M2C_FIELD offsets and a goto-heavy control flow. Next step: compile the stored candidate with compile_and_diff for a baseline score, then fix the frame layout (sp38, sp58, sp60, sp88, sp108 arrays) and the block_59/block_84/block_115 structure.",
-  "by": "claude-haiku-79",
-  "created_at": 1797228763.0974069,
-  "score_before": 57041,
-  "score_after": 57041
- },
- {
   "function": "func_8001BCA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at score 54559 with the supplied m2c draft (rev b035e38484f671aebb3e); no rewrite compiled yet. Target frame is 0x70 (draft 0x68). Prologue: s0 = &D_800BAC40 (lui/addiu), s1 = s0-0x2C0 (struct base, fields at 0x288/0x24C/0x248 with 12-byte index stride), sp18/1C/20 are f32 spills of D_800BAC04/08/0C at index-1, arg0 saved to 0x70(sp), s5/s4/s3 hold flag/var_s4/arg1. Local repairs (signedness, declaration order, operand temporaries) gave no gain; split_scalar_lifetime helped one region but the total got worse. Next step: rewrite with s0/s1 pointer-based field access (not per-global M2C_FIELD) and make sp18..sp20 float locals to reach the 0x70 frame, then fix registers.",
   "by": "claude-haiku-78",
@@ -6368,15 +6360,6 @@
   "created_at": 1797272458.747458,
   "score_before": 33388,
   "score_after": 33388
- },
- {
-  "function": "func_80043914",
-  "text": "Stopping: this is a 1061-instruction function, and the m2c draft (revision ee6ac41fd18ff5e266f3, saved best 57041, rechecked 57041) is the only full-control-flow candidate. Compiles this session: (1) a stub by mistake (f8c8632, 105960); (2) a partial hand rewrite that drops the block_86/block_93 tail (e8afb04, 84656, 371 of 1061 insns). Neither beats the saved draft. Next step: restore saved_best with get_candidate(base=\"saved_best\"), keep the full draft's control flow, and fix the frame first: target uses addiu $sp,-0x1d0 with a 0x1a4 s3 spill and 0x1c0/0x1c8 fs0/fs1 spills; the draft's sp* locals need the matching layout. Then fix calls and branch targets before registers. The draft's mtc1 $a3 and lui-driven D_80091FC0 constants are also off.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272523.730686,
-  "score_before": 57041,
-  "score_after": 57041,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fbc081930ac861431c0d3db16f36d90a640b1b98563ec8917a0292bb02ac3144"
  },
  {
   "function": "func_80050A0C",
@@ -7412,5 +7395,22 @@
   "score_before": 113334,
   "score_after": 113334,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4ad81699fea3663252e4b9c51707fe941385cac9e2d11e98a5d9104f8f16d82c"
+ },
+ {
+  "function": "func_80043914",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Claimed on automatic assignment and released without a compile. The m2c candidate (revision ee6ac41fd18ff5e266f3, 4244 bytes) is large and uses many raw M2C_FIELD offsets and a goto-heavy control flow. Next step: compile the stored candidate with compile_and_diff for a baseline score, then fix the frame layout (sp38, sp58, sp60, sp88, sp108 arrays) and the block_59/block_84/block_115 structure.",
+  "by": "claude-haiku-79",
+  "created_at": 1797228763.0974069,
+  "score_before": 57041,
+  "score_after": 57041
+ },
+ {
+  "function": "func_80043914",
+  "text": "Stopping: this is a 1061-instruction function, and the m2c draft (revision ee6ac41fd18ff5e266f3, saved best 57041, rechecked 57041) is the only full-control-flow candidate. Compiles this session: (1) a stub by mistake (f8c8632, 105960); (2) a partial hand rewrite that drops the block_86/block_93 tail (e8afb04, 84656, 371 of 1061 insns). Neither beats the saved draft. Next step: restore saved_best with get_candidate(base=\"saved_best\"), keep the full draft's control flow, and fix the frame first: target uses addiu $sp,-0x1d0 with a 0x1a4 s3 spill and 0x1c0/0x1c8 fs0/fs1 spills; the draft's sp* locals need the matching layout. Then fix calls and branch targets before registers. The draft's mtc1 $a3 and lui-driven D_80091FC0 constants are also off.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272523.730686,
+  "score_before": 57041,
+  "score_after": 57041,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fbc081930ac861431c0d3db16f36d90a640b1b98563ec8917a0292bb02ac3144"
  }
 ]
