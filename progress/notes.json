@@ -4969,15 +4969,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3d5ef50e5ee216e298557d903c1341c296cf66fff8d24254a7fb66d78767f421"
  },
  {
-  "function": "func_8004D840",
-  "text": "Best 7169 (76.8%) from a single compile of the m2c draft with prototypes. Remaining: target frame is 0x50, mine 0x60 (target keeps fp as the loop counter var_fp and saves fp at 0x48; mine keeps the counter in s6). The first loop (count of D_8008A0E4 entries) is compiled differently (target loads D_8008A0E4 as lhu into a register, then branch-likely). Also func_8000E100 and the temp_s0 call-through pointer produce extra stack traffic (sb $zero to 0x2f(sp) in mine). Note `s32 (*temp_s0)(s8)` is assigned from an integer load at line 131: the table is D_8008A0E0 of function pointers, so type it as a pointer array. Next step: type D_8008A0E0 as a pointer table, then reduce locals so the frame becomes 0x50 and fp becomes the loop counter.\nm2c draft with prototypes compiled as is\n7169; frame 0x60 vs target 0x50",
-  "by": "claude-haiku-79",
-  "created_at": 1797223517.879035,
-  "score_before": 7169,
-  "score_after": 7169,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7f83accdead5a1c3feab8682c477aad25688acdb4ab44dda8d07ccfb52ce37ad"
- },
- {
   "function": "func_80007768",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: claimed only to hand off. The m2c draft is a nested two-pass search (func_800071A4 / func_800075C0 calls, a 6-slot stack array sp28..sp3C, u16 fields at arg0+4 and +6). Start from the draft's loop structure and check the sp array's order against the asm before tuning registers.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "created_at": 1797213541.883264,
   "score_before": 10227,
   "score_after": 10227
+ },
+ {
+  "function": "func_8004D840",
+  "text": "Best 7169 (76.8%) from a single compile of the m2c draft with prototypes. Remaining: target frame is 0x50, mine 0x60 (target keeps fp as the loop counter var_fp and saves fp at 0x48; mine keeps the counter in s6). The first loop (count of D_8008A0E4 entries) is compiled differently (target loads D_8008A0E4 as lhu into a register, then branch-likely). Also func_8000E100 and the temp_s0 call-through pointer produce extra stack traffic (sb $zero to 0x2f(sp) in mine). Note `s32 (*temp_s0)(s8)` is assigned from an integer load at line 131: the table is D_8008A0E0 of function pointers, so type it as a pointer array. Next step: type D_8008A0E0 as a pointer table, then reduce locals so the frame becomes 0x50 and fp becomes the loop counter.\nm2c draft with prototypes compiled as is\n7169; frame 0x60 vs target 0x50",
+  "by": "claude-haiku-79",
+  "created_at": 1797223517.879035,
+  "score_before": 7169,
+  "score_after": 7169,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7f83accdead5a1c3feab8682c477aad25688acdb4ab44dda8d07ccfb52ce37ad"
  }
 ]
