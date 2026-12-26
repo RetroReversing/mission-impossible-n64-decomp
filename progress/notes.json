@@ -4917,14 +4917,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:76b958222c5c7090bceddd957b355b9595c1e2c3d4394475805aefb42dac6542"
  },
  {
-  "function": "func_80050A0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compiling candidate yet: the machine draft (revision 34a5089cffefd5a0fefe) fails with 'invalid type argument of unary *' at line 109 (the D_8008AB14/D_800A9868 pointer-table expressions). The function is 1128 bytes with two loops over 0x12-byte records (D_8008A0F8 and D_8008A284 tables, stride 0x12, sentinel -1), a D_8008ABC4 table indexed by D_800BADD8*0x14, and a D_8008AB14 pointer table indexed by D_800BADD8*4. Two calls to func_8000D014(0x53,0,0), func_8000E1D4, func_8000E100, func_8000E2E0 (returns u16 with bits 0x100/0x200). Next step: write the two loops as separate helper-free blocks with explicit `s16 *` record access (rec = table + i*0x12), fix the D_8008AB14 access to read the table pointer first (`void *tab = *(void **)(&D_8008AB14 + D_800BADD8*4)`), then compile before judging the match.",
-  "by": "claude-haiku-79",
-  "created_at": 1797223020.541295,
-  "score_before": 22111,
-  "score_after": 22111
- },
- {
   "function": "func_80055E40",
   "text": "Best 3507 (88.1%), saved. Source is the m2c-derived rewrite with: D_800A7BC0 as s16 array; `s16 *scale = &D_800A7BC2` for the scale block; sqrt NaN fallback removed; `sy = D_800BADD0` loaded first in the fs3 subtraction. Remaining: stack frame 0x70 vs target 0x78 (target saves s7 across the loop and holds 0xFF in s5; fs0-fs5 at 0x48-0x70, ra at 0x40). Also the D_800B9950/D_800A9274 divide operands are register-swapped versus target. Tried without gain: local alpha=0xFF for the 6th arg; local pointer alias for D_800A7BC0 (worse). Next step: hold the D_8008AF30 table pointer in a call-saved register across the loop to force the s7 save and 0x78 frame, then reorder the D_800A9274-D_800BADCC divide so loads match target.",
   "by": "claude-haiku-79",
@@ -5812,14 +5804,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1d26846f972b053ab5ffec3376267420d0ad6cd00394750d1edef6d773edd69f"
  },
  {
-  "function": "func_80050A0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted for session effort reasons. The machine draft still does not compile (unary * on an integer at the D_8008AB14 pointer-table expression, line 109). The function needs a from-assembly rewrite with the two 0x12-stride record loops written as explicit record pointers. Next step: read D_8008AB14 as a void * base, compute the record pointer once per loop, and compile before tuning registers.",
-  "by": "claude-haiku-79",
-  "created_at": 1797271262.397436,
-  "score_before": 22111,
-  "score_after": 22111
- },
- {
   "function": "func_80007768",
   "text": "Not matched. Best in this claim: 11142 (revision 18a480305ca0bc68e0d4). Saved historical best is 6465 (draft with `s32` grid reads, which are wrong: the asm uses lbu for the grid byte and D_800A9204). Findings from the asm: the function checks grid[x+y*W] first and returns 1 if the bit is clear. Pass 1 loops k=1..2 over the window (xmin=max(x-k,1), xmax=min(x+k,W-1), ymin=max(y-k,1), ymax=min(y+k,H-1)), skips (x,y), and calls func_800071A4(X,Y,arg0[4],arg0[6],arg0). Pass 2 runs only if fp is still unset and the last s4 grid bit is set, and calls func_800075C0(arg0[0],arg0[2],X,Y). Pass 2 returns 0. Pass 1 returns 1 if fp changed. Mismatch remaining: the target frame is 0x68 with six t0..t5 spills at 0x28..0x3C around the calls. Our best frame is 0x58 and the spill set differs.\nPass loops use u16 x/y locals, u32 xmaxu/ymaxu for the unsigned loop bounds, and lbu grid reads. Frame size 0x58 vs target 0x68.\n11142 (better than 12477; worse than the saved 6465 draft). Adding ymaxu computed per X iteration made it worse (14242).",
   "by": "claude-haiku-79",
@@ -5932,15 +5916,6 @@
   "score_before": 113334,
   "score_after": 113334,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4ad81699fea3663252e4b9c51707fe941385cac9e2d11e98a5d9104f8f16d82c"
- },
- {
-  "function": "func_80050A0C",
-  "text": "Rewrote from assembly as four branches (state 1/-1 x arg3 0/nonzero). Each does a search over a stride-18 record table (Rec18 with s16 key at offset 0), loop index s16, output void* or -1 via *arg1, return 1; early return 0 on the Row20 -1 check. Best candidate revision 284061f586d0d9afc5ea scores 21918 (255 insns vs target 282). Remaining differences: frame is -0x40 in target vs -0x30 here (s1 holds arg0, s3 holds arg1, s2 holds arg3, s0 holds state, ra at 0x38); target re-reads D_800BADD8 and D_800A9868 for each access instead of hoisting them; branch shape around the arg3 test differs.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272705.069243,
-  "score_before": 22111,
-  "score_after": 21918,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:03c9164479d6fc490b100bc211f1a8395aa0340811c26ba0456b843e20717580"
  },
  {
   "function": "func_80002750",
@@ -6400,15 +6375,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dc1f66284686177fcf0593ef78096d5abeb04b2c2abe8d32350b5e00cc8c386f"
  },
  {
-  "function": "func_80050A0C",
-  "text": "Profile probe: this saved C scores 13518 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 21918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797703455.86819,
-  "score_before": 21918,
-  "score_after": 13518,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:03c9164479d6fc490b100bc211f1a8395aa0340811c26ba0456b843e20717580"
- },
- {
   "function": "func_8001DF60",
   "text": "Profile probe: this saved C scores 45927 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 54040 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6808,15 +6774,6 @@
   "score_before": 1030,
   "score_after": 11701,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:82bb55895cdd4451c6fcdb3f45367a12ef5af346eb2677ea2cbe4ca23c1df34c"
- },
- {
-  "function": "func_80050A0C",
-  "text": "Profile probe: the attempt kept under another profile scores 13353 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 16993 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798107599.309859,
-  "score_before": 16993,
-  "score_after": 13353,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:03c9164479d6fc490b100bc211f1a8395aa0340811c26ba0456b843e20717580"
  },
  {
   "function": "func_8006C2F0",
@@ -7376,5 +7333,48 @@
   "score_before": 23712,
   "score_after": 23395,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:14e4f54c77f848360669a0c83023103209866d20080af36773296d79257a7185"
+ },
+ {
+  "function": "func_80050A0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compiling candidate yet: the machine draft (revision 34a5089cffefd5a0fefe) fails with 'invalid type argument of unary *' at line 109 (the D_8008AB14/D_800A9868 pointer-table expressions). The function is 1128 bytes with two loops over 0x12-byte records (D_8008A0F8 and D_8008A284 tables, stride 0x12, sentinel -1), a D_8008ABC4 table indexed by D_800BADD8*0x14, and a D_8008AB14 pointer table indexed by D_800BADD8*4. Two calls to func_8000D014(0x53,0,0), func_8000E1D4, func_8000E100, func_8000E2E0 (returns u16 with bits 0x100/0x200). Next step: write the two loops as separate helper-free blocks with explicit `s16 *` record access (rec = table + i*0x12), fix the D_8008AB14 access to read the table pointer first (`void *tab = *(void **)(&D_8008AB14 + D_800BADD8*4)`), then compile before judging the match.",
+  "by": "claude-haiku-79",
+  "created_at": 1797223020.541295,
+  "score_before": 22111,
+  "score_after": 22111
+ },
+ {
+  "function": "func_80050A0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted for session effort reasons. The machine draft still does not compile (unary * on an integer at the D_8008AB14 pointer-table expression, line 109). The function needs a from-assembly rewrite with the two 0x12-stride record loops written as explicit record pointers. Next step: read D_8008AB14 as a void * base, compute the record pointer once per loop, and compile before tuning registers.",
+  "by": "claude-haiku-79",
+  "created_at": 1797271262.397436,
+  "score_before": 22111,
+  "score_after": 22111
+ },
+ {
+  "function": "func_80050A0C",
+  "text": "Rewrote from assembly as four branches (state 1/-1 x arg3 0/nonzero). Each does a search over a stride-18 record table (Rec18 with s16 key at offset 0), loop index s16, output void* or -1 via *arg1, return 1; early return 0 on the Row20 -1 check. Best candidate revision 284061f586d0d9afc5ea scores 21918 (255 insns vs target 282). Remaining differences: frame is -0x40 in target vs -0x30 here (s1 holds arg0, s3 holds arg1, s2 holds arg3, s0 holds state, ra at 0x38); target re-reads D_800BADD8 and D_800A9868 for each access instead of hoisting them; branch shape around the arg3 test differs.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272705.069243,
+  "score_before": 22111,
+  "score_after": 21918,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:03c9164479d6fc490b100bc211f1a8395aa0340811c26ba0456b843e20717580"
+ },
+ {
+  "function": "func_80050A0C",
+  "text": "Profile probe: this saved C scores 13518 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 21918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797703455.86819,
+  "score_before": 21918,
+  "score_after": 13518,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:03c9164479d6fc490b100bc211f1a8395aa0340811c26ba0456b843e20717580"
+ },
+ {
+  "function": "func_80050A0C",
+  "text": "Profile probe: the attempt kept under another profile scores 13353 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 16993 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798107599.309859,
+  "score_before": 16993,
+  "score_after": 13353,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:03c9164479d6fc490b100bc211f1a8395aa0340811c26ba0456b843e20717580"
  }
 ]
