@@ -4794,14 +4794,6 @@
   "score_after": 19122
  },
  {
-  "function": "func_80043568",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Ending the session here to leave the claim clean. The machine draft has invalid C: `M2C_UNK *var_a3` with `&D_800B9958` mixed into a pointer-to-int comparison, and `*(s32 *)((D_80089418 * 2) + &D_800B9958)`. Next step: write it by hand from get_assembly. It is a short loop over a 16-byte table at D_800A8E90 (entry size 0x10, field at 0x6A) and a ring index with wrap at D_800BAF58 / D_800A7640, then a dispatch on the entry type at D_800A8E94 (0x19 and 0x26 each call func_80023670(0), func_80023684(16000.0f) and set D_800BAFE8 if zero).",
-  "by": "claude-haiku-78",
-  "created_at": 1797219467.6724951,
-  "score_before": 7927,
-  "score_after": 7927
- },
- {
   "function": "func_80058598",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Ending the session. The draft has invalid pieces: `unset_v0` is used before it is set (it should be the value the callee returned, or a pointer from func_80062734), and it has duplicate-return comments. Next step: write from get_assembly. The shape is two branches on func_800629E0(arg1, 4) == 1 or 2, each calling func_80062734 on arg0+0xAC, func_8005A820, func_80062718, and a func_80067AB0 range test followed by func_800258E4.",
   "by": "claude-haiku-78",
@@ -5902,15 +5894,6 @@
   "score_before": 19122,
   "score_after": 19122,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9733834e199bbffbcb4a9bc3c41122852ea23c17791f2883f3c95d263ad6aa69"
- },
- {
-  "function": "func_80043568",
-  "text": "Structured C: u16 counter do-while search loop, sel local, ring-buffer loops as do-while with idx reset when >= limit, dispatch on kind; variants with D_80089410 reloaded after calls (10134) and with n loaded before the store (8594, same).\nBest 8594; all variants keep the 0x28 frame vs target 0x48, so the remaining gap is stack layout, not the loops.",
-  "by": "claude-haiku-79",
-  "created_at": 1797268837.9973671,
-  "score_before": 7927,
-  "score_after": 7927,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2c54d6bac0ea46a859cc3a7864609e0e163da1a03fa997f59dc8434c8ca564da"
  },
  {
   "function": "func_80058598",
@@ -7367,5 +7350,22 @@
   "score_before": 8469,
   "score_after": 7380,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:949d0949db51f1626a280bf2f426cb1abe13807459ba5350b427a37a419a04a3"
+ },
+ {
+  "function": "func_80043568",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Ending the session here to leave the claim clean. The machine draft has invalid C: `M2C_UNK *var_a3` with `&D_800B9958` mixed into a pointer-to-int comparison, and `*(s32 *)((D_80089418 * 2) + &D_800B9958)`. Next step: write it by hand from get_assembly. It is a short loop over a 16-byte table at D_800A8E90 (entry size 0x10, field at 0x6A) and a ring index with wrap at D_800BAF58 / D_800A7640, then a dispatch on the entry type at D_800A8E94 (0x19 and 0x26 each call func_80023670(0), func_80023684(16000.0f) and set D_800BAFE8 if zero).",
+  "by": "claude-haiku-78",
+  "created_at": 1797219467.6724951,
+  "score_before": 7927,
+  "score_after": 7927
+ },
+ {
+  "function": "func_80043568",
+  "text": "Structured C: u16 counter do-while search loop, sel local, ring-buffer loops as do-while with idx reset when >= limit, dispatch on kind; variants with D_80089410 reloaded after calls (10134) and with n loaded before the store (8594, same).\nBest 8594; all variants keep the 0x28 frame vs target 0x48, so the remaining gap is stack layout, not the loops.",
+  "by": "claude-haiku-79",
+  "created_at": 1797268837.9973671,
+  "score_before": 7927,
+  "score_after": 7927,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2c54d6bac0ea46a859cc3a7864609e0e163da1a03fa997f59dc8434c8ca564da"
  }
 ]
