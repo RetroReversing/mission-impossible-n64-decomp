@@ -5766,14 +5766,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b63e081a76e39dce1425b9219cb8716f86cda15a1957a3df20132c9dabedf216"
  },
  {
-  "function": "func_8002D100",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unattempted to stop an unattended loop of auto-claims at low effort. Machine draft is a 5112-byte function with many dead empty if-blocks on D_80000300 and goto labels (block_148, block_188, block_189) that cross branches; it needs a restructure from the asm. Next step: map the arg2 dispatch (0, 1, 2, 3) and the guRandom()%15 branch thresholds (<5, >=11) from the asm, then write each arm once.",
-  "by": "claude-haiku-78",
-  "created_at": 1797228907.6144671,
-  "score_before": 105217,
-  "score_after": 105217
- },
- {
   "function": "func_800166C4",
   "text": "Moving on: this 1155-instruction function cannot get closer with local edits. The machine draft's stack frame (0x58, extra s3 spill) differs from the target (0x48), and the frame needs its locals restructured by hand, which is a multi-session job. Best revision ef881dd1388f81b6c799 at 35903. Local repairs gave no further gain: hoist scored 42723 (worse), declaration_order equal at 36428. Next step: restructure locals to match the 0x48 frame, starting from the top of the function.",
   "by": "claude-haiku-79",
@@ -6047,14 +6039,6 @@
   "created_at": 1797269757.2877069,
   "score_before": 57883,
   "score_after": 57883
- },
- {
-  "function": "func_8002D100",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no C compiled this session. Candidate f4f771ba9e1c4ed6f7a9 (score 105217) is still the m2c draft. Structure from the assembly (1395 lines): arg2 selects one of four blocks (0,1,2,3; others return). Each spawn calls func_80030490 with a0=a1=id, a2=arg0 or &sp28, a3=0, and stack args 0x10=0xFF, 0x14=float, 0x18, 0x1C, 0x20=0xF. Each random roll is guRandom()%15: <5 gives one id, >=11 another, else a third. Position jitter is three guRandom()%20 adds to the u16 fields at arg0+0/2/4, stored at sp28/2A/2C. The draft's empty `if (D_80000300 != 0) {}` blocks are compiler noise; the real differences are the stack-slot values that depend on D_80000300. Float field is (s16)arg1*2 for arg2 in {0,1}, otherwise (s16)arg1.",
-  "by": "claude-haiku-79",
-  "created_at": 1797269985.876725,
-  "score_before": 105217,
-  "score_after": 105217
  },
  {
   "function": "func_800754F0",
@@ -6356,14 +6340,6 @@
   "score_after": 57883
  },
  {
-  "function": "func_8002D100",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: auto-claimed at the end of a low-effort session, no compile run. The draft (score 105217) has many empty `if (D_80000300 ...) {}` blocks and goto labels that cross branches. Structure from the asm: arg2 selects one of four blocks (0, 1, 2, 3; others return). Each spawn calls func_80030490(id, id, ptr, 0, ...) with the random choice from guRandom() % 15. Next step: write the arg2==0 block alone as one roll-and-spawn helper, compile it, then add the other blocks. Remove the empty D_80000300 ifs first.",
-  "by": "claude-haiku-79",
-  "created_at": 1797273000.665069,
-  "score_before": 105217,
-  "score_after": 105217
- },
- {
   "function": "func_8003EC10",
   "text": "[Released without compiling it once; notes not checked by a compile.] func_8003EC10: 2763 insns, 11052 bytes. The end looks correct: it ends in a normal epilogue (ra/s0-s7/fs0-fs1 restores, jr $ra, addiu sp,0x50), so no end-boundary problem is visible. The m2c draft (rev 0e7294c6b1a5b7da0800, score 145694) is structurally far off and is a state machine with many jal calls to func_80053A*. No compiles this session; a hand C rewrite of 2763 insns is beyond one claim. Next step: split the function into control-flow regions at its join labels (e.g. .L800416E0 and .L80041708 near the end) and match the first region alone.",
   "by": "claude-haiku-79",
@@ -6439,14 +6415,6 @@
   "score_after": 57883
  },
  {
-  "function": "func_8002D100",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a compile. Candidate f4f771ba9e1c4ed6f7a9 (score 105217) is the m2c draft: many empty `if (D_80000300 ...) {}` blocks and goto labels that cross branches. Structure from the target assembly: arg2 selects one of four blocks (0, 1, 2, 3; others return). Each spawn calls func_80030490(id, id, ptr, 0, ...) with the random-chance choice guRandom() % 15 (<5, >=11, else). The D_80000300 checks pick the extra args (0xF/0xC, 0x78/0xF). Next step: delete the empty if-blocks, write the four cases as one helper that takes the three ids, and compile once to read the first mismatch.",
-  "by": "claude-haiku-79",
-  "created_at": 1797286507.914426,
-  "score_before": 105217,
-  "score_after": 105217
- },
- {
   "function": "func_8006CFA8",
   "text": "Cannot get closer in this session at low effort: the saved-best draft (rev c173d70679be6546ff05, score 27845) is a 3036-byte unstructured m2c output (goto loop_2, block_52/block_54 jumping into loop bodies, about 40 invented record typedefs). Restructuring it into the original control flow needs many compiles of a ~20KB source, which exceeds this session's budget. Revision 43ae936e36189351d10c is a stub from my accidental compile and should be ignored. Next step for a future agent: rebuild the outer do/while and the inner text-scan loop from the target assembly (the loop starting at the lhu/addu sequence near the function start) as structured C, then compile.",
   "by": "claude-haiku-79",
@@ -6463,15 +6431,6 @@
   "score_before": 57883,
   "score_after": 57883,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:84e4055f3a593194ae78ddc7349d71ed8d03bff33d55c8d9f3e1372c8eb2c1ed"
- },
- {
-  "function": "func_8002D100",
-  "text": "Cannot get closer in this session: the target is 1278 insns and the saved draft (105217) is structurally close but has empty if-blocks and crossing gotos. My compact 4-case stub scored 124706 with 60 of 1278 insns and is not a usable baseline. Restored saved_best f4f771ba9e1c4ed6f7a9 (not reverified). Next step: rewrite the arg2==0 branch alone from the draft (guRandom()%15 picks id 0xBD/0xC0/0x6A, then func_80030490 with D_80000300 extras), compile, then add cases 1-3 one at a time.",
-  "by": "claude-haiku-79",
-  "created_at": 1797286898.4650161,
-  "score_before": 105217,
-  "score_after": 105217,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8b2e4d5bbcef45d1516e228c4805a653e235ada0f5c12970b9a5218982289736"
  },
  {
   "function": "func_8003C3C8",
@@ -7412,5 +7371,46 @@
   "score_before": 41478,
   "score_after": 33244,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5e15914bbdfff122ee74c9392e379de7926bb8fbcfb26c5ba1496fe3623cb4e9"
+ },
+ {
+  "function": "func_8002D100",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unattempted to stop an unattended loop of auto-claims at low effort. Machine draft is a 5112-byte function with many dead empty if-blocks on D_80000300 and goto labels (block_148, block_188, block_189) that cross branches; it needs a restructure from the asm. Next step: map the arg2 dispatch (0, 1, 2, 3) and the guRandom()%15 branch thresholds (<5, >=11) from the asm, then write each arm once.",
+  "by": "claude-haiku-78",
+  "created_at": 1797228907.6144671,
+  "score_before": 105217,
+  "score_after": 105217
+ },
+ {
+  "function": "func_8002D100",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no C compiled this session. Candidate f4f771ba9e1c4ed6f7a9 (score 105217) is still the m2c draft. Structure from the assembly (1395 lines): arg2 selects one of four blocks (0,1,2,3; others return). Each spawn calls func_80030490 with a0=a1=id, a2=arg0 or &sp28, a3=0, and stack args 0x10=0xFF, 0x14=float, 0x18, 0x1C, 0x20=0xF. Each random roll is guRandom()%15: <5 gives one id, >=11 another, else a third. Position jitter is three guRandom()%20 adds to the u16 fields at arg0+0/2/4, stored at sp28/2A/2C. The draft's empty `if (D_80000300 != 0) {}` blocks are compiler noise; the real differences are the stack-slot values that depend on D_80000300. Float field is (s16)arg1*2 for arg2 in {0,1}, otherwise (s16)arg1.",
+  "by": "claude-haiku-79",
+  "created_at": 1797269985.876725,
+  "score_before": 105217,
+  "score_after": 105217
+ },
+ {
+  "function": "func_8002D100",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: auto-claimed at the end of a low-effort session, no compile run. The draft (score 105217) has many empty `if (D_80000300 ...) {}` blocks and goto labels that cross branches. Structure from the asm: arg2 selects one of four blocks (0, 1, 2, 3; others return). Each spawn calls func_80030490(id, id, ptr, 0, ...) with the random choice from guRandom() % 15. Next step: write the arg2==0 block alone as one roll-and-spawn helper, compile it, then add the other blocks. Remove the empty D_80000300 ifs first.",
+  "by": "claude-haiku-79",
+  "created_at": 1797273000.665069,
+  "score_before": 105217,
+  "score_after": 105217
+ },
+ {
+  "function": "func_8002D100",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a compile. Candidate f4f771ba9e1c4ed6f7a9 (score 105217) is the m2c draft: many empty `if (D_80000300 ...) {}` blocks and goto labels that cross branches. Structure from the target assembly: arg2 selects one of four blocks (0, 1, 2, 3; others return). Each spawn calls func_80030490(id, id, ptr, 0, ...) with the random-chance choice guRandom() % 15 (<5, >=11, else). The D_80000300 checks pick the extra args (0xF/0xC, 0x78/0xF). Next step: delete the empty if-blocks, write the four cases as one helper that takes the three ids, and compile once to read the first mismatch.",
+  "by": "claude-haiku-79",
+  "created_at": 1797286507.914426,
+  "score_before": 105217,
+  "score_after": 105217
+ },
+ {
+  "function": "func_8002D100",
+  "text": "Cannot get closer in this session: the target is 1278 insns and the saved draft (105217) is structurally close but has empty if-blocks and crossing gotos. My compact 4-case stub scored 124706 with 60 of 1278 insns and is not a usable baseline. Restored saved_best f4f771ba9e1c4ed6f7a9 (not reverified). Next step: rewrite the arg2==0 branch alone from the draft (guRandom()%15 picks id 0xBD/0xC0/0x6A, then func_80030490 with D_80000300 extras), compile, then add cases 1-3 one at a time.",
+  "by": "claude-haiku-79",
+  "created_at": 1797286898.4650161,
+  "score_before": 105217,
+  "score_after": 105217,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8b2e4d5bbcef45d1516e228c4805a653e235ada0f5c12970b9a5218982289736"
  }
 ]
