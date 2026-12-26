@@ -5184,14 +5184,6 @@
   "score_after": 57041
  },
  {
-  "function": "func_80030978",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond recovery. 1140-instruction function (4560 bytes), inherited best score 57883 from a draft that does not compile (pointer/integer errors) and has no near-match. Prior agent's note: 148+ local repair proposals known, not exhausted. Next step: start from a clean C rewrite using the target asm in chunks (prologue frame 0x120, s2 = a1 arg), and compile a skeleton that matches the first basic blocks before attempting the whole body.",
-  "by": "claude-haiku-78",
-  "created_at": 1797228890.7051609,
-  "score_before": 57883,
-  "score_after": 57883
- },
- {
   "function": "func_80061314",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Reviewed the machine draft: it is a bytecode-interpreter switch (ops 0x00-0x5E) with heavy use of helper calls (func_80062898/80062924/800629E0/80062734/800627DC). Draft has many unresolved vars (unset_v0/a1/a2/a3), gotos into case bodies (block_NN labels cross case boundaries, invalid C), and pointer/integer warnings at lines 563-672. It needs a full structural rewrite before any compile can be scored. Next step: first confirm the switch dispatch and the shared tail (blocks at 0x39/0x3A/0x3C-0x4A/0x50-0x5E) against the asm, then write each case as a separate block without goto across cases.",
   "by": "claude-haiku-78",
@@ -5418,14 +5410,6 @@
   "created_at": 1797269508.237946,
   "score_before": 26744,
   "score_after": 26744
- },
- {
-  "function": "func_80030978",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session and not attempted: no compile was run on this claim. The inherited draft (score 57883) does not compile (pointer/integer errors). Recommended: hand-write from the target assembly in chunks, starting with the prologue and the first display-list emission, rather than patching the draft.",
-  "by": "claude-haiku-79",
-  "created_at": 1797269757.2877069,
-  "score_before": 57883,
-  "score_after": 57883
  },
  {
   "function": "func_80061314",
@@ -5667,14 +5651,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2d3422e65453a920d1c51d01e3458d22488b779ecfb7edfeeed758810e3ae747"
  },
  {
-  "function": "func_80030978",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: auto-claimed at the end of a low-effort session. Inherited draft (score 57883) does not compile. It is a 1140-instruction function with display-list emission and a 0xA6/0xB7 actor struct. Next step: hand-write a clean C skeleton from the target assembly in chunks (prologue, the 0xB7==0xB early return, then the func_80063928 block), and compile each chunk separately.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272988.130794,
-  "score_before": 57883,
-  "score_after": 57883
- },
- {
   "function": "func_80061314",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: auto-claimed at the end of a low-effort session. The inherited draft (score 54568) is not valid C: gotos into case bodies, unset_* temporaries, and pointer/integer mismatches. It is a SOOL bytecode interpreter (switch on opcode, 0x00-0x5E) built on helpers func_80062898/80062924/800629E0/80062734/800627DC. Next step: rewrite the switch in small groups from the jump table (for example opcodes 0x00-0x0F first), compile each group, and make helper return types explicit before touching the rest.",
   "by": "claude-haiku-79",
@@ -5724,14 +5700,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5e15914bbdfff122ee74c9392e379de7926bb8fbcfb26c5ba1496fe3623cb4e9"
  },
  {
-  "function": "func_80030978",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the inherited draft (rev a1c48b3a66530dc88b81) is 4560 bytes and has not been compiled. Declarations that need fixing before compiling: D_800918A0..D8 are f64 constants, and the draft uses many s32/void* locals for the same pointers. Keep the display-list emission blocks (0xFD?00000 / 0xF5?00000 pairs) in a helper form. Next step: compile once after replacing the `void *temp_sN_M` declarations with a single `u32 *` cursor and check the first mismatch.",
-  "by": "claude-haiku-79",
-  "created_at": 1797286447.738862,
-  "score_before": 57883,
-  "score_after": 57883
- },
- {
   "function": "func_80061314",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a compile. The draft (rev f9d9c2eff4b47f66266c) is a SOOL bytecode interpreter: a switch on the opcode read from *(ctx->0xAC->0xB8 + *arg1), with cases 0x00-0x5E. It is not valid C yet: gotos jump into case bodies (block_10, block_11, block_19, block_20, block_83, block_87, block_88, block_90), there are unset_v0/unset_a1/unset_a2/unset_a3 temporaries that should be real values, and the helper calls pass pointers where integers are expected. Next step: rewrite each case as a small structured block that calls the helpers in the same order as the target assembly, and remove the gotos before compiling.",
   "by": "claude-haiku-79",
@@ -5746,15 +5714,6 @@
   "created_at": 1797286507.914426,
   "score_before": 105217,
   "score_after": 105217
- },
- {
-  "function": "func_80030978",
-  "text": "Not matched. Saved best is the inherited draft (rev a1c48b3a66530dc88b81, score 57883); restore it with get_candidate(base=\"saved_best\"). Do not use the stub candidates from this session (rev 8f99c9140c8c9dec3a42, rev eb999a90f1cf5b6744f5, score 113027): they only contain the 0xB7==0xB early return. The target is 1140 instructions, the frame is 0x120 bytes (addiu $sp,-0x120), and it has a loop over actor entries with display-list emission (0xFD?00000 / 0xF5?00000 / 0xE7 / 0xF2 words). Next step: rebuild the draft with the D_800918A0..D8 constants as f64 and the frame layout from the prologue, then compile the early return and the func_80063928 block as a chunk before the main loop.",
-  "by": "claude-haiku-79",
-  "created_at": 1797286820.873913,
-  "score_before": 57883,
-  "score_after": 57883,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:84e4055f3a593194ae78ddc7349d71ed8d03bff33d55c8d9f3e1372c8eb2c1ed"
  },
  {
   "function": "func_80061314",
@@ -7403,5 +7362,46 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b3f80adb7ebf9e403220a59767b3bcb91621aacd83bc3e30c44f041086f595d4"
+ },
+ {
+  "function": "func_80030978",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond recovery. 1140-instruction function (4560 bytes), inherited best score 57883 from a draft that does not compile (pointer/integer errors) and has no near-match. Prior agent's note: 148+ local repair proposals known, not exhausted. Next step: start from a clean C rewrite using the target asm in chunks (prologue frame 0x120, s2 = a1 arg), and compile a skeleton that matches the first basic blocks before attempting the whole body.",
+  "by": "claude-haiku-78",
+  "created_at": 1797228890.7051609,
+  "score_before": 57883,
+  "score_after": 57883
+ },
+ {
+  "function": "func_80030978",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session and not attempted: no compile was run on this claim. The inherited draft (score 57883) does not compile (pointer/integer errors). Recommended: hand-write from the target assembly in chunks, starting with the prologue and the first display-list emission, rather than patching the draft.",
+  "by": "claude-haiku-79",
+  "created_at": 1797269757.2877069,
+  "score_before": 57883,
+  "score_after": 57883
+ },
+ {
+  "function": "func_80030978",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: auto-claimed at the end of a low-effort session. Inherited draft (score 57883) does not compile. It is a 1140-instruction function with display-list emission and a 0xA6/0xB7 actor struct. Next step: hand-write a clean C skeleton from the target assembly in chunks (prologue, the 0xB7==0xB early return, then the func_80063928 block), and compile each chunk separately.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272988.130794,
+  "score_before": 57883,
+  "score_after": 57883
+ },
+ {
+  "function": "func_80030978",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the inherited draft (rev a1c48b3a66530dc88b81) is 4560 bytes and has not been compiled. Declarations that need fixing before compiling: D_800918A0..D8 are f64 constants, and the draft uses many s32/void* locals for the same pointers. Keep the display-list emission blocks (0xFD?00000 / 0xF5?00000 pairs) in a helper form. Next step: compile once after replacing the `void *temp_sN_M` declarations with a single `u32 *` cursor and check the first mismatch.",
+  "by": "claude-haiku-79",
+  "created_at": 1797286447.738862,
+  "score_before": 57883,
+  "score_after": 57883
+ },
+ {
+  "function": "func_80030978",
+  "text": "Not matched. Saved best is the inherited draft (rev a1c48b3a66530dc88b81, score 57883); restore it with get_candidate(base=\"saved_best\"). Do not use the stub candidates from this session (rev 8f99c9140c8c9dec3a42, rev eb999a90f1cf5b6744f5, score 113027): they only contain the 0xB7==0xB early return. The target is 1140 instructions, the frame is 0x120 bytes (addiu $sp,-0x120), and it has a loop over actor entries with display-list emission (0xFD?00000 / 0xF5?00000 / 0xE7 / 0xF2 words). Next step: rebuild the draft with the D_800918A0..D8 constants as f64 and the frame layout from the prologue, then compile the early return and the func_80063928 block as a chunk before the main loop.",
+  "by": "claude-haiku-79",
+  "created_at": 1797286820.873913,
+  "score_before": 57883,
+  "score_after": 57883,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:84e4055f3a593194ae78ddc7349d71ed8d03bff33d55c8d9f3e1372c8eb2c1ed"
  }
 ]
