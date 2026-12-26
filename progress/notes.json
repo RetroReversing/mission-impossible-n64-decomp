@@ -5244,14 +5244,6 @@
   "score_after": 9649
  },
  {
-  "function": "func_80064918",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Supplied m2c draft (rev 18f9f269ebe149e4c44d) does not compile: 'assignment makes pointer from integer' and 'invalid type argument of unary *' at the *(s32 *)(...) casts around lines 434-681 (func_800689E0 and osWritebackDCache use). Fix those casts first, then score. Function is 4576 bytes with a long display-list writer body (many 0xE6/0xF5/0xF3 word stores via M2C_FIELD on temp_s2 pointers). Next step: get a compiling baseline and check the frame size against the assembly before editing the body.",
-  "by": "claude-haiku-78",
-  "created_at": 1797228837.646283,
-  "score_before": 64319,
-  "score_after": 64319
- },
- {
   "function": "func_80030978",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond recovery. 1140-instruction function (4560 bytes), inherited best score 57883 from a draft that does not compile (pointer/integer errors) and has no near-match. Prior agent's note: 148+ local repair proposals known, not exhausted. Next step: start from a clean C rewrite using the target asm in chunks (prologue frame 0x120, s2 = a1 arg), and compile a skeleton that matches the first basic blocks before attempting the whole body.",
   "by": "claude-haiku-78",
@@ -5522,15 +5514,6 @@
   "created_at": 1797269508.237946,
   "score_before": 26744,
   "score_after": 26744
- },
- {
-  "function": "func_80064918",
-  "text": "Tried: changing extern D_8008C524 from s32 to u8 * (compiles, but score 65039, worse than saved best 64319; the candidate's prologue now has a -0x108 frame and a different spill order). The m2c draft is structurally off: it has 1144 insns and many temp_* variables, and the 12-byte table at D_8008C524 (entry: +0 cached ptr, +4 value, +8 extra) is accessed through a pointer, not as a scalar. Remaining compile warnings: lines ~275, 315 (pointer-from-integer), and 395, 409 (always-0 comparisons on u16). The saved-best draft (18f9f269ebe1) is the better starting point. Recommended approach: rewrite by hand from the assembly in blocks (the per-primitive display list writes, the 0xFD/0xF5/0xE6/0xE7/0xF3/0xF2 fill-texture cases, and the float-to-u16 conversions), rather than patching the m2c output.\nextern s32 D_8008C524 -> extern u8 *D_8008C524 in the m2c draft\nscore 65039 vs saved best 64319; prologue frame -0x108 vs target -0xe0; spill order differs; 992 differing rows",
-  "by": "claude-haiku-79",
-  "created_at": 1797269746.815404,
-  "score_before": 64319,
-  "score_after": 64319,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fcbddac501c96a03f43a2d78d4a9d1fd4dc900ddbb0d59f6991c1d82baa0a715"
  },
  {
   "function": "func_80030978",
@@ -7376,5 +7359,22 @@
   "score_before": 49500,
   "score_after": 49500,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f6a3d04484b8929a75559d7b59ae1af7d8ccbc26a67a7efabd02bc5a04e6cfd7"
+ },
+ {
+  "function": "func_80064918",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Supplied m2c draft (rev 18f9f269ebe149e4c44d) does not compile: 'assignment makes pointer from integer' and 'invalid type argument of unary *' at the *(s32 *)(...) casts around lines 434-681 (func_800689E0 and osWritebackDCache use). Fix those casts first, then score. Function is 4576 bytes with a long display-list writer body (many 0xE6/0xF5/0xF3 word stores via M2C_FIELD on temp_s2 pointers). Next step: get a compiling baseline and check the frame size against the assembly before editing the body.",
+  "by": "claude-haiku-78",
+  "created_at": 1797228837.646283,
+  "score_before": 64319,
+  "score_after": 64319
+ },
+ {
+  "function": "func_80064918",
+  "text": "Tried: changing extern D_8008C524 from s32 to u8 * (compiles, but score 65039, worse than saved best 64319; the candidate's prologue now has a -0x108 frame and a different spill order). The m2c draft is structurally off: it has 1144 insns and many temp_* variables, and the 12-byte table at D_8008C524 (entry: +0 cached ptr, +4 value, +8 extra) is accessed through a pointer, not as a scalar. Remaining compile warnings: lines ~275, 315 (pointer-from-integer), and 395, 409 (always-0 comparisons on u16). The saved-best draft (18f9f269ebe1) is the better starting point. Recommended approach: rewrite by hand from the assembly in blocks (the per-primitive display list writes, the 0xFD/0xF5/0xE6/0xE7/0xF3/0xF2 fill-texture cases, and the float-to-u16 conversions), rather than patching the m2c output.\nextern s32 D_8008C524 -> extern u8 *D_8008C524 in the m2c draft\nscore 65039 vs saved best 64319; prologue frame -0x108 vs target -0xe0; spill order differs; 992 differing rows",
+  "by": "claude-haiku-79",
+  "created_at": 1797269746.815404,
+  "score_before": 64319,
+  "score_after": 64319,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fcbddac501c96a03f43a2d78d4a9d1fd4dc900ddbb0d59f6991c1d82baa0a715"
  }
 ]
