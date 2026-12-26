@@ -4986,14 +4986,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af2ae785eb24e61055d539f44d5554e10833616e606acb848bcc6994f4dd4dd0"
  },
  {
-  "function": "func_80011338",
-  "text": "Best score 19378 (revision ce50c7067c914dcfecea). Still differing: frame is 0x60 in target (sw $ra at 0x5c) vs 0x40-ish in candidate (sw $ra at 0x3c), so the candidate is missing about 0x20 of stack locals or temporaries; cvt.d.s placement; lw of D_800BAC74 at the start. try_local_repairs: variant 1 (do/while wrap) worse at 20579; variants 2 (hoist &D_800BAB18 to a pointer) and 3 (volatile D_800BAB20) equal at 19378. Next step: add more local f32/struct temporaries (sp-array sized to reach 0x60 frame) so the stack offsets line up, then retry the register order.",
-  "by": "claude-haiku-78",
-  "created_at": 1797223917.7038,
-  "score_before": 19378,
-  "score_after": 19378
- },
- {
   "function": "func_80051294",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed, not yet compiled by the releasing agent. Draft is the m2c output (revision cdf61b98b9c1fd01ef12). Two things to check first: sp28 is typed as s16 but the draft reads its fields through Rec_func_80051294_sp2C, so the local layout is inconsistent. Also the draft reads unksp29 as an uninitialised value on the arg0==1 path. Next step: fix the local layout of the sp2C block and the frame size against the target assembly before tuning registers. Leave the uninitialised-read path until the frame matches.",
   "by": "claude-haiku-79",
@@ -7376,5 +7368,13 @@
   "score_before": 19146,
   "score_after": 19126,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8326a7307cd0f3ac7f3d931ff65090e10730f94aa13e9caaa7ab27c26ed3bca7"
+ },
+ {
+  "function": "func_80011338",
+  "text": "Best score 19378 (revision ce50c7067c914dcfecea). Still differing: frame is 0x60 in target (sw $ra at 0x5c) vs 0x40-ish in candidate (sw $ra at 0x3c), so the candidate is missing about 0x20 of stack locals or temporaries; cvt.d.s placement; lw of D_800BAC74 at the start. try_local_repairs: variant 1 (do/while wrap) worse at 20579; variants 2 (hoist &D_800BAB18 to a pointer) and 3 (volatile D_800BAB20) equal at 19378. Next step: add more local f32/struct temporaries (sp-array sized to reach 0x60 frame) so the stack offsets line up, then retry the register order.",
+  "by": "claude-haiku-78",
+  "created_at": 1797223917.7038,
+  "score_before": 19378,
+  "score_after": 19378
  }
 ]
