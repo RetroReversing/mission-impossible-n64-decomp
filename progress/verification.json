@@ -130064,6 +130064,91 @@
    "vram": 2147811596,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_800456C0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
+   },
+   "symbols_sha256": "2e06a91866a4883afc7b869624d43a2d798cb053fa13ff7362157944e4e402d4",
+   "recorded_at": 1798298819.601286,
+   "attempt_id": 1267015362503,
+   "source_sha256": "81165c6f28fbaa70d195208cbdf93ebdd13ff34880fb7922bbe2293441160873",
+   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1",
+     "game_code": "NMIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+   },
+   "target_sha256": "bda2c04d2644d0f07273c2978afe64ce6887ab570bc7b3f1767638ae769756fa",
+   "relocations_sha256": "9f0cb82a9dbeac84df28ced3a2836cfd463246b865be6f2bcc4624ab14eec8e7",
+   "vram": 2147768000,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -131596,7 +131681,8 @@
   "b03f1aba079037cab2dd07f7ba68bfd3b51d402dfd715cee51088eff8c90c51f": "typedef struct { u8 pad0[0x6A]; u16 id; } Obj;\ntypedef struct { Obj *obj; u16 kind; u8 pad6[10]; } Slot;\nvoid func_80004244(Obj *, u16);\nu16 func_8000EB20(void);\nvoid func_80023670(s32);\nvoid func_80023684(f32);\nvoid func_8003C4EC(s32);\nvoid func_80055B7C(s32);\ns32 func_80055B88(void);\nvoid func_800025DC(Obj *, s32);\nvoid func_80002610(Obj *, s32);\nvoid func_8000F0F0(u16);\nvoid func_80010178(s32);\nextern u16 D_80089410;\nextern u16 D_80089412;\nextern s16 D_80089416;\nextern s16 D_80089418;\nextern u16 D_8008941A;\nextern u16 D_80093F10;\nextern u16 D_800A7640;\nextern Slot D_800A8E90[];\nextern u16 D_800A9668[];\nextern u16 D_800B9958[];\nextern u16 D_800BAF58;\nextern s32 D_800BAFE8;\n\nvoid func_80043568(Obj *arg0) {\n    s16 i;\n\n    D_80089410 = 0;\n    for (i = 0; i < D_80089412; i++) {\n        if (D_800A8E90[i].obj == arg0) {\n            D_80089410 = i;\n            break;\n        }\n    }\n    if (D_800A8E90[D_80089410].obj != NULL && D_800A8E90[D_80089410].obj->id != 0xFFFF) {\n        while (D_800B9958[D_80089418] != D_80089410) {\n            D_80089418++;\n            if (D_80089418 >= D_800BAF58) {\n                D_80089418 = 0;\n            }\n        }\n    } else {\n        while (D_800A9668[D_80089416] != D_80089410) {\n            D_80089416++;\n            if (D_80089416 >= D_800A7640) {\n                D_80089416 = 0;\n            }\n        }\n    }\n    if (D_80093F10 != D_80089410) {\n        if (D_800A8E90[D_80089410].obj != NULL && D_800A8E90[D_80089410].obj->id != 0xFFFF) {\n            func_800025DC(D_800A8E90[D_80089410].obj, 0x10);\n            func_800025DC(D_800A8E90[D_80089410].obj, 0x20);\n            func_80002610(D_800A8E90[D_80089410].obj, 0x20);\n            func_80004244(D_800A8E90[D_80089410].obj, D_800A8E90[D_80089410].obj->id);\n        } else {\n            D_80093F10 = D_8008941A = D_80089410;\n            if (D_800A8E90[D_80089410].kind == 0x19) {\n                func_80023670(0);\n                func_80023684(16000.0f);\n                if (D_800BAFE8 == 0) {\n                    D_800BAFE8 = func_80055B88();\n                }\n                func_80055B7C(0);\n                func_80010178(1);\n            } else if (D_800A8E90[D_80089410].kind == 0x26) {\n                func_80023670(0);\n                func_80023684(16000.0f);\n                if (D_800BAFE8 == 0) {\n                    D_800BAFE8 = func_80055B88();\n                }\n                func_80055B7C(0);\n                func_80010178(2);\n            } else if (func_8000EB20() & 0x40) {\n                func_8003C4EC(1);\n                func_8000F0F0(0x40);\n                func_80055B7C(D_800BAFE8);\n                D_800BAFE8 = 0;\n            }\n        }\n    }\n}\n",
   "7dba0d96e7f34e4e304b398d9aff32dfe9d2fec548224519ed3031a06e728b13": "typedef struct { u8 b[4]; } Str4;\ntypedef struct { u8 pad[0x12]; Str4 id; u8 ver; u8 p2[5]; u32 crc; } Save;\ntypedef struct { s16 id; s16 y; } Item;\nextern Str4 D_80092000;\nextern Item D_800A9870[];\nextern u64 D_8008F0E0;\nextern u64 osGetTime(void);\nextern u64 func_80083BD0(u64 n, u64 d);\nextern u32 func_80046694(void *p, s32 n);\nextern void func_8006E6C8(void);\nextern void *func_8006F010(void);\nextern s32 func_800754F0(void *a, u8 b, void *c, s32 d);\nextern void func_8006E6FC(void);\nextern void func_800458C8(s32 a);\nextern s32 func_80083610(void *, void *);\nextern s32 func_80045F34(s32 arg0);\nextern void func_8004630C(s16);\nextern void func_800463CC(s32, s32, s32);\n\n#define WAIT(us) do { u64 start = func_80083BD0(osGetTime() * 1000000ULL, D_8008F0E0); while (start + (us) > func_80083BD0(osGetTime() * 1000000ULL, D_8008F0E0)) {} } while (0)\n\nstatic inline u8 valid(Save *s) {\n    if (func_80046694(s, 0x20) == s->crc) {\n        return 1;\n    }\n    return 0;\n}\n\ns32 func_80045C2C(s32 arg0, Save *arg1) {\n    Save buf;\n    Save tmp;\n    s32 ret;\n    s32 t;\n    Save *p;\n\n    p = &buf;\n    func_8006E6C8();\n    ret = func_800754F0(func_8006F010(), arg0 * 4, p, 0x20);\n    func_8006E6FC();\n    t = 15000; WAIT(t);\n    func_800458C8(ret);\n    if (ret == 0) {\n        if (!valid(p)) {\n            if (func_80083610(&p->id, &D_80092000)) {\n                func_80045F34(arg0);\n            } else {\n                D_800A9870[0].id = 0x355;\n                D_800A9870[1].id = 0x373;\n                D_800A9870[2].id = 0x38C;\n                D_800A9870[3].id = 0x3A4;\n                D_800A9870[4].id = 0x3C0;\n                func_800463CC(5, 0, 0);\n                func_8004630C(arg0);\n            }\n            ret = 1;\n        } else if (p->ver == 0xAA) {\n            *arg1 = buf;\n        } else {\n            ret = 1;\n        }\n    } else {\n        func_8004630C(arg0);\n    }\n    return ret;\n}\n",
   "d304af0556aa8a503175dc80066e6bedef9a9bb7cae68a3c9c8c354aae688cae": "typedef struct {\n    char pad0[0x18];\n    f32 x;\n    f32 y;\n    f32 z;\n} Obj;\nvoid func_8000FD40(s16, Obj *, s16, s16, s16, s16, s16, s16, s32);\nf32 func_80066FAC(f32, f32);\nvoid func_80067500(f32, f32 *, f32 *);\nextern Obj *D_80093D58;\nextern Obj *D_80093EC8;\nextern f32 D_80093ECC;\nextern Obj *D_80093ED0;\nextern f32 D_80093ED4;\n\nvoid func_8003D4F8(u8 arg0) {\n    f32 z;\n    f32 y;\n    f32 z2;\n    f32 y2;\n\n    if (arg0 == 0) {\n        D_80093EC8->y = D_80093D58->y;\n        y = 0.0f;\n        z = 200.0f;\n        func_80067500(D_80093ECC, &z, &y);\n        if (D_80093EC8->y - y < 145.0f) {\n            y = D_80093EC8->y - 145.0f;\n            if (y > 200.0f) {\n                z = -__builtin_sqrtf(y * y - 40000.0f);\n            } else {\n                z = __builtin_sqrtf(40000.0f - y * y);\n            }\n            D_80093ECC = -(func_80066FAC(y, z) * 180.0f / 3.14159265358979323846);\n        }\n        func_8000FD40(0, D_80093EC8, 0, -y, -z, 0, 0, 0, -1);\n    } else {\n        D_80093ED0->x = D_80093D58->x;\n        D_80093ED0->y = D_80093D58->y;\n        D_80093ED0->z = D_80093D58->z;\n        y = 13.0f;\n        z = 150.0f;\n        func_80067500(D_80093ED4, &z, &y);\n        y2 = 13.0f;\n        z2 = 10.0f;\n        func_80067500(D_80093ED4, &z2, &y2);\n        func_8000FD40(0, D_80093ED0, 0, y2, z2, 0, y, z, -1);\n    }\n}\n",
-  "80251d5e8deb2c02f54d3775161130af6498ac98d0f21130ee52a8b9c09cdb8d": "typedef struct { u32 w0, w1; } Packet;\ntypedef struct { s32 m[4][4]; } FixMtx;\ntypedef struct { u8 a[8]; u8 l[16]; } Light1;\ntypedef struct { s16 vscale[4]; s16 vtrans[4]; } View;\ntypedef struct { f32 eyeX, eyeY, eyeZ; f32 atX, atY, atZ; u16 perspNorm; f32 viewF[4][4]; u32 pad5C; FixMtx proj[2]; FixMtx view[2]; u8 idx; u8 pad161[7]; } Camera;\nextern Camera D_8009C470[];\nextern Light1 D_800898F8;\nextern View D_800899D0[];\nvoid guLookAtF(f32 mf[4][4], f32, f32, f32, f32, f32, f32, f32, f32, f32);\nvoid guMtxF2L(f32 mf[4][4], FixMtx *);\nvoid guPerspective(FixMtx *, u16 *, f32, f32, f32, f32, f32);\nvoid osWritebackDCache(void *, s32);\n#define T D_8009C470[arg1]\n#define PKT(a, b) { Packet *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }\n#define PHYS(p) ((u32) (p) - 0x80000000)\n\nvoid func_8005010C(Packet **arg0, s16 arg1, u8 arg2, f32 *arg3, f32 arg4, f32 arg5, f32 arg6) {\n    Packet *gfx = *arg0;\n\n    PKT(0xB7000000, 0x20000);\n    PKT(0xBC000002, 0x80000040);\n    PKT(0x03860010, (u32) D_800898F8.l);\n    PKT(0x03880010, (u32) D_800898F8.a);\n    PKT(0xB6000000, 0x20000);\n    PKT(0x03800010, (u32) &D_800899D0[arg1]);\n    PKT(0xED000000, 0x5003C0);\n    guPerspective(&T.proj[T.idx], &T.perspNorm, arg6, (f32) D_800899D0[arg1].vscale[0] / (f32) D_800899D0[arg1].vscale[1], 50.0f, 500.0f, 1.0f);\n    PKT(0xBC00000E, T.perspNorm);\n    PKT(0x01030040, PHYS(&T.proj[T.idx]));\n    osWritebackDCache(&T.proj[T.idx], sizeof(FixMtx));\n    if (arg2) {\n        if (arg5 < 0.0f && T.eyeZ >= 0.0f) {\n            *arg3 = -*arg3;\n        }\n        if (arg5 >= 0.0f && T.eyeZ < 0.0f) {\n            *arg3 = -*arg3;\n        }\n    }\n    guLookAtF(T.viewF, T.eyeX, T.eyeY, T.eyeZ, T.atX, T.atY, T.atZ, 0.0f, *arg3, 0.0f);\n    guMtxF2L(T.viewF, &T.view[T.idx]);\n    PKT(0x01020040, PHYS(&T.view[T.idx]));\n    osWritebackDCache(&T.view[T.idx], sizeof(FixMtx));\n    T.idx ^= 1;\n    *arg0 = gfx;\n}\n"
+  "80251d5e8deb2c02f54d3775161130af6498ac98d0f21130ee52a8b9c09cdb8d": "typedef struct { u32 w0, w1; } Packet;\ntypedef struct { s32 m[4][4]; } FixMtx;\ntypedef struct { u8 a[8]; u8 l[16]; } Light1;\ntypedef struct { s16 vscale[4]; s16 vtrans[4]; } View;\ntypedef struct { f32 eyeX, eyeY, eyeZ; f32 atX, atY, atZ; u16 perspNorm; f32 viewF[4][4]; u32 pad5C; FixMtx proj[2]; FixMtx view[2]; u8 idx; u8 pad161[7]; } Camera;\nextern Camera D_8009C470[];\nextern Light1 D_800898F8;\nextern View D_800899D0[];\nvoid guLookAtF(f32 mf[4][4], f32, f32, f32, f32, f32, f32, f32, f32, f32);\nvoid guMtxF2L(f32 mf[4][4], FixMtx *);\nvoid guPerspective(FixMtx *, u16 *, f32, f32, f32, f32, f32);\nvoid osWritebackDCache(void *, s32);\n#define T D_8009C470[arg1]\n#define PKT(a, b) { Packet *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }\n#define PHYS(p) ((u32) (p) - 0x80000000)\n\nvoid func_8005010C(Packet **arg0, s16 arg1, u8 arg2, f32 *arg3, f32 arg4, f32 arg5, f32 arg6) {\n    Packet *gfx = *arg0;\n\n    PKT(0xB7000000, 0x20000);\n    PKT(0xBC000002, 0x80000040);\n    PKT(0x03860010, (u32) D_800898F8.l);\n    PKT(0x03880010, (u32) D_800898F8.a);\n    PKT(0xB6000000, 0x20000);\n    PKT(0x03800010, (u32) &D_800899D0[arg1]);\n    PKT(0xED000000, 0x5003C0);\n    guPerspective(&T.proj[T.idx], &T.perspNorm, arg6, (f32) D_800899D0[arg1].vscale[0] / (f32) D_800899D0[arg1].vscale[1], 50.0f, 500.0f, 1.0f);\n    PKT(0xBC00000E, T.perspNorm);\n    PKT(0x01030040, PHYS(&T.proj[T.idx]));\n    osWritebackDCache(&T.proj[T.idx], sizeof(FixMtx));\n    if (arg2) {\n        if (arg5 < 0.0f && T.eyeZ >= 0.0f) {\n            *arg3 = -*arg3;\n        }\n        if (arg5 >= 0.0f && T.eyeZ < 0.0f) {\n            *arg3 = -*arg3;\n        }\n    }\n    guLookAtF(T.viewF, T.eyeX, T.eyeY, T.eyeZ, T.atX, T.atY, T.atZ, 0.0f, *arg3, 0.0f);\n    guMtxF2L(T.viewF, &T.view[T.idx]);\n    PKT(0x01020040, PHYS(&T.view[T.idx]));\n    osWritebackDCache(&T.view[T.idx], sizeof(FixMtx));\n    T.idx ^= 1;\n    *arg0 = gfx;\n}\n",
+  "81165c6f28fbaa70d195208cbdf93ebdd13ff34880fb7922bbe2293441160873": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nu64 func_80083BD0(u64, u64);              /* extern */\nu64 osGetTime();                                 /* extern */\nextern u64 D_8008F0E0;\nextern s32 D_8008F0E4;\n\nvoid func_800456C0(s32 arg0) {\n    s32 temp_t0;\n    s32 temp_t0_2;\n    u32 temp_a1;\n    u32 temp_a1_2;\n    u32 temp_t1;\n    u32 temp_t1_2;\n    u64 temp_v0;\n    u64 temp_v0_2;\n\n    do {\n        u64 __wait_start = func_80083BD0(osGetTime() * 1000000ULL, D_8008F0E0);\n\n        arg0 *= 0x3E8;\n        while (__wait_start + arg0 > func_80083BD0(osGetTime() * 1000000ULL, D_8008F0E0)) {\n        }\n    } while (0);\n}\n"
  },
  "headers": {
   "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
