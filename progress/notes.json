@@ -5203,14 +5203,6 @@
   "score_after": 41478
  },
  {
-  "function": "func_800421BC",
-  "text": "Not attempted in depth. The only compile was a placeholder by mistake, which did not test the candidate. The m2c candidate (revision 85540c726c17849b0ce1) is about 300 lines with many raw M2C_FIELD and D_ offsets, and it still needs its score measured. Next step: compile the stored candidate with compile_and_diff, then fix the local struct layout and the if/else block structure around the D_80089410 and D_8008941C state machine.",
-  "by": "claude-haiku-79",
-  "created_at": 1797228736.984959,
-  "score_before": 24714,
-  "score_after": 24714
- },
- {
   "function": "func_80043914",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Claimed on automatic assignment and released without a compile. The m2c candidate (revision ee6ac41fd18ff5e266f3, 4244 bytes) is large and uses many raw M2C_FIELD offsets and a goto-heavy control flow. Next step: compile the stored candidate with compile_and_diff for a baseline score, then fix the frame layout (sp38, sp58, sp60, sp88, sp108 arrays) and the block_59/block_84/block_115 structure.",
   "by": "claude-haiku-79",
@@ -7376,5 +7368,13 @@
   "score_before": 63017,
   "score_after": 62777,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b63e081a76e39dce1425b9219cb8716f86cda15a1957a3df20132c9dabedf216"
+ },
+ {
+  "function": "func_800421BC",
+  "text": "Not attempted in depth. The only compile was a placeholder by mistake, which did not test the candidate. The m2c candidate (revision 85540c726c17849b0ce1) is about 300 lines with many raw M2C_FIELD and D_ offsets, and it still needs its score measured. Next step: compile the stored candidate with compile_and_diff, then fix the local struct layout and the if/else block structure around the D_80089410 and D_8008941C state machine.",
+  "by": "claude-haiku-79",
+  "created_at": 1797228736.984959,
+  "score_before": 24714,
+  "score_after": 24714
  }
 ]
