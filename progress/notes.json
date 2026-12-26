@@ -5113,15 +5113,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d2d2c4ad1119e22f51030af74e57e8dd4968dc06ecde469b8cd37a2816f071b6"
  },
  {
-  "function": "func_80039688",
-  "text": "No C written yet beyond the m2c draft. Local repairs (revision 42920e8d9cf150fff278) gave best 19126 (variant 2: unksp27 declared before unksp1F); the other variants were equal or worse. The mismatch is structural: the frame is 0x60 in the candidate but 0x98 in the target, and 380 of 398 rows differ. Next step: write a full structured C with a 0x98-byte frame and s0-s7/fp/ra saves (target saves s4 at 0x80, s2 at 0x78), using a struct for the 0x2C-stride slot array and explicit memcpy-like 4-byte copies for the lwl/lwr sequences (target uses lwl/lwr at offsets 0,3 and 6,9 on the slot). The /100 idiom (mult 0x51EB851F, sra 11, sign fixup) must be written explicitly as a division by 100.",
-  "by": "claude-haiku-78",
-  "created_at": 1797226147.5891562,
-  "score_before": 19146,
-  "score_after": 19126,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8326a7307cd0f3ac7f3d931ff65090e10730f94aa13e9caaa7ab27c26ed3bca7"
- },
- {
   "function": "func_80021504",
   "text": "Releasing now, reason: the m2c candidate is structurally far from the target (frame 0x88 vs 0xE0; 345 of 398 rows differ). Local repairs only reach 19722 and a single-patch sweep cannot fix control flow or the stack layout. Compiled once (best 21192 saved; variant 5 at 19722 in revision 2c03b0facca95771ca8f). Next step for the next agent: write a fresh structured body (float temporaries in target order, the return-0 paths as single exits) and check the frame size before touching registers.",
   "by": "claude-haiku-78",
@@ -7376,5 +7367,14 @@
   "score_before": 16993,
   "score_after": 13353,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:03c9164479d6fc490b100bc211f1a8395aa0340811c26ba0456b843e20717580"
+ },
+ {
+  "function": "func_80039688",
+  "text": "No C written yet beyond the m2c draft. Local repairs (revision 42920e8d9cf150fff278) gave best 19126 (variant 2: unksp27 declared before unksp1F); the other variants were equal or worse. The mismatch is structural: the frame is 0x60 in the candidate but 0x98 in the target, and 380 of 398 rows differ. Next step: write a full structured C with a 0x98-byte frame and s0-s7/fp/ra saves (target saves s4 at 0x80, s2 at 0x78), using a struct for the 0x2C-stride slot array and explicit memcpy-like 4-byte copies for the lwl/lwr sequences (target uses lwl/lwr at offsets 0,3 and 6,9 on the slot). The /100 idiom (mult 0x51EB851F, sra 11, sign fixup) must be written explicitly as a division by 100.",
+  "by": "claude-haiku-78",
+  "created_at": 1797226147.5891562,
+  "score_before": 19146,
+  "score_after": 19126,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8326a7307cd0f3ac7f3d931ff65090e10730f94aa13e9caaa7ab27c26ed3bca7"
  }
 ]
