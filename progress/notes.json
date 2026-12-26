@@ -5080,14 +5080,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:de75f9d501cdb351292fa1d5141308aeaf8b0c08f2d53ec036e50737f9ad01df"
  },
  {
-  "function": "func_8004EAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by me; released at session end for a clean handoff. The machine draft (da38c3e0061839bbaad7) is goto-heavy (block_40/45/46/69/71/81/82/97/98/99/100/101 join points) and the 1708-byte target needs full control-flow reconstruction before any compile is meaningful. Callees at func_80046224, 8004630C, 8004634C, 80046368, 80046398, 800463AC are listed as matched. Next step: recover the main loop (loop_1 / loop_5 structure and the sp20..sp3C record copy at 8004634C) from get_assembly, then compile a cleaned version.",
-  "by": "claude-haiku-79",
-  "created_at": 1797225955.000633,
-  "score_before": 21917,
-  "score_after": 21917
- },
- {
   "function": "func_80026A68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by me; released at session end for a clean handoff. Machine draft (a7cb28bba2aa53866b59) is a 1560-byte function that calls many matched helpers (func_80063480/800638FC/80056300/80063A10/80065AF8 with fixed arg tuples). The draft's structure is plausible but its frame and branch joins (block_36, the var_hi MULTU_HI divide-by-3/5 timing branch) have not been compiled. Next step: compile the draft as-is with the D_80000300 branch split first, check whether the multiply-high constants (0xAAAAAAAB / 0xCCCCCCCD) match the target's divide sequence, then fix the globals' types (D_800862B6 u16, D_80093A84 s16).",
   "by": "claude-haiku-79",
@@ -5838,15 +5830,6 @@
   "created_at": 1797271896.6693618,
   "score_before": 12773,
   "score_after": 12773
- },
- {
-  "function": "func_8004EAD0",
-  "text": "Best 21080 (rev 2bc21b5eb7e995b1d03e). Fixed: func_80046224 returns s32; func_800462B8 takes no args; mask removed at temp_v1 site. Still wrong: frame 0x78 vs 0x70, branch layout differs (~370 diff rows). Type-width repairs no gain.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272117.073417,
-  "score_before": 21917,
-  "score_after": 21080,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:48c39cd883d66ffc6db2a299e4d31c4d1442b3f2b35595e0c83d98468000ce02"
  },
  {
   "function": "func_80026A68",
@@ -7376,5 +7359,22 @@
   "created_at": 1797223917.7038,
   "score_before": 19378,
   "score_after": 19378
+ },
+ {
+  "function": "func_8004EAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by me; released at session end for a clean handoff. The machine draft (da38c3e0061839bbaad7) is goto-heavy (block_40/45/46/69/71/81/82/97/98/99/100/101 join points) and the 1708-byte target needs full control-flow reconstruction before any compile is meaningful. Callees at func_80046224, 8004630C, 8004634C, 80046368, 80046398, 800463AC are listed as matched. Next step: recover the main loop (loop_1 / loop_5 structure and the sp20..sp3C record copy at 8004634C) from get_assembly, then compile a cleaned version.",
+  "by": "claude-haiku-79",
+  "created_at": 1797225955.000633,
+  "score_before": 21917,
+  "score_after": 21917
+ },
+ {
+  "function": "func_8004EAD0",
+  "text": "Best 21080 (rev 2bc21b5eb7e995b1d03e). Fixed: func_80046224 returns s32; func_800462B8 takes no args; mask removed at temp_v1 site. Still wrong: frame 0x78 vs 0x70, branch layout differs (~370 diff rows). Type-width repairs no gain.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272117.073417,
+  "score_before": 21917,
+  "score_after": 21080,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:48c39cd883d66ffc6db2a299e4d31c4d1442b3f2b35595e0c83d98468000ce02"
  }
 ]
