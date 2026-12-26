@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern u8 D_800A1F39;
 extern u8 D_800A1F3A;
 
@@ -12,3 +12,4 @@ loop:
         goto loop;
     }
 }
+

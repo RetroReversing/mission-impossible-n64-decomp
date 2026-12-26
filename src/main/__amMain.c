@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 type; } GenMsg_;
 typedef struct { s16 type; void *info; } DoneMsg_;
 typedef union { GenMsg_ gen; DoneMsg_ done; } AudioMsg_;
@@ -39,3 +39,4 @@ void __amMain(void *arg) {
     }
     alClose(&D_800A9288.g);
 }
+

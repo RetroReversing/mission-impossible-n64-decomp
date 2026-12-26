@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { struct { u32 w0; u32 w1; } words; } PGfx;
 typedef struct { u8 p0[0x12]; u8 type; } PObj;
 typedef struct { PObj *obj; f32 z; u16 kind; } PEnt;
@@ -40,3 +40,4 @@ void func_80062E84(PGfx **arg0) {
         }
     }
 }
+

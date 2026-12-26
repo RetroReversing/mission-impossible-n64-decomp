@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alRaw16Pull in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D104 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80018C44 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -8076,3 +8076,4 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
     }
     return cmd;
 }
+

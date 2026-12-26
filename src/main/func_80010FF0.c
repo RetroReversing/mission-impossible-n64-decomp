@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s32 p0; s32 p4; } Obj;
 extern u16 D_800BAB08;
 extern f32 D_800BAB30;
@@ -28,3 +28,4 @@ void func_80010FF0(Obj *arg0, f32 arg1, f32 arg2, f32 arg3) {
  D_800BAB60 = 55.0f;
  D_800BAB4C = arg3 * 10.0f / 15.0f;
 }
+

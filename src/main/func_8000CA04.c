@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern u8 D_80086236;
 extern f32 D_800939C4;
 void func_8000EC48(f32 *, f32 *, f32 *);
@@ -46,3 +46,4 @@ void func_8000CA04(PosObj *arg0, u8 *arg1, u8 *arg2) {
         }
     }
 }
+

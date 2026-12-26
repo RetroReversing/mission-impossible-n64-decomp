@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { s16 x, y, z; } SVec;
 typedef struct { u8 pad0[0x18]; Vec3 pos; } Body;
@@ -43,3 +43,4 @@ void func_80054268(Obj *o, Vec3 *pos) {
     o->rem.y = v.y - d.y;
     o->rem.z = v.z - d.z;
 }
+

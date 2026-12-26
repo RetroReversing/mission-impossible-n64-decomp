@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_800912B0 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009410C in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80053FC8 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ extern M2C_UNK D_800A9658;
 void func_8005B4E0(void) {
     func_80056F1C(&D_800A9658);
 }
+

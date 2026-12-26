@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z, w; } Quat;
 float func_80073A40(float);
 float func_80074BF0(float);
@@ -76,3 +76,4 @@ void func_80005804(s32 arg0, u16 arg1, Quat *arg2) {
     quatRotY(arg2, rot[1]);
     quatRotZ(arg2, rot[2]);
 }
+

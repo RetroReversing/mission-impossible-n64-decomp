@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8004D4BC in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008DE34 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800550AC in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -53,3 +53,4 @@ void voiceVolumeRampStep(void *arg0)
     }
     while (((*((u32 *) (((char *) arg0) + 0x8C)))) < ((u32) (*((u32 *) (((char *) arg0) + 8)))));
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 *base; u8 *cur; s32 len; s32 count; } Heap;
 typedef struct Player_s { struct Player_s *next; void *clientData; void *handler; s32 callTime; s32 samplesLeft; } Player;
 typedef struct { s16 priority; s16 fxBus; u8 unityPitch; } VoiceConfig;
@@ -94,3 +94,4 @@ alSynAllocVoice(D_800A94B8, &D_800A315C[i], &vc);
 }
     return D_800A3148.cur - D_800A3148.base;
 }
+

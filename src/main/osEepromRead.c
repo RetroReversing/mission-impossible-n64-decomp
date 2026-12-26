@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to osEepromRead in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEepromRead in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047590 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
@@ -60,3 +60,4 @@ u32 osEepromRead(s32 arg0, u8 arg1, u8 *arg2) {
     func_8007EAC0();
     return res;
 }
+

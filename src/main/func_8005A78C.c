@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 func_80056EEC(void *, s32);
 int func_80056F14(char *);
 s32 func_80062614(void *);
@@ -15,3 +15,4 @@ s32 func_8005A78C(s32 arg0, s32 arg1) {
     }
     return (var_s0 == func_80056F14(temp_s1)) ? 0 : var_s0 + 1;
 }
+

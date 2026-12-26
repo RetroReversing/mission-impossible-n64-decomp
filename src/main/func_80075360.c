@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef s32 OSMesg_;
 typedef struct OSMesgQueue_s OSMesgQueue_;
 typedef struct OSTimer_s OSTimer_;
@@ -31,3 +31,4 @@ s32 func_80075360(OSMesgQueue_ *mq, u8 address, u8 *buffer, s32 length) {
     }
     return ret;
 }
+

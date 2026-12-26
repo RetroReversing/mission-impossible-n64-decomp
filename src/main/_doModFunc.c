@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to _doModFunc in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F4DC in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001B0CC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -94,3 +94,4 @@ f32 _doModFunc(void *arg0, s32 arg1)
   var_fv1 = ((f64) var_ft0) - D_800934A8;
   return (*((f32 *) (((char *) arg0) + 0x1C))) * ((f32) var_fv1);
 }
+

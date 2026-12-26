@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80057074 in Milos_Astro_Lanes (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007160C in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007C8A4 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ void func_8006F568(s32 arg0, s16 arg1) {
         D_800A3176 = arg1;
     }
 }
+

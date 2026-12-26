@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 func_8003D330(void);
 void func_8000F0F0(s32);
 void func_8000F598(s32, s16, s32, s32);
@@ -38,3 +38,4 @@ void func_80013AD8(void) {
     }
     D_800BAB7C.cur = -1;
 }
+

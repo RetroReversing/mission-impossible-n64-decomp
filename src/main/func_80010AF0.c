@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { s32 unk0; s32 unk4; } Act;
 typedef struct { u8 p0[0x14]; s16 *paths[1]; } PathSet;
@@ -38,3 +38,4 @@ void func_80010AF0(Act *arg0, s16 arg1) {
         D_800BABB0.x = x1; D_800BABB0.y = y1; D_800BABB0.z = z1;
     }
 }
+

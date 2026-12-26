@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alSndpDelete in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80054F7C in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80054F7C in Supercross (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ extern s32 D_8009C760;
 void func_80054F7C(s32 arg0) {
     func_8000EA2C(D_8009C760, arg0);
 }
+

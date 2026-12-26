@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void func_800025CC(void *, s32); /* matched callee */
 f32 func_80067D04(f32); /* matched callee */
@@ -54,3 +54,5 @@ void func_8002626C(void *arg0, void *arg1) {
     (((Rec_func_8002626C_arg0 *) arg0)->m30) = 0x2710;
     D_800A8E88 = 0;
 }
+
+

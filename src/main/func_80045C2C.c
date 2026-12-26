@@ -1,0 +1,68 @@
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
+typedef struct { u8 b[4]; } Str4;
+typedef struct { u8 pad[0x12]; Str4 id; u8 ver; u8 p2[5]; u32 crc; } Save;
+typedef struct { s16 id; s16 y; } Item;
+extern Str4 D_80092000;
+extern Item D_800A9870[];
+extern u64 D_8008F0E0;
+extern u64 osGetTime(void);
+extern u64 func_80083BD0(u64 n, u64 d);
+extern u32 func_80046694(void *p, s32 n);
+extern void func_8006E6C8(void);
+extern void *func_8006F010(void);
+extern s32 func_800754F0(void *a, u8 b, void *c, s32 d);
+extern void func_8006E6FC(void);
+extern void func_800458C8(s32 a);
+extern s32 func_80083610(void *, void *);
+extern s32 func_80045F34(s32 arg0);
+extern void func_8004630C(s16);
+extern void func_800463CC(s32, s32, s32);
+
+#define WAIT(us) do { u64 start = func_80083BD0(osGetTime() * 1000000ULL, D_8008F0E0); while (start + (us) > func_80083BD0(osGetTime() * 1000000ULL, D_8008F0E0)) {} } while (0)
+
+static inline u8 valid(Save *s) {
+    if (func_80046694(s, 0x20) == s->crc) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_80045C2C(s32 arg0, Save *arg1) {
+    Save buf;
+    Save tmp;
+    s32 ret;
+    s32 t;
+    Save *p;
+
+    p = &buf;
+    func_8006E6C8();
+    ret = func_800754F0(func_8006F010(), arg0 * 4, p, 0x20);
+    func_8006E6FC();
+    t = 15000; WAIT(t);
+    func_800458C8(ret);
+    if (ret == 0) {
+        if (!valid(p)) {
+            if (func_80083610(&p->id, &D_80092000)) {
+                func_80045F34(arg0);
+            } else {
+                D_800A9870[0].id = 0x355;
+                D_800A9870[1].id = 0x373;
+                D_800A9870[2].id = 0x38C;
+                D_800A9870[3].id = 0x3A4;
+                D_800A9870[4].id = 0x3C0;
+                func_800463CC(5, 0, 0);
+                func_8004630C(arg0);
+            }
+            ret = 1;
+        } else if (p->ver == 0xAA) {
+            *arg1 = buf;
+        } else {
+            ret = 1;
+        }
+    } else {
+        func_8004630C(arg0);
+    }
+    return ret;
+}
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8000C090 in MISSION IMPOSSIBLE (matched), with its names changed by decompdecomp */
 extern s32 D_800861B0;
 extern s32 D_800861B4;

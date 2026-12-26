@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s32 m0; s32 m4; s32 m8; } Rec;
 s32 *func_800689E0(void *, u32);
 s32 func_8006C364(void);
@@ -18,3 +18,4 @@ u16 func_800635E0(s16 arg0) {
  if (((u16 *)r->m0)[1] & 1) return *(u16 *)r->m0;
  return 0;
 }
+

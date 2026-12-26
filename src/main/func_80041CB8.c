@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u16 id; s16 val; u8 pad[12]; } Slot_800A8E94;
 extern u16 D_80089412;
 extern u16 D_8008941A;
@@ -24,3 +24,4 @@ void func_80041CB8(u16 arg0, s32 arg1) {
         }
     }
 }
+

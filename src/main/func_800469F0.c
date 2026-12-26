@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_801A1B10 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80250DA0_code_8024CC34 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80022864 in STARCRAFT 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ void func_800469F0(void) {
     func_80028CEC();
     func_80053364();
 }
+

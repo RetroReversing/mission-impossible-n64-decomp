@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern s32 D_80093EF4;
 
 void func_8003C4EC(s32 arg0) {
@@ -13,3 +13,4 @@ void func_8003C4EC(s32 arg0) {
     }
     D_80093EF4 = var_v0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } V3;
 typedef struct { u8 pad0[0x18]; V3 pos; V3 dest; u16 frames; u8 pad32[2]; V3 step; u8 pad40[0xC]; u32 time; u8 pad50[0x20]; s32 elapsed; } Obj;
 u8 func_800025F0(void *, s32);
@@ -48,3 +48,4 @@ void func_800004F0(Obj *arg0) {
     }
     func_80003A48(arg0, &pos);
 }
+

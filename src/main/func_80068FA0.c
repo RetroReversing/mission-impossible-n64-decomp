@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 func_80068638(s32, s32, s32);
 s32 func_8006B5FC(s32, s32, u32, s32, u32);
 s32 func_8006B790(u32);
@@ -80,3 +80,4 @@ s32 func_80068FA0(PakTable *arg0, s32 arg1, s32 arg2) {
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { char pad[0x12]; u8 type; } DObj;
 typedef struct { DObj *obj; f32 dist; s32 unk8; } DEnt;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -20,3 +20,4 @@ void func_80063134(Gfx **arg0) {
         for (i = 0; i < D_8009DCA0; i++, e++) { switch (e->obj->type) { case 0: func_8000189C(arg0, e->obj); break; case 1: func_80001DD0(arg0, e->obj); break; case 2: func_80001F70(arg0, e->obj); break; } }
     }
 }
+

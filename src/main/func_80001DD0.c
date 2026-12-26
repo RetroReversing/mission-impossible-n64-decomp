@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s32 m[16]; } MtxL;
 typedef struct { u32 dl; s32 unk4; u32 count; u32 *frames; } Model;
@@ -39,3 +39,4 @@ void func_80001DD0(Cmd **arg0, Obj *arg1) {
         *arg0 = g;
     }
 }
+

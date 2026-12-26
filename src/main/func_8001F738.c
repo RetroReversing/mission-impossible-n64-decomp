@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 func_80003620(void);
 s16 func_8000362C(void);
 s32 func_8003C348(s32);
@@ -41,3 +41,4 @@ s16 func_8001F738(Actor *arg0) {
     }
     return n;
 }
+

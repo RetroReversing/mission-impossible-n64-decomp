@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to handleAudioUnderrun in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CD18 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to handleAudioUnderrun in ITF 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -15,3 +15,4 @@ void handleAudioUnderrun(void) {
         D_8008E7F4 = 0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alAdpcmPull in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CCC0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAdpcmPull in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
@@ -8136,3 +8136,4 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
 
     return ptr;
 }
+

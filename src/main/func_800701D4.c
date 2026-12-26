@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 b[7]; } Ent;
 typedef struct { u8 pad[0x10]; Ent *envs; } EnvBank;
 typedef struct { u8 pad[0x28]; f32 *detune; void **waves; } WaveBank;
@@ -207,3 +207,4 @@ loop:
         func_80073600(D_800A94B8, &D_800A315C[i]);
     }
 }
+

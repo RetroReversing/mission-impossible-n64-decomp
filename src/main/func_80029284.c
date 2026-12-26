@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } V3;
 typedef struct { V3 a; V3 b; } Box;
 struct Obj;
@@ -42,3 +42,4 @@ void func_80029284(Obj *arg0) {
     func_80028934(s);
     func_80029670(id);
 }
+

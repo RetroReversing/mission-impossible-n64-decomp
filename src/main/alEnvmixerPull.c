@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alEnvmixerPull in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009CCA0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80010360 in CAL SPEED (matched), with its names changed by decompdecomp */
@@ -86,3 +86,4 @@ done=env->ctrl;count-=delta;right+=delta*2;env->ctrl=done->next;if(!env->ctrl)en
 }
 cmd=_pullSubFrame(env,&left,&right,count,time,cmd);if(env->delta>env->segEnd)env->delta=env->segEnd;return cmd;
 }
+

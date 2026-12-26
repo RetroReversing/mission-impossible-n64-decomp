@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Acmd_;
 typedef struct { u32 type, flags; u64 *ucode_boot; u32 ucode_boot_size; u64 *ucode; u32 ucode_size; u64 *ucode_data; u32 ucode_data_size; u64 *dram_stack; u32 dram_stack_size; u64 *output_buff; u64 *output_buff_size; u64 *data_ptr; u32 data_size; u64 *yield_data_ptr; u32 yield_data_size; } Task_;
 typedef struct ScTask_s { struct ScTask_s *next; u32 state; u32 flags; void *framebuffer; Task_ list; void *msgQ; void *msg; } ScTask_;
@@ -65,3 +65,4 @@ s32 func_800726E4(AudioInfo_ *info, AudioInfo_ *last) {
     D_8008E7E8 ^= 1;
     return 1;
 }
+

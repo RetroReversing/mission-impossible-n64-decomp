@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 a; s16 x; s16 y; s16 z; s16 p[3]; } Pt;
 typedef struct { s32 u0; s32 unk4; u8 p[10]; u8 unk12; u8 p2[5]; f32 x; f32 y; f32 z; } Ob;
 Pt *func_80046710(void *, u16);
@@ -17,3 +17,4 @@ void func_8005C8C8(void *arg0, s32 arg1) {
     p = func_80046710(D_800A98CC, func_800629E0(arg1, 3));
 if (o->unk12 == 1 || o->unk12 == 2 || o->unk12 == 0) { if (o->unk4 != 0) { v[0] = p->x; v[1] = o->y; v[2] = p->z; func_80003A48(o, v); } } else { o->x = p->x; o->z = p->z; }
 }
+

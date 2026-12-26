@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } Vecf;
 typedef struct { s16 x; s16 y; s16 z; } Vecs;
 typedef struct { u8 pad0[0x18]; Vecf pos; u8 pad24[0x20]; f32 angle; } Obj;
@@ -41,3 +41,4 @@ void func_80044D98(Entry *arg0, Box *arg1) {
     arg1->y0 -= arg1->cy;
     arg1->y1 += arg1->h;
 }
+

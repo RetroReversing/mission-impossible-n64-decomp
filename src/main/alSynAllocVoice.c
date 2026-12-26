@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alSynAllocVoice in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BBC0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001B400 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -8205,3 +8205,4 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
     return (pvoice != 0);
 }
+

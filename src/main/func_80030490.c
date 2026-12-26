@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { u8 r, g, b; } Trio;
 typedef struct {
@@ -66,3 +66,4 @@ Rec *func_80030490(s16 arg0, s16 arg1, SV3 *arg2, Trio *arg3, s16 arg4, f32 arg5
     }
     return p;
 }
+

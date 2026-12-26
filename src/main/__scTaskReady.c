@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to __scTaskReady in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scTaskReady in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800282F4 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -69,3 +69,4 @@ s32 __scTaskReady(s32 arg0) {
     }
     return 0;
 }
+

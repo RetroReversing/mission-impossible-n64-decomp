@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 *func_800689E0(void *, u32);
 u8 **func_8006B790(s32);
 extern void *D_80093AB0;
@@ -40,3 +40,4 @@ u8 **func_800286D4(u8 *arg0, s16 *arg1) {
     *arg1 = count;
     return arr;
 }
+

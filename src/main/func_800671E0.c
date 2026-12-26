@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s16 coss(s32);
 extern f64 D_80092B70[6];
 f32 func_800671E0(f32 arg0) {

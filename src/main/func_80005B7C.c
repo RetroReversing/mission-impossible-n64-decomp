@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } V3f;
 typedef struct { s16 x; s16 y; s16 z; } Key;
 typedef struct { u16 a; u16 count; Key *keys; u8 pad[4]; } AnimInfo;
@@ -35,3 +35,4 @@ while (i != p->frame) { x -= info->keys[i].x; z -= info->keys[i].z; i--; if (i <
     }
     out->y = info->keys[p->frame].y;
 }
+

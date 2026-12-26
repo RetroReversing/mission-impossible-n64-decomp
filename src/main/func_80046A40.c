@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 func_8006C840(void);
 void func_8006C9A0(s32, s32, s32);
 void func_8006C9BC(s32);
@@ -27,3 +27,4 @@ void func_80046A40(s32 arg0, s32 arg1) {
     sprintf(sp18, "A=%d S=%d - %02d f/s - %04d", temp_s2, temp_s1, temp_s0, temp_v0);
     func_8006DB84(arg0, 0x20, 0x10, sp18, 0);
 }
+

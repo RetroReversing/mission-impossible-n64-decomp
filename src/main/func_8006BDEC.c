@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern void *D_8008E6B0;
 
 s32 func_8006BDEC(void) {
@@ -21,3 +21,4 @@ s32 func_8006BDEC(void) {
     } while (p != NULL);
     return sum;
 }
+

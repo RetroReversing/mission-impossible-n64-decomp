@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 f32 func_80067D04(f32);
 f32 func_80066FAC(f32, f32);
 f32 sqrtf(f32);
@@ -61,3 +61,4 @@ s32 func_800258E4(f32 *a, f32 *b, u8 flag) {
     }
     return 0;
 }
+

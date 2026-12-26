@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u16 a; u8 flags; u8 pad[0x11]; } Sub;
 typedef struct { u16 a; u8 flags; u8 pad[0xD]; Sub *subs; } Ent;
 typedef struct { u8 pad[4]; u8 a[3]; u8 b[3]; } Save;
@@ -47,3 +47,4 @@ u8 func_8004F908(void) {
     }
     return changed;
 }
+

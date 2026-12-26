@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 typedef struct { void *p0; void *p4; u16 p8; u16 pA; } Ent;
 extern Ent D_80093900[];
@@ -29,3 +29,4 @@ void func_8000D2B0(void *arg0, u16 arg1) {
     }
     *(u16 *)((s8 *)arg0 + 0x7A) = arg1;
 }
+

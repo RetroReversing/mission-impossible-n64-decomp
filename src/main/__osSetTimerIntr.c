@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8007E338 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80084F78 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001D338 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -82,3 +82,4 @@ void __osSetTimerIntr(OSTime tim)
     __osSetCompare(newCompare);
     __osRestoreInt(savedMask);
 }
+

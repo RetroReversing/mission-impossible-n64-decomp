@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,3 +32,4 @@ s32 func_80057D3C(void *arg0, M2C_UNK arg1) {
     temp_s0 = func_80062718(func_8005A820(temp_s0_2, func_800629E0(arg1, 2)));
     return func_800026EC(temp_s0, func_800629E0(arg1, 3)) & 0xFF;
 }
+

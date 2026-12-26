@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u16 id; u8 b2; u8 b3; u32 time; void *ptr; s32 fC; } Ent;
 typedef struct { u16 n; u32 t; Ent *e; } Tab;
 s32 func_8006C364(void);
@@ -28,3 +28,4 @@ s32 func_8000E498(Tab *t, u16 id) {
     if (best != 0xFFFF) t->e[best].time = func_8006C364();
     return best;
 }
+

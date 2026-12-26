@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80042264 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80099D68_code_8006A944 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A6E84 in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */

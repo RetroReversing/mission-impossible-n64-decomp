@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } VecF;
 typedef struct { u8 pad0[0x18]; s16 x, y, z; } Place;
 typedef struct { s32 id; Place *place; u8 pad8[0xA]; u8 kind; u8 pad13[5]; f32 x, y, z; u8 pad24[0x20]; f32 angle; } Actor;
@@ -63,3 +63,4 @@ s32 func_80058260(void *arg0, s32 arg1) {
     }
     return 0;
 }
+

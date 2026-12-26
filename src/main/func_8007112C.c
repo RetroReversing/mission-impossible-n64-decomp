@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8007E900 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800931DC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C7EC in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -105,3 +105,4 @@ void osWritebackDCacheAll(void);
     }
     osWritebackDCacheAll();
 }
+

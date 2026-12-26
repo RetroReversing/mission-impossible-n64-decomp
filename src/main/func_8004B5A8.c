@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 #define SET_ALPHA(a) do { func_8006C9BC(a); } while (0)
 typedef struct { u16 id; u8 flags; u8 pad[0x11]; } Ent;
 s32 func_8002882C(s32);
@@ -48,3 +48,4 @@ void func_8004B5A8(s32 arg0, Ent *arg1, u8 arg2, s16 arg3) {
         }
     }
 }
+

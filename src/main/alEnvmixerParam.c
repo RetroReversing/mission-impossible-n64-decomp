@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alEnvmixerParam in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008DDE0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80019980 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -123,3 +123,4 @@ s32 alEnvmixerParam(char *arg0, s32 arg1, s32 *arg2)
     }
     return 0;
 }
+

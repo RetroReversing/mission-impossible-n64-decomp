@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to _getVol in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E50C in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001A0AC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -81,3 +81,4 @@ loop_3:
     }
     return arg0 * var_ft0;
 }
+

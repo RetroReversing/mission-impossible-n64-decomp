@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 (*fn)(s32); u16 text; } Entry;
 typedef struct { s16 id; s16 pad[2]; } Item;
 extern Entry D_8008A078[];
@@ -109,3 +109,4 @@ s32 func_8004E738(void) {
         func_8004C3FC(D_8008A078, idx, confirm, choice, text);
     }
 }
+

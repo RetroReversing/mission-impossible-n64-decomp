@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to osEPiRawStartDma in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80021AC0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEPiRawStartDma in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
@@ -68,3 +68,4 @@ if(old!=s0){
 switch(s1){case 0:tail=(volatile u32*)0xa460000c;break;case 1:tail=(volatile u32*)0xa4600008;break;default:return -1;}
 *tail=s3-1;return 0; }
 }
+

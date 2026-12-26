@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_8006F568(s32, u16);
 extern u8 D_800939C1;
 extern u8 D_800939C2;
@@ -30,3 +30,4 @@ void func_8000DEE0(s8 arg0) {
         set_pair(D_800939C1, D_800939C2);
     }
 }
+

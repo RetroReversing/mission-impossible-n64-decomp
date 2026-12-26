@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to _pullSubFrame in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _pullSubFrame in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009D2C0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
@@ -117,3 +117,4 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
     e->delta += outCount;
     return ptr;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 a, b, c; } Tri;
 typedef struct { u16 id; u8 flags; u8 pad[5]; } Item;
 extern Tri D_80089CA4[];
@@ -48,3 +48,4 @@ void func_8004B334(u16 arg0) {
     }
     func_8006C0D8(gfx);
 }
+

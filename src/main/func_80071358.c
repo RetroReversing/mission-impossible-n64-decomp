@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800AECE4 in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */
 /* identical to func_80067594 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in voice_reset in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -97,3 +97,4 @@ void func_80071358(u8 *voice)
  p->f74 = D_800A3180;
  p->fC1 = save;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { u8 pad0[0x18]; SV3 pts[14]; u16 id; } Anim;
@@ -62,3 +62,4 @@ s32 func_8001DBA0(Actor *arg0, Actor *arg1, V3 *arg2, s16 arg3) {
     }
     return 0;
 }
+

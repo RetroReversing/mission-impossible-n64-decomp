@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80022180 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005DFB0 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80013800 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -189,3 +189,4 @@ s32 __osLeoInterrupt(void) {
     __osLeoAbnormalResume();
     return 1;
 }
+

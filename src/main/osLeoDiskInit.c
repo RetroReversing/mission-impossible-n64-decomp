@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80022080 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -54,3 +54,4 @@ void *osLeoDiskInit(void) {
     __osRestoreInt(v);
     return p - 4;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 id; u16 w; u16 h; u16 s; s32 x[2]; u8 z; } Scr;
 extern Scr D_8008E6D0;
 extern s32 D_800A1F20[];
@@ -28,3 +28,4 @@ void func_8006C494(void **arg0) {
     }
     *arg0 = gfx;
 }
+

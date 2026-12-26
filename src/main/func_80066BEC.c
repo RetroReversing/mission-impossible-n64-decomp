@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 *func_800689E0(void *, u32);
 s32 *func_80068CF0(void *, u32);
 void osWritebackDCache(s32 *, s32);

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_800166C4(void);
 extern f32 D_800BABA4, D_800BABA8, D_800BABAC, D_800BAB24, D_800BAB28, D_800BAB2C, D_800BAB60;
 extern u16 D_800BAB5C;
@@ -32,3 +32,4 @@ void func_80010178(s16 arg0) {
     (*(R68 *)&D_800BAB60).m0 = ((*(R68 *)&D_800BAB60).m0 - (D_800BAC50[D_800BAB96].w - ((s32) (*(R68 *)&D_800BAB60).m0 << 16))) / 2.0f;
     func_800166C4();
 }
+

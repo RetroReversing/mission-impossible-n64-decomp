@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_8000EA2C(u8 *arg0, s32 arg1) {
     s32 var_t0;
     s32 lit_1;
@@ -25,3 +25,4 @@ void func_8000EA2C(u8 *arg0, s32 arg1) {
         } while ((u16)var_t0 < *(u16 *)arg0);
     }
 }
+

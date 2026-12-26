@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8001C770 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scAppendList in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80051850 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
@@ -62,3 +62,4 @@ void __scAppendList(void *arg0, M2C_UNK *arg1) {
     M2C_FIELD(arg1, M2C_UNK **, 0) = NULL;
     M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 8) & 3);
 }
+

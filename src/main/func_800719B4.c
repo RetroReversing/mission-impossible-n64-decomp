@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80059930 in NITRO64 (matched), with its names changed by decompdecomp */
 /* identical to func_80072BF0 in Wipeout 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008B970 in Virtual Pool 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -61,3 +61,4 @@ u8 *func_800719B4(S_func_80087AB8_arg0 *grp, u8 *cur)
   }
   return cur;
 }
+

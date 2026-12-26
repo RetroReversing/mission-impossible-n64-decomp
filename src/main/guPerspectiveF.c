@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to guPerspectiveF in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007BED0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guPerspectiveF in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -64,3 +64,4 @@ void guPerspectiveF(float mf[4][4], u16 *perspNorm, float fovy, float aspect, fl
 	    }
 	}
 }
+

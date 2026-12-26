@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink_;
 typedef struct { ALLink_ node; u32 startAddr; u32 lastFrame; s8 *ptr; } AMDMABuffer_;
 typedef struct { u8 initialized; AMDMABuffer_ *firstUsed; AMDMABuffer_ *firstFree; } AMDMAState_;
@@ -86,3 +86,4 @@ void func_80072180(void *sched, SynConfig_ *c, s32 pri, AMConfig_ *amc, s32 numB
     osStartThread(D_800A9280.thread);
     D_8008E7EC = 1;
 }
+

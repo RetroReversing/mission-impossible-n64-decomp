@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 off; s32 len; } Ent;
 typedef struct { u8 a; u8 b; u8 n; u8 d; s32 e; u32 data; Ent *ents; } Hdr;
 extern Hdr *D_800A2774;
@@ -18,3 +18,4 @@ void func_8006E35C(Hdr *h) {
         }
     }
 }
+

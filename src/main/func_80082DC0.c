@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_800863F0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to memset in MGAH VOL1 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095910 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -83,3 +83,4 @@ s32 func_80082DC0(s32 dst, s32 c, u32 n)
     }
     return dst;
 }
+

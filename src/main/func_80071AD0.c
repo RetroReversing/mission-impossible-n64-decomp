@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008A62C in Tigger's Honey Hunt (matched), with its names changed by decompdecomp */
 /* identical to func_80068280 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006FFFC in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ typedef struct {
     (*(f32 *)((char *)effect + 0xD4)) = 6.2831852 / (f32)(*(u8 *)((char *)effect + 0xCD));
     return cursor + 1;
 }
+

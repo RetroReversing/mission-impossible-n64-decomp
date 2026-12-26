@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alSynNew in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BE50 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80017980 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -4376,3 +4376,4 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
 
     drvr->heap = hp;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 f32 func_80067D04(f32);
 f32 func_80066FAC(f32, f32);
 f32 sqrtf(f32);
@@ -97,3 +97,4 @@ s32 func_80025BD4(s16 *kind, f32 *a, f32 *b, f32 *out, Box **box, u8 flag) {
     }
     return hit;
 }
+

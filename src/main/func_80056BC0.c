@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern void *D_800B9954;
 extern char D_800B99B0[];
 extern char D_800B99BA[];
@@ -29,3 +29,4 @@ void func_80056BC0(void) {
     } while ((u16)i < 0x3C);
     D_800B9954 = D_800B99B0;
 }
+

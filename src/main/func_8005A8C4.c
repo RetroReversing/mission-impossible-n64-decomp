@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s32 count; void **items; } List;
 typedef struct {
     s32 base;
@@ -154,3 +154,4 @@ s32 func_8005A8C4(Engine *e, u32 mode, s32 (*test)(u16, u16)) {
     }
     return n;
 }
+

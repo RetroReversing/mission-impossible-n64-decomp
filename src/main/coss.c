@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to coss in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to coss in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to coss in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
@@ -14,3 +14,4 @@ s16 sins(s32);                             /* extern */
 s16 coss(s32 arg0) {
     return sins((arg0 + 0x4000) & 0xFFFF);
 }
+

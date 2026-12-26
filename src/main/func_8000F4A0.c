@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_800166C4(void);
 extern f32 D_800BABA4, D_800BABA8, D_800BABAC, D_800BAB24, D_800BAB28, D_800BAB2C;
 extern u16 D_800BAB5C;
@@ -24,3 +24,4 @@ D_800BAC68 = arg1;
 D_800BAC6A = 1;
     func_800166C4();
 }
+

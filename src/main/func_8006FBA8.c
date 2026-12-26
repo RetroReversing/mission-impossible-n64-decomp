@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x40];
     s32 i40;
@@ -39,3 +39,4 @@ s32 func_8006FBA8(s32 soundId, s32 volume) {
     }
     return count;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8008B730 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80065014 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002CF94 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ void *func_80071A98(void *arg0, const u8 *arg1) {
     M2C_FIELD(arg0, s16 *, 0xAC) = (s16) *arg1;
     return arg1 + 1;
 }
+

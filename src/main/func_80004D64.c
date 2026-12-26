@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern s32 D_80000300;
 
 typedef struct {
@@ -49,3 +49,4 @@ void func_80004D64(void *arg0, void *arg1, s16 arg2) {
         a->m14 = (u16)(a->m14 | 0x1008);
     }
 }
+

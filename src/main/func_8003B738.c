@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_8000E100(void);
 u16 func_8000E2E0(void);
 s32 func_80027828(s32);
@@ -103,3 +103,4 @@ var_s0 = var_s2;
         func_80048C1C(1);
     }
 }
+

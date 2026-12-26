@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef unsigned char uch;
 typedef unsigned short ush;
 typedef unsigned long ulg;
@@ -64,3 +64,4 @@ s32 func_8006A118(void) {
     D_8009EB0C = k;
     return 0;
 }
+

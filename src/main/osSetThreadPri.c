@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to osSetThreadPri in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007DD50 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80084A90 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -90,3 +90,4 @@ void osSetThreadPri(void *t, s32 pri)
     }
     __osRestoreInt(saved_mask);
 }
+

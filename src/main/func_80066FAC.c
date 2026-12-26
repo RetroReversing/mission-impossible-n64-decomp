@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern u16 D_8008C530[];
 
 static inline f32 arccos(f32 a) {
@@ -26,3 +26,4 @@ f32 func_80066FAC(f32 arg0, f32 arg1) {
     }
     return v;
 }
+

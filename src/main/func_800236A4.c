@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { s16 x, y, z; } S3;
 typedef struct { s16 x, y; } S2;
@@ -222,3 +222,4 @@ Obj *func_800236A4(Obj *o, s32 spread) {
     }
     return found;
 }
+

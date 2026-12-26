@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to __osDequeueThread in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDequeueThread in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -45,3 +45,4 @@
 /* adapted from similar verified C in __osDequeueThread in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Remove thread from its queue. */
 void __osDequeueThread(void **queue, void *thread) { void *cur = *queue; while (cur) { if (cur == thread) { *queue = *(void **)cur; return; } queue = cur; cur = *(void **)cur; } }
+

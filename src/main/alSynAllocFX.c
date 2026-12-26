@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alSynAllocFX in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008FA70 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001BB80 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -65,3 +65,4 @@ s32 alSynAllocFX(u8 *synth, s16 index, s32 arg2, s32 arg3) {
     func_8007CBF0(*(s32 *)(synth + 0x30), 2, *(s32 *)(synth + 0x34) + rec_off + 0x20);
     return *(s32 *)(synth + 0x34) + rec_off + 0x20;
 }
+

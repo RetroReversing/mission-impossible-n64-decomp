@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct Obj_ { char pad0[4]; struct Obj_ *m4; char pad8[0xA]; u8 m12; char pad13; u16 m14; char pad16[0x1C]; u16 m32; char pad34[0xC]; f32 m40; f32 m44; f32 m48; char pad4C[0x60]; void *mAC; } Obj_;
 f32 func_80067D04(f32);
 f32 func_80068514(f32, f32);
@@ -40,3 +40,4 @@ void func_80003C28(Obj_ *self, s16 angle, s16 t) {
 }
 }
 }
+

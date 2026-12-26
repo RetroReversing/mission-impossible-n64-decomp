@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to osCreateThread in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007DC60 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80084020 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -96,3 +96,4 @@ void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, v
   __osActiveQueue = thread;
   __osRestoreInt(mask);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8008DB78 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800538FC in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800ACE0C in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -19,3 +19,4 @@ u8 *Fbendrange(void *obj, u8 *src) {
     *((f32 *)((char *)obj + 0x68)) = (f32)scaled;
     return src + 1;
 }
+

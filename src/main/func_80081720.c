@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_800AACE0 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8017A540 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007FD70 in Starshot (local match library) (matched), with its names changed by decompdecomp */
@@ -51,3 +51,4 @@ s32 func_80081720(void) {
     temp = *(volatile s32 *)0xA410000C & 0x100;
     return temp != 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 id; s16 a; s16 b; } Model;
 typedef struct { u16 title; u16 pad2[2]; } Title;
 extern Model D_80089EF4[];
@@ -116,3 +116,4 @@ void func_80052D28(s16 arg0, s16 arg1) {
     func_800286B8(texts);
     freeModels(D_80089EF4);
 }
+

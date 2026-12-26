@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x0, y0, z0, x1, y1, z1; } Box;
 typedef struct { u8 p0[0x18]; f32 x, y, z; u8 p1[0x20]; f32 ang; } Src;
 typedef struct { s32 id; s16 x0, y0, z0, x1, y1, z1; u8 p1[0x98]; Src *src; } Obj;
@@ -25,3 +25,4 @@ void func_80028934(Obj *arg0) {
     if (arg0->z0 < v) { arg0->z1 = v; } else { arg0->z1 = arg0->z0; arg0->z0 = v; } }
     func_80021B54(arg0, 1);
 }
+

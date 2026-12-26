@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alResampleNew in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CB34 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80018664 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -78,3 +78,4 @@ void alResampleNew(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, f32 *, 0x18) = 1.0f;
 }
+

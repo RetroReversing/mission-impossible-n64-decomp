@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to guLookAtF in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guLookAtF in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guLookAtF in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -70,3 +70,4 @@ void guLookAtF(float mf[4][4], float xEye, float yEye, float zEye,
 	mf[2][3] = 0;
 	mf[3][3] = 1;
 }
+

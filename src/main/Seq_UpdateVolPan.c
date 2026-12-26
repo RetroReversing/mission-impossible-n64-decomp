@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { char c[0x1C]; } Voice;
 typedef struct { u8 p0[0xC]; s32 mC; u8 p10[8]; u32 m18; u8 p1c[0x96-0x1c]; s16 m96; u16 m98; u8 p9a[4]; u16 m9E; u8 pa0[8]; s16 mA8; u8 paa[9]; u8 mB3; u8 mB4; u8 mB5; u8 mB6; u8 pb7[5]; u8 mBC; } Chan;
 extern void alSynSetPan(void *, Voice *, u8);
@@ -37,3 +37,4 @@ void Seq_UpdateVolPan(Chan *p, s32 arg1) {
         vol = ((p->mB5 * p->mA8) >> 7) & 0x7F; p->mB6 = vol; alSynSetPan(D_800A94B8, D_800A315C + arg1, vol);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to sins in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sins in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sins in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ s32 sins(s32 angle)
   }
   return (s16) value;
 }
+

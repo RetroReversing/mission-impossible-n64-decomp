@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to guRandom in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guRandom in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009BC10 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ s32 guRandom(void) {
     D_8008F010 = temp_v0;
     return (s32) temp_v0;
 }
+

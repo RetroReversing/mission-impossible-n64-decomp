@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to _filterBuffer in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F440 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001B030 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -75,3 +75,4 @@ void *_filterBuffer(void *desc, s32 count, s32 stride, void *cmd)
     *((s32 *) ((char *) desc + 0x2C)) = 0;
     return new_var;
 }
+

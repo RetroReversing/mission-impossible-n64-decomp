@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 func_80007B88(void *, s16, s16, s32 *, s32, u8 *);
 s32 func_80008F2C(void *, u8 *);
 s32 func_80009200(void *, u8 *);
@@ -80,3 +80,4 @@ block_10:
     }
     return var_v0;
 }
+

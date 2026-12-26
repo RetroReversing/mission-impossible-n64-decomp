@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern f64 D_80092030;
 extern f64 D_80092038;
 extern f64 D_80092040;
@@ -44,3 +44,4 @@ s32 func_80046FC4(f64 arg0) {
     r = (a & b) * 2;
     return r;
 }
+

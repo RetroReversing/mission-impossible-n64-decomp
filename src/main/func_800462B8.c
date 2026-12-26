@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80046264 (matched), with its names changed by decompdecomp */
 s32 func_80045958(s32, void *);
 extern s32 D_80095F60;
@@ -15,3 +15,4 @@ s32 func_800462B8(void) {
     }
     return ret;
 }
+

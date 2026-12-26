@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 f32 func_800672E0(f32);
 s32 func_80067500(f32, f32 *, f32 *);
 extern f64 D_80092128;
@@ -22,3 +22,4 @@ void func_8004FF68(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(f32 *)((s8 *)&D_8009C474 + ((arg0 & 0xFFFF) * 0x168)) = sp10[1];
     *(f32 *)((s8 *)&D_8009C478 + ((arg0 & 0xFFFF) * 0x168)) = sp18;
 }
+

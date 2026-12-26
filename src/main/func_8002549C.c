@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 pad[13]; s16 y; } Pos9684;
 typedef struct { s32 p0; Pos9684 *pos; s32 p8[4]; f32 x; f32 y; f32 z; } G9684;
 typedef struct { u8 p0[0x12]; u16 h12; u8 p14[0x30]; f32 ang; } Obj;
@@ -57,3 +57,4 @@ void func_8002549C(s16 arg0, s32 arg1, s32 arg2, Ray *r, Obj *o, s32 spread) {
         r->dz = func_800671E0(r->ang * 3.14159265358979323846 / 180.0);
     }
 }
+

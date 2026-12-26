@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to memcmp in Monaco Grand Prix (matched), with its names changed by decompdecomp */
 /* identical to func_80057E60 in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
 /* identical to compareMemory in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
@@ -68,3 +68,4 @@
 
     return 0;
 }
+

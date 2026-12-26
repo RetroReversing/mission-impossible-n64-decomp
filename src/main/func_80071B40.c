@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008A69C in Tigger's Honey Hunt (matched), with its names changed by decompdecomp */
 /* identical to func_800682F0 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007006C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ u8 *func_80071B40(Obj8C630 *effect_in, u8 *cursor) {
     (*(f32 *)((char *)effect + 0x1C)) = (f32)rate;
     return cursor + 1;
 }
+

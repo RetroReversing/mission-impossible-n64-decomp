@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s16 coss(s32);
 s16 sins(s32);
 
@@ -39,3 +39,4 @@ void func_80067500(f32 arg0, f32 *arg1, f32 *arg2) {
     *arg1 = nx;
     *arg2 = ny;
 }
+

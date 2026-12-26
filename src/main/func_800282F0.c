@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern s32 D_80000300;
 extern s32 D_800A9240;
 extern s8 D_800A9848;
@@ -38,3 +38,4 @@ block_4:
     D_800BA8B8 = var_v0;
     D_800A9848 = 1;
 }
+

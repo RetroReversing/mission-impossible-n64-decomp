@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct {
     s16 idx[16];
 } IdList;
@@ -48,3 +48,4 @@ u16 func_800567A4(IdList *arg0) {
     }
     return n;
 }
+

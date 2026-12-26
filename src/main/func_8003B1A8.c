@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_8000E100(void);
 u16 func_8000E2E0(void);
 u8 func_80027828(s16);
@@ -67,3 +67,4 @@ s8 func_8003B1A8(s16 arg0) {
     func_800286B8(h);
     return ret;
 }
+

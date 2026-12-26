@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u16 a; u16 count; void *list; u32 c; } Entry;
 typedef struct { s16 a; s16 b; s16 val; } Item;
 
@@ -26,3 +26,4 @@ void func_800545C4(u16 arg0) {
     sum /= D_800BA97C[arg0].count;
     ((f32 *) D_800A9680)[arg0] = sum;
 }
+
