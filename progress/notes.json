@@ -4232,15 +4232,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ca98941bf80c2549bc0f66bb67107ac397985e4539bad8350d2d2e8e538a11c1"
  },
  {
-  "function": "func_80050538",
-  "text": "Stalled after one compile. Best saved is 7382 (historical); my rewrite of the m2c draft scored 7717 (rev 5a0b659faebe7183e36e). Mismatch: target frame is 0x38 with saves at 0x2c(s3),0x24(s1),0x30(ra),0x28(s2),0x20(s0); candidate uses 0x30. The display-list writes in the target use `move $a1,$s0` / `addiu $s0,$s0,8` with `sw` pairs through one pointer (the Gfx pointer style), not the candidate's temp_s0_N chain. Target also zeroes f0 with mtc1 and stores 0.0f into 0x20/0x18/0x18(sp)/0x10(sp) through swc1. Next step: rewrite the body as `Gfx *gp = *arg0;` with each word pair written via gp[i].w0 / gp[i].w1 (one pointer, advanced by 8 per command), and hoist the 0.0f stores to match the swc1 order. Leave the pointer-style decision to the next agent.",
-  "by": "claude-haiku-79",
-  "created_at": 1797211347.3147352,
-  "score_before": 7382,
-  "score_after": 7382,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2a9174eb3fbae92558eeb69cc13360314127cfac7c1d0cab9aa8f6bee5308ffd"
- },
- {
   "function": "func_8005F35C",
   "text": "Best 2947 (80.3%), revision 51017a9583d48cd788bb (same as 7e419d5bec2de54aeb5c). Control flow and all calls now match: if(c4==0){block1 with 0x12-byte local struct, f32 fields at 0x18/0x1C/0x20, sb 0 at 0x12, then func_8002E4F8(&sp18,-1,s1,s0,v)} else if(c4==1){s4=func_80062718(func_8005A820(func_80062734(arg0->0xAC),(s16)call2)); ...}; if(c4>=2){...s2,s1=c4-2,s0,call6}. Frame 0xB0 matches with a Sp18 local whose tail[0x54] pads to 0x78 bytes. Calls return s32 and are cast to s16 on assignment (s16 locals gave sll/sra missing; s32 s0,s1 gave 3468). Remaining diff is register allocation: target keeps arg0 in s2 and arg1 in s3 with 5 callee-saved regs (s0-s4); ours keeps arg0 in s5 and arg1 in s1 (6 regs). Tried without gain: reordering declarations, signedness/pointer tweaks via try_local_repairs (score unchanged). Next step: make arg0 die before s2 is assigned, e.g. pass arg0 via a single block-local copy in block 2 and block 3 only, or try int-typed arg1 so it lands in s3.",
   "by": "claude-haiku-78",
@@ -7367,5 +7358,14 @@
   "score_before": 23578,
   "score_after": 7984,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:68a2519d906b207473034d1afe6abac0864beb6af033979c9d4886ea387d1723"
+ },
+ {
+  "function": "func_80050538",
+  "text": "Stalled after one compile. Best saved is 7382 (historical); my rewrite of the m2c draft scored 7717 (rev 5a0b659faebe7183e36e). Mismatch: target frame is 0x38 with saves at 0x2c(s3),0x24(s1),0x30(ra),0x28(s2),0x20(s0); candidate uses 0x30. The display-list writes in the target use `move $a1,$s0` / `addiu $s0,$s0,8` with `sw` pairs through one pointer (the Gfx pointer style), not the candidate's temp_s0_N chain. Target also zeroes f0 with mtc1 and stores 0.0f into 0x20/0x18/0x18(sp)/0x10(sp) through swc1. Next step: rewrite the body as `Gfx *gp = *arg0;` with each word pair written via gp[i].w0 / gp[i].w1 (one pointer, advanced by 8 per command), and hoist the 0.0f stores to match the swc1 order. Leave the pointer-style decision to the next agent.",
+  "by": "claude-haiku-79",
+  "created_at": 1797211347.3147352,
+  "score_before": 7382,
+  "score_after": 7382,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2a9174eb3fbae92558eeb69cc13360314127cfac7c1d0cab9aa8f6bee5308ffd"
  }
 ]
