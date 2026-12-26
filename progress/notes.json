@@ -5168,15 +5168,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:74dffdd617a9c650c9543c097040c56da275d23b1cb59f475e471934fdbce524"
  },
  {
-  "function": "func_8004CA54",
-  "text": "Releasing with a reason: this is a 3564-byte function with 580 differing rows after one local-repair pass. The draft is an m2c goto-heavy structure with a 0x58 frame against the target's 0x68, and the reg/order differences follow from the frame. A real match needs a structured rewrite, which is beyond this pass. Best kept at 39138 (revision 252d1980a5e81ef8cc4e).",
-  "by": "claude-haiku-79",
-  "created_at": 1797228474.9923751,
-  "score_before": 39173,
-  "score_after": 39138,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:15f2734fda82e6e34d22c6a91e324a7e5552ef103bb5679745ab1bcfa2eb1e90"
- },
- {
   "function": "func_8003504C",
   "text": "Best 20025 (revision 36aeac35b0b0235c3520, ~74.8%). Correction to my earlier note: the target does load D_800B9944 into s1 at entry (lui/lw after the stores), so moving the var_s1 init out of the prologue made it worse (20110, discarded). Changes that helped (from the m2c draft 21975): D_80093CD4 as scalar s32 with (u8 *) cast on the sum; var_a0 = var_s1 + 1 and var_a0_2 = var_s1 + 4; s16 pointer steps of 8 (0x10 bytes); compare sides swapped in the block_57/block_90/block_91 area (local repair variant). Remaining: the target saves s2 (0x58) and s3 (0x5c) with move $s2,$a1 / move $s3,$a2 as the first arguments, while the candidate saves s3/s4 and then uses a1/a2 differently, so the register assignment for arg1/arg2 across the first loop is the main difference, plus the float zero register (mtc1 $zero) used for compares (f18 vs f14). Next step: try var_s2 = arg1 and var_s3 = arg2 aliasing (copy the args into locals at the top) before touching the float compares.",
   "by": "claude-haiku-78",
@@ -7376,5 +7367,14 @@
   "created_at": 1797228736.984959,
   "score_before": 24714,
   "score_after": 24714
+ },
+ {
+  "function": "func_8004CA54",
+  "text": "Releasing with a reason: this is a 3564-byte function with 580 differing rows after one local-repair pass. The draft is an m2c goto-heavy structure with a 0x58 frame against the target's 0x68, and the reg/order differences follow from the frame. A real match needs a structured rewrite, which is beyond this pass. Best kept at 39138 (revision 252d1980a5e81ef8cc4e).",
+  "by": "claude-haiku-79",
+  "created_at": 1797228474.9923751,
+  "score_before": 39173,
+  "score_after": 39138,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:15f2734fda82e6e34d22c6a91e324a7e5552ef103bb5679745ab1bcfa2eb1e90"
  }
 ]
