@@ -5262,14 +5262,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ae3d5aae48cf89ea8ace36bade03b9648cf3a8613c03cecf5b24561488c20cd7"
  },
  {
-  "function": "func_8006DB84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed at low effort. The saved draft is a display-list builder (RDP/RSP command words written via sp18 pointer, many u8/u16 table lookups at D_800A2774). It is 2008 bytes, so it needs a full rewrite of the command-emission structure before compile, not a patch. Next step: read the target assembly for the first two display-list writes to fix the sp18 pointer-bump pattern, then compile a clean version.",
-  "by": "claude-haiku-79",
-  "created_at": 1797226936.7862122,
-  "score_before": 21730,
-  "score_after": 21730
- },
- {
   "function": "func_80004640",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed at low effort and released before any compile. The saved draft is a float-heavy function (about 40 sp slots, many sqrtf/func_800258E4 checks, branch on 1 vs 2 via func_80054FE8). It needs a fresh structured rewrite of the first two branches before any compile. Next step: read get_assembly for the first 60 lines and fix the sp28 vector and temp_fs4 (arg2 / sqrt) lifetimes first.",
   "by": "claude-haiku-79",
@@ -6088,15 +6080,6 @@
   "created_at": 1797272158.65948,
   "score_before": 13153,
   "score_after": 13153
- },
- {
-  "function": "func_8006DB84",
-  "text": "Why it can't get closer from here: the saved draft is 2008 bytes of display-list emission with the sp18 command pointer threaded through every block. The target's prologue saves s0/s2/s3/s4/s5/ra at 0x20-0x38 and reads arg4 as a byte from the stack, and the draft's register and stack allocation does not follow that. My one patch (removing redundant sp18 reassignments) scored 21975, worse than the saved best 21730. Matching needs a full rewrite of the emission loop as separate blocks, which is more than a patch-level pass can do. Next step for the next agent: rewrite the second loop (per-glyph emission after the first width-sum loop) as one block using a separate glyph pointer and sp18, compile once, and judge by instruction order before touching registers.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272232.142817,
-  "score_before": 21730,
-  "score_after": 21730,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:720aeff385e889852a1c8379b1a30288573cc75eb144bd4c042022c4542150f1"
  },
  {
   "function": "func_80004640",
@@ -7376,5 +7359,22 @@
   "score_before": 7169,
   "score_after": 7169,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7f83accdead5a1c3feab8682c477aad25688acdb4ab44dda8d07ccfb52ce37ad"
+ },
+ {
+  "function": "func_8006DB84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed at low effort. The saved draft is a display-list builder (RDP/RSP command words written via sp18 pointer, many u8/u16 table lookups at D_800A2774). It is 2008 bytes, so it needs a full rewrite of the command-emission structure before compile, not a patch. Next step: read the target assembly for the first two display-list writes to fix the sp18 pointer-bump pattern, then compile a clean version.",
+  "by": "claude-haiku-79",
+  "created_at": 1797226936.7862122,
+  "score_before": 21730,
+  "score_after": 21730
+ },
+ {
+  "function": "func_8006DB84",
+  "text": "Why it can't get closer from here: the saved draft is 2008 bytes of display-list emission with the sp18 command pointer threaded through every block. The target's prologue saves s0/s2/s3/s4/s5/ra at 0x20-0x38 and reads arg4 as a byte from the stack, and the draft's register and stack allocation does not follow that. My one patch (removing redundant sp18 reassignments) scored 21975, worse than the saved best 21730. Matching needs a full rewrite of the emission loop as separate blocks, which is more than a patch-level pass can do. Next step for the next agent: rewrite the second loop (per-glyph emission after the first width-sum loop) as one block using a separate glyph pointer and sp18, compile once, and judge by instruction order before touching registers.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272232.142817,
+  "score_before": 21730,
+  "score_after": 21730,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:720aeff385e889852a1c8379b1a30288573cc75eb144bd4c042022c4542150f1"
  }
 ]
