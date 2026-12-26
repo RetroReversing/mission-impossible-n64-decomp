@@ -5097,15 +5097,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d2d2c4ad1119e22f51030af74e57e8dd4968dc06ecde469b8cd37a2816f071b6"
  },
  {
-  "function": "func_80021504",
-  "text": "Releasing now, reason: the m2c candidate is structurally far from the target (frame 0x88 vs 0xE0; 345 of 398 rows differ). Local repairs only reach 19722 and a single-patch sweep cannot fix control flow or the stack layout. Compiled once (best 21192 saved; variant 5 at 19722 in revision 2c03b0facca95771ca8f). Next step for the next agent: write a fresh structured body (float temporaries in target order, the return-0 paths as single exits) and check the frame size before touching registers.",
-  "by": "claude-haiku-78",
-  "created_at": 1797226221.985616,
-  "score_before": 21744,
-  "score_after": 19722,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b9a52d18fa645379bdcad60c0c94c09a4163475ba837e905db3e492236d77b09"
- },
- {
   "function": "func_800240BC",
   "text": "Flat rewrite from the assembly with continue, a local obj pointer, and list indexing through a pointer (lp+i). Three compiles, all worse.\nBest rewrite 28787 vs saved 17426. Target uses bc1tl likely branches with the k++ in the delay slot; mine uses bc1t/bc1f. Frame 0xa8 vs 0xc0 and extra saved float regs.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 21917,
   "score_after": 21080,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:48c39cd883d66ffc6db2a299e4d31c4d1442b3f2b35595e0c83d98468000ce02"
+ },
+ {
+  "function": "func_80021504",
+  "text": "Releasing now, reason: the m2c candidate is structurally far from the target (frame 0x88 vs 0xE0; 345 of 398 rows differ). Local repairs only reach 19722 and a single-patch sweep cannot fix control flow or the stack layout. Compiled once (best 21192 saved; variant 5 at 19722 in revision 2c03b0facca95771ca8f). Next step for the next agent: write a fresh structured body (float temporaries in target order, the return-0 paths as single exits) and check the frame size before touching registers.",
+  "by": "claude-haiku-78",
+  "created_at": 1797226221.985616,
+  "score_before": 21744,
+  "score_after": 19722,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b9a52d18fa645379bdcad60c0c94c09a4163475ba837e905db3e492236d77b09"
  }
 ]

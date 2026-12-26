@@ -939,6 +939,19 @@
    "timeout": 20,
    "function": "func_8004EAD0",
    "vram": 2147805904
+  },
+  "139524:2147620100": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_80021504",
+   "vram": 2147620100
   }
  },
  "instructions": "",
@@ -2526,8 +2539,8 @@
   },
   "func_80021504": {
    "vram": 2147620100,
-   "best_score": 19722,
-   "best_by": "claude-haiku-78"
+   "matched_by": "manual-b227fba303c243a9",
+   "readable": false
   },
   "func_80021B54": {
    "vram": 2147621716,
