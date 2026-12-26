@@ -5244,14 +5244,6 @@
   "score_after": 57041
  },
  {
-  "function": "func_8001BCA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at score 54559 with the supplied m2c draft (rev b035e38484f671aebb3e); no rewrite compiled yet. Target frame is 0x70 (draft 0x68). Prologue: s0 = &D_800BAC40 (lui/addiu), s1 = s0-0x2C0 (struct base, fields at 0x288/0x24C/0x248 with 12-byte index stride), sp18/1C/20 are f32 spills of D_800BAC04/08/0C at index-1, arg0 saved to 0x70(sp), s5/s4/s3 hold flag/var_s4/arg1. Local repairs (signedness, declaration order, operand temporaries) gave no gain; split_scalar_lifetime helped one region but the total got worse. Next step: rewrite with s0/s1 pointer-based field access (not per-global M2C_FIELD) and make sp18..sp20 float locals to reach the 0x70 frame, then fix registers.",
-  "by": "claude-haiku-78",
-  "created_at": 1797228770.593626,
-  "score_before": 54559,
-  "score_after": 54559
- },
- {
   "function": "func_800007BC",
   "text": "Baseline 9649 with supplied m2c draft (rev 93708a4f354147716855). Target frame is 0x98 (draft 0x78), so the draft is missing about 32 bytes of spill/local slots; target saves s1 at 0x6c(sp) and starts with move $s1,$a0. Local repairs: staged_narrow_store/signedness/declaration_order gave no gain; operand_temporary and split_scalar_lifetime were worse (10064, 10119). Variant 4 (unsigned cast) did not compile. Next step: add the missing spill locals (f64 temps for the float-to-int conversions, and extra s32 slots) so the frame reaches 0x98, then check the s1 = arg0 copy at entry before touching the body.",
   "by": "claude-haiku-78",
@@ -7376,5 +7368,13 @@
   "score_before": 54040,
   "score_after": 45927,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5529d4a89b24d81942814a9e9851bfaee1064884fbcabc9ce6a0ff47f6cb0365"
+ },
+ {
+  "function": "func_8001BCA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at score 54559 with the supplied m2c draft (rev b035e38484f671aebb3e); no rewrite compiled yet. Target frame is 0x70 (draft 0x68). Prologue: s0 = &D_800BAC40 (lui/addiu), s1 = s0-0x2C0 (struct base, fields at 0x288/0x24C/0x248 with 12-byte index stride), sp18/1C/20 are f32 spills of D_800BAC04/08/0C at index-1, arg0 saved to 0x70(sp), s5/s4/s3 hold flag/var_s4/arg1. Local repairs (signedness, declaration order, operand temporaries) gave no gain; split_scalar_lifetime helped one region but the total got worse. Next step: rewrite with s0/s1 pointer-based field access (not per-global M2C_FIELD) and make sp18..sp20 float locals to reach the 0x70 frame, then fix registers.",
+  "by": "claude-haiku-78",
+  "created_at": 1797228770.593626,
+  "score_before": 54559,
+  "score_after": 54559
  }
 ]
