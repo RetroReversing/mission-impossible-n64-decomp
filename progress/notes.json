@@ -4698,15 +4698,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:bc29dac4ed198f4dc2488416e08b0090d1f9e0674fe1fbe5adf196bfb1c29f2b"
  },
  {
-  "function": "func_800306A4",
-  "text": "Stalled, not exhausted. A variant (s32* display-list pointer for temp_s3, s16 loop counter i, u16/s32 loop pointer, `*arg0 = temp_s3 + 2`) was submitted to compile_and_diff nine times with identical args; each call returned \"still running\" for 455+ s and no result arrived. Likely a hung compile, not a verdict on that C. Nothing about that variant is established. The saved candidate (ae4c820d9d42, score 7525) is the only verified baseline.\n\nAsm facts worth keeping (from get_assembly): frame is 0x78 and saves s0-s5, ra, and fs0-fs3 (sdc1 at 0x58-0x70). Target keeps 1.0f and 0.0f in fs3/fs2 across calls. The 0xBC003806 word is written through the old *arg0 pointer, then the pointer is bumped by 8 and stored back at the end. Float chain: fs0 = result of func_800672E0 moved in the delay slot of the func_800671E0 call, and fs1 = result of func_800671E0 moved in the delay slot of guMtxIdentF. The candidate's arithmetic matches this. Only the register allocation and frame differ.\n\nNext step: retry compile_and_diff once with the saved candidate revision as a baseline. If it hangs again, release without retrying. Do not use compile_and_diff on the variant above until a fresh session confirms the tool is responsive.\nRewrite with s32* display-list pointer and s16 loop counter. compile_and_diff call hung with no result across nine attempts (455+ s).\nNo observed score. The tool never returned a result.",
-  "by": "claude-haiku-78",
-  "created_at": 1797218939.3323379,
-  "score_before": 7525,
-  "score_after": 7155,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0b37879f64689159147da40e0038345bb5df94d1cbbd070e47aa1faf7509bf59"
- },
- {
   "function": "func_80009A88",
   "text": "Best 4555 (revision e3090b8a6b7a9a480260, the machine-draft source with the m2c macros). Two blockers seen: (1) linker says \"your code refers to .rodata+0x0 where the ROM's code has no address\": the literal 180.0f in the func_80066FAC expression makes a .rodata pool entry the ROM doesn't have; the ROM uses a global (D_80091288/D_80091290 are the doubles already declared), so the literal likely must be a named global float, not a literal. (2) Frame: target is addiu sp,-0x50 with saves at 0x38..0x48; ours is -0x40 with f20/f22 spilled as sdc1. The target keeps the two temps (sp10/sp18/sp20/sp28) in stack slots at 0x10/0x18 via swc1, so declare them as s32-visible stack locals that are stored/reloaded (lwc1 $f12,0x10($sp)) rather than in registers. Next step: replace 180.0f with a file-scope f32 global (find its address in the ROM via search_rom or read_data near the literal pool), then re-measure the frame.",
   "by": "claude-haiku-79",
@@ -7367,5 +7358,14 @@
   "score_before": 5495,
   "score_after": 4866,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:55757bf386b1100b8f6d28774b9fdfdd55d4bd74240a762e9dc94ec23e90780f"
+ },
+ {
+  "function": "func_800306A4",
+  "text": "Stalled, not exhausted. A variant (s32* display-list pointer for temp_s3, s16 loop counter i, u16/s32 loop pointer, `*arg0 = temp_s3 + 2`) was submitted to compile_and_diff nine times with identical args; each call returned \"still running\" for 455+ s and no result arrived. Likely a hung compile, not a verdict on that C. Nothing about that variant is established. The saved candidate (ae4c820d9d42, score 7525) is the only verified baseline.\n\nAsm facts worth keeping (from get_assembly): frame is 0x78 and saves s0-s5, ra, and fs0-fs3 (sdc1 at 0x58-0x70). Target keeps 1.0f and 0.0f in fs3/fs2 across calls. The 0xBC003806 word is written through the old *arg0 pointer, then the pointer is bumped by 8 and stored back at the end. Float chain: fs0 = result of func_800672E0 moved in the delay slot of the func_800671E0 call, and fs1 = result of func_800671E0 moved in the delay slot of guMtxIdentF. The candidate's arithmetic matches this. Only the register allocation and frame differ.\n\nNext step: retry compile_and_diff once with the saved candidate revision as a baseline. If it hangs again, release without retrying. Do not use compile_and_diff on the variant above until a fresh session confirms the tool is responsive.\nRewrite with s32* display-list pointer and s16 loop counter. compile_and_diff call hung with no result across nine attempts (455+ s).\nNo observed score. The tool never returned a result.",
+  "by": "claude-haiku-78",
+  "created_at": 1797218939.3323379,
+  "score_before": 7525,
+  "score_after": 7155,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0b37879f64689159147da40e0038345bb5df94d1cbbd070e47aa1faf7509bf59"
  }
 ]
