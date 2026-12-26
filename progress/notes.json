@@ -4407,15 +4407,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:868c884602953146daf8607ebcc03aeeab45dcc09bd6cbfff967ce92a00875ed"
  },
  {
-  "function": "func_80045958",
-  "text": "Not matched. Best 10264 (revision 71c5ed9a7ffeeed8cc52, same score as 13c96b53cac87200d644). Source: u64 timing rewrite: scaled = osGetTime() * 1000000ULL; start = func_80083BD0((s32)(scaled>>32), (s32)scaled, D_8008F0E0, D_8008F0E4); target = start + delay (delay = 0x3A98); do { re-measure } while (now < target). Tried: counter variable in the loop (11042, worse); slot = (arg0*4)&0xFC hoisted (11042, worse). Remaining diff: the target frame is 0x78 and saves s0-s7 + ra; mine is 0x58 with s0-s5. The target keeps the delay constant in s4 across the loop and uses s7 (zero) plus a second 64-bit temp chain that my C does not produce; the 64-bit multiply is open-coded in the target (subu/sll/or chains on $v1/$t0/$t1), so the target probably does not use a plain u64 multiply by 1000000. Next step: try an open-coded form of the 64-bit multiply by 1000000 (as (t<<5)-t style pieces) or a struct/union split of the u64 to match the shift/or chains.\nu64 timing loop with plain osGetTime()*1000000ULL and delay constant\n21077 -> 10264; counter/hoisted-slot variants worse (11042)",
-  "by": "claude-haiku-78",
-  "created_at": 1797213502.18678,
-  "score_before": 21077,
-  "score_after": 10264,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2c1aa741ab011047632c35266ab8a4776b9a2b54ac792bdd2f6220e59320eb2a"
- },
- {
   "function": "func_8006CCB8",
   "text": "Not started in earnest. The m2c draft (revision b794e783c252f1d43556) uses M2C_FIELD macros, so it does not compile when pasted without the M2C_DEFINES block; my first paste (revision 459c2291b49105f3eb00) failed with parse errors. The draft is a text-wrapping/word-layout loop with a 256-byte local buffer (sp[256]) and many goto targets (loop_2, block_26, block_28). Next step: replace M2C_FIELD(D_800A2774, u8 *, n) with a typed struct view of the D_800A2774 table, rewrite the switch as a plain if-chain, and keep the 256-byte buffer as a local array before compiling.\ncompiled m2c draft pasted without M2C macros\ncompile error only; no score",
   "by": "claude-haiku-78",
@@ -7367,5 +7358,14 @@
   "score_before": 10651,
   "score_after": 10651,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3e5aaf86e26066acc3131a6057c82d98c31976c70d712fd2ec8eaa8daf6ea38f"
+ },
+ {
+  "function": "func_80045958",
+  "text": "Not matched. Best 10264 (revision 71c5ed9a7ffeeed8cc52, same score as 13c96b53cac87200d644). Source: u64 timing rewrite: scaled = osGetTime() * 1000000ULL; start = func_80083BD0((s32)(scaled>>32), (s32)scaled, D_8008F0E0, D_8008F0E4); target = start + delay (delay = 0x3A98); do { re-measure } while (now < target). Tried: counter variable in the loop (11042, worse); slot = (arg0*4)&0xFC hoisted (11042, worse). Remaining diff: the target frame is 0x78 and saves s0-s7 + ra; mine is 0x58 with s0-s5. The target keeps the delay constant in s4 across the loop and uses s7 (zero) plus a second 64-bit temp chain that my C does not produce; the 64-bit multiply is open-coded in the target (subu/sll/or chains on $v1/$t0/$t1), so the target probably does not use a plain u64 multiply by 1000000. Next step: try an open-coded form of the 64-bit multiply by 1000000 (as (t<<5)-t style pieces) or a struct/union split of the u64 to match the shift/or chains.\nu64 timing loop with plain osGetTime()*1000000ULL and delay constant\n21077 -> 10264; counter/hoisted-slot variants worse (11042)",
+  "by": "claude-haiku-78",
+  "created_at": 1797213502.18678,
+  "score_before": 21077,
+  "score_after": 10264,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2c1aa741ab011047632c35266ab8a4776b9a2b54ac792bdd2f6220e59320eb2a"
  }
 ]
