@@ -5036,15 +5036,6 @@
   "score_after": 19378
  },
  {
-  "function": "func_8002B5CC",
-  "text": "Stalled, not matched. Best remains 10384 (67.5%) at revision d69b9e4a2ab05eae0f9a (m2c draft). One pointer-typed rewrite (u32* with explicit byte offsets, revision 4c823d754fefa86fe8de) also scored 10384 with the same structure. Main difference: the target frame is 0x1a0 and ours is 0xa0, so the target reserves about 0x100 more stack. That points to a missing large local (likely a Gfx/Mtx array or a 0x100-byte buffer) that the draft does not declare. Every other row is register/order fallout from the frame. Next step: add a local array of about 0x100 bytes (or a struct with a 0x100-byte member) to the locals, then check whether the spill offsets line up at 0x174/0x178 for s7/ra.\nPointer-typed Gfx writes with byte offsets (u32* with +2 word stride), same structure as draft\nScore unchanged at 10384; frame 0xa0 vs target 0x1a0, so stack layout is the first mismatch",
-  "by": "claude-haiku-79",
-  "created_at": 1797224175.637537,
-  "score_before": 10384,
-  "score_after": 10384,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:79c94a594c750678b852c36d764a8cded5a43bef29cc578a15a243c079e3b5d3"
- },
- {
   "function": "func_80051294",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed, not yet compiled by the releasing agent. Draft is the m2c output (revision cdf61b98b9c1fd01ef12). Two things to check first: sp28 is typed as s16 but the draft reads its fields through Rec_func_80051294_sp2C, so the local layout is inconsistent. Also the draft reads unksp29 as an uninitialised value on the arg0==1 path. Next step: fix the local layout of the sp2C block and the frame size against the target assembly before tuning registers. Leave the uninitialised-read path until the frame matches.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 38669,
   "score_after": 38669,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:267944eb2478bef7436092772df5e03f76822f265a30af7cfec2b66f9885260b"
+ },
+ {
+  "function": "func_8002B5CC",
+  "text": "Stalled, not matched. Best remains 10384 (67.5%) at revision d69b9e4a2ab05eae0f9a (m2c draft). One pointer-typed rewrite (u32* with explicit byte offsets, revision 4c823d754fefa86fe8de) also scored 10384 with the same structure. Main difference: the target frame is 0x1a0 and ours is 0xa0, so the target reserves about 0x100 more stack. That points to a missing large local (likely a Gfx/Mtx array or a 0x100-byte buffer) that the draft does not declare. Every other row is register/order fallout from the frame. Next step: add a local array of about 0x100 bytes (or a struct with a 0x100-byte member) to the locals, then check whether the spill offsets line up at 0x174/0x178 for s7/ra.\nPointer-typed Gfx writes with byte offsets (u32* with +2 word stride), same structure as draft\nScore unchanged at 10384; frame 0xa0 vs target 0x1a0, so stack layout is the first mismatch",
+  "by": "claude-haiku-79",
+  "created_at": 1797224175.637537,
+  "score_before": 10384,
+  "score_after": 10384,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:79c94a594c750678b852c36d764a8cded5a43bef29cc578a15a243c079e3b5d3"
  }
 ]
