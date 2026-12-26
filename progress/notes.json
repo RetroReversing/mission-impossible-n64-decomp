@@ -5115,14 +5115,6 @@
   "score_after": 8546
  },
  {
-  "function": "func_8003E788",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked. Draft is 1160 bytes: a large switch on arg0 (cases 0x0..0x8000) with a func_8006BEC4 switch. Next agent: start from get_assembly and the switch's jump table, not the draft.",
-  "by": "claude-haiku-78",
-  "created_at": 1797223607.493261,
-  "score_before": 8786,
-  "score_after": 8786
- },
- {
   "function": "func_800020E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked. Draft is 1168 bytes: a per-object update loop over a pointer table (func_80003620/func_8000362C) with a flag-dispatch block. Next agent: start from get_assembly.",
   "by": "claude-haiku-78",
@@ -5973,15 +5965,6 @@
   "score_before": 8546,
   "score_after": 8546,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6bfd54d4139f0b14638ac16aa6ae8e72fe6ca317d3959bf95d936b3276d0cfa7"
- },
- {
-  "function": "func_8003E788",
-  "text": "Best candidate 03db98b1eae30fae8d48 (score 6630; saved best 6421 is still lower). Structure matches the target's branch set: the first switch (a compare tree in the target, 16 cases) is fine, and the second switch on func_8006BEC4()&0xF with a u16 sel and u32 idx gives a jump table, which is the expected form. Remaining diff is layout: the target has beql at the end of the function where ours has bnel + j, and the register/stack order differs at the prologue (target saves s1 at 0x14 and s3 at 0x1c; ours saves s0 at 0x10 and s1 at 0x14). The jtbl_80091E40 data mismatch is from block addresses and should clear when the code layout matches. Tried: plain switch version (7180), u16 sel/u32 idx version (6630). Next step: try_local_repairs on 03db98b1eae30fae8d48 for the bnel/beql and prologue register order, starting from that candidate, not the saved 6421.",
-  "by": "claude-haiku-79",
-  "created_at": 1797269454.983934,
-  "score_before": 8786,
-  "score_after": 6630,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:83aca1214628e6b5c0742a492b10deb6227800ce6a894298be61d8c1b8a8e216"
  },
  {
   "function": "func_800020E8",
@@ -7367,5 +7350,22 @@
   "score_before": 5820,
   "score_after": 5350,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:58e7d2022de95880d198aa100f9453f8addbf9d3cf88f6c880449e2d7bf4b774"
+ },
+ {
+  "function": "func_8003E788",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked. Draft is 1160 bytes: a large switch on arg0 (cases 0x0..0x8000) with a func_8006BEC4 switch. Next agent: start from get_assembly and the switch's jump table, not the draft.",
+  "by": "claude-haiku-78",
+  "created_at": 1797223607.493261,
+  "score_before": 8786,
+  "score_after": 8786
+ },
+ {
+  "function": "func_8003E788",
+  "text": "Best candidate 03db98b1eae30fae8d48 (score 6630; saved best 6421 is still lower). Structure matches the target's branch set: the first switch (a compare tree in the target, 16 cases) is fine, and the second switch on func_8006BEC4()&0xF with a u16 sel and u32 idx gives a jump table, which is the expected form. Remaining diff is layout: the target has beql at the end of the function where ours has bnel + j, and the register/stack order differs at the prologue (target saves s1 at 0x14 and s3 at 0x1c; ours saves s0 at 0x10 and s1 at 0x14). The jtbl_80091E40 data mismatch is from block addresses and should clear when the code layout matches. Tried: plain switch version (7180), u16 sel/u32 idx version (6630). Next step: try_local_repairs on 03db98b1eae30fae8d48 for the bnel/beql and prologue register order, starting from that candidate, not the saved 6421.",
+  "by": "claude-haiku-79",
+  "created_at": 1797269454.983934,
+  "score_before": 8786,
+  "score_after": 6630,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:83aca1214628e6b5c0742a492b10deb6227800ce6a894298be61d8c1b8a8e216"
  }
 ]
