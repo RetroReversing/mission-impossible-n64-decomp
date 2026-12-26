@@ -5150,15 +5150,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fa5508452b1d0280007757e3c925e51776aae5c835839ce57fbf1d1a771b59f5"
  },
  {
-  "function": "func_80020B5C",
-  "text": "Compiled the m2c draft once more as-is (revision b49ee798719951148733): score 31304, unchanged. Target frame is addiu $sp,-0x180 with spills at 0x160/0x190 and f32 temporaries around 0xa0-0xd0; the candidate frame is -0xb8. The float-heavy body (lwc1 0xd0($sp) x39, swc1 0xa0($sp) x28 in target) suggests many more named f32 locals than the draft declares, so the stack layout is the first mismatch. Next step: assign the f32 temporaries to the offsets used by the target (0xa0, 0xa8, 0xb0, 0xb8, 0xc0, 0xc8, 0xd0) before touching control flow; the draft's M2C_BITS/PTR_FROM_F32 idioms are not needed for this function.\nm2c draft compiled as-is with M2C_FIELD macro expanded to plain pointer casts\nscore 31304, unchanged; frame -0xb8 vs target -0x180",
-  "by": "claude-haiku-78",
-  "created_at": 1797227620.65279,
-  "score_before": 31304,
-  "score_after": 31304,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3e4bbbda1240bbf31608e25676ba3719e5cfb35c4e18146169c138242c08fc05"
- },
- {
   "function": "func_800060E8",
   "text": "Measured this session: baseline 29368 (draft c76fd9f3c2773ee44b02); best variant 29108 (revision 9d3dc62a483230d8ae50, staged_narrow_store: the six s16 stores go through __repair_narrow temporaries). Target frame is 0x120 and the candidate's is 0x78, so the candidate is missing many f32 locals (the draft's sp18..spCC block is incomplete) and the temporaries are wrong. The recursive calls to func_800060E8 pass the wrong types: the draft's `(void *)(s32)` casts are a guess. The function needs a real rewrite of the float block, not patches. Next step: count the f32 stack slots in the target (sp18..spCC at 4-byte stride) and match the frame size to 0x120 before tuning registers.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 44850,
   "score_after": 31121,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9b87e6b672aeed22d41bca6a5ebb540000ffd3123a971161f90068a9c16f0c24"
+ },
+ {
+  "function": "func_80020B5C",
+  "text": "Compiled the m2c draft once more as-is (revision b49ee798719951148733): score 31304, unchanged. Target frame is addiu $sp,-0x180 with spills at 0x160/0x190 and f32 temporaries around 0xa0-0xd0; the candidate frame is -0xb8. The float-heavy body (lwc1 0xd0($sp) x39, swc1 0xa0($sp) x28 in target) suggests many more named f32 locals than the draft declares, so the stack layout is the first mismatch. Next step: assign the f32 temporaries to the offsets used by the target (0xa0, 0xa8, 0xb0, 0xb8, 0xc0, 0xc8, 0xd0) before touching control flow; the draft's M2C_BITS/PTR_FROM_F32 idioms are not needed for this function.\nm2c draft compiled as-is with M2C_FIELD macro expanded to plain pointer casts\nscore 31304, unchanged; frame -0xb8 vs target -0x180",
+  "by": "claude-haiku-78",
+  "created_at": 1797227620.65279,
+  "score_before": 31304,
+  "score_after": 31304,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3e4bbbda1240bbf31608e25676ba3719e5cfb35c4e18146169c138242c08fc05"
  }
 ]
