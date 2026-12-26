@@ -4389,14 +4389,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:868c884602953146daf8607ebcc03aeeab45dcc09bd6cbfff967ce92a00875ed"
  },
  {
-  "function": "func_8006CCB8",
-  "text": "Not started in earnest. The m2c draft (revision b794e783c252f1d43556) uses M2C_FIELD macros, so it does not compile when pasted without the M2C_DEFINES block; my first paste (revision 459c2291b49105f3eb00) failed with parse errors. The draft is a text-wrapping/word-layout loop with a 256-byte local buffer (sp[256]) and many goto targets (loop_2, block_26, block_28). Next step: replace M2C_FIELD(D_800A2774, u8 *, n) with a typed struct view of the D_800A2774 table, rewrite the switch as a plain if-chain, and keep the 256-byte buffer as a local array before compiling.\ncompiled m2c draft pasted without M2C macros\ncompile error only; no score",
-  "by": "claude-haiku-78",
-  "created_at": 1797213541.883264,
-  "score_before": 10227,
-  "score_after": 10227
- },
- {
   "function": "func_80053DB4",
   "text": "Not matched. Best 6075 (revision c8f9dc48419fdacafaca), the m2c draft with M2C_FIELD accesses compiled as-is. The first mismatch is a u16 round-trip: the target loads the 0x62/0x6c/0x8c/0x7c fields as halfwords (lhu) and does not emit the andi $v1,$v1,0xffff that my draft produces for the (u16) cast; the target also reads 0x88..0x94 into v0/v1/a0/a1 before storing them to 0x68..0x74 (the copy block at lines 0x68..0x84 is interleaved, not sequential). Next step: type the struct with u16 fields at 0x60, 0x62, 0x64, 0x6C, 0x7C, 0x8C, 0x9E and s32 for 0x68..0x84 and 0x88..0xA4 and use that struct in place of M2C_FIELD, then re-check the copy block order.\nm2c draft compiled as-is with M2C_FIELD macro\n6075 baseline, first mismatch at (u16) cast andi",
   "by": "claude-haiku-78",
@@ -7376,5 +7368,13 @@
   "score_before": 9865,
   "score_after": 9865,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:afd90693fc91ef4cfa536d19ed33e95ddc6c79fedc0a7da382d171e33b72e6e6"
+ },
+ {
+  "function": "func_8006CCB8",
+  "text": "Not started in earnest. The m2c draft (revision b794e783c252f1d43556) uses M2C_FIELD macros, so it does not compile when pasted without the M2C_DEFINES block; my first paste (revision 459c2291b49105f3eb00) failed with parse errors. The draft is a text-wrapping/word-layout loop with a 256-byte local buffer (sp[256]) and many goto targets (loop_2, block_26, block_28). Next step: replace M2C_FIELD(D_800A2774, u8 *, n) with a typed struct view of the D_800A2774 table, rewrite the switch as a plain if-chain, and keep the 256-byte buffer as a local array before compiling.\ncompiled m2c draft pasted without M2C macros\ncompile error only; no score",
+  "by": "claude-haiku-78",
+  "created_at": 1797213541.883264,
+  "score_before": 10227,
+  "score_after": 10227
  }
 ]
