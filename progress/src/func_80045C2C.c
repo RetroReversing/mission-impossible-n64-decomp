@@ -17,7 +17,13 @@ extern s32 func_80045F34(s32 arg0);
 extern void func_8004630C(s16);
 extern void func_800463CC(s32, s32, s32);
 
-#define WAIT(us) do { u64 start = func_80083BD0(osGetTime() * 1000000ULL, D_8008F0E0); while (start + (us) > func_80083BD0(osGetTime() * 1000000ULL, D_8008F0E0)) {} } while (0)
+static inline void wait_ms(s32 ms) {
+    u64 start = func_80083BD0(osGetTime() * 1000000ULL, D_8008F0E0);
+
+    ms *= 1000;
+    while (start + ms > func_80083BD0(osGetTime() * 1000000ULL, D_8008F0E0)) {
+    }
+}
 
 static inline u8 valid(Save *s) {
     if (func_80046694(s, 0x20) == s->crc) {
@@ -28,28 +34,28 @@ static inline u8 valid(Save *s) {
 
 s32 func_80045C2C(s32 arg0, Save *arg1) {
     Save buf;
-    Save tmp;
+    s16 n;
     s32 ret;
-    s32 t;
     Save *p;
 
+    n = 0;
     p = &buf;
     func_8006E6C8();
     ret = func_800754F0(func_8006F010(), arg0 * 4, p, 0x20);
     func_8006E6FC();
-    t = 15000; WAIT(t);
+    wait_ms(15);
     func_800458C8(ret);
     if (ret == 0) {
         if (!valid(p)) {
             if (func_80083610(&p->id, &D_80092000)) {
                 func_80045F34(arg0);
             } else {
-                D_800A9870[0].id = 0x355;
-                D_800A9870[1].id = 0x373;
-                D_800A9870[2].id = 0x38C;
-                D_800A9870[3].id = 0x3A4;
-                D_800A9870[4].id = 0x3C0;
-                func_800463CC(5, 0, 0);
+                D_800A9870[n++].id = 0x355;
+                D_800A9870[n++].id = 0x373;
+                D_800A9870[n++].id = 0x38C;
+                D_800A9870[n++].id = 0x3A4;
+                D_800A9870[n++].id = 0x3C0;
+                func_800463CC(n, 0, 0);
                 func_8004630C(arg0);
             }
             ret = 1;

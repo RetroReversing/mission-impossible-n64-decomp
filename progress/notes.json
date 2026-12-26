@@ -7324,15 +7324,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2c54d6bac0ea46a859cc3a7864609e0e163da1a03fa997f59dc8434c8ca564da"
  },
  {
-  "function": "func_80045C2C",
-  "text": "Best 7984 (revision caa5f54d011cf87b6631), down from the saved 23578 machine draft. The 64-bit logic is now right: t = osGetTime(); x = (t<<5)-t; y = (x<<6)-x; z = ((y<<3)+t)<<6; r = func_80083BD0(z, D_8008F0E0, D_8008F0E4); then do { target = r + 0x3A98; t = osGetTime(); ...; n = func_80083BD0(...); } while (n < target); then func_800458C8(s6, (u32) n) and the sp10 result path. Remaining diff is the frame: target is addiu sp,-0x78, saves s0..s7/fp/ra at 0x50..0x74, and sp10 at 0x10..0x2F plus an unexplained 32-byte region at 0x30..0x4F, probably four u64 temps (x, y, z, target) that the original keeps in memory. Ours is -0x48 with the 64-bit temps in registers. Next step: try declaring the u64 temps as stack arrays or separate locals in source order (x, y, z, target) and check whether the frame becomes -0x78; the register-pressure order of the do-while (target computed first, then osGetTime) should follow once the frame matches.",
-  "by": "claude-haiku-79",
-  "created_at": 1797219296.210634,
-  "score_before": 23578,
-  "score_after": 7984,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:68a2519d906b207473034d1afe6abac0864beb6af033979c9d4886ea387d1723"
- },
- {
   "function": "func_8005010C",
   "text": "Best kept at score 15176 (revision dcbc4ac939cbd4c0993c, 43.1% match, 267 target insns). The draft compiles as written, but the frame (0x50 in the target, mine 0x60), the argument moves (target: move $s6,$a0 then move $s2,$a1; mine: move $s3,$a2 and move $s5,$a3 before any display-list store) and the display-list constant order (0xB7000000, 0x20000, 0xBC000002, 0x80000040, 0x03860010, 0x03880010, 0x03800010) all differ. Target stores the Gfx words in the order of the draft but holds the pointer in $s6 throughout (move $s6,$a0 x10), so the draft's temp_s3_N chain is the right shape; the problem is the parameter lifetimes. Next step: declare the pointer as a single void **arg0 read once (void *gfx = *arg0) and keep arg2/arg6 as ints; check whether the target's second arg is s16 or u16 with a lbu on D_8009C5D0 before rewriting the pointer chain.\nstraight draft C with the display-list chain temp_s3..temp_s3_10\n15176 (43.1%); frame 0x60 vs 0x50; the argument lifetimes and lbu/lw width of D_8009C5D0 differ",
   "by": "claude-haiku-79",
@@ -7367,5 +7358,14 @@
   "score_before": 21077,
   "score_after": 10264,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2c1aa741ab011047632c35266ab8a4776b9a2b54ac792bdd2f6220e59320eb2a"
+ },
+ {
+  "function": "func_80045C2C",
+  "text": "Best 7984 (revision caa5f54d011cf87b6631), down from the saved 23578 machine draft. The 64-bit logic is now right: t = osGetTime(); x = (t<<5)-t; y = (x<<6)-x; z = ((y<<3)+t)<<6; r = func_80083BD0(z, D_8008F0E0, D_8008F0E4); then do { target = r + 0x3A98; t = osGetTime(); ...; n = func_80083BD0(...); } while (n < target); then func_800458C8(s6, (u32) n) and the sp10 result path. Remaining diff is the frame: target is addiu sp,-0x78, saves s0..s7/fp/ra at 0x50..0x74, and sp10 at 0x10..0x2F plus an unexplained 32-byte region at 0x30..0x4F, probably four u64 temps (x, y, z, target) that the original keeps in memory. Ours is -0x48 with the 64-bit temps in registers. Next step: try declaring the u64 temps as stack arrays or separate locals in source order (x, y, z, target) and check whether the frame becomes -0x78; the register-pressure order of the do-while (target computed first, then osGetTime) should follow once the frame matches.",
+  "by": "claude-haiku-79",
+  "created_at": 1797219296.210634,
+  "score_before": 23578,
+  "score_after": 7984,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:68a2519d906b207473034d1afe6abac0864beb6af033979c9d4886ea387d1723"
  }
 ]
