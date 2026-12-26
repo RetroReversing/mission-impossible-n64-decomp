@@ -5251,15 +5251,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c76662edceff41926b3650f537c63ed5f2a64eb3d7fae5116f15351b0a897177"
  },
  {
-  "function": "func_800178D0",
-  "text": "Very large function (~1586-1662 insns), dense D_800BAB5C flag dispatch, shared goto tails, many f32/f64 temps. Saved m2c draft (rev 6da0bd8ddee1bdbbf7d7, score 59800) is the best start but does not compile as written (undeclared temps, goto labels inside nested blocks). A prologue-only stub scored 157902, worse. No full rewrite attempted.\nPrologue-only stub\n157902, worse than 59800",
-  "by": "claude-haiku-79",
-  "created_at": 1797229087.832505,
-  "score_before": 59800,
-  "score_after": 59800,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:74060ba4cd65e8c5d4c5fcbc7d66a735ba271b38cf65b44a76bfb95ad56d103d"
- },
- {
   "function": "func_800378B8",
   "text": "Not matched. Inherited draft (131011, about 1728 mismatched rows) has pointer/integer cast warnings and crossing goto labels between switch cases. Local repairs gave no improvement. Next step: rewrite the display-list emission around one write-pointer helper, then match the switches on byte 0x1D (switch 1, switch 2, then the 0x1C branch) one at a time.",
   "by": "claude-haiku-78",
@@ -7376,5 +7367,14 @@
   "score_before": 39173,
   "score_after": 39138,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:15f2734fda82e6e34d22c6a91e324a7e5552ef103bb5679745ab1bcfa2eb1e90"
+ },
+ {
+  "function": "func_800178D0",
+  "text": "Very large function (~1586-1662 insns), dense D_800BAB5C flag dispatch, shared goto tails, many f32/f64 temps. Saved m2c draft (rev 6da0bd8ddee1bdbbf7d7, score 59800) is the best start but does not compile as written (undeclared temps, goto labels inside nested blocks). A prologue-only stub scored 157902, worse. No full rewrite attempted.\nPrologue-only stub\n157902, worse than 59800",
+  "by": "claude-haiku-79",
+  "created_at": 1797229087.832505,
+  "score_before": 59800,
+  "score_after": 59800,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:74060ba4cd65e8c5d4c5fcbc7d66a735ba271b38cf65b44a76bfb95ad56d103d"
  }
 ]
