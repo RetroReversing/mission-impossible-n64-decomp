@@ -4968,14 +4968,6 @@
   "score_after": 22111
  },
  {
-  "function": "func_8004E000",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not tested: released before any compile to keep the session within its allowance. Draft (revision 75a0d0fb66e3d21d41cf) is a 1148-byte function with a 5-iteration switch over a per-character table (D_800899FC + index, cases 0/2/5/6/10/16 each calling func_800638FC with a 0x1E-stride offset), a strcpy/func_80083560 string builder into sp28, and a D_80089FF6 record table with stride 6 (offsets 0,6,0xC,0x12,0x18,0x1E). Several M2C_FIELD reads use the record table base and the temp_s3..temp_s7 pointers alias the same table, so verify the offsets before compiling. Next step: compile once with the draft as written to get a baseline, then check whether the switch arms or the 0x1E string-offset expression differ first.",
-  "by": "claude-haiku-79",
-  "created_at": 1797223095.4950569,
-  "score_before": 10564,
-  "score_after": 10564
- },
- {
   "function": "func_80055E40",
   "text": "Best 3507 (88.1%), saved. Source is the m2c-derived rewrite with: D_800A7BC0 as s16 array; `s16 *scale = &D_800A7BC2` for the scale block; sqrt NaN fallback removed; `sy = D_800BADD0` loaded first in the fs3 subtraction. Remaining: stack frame 0x70 vs target 0x78 (target saves s7 across the loop and holds 0xFF in s5; fs0-fs5 at 0x48-0x70, ra at 0x40). Also the D_800B9950/D_800A9274 divide operands are register-swapped versus target. Tried without gain: local alpha=0xFF for the 6th arg; local pointer alias for D_800A7BC0 (worse). Next step: hold the D_8008AF30 table pointer in a call-saved register across the loop to force the s7 save and 0x78 frame, then reorder the D_800A9274-D_800BADCC divide so loads match target.",
   "by": "claude-haiku-79",
@@ -7376,5 +7368,13 @@
   "score_before": 8182,
   "score_after": 8182,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4b43ca88b3daa37497712d7e84269c0856bc5f5612fcc8b83f0cb7efecb042fb"
+ },
+ {
+  "function": "func_8004E000",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not tested: released before any compile to keep the session within its allowance. Draft (revision 75a0d0fb66e3d21d41cf) is a 1148-byte function with a 5-iteration switch over a per-character table (D_800899FC + index, cases 0/2/5/6/10/16 each calling func_800638FC with a 0x1E-stride offset), a strcpy/func_80083560 string builder into sp28, and a D_80089FF6 record table with stride 6 (offsets 0,6,0xC,0x12,0x18,0x1E). Several M2C_FIELD reads use the record table base and the temp_s3..temp_s7 pointers alias the same table, so verify the offsets before compiling. Next step: compile once with the draft as written to get a baseline, then check whether the switch arms or the 0x1E string-offset expression differ first.",
+  "by": "claude-haiku-79",
+  "created_at": 1797223095.4950569,
+  "score_before": 10564,
+  "score_after": 10564
  }
 ]
