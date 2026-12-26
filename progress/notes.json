@@ -5262,15 +5262,6 @@
   "score_after": 19174
  },
  {
-  "function": "func_8001A71C",
-  "text": "Not matched. Best verified candidate: revision 936c523d67bb14ca9e16, score 23395 (try_local_repairs variant 1). Saved best c2f62b2b04bee8026e37 scores 23710. A short stub scored 57438, so don't rewrite from scratch. Frame is 0x58, target is 0x40. 317 rows differ.",
-  "by": "claude-haiku-79",
-  "created_at": 1797228025.433742,
-  "score_before": 23712,
-  "score_after": 23395,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:14e4f54c77f848360669a0c83023103209866d20080af36773296d79257a7185"
- },
- {
   "function": "func_80063A10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The m2c draft at f00e7faef4083d0be873 does not compile. Errors are \"assignment makes pointer from integer\" and \"invalid type argument of unary *\" at lines ~290-450, from the D_8008C524 table being declared as s32 but used as a pointer. Fix that declaration first (edit_context), then the M2C_FIELD casts.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 13393,
   "score_after": 13153,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:93c5d4ce693d2f063d008e53ecae963c9dc13af0bef3e04f517c361021e55bde"
+ },
+ {
+  "function": "func_8001A71C",
+  "text": "Not matched. Best verified candidate: revision 936c523d67bb14ca9e16, score 23395 (try_local_repairs variant 1). Saved best c2f62b2b04bee8026e37 scores 23710. A short stub scored 57438, so don't rewrite from scratch. Frame is 0x58, target is 0x40. 317 rows differ.",
+  "by": "claude-haiku-79",
+  "created_at": 1797228025.433742,
+  "score_before": 23712,
+  "score_after": 23395,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:14e4f54c77f848360669a0c83023103209866d20080af36773296d79257a7185"
  }
 ]

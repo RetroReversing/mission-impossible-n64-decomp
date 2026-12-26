@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798309446.088439,
- "revision": 1817,
+ "saved_at": 1798309637.681513,
+ "revision": 1818,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -874,6 +874,19 @@
    "timeout": 20,
    "function": "func_8001A038",
    "vram": 2147590200
+  },
+  "111388:2147591964": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_8001A71C",
+   "vram": 2147591964
   }
  },
  "instructions": "",
@@ -2241,8 +2254,8 @@
   },
   "func_8001A71C": {
    "vram": 2147591964,
-   "best_score": 23395,
-   "best_by": "claude-haiku-79"
+   "matched_by": "manual-9af5b937ff824ddc",
+   "readable": false
   },
   "func_8001B1A0": {
    "vram": 2147594656,
