@@ -135249,6 +135249,91 @@
    "vram": 2148023888,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_80031B48": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
+   },
+   "symbols_sha256": "2e06a91866a4883afc7b869624d43a2d798cb053fa13ff7362157944e4e402d4",
+   "recorded_at": 1798325574.422915,
+   "attempt_id": 1267015362581,
+   "source_sha256": "3fadce7d9703b215c7c8a3211cf017460e3818d04f4914a37f685a5b75e2396a",
+   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1",
+     "game_code": "NMIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+   },
+   "target_sha256": "73b229449f32eae276e4bddd50b247d17ae57f2b348eab871a175849fc3d6587",
+   "relocations_sha256": "baea48f536f0dd8f12d07c5bf8fead41646048199aeb69147af93cca36ae0082",
+   "vram": 2147687240,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -136842,7 +136927,8 @@
   "88b7cfc7015322a209ccc34b7c40aa2a86b83737b56b70b59ad3195db301df9c": "/* adapted from similar verified C in func_80083D50 in TOM AND JERRY (matched), with its names changed by decompdecomp */\n/* identical to stringCompare in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8004AB70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80083610 in TWINE (local match library) (matched), with its names changed by decompdecomp */\n/* Compares two NUL-terminated strings like strcmp, scanning a word at a time once aligned. */ s32 func_80083610(const u8 *lhs, const u8 *rhs)\n{\n  s32 diff;\n  u32 ch;\n  u32 lhsWord;\n  u32 rhsWord;\n\n  if (((u32) lhs - (u32) rhs) & 3)\n  {\n    for (;;)\n    {\n      ch = *lhs++;\n      diff = ch - *rhs++;\n      if (diff != 0 || ch == 0)\n        return diff;\n    }\n  }\n  while ((u32) lhs & 3)\n  {\n    ch = *lhs++;\n    diff = ch - *rhs++;\n    if (diff != 0 || ch == 0)\n      return diff;\n  }\n  for (;;)\n  {\n    lhsWord = *(const u32 *) lhs;\n    lhs += 4;\n    rhsWord = *(const u32 *) rhs;\n    diff = lhsWord - rhsWord;\n    rhs += 4;\n    if (diff != 0)\n    {\n      if (!(lhsWord & 0xFF000000))\n        diff = 0xFF000000;\n      else if (!(lhsWord & 0xFF0000))\n        diff = 0xFFFF0000;\n      else if (!(lhsWord & 0xFF00))\n        diff = 0xFFFFFF00;\n      else\n        return diff;\n      return (lhsWord & diff) - (rhsWord & diff);\n    }\n    if ((lhsWord << 24) == 0 || !(lhsWord & 0xFF00) || !(lhsWord & 0xFF0000) || !(lhsWord & 0xFF000000))\n      return diff;\n  }\n}\n",
   "7dc3f7e4579ca856255b1fe1f37685543649344403ba78d44d07049e66148041": "/* adapted from similar verified C in func_80071300 in Monaco Grand Prix (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in strcpy in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\n/* Same-name source lead: strcpy in Mario Party 3; donor defaults. Destination verification required. */\nchar *strcpy(char *dst, const char *src) {\n    char *cursor = dst;\n\n    if (((src - dst) & 3) != 0) {\n        *dst = *src;\n        src++;\n        cursor = dst + 1;\n        if (*dst == '\\0') {\n            return dst;\n        }\n        do {\n            *cursor = *src++;\n        } while (*cursor++ != '\\0');\n        return dst;\n    }\n\n    while (((s32)cursor & 3) != 0) {\n        *cursor = *src++;\n        if (*cursor++ == '\\0') {\n            return dst;\n        }\n    }\n\n    for (;;) {\n        u32 word = *(const u32 *)src;\n\n        src += 4;\n        if ((word & 0xFF000000) == 0) {\n            cursor[0] = '\\0';\n            return dst;\n        }\n        if ((word & 0x00FF0000) == 0) {\n            *(u16 *)cursor = (u16)(word >> 16);\n            return dst;\n        }\n        if ((word & 0x0000FF00) == 0) {\n            *(u16 *)cursor = (u16)(word >> 16);\n            cursor[2] = '\\0';\n            return dst;\n        }\n\n        *(u32 *)cursor = word;\n        cursor += 4;\n        if ((word & 0xFF) == 0) {\n            return dst;\n        }\n    }\n}\n",
   "8bf134a4b893c0f38a22a370933bc23b36ea58c17b4e0cdb23a960d7e923eaf2": "/* adapted from similar verified C in func_800823F0 in Supercross (matched), with its names changed by decompdecomp */\n/* identical to func_8008D390 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_800BBF60 in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */\n/* identical to libmMathError in TWINE (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80083E50();\nextern s32 D_800A9208;\n\nf64 func_800837F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {\n    struct {\n        s32 f10;\n        s32 f14;\n        s32 f18;\n        s32 f1C;\n        f64 f20;\n        f64 f28;\n    } __repair_frame;\n\n    __repair_frame.f10 = arg0;\n    __repair_frame.f14 = arg1;\n    __repair_frame.f18 = arg2;\n    __repair_frame.f1C = arg3;\n    __repair_frame.f20 = arg4;\n    __repair_frame.f28 = arg6;\n    if (func_80083E50(&__repair_frame) == 0) {\n        D_800A9208 = ((u32) (arg0 - 3) < 2U) ? 0x22 : 0x21;\n    }\n    return __repair_frame.f28;\n}\n",
-  "12f037cb4a08d39f528d1d136c5c7ea9048e976928f5f6286a3bb1c8731640de": "unsigned int func_80083E50(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + 0; }"
+  "12f037cb4a08d39f528d1d136c5c7ea9048e976928f5f6286a3bb1c8731640de": "unsigned int func_80083E50(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + 0; }",
+  "3fadce7d9703b215c7c8a3211cf017460e3818d04f4914a37f685a5b75e2396a": "typedef struct { u32 w0; u32 w1; } Packet;\ntypedef struct { f32 m[4][4]; } FMtx;\ntypedef struct { s32 m[16]; } MtxL;\ntypedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx;\ntypedef struct { s16 x, y, z; } Vec3s;\ntypedef struct { u16 w; u16 h; u16 ox; u16 oy; u8 data[1]; } Tex;\ntypedef struct {\n    s16 x, y, z;\n    u8 r, g, b;\n    char pad9[7];\n    MtxL mtx[2];\n    f32 m90;\n    f32 max;\n    f32 size;\n    f32 speed;\n    u32 time;\n    s16 first;\n    s16 id;\n    s16 last;\n    s16 mAA;\n    s16 alpha;\n    s16 ang;\n    s16 yoff;\n    u16 life;\n    s16 mB4;\n    s8 mB6;\n    s8 type;\n} Rec;\nf32 func_8000EC98(void);\nvoid func_80067D7C(FMtx *, f32);\nu16 func_800635E0(s16);\nvoid func_80063764(s16);\nvoid func_80063928(s16, s16 *, s16 *);\nu16 func_8006395C(s16);\nvoid func_800638C8(s16, Tex **);\nvoid func_80063858(s16, s32, Tex **);\nvoid func_80068358(FMtx *, f32, f32, f32);\nvoid guMtxF2L(FMtx *, MtxL *);\nvoid osWritebackDCache(void *, s32);\nextern u8 D_80093AE6;\nextern Vtx *D_80093BE8;\nextern s32 D_80093BF0;\nextern s16 D_800B994C;\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#define MIN(a, b) ((a) < (b) ? (a) : (b))\n#define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((1 << (w)) - 1)) << (s)))\n#define TXL2WORDS(t, b) MAX(1, ((t) * (b) / 8))\n#define CALC_DXT(w, b) (((1 << 11) + TXL2WORDS(w, b) - 1) / TXL2WORDS(w, b))\n#define PKT(a, b) { Packet *_g = gfx++; _g->w0 = (a); _g->w1 = (u32) (b); }\n#define MASK(v) ((v) == 32 ? 5 : 6)\n#define TILE(tmem) (_SHIFTL(tmem, 24, 3) | _SHIFTL(0, 20, 4) | _SHIFTL(1, 18, 2) | _SHIFTL(MASK(tex->h), 14, 4) | _SHIFTL(0, 10, 4) | _SHIFTL(1, 8, 2) | _SHIFTL(MASK(tex->w), 4, 4) | _SHIFTL(0, 0, 4))\n#define LOADBLOCK(lfmt, fmt, count, bytes, line) \\\n    PKT(0xFD000000 | (lfmt), tex->data); \\\n    PKT(0xF5000000 | (lfmt), TILE(7)); \\\n    PKT(0xE6000000, 0); \\\n    PKT(0xF3000000, 0x07000000 | _SHIFTL(MIN(count, 0x7FF), 12, 12) | _SHIFTL(CALC_DXT(tex->w, bytes), 0, 12)); \\\n    PKT(0xE7000000, 0); \\\n    PKT(0xF5000000 | (fmt) | _SHIFTL((tex->w * (line) + 7) >> 3, 9, 9), TILE(0)); \\\n    PKT(0xF2000000, _SHIFTL((tex->w - 1) << 2, 12, 12) | _SHIFTL((tex->h - 1) << 2, 0, 12));\n#define VTX(px, py, pz, ps, pt) { vp->ob[0] = (px); vp->ob[1] = (py); vp->ob[2] = (pz); vp->flag = 0; vp->tc[0] = (ps); vp->tc[1] = (pt); vp++; D_80093BF0++; }\n#define TEXTURE() \\\n        if (func_8006395C(p->id) & 8) { \\\n            LOADBLOCK(0x900000, 0x880000, ((tex->w * tex->h + 1) >> 1) - 1, 1, 1); \\\n        } else if (func_8006395C(p->id) & 2) { \\\n            LOADBLOCK(0x180000, 0x180000, tex->w * tex->h - 1, 4, 2); \\\n        } else if (func_8006395C(p->id) & 0x10) { \\\n            LOADBLOCK(0x500000, 0x480000, ((tex->w * tex->h + 1) >> 1) - 1, 1, 1); \\\n        } else if (func_8006395C(p->id) & 4) { \\\n            LOADBLOCK(0x100000, 0x100000, tex->w * tex->h - 1, 2, 2); \\\n        }\n\nvoid func_80031B48(Packet **arg0, Rec *p) {\n    Packet *gfx;\n    Vec3s a;\n    Vec3s b;\n    FMtx m;\n    Vtx *v = NULL;\n    Tex *tex = NULL;\n    Tex *pal = NULL;\n    s16 cx = 0;\n    s16 cy = 0;\n    Vtx *vp = &D_80093BE8[D_80093BF0];\n    u16 n;\n    u16 i;\n\n    gfx = *arg0;\n    n = func_800635E0(p->id);\n    func_80063764(p->id);\n    func_80063928(p->id, &cx, &cy);\n    PKT(0xBC003806, D_80093BE8);\n    PKT(0xBA001402, 0);\n    PKT(0xBA001301, 0x80000);\n    PKT(0xBA000C02, 0x3000);\n    PKT(0xB6000000, 0x23000);\n    PKT(0xB7000000, 0x205);\n    PKT(0xBB000001, 0xFFFFFFFF);\n    PKT(0xE7000000, 0);\n    if (func_8006395C(p->id) & 8) {\n        PKT(0xFA000000, _SHIFTL(p->r, 24, 8) | _SHIFTL(p->g, 16, 8) | _SHIFTL(p->b, 8, 8) | _SHIFTL(0, 0, 8));\n        PKT(0xBA000402, 0x20);\n        PKT(0xB900031D, 0x5049D8);\n        if (p->life < 0xFF) {\n            PKT(0xFB000000, _SHIFTL(p->alpha, 0, 8));\n            PKT(0xFCFF9BFF, 0xFF35FEFF);\n            p->alpha--;\n            if (p->alpha < 0) {\n                p->mB6 = 0;\n            }\n        } else {\n            PKT(0xFCFFFFFF, 0xFFFDF2F9);\n        }\n    } else if (p->alpha < 0xFF) {\n        PKT(0xFB000000, _SHIFTL(p->alpha, 0, 8));\n        PKT(0xFCFFD3FF, 0xFFA4FE7F);\n        PKT(0xB900031D, 0x4049D8);\n    } else {\n        PKT(0xB900031D, 0x553078);\n        PKT(0xFCFFFFFF, 0xFFFCF279);\n    }\n    if (func_8006395C(p->id) & 0x10) {\n        func_800638C8(p->id, &pal);\n        PKT(0xFD100000, pal->data);\n        PKT(0xE8000000, 0);\n        PKT(0xF5000100, 0x07000000);\n        PKT(0xE6000000, 0);\n        PKT(0xF0000000, 0x073FC000);\n        PKT(0xE7000000, 0);\n        PKT(0xBA000E02, 0x8000);\n    }\n    i = 0;\n    func_80067D7C(&m, func_8000EC98() - 180.0f);\n    func_80068358(&m, p->x, p->y, p->z);\n    guMtxF2L(&m, &p->mtx[D_80093AE6]);\n    PKT(0x01040040, (u32) &p->mtx[D_80093AE6] - 0x80000000);\n    osWritebackDCache(&p->mtx[D_80093AE6], 0x40);\n    for (; i < n; i++) {\n        func_80063858(p->id, i, &tex);\n        b.y = (cy * 2 - tex->oy) * p->max;\n        a.y = b.y - tex->h * p->max;\n        a.x = (tex->ox - cx) * p->max;\n        b.x = a.x + tex->w * p->max;\n        a.z = b.z = 0;\n        v = vp;\n        VTX(a.x, a.y, 0, 0, (tex->h - 1) << 5);\n        VTX(b.x, a.y, 0, (tex->w - 1) << 5, (tex->h - 1) << 5);\n        VTX(b.x, b.y, 0, (tex->w - 1) << 5, 0);\n        VTX(a.x, b.y, 0, 0, 0);\n        D_800B994C = p->id;\n        TEXTURE();\n        PKT(0x0400103F, v);\n        PKT(0xB1000204, 0x00000406);\n    }\n    p->id++;\n    func_800635E0(p->id);\n    func_80063764(p->id);\n    func_80063928(p->id, &cx, &cy);\n    func_80063858(p->id, 0, &tex);\n    a.z = (cy - tex->oy) * p->max;\n    b.z = a.z - tex->h * p->max;\n    a.x = (tex->ox - cx) * p->max;\n    b.x = a.x + tex->w * p->max;\n    a.y = b.y = 0;\n    v = vp;\n    VTX(a.x, a.y, a.z, 0, 0);\n    VTX(b.x, a.y, a.z, (tex->w - 1) << 5, 0);\n    VTX(a.x, b.y, b.z, 0, (tex->h - 1) << 5);\n    VTX(b.x, b.y, b.z, (tex->w - 1) << 5, (tex->h - 1) << 5);\n    TEXTURE();\n    PKT(0x0400103F, v);\n    PKT(0xB1000204, 0x00020604);\n    PKT(0xBA000402, 0x30);\n    PKT(0xBD000000, 0);\n    p->id++;\n    if (p->id > p->last) {\n        p->life--;\n        if (p->life != 0) {\n            p->id = p->first;\n        } else {\n            p->mB6 = 0;\n        }\n    }\n    osWritebackDCache(v, (vp - v) * 0x40);\n    *arg0 = gfx;\n}\n"
  },
  "headers": {
   "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

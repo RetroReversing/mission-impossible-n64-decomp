@@ -5807,14 +5807,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f6cb6d66ce7e4e86801eddc2328ac751a8af2104a3514d29de8815629b0baae7"
  },
  {
-  "function": "func_80031B48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. Claimed automatically after the previous release; no compiles run. Machine draft is a 5780-byte display-list builder with a large struct-cast layout. Not feasible in this session at low effort. Next step: verify the draft's struct layouts against the target, starting with the Rec_func_80031B48_temp_s2 record (0x40-byte entries) and the sp68 vertex-like record.",
-  "by": "claude-haiku-79",
-  "created_at": 1797229012.5148668,
-  "score_before": 113334,
-  "score_after": 113334
- },
- {
   "function": "func_800360B8",
   "text": "Not near a match. Measured: inherited m2c draft (candidate c7d28f2cd96f595cce5c) scores 93662 with ~1380 mismatched rows; the first row already differs (target frame -0x128 vs candidate -0x120). Local repairs (signedness, declaration order, split lifetimes, switch layout) moved the score by at most +260 and none improved it. The draft has crossing goto labels across switch cases (block_27/40/46/47/55/130) and undeclared M2C_UNALIGNED32, so it needs a full restructure. Next step: rewrite the switch on the byte at offset 0x13 as separate per-case blocks with no cross-case gotos, then match the frame size and prologue order before the float sections.",
   "by": "claude-haiku-78",
@@ -6385,15 +6377,6 @@
   "score_before": 57041,
   "score_after": 57041,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fbc081930ac861431c0d3db16f36d90a640b1b98563ec8917a0292bb02ac3144"
- },
- {
-  "function": "func_80031B48",
-  "text": "Measured this session: revision 00f3557f53e58bfd93f6 scores 113334 (21.5% match; target 1445 insns, candidate 1239). The first target rows are addiu $sp,-0xb0 and sw $a0,0x74($sp), which the draft does not emit. Local repair families 1-6 all tie the baseline. The draft is a 5780-byte display-list builder with inconsistent Rec_* struct casts and gotos across blocks. Not attempted further at this effort level. Next step: fix the frame layout first (addiu $sp,-0xb0; sw $a0,0x74($sp)); then recover the Gfx command word layout (8-byte entries; first word is the command ID, such as 0xFD900000, 0xF5900000, 0xE6000000) and split the per-command blocks before tuning registers.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272579.0993972,
-  "score_before": 113334,
-  "score_after": 113334,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4ad81699fea3663252e4b9c51707fe941385cac9e2d11e98a5d9104f8f16d82c"
  },
  {
   "function": "func_80050A0C",
@@ -7412,5 +7395,22 @@
   "score_before": 31121,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9b87e6b672aeed22d41bca6a5ebb540000ffd3123a971161f90068a9c16f0c24"
+ },
+ {
+  "function": "func_80031B48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. Claimed automatically after the previous release; no compiles run. Machine draft is a 5780-byte display-list builder with a large struct-cast layout. Not feasible in this session at low effort. Next step: verify the draft's struct layouts against the target, starting with the Rec_func_80031B48_temp_s2 record (0x40-byte entries) and the sp68 vertex-like record.",
+  "by": "claude-haiku-79",
+  "created_at": 1797229012.5148668,
+  "score_before": 113334,
+  "score_after": 113334
+ },
+ {
+  "function": "func_80031B48",
+  "text": "Measured this session: revision 00f3557f53e58bfd93f6 scores 113334 (21.5% match; target 1445 insns, candidate 1239). The first target rows are addiu $sp,-0xb0 and sw $a0,0x74($sp), which the draft does not emit. Local repair families 1-6 all tie the baseline. The draft is a 5780-byte display-list builder with inconsistent Rec_* struct casts and gotos across blocks. Not attempted further at this effort level. Next step: fix the frame layout first (addiu $sp,-0xb0; sw $a0,0x74($sp)); then recover the Gfx command word layout (8-byte entries; first word is the command ID, such as 0xFD900000, 0xF5900000, 0xE6000000) and split the per-command blocks before tuning registers.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272579.0993972,
+  "score_before": 113334,
+  "score_after": 113334,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4ad81699fea3663252e4b9c51707fe941385cac9e2d11e98a5d9104f8f16d82c"
  }
 ]
