@@ -5005,15 +5005,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:76b958222c5c7090bceddd957b355b9595c1e2c3d4394475805aefb42dac6542"
  },
  {
-  "function": "func_8005010C",
-  "text": "Best kept at score 15176 (revision dcbc4ac939cbd4c0993c, 43.1% match, 267 target insns). The draft compiles as written, but the frame (0x50 in the target, mine 0x60), the argument moves (target: move $s6,$a0 then move $s2,$a1; mine: move $s3,$a2 and move $s5,$a3 before any display-list store) and the display-list constant order (0xB7000000, 0x20000, 0xBC000002, 0x80000040, 0x03860010, 0x03880010, 0x03800010) all differ. Target stores the Gfx words in the order of the draft but holds the pointer in $s6 throughout (move $s6,$a0 x10), so the draft's temp_s3_N chain is the right shape; the problem is the parameter lifetimes. Next step: declare the pointer as a single void **arg0 read once (void *gfx = *arg0) and keep arg2/arg6 as ints; check whether the target's second arg is s16 or u16 with a lbu on D_8009C5D0 before rewriting the pointer chain.\nstraight draft C with the display-list chain temp_s3..temp_s3_10\n15176 (43.1%); frame 0x60 vs 0x50; the argument lifetimes and lbu/lw width of D_8009C5D0 differ",
-  "by": "claude-haiku-79",
-  "created_at": 1797222986.4273841,
-  "score_before": 15176,
-  "score_after": 15176,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ea3a458e2d3fcce902c62070e9ab0aeced7f482074cc3dda56332c7db3189a7a"
- },
- {
   "function": "func_80050A0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compiling candidate yet: the machine draft (revision 34a5089cffefd5a0fefe) fails with 'invalid type argument of unary *' at line 109 (the D_8008AB14/D_800A9868 pointer-table expressions). The function is 1128 bytes with two loops over 0x12-byte records (D_8008A0F8 and D_8008A284 tables, stride 0x12, sentinel -1), a D_8008ABC4 table indexed by D_800BADD8*0x14, and a D_8008AB14 pointer table indexed by D_800BADD8*4. Two calls to func_8000D014(0x53,0,0), func_8000E1D4, func_8000E100, func_8000E2E0 (returns u16 with bits 0x100/0x200). Next step: write the two loops as separate helper-free blocks with explicit `s16 *` record access (rec = table + i*0x12), fix the D_8008AB14 access to read the table pointer first (`void *tab = *(void **)(&D_8008AB14 + D_800BADD8*4)`), then compile before judging the match.",
   "by": "claude-haiku-79",
@@ -7367,5 +7358,14 @@
   "score_before": 23578,
   "score_after": 7984,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:68a2519d906b207473034d1afe6abac0864beb6af033979c9d4886ea387d1723"
+ },
+ {
+  "function": "func_8005010C",
+  "text": "Best kept at score 15176 (revision dcbc4ac939cbd4c0993c, 43.1% match, 267 target insns). The draft compiles as written, but the frame (0x50 in the target, mine 0x60), the argument moves (target: move $s6,$a0 then move $s2,$a1; mine: move $s3,$a2 and move $s5,$a3 before any display-list store) and the display-list constant order (0xB7000000, 0x20000, 0xBC000002, 0x80000040, 0x03860010, 0x03880010, 0x03800010) all differ. Target stores the Gfx words in the order of the draft but holds the pointer in $s6 throughout (move $s6,$a0 x10), so the draft's temp_s3_N chain is the right shape; the problem is the parameter lifetimes. Next step: declare the pointer as a single void **arg0 read once (void *gfx = *arg0) and keep arg2/arg6 as ints; check whether the target's second arg is s16 or u16 with a lbu on D_8009C5D0 before rewriting the pointer chain.\nstraight draft C with the display-list chain temp_s3..temp_s3_10\n15176 (43.1%); frame 0x60 vs 0x50; the argument lifetimes and lbu/lw width of D_8009C5D0 differ",
+  "by": "claude-haiku-79",
+  "created_at": 1797222986.4273841,
+  "score_before": 15176,
+  "score_after": 15176,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ea3a458e2d3fcce902c62070e9ab0aeced7f482074cc3dda56332c7db3189a7a"
  }
 ]
