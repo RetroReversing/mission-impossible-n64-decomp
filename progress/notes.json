@@ -5175,15 +5175,6 @@
   "score_after": 49500
  },
  {
-  "function": "func_800224A8",
-  "text": "Measured: best 69514 at revision 4329b1735059f0429857 (variant 3: split sp60 assignment into __repair_sp60_1). Still 976 differing rows; frame is 0xD0 but target is 0xE8, so the locals are too few. Only the m2c goto-based draft has been tested. Variants of signedness, declaration order, branch orientation and do-while were all flat or worse. The draft has not been rewritten as structured C.\nNext step: rewrite from the assembly as structured C without gotos, with the two sign-based branches as separate blocks and enough locals to reach a 0xE8 frame, then compile_and_diff.",
-  "by": "claude-haiku-79",
-  "created_at": 1797228295.819768,
-  "score_before": 69614,
-  "score_after": 69514,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3a51767d04bab27126298bf17a89299376944484c98a5aaa33fe7db24445df83"
- },
- {
   "function": "func_8006A6A8",
   "text": "Best 14619 (revision 7086bc08385f9bac07b1, 81.9%). Releasing now because the remaining gap is structural and my last 2 compiles did not move it. Tried: try_local_repairs compare (loop_address_hoist, cfg_integer_lifetimes, signedness; none better); declaring D_8009E600 as s32[] so each store uses its own lui (score unchanged, diff identical). Blocker: target frame is -0x78 with s2..s7/fp/ra saved at 0x58..0x74, candidate is -0x60 with saves at 0x3c..0x5c, so the target has about 0x18 more stack, probably one extra local or spill the draft does not declare. Also D_8008E540 (table) vs D_8009E600 bases differ in one loop (diff rows 314/317), and D_8009EAF8 is typed s32 but passed as a pointer (memcpy warnings). Next step: locate the extra stack local from the target's sp offsets, then fix the D_8009EAF8 type to u32 with casts before re-judging.",
   "by": "claude-haiku-78",
@@ -7376,5 +7367,14 @@
   "score_before": 34582,
   "score_after": 33632,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fa5508452b1d0280007757e3c925e51776aae5c835839ce57fbf1d1a771b59f5"
+ },
+ {
+  "function": "func_800224A8",
+  "text": "Measured: best 69514 at revision 4329b1735059f0429857 (variant 3: split sp60 assignment into __repair_sp60_1). Still 976 differing rows; frame is 0xD0 but target is 0xE8, so the locals are too few. Only the m2c goto-based draft has been tested. Variants of signedness, declaration order, branch orientation and do-while were all flat or worse. The draft has not been rewritten as structured C.\nNext step: rewrite from the assembly as structured C without gotos, with the two sign-based branches as separate blocks and enough locals to reach a 0xE8 frame, then compile_and_diff.",
+  "by": "claude-haiku-79",
+  "created_at": 1797228295.819768,
+  "score_before": 69614,
+  "score_after": 69514,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3a51767d04bab27126298bf17a89299376944484c98a5aaa33fe7db24445df83"
  }
 ]
