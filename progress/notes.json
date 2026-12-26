@@ -5200,15 +5200,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:287cb3d35b5f8d53e2008730dcc2f3ede5acfa3dc9206dc450ec0b4261fbea6d"
  },
  {
-  "function": "func_80011810",
-  "text": "The only compile I ran was a truncated stub that I wrote by mistake (score 44805, 129 of 561 instructions). It does not measure the machine draft. The full draft is still unmeasured. The target frame is 0x50 with ra, s0-s2 and four double spills (f20-f26). Next step: compile the full machine draft, then fix the frame before register work.\ntruncated stub by mistake (not the draft)\nscore 44805 on the stub; full draft not measured",
-  "by": "claude-haiku-78",
-  "created_at": 1797227228.102463,
-  "score_before": 11250,
-  "score_after": 11250,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0d06838feb003301e069da82d02bad2bd46f360bd82db6b3c55f56423641cda1"
- },
- {
   "function": "func_80002750",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: 2248-byte, 562-instruction function with deep branch structure and many calls. The saved best (26744) and the m2c draft share structural issues: the draft reads unset_v0 (uninitialized) where a loop array pointer belongs, and the sp40..sp4C / sp20 / sp30 layouts do not match the target. Next step: derive the sp20 vs sp30 f32 layout and the source of the loop array (the value feeding unset_v0) from get_assembly before any register tuning.",
   "by": "claude-haiku-78",
@@ -7376,5 +7367,14 @@
   "score_before": 13697,
   "score_after": 13697,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d5a1ed74c335151267d1a17821d9d24b7238fb18aaaaf4dacf3d676f122a92b8"
+ },
+ {
+  "function": "func_80011810",
+  "text": "The only compile I ran was a truncated stub that I wrote by mistake (score 44805, 129 of 561 instructions). It does not measure the machine draft. The full draft is still unmeasured. The target frame is 0x50 with ra, s0-s2 and four double spills (f20-f26). Next step: compile the full machine draft, then fix the frame before register work.\ntruncated stub by mistake (not the draft)\nscore 44805 on the stub; full draft not measured",
+  "by": "claude-haiku-78",
+  "created_at": 1797227228.102463,
+  "score_before": 11250,
+  "score_after": 11250,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0d06838feb003301e069da82d02bad2bd46f360bd82db6b3c55f56423641cda1"
  }
 ]
