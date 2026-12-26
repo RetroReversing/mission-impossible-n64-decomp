@@ -5225,14 +5225,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:190086e7a372830c9130e28dc57654c8df42a519054fc5ace2ddb48439ab69d6"
  },
  {
-  "function": "func_8003DEE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed and released before any compile. The draft is a 2132-byte float-heavy function with goto block_42/block_51 and many f64 constants. It needs a hand rewrite of the f64 constant chain before any compile. Next step: get_assembly for the first 60 lines and confirm which D_800919xx constants are used as f64 vs f32.",
-  "by": "claude-haiku-79",
-  "created_at": 1797227085.932489,
-  "score_before": 13682,
-  "score_after": 13682
- },
- {
   "function": "func_80004FCC",
   "text": "Asking to release now, with the reason: the best candidate (fc949a8cb56eca553e64, 17673, 66.4%) needs a rewrite of the argument passing to func_80004E40, which is a linker-level change (m2c_fbits hack) and a frame model (0x90 vs 0x98). Local repairs cannot close that gap, and a fresh 10-compile run would only confirm it. Handoff is in next_experiment.\nmachine draft with M2C_PTR_FROM_F32 for float bit arguments\nscore 17673 (66.4%); frame 0x98 vs 0x90; m2c_fbits unresolved symbol",
   "by": "claude-haiku-78",
@@ -6012,14 +6004,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d4c59d958c4123f19436bb195d7039d81425c26c7ecf24f295c8b8bd68d0f82a"
  },
  {
-  "function": "func_8003DEE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 12377 (revision 6c1469216d53cf796c99). Six try_local_repairs variants (narrow var_v0 to u8, var_a0 to u32, var_a1 scope, volatile loads of temp_s3/temp_s4, split var_fs1) left the score at 12377 or made it worse (12437). Main mismatch: frame is -0x50 in the target but -0x60 in the candidate; target saves s4 at 0x30 and ra at 0x34, candidate saves s6 at 0x38 and ra at 0x3c. The candidate keeps two more saved integer registers live across calls, so the call structure is wrong. Untested: the goto block_42/block_51 section, which needs a structured rewrite. Next step: count the live integer values across the func_8000E2E0/func_8000E2EC and func_80053764 calls, then remove the extra saved s-register before tuning anything else.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272414.5447261,
-  "score_before": 12377,
-  "score_after": 12377
- },
- {
   "function": "func_80063A10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a score: the draft at revision f00e7faef4083d0be873 does not compile. Errors are at func.c lines 290-450: `assignment makes pointer from integer` and `invalid type argument of unary *`, from the D_8008C524 table (declared s32) used as a base pointer in `*(s32 *)(temp_s0 + D_8008C524)` and similar. Next step: fix the D_8008C524 declaration with edit_context (it is a base address holding 12-byte entries; the code indexes it as sp2E*0xC), then fix the nested `*(s32 *)(s32 *)` casts and the M2C_FIELD casts. Only then compile and read the frame size and first mismatch. The function is a 2972-byte display-list builder with many goto-free blocks but a large variable set, so expect many compiles.",
   "by": "claude-haiku-79",
@@ -6120,15 +6104,6 @@
   "score_before": 13393,
   "score_after": 13153,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:93c5d4ce693d2f063d008e53ecae963c9dc13af0bef3e04f517c361021e55bde"
- },
- {
-  "function": "func_8003DEE4",
-  "text": "Not matched. Saved best remains 12377 (revision 6c1469216d53cf796c99). This session's attempt (revision 4a379dda7019ebd9c3a9, score 35885) was a hand-cleaned stub that dropped the second half of the body (float tail calling func_80067500 and the a1 bucket selection), so it is not a usable base. Target is 533 instructions; the main structural gap is the missing control flow after the D_80093EC0 update block. Next step: restore saved_best, then rebuild the tail (fv1/ft1/fs1 block through func_80053764) from get_assembly, keeping the goto block_42/block_51 structure of the draft. Target frame saves s0-s4, ra and f20/f22/f24, suggesting more live f64 temporaries than the draft models.",
-  "by": "claude-haiku-79",
-  "created_at": 1797273374.933669,
-  "score_before": 13682,
-  "score_after": 13682,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7d07ed3acaa3bf44985f90871c59b624b9d7fabea8aefaf48f3646ea9b99851e"
  },
  {
   "function": "func_80063A10",
@@ -7376,5 +7351,30 @@
   "score_before": 14037,
   "score_after": 14037,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6128b599766861179fdcb47cd2ae84bde8451648129e57d370825d6817980908"
+ },
+ {
+  "function": "func_8003DEE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed and released before any compile. The draft is a 2132-byte float-heavy function with goto block_42/block_51 and many f64 constants. It needs a hand rewrite of the f64 constant chain before any compile. Next step: get_assembly for the first 60 lines and confirm which D_800919xx constants are used as f64 vs f32.",
+  "by": "claude-haiku-79",
+  "created_at": 1797227085.932489,
+  "score_before": 13682,
+  "score_after": 13682
+ },
+ {
+  "function": "func_8003DEE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 12377 (revision 6c1469216d53cf796c99). Six try_local_repairs variants (narrow var_v0 to u8, var_a0 to u32, var_a1 scope, volatile loads of temp_s3/temp_s4, split var_fs1) left the score at 12377 or made it worse (12437). Main mismatch: frame is -0x50 in the target but -0x60 in the candidate; target saves s4 at 0x30 and ra at 0x34, candidate saves s6 at 0x38 and ra at 0x3c. The candidate keeps two more saved integer registers live across calls, so the call structure is wrong. Untested: the goto block_42/block_51 section, which needs a structured rewrite. Next step: count the live integer values across the func_8000E2E0/func_8000E2EC and func_80053764 calls, then remove the extra saved s-register before tuning anything else.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272414.5447261,
+  "score_before": 12377,
+  "score_after": 12377
+ },
+ {
+  "function": "func_8003DEE4",
+  "text": "Not matched. Saved best remains 12377 (revision 6c1469216d53cf796c99). This session's attempt (revision 4a379dda7019ebd9c3a9, score 35885) was a hand-cleaned stub that dropped the second half of the body (float tail calling func_80067500 and the a1 bucket selection), so it is not a usable base. Target is 533 instructions; the main structural gap is the missing control flow after the D_80093EC0 update block. Next step: restore saved_best, then rebuild the tail (fv1/ft1/fs1 block through func_80053764) from get_assembly, keeping the goto block_42/block_51 structure of the draft. Target frame saves s0-s4, ra and f20/f22/f24, suggesting more live f64 temporaries than the draft models.",
+  "by": "claude-haiku-79",
+  "created_at": 1797273374.933669,
+  "score_before": 13682,
+  "score_after": 13682,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7d07ed3acaa3bf44985f90871c59b624b9d7fabea8aefaf48f3646ea9b99851e"
  }
 ]
