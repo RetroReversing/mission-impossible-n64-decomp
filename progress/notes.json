@@ -5191,15 +5191,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6520fa3570b5d23c159cac5ee3738ce7dd59a963505abb4c4ee2ff4a30253b0d"
  },
  {
-  "function": "func_8002AF68",
-  "text": "Not matched; the best saved score is 17382 (local repair variant 1). Why it can't get closer in this session: the target frame is 0x220 and the draft's is 0xE0, so the original has a roughly 320-byte stack local (display-list or matrix scratch) that the draft lacks. The draft's control flow, the guMtxF2L/osWritebackDCache calls, and the Gfx word writes are not enough to align the register allocation, and 0 of 10 compiles improved. A full structural rewrite of the top-level frame is needed. Next step: declare one large local buffer sized to reach 0x220, then re-check the call ordering before tuning registers.",
-  "by": "claude-haiku-78",
-  "created_at": 1797226443.506676,
-  "score_before": 17428,
-  "score_after": 17382,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:abdb95c63bf87b9b7ef7a0a2d26541b844a1850eea2352bb1e55ec60c190f16f"
- },
- {
   "function": "func_80021B54",
   "text": "Why it can't get closer in this session: 387 mismatch rows and the frame is 0x68 vs the target's 0xa0. Closing that gap needs a full rewrite of the local set and the float dataflow (about 40 floats across two branches, plus two calls with f32 args), not local repairs. try_local_repairs gave only 28103 -> 28003 (split_scalar_lifetime on sp40), and the other families made it worse or left it unchanged. Not compiled again after the last repair. Next step for a fresh agent: rebuild the function from the target assembly rather than tuning the m2c draft; start by matching the prologue (frame 0xa0, saves s0/s1/fs0/fs1) and the first branch, then the double-precision divide by D_800915B0.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 4817,
   "score_after": 4312,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d1a1f92a38383a4c8cbd0fcfeb83e5791365aefcf5d9c1e5a9fb7aa6501dc437"
+ },
+ {
+  "function": "func_8002AF68",
+  "text": "Not matched; the best saved score is 17382 (local repair variant 1). Why it can't get closer in this session: the target frame is 0x220 and the draft's is 0xE0, so the original has a roughly 320-byte stack local (display-list or matrix scratch) that the draft lacks. The draft's control flow, the guMtxF2L/osWritebackDCache calls, and the Gfx word writes are not enough to align the register allocation, and 0 of 10 compiles improved. A full structural rewrite of the top-level frame is needed. Next step: declare one large local buffer sized to reach 0x220, then re-check the call ordering before tuning registers.",
+  "by": "claude-haiku-78",
+  "created_at": 1797226443.506676,
+  "score_before": 17428,
+  "score_after": 17382,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:abdb95c63bf87b9b7ef7a0a2d26541b844a1850eea2352bb1e55ec60c190f16f"
  }
 ]
