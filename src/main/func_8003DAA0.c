@@ -1,0 +1,48 @@
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
+typedef struct { u32 w0; u32 w1; } Packet;
+typedef struct { s16 x; s16 y; s16 z; u16 flag; s16 s; s16 t; u8 r; u8 g; u8 b; u8 a; } Vert;
+typedef struct { char pad0[0x18]; f32 x; f32 y; f32 z; } Obj;
+#define PKT(a, b) { Packet *_g = gfx++; _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
+extern Obj *D_80093D58;
+extern Vert D_80093DA8[];
+extern u8 D_80093EA8;
+void func_80076B40(void *, s32);
+
+void func_8003DAA0(Packet **arg0) {
+    Packet *gfx = *arg0;
+    Vert *v = D_80093DA8;
+
+    if (D_80093EA8 != 0) {
+        v += 8;
+    }
+    v[4].x = D_80093D58->x - 1.0f;
+    v[5].x = D_80093D58->x - 1.0f;
+    v[6].x = D_80093D58->x + 1.0f;
+    v[7].x = D_80093D58->x + 1.0f;
+    v[4].y = D_80093D58->y;
+    v[5].y = D_80093D58->y;
+    v[6].y = D_80093D58->y;
+    v[7].y = D_80093D58->y;
+    v[4].z = D_80093D58->z + 1.0f;
+    v[5].z = D_80093D58->z - 1.0f;
+    v[6].z = D_80093D58->z - 1.0f;
+    v[7].z = D_80093D58->z + 1.0f;
+    D_80093EA8 ^= 1;
+    func_80076B40(v, 0x80);
+    PKT(0xBA001402, 0);
+    PKT(0xB900031D, 0x552078);
+    PKT(0xFCFFFFFF, 0xFFFE793C);
+    PKT(0xE7000000, 0);
+    PKT(0xBB000000, 0x80008000);
+    PKT(0xB7000000, 0x205);
+    PKT(0xB6000000, 0x13000);
+    PKT(0x0400207F, v);
+    PKT(0xB1000208, 0x2080A);
+    PKT(0xB1000608, 0x6080E);
+    PKT(0xB106040E, 0x40E0C);
+    PKT(0xB1040A0C, 0x40A02);
+    PKT(0xB7000000, 0x1000);
+    *arg0 = gfx;
+}
+
