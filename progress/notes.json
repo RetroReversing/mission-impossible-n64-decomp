@@ -4458,15 +4458,6 @@
   "score_after": 6873
  },
  {
-  "function": "func_8004DD18",
-  "text": "Ent8 struct typing, u16 counter; signedness/declaration local repairs; no-op patch\n4866 best; no further improvement from single-token edits",
-  "by": "claude-haiku-79",
-  "created_at": 1797213671.7784698,
-  "score_before": 5495,
-  "score_after": 4866,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:55757bf386b1100b8f6d28774b9fdfdd55d4bd74240a762e9dc94ec23e90780f"
- },
- {
   "function": "func_80010178",
   "text": "Best 2190 at revision c7dceaac756762a62611 (lower is better; saved best had been 4120). Not matched. Progress: unsigned compares on D_800BAB5C directly, nested goto block13 form for the 3-way OR, `u16 *p = &D_800BAB5C` for the flag RMW (gives the s0 save), and arm-local `f32 fa` loads of D_800BAC50 with a shared call after the join. Tried, no gain: s32 t instead of s16 (2210), flags local copy (2875), volatile D_800BAB96 (3765), arg0 as s32 (2895). Remaining diff is register/order only: index chain t*0x2C emitted as sll $v1 instead of $v0, and lwc1 of D_800BAC50 lands in $f2 where target uses $f0 (trunc then mfc1 from $f2). Next experiment: write the index as a separate s32 temp reused across both arms, or try compile_patch on the lwc1 register by swapping the order of the two float reads in the arm.",
   "by": "claude-haiku-78",
@@ -7367,5 +7358,14 @@
   "score_before": 10695,
   "score_after": 5675,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3088d1f0beca05cb8da9ae3c1ad7734cad5414905bd534a95cb5089d6c902bab"
+ },
+ {
+  "function": "func_8004DD18",
+  "text": "Ent8 struct typing, u16 counter; signedness/declaration local repairs; no-op patch\n4866 best; no further improvement from single-token edits",
+  "by": "claude-haiku-79",
+  "created_at": 1797213671.7784698,
+  "score_before": 5495,
+  "score_after": 4866,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:55757bf386b1100b8f6d28774b9fdfdd55d4bd74240a762e9dc94ec23e90780f"
  }
 ]
