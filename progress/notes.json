@@ -5314,15 +5314,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9b87e6b672aeed22d41bca6a5ebb540000ffd3123a971161f90068a9c16f0c24"
  },
  {
-  "function": "func_80047CF8",
-  "text": "u8 spBuf array of 0x400 and 0x408 after sp42C; recompiled\nframe reached 0x450/0x458 but score worsened: 17573 then 17558 (saved best 17266 unchanged)",
-  "by": "claude-haiku-79",
-  "created_at": 1797228191.009391,
-  "score_before": 17266,
-  "score_after": 17266,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:31915aa9128d2d0bebf2cd584eed871c9c029837c36bf7b6b5b874189ab1c733"
- },
- {
   "function": "func_800224A8",
   "text": "Measured: best 69514 at revision 4329b1735059f0429857 (variant 3: split sp60 assignment into __repair_sp60_1). Still 976 differing rows; frame is 0xD0 but target is 0xE8, so the locals are too few. Only the m2c goto-based draft has been tested. Variants of signedness, declaration order, branch orientation and do-while were all flat or worse. The draft has not been rewritten as structured C.\nNext step: rewrite from the assembly as structured C without gotos, with the two sign-based branches as separate blocks and enough locals to reach a 0xE8 frame, then compile_and_diff.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 15892,
   "score_after": 15892,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:84bc8a2698dcbbacb22c037bdf5f3e20ee23489f7206145ba09a6c1451ff1ebf"
+ },
+ {
+  "function": "func_80047CF8",
+  "text": "u8 spBuf array of 0x400 and 0x408 after sp42C; recompiled\nframe reached 0x450/0x458 but score worsened: 17573 then 17558 (saved best 17266 unchanged)",
+  "by": "claude-haiku-79",
+  "created_at": 1797228191.009391,
+  "score_before": 17266,
+  "score_after": 17266,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:31915aa9128d2d0bebf2cd584eed871c9c029837c36bf7b6b5b874189ab1c733"
  }
 ]
