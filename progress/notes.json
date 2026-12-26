@@ -5184,15 +5184,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:74dffdd617a9c650c9543c097040c56da275d23b1cb59f475e471934fdbce524"
  },
  {
-  "function": "func_8001DF60",
-  "text": "Best 54040 (31.6%) at revision 398119bcdaa34473e805: shrank the draft's `u8 sp[256]` to `u8 sp[0x40]`. Frame is now 0xF8 vs target 0xF0; the saved-register stores are offset by 8 bytes, so the frame is 8 bytes too big. Target saves s5 at 0xcc, s7 at 0xd4, s6 at 0xd0, ra at 0xdc. Draft is still a goto-heavy m2c draft; target has 791 insns vs 716 in draft.\nAlso: the link warns that `sqrtf` is not a known symbol. Resolve it before testing permutations. Several warnings: pointer/integer assignments at lines 135, 215, 221, 232, 412 and pointer-integer compare at 228 suggest the sp-slots are typed wrongly.\nNext step: fix the 8-byte frame error (try sp[0x38] or add a 4-byte local), then fix the pointer/integer assignments before tuning registers.",
-  "by": "claude-haiku-79",
-  "created_at": 1797228391.523007,
-  "score_before": 54600,
-  "score_after": 54040,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5529d4a89b24d81942814a9e9851bfaee1064884fbcabc9ce6a0ff47f6cb0365"
- },
- {
   "function": "func_80015A1C",
   "text": "Releasing with a reason: this is a 3240-byte function, and the draft is far from the target (30467, 463 mismatch rows). The local-repair families gave only one small gain (signedness), and the rest were flat or worse. A real match needs a full structured rewrite of the four-branch camera/target logic and the func_80025BD4 argument layout, which is beyond this pass. Best kept at 30467 (revision 96828f9a780bf5e7f073).",
   "by": "claude-haiku-79",
@@ -6250,15 +6241,6 @@
   "score_before": 10969,
   "score_after": 8209,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dc1f66284686177fcf0593ef78096d5abeb04b2c2abe8d32350b5e00cc8c386f"
- },
- {
-  "function": "func_8001DF60",
-  "text": "Profile probe: this saved C scores 45927 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 54040 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797703490.639501,
-  "score_before": 54040,
-  "score_after": 45927,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5529d4a89b24d81942814a9e9851bfaee1064884fbcabc9ce6a0ff47f6cb0365"
  },
  {
   "function": "func_80041970",
@@ -7376,5 +7358,23 @@
   "score_before": 69614,
   "score_after": 69514,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3a51767d04bab27126298bf17a89299376944484c98a5aaa33fe7db24445df83"
+ },
+ {
+  "function": "func_8001DF60",
+  "text": "Best 54040 (31.6%) at revision 398119bcdaa34473e805: shrank the draft's `u8 sp[256]` to `u8 sp[0x40]`. Frame is now 0xF8 vs target 0xF0; the saved-register stores are offset by 8 bytes, so the frame is 8 bytes too big. Target saves s5 at 0xcc, s7 at 0xd4, s6 at 0xd0, ra at 0xdc. Draft is still a goto-heavy m2c draft; target has 791 insns vs 716 in draft.\nAlso: the link warns that `sqrtf` is not a known symbol. Resolve it before testing permutations. Several warnings: pointer/integer assignments at lines 135, 215, 221, 232, 412 and pointer-integer compare at 228 suggest the sp-slots are typed wrongly.\nNext step: fix the 8-byte frame error (try sp[0x38] or add a 4-byte local), then fix the pointer/integer assignments before tuning registers.",
+  "by": "claude-haiku-79",
+  "created_at": 1797228391.523007,
+  "score_before": 54600,
+  "score_after": 54040,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5529d4a89b24d81942814a9e9851bfaee1064884fbcabc9ce6a0ff47f6cb0365"
+ },
+ {
+  "function": "func_8001DF60",
+  "text": "Profile probe: this saved C scores 45927 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 54040 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797703490.639501,
+  "score_before": 54040,
+  "score_after": 45927,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5529d4a89b24d81942814a9e9851bfaee1064884fbcabc9ce6a0ff47f6cb0365"
  }
 ]
