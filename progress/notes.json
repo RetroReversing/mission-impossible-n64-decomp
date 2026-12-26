@@ -7367,5 +7367,14 @@
   "score_before": 10125,
   "score_after": 8130,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4c56db7ccd26a7136225f1ad8b382880cbc42a1bf33d274f01dd829898af6cf7"
+ },
+ {
+  "function": "func_80049960",
+  "text": "Matched by one typed rewrite from the target: 20-byte Msg records (key, flags, unk4, unk8, subs/bytes) for D_8008AB28, D_8008A4E8 and D_8008A894; s16 index loaded from a u8 global; a goto loop (a while moves the returning arms out and hoists the row offset, 12771 against 680); one s16 result local compared by separate ifs; and the row picked by switch (D_8008AC28) { case 0; case 1; case -1: default: } (680 -> 0).",
+  "by": "manual-173a769d41df4157",
+  "created_at": 1798299917.395365,
+  "score_before": 8707,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6fedd91b9f2cf24a28f17a7e70f60bf80e39a867e9a96f013fef5104e34631a0"
  }
 ]
