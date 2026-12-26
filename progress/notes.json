@@ -4286,15 +4286,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fdbacc437c2a893c4ee53c99dcfb5423a86de69bdfae8bb94a55282f0c5f020d"
  },
  {
-  "function": "func_80045434",
-  "text": "Not matched. Best 7062 at revision 193064e9136a6d9e3684 (m2c draft rewritten with plain casts, no M2C macros). The target frame is 0x58 with s0-s4 and ra saved; the candidate frame is 0x50 with s0-s5. So the target holds one extra live value across the loop (it keeps `*arg0` in s4 and saves s0..s4). Next step: add one more local (e.g. a second s16 or u16 temp used across func_800449A8) so the frame grows by 8, then check that `move $s4,$a0` lines up with `lw $a0,($s4)`.",
-  "by": "claude-haiku-79",
-  "created_at": 1797211735.333262,
-  "score_before": 7062,
-  "score_after": 7062,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:576be5416b8da3b34bdddeaea19caa40ee177ddea110e8fee173fcd9975507cf"
- },
- {
   "function": "func_8005200C",
   "text": "Best 1677 (89.2%), revision 1c344e66dab16996c5d8. Structure matches: func_800287E0 result stored to sp24 and passed to func_800286D4(sp24,&sp18) and func_80028804(sp24); two func_80035DCC calls (first to temp_s0, second's [5] byte added to temp_s0[4]); outer do-while with inner loop; strlen check on temp_s1; func_8006DB84 call. Remaining: frame is 0x68 in ours vs 0x60 in target (one extra 8-byte slot; not fixed by u8/s32 temp_v0 or by temp_v1 type). Target loads [4] before [5] (lbu v1,4(s0) first); ours loads [5] first. Arg a0-a2 for func_8006C9A0 are u8 in target (0xff/0x80 immediates); ours use s8 in the prototype. Tried without gain: var_s5 as s32 (1937), temp_v1 s32 (1937), temp_v0 s32 (1702). Next step: reproduce the target's load order by splitting temp_s7 into two statements after the second call, and look for the spill that adds the 8 bytes (try removing sp34 local or making sp18 part of a struct).",
   "by": "claude-haiku-78",
@@ -7367,5 +7358,14 @@
   "score_before": 1510,
   "score_after": 830,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3498ed23bc2c166ba244f31f0ed4365ef15fef54e4483400029332c84a2109b8"
+ },
+ {
+  "function": "func_80045434",
+  "text": "Not matched. Best 7062 at revision 193064e9136a6d9e3684 (m2c draft rewritten with plain casts, no M2C macros). The target frame is 0x58 with s0-s4 and ra saved; the candidate frame is 0x50 with s0-s5. So the target holds one extra live value across the loop (it keeps `*arg0` in s4 and saves s0..s4). Next step: add one more local (e.g. a second s16 or u16 temp used across func_800449A8) so the frame grows by 8, then check that `move $s4,$a0` lines up with `lw $a0,($s4)`.",
+  "by": "claude-haiku-79",
+  "created_at": 1797211735.333262,
+  "score_before": 7062,
+  "score_after": 7062,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:576be5416b8da3b34bdddeaea19caa40ee177ddea110e8fee173fcd9975507cf"
  }
 ]
