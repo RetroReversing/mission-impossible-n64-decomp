@@ -5077,15 +5077,6 @@
   "score_after": 12773
  },
  {
-  "function": "func_8002A904",
-  "text": "Best 12823 (63.9%, revision 49f51ae715a55eeb0d4e). Target is 375 insns with a 0x70 frame; candidate frame is 0x60. Key finding: the target computes sqrt inline with `sqrt.s $fv1,$fa0` followed by a NaN check (c.eq.s), not a call to sqrtf. The candidate calls `sqrtf` (jal ?sqrtf), which fails to link. Replacing it with __builtin_sqrtf (revision d710336588589a453aeb) made no difference, so the compiler here does not emit sqrt.s for that builtin. The NaN-fallback call to func_80073A30 is likely the libm sqrt error path. Also the target has 4 extra saved fp regs (f20-f28) and the frame is 0x10 larger. Next step: test a sqrt form that GCC 2.7.2 kmc lowers to sqrt.s (for example a float expression `sqrtf` with -O2 and no call, or try_compiler/search_flags on the sqrt path), then fix the frame by adding the extra fp locals.\ncompile with __builtin_sqrtf in place of sqrtf (revision d710336588589a453aeb)\nno effect; still jal sqrtf and a link error",
-  "by": "claude-haiku-78",
-  "created_at": 1797224641.05863,
-  "score_before": 12823,
-  "score_after": 12823,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:315a63c848f93cb7a9b7affa3d281632e838410acc884f8da356ee8ebfcaf9e7"
- },
- {
   "function": "func_80034B1C",
   "text": "Two hand-written rewrites tried, both worse than saved best 6245. (1) Inline two bounding-box passes plus direction mask chain plus flags loop: 23797, target frame 0x30 vs ours 0x38, s-register set differs. (2) Same with a static helper find_best: 25201, and the link fails because find_best is not a symbol in the ROM, so helpers cannot be used here. Facts learned: Rec is 16 bytes with s16 fields xmin@0, key@2, zmin@4, xmax@6, zmax@8; pass 1 uses f[0], f[2] and no +180 heading; pass 2 uses f[3], f[5] and +180. The mask chain's 157.5 constant is D_80091920 in pass 2 and D_80091928 in pass 1 (the compiler diff flagged the swap). Next step: start from saved best 6245 and make the second-pass loop a shared-variable structure matching the target's s-register layout (s5=arg0, s6=arg1, s3=count, s2=table ptr); do not introduce helper functions.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 17428,
   "score_after": 17382,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:abdb95c63bf87b9b7ef7a0a2d26541b844a1850eea2352bb1e55ec60c190f16f"
+ },
+ {
+  "function": "func_8002A904",
+  "text": "Best 12823 (63.9%, revision 49f51ae715a55eeb0d4e). Target is 375 insns with a 0x70 frame; candidate frame is 0x60. Key finding: the target computes sqrt inline with `sqrt.s $fv1,$fa0` followed by a NaN check (c.eq.s), not a call to sqrtf. The candidate calls `sqrtf` (jal ?sqrtf), which fails to link. Replacing it with __builtin_sqrtf (revision d710336588589a453aeb) made no difference, so the compiler here does not emit sqrt.s for that builtin. The NaN-fallback call to func_80073A30 is likely the libm sqrt error path. Also the target has 4 extra saved fp regs (f20-f28) and the frame is 0x10 larger. Next step: test a sqrt form that GCC 2.7.2 kmc lowers to sqrt.s (for example a float expression `sqrtf` with -O2 and no call, or try_compiler/search_flags on the sqrt path), then fix the frame by adding the extra fp locals.\ncompile with __builtin_sqrtf in place of sqrtf (revision d710336588589a453aeb)\nno effect; still jal sqrtf and a link error",
+  "by": "claude-haiku-78",
+  "created_at": 1797224641.05863,
+  "score_before": 12823,
+  "score_after": 12823,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:315a63c848f93cb7a9b7affa3d281632e838410acc884f8da356ee8ebfcaf9e7"
  }
 ]
