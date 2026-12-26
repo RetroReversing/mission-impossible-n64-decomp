@@ -4782,14 +4782,6 @@
   "score_after": 3650
  },
  {
-  "function": "func_8005553C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted for session effort reasons. The m2c draft's control flow is loose (the var_a0 chain and the loop_21 goto), so it needs a from-assembly rewrite before compiling.",
-  "by": "claude-haiku-79",
-  "created_at": 1797219676.294029,
-  "score_before": 11500,
-  "score_after": 11500
- },
- {
   "function": "func_80050EC4",
   "text": "Best kept: revision 49d921b2c551264cfc5d, score 5410 (from 8095). Structure: dispatch on D_8008AC3A (state byte at AC38+2); state==1 -> goto case1 block at end of function (timer D_8008AC3B += 10, func_800564D0, 4x func_80063A10, state++ when timer>=0xF0); state<2 -> tail (state 0) or dflt (negative); state 2 and 3 blocks; tail = func_80027828 check then state++; dflt = func_80056300 + func_8003AB44 path setting state=0, timer=0x60, returning 1. Tried: case1 first (5475); nested else-if dispatch with case1 as if-body (9890, worse, discarded). Remaining diff is branch layout and arg-setup order: target has beqz 0x284 / beq 0x12c / beq 0x54 forward jumps, and the case1 and dflt argument setup is scheduled differently. Next step: reproduce the target's layout by putting dflt and the state-3 block before the state-2 block, then re-check the forward-branch orientation.\ndispatch with case1 as goto target at end; nested else-if dispatch\n5410 best; nested else-if worse at 9890",
   "by": "claude-haiku-79",
@@ -5879,15 +5871,6 @@
   "score_before": 3650,
   "score_after": 3650,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1d26846f972b053ab5ffec3376267420d0ad6cd00394750d1edef6d773edd69f"
- },
- {
-  "function": "func_8005553C",
-  "text": "Not matched. The saved m2c draft (11500) is still the best. My from-assembly rewrites score 14125 to 16805. The main gap is frame size and register pressure: the target uses a 0x48 frame with s0 = arg1 (sign-extended once), s1 = D_8009C770 pointer, s2 = count, s3 = arg0, s4 = step (10 or 12), s6 = arg2, and ra. My versions spill to fp/s7 and a 0x50 frame, and they recompute the sign-extension in $v0. Next step: keep the draft's control flow, but declare the pointer as s8 *p and the count as s32 n in the same scope, make step and arg1 sign-extended once up front, and reduce live locals before trying register-only changes.",
-  "by": "claude-haiku-79",
-  "created_at": 1797271244.5234072,
-  "score_before": 11500,
-  "score_after": 11500,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0a4ef5af8ad0570873575f708b62e5e84c1202d29233c17625566da58c7c7485"
  },
  {
   "function": "func_80050A0C",
@@ -7376,5 +7359,22 @@
   "score_before": 9384,
   "score_after": 9384,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:73280b33f2b5fff03627aefff367e7cfb6ba9545d6b81d4deb0023d2635f91a6"
+ },
+ {
+  "function": "func_8005553C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted for session effort reasons. The m2c draft's control flow is loose (the var_a0 chain and the loop_21 goto), so it needs a from-assembly rewrite before compiling.",
+  "by": "claude-haiku-79",
+  "created_at": 1797219676.294029,
+  "score_before": 11500,
+  "score_after": 11500
+ },
+ {
+  "function": "func_8005553C",
+  "text": "Not matched. The saved m2c draft (11500) is still the best. My from-assembly rewrites score 14125 to 16805. The main gap is frame size and register pressure: the target uses a 0x48 frame with s0 = arg1 (sign-extended once), s1 = D_8009C770 pointer, s2 = count, s3 = arg0, s4 = step (10 or 12), s6 = arg2, and ra. My versions spill to fp/s7 and a 0x50 frame, and they recompute the sign-extension in $v0. Next step: keep the draft's control flow, but declare the pointer as s8 *p and the count as s32 n in the same scope, make step and arg1 sign-extended once up front, and reduce live locals before trying register-only changes.",
+  "by": "claude-haiku-79",
+  "created_at": 1797271244.5234072,
+  "score_before": 11500,
+  "score_after": 11500,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0a4ef5af8ad0570873575f708b62e5e84c1202d29233c17625566da58c7c7485"
  }
 ]
