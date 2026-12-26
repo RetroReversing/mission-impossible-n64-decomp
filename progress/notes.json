@@ -5234,15 +5234,6 @@
   "score_after": 12773
  },
  {
-  "function": "func_80019B34",
-  "text": "Best 5240 (revision 85fc9b0e229345f220b2, m2c draft with symbol-access repair). Target is 321 insns, frame 0x18 with f20/f22/f24 saved, not matched. Hand rewrite (revision 0970addeea2af4f0d485, score 23382) dropped most control flow, so discard it. Local repairs on 85fc9b0e: clamp_copy_locals equal at 5240; else_head_goto_copy 5635 and arm_constants_to_head 5600 worse. Remaining diff: target has `move $a3,$a1` and a `c.eq.s`/`bc1t` block at the top that the draft lacks, and the fp save set differs. Next step: check the target top block with get_assembly(focus=\"mismatch\") to see whether it is a call or a float-equality guard before rewriting.",
-  "by": "claude-haiku-78",
-  "created_at": 1797224504.302619,
-  "score_before": 5345,
-  "score_after": 5345,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:50e4f37c767f0e6da305cebf77b00b5125f1e47957fe6f6070489011590b8d19"
- },
- {
   "function": "func_8002A904",
   "text": "Best 12823 (63.9%, revision 49f51ae715a55eeb0d4e). Target is 375 insns with a 0x70 frame; candidate frame is 0x60. Key finding: the target computes sqrt inline with `sqrt.s $fv1,$fa0` followed by a NaN check (c.eq.s), not a call to sqrtf. The candidate calls `sqrtf` (jal ?sqrtf), which fails to link. Replacing it with __builtin_sqrtf (revision d710336588589a453aeb) made no difference, so the compiler here does not emit sqrt.s for that builtin. The NaN-fallback call to func_80073A30 is likely the libm sqrt error path. Also the target has 4 extra saved fp regs (f20-f28) and the frame is 0x10 larger. Next step: test a sqrt form that GCC 2.7.2 kmc lowers to sqrt.s (for example a float expression `sqrtf` with -O2 and no call, or try_compiler/search_flags on the sqrt path), then fix the frame by adding the extra fp locals.\ncompile with __builtin_sqrtf in place of sqrtf (revision d710336588589a453aeb)\nno effect; still jal sqrtf and a link error",
   "by": "claude-haiku-78",
@@ -7367,5 +7358,14 @@
   "score_before": 7525,
   "score_after": 7155,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0b37879f64689159147da40e0038345bb5df94d1cbbd070e47aa1faf7509bf59"
+ },
+ {
+  "function": "func_80019B34",
+  "text": "Best 5240 (revision 85fc9b0e229345f220b2, m2c draft with symbol-access repair). Target is 321 insns, frame 0x18 with f20/f22/f24 saved, not matched. Hand rewrite (revision 0970addeea2af4f0d485, score 23382) dropped most control flow, so discard it. Local repairs on 85fc9b0e: clamp_copy_locals equal at 5240; else_head_goto_copy 5635 and arm_constants_to_head 5600 worse. Remaining diff: target has `move $a3,$a1` and a `c.eq.s`/`bc1t` block at the top that the draft lacks, and the fp save set differs. Next step: check the target top block with get_assembly(focus=\"mismatch\") to see whether it is a call or a float-equality guard before rewriting.",
+  "by": "claude-haiku-78",
+  "created_at": 1797224504.302619,
+  "score_before": 5345,
+  "score_after": 5345,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:50e4f37c767f0e6da305cebf77b00b5125f1e47957fe6f6070489011590b8d19"
  }
 ]
