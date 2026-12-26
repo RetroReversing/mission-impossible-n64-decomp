@@ -5165,15 +5165,6 @@
   "score_after": 13153
  },
  {
-  "function": "func_80014080",
-  "text": "Not closer in this session. Best compiling revision 6ed85bf5e39fb5d5653b scores 13697 (69.2%). Two structural variants were tried: a local flags pointer (14510, worse) and the goto-free-looking draft (the draft itself). The gap is structural: target frame is 0x38 (ra at 0x30, s3 at 0x2c) versus 0x30, and the target keeps $s1 holding &D_800BAB5C across the first block, which C-level local pointers did not reproduce. Local edits did not reduce the difference. Next agent should start from 6ed85bf and look at the frame first.\nlocal pointer flags = &D_800BAB5C across all uses\nscore 14510 (worse than 13697)",
-  "by": "claude-haiku-78",
-  "created_at": 1797226909.652559,
-  "score_before": 13697,
-  "score_after": 13697,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d5a1ed74c335151267d1a17821d9d24b7238fb18aaaaf4dacf3d676f122a92b8"
- },
- {
   "function": "func_80057140",
   "text": "Saved best 40850 (11.5%) at revision 521185e1cbac940ee5b4 is a raw m2c switch and is not close. The dispatcher is switch(temp_v1 = func_800629E0(arg1,1) & 0xFFFF) with cases 0x00-0x47 calling func_80057918..func_8005A0D8 with (arg0,arg1,arg2), and cases 0x11/0x24/0x25/0x28/0x29/0x1B calling zero-arg callees. The linker reports the jump table jtbl_80092180 differs from ROM: ours starts 0x800571A8, ROM starts 0x800571B0 (differs 0x80092183-0x800922A0). So the case-to-body layout or the case set/ordering is wrong, not just registers. Also 532 differing rows, and the target has 'move $a0,$s0 / move $a1,$s2 / move $a2,$s3' before each call, which the candidate does not reproduce. Next step: confirm the case count and whether the target uses a dense jump table for 0x00-0x47 (the ROM table is 0x48 entries) and rebuild the switch with cases in value order before touching call args.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 17266,
   "score_after": 17266,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:31915aa9128d2d0bebf2cd584eed871c9c029837c36bf7b6b5b874189ab1c733"
+ },
+ {
+  "function": "func_80014080",
+  "text": "Not closer in this session. Best compiling revision 6ed85bf5e39fb5d5653b scores 13697 (69.2%). Two structural variants were tried: a local flags pointer (14510, worse) and the goto-free-looking draft (the draft itself). The gap is structural: target frame is 0x38 (ra at 0x30, s3 at 0x2c) versus 0x30, and the target keeps $s1 holding &D_800BAB5C across the first block, which C-level local pointers did not reproduce. Local edits did not reduce the difference. Next agent should start from 6ed85bf and look at the frame first.\nlocal pointer flags = &D_800BAB5C across all uses\nscore 14510 (worse than 13697)",
+  "by": "claude-haiku-78",
+  "created_at": 1797226909.652559,
+  "score_before": 13697,
+  "score_after": 13697,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d5a1ed74c335151267d1a17821d9d24b7238fb18aaaaf4dacf3d676f122a92b8"
  }
 ]
