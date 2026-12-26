@@ -5011,14 +5011,6 @@
   "score_after": 6465
  },
  {
-  "function": "func_80013C74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 7972 (revision 5e567a3668a08c658559). Tried one try_local_repairs compare on the starting draft: signedness, declaration order and local width variants gave no gain. The target frame is 0x18 and saves s0 at 0x10. The candidate has frame 0x10 and no s0, so a value is kept live across the first call (func_8000E2EC) that the draft does not model. Next step (untested): read the asm from the start, find which value sits in s0 across that call, and add a local for it.",
-  "by": "claude-haiku-78",
-  "created_at": 1797223544.078391,
-  "score_before": 7972,
-  "score_after": 7972
- },
- {
   "function": "func_8001D4D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked. Draft is 1128 bytes with a float loop over D_800BABC8 (12-byte rows) and sqrtf/func_800684CC calls. Next agent: start from get_assembly, not the draft.",
   "by": "claude-haiku-78",
@@ -5849,15 +5841,6 @@
   "score_before": 3995,
   "score_after": 1125,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:271d07b57fd5794ccfcb60a26d71fb173a5cb400cc470e856b550e0e56b203b9"
- },
- {
-  "function": "func_80013C74",
-  "text": "Stalled at 7972 (saved best, revision 5e567a3668a08c658559). Four compiles tried, none better: (1) plain locals and a simplified range check, 8717; (2) flags held in a local u16, 9172; (3) the local-repair pass found no improving patch. The target keeps D_800BAB5C's address in $s0 (lui $s0 reloaded 4 times) with a 0x18 frame (sw $s0 at 0x10, sw $ra at 0x14). Every candidate puts $ra at 0x10 and never saves $s0, so the stack layout and the address-register choice are the open problem. Next step: write the first if-chain using a single `u16 *` pointer to D_800BAB5C so the compiler keeps it in $s0, then check the frame before touching constants.",
-  "by": "claude-haiku-79",
-  "created_at": 1797269257.641803,
-  "score_before": 8182,
-  "score_after": 8182,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4b43ca88b3daa37497712d7e84269c0856bc5f5612fcc8b83f0cb7efecb042fb"
  },
  {
   "function": "func_8001D4D8",
@@ -7376,5 +7359,22 @@
   "score_before": 8707,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6fedd91b9f2cf24a28f17a7e70f60bf80e39a867e9a96f013fef5104e34631a0"
+ },
+ {
+  "function": "func_80013C74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 7972 (revision 5e567a3668a08c658559). Tried one try_local_repairs compare on the starting draft: signedness, declaration order and local width variants gave no gain. The target frame is 0x18 and saves s0 at 0x10. The candidate has frame 0x10 and no s0, so a value is kept live across the first call (func_8000E2EC) that the draft does not model. Next step (untested): read the asm from the start, find which value sits in s0 across that call, and add a local for it.",
+  "by": "claude-haiku-78",
+  "created_at": 1797223544.078391,
+  "score_before": 7972,
+  "score_after": 7972
+ },
+ {
+  "function": "func_80013C74",
+  "text": "Stalled at 7972 (saved best, revision 5e567a3668a08c658559). Four compiles tried, none better: (1) plain locals and a simplified range check, 8717; (2) flags held in a local u16, 9172; (3) the local-repair pass found no improving patch. The target keeps D_800BAB5C's address in $s0 (lui $s0 reloaded 4 times) with a 0x18 frame (sw $s0 at 0x10, sw $ra at 0x14). Every candidate puts $ra at 0x10 and never saves $s0, so the stack layout and the address-register choice are the open problem. Next step: write the first if-chain using a single `u16 *` pointer to D_800BAB5C so the compiler keeps it in $s0, then check the frame before touching constants.",
+  "by": "claude-haiku-79",
+  "created_at": 1797269257.641803,
+  "score_before": 8182,
+  "score_after": 8182,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4b43ca88b3daa37497712d7e84269c0856bc5f5612fcc8b83f0cb7efecb042fb"
  }
 ]
