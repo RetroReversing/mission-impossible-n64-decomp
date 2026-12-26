@@ -5181,15 +5181,6 @@
   "score_after": 13153
  },
  {
-  "function": "func_80014778",
-  "text": "Best 9384 (79% match) at revision 6677f90c8b4b602bdf62 is not close. Target frame is 0x58 with f20/f22 saved (sdc1 $fs0/$fs1 at 0x48/0x50), ra at 0x40, s1 at 0x3c, s0 at 0x38. Candidate frame is 0x40 with ra at 0x3c, so the float locals are wrong and the stack set must be rebuilt first. Target uses f20 across three swc1 stores to (s0) and addiu $s1,$sp,0x1c twice. Candidate uses sp18[2]/sp20[3] arrays that the target does not match. Patch-level tuning on this revision will not fix the frame. Next step: rewrite the float locals to match the 0x58 frame (likely a few extra f32 temps live across func_80067500 and func_80025BD4), then re-check stack offsets before touching registers.",
-  "by": "claude-haiku-79",
-  "created_at": 1797226826.145219,
-  "score_before": 9384,
-  "score_after": 9384,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:73280b33f2b5fff03627aefff367e7cfb6ba9545d6b81d4deb0023d2635f91a6"
- },
- {
   "function": "func_80014080",
   "text": "Not closer in this session. Best compiling revision 6ed85bf5e39fb5d5653b scores 13697 (69.2%). Two structural variants were tried: a local flags pointer (14510, worse) and the goto-free-looking draft (the draft itself). The gap is structural: target frame is 0x38 (ra at 0x30, s3 at 0x2c) versus 0x30, and the target keeps $s1 holding &D_800BAB5C across the first block, which C-level local pointers did not reproduce. Local edits did not reduce the difference. Next agent should start from 6ed85bf and look at the frame first.\nlocal pointer flags = &D_800BAB5C across all uses\nscore 14510 (worse than 13697)",
   "by": "claude-haiku-78",
@@ -7376,5 +7367,14 @@
   "score_before": 69783,
   "score_after": 69783,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d7f071a1ffb7caa3f452708e79824fa6795cb1ff297d82261f56d09d62fcd4ee"
+ },
+ {
+  "function": "func_80014778",
+  "text": "Best 9384 (79% match) at revision 6677f90c8b4b602bdf62 is not close. Target frame is 0x58 with f20/f22 saved (sdc1 $fs0/$fs1 at 0x48/0x50), ra at 0x40, s1 at 0x3c, s0 at 0x38. Candidate frame is 0x40 with ra at 0x3c, so the float locals are wrong and the stack set must be rebuilt first. Target uses f20 across three swc1 stores to (s0) and addiu $s1,$sp,0x1c twice. Candidate uses sp18[2]/sp20[3] arrays that the target does not match. Patch-level tuning on this revision will not fix the frame. Next step: rewrite the float locals to match the 0x58 frame (likely a few extra f32 temps live across func_80067500 and func_80025BD4), then re-check stack offsets before touching registers.",
+  "by": "claude-haiku-79",
+  "created_at": 1797226826.145219,
+  "score_before": 9384,
+  "score_after": 9384,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:73280b33f2b5fff03627aefff367e7cfb6ba9545d6b81d4deb0023d2635f91a6"
  }
 ]
