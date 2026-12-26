@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -232,7 +233,7 @@ void func_800378B8(void **arg0, void *arg1) {
     temp_a3 = M2C_FIELD(sp20, u16 *, 2);
     M2C_FIELD(temp_s2, s32 *, 0) = 0xBA000402;
     M2C_FIELD(temp_s2, s32 *, 4) = 0x20;
-    M2C_FIELD(temp_s2, s32 *, 8) = 0xBA000602;
+    M2C_FIELD(temp_s2, s32 *, 0) = 0xBA000602;
     M2C_FIELD(temp_s2_2, s32 *, 4) = 0;
     temp_s1 = (temp_a1 - 1) * 8;
     temp_s6 = temp_a1 * 8;

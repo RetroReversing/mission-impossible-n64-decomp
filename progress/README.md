@@ -14,8 +14,8 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 - **Compiler:** gcc-2.7.2-kmc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1591 matching function(s), 40 best attempt(s)
-- **Completion:** 1,591 / 1,600 functions (99.4%). 95 set aside, excluded from completion.
+- **Progress:** 1597 matching function(s), 34 best attempt(s)
+- **Completion:** 1,597 / 1,600 functions (99.8%). 95 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder

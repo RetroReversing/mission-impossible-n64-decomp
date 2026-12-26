@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798328829.896889,
- "revision": 1861,
+ "saved_at": 1798329568.204705,
+ "revision": 1862,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -289,84 +289,6 @@
     "-mfp32",
     "-O1"
    ]
-  },
-  "206664:2147687240": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "func_80031B48",
-   "vram": 2147687240
-  },
-  "279828:2147760404": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "func_80043914",
-   "vram": 2147760404
-  },
-  "401172:2147881748": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "func_80061314",
-   "vram": 2147881748
-  },
-  "192760:2147673336": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "func_8002E4F8",
-   "vram": 2147673336
-  },
-  "182880:2147663456": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "func_8002BE60",
-   "vram": 2147663456
-  },
-  "187648:2147668224": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "func_8002D100",
-   "vram": 2147668224
   }
  },
  "instructions": "",
@@ -383,8 +305,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "func_80000450": {
@@ -2964,7 +2885,8 @@
   "func_8002BE60": {
    "vram": 2147663456,
    "matched_by": "manual-04b687d01d044fa4",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_8002BE60.c"
   },
   "func_8002CC74": {
    "vram": 2147667060,
@@ -2987,12 +2909,14 @@
   "func_8002D100": {
    "vram": 2147668224,
    "matched_by": "manual-15f58c610b4b470e",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_8002D100.c"
   },
   "func_8002E4F8": {
    "vram": 2147673336,
    "matched_by": "manual-15f58c610b4b470e",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_8002E4F8.c"
   },
   "func_800301C0": {
    "vram": 2147680704,
@@ -3033,7 +2957,8 @@
   "func_80031B48": {
    "vram": 2147687240,
    "matched_by": "manual-d28fb4c4afec4876",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_80031B48.c"
   },
   "func_800331E0": {
    "vram": 2147693024,
@@ -3300,7 +3225,7 @@
   },
   "func_800378B8": {
    "vram": 2147711160,
-   "best_score": 113800,
+   "best_score": 113655,
    "best_by": "autopilot"
   },
   "func_800392EC": {
@@ -3887,7 +3812,7 @@
   },
   "func_8003EC10": {
    "vram": 2147740688,
-   "best_score": 145694,
+   "best_score": 143483,
    "best_by": "autopilot"
   },
   "func_80041740": {
@@ -4067,7 +3992,8 @@
   "func_80043914": {
    "vram": 2147760404,
    "matched_by": "manual-20ada9ac972a4e83",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_80043914.c"
   },
   "func_800449A8": {
    "vram": 2147764648,
@@ -7270,7 +7196,8 @@
   "func_80061314": {
    "vram": 2147881748,
    "matched_by": "manual-0ab49b1b69f441cd",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_80061314.c"
   },
   "func_8006255C": {
    "vram": 2147886428,
@@ -22122,7 +22049,7 @@
   },
   {
    "address": 2148033264,
-   "type": "Puff *",
+   "type": "Part *",
    "source": "match"
   },
   {
@@ -22136,7 +22063,27 @@
    "source": "match"
   },
   {
+   "address": 2148039520,
+   "type": "u32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148039600,
+   "type": "u32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148039680,
+   "type": "u32[]",
+   "source": "match"
+  },
+  {
    "address": 2148039760,
+   "type": "u32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148039792,
    "type": "u32[]",
    "source": "match"
   },
@@ -24187,12 +24134,12 @@
   },
   {
    "address": 2148088552,
-   "type": "QuadVtx *",
+   "type": "Vert *",
    "source": "match"
   },
   {
    "address": 2148088556,
-   "type": "QuadVtx *",
+   "type": "Vert *",
    "source": "match"
   },
   {
@@ -24802,7 +24749,7 @@
   },
   {
    "address": 2148096960,
-   "type": "Entry[]",
+   "type": "Decals",
    "source": "match"
   },
   {
@@ -24817,7 +24764,7 @@
   },
   {
    "address": 2148097768,
-   "type": "Entry[]",
+   "type": "Flashes",
    "source": "match"
   },
   {
