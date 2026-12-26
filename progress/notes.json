@@ -5013,15 +5013,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:cb06b28c3e9b1a27e7b087c0ebca84e981f03d55808283f306db0bfdd0505e3e"
  },
  {
-  "function": "func_80019760",
-  "text": "Best kept at score 4742 (revision 1ecccbf32bee6a07ad5a, the draft plus a permuter sqrtf-fallback repair; 99 displayed mismatch rows). Target is 266 insns with a 0x58 frame that saves $s0, $s1, $ra and $fs0 (sdc1 at 0x50): mine is 0x48 with no $fs0 save, so the function has float locals the draft lacks (the 0x28 block holds three floats from D_800BAB80 at offsets 0x18/0x1A/0x1C, and the 0x18 slot holds the sp18 out-param). The first instructions are `lui/lhu D_800BAB5C`, `sb zero, D_800BABA0`, then the 0x20/0x40 and 0x100/0x200 tests on the flags word; the draft's first condition is structurally right. Variants tried by try_local_repairs: callee width (s32 for func_8000EF90), global struct wrap, deep do-while fence, sp20 as u32, split var_ft0 lifetime: 4742 (equal), 5513, 6539, 7720 (worse). Next step: fix the frame first: add an f32 local next to sp28[3] so $fs0 is live across the sqrt/func_800684CC calls, then re-compare the prologue before touching the branch conditions.",
-  "by": "claude-haiku-79",
-  "created_at": 1797221620.047467,
-  "score_before": 5529,
-  "score_after": 4742,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b723975a67e1d124c36294202965900e682b0740382525c2d7214ea513f74777"
- },
- {
   "function": "func_8003AB44",
   "text": "Best 80 (99.6%, revision 7510c9cd0bc45df69924; the saved best is the per-case version). The target is a switch on D_800892E0 with case groups 0,1,2,3,4/5 and default. Each case calls func_80056300 with the arguments in the C, then does D_800892E0 = (u16)D_800892E0 + 1 and returns 0. Default stores 0 and returns 1. Remaining diff: rows 213-217 use $v0 in the target and $v1 in mine (increment tail register choice). Tried: call_one_shot_scope wraps (290-892, worse); a shared post-switch increment with break (1110, worse, target keeps the increment duplicated per case). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then change only the case-0 increment expression type (drop the u16 cast or use an s32 temporary) and compile.\ncall_one_shot_scope wraps; shared post-switch increment with break\nwraps 290-892 worse; shared tail 1110 worse; per-case version best at 80",
   "by": "claude-haiku-78",
@@ -7367,5 +7358,14 @@
   "score_before": 7062,
   "score_after": 7062,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:576be5416b8da3b34bdddeaea19caa40ee177ddea110e8fee173fcd9975507cf"
+ },
+ {
+  "function": "func_80019760",
+  "text": "Best kept at score 4742 (revision 1ecccbf32bee6a07ad5a, the draft plus a permuter sqrtf-fallback repair; 99 displayed mismatch rows). Target is 266 insns with a 0x58 frame that saves $s0, $s1, $ra and $fs0 (sdc1 at 0x50): mine is 0x48 with no $fs0 save, so the function has float locals the draft lacks (the 0x28 block holds three floats from D_800BAB80 at offsets 0x18/0x1A/0x1C, and the 0x18 slot holds the sp18 out-param). The first instructions are `lui/lhu D_800BAB5C`, `sb zero, D_800BABA0`, then the 0x20/0x40 and 0x100/0x200 tests on the flags word; the draft's first condition is structurally right. Variants tried by try_local_repairs: callee width (s32 for func_8000EF90), global struct wrap, deep do-while fence, sp20 as u32, split var_ft0 lifetime: 4742 (equal), 5513, 6539, 7720 (worse). Next step: fix the frame first: add an f32 local next to sp28[3] so $fs0 is live across the sqrt/func_800684CC calls, then re-compare the prologue before touching the branch conditions.",
+  "by": "claude-haiku-79",
+  "created_at": 1797221620.047467,
+  "score_before": 5529,
+  "score_after": 4742,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b723975a67e1d124c36294202965900e682b0740382525c2d7214ea513f74777"
  }
 ]
