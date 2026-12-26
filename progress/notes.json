@@ -5235,15 +5235,6 @@
   "score_after": 57883
  },
  {
-  "function": "func_80065AF8",
-  "text": "Not matched. Best now revision 13fdce081a213ca0bc93 at score 62777 (local_width variant 4: s16 sp10 -> wait, the variant changed s32 var_v1 to short). Still far from match: target frame is 0x108 (ra at 0xec), candidate 0x128 (s6 spill at 0x100). This is a GBI display-list emitter with per-vertex float interpolation and log2 loops for tile shifts; the body is ~1166 asm lines. Next step needs a restructured frame, not local edits.",
-  "by": "claude-haiku-79",
-  "created_at": 1797228892.8849332,
-  "score_before": 63017,
-  "score_after": 62777,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b63e081a76e39dce1425b9219cb8716f86cda15a1957a3df20132c9dabedf216"
- },
- {
   "function": "func_80061314",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Reviewed the machine draft: it is a bytecode-interpreter switch (ops 0x00-0x5E) with heavy use of helper calls (func_80062898/80062924/800629E0/80062734/800627DC). Draft has many unresolved vars (unset_v0/a1/a2/a3), gotos into case bodies (block_NN labels cross case boundaries, invalid C), and pointer/integer warnings at lines 563-672. It needs a full structural rewrite before any compile can be scored. Next step: first confirm the switch dispatch and the shared tail (blocks at 0x39/0x3A/0x3C-0x4A/0x50-0x5E) against the asm, then write each case as a separate block without goto across cases.",
   "by": "claude-haiku-78",
@@ -7376,5 +7367,14 @@
   "score_before": 36428,
   "score_after": 35903,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f6cb6d66ce7e4e86801eddc2328ac751a8af2104a3514d29de8815629b0baae7"
+ },
+ {
+  "function": "func_80065AF8",
+  "text": "Not matched. Best now revision 13fdce081a213ca0bc93 at score 62777 (local_width variant 4: s16 sp10 -> wait, the variant changed s32 var_v1 to short). Still far from match: target frame is 0x108 (ra at 0xec), candidate 0x128 (s6 spill at 0x100). This is a GBI display-list emitter with per-vertex float interpolation and log2 loops for tile shifts; the body is ~1166 asm lines. Next step needs a restructured frame, not local edits.",
+  "by": "claude-haiku-79",
+  "created_at": 1797228892.8849332,
+  "score_before": 63017,
+  "score_after": 62777,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b63e081a76e39dce1425b9219cb8716f86cda15a1957a3df20132c9dabedf216"
  }
 ]
