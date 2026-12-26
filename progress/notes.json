@@ -5158,15 +5158,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fa5508452b1d0280007757e3c925e51776aae5c835839ce57fbf1d1a771b59f5"
  },
  {
-  "function": "func_8004B844",
-  "text": "Best 27292 (55.6%, revision ec636a5e2451e4f7fbaa): sp28 changed to char sp28[0x40] (was s8 sp28), which improved on 28275. The frame is now 0xa8 against the target's 0xc0, so 0x18 bytes of locals are still missing. The target saves s0-s7/fp/ra at 0x90-0xb4 and the candidate saves them at 0x78-0x9c. Local repairs on the draft (sum_shape, call_arity, local_widening, merge_integer_lifetimes, cfg_integer_lifetimes, signedness) gave no gain. Next step: find the 0x18 bytes of missing locals. Likely candidates are a larger sp68 struct copy from the \"~ACCESS DENIED\" literal (currently sp68..sp76, 0x10 bytes) or a second char buffer, then recompile before touching registers.",
-  "by": "claude-haiku-79",
-  "created_at": 1797227540.000119,
-  "score_before": 28275,
-  "score_after": 27292,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8fc70c9a384d21c4854be7bbc248558f7b899256385a029c7e835a2eaa0bf124"
- },
- {
   "function": "func_80020B5C",
   "text": "Compiled the m2c draft once more as-is (revision b49ee798719951148733): score 31304, unchanged. Target frame is addiu $sp,-0x180 with spills at 0x160/0x190 and f32 temporaries around 0xa0-0xd0; the candidate frame is -0xb8. The float-heavy body (lwc1 0xd0($sp) x39, swc1 0xa0($sp) x28 in target) suggests many more named f32 locals than the draft declares, so the stack layout is the first mismatch. Next step: assign the f32 temporaries to the offsets used by the target (0xa0, 0xa8, 0xb0, 0xb8, 0xc0, 0xc8, 0xd0) before touching control flow; the draft's M2C_BITS/PTR_FROM_F32 idioms are not needed for this function.\nm2c draft compiled as-is with M2C_FIELD macro expanded to plain pointer casts\nscore 31304, unchanged; frame -0xb8 vs target -0x180",
   "by": "claude-haiku-78",
@@ -7376,5 +7367,14 @@
   "score_before": 28238,
   "score_after": 28003,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af894cd85b7f9543f339bb051e680a01bbdff2f0e3dfee8f1a68ff84cd3aa671"
+ },
+ {
+  "function": "func_8004B844",
+  "text": "Best 27292 (55.6%, revision ec636a5e2451e4f7fbaa): sp28 changed to char sp28[0x40] (was s8 sp28), which improved on 28275. The frame is now 0xa8 against the target's 0xc0, so 0x18 bytes of locals are still missing. The target saves s0-s7/fp/ra at 0x90-0xb4 and the candidate saves them at 0x78-0x9c. Local repairs on the draft (sum_shape, call_arity, local_widening, merge_integer_lifetimes, cfg_integer_lifetimes, signedness) gave no gain. Next step: find the 0x18 bytes of missing locals. Likely candidates are a larger sp68 struct copy from the \"~ACCESS DENIED\" literal (currently sp68..sp76, 0x10 bytes) or a second char buffer, then recompile before touching registers.",
+  "by": "claude-haiku-79",
+  "created_at": 1797227540.000119,
+  "score_before": 28275,
+  "score_after": 27292,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8fc70c9a384d21c4854be7bbc248558f7b899256385a029c7e835a2eaa0bf124"
  }
 ]
