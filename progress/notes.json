@@ -5193,14 +5193,6 @@
   "score_after": 57041
  },
  {
-  "function": "func_800007BC",
-  "text": "Baseline 9649 with supplied m2c draft (rev 93708a4f354147716855). Target frame is 0x98 (draft 0x78), so the draft is missing about 32 bytes of spill/local slots; target saves s1 at 0x6c(sp) and starts with move $s1,$a0. Local repairs: staged_narrow_store/signedness/declaration_order gave no gain; operand_temporary and split_scalar_lifetime were worse (10064, 10119). Variant 4 (unsigned cast) did not compile. Next step: add the missing spill locals (f64 temps for the float-to-int conversions, and extra s32 slots) so the frame reaches 0x98, then check the s1 = arg0 copy at entry before touching the body.",
-  "by": "claude-haiku-78",
-  "created_at": 1797228814.530876,
-  "score_before": 9649,
-  "score_after": 9649
- },
- {
   "function": "func_80030978",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond recovery. 1140-instruction function (4560 bytes), inherited best score 57883 from a draft that does not compile (pointer/integer errors) and has no near-match. Prior agent's note: 148+ local repair proposals known, not exhausted. Next step: start from a clean C rewrite using the target asm in chunks (prologue frame 0x120, s2 = a1 arg), and compile a skeleton that matches the first basic blocks before attempting the whole body.",
   "by": "claude-haiku-78",
@@ -7376,5 +7368,13 @@
   "score_before": 22119,
   "score_after": 19443,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c70489808fef40fc55597aa1b31352a8b4078bd398943babed156a816b251090"
+ },
+ {
+  "function": "func_800007BC",
+  "text": "Baseline 9649 with supplied m2c draft (rev 93708a4f354147716855). Target frame is 0x98 (draft 0x78), so the draft is missing about 32 bytes of spill/local slots; target saves s1 at 0x6c(sp) and starts with move $s1,$a0. Local repairs: staged_narrow_store/signedness/declaration_order gave no gain; operand_temporary and split_scalar_lifetime were worse (10064, 10119). Variant 4 (unsigned cast) did not compile. Next step: add the missing spill locals (f64 temps for the float-to-int conversions, and extra s32 slots) so the frame reaches 0x98, then check the s1 = arg0 copy at entry before touching the body.",
+  "by": "claude-haiku-78",
+  "created_at": 1797228814.530876,
+  "score_before": 9649,
+  "score_after": 9649
  }
 ]
