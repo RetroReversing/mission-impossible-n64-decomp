@@ -5774,14 +5774,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b63e081a76e39dce1425b9219cb8716f86cda15a1957a3df20132c9dabedf216"
  },
  {
-  "function": "func_80061314",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Reviewed the machine draft: it is a bytecode-interpreter switch (ops 0x00-0x5E) with heavy use of helper calls (func_80062898/80062924/800629E0/80062734/800627DC). Draft has many unresolved vars (unset_v0/a1/a2/a3), gotos into case bodies (block_NN labels cross case boundaries, invalid C), and pointer/integer warnings at lines 563-672. It needs a full structural rewrite before any compile can be scored. Next step: first confirm the switch dispatch and the shared tail (blocks at 0x39/0x3A/0x3C-0x4A/0x50-0x5E) against the asm, then write each case as a separate block without goto across cases.",
-  "by": "claude-haiku-78",
-  "created_at": 1797228898.240797,
-  "score_before": 54568,
-  "score_after": 54568
- },
- {
   "function": "func_8002D100",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unattempted to stop an unattended loop of auto-claims at low effort. Machine draft is a 5112-byte function with many dead empty if-blocks on D_80000300 and goto labels (block_148, block_188, block_189) that cross branches; it needs a restructure from the asm. Next step: map the arg2 dispatch (0, 1, 2, 3) and the guRandom()%15 branch thresholds (<5, >=11) from the asm, then write each arm once.",
   "by": "claude-haiku-78",
@@ -6072,14 +6064,6 @@
   "created_at": 1797269757.2877069,
   "score_before": 57883,
   "score_after": 57883
- },
- {
-  "function": "func_80061314",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I did not compile anything this session. The saved draft (revision f9d9c2eff4b47f66266c, score 54568) is not valid C: it has gotos into case bodies, unset_* temporaries, and calls with wrong argument types. Its switch covers the SOOL bytecode operators, reading the opcode from *(ctx->field 0xAC + 0xB8 + *arg1), with the default case reporting an unknown operator code. Starting from it is not worth it. Next step: read the assembly as the jump table, then write each opcode body as a separate clean block (grouped by the shared helper pattern func_80062898 / func_80062924 / func_800629E0 for operand fetch), and compile a first chunk before attempting the whole function. Expect many compiles; the 4680-byte size makes a full match unlikely in one pass.",
-  "by": "claude-haiku-79",
-  "created_at": 1797269823.46092,
-  "score_before": 54568,
-  "score_after": 54568
  },
  {
   "function": "func_8002D100",
@@ -6397,14 +6381,6 @@
   "score_after": 57883
  },
  {
-  "function": "func_80061314",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: auto-claimed at the end of a low-effort session. The inherited draft (score 54568) is not valid C: gotos into case bodies, unset_* temporaries, and pointer/integer mismatches. It is a SOOL bytecode interpreter (switch on opcode, 0x00-0x5E) built on helpers func_80062898/80062924/800629E0/80062734/800627DC. Next step: rewrite the switch in small groups from the jump table (for example opcodes 0x00-0x0F first), compile each group, and make helper return types explicit before touching the rest.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272994.4330492,
-  "score_before": 54568,
-  "score_after": 54568
- },
- {
   "function": "func_8002D100",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: auto-claimed at the end of a low-effort session, no compile run. The draft (score 105217) has many empty `if (D_80000300 ...) {}` blocks and goto labels that cross branches. Structure from the asm: arg2 selects one of four blocks (0, 1, 2, 3; others return). Each spawn calls func_80030490(id, id, ptr, 0, ...) with the random choice from guRandom() % 15. Next step: write the arg2==0 block alone as one roll-and-spawn helper, compile it, then add the other blocks. Remove the empty D_80000300 ifs first.",
   "by": "claude-haiku-79",
@@ -6505,14 +6481,6 @@
   "score_after": 57883
  },
  {
-  "function": "func_80061314",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a compile. The draft (rev f9d9c2eff4b47f66266c) is a SOOL bytecode interpreter: a switch on the opcode read from *(ctx->0xAC->0xB8 + *arg1), with cases 0x00-0x5E. It is not valid C yet: gotos jump into case bodies (block_10, block_11, block_19, block_20, block_83, block_87, block_88, block_90), there are unset_v0/unset_a1/unset_a2/unset_a3 temporaries that should be real values, and the helper calls pass pointers where integers are expected. Next step: rewrite each case as a small structured block that calls the helpers in the same order as the target assembly, and remove the gotos before compiling.",
-  "by": "claude-haiku-79",
-  "created_at": 1797286478.292224,
-  "score_before": 54568,
-  "score_after": 54568
- },
- {
   "function": "func_8002D100",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a compile. Candidate f4f771ba9e1c4ed6f7a9 (score 105217) is the m2c draft: many empty `if (D_80000300 ...) {}` blocks and goto labels that cross branches. Structure from the target assembly: arg2 selects one of four blocks (0, 1, 2, 3; others return). Each spawn calls func_80030490(id, id, ptr, 0, ...) with the random-chance choice guRandom() % 15 (<5, >=11, else). The D_80000300 checks pick the extra args (0xF/0xC, 0x78/0xF). Next step: delete the empty if-blocks, write the four cases as one helper that takes the three ids, and compile once to read the first mismatch.",
   "by": "claude-haiku-79",
@@ -6537,15 +6505,6 @@
   "score_before": 57883,
   "score_after": 57883,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:84e4055f3a593194ae78ddc7349d71ed8d03bff33d55c8d9f3e1372c8eb2c1ed"
- },
- {
-  "function": "func_80061314",
-  "text": "Unmatched SOOL bytecode interpreter (1170 insns). Saved draft (score 54568, rev f9d9c2eff4b47f66266c) is not valid C: gotos into case bodies, unset_v0/a1/a2/a3 temporaries, placeholder vars. Tried a 3-case stub (cases 0x0, 0x1, default): compiles, score 115888, emits 24 of 1170 insns, so it is not a usable baseline. Restored saved_best with get_candidate; not reverified. Next step: compile the saved draft once to confirm it still builds, then rewrite from target assembly, one opcode group per compile, starting with dispatch and cases 0x00-0x03. Target prologue: addiu $sp,-0x38 with s4=arg0, s5=arg1 spills.",
-  "by": "claude-haiku-79",
-  "created_at": 1797286872.23774,
-  "score_before": 54568,
-  "score_after": 54568,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ed7eec2be87b8aef6d71a624d73dec7e5eb0531ce11b7c3f303d74a6929fc3d6"
  },
  {
   "function": "func_8002D100",
@@ -7412,5 +7371,46 @@
   "score_before": 57041,
   "score_after": 57041,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fbc081930ac861431c0d3db16f36d90a640b1b98563ec8917a0292bb02ac3144"
+ },
+ {
+  "function": "func_80061314",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Reviewed the machine draft: it is a bytecode-interpreter switch (ops 0x00-0x5E) with heavy use of helper calls (func_80062898/80062924/800629E0/80062734/800627DC). Draft has many unresolved vars (unset_v0/a1/a2/a3), gotos into case bodies (block_NN labels cross case boundaries, invalid C), and pointer/integer warnings at lines 563-672. It needs a full structural rewrite before any compile can be scored. Next step: first confirm the switch dispatch and the shared tail (blocks at 0x39/0x3A/0x3C-0x4A/0x50-0x5E) against the asm, then write each case as a separate block without goto across cases.",
+  "by": "claude-haiku-78",
+  "created_at": 1797228898.240797,
+  "score_before": 54568,
+  "score_after": 54568
+ },
+ {
+  "function": "func_80061314",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I did not compile anything this session. The saved draft (revision f9d9c2eff4b47f66266c, score 54568) is not valid C: it has gotos into case bodies, unset_* temporaries, and calls with wrong argument types. Its switch covers the SOOL bytecode operators, reading the opcode from *(ctx->field 0xAC + 0xB8 + *arg1), with the default case reporting an unknown operator code. Starting from it is not worth it. Next step: read the assembly as the jump table, then write each opcode body as a separate clean block (grouped by the shared helper pattern func_80062898 / func_80062924 / func_800629E0 for operand fetch), and compile a first chunk before attempting the whole function. Expect many compiles; the 4680-byte size makes a full match unlikely in one pass.",
+  "by": "claude-haiku-79",
+  "created_at": 1797269823.46092,
+  "score_before": 54568,
+  "score_after": 54568
+ },
+ {
+  "function": "func_80061314",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: auto-claimed at the end of a low-effort session. The inherited draft (score 54568) is not valid C: gotos into case bodies, unset_* temporaries, and pointer/integer mismatches. It is a SOOL bytecode interpreter (switch on opcode, 0x00-0x5E) built on helpers func_80062898/80062924/800629E0/80062734/800627DC. Next step: rewrite the switch in small groups from the jump table (for example opcodes 0x00-0x0F first), compile each group, and make helper return types explicit before touching the rest.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272994.4330492,
+  "score_before": 54568,
+  "score_after": 54568
+ },
+ {
+  "function": "func_80061314",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a compile. The draft (rev f9d9c2eff4b47f66266c) is a SOOL bytecode interpreter: a switch on the opcode read from *(ctx->0xAC->0xB8 + *arg1), with cases 0x00-0x5E. It is not valid C yet: gotos jump into case bodies (block_10, block_11, block_19, block_20, block_83, block_87, block_88, block_90), there are unset_v0/unset_a1/unset_a2/unset_a3 temporaries that should be real values, and the helper calls pass pointers where integers are expected. Next step: rewrite each case as a small structured block that calls the helpers in the same order as the target assembly, and remove the gotos before compiling.",
+  "by": "claude-haiku-79",
+  "created_at": 1797286478.292224,
+  "score_before": 54568,
+  "score_after": 54568
+ },
+ {
+  "function": "func_80061314",
+  "text": "Unmatched SOOL bytecode interpreter (1170 insns). Saved draft (score 54568, rev f9d9c2eff4b47f66266c) is not valid C: gotos into case bodies, unset_v0/a1/a2/a3 temporaries, placeholder vars. Tried a 3-case stub (cases 0x0, 0x1, default): compiles, score 115888, emits 24 of 1170 insns, so it is not a usable baseline. Restored saved_best with get_candidate; not reverified. Next step: compile the saved draft once to confirm it still builds, then rewrite from target assembly, one opcode group per compile, starting with dispatch and cases 0x00-0x03. Target prologue: addiu $sp,-0x38 with s4=arg0, s5=arg1 spills.",
+  "by": "claude-haiku-79",
+  "created_at": 1797286872.23774,
+  "score_before": 54568,
+  "score_after": 54568,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ed7eec2be87b8aef6d71a624d73dec7e5eb0531ce11b7c3f303d74a6929fc3d6"
  }
 ]
