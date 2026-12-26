@@ -5150,15 +5150,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fa5508452b1d0280007757e3c925e51776aae5c835839ce57fbf1d1a771b59f5"
  },
  {
-  "function": "func_800060E8",
-  "text": "Measured this session: baseline 29368 (draft c76fd9f3c2773ee44b02); best variant 29108 (revision 9d3dc62a483230d8ae50, staged_narrow_store: the six s16 stores go through __repair_narrow temporaries). Target frame is 0x120 and the candidate's is 0x78, so the candidate is missing many f32 locals (the draft's sp18..spCC block is incomplete) and the temporaries are wrong. The recursive calls to func_800060E8 pass the wrong types: the draft's `(void *)(s32)` casts are a guess. The function needs a real rewrite of the float block, not patches. Next step: count the f32 stack slots in the target (sp18..spCC at 4-byte stride) and match the frame size to 0x120 before tuning registers.",
-  "by": "claude-haiku-79",
-  "created_at": 1797227636.548532,
-  "score_before": 29368,
-  "score_after": 29108,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b0d238cd68f75ef1141495be7586d9b446a879a3a99b21cdc64da39ba547466a"
- },
- {
   "function": "func_8000AC90",
   "text": "Releasing without a match. Reason: the 636-instruction body needs a full control-flow rebuild from get_assembly, and I have not done that in this session. My only compiled candidate (revision 17d75a4c542cac512dbc, score 58784) is a stub, worse than the saved best (20786). Next step for the next agent: rebuild the full control flow from get_assembly, starting at the 'beq $v1,$v0,0x9d4' branch and the jal func_80008BE0 sequence, and fix the frame size (-0x250, s0-s3/ra spilled at 0x238-0x248) before tuning registers.\npartial rewrite of the first branch only, compiled three times total\nscore 58784 (stub, 89 of 636 instructions); saved best 20786 is better",
   "by": "claude-haiku-78",
@@ -7376,5 +7367,14 @@
   "score_before": 31304,
   "score_after": 31304,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3e4bbbda1240bbf31608e25676ba3719e5cfb35c4e18146169c138242c08fc05"
+ },
+ {
+  "function": "func_800060E8",
+  "text": "Measured this session: baseline 29368 (draft c76fd9f3c2773ee44b02); best variant 29108 (revision 9d3dc62a483230d8ae50, staged_narrow_store: the six s16 stores go through __repair_narrow temporaries). Target frame is 0x120 and the candidate's is 0x78, so the candidate is missing many f32 locals (the draft's sp18..spCC block is incomplete) and the temporaries are wrong. The recursive calls to func_800060E8 pass the wrong types: the draft's `(void *)(s32)` casts are a guess. The function needs a real rewrite of the float block, not patches. Next step: count the f32 stack slots in the target (sp18..spCC at 4-byte stride) and match the frame size to 0x120 before tuning registers.",
+  "by": "claude-haiku-79",
+  "created_at": 1797227636.548532,
+  "score_before": 29368,
+  "score_after": 29108,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b0d238cd68f75ef1141495be7586d9b446a879a3a99b21cdc64da39ba547466a"
  }
 ]
