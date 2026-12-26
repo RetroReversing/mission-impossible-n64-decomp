@@ -5177,15 +5177,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:69c842fb060dd38a41fac60e13484023921919755620daaffb9b07425c616f8f"
  },
  {
-  "function": "func_80029B64",
-  "text": "Best 19443 (from 22119 m2c draft) at revision 51c5f348faa5231f7b4a. Hand-written structured C: Rec struct (mAC[8] s16 array at 0xAC, 0xC8 bytes), packed U32u for the unaligned arg0 word (stored via *(U32u*)&rec->m80 to get swl/swr), whole-record struct copy `*nrec = *(Rec*)src` in the arg5&2 block (big win over a word-copy loop), early-return tail for the 0x20 path (inlined the index increment). Remaining: frame is 0x68 vs target 0x60 with different callee-saved layout (target uses s1/s7 spills, we use fp/s6); target's lh of arg0+4 is issued before the func_8006C364 call while ours loads lhu later; the mBF/mBE tail ordering differs. Tried without gain: float-literal divisors (v0/45.0f) worse, loop-to-goto for do-while worse. Next step: change the `s1` loop variable and the 0x20 branch to reuse a single scalar so the frame shrinks to 0x60, then reorder the arg0 loads (h = ((Arg0*)arg0)->h before the func_8006C364 call).",
-  "by": "claude-haiku-79",
-  "created_at": 1797228633.167962,
-  "score_before": 22119,
-  "score_after": 19443,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c70489808fef40fc55597aa1b31352a8b4078bd398943babed156a816b251090"
- },
- {
   "function": "func_8002BE60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best stays the m2c-based candidate 5da90c2c2db7ec74616c at 41478. Local repairs (6 variants) found nothing better: signedness/narrowing/branch-orientation variants gave 41478 to 41868, and none improved the match. Main gap is structural: the target frame is 0x230 with ~8 Mtx-sized (0x40) locals, while the candidate frame is 0x150 and its sp58[3]/spA8[3] layout overlaps differently. Stack offsets (sw $ra at 0x20c) differ from the first instruction on, so the local layout must be fixed before anything else. Next step: pin down the local layout from the target's stack-offset uses (matrices at sp28, sp68, spA8, spB8, spC8, spE8, sp128, and the sp58/sp168/sp178 arrays), then re-run the body.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 59800,
   "score_after": 59800,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:74060ba4cd65e8c5d4c5fcbc7d66a735ba271b38cf65b44a76bfb95ad56d103d"
+ },
+ {
+  "function": "func_80029B64",
+  "text": "Best 19443 (from 22119 m2c draft) at revision 51c5f348faa5231f7b4a. Hand-written structured C: Rec struct (mAC[8] s16 array at 0xAC, 0xC8 bytes), packed U32u for the unaligned arg0 word (stored via *(U32u*)&rec->m80 to get swl/swr), whole-record struct copy `*nrec = *(Rec*)src` in the arg5&2 block (big win over a word-copy loop), early-return tail for the 0x20 path (inlined the index increment). Remaining: frame is 0x68 vs target 0x60 with different callee-saved layout (target uses s1/s7 spills, we use fp/s6); target's lh of arg0+4 is issued before the func_8006C364 call while ours loads lhu later; the mBF/mBE tail ordering differs. Tried without gain: float-literal divisors (v0/45.0f) worse, loop-to-goto for do-while worse. Next step: change the `s1` loop variable and the 0x20 branch to reuse a single scalar so the frame shrinks to 0x60, then reorder the arg0 loads (h = ((Arg0*)arg0)->h before the func_8006C364 call).",
+  "by": "claude-haiku-79",
+  "created_at": 1797228633.167962,
+  "score_before": 22119,
+  "score_after": 19443,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c70489808fef40fc55597aa1b31352a8b4078bd398943babed156a816b251090"
  }
 ]
