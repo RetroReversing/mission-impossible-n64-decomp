@@ -5141,15 +5141,6 @@
   "score_after": 26744
  },
  {
-  "function": "func_8001CC28",
-  "text": "Not closer this session. Saved best is 33632 (revision d4774166743e4d859c6c, loop_address_hoist variant 1 on the m2c draft). 518/556 rows still differ, and the frame is wrong: the target uses a 0x88 frame with s5 saved at 0x6c, s0-s6 and fs0/fs1 saved, and the candidate uses 0x40 or 0x48. A from-scratch rewrite I tried (revision 0ddbd724b33ff2602a88) emitted only 155 of 556 instructions and scored 47501, so it was discarded. Only a complete, careful rewrite of the loop (the func_80025BD4 record walk, the interpolation arms, and the func_8003504C block) can get closer. Next step: rebuild the do/while over the record stream from the assembly at the func_80025BD4 call, then fix the frame size.",
-  "by": "claude-haiku-79",
-  "created_at": 1797227334.822071,
-  "score_before": 34582,
-  "score_after": 33632,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fa5508452b1d0280007757e3c925e51776aae5c835839ce57fbf1d1a771b59f5"
- },
- {
   "function": "func_8000AC90",
   "text": "Releasing without a match. Reason: the 636-instruction body needs a full control-flow rebuild from get_assembly, and I have not done that in this session. My only compiled candidate (revision 17d75a4c542cac512dbc, score 58784) is a stub, worse than the saved best (20786). Next step for the next agent: rebuild the full control flow from get_assembly, starting at the 'beq $v1,$v0,0x9d4' branch and the jal func_80008BE0 sequence, and fix the frame size (-0x250, s0-s3/ra spilled at 0x238-0x248) before tuning registers.\npartial rewrite of the first branch only, compiled three times total\nscore 58784 (stub, 89 of 636 instructions); saved best 20786 is better",
   "by": "claude-haiku-78",
@@ -7376,5 +7367,14 @@
   "score_before": 29368,
   "score_after": 29108,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b0d238cd68f75ef1141495be7586d9b446a879a3a99b21cdc64da39ba547466a"
+ },
+ {
+  "function": "func_8001CC28",
+  "text": "Not closer this session. Saved best is 33632 (revision d4774166743e4d859c6c, loop_address_hoist variant 1 on the m2c draft). 518/556 rows still differ, and the frame is wrong: the target uses a 0x88 frame with s5 saved at 0x6c, s0-s6 and fs0/fs1 saved, and the candidate uses 0x40 or 0x48. A from-scratch rewrite I tried (revision 0ddbd724b33ff2602a88) emitted only 155 of 556 instructions and scored 47501, so it was discarded. Only a complete, careful rewrite of the loop (the func_80025BD4 record walk, the interpolation arms, and the func_8003504C block) can get closer. Next step: rebuild the do/while over the record stream from the assembly at the func_80025BD4 call, then fix the frame size.",
+  "by": "claude-haiku-79",
+  "created_at": 1797227334.822071,
+  "score_before": 34582,
+  "score_after": 33632,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fa5508452b1d0280007757e3c925e51776aae5c835839ce57fbf1d1a771b59f5"
  }
 ]
