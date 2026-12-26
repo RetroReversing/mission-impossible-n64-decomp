@@ -5168,15 +5168,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:74dffdd617a9c650c9543c097040c56da275d23b1cb59f475e471934fdbce524"
  },
  {
-  "function": "func_80015A1C",
-  "text": "Releasing with a reason: this is a 3240-byte function, and the draft is far from the target (30467, 463 mismatch rows). The local-repair families gave only one small gain (signedness), and the rest were flat or worse. A real match needs a full structured rewrite of the four-branch camera/target logic and the func_80025BD4 argument layout, which is beyond this pass. Best kept at 30467 (revision 96828f9a780bf5e7f073).",
-  "by": "claude-haiku-79",
-  "created_at": 1797228429.617036,
-  "score_before": 30733,
-  "score_after": 30467,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7da4c25479f1fd7db924ab41b756fa9bdb6cc2ad30a02fc77551754574d73359"
- },
- {
   "function": "func_8004CA54",
   "text": "Releasing with a reason: this is a 3564-byte function with 580 differing rows after one local-repair pass. The draft is an m2c goto-heavy structure with a 0x58 frame against the target's 0x68, and the reg/order differences follow from the frame. A real match needs a structured rewrite, which is beyond this pass. Best kept at 39138 (revision 252d1980a5e81ef8cc4e).",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 19122,
   "score_after": 19122,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9733834e199bbffbcb4a9bc3c41122852ea23c17791f2883f3c95d263ad6aa69"
+ },
+ {
+  "function": "func_80015A1C",
+  "text": "Releasing with a reason: this is a 3240-byte function, and the draft is far from the target (30467, 463 mismatch rows). The local-repair families gave only one small gain (signedness), and the rest were flat or worse. A real match needs a full structured rewrite of the four-branch camera/target logic and the func_80025BD4 argument layout, which is beyond this pass. Best kept at 30467 (revision 96828f9a780bf5e7f073).",
+  "by": "claude-haiku-79",
+  "created_at": 1797228429.617036,
+  "score_before": 30733,
+  "score_after": 30467,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7da4c25479f1fd7db924ab41b756fa9bdb6cc2ad30a02fc77551754574d73359"
  }
 ]
