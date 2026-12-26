@@ -5261,14 +5261,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:190086e7a372830c9130e28dc57654c8df42a519054fc5ace2ddb48439ab69d6"
  },
  {
-  "function": "func_80015048",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed and released before any compile. The draft has goto-based branches (block_38/block_39), a sqrtf-based path, and a float/integer mix. It needs the early-branch control flow rewritten by hand before compiling. Next step: get_assembly for the first 80 lines to confirm the f64 constant conversions and the block_38/block_39 shape.",
-  "by": "claude-haiku-79",
-  "created_at": 1797227031.0332448,
-  "score_before": 4817,
-  "score_after": 4817
- },
- {
   "function": "func_8003DEE4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed and released before any compile. The draft is a 2132-byte float-heavy function with goto block_42/block_51 and many f64 constants. It needs a hand rewrite of the f64 constant chain before any compile. Next step: get_assembly for the first 60 lines and confirm which D_800919xx constants are used as f64 vs f32.",
   "by": "claude-haiku-79",
@@ -6054,15 +6046,6 @@
   "score_before": 32045,
   "score_after": 32045,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d4c59d958c4123f19436bb195d7039d81425c26c7ecf24f295c8b8bd68d0f82a"
- },
- {
-  "function": "func_80015048",
-  "text": "Not matched. Saved best 4312 (from 4817): D_800BAB0C -= D_800BABA4 rewritten through a local pointer (f32 *p0 = &D_800BAB0C) so the target's single lui/addiu $v0 is reused for the load and store. Still open: (1) candidate frame is -0x40 with an extra sdc1 $f26 spill; target is -0x38 with only sdc1 fs0/fs1/fs2 saved, so the candidate keeps one more f32/f64 live across a call. (2) Replacing sqrtf(temp_fa0) with func_80073A30(temp_fa0) removed the linker complaint but scored 4785 (worse); the target's sqrt is not that call, so revert it. Sqrt in the best revision is still sqrtf, which the linker cannot resolve. (3) The target's branch structure around the D_800BAC5C/64 compares (bc1tl .L114 x2, bc1f .L11c) differs from the goto block layout; a structured if/else rewrite is untested. Next step: rewrite the D_800BAC60 compare block as if/else with no goto, then recheck the spill set.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272389.918068,
-  "score_before": 4817,
-  "score_after": 4312,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d1a1f92a38383a4c8cbd0fcfeb83e5791365aefcf5d9c1e5a9fb7aa6501dc437"
  },
  {
   "function": "func_8003DEE4",
@@ -7376,5 +7359,22 @@
   "score_before": 10384,
   "score_after": 10384,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:79c94a594c750678b852c36d764a8cded5a43bef29cc578a15a243c079e3b5d3"
+ },
+ {
+  "function": "func_80015048",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed and released before any compile. The draft has goto-based branches (block_38/block_39), a sqrtf-based path, and a float/integer mix. It needs the early-branch control flow rewritten by hand before compiling. Next step: get_assembly for the first 80 lines to confirm the f64 constant conversions and the block_38/block_39 shape.",
+  "by": "claude-haiku-79",
+  "created_at": 1797227031.0332448,
+  "score_before": 4817,
+  "score_after": 4817
+ },
+ {
+  "function": "func_80015048",
+  "text": "Not matched. Saved best 4312 (from 4817): D_800BAB0C -= D_800BABA4 rewritten through a local pointer (f32 *p0 = &D_800BAB0C) so the target's single lui/addiu $v0 is reused for the load and store. Still open: (1) candidate frame is -0x40 with an extra sdc1 $f26 spill; target is -0x38 with only sdc1 fs0/fs1/fs2 saved, so the candidate keeps one more f32/f64 live across a call. (2) Replacing sqrtf(temp_fa0) with func_80073A30(temp_fa0) removed the linker complaint but scored 4785 (worse); the target's sqrt is not that call, so revert it. Sqrt in the best revision is still sqrtf, which the linker cannot resolve. (3) The target's branch structure around the D_800BAC5C/64 compares (bc1tl .L114 x2, bc1f .L11c) differs from the goto block layout; a structured if/else rewrite is untested. Next step: rewrite the D_800BAC60 compare block as if/else with no goto, then recheck the spill set.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272389.918068,
+  "score_before": 4817,
+  "score_after": 4312,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d1a1f92a38383a4c8cbd0fcfeb83e5791365aefcf5d9c1e5a9fb7aa6501dc437"
  }
 ]
