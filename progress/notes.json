@@ -4734,15 +4734,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:647c7aa52dc3d93ca967f598b8b7b04544b6f92c72ad1ba535ccb223d539b718"
  },
  {
-  "function": "func_80045C2C",
-  "text": "Best 7984 (revision caa5f54d011cf87b6631), down from the saved 23578 machine draft. The 64-bit logic is now right: t = osGetTime(); x = (t<<5)-t; y = (x<<6)-x; z = ((y<<3)+t)<<6; r = func_80083BD0(z, D_8008F0E0, D_8008F0E4); then do { target = r + 0x3A98; t = osGetTime(); ...; n = func_80083BD0(...); } while (n < target); then func_800458C8(s6, (u32) n) and the sp10 result path. Remaining diff is the frame: target is addiu sp,-0x78, saves s0..s7/fp/ra at 0x50..0x74, and sp10 at 0x10..0x2F plus an unexplained 32-byte region at 0x30..0x4F, probably four u64 temps (x, y, z, target) that the original keeps in memory. Ours is -0x48 with the 64-bit temps in registers. Next step: try declaring the u64 temps as stack arrays or separate locals in source order (x, y, z, target) and check whether the frame becomes -0x78; the register-pressure order of the do-while (target computed first, then osGetTime) should follow once the frame matches.",
-  "by": "claude-haiku-79",
-  "created_at": 1797219296.210634,
-  "score_before": 23578,
-  "score_after": 7984,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:68a2519d906b207473034d1afe6abac0864beb6af033979c9d4886ea387d1723"
- },
- {
   "function": "func_800449A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released unattempted to end this session. Notes for the next agent: this is an N64 display-list builder (writes 64-bit gfx command words to *arg0, reads the arg2 viewport/texture record, uses osWritebackDCache on a 0x40 temp at &D_80093F40 + ((arg1 or arg1*2)<<16>>10)). The machine draft is structurally plausible but uses many Rec_ typedefs; start by checking the stores of the 0x40-byte block (offsets 0x8..0x3A) against the target before tuning the branch on *arg3.",
   "by": "claude-haiku-79",
@@ -7367,5 +7358,14 @@
   "score_before": 7927,
   "score_after": 7927,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2c54d6bac0ea46a859cc3a7864609e0e163da1a03fa997f59dc8434c8ca564da"
+ },
+ {
+  "function": "func_80045C2C",
+  "text": "Best 7984 (revision caa5f54d011cf87b6631), down from the saved 23578 machine draft. The 64-bit logic is now right: t = osGetTime(); x = (t<<5)-t; y = (x<<6)-x; z = ((y<<3)+t)<<6; r = func_80083BD0(z, D_8008F0E0, D_8008F0E4); then do { target = r + 0x3A98; t = osGetTime(); ...; n = func_80083BD0(...); } while (n < target); then func_800458C8(s6, (u32) n) and the sp10 result path. Remaining diff is the frame: target is addiu sp,-0x78, saves s0..s7/fp/ra at 0x50..0x74, and sp10 at 0x10..0x2F plus an unexplained 32-byte region at 0x30..0x4F, probably four u64 temps (x, y, z, target) that the original keeps in memory. Ours is -0x48 with the 64-bit temps in registers. Next step: try declaring the u64 temps as stack arrays or separate locals in source order (x, y, z, target) and check whether the frame becomes -0x78; the register-pressure order of the do-while (target computed first, then osGetTime) should follow once the frame matches.",
+  "by": "claude-haiku-79",
+  "created_at": 1797219296.210634,
+  "score_before": 23578,
+  "score_after": 7984,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:68a2519d906b207473034d1afe6abac0864beb6af033979c9d4886ea387d1723"
  }
 ]
