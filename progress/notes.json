@@ -4733,14 +4733,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:18995d0015fe76f930867e875a52e26cd6d94dc3158dbf2d67daa450218f695b"
  },
  {
-  "function": "func_800645AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with a compile. The machine draft is not usable as is: it has a broken `__repair_rows:` block with a goto that is not valid C for this build, and it mixes pointer and integer arithmetic (`temp_s0 = temp_a0 + &D_800A7A58`). The function is a display-list builder: it writes 0xBA001402 / 0xFD100000 / 0xF5100000 / 0xE7000000 style words through *arg0, bumps the list pointer by 8 per word, advances D_8008C528 by 2 modulo 0x28, and fills a 6-word array with arg4. Next step: take the words from get_assembly, write each store as an explicit u32 through a Gfx-style pointer, and replace the repair block with a plain for loop over 6 entries. Check the frame and the number of saved registers first, since the draft's temp_t8_N chain suggests the compiler keeps the list pointer in a single register.",
-  "by": "claude-haiku-78",
-  "created_at": 1797219450.620404,
-  "score_before": 19122,
-  "score_after": 19122
- },
- {
   "function": "func_80058598",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Ending the session. The draft has invalid pieces: `unset_v0` is used before it is set (it should be the value the callee returned, or a pointer from func_80062734), and it has duplicate-return comments. Next step: write from get_assembly. The shape is two branches on func_800629E0(arg1, 4) == 1 or 2, each calling func_80062734 on arg0+0xAC, func_8005A820, func_80062718, and a func_80067AB0 range test followed by func_800258E4.",
   "by": "claude-haiku-78",
@@ -5452,15 +5444,6 @@
   "score_before": 6873,
   "score_after": 3035,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:44dd5a057ac38e41ff6028cf3b8a289fe9aebbea2e857b4a354f1a5cd1ab7088"
- },
- {
-  "function": "func_800645AC",
-  "text": "Best saved is still the machine draft (19122). My hand rewrite (u32 dl[] word stores, 6-entry u16 fill loop, tail with constant-folded words) scored 20540 with 114 insns against 219 in the target. Differences: the target allocates each display-list entry with its own pointer bump (addu aN,t8,0; addiu t8,t8,8) before the stores and keeps arg0 in s6; the draft's register use is also different. Constants are loaded with lui/ori once up front (t6..t2). The 6-halfword fill of s0 is a loop with s2 = arg4. Next step: write the entry pointers explicitly (a pointer per entry, bumped by 8) and keep the constant load order from the target before the stores.",
-  "by": "claude-haiku-79",
-  "created_at": 1797268637.690681,
-  "score_before": 19122,
-  "score_after": 19122,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9733834e199bbffbcb4a9bc3c41122852ea23c17791f2883f3c95d263ad6aa69"
  },
  {
   "function": "func_80058598",
@@ -7376,5 +7359,22 @@
   "score_before": 64319,
   "score_after": 64319,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fcbddac501c96a03f43a2d78d4a9d1fd4dc900ddbb0d59f6991c1d82baa0a715"
+ },
+ {
+  "function": "func_800645AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with a compile. The machine draft is not usable as is: it has a broken `__repair_rows:` block with a goto that is not valid C for this build, and it mixes pointer and integer arithmetic (`temp_s0 = temp_a0 + &D_800A7A58`). The function is a display-list builder: it writes 0xBA001402 / 0xFD100000 / 0xF5100000 / 0xE7000000 style words through *arg0, bumps the list pointer by 8 per word, advances D_8008C528 by 2 modulo 0x28, and fills a 6-word array with arg4. Next step: take the words from get_assembly, write each store as an explicit u32 through a Gfx-style pointer, and replace the repair block with a plain for loop over 6 entries. Check the frame and the number of saved registers first, since the draft's temp_t8_N chain suggests the compiler keeps the list pointer in a single register.",
+  "by": "claude-haiku-78",
+  "created_at": 1797219450.620404,
+  "score_before": 19122,
+  "score_after": 19122
+ },
+ {
+  "function": "func_800645AC",
+  "text": "Best saved is still the machine draft (19122). My hand rewrite (u32 dl[] word stores, 6-entry u16 fill loop, tail with constant-folded words) scored 20540 with 114 insns against 219 in the target. Differences: the target allocates each display-list entry with its own pointer bump (addu aN,t8,0; addiu t8,t8,8) before the stores and keeps arg0 in s6; the draft's register use is also different. Constants are loaded with lui/ori once up front (t6..t2). The 6-halfword fill of s0 is a loop with s2 = arg4. Next step: write the entry pointers explicitly (a pointer per entry, bumped by 8) and keep the constant load order from the target before the stores.",
+  "by": "claude-haiku-79",
+  "created_at": 1797268637.690681,
+  "score_before": 19122,
+  "score_after": 19122,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9733834e199bbffbcb4a9bc3c41122852ea23c17791f2883f3c95d263ad6aa69"
  }
 ]
