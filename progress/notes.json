@@ -5202,15 +5202,6 @@
   "score_after": 49500
  },
  {
-  "function": "func_8001B1A0",
-  "text": "Best now 31121 (revision bb057278ebde94347106, 55.7% match), up from 44850. Key fix: the globals D_800BAB9C, D_800BABC8, D_800BABCC, D_800BABD0, D_800BAC04, D_800BAC08, D_800BAC0C must be declared as u8 arrays and accessed by byte offset (F32AT/S32AT macros). With s32/f32 scalars, &X + n scales by 4 and produced addresses off by 0x1A0. func_80025BD4 arg 5 is void**. Remaining: the target keeps &D_800BAB9C in s3 and reuses it, and keeps the 10.0f constant (lui 0x4120) in callee-saved f20 across the body. The candidate reloads the base per use and uses a different frame (-0x58 vs -0x90, ra at 0x7C). Next step: restructure the base pointer as a local (u8 *base = D_800BAB9C) and check whether a f32 local 10.0f hoist gives the f20 save. Also check the frame size with a sp-local struct. Tried: try_local_repairs errors internally (KeyError 'f32') on this function, so use manual edits.",
-  "by": "claude-haiku-78",
-  "created_at": 1797228174.1866162,
-  "score_before": 44850,
-  "score_after": 31121,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9b87e6b672aeed22d41bca6a5ebb540000ffd3123a971161f90068a9c16f0c24"
- },
- {
   "function": "func_800224A8",
   "text": "Measured: best 69514 at revision 4329b1735059f0429857 (variant 3: split sp60 assignment into __repair_sp60_1). Still 976 differing rows; frame is 0xD0 but target is 0xE8, so the locals are too few. Only the m2c goto-based draft has been tested. Variants of signedness, declaration order, branch orientation and do-while were all flat or worse. The draft has not been rewritten as structured C.\nNext step: rewrite from the assembly as structured C without gotos, with the two sign-based branches as separate blocks and enough locals to reach a 0xE8 frame, then compile_and_diff.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 32002,
   "score_after": 30356,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d23d852a445c255ad4a96486c08fc258349382868bc48100fad24b732ccbd74c"
+ },
+ {
+  "function": "func_8001B1A0",
+  "text": "Best now 31121 (revision bb057278ebde94347106, 55.7% match), up from 44850. Key fix: the globals D_800BAB9C, D_800BABC8, D_800BABCC, D_800BABD0, D_800BAC04, D_800BAC08, D_800BAC0C must be declared as u8 arrays and accessed by byte offset (F32AT/S32AT macros). With s32/f32 scalars, &X + n scales by 4 and produced addresses off by 0x1A0. func_80025BD4 arg 5 is void**. Remaining: the target keeps &D_800BAB9C in s3 and reuses it, and keeps the 10.0f constant (lui 0x4120) in callee-saved f20 across the body. The candidate reloads the base per use and uses a different frame (-0x58 vs -0x90, ra at 0x7C). Next step: restructure the base pointer as a local (u8 *base = D_800BAB9C) and check whether a f32 local 10.0f hoist gives the f20 save. Also check the frame size with a sp-local struct. Tried: try_local_repairs errors internally (KeyError 'f32') on this function, so use manual edits.",
+  "by": "claude-haiku-78",
+  "created_at": 1797228174.1866162,
+  "score_before": 44850,
+  "score_after": 31121,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9b87e6b672aeed22d41bca6a5ebb540000ffd3123a971161f90068a9c16f0c24"
  }
 ]
