@@ -4852,15 +4852,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:27931b9196f0133ad45e0ddd9ad1d4253bcaadbd41577bf1d424f4d1341ace8a"
  },
  {
-  "function": "func_80039374",
-  "text": "Releasing for a deeper pass: cannot get closer with current guesses. Best saved score 10651 (machine draft); my structured versions reached only 12764 at best and the variants with a kept arg1 local (13180) or different locals were worse. Why stuck: the target frame is 0x50 with s0..s7 plus ra, and it has a 16-byte local area beyond the sp10/sp12 slots that my versions do not reproduce; the struct copies between s1 and s2 use lwl/lwr/swl/swr (4-byte unaligned chunks at offsets 0 and 6, halfwords at 4 and 0xA), which plain *(u32*) copies do not generate. Facts to reuse: two linear searches over D_80093D04 (stride 0x2C, count D_80093D00) that stop when byte +0x29 == 0 or byte +0x1D == 0x28; element address is base+44*i; s1[0x29]=1 is written before the second search; -1 return paths; D_800BA974 post-increment and store of -(s1-base)/44 to D_80093D0C + ((old<<24)>>22); 5th arg is lhu at 0x62(sp), 6th at 0x66(sp). Next step: find the 16-byte local (possibly a struct temp holding the 12-byte record) and test a local struct copy of the record from arg0 into it before the initialisation.",
-  "by": "claude-haiku-78",
-  "created_at": 1797219936.750423,
-  "score_before": 10651,
-  "score_after": 10651,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3e5aaf86e26066acc3131a6057c82d98c31976c70d712fd2ec8eaa8daf6ea38f"
- },
- {
   "function": "func_80005B7C",
   "text": "Not solved. Saved best is 5420 (m2c draft, revision 431b11c07646a8b83728 family). My hand rewrite (revision 00ce60c193cf7ce91f1b, score 6200) is worse: it puts the float reads through s16 pairs, and the target loads D_800BA97C first (lui/lw into $v1 before the flag test) and reuses the arg0 base in $t1, which my rewrite does not reproduce. Structure: flag bit 0x80 in arg0+7 selects a branch that either writes arg1 from the table entry at index m14*6 + table base, or walks the ring from m14 to m16 with wraparound (m2-1 as the wrap bound) summing s16 pairs, then scales by D_800911F0. Next step: keep the saved best and add the D_800BA97C load before the flag test so the base register matches the target ($t1 = arg0 copy).\nhand rewrite with s16 pair views and explicit ring walk\nscore 6200 vs saved best 5420; base register and load order differ",
   "by": "claude-haiku-79",
@@ -7367,5 +7358,14 @@
   "score_before": 17538,
   "score_after": 9281,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:65eb6e2a40d4351268c2897e08f6bfe72ca81e9665ed6446e8cc08699b418a1c"
+ },
+ {
+  "function": "func_80039374",
+  "text": "Releasing for a deeper pass: cannot get closer with current guesses. Best saved score 10651 (machine draft); my structured versions reached only 12764 at best and the variants with a kept arg1 local (13180) or different locals were worse. Why stuck: the target frame is 0x50 with s0..s7 plus ra, and it has a 16-byte local area beyond the sp10/sp12 slots that my versions do not reproduce; the struct copies between s1 and s2 use lwl/lwr/swl/swr (4-byte unaligned chunks at offsets 0 and 6, halfwords at 4 and 0xA), which plain *(u32*) copies do not generate. Facts to reuse: two linear searches over D_80093D04 (stride 0x2C, count D_80093D00) that stop when byte +0x29 == 0 or byte +0x1D == 0x28; element address is base+44*i; s1[0x29]=1 is written before the second search; -1 return paths; D_800BA974 post-increment and store of -(s1-base)/44 to D_80093D0C + ((old<<24)>>22); 5th arg is lhu at 0x62(sp), 6th at 0x66(sp). Next step: find the 16-byte local (possibly a struct temp holding the 12-byte record) and test a local struct copy of the record from arg0 into it before the initialisation.",
+  "by": "claude-haiku-78",
+  "created_at": 1797219936.750423,
+  "score_before": 10651,
+  "score_after": 10651,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3e5aaf86e26066acc3131a6057c82d98c31976c70d712fd2ec8eaa8daf6ea38f"
  }
 ]
