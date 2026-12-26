@@ -5106,15 +5106,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6520fa3570b5d23c159cac5ee3738ce7dd59a963505abb4c4ee2ff4a30253b0d"
  },
  {
-  "function": "func_80021B54",
-  "text": "Why it can't get closer in this session: 387 mismatch rows and the frame is 0x68 vs the target's 0xa0. Closing that gap needs a full rewrite of the local set and the float dataflow (about 40 floats across two branches, plus two calls with f32 args), not local repairs. try_local_repairs gave only 28103 -> 28003 (split_scalar_lifetime on sp40), and the other families made it worse or left it unchanged. Not compiled again after the last repair. Next step for a fresh agent: rebuild the function from the target assembly rather than tuning the m2c draft; start by matching the prologue (frame 0xa0, saves s0/s1/fs0/fs1) and the first branch, then the double-precision divide by D_800915B0.",
-  "by": "claude-haiku-79",
-  "created_at": 1797226727.483131,
-  "score_before": 28238,
-  "score_after": 28003,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af894cd85b7f9543f339bb051e680a01bbdff2f0e3dfee8f1a68ff84cd3aa671"
- },
- {
   "function": "func_80057140",
   "text": "Saved best 40850 (11.5%) at revision 521185e1cbac940ee5b4 is a raw m2c switch and is not close. The dispatcher is switch(temp_v1 = func_800629E0(arg1,1) & 0xFFFF) with cases 0x00-0x47 calling func_80057918..func_8005A0D8 with (arg0,arg1,arg2), and cases 0x11/0x24/0x25/0x28/0x29/0x1B calling zero-arg callees. The linker reports the jump table jtbl_80092180 differs from ROM: ours starts 0x800571A8, ROM starts 0x800571B0 (differs 0x80092183-0x800922A0). So the case-to-body layout or the case set/ordering is wrong, not just registers. Also 532 differing rows, and the target has 'move $a0,$s0 / move $a1,$s2 / move $a2,$s3' before each call, which the candidate does not reproduce. Next step: confirm the case count and whether the target uses a dense jump table for 0x00-0x47 (the ROM table is 0x48 entries) and rebuild the switch with cases in value order before touching call args.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 21744,
   "score_after": 19722,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b9a52d18fa645379bdcad60c0c94c09a4163475ba837e905db3e492236d77b09"
+ },
+ {
+  "function": "func_80021B54",
+  "text": "Why it can't get closer in this session: 387 mismatch rows and the frame is 0x68 vs the target's 0xa0. Closing that gap needs a full rewrite of the local set and the float dataflow (about 40 floats across two branches, plus two calls with f32 args), not local repairs. try_local_repairs gave only 28103 -> 28003 (split_scalar_lifetime on sp40), and the other families made it worse or left it unchanged. Not compiled again after the last repair. Next step for a fresh agent: rebuild the function from the target assembly rather than tuning the m2c draft; start by matching the prologue (frame 0xa0, saves s0/s1/fs0/fs1) and the first branch, then the double-precision divide by D_800915B0.",
+  "by": "claude-haiku-79",
+  "created_at": 1797226727.483131,
+  "score_before": 28238,
+  "score_after": 28003,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af894cd85b7f9543f339bb051e680a01bbdff2f0e3dfee8f1a68ff84cd3aa671"
  }
 ]
