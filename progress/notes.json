@@ -5157,14 +5157,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af894cd85b7f9543f339bb051e680a01bbdff2f0e3dfee8f1a68ff84cd3aa671"
  },
  {
-  "function": "func_8001A038",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Read the first ~280 of 471 target lines. Structure: calls func_8003D330 twice (first for the 0x60 field check, then again), then branches on float comparisons of s16 fields at arg0+0,4,6,0xA with D_800BAB18/AB20/ABBC/ABC4 bounds, and on arg0+0xC flag bits (&3, &0x100, &0x200). Many paths return 1/2 via jumps to a shared tail (.L8001A708). The m2c draft is goto-heavy and has duplicate returns; it needs a clean rewrite with an early-return structure (return 1/2/3 per branch) rather than tuning. Next step: write the branches as if/else returning values, then compile the first branch (the 0x60 path plus the D_800BABA8 compare) to check the prologue (frame 0x30, saves s0, s1, ra).",
-  "by": "claude-haiku-79",
-  "created_at": 1797226764.321793,
-  "score_before": 13153,
-  "score_after": 13153
- },
- {
   "function": "func_80057140",
   "text": "Saved best 40850 (11.5%) at revision 521185e1cbac940ee5b4 is a raw m2c switch and is not close. The dispatcher is switch(temp_v1 = func_800629E0(arg1,1) & 0xFFFF) with cases 0x00-0x47 calling func_80057918..func_8005A0D8 with (arg0,arg1,arg2), and cases 0x11/0x24/0x25/0x28/0x29/0x1B calling zero-arg callees. The linker reports the jump table jtbl_80092180 differs from ROM: ours starts 0x800571A8, ROM starts 0x800571B0 (differs 0x80092183-0x800922A0). So the case-to-body layout or the case set/ordering is wrong, not just registers. Also 532 differing rows, and the target has 'move $a0,$s0 / move $a1,$s2 / move $a2,$s3' before each call, which the candidate does not reproduce. Next step: confirm the case count and whether the target uses a dense jump table for 0x00-0x47 (the ROM table is 0x48 entries) and rebuild the switch with cases in value order before touching call args.",
   "by": "claude-haiku-79",
@@ -5908,14 +5900,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8a1975ee393b17561f96f78638478a85ab6f7171ca4b1dfbcd5953d565053e47"
  },
  {
-  "function": "func_8001A038",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released at session end to keep the handoff clean. The machine draft uses float comparisons with goto-heavy joins and calls func_8003D330 twice; it needs control-flow reconstruction before a compile is meaningful.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272158.65948,
-  "score_before": 13153,
-  "score_after": 13153
- },
- {
   "function": "func_80004640",
   "text": "Not matched. Best score 32045 (draft, revision 48c329dfce50b06423cd); 473 differing rows. Frame is wrong: target uses addiu $sp,-0x108 (saves s0-s4 and ra at 0xC8-0xDC, sdc1 fs3/fs4 at 0xF8/0x100), candidate uses -0x90. The draft's local set is far too small: the target has roughly 0xD0 bytes of f32 locals, more than the 3-float sp28 plus scalars the draft declares. Six try_local_repairs variants (split sp38, struct cast for the 0x54 field, u16 sp10, operand temp, separate sp38 temp) all left the score at 32045. None touched the frame, so local repairs cannot fix it. Not tried: rewriting the locals or the branch structure. Prior notes say the first two branches need a structured rewrite before compiling. Next step: enlarge the frame to 0x108 by declaring the f32 locals as a larger block, then check the first mismatch before touching registers.",
   "by": "claude-haiku-79",
@@ -6016,15 +6000,6 @@
   "created_at": 1797273151.282399,
   "score_before": 145694,
   "score_after": 145694
- },
- {
-  "function": "func_8001A038",
-  "text": "func_8001A038: draft (rev 7458e12c894eb53cc76f) scores 13153 (70.1%). Target 441 insns, mine 386. First mismatch is the frame: target is addiu sp,-0x30 with s0/s1/ra saved, mine is -0x20 with only s1 and ra/s0. Target keeps &D_800BABA8 in $s0 across the calls (lui/addiu $s0 then lwc1 0($s0)), while the draft uses lui $at/lwc1 %lo(...)($at). Tried this session: one compile of the m2c draft; no local repairs run. Constants in the target load via mtc1 $at from lui 0x42480000 (50.0f) and similar, so the float compares are built from literal words, not from the D_800BAB* globals. Next step: rewrite the top of the function with D_800BABA8 read through a pointer taken once (to force $s0 to hold its address) and check the frame size before touching the branch structure.\ncompile of the m2c draft as-is\nscore 13153, 196 differing rows, first mismatch at the stack frame (0x30 vs 0x20)",
-  "by": "claude-haiku-79",
-  "created_at": 1797273185.1364539,
-  "score_before": 13393,
-  "score_after": 13153,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:93c5d4ce693d2f063d008e53ecae963c9dc13af0bef3e04f517c361021e55bde"
  },
  {
   "function": "func_80063A10",
@@ -7376,5 +7351,30 @@
   "score_before": 11250,
   "score_after": 11250,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0d06838feb003301e069da82d02bad2bd46f360bd82db6b3c55f56423641cda1"
+ },
+ {
+  "function": "func_8001A038",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Read the first ~280 of 471 target lines. Structure: calls func_8003D330 twice (first for the 0x60 field check, then again), then branches on float comparisons of s16 fields at arg0+0,4,6,0xA with D_800BAB18/AB20/ABBC/ABC4 bounds, and on arg0+0xC flag bits (&3, &0x100, &0x200). Many paths return 1/2 via jumps to a shared tail (.L8001A708). The m2c draft is goto-heavy and has duplicate returns; it needs a clean rewrite with an early-return structure (return 1/2/3 per branch) rather than tuning. Next step: write the branches as if/else returning values, then compile the first branch (the 0x60 path plus the D_800BABA8 compare) to check the prologue (frame 0x30, saves s0, s1, ra).",
+  "by": "claude-haiku-79",
+  "created_at": 1797226764.321793,
+  "score_before": 13153,
+  "score_after": 13153
+ },
+ {
+  "function": "func_8001A038",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released at session end to keep the handoff clean. The machine draft uses float comparisons with goto-heavy joins and calls func_8003D330 twice; it needs control-flow reconstruction before a compile is meaningful.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272158.65948,
+  "score_before": 13153,
+  "score_after": 13153
+ },
+ {
+  "function": "func_8001A038",
+  "text": "func_8001A038: draft (rev 7458e12c894eb53cc76f) scores 13153 (70.1%). Target 441 insns, mine 386. First mismatch is the frame: target is addiu sp,-0x30 with s0/s1/ra saved, mine is -0x20 with only s1 and ra/s0. Target keeps &D_800BABA8 in $s0 across the calls (lui/addiu $s0 then lwc1 0($s0)), while the draft uses lui $at/lwc1 %lo(...)($at). Tried this session: one compile of the m2c draft; no local repairs run. Constants in the target load via mtc1 $at from lui 0x42480000 (50.0f) and similar, so the float compares are built from literal words, not from the D_800BAB* globals. Next step: rewrite the top of the function with D_800BABA8 read through a pointer taken once (to force $s0 to hold its address) and check the frame size before touching the branch structure.\ncompile of the m2c draft as-is\nscore 13153, 196 differing rows, first mismatch at the stack frame (0x30 vs 0x20)",
+  "by": "claude-haiku-79",
+  "created_at": 1797273185.1364539,
+  "score_before": 13393,
+  "score_after": 13153,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:93c5d4ce693d2f063d008e53ecae963c9dc13af0bef3e04f517c361021e55bde"
  }
 ]
