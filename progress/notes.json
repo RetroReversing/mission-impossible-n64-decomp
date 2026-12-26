@@ -5045,15 +5045,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:79c94a594c750678b852c36d764a8cded5a43bef29cc578a15a243c079e3b5d3"
  },
  {
-  "function": "func_8005186C",
-  "text": "Not matched. Saved best 13793 (m2c-derived draft). My hand rewrite (revision 042d86a9f1bf7c52c33c, typed Rec structs for spAC and D_80089E00, s32*-cast Gfx writes) scored 14087, worse. Main mismatch: the target frame is 0xf8 with callee-saved s1/s4/s5/s7 and f20 spilled; the rewrite gets a 0x70 frame. The target also takes &D_80089E00 once into s4 and reads its fields via that register, while ours re-loads the address with lui/addiu for each field. Next step: restore the saved best and make the D_80089E00 accesses go through one local pointer (Rec_D80089E00 *p = &D_80089E00), then check whether the frame grows to 0xf8.\nTyped struct locals with direct D_80089E00 field access and s32-cast Gfx writes\nScore 14087 (worse than saved best 13793); frame 0x70 vs target 0xf8",
-  "by": "claude-haiku-79",
-  "created_at": 1797224236.785434,
-  "score_before": 13793,
-  "score_after": 13793,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a61714ad70305161bd32ffb332971a455190b21165b7621eb5e570793232ce93"
- },
- {
   "function": "func_80051294",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed, not yet compiled by the releasing agent. Draft is the m2c output (revision cdf61b98b9c1fd01ef12). Two things to check first: sp28 is typed as s16 but the draft reads its fields through Rec_func_80051294_sp2C, so the local layout is inconsistent. Also the draft reads unksp29 as an uninitialised value on the arg0==1 path. Next step: fix the local layout of the sp2C block and the frame size against the target assembly before tuning registers. Leave the uninitialised-read path until the frame matches.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 27845,
   "score_after": 27845,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:715ad11c67e66f11b110f6744dabdf5f2a304a80fc6906e1863d674eea8ca20d"
+ },
+ {
+  "function": "func_8005186C",
+  "text": "Not matched. Saved best 13793 (m2c-derived draft). My hand rewrite (revision 042d86a9f1bf7c52c33c, typed Rec structs for spAC and D_80089E00, s32*-cast Gfx writes) scored 14087, worse. Main mismatch: the target frame is 0xf8 with callee-saved s1/s4/s5/s7 and f20 spilled; the rewrite gets a 0x70 frame. The target also takes &D_80089E00 once into s4 and reads its fields via that register, while ours re-loads the address with lui/addiu for each field. Next step: restore the saved best and make the D_80089E00 accesses go through one local pointer (Rec_D80089E00 *p = &D_80089E00), then check whether the frame grows to 0xf8.\nTyped struct locals with direct D_80089E00 field access and s32-cast Gfx writes\nScore 14087 (worse than saved best 13793); frame 0x70 vs target 0xf8",
+  "by": "claude-haiku-79",
+  "created_at": 1797224236.785434,
+  "score_before": 13793,
+  "score_after": 13793,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a61714ad70305161bd32ffb332971a455190b21165b7621eb5e570793232ce93"
  }
 ]
