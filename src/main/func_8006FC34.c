@@ -1,0 +1,34 @@
+#include "common.h"
+
+typedef struct {
+    u8 pad0[0x40];
+    u32 handle;
+    u8 pad44[0xC3 - 0x44];
+    u8 reverb;
+    u8 old_reverb;
+    u8 padC5[0x130 - 0xC5];
+} ChanC34;
+extern s32 D_800A3158;
+extern ChanC34 *D_800A3160;
+
+s32 func_8006FC34(u32 handle, s32 reverb) {
+    ChanC34 *cp;
+    s32 i, count;
+
+    if (!handle) {
+        return 0;
+    }
+    if (reverb < 0) {
+        reverb = 0;
+    } else if (reverb > 127) {
+        reverb = 127;
+    }
+    for (i = 0, cp = D_800A3160, count = 0; i < D_800A3158; ++i, ++cp) {
+        if (cp->handle == handle) {
+            cp->reverb = reverb;
+            cp->old_reverb = 0xff;
+            ++count;
+        }
+    }
+    return count;
+}

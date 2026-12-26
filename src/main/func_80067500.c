@@ -1,0 +1,41 @@
+#include "common.h"
+
+s16 coss(s32);
+s16 sins(s32);
+
+static inline f32 cosine(f32 a) {
+    u16 i;
+
+    while (a < 0.0f) {
+        a += 6.283185307179586;
+    }
+    while (a > 6.283185307179586) {
+        a -= 6.283185307179586;
+    }
+    i = a * 65535.0 * 0.15915494309189535;
+    return coss(i) * (1.0 / 32767.0);
+}
+
+static inline f32 sine(f32 a) {
+    u16 i;
+
+    while (a < 0.0f) {
+        a += 6.283185307179586;
+    }
+    while (a > 6.283185307179586) {
+        a -= 6.283185307179586;
+    }
+    i = a * 65535.0 * 0.15915494309189535;
+    return sins(i) * (1.0 / 32767.0);
+}
+
+void func_80067500(f32 arg0, f32 *arg1, f32 *arg2) {
+    f32 a = arg0 * 0.01745329;
+    f32 x = *arg1;
+    f32 y = *arg2;
+    f32 nx = cosine(a) * x + sine(a) * y;
+    f32 ny = -sine(a) * x + cosine(a) * y;
+
+    *arg1 = nx;
+    *arg2 = ny;
+}

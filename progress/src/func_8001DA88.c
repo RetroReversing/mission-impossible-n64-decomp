@@ -1,0 +1,41 @@
+void *func_80068CF0(s32, s32);
+extern s32 D_800A9684;
+extern s16 D_800A984A;
+extern s32 D_800B9934;
+extern s32 D_800B9938;
+extern s32 *D_800B993C;
+extern s8 D_800BA8FA;
+extern s8 D_800A7A50;
+extern s32 D_800A9844;
+extern s32 D_800A9200;
+extern f32 D_800BA978;
+
+void func_8001DA88(s32 arg0) {
+    s16 i;
+    s32 *arr;
+    s32 *temp;
+    s32 *g;
+    s32 *p;
+
+    D_800A9684 = -1;
+    D_800A984A = 4;
+    temp = func_80068CF0(arg0, 9);
+    p = &D_800B9934;
+    *p = (s32) temp;
+    D_800B993C = temp + 3;
+    g = (s32 *) D_800B9934;
+    D_800B9938 = (s32) temp + g[2];
+    arr = D_800B993C;    i = 0;
+    if (g[0] > 0) {
+        do {
+            *arr = *p + *arr;
+            i++;
+            arr++;
+        } while (i < ((s32 *) D_800B9934)[0]);
+    }
+    D_800BA8FA = 0;
+    D_800A7A50 = 0;
+    D_800A9844 = 0xF4240;
+    D_800A9200 = 0x3D090;
+    D_800BA978 = 3000.0f;
+}
