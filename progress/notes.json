@@ -5011,14 +5011,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4223644dcc5ff2e14ea29fe50794a9bcde24418eced403796349bde5cfeba0cf"
  },
  {
-  "function": "func_80049274",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked; this session is ending on a low effort setting. Draft is m2c output at revision 45b4d6dc2362d89b08d2, not compiled. Likely issues: the goto-heavy block_28/block_32/block_33/block_50/block_51 layout is an m2c artifact and needs restructuring to a plain if/else before tuning; the do/while loops use (var << 0x10) >> 14 index math that should be checked against the 0x14-stride record table at D_8008AB28. Next step: compile once to measure, then restructure control flow.",
-  "by": "claude-haiku-79",
-  "created_at": 1797224356.7694132,
-  "score_before": 32002,
-  "score_after": 32002
- },
- {
   "function": "func_8000BAE8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked; the session is ending on a low effort setting. Draft is m2c output at revision b5cd5d29e132f48f4411, not compiled. Likely issues: the float math through func_800684CC and sqrtf, and the (s32)(s16) cast chain on the angle argument to func_80003C28, need checking against the assembly. The second branch stores into the record at temp_s0_2+0xC with shifted index math that should be simplified to plain array stores. Next step: compile once, then fix the cast chain.",
   "by": "claude-haiku-79",
@@ -5786,15 +5778,6 @@
   "score_before": 11437,
   "score_after": 11437,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4e9e9f03d7bcbdd3fd842a51f27586df421fe6645affe66b029e5d3cb290afc2"
- },
- {
-  "function": "func_80049274",
-  "text": "No match. Best 30356 (revision 188f4297d068e9fd09b2). The draft's globals are declared as scalars but are arrays of records with stride 0x14 (D_8008AB28) and stride 5 (D_8008AB38, D_8008AB2A), and D_80089EE0 is a pointer table; this is why the call arguments and the prologue (0x68 frame with fp saved vs 0x60 here) diverge. Retyping these needs struct layouts worked out first, which this low-effort session did not do. Next step: work out the element structs for D_8008AB28 / D_8008AB38 / D_8008AB2A and D_80089EE0, retype them, then recompile and compare the prologue.",
-  "by": "claude-haiku-79",
-  "created_at": 1797271880.937091,
-  "score_before": 32002,
-  "score_after": 30356,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d23d852a445c255ad4a96486c08fc258349382868bc48100fad24b732ccbd74c"
  },
  {
   "function": "func_8000BAE8",
@@ -7376,5 +7359,22 @@
   "score_before": 28275,
   "score_after": 27292,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8fc70c9a384d21c4854be7bbc248558f7b899256385a029c7e835a2eaa0bf124"
+ },
+ {
+  "function": "func_80049274",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked; this session is ending on a low effort setting. Draft is m2c output at revision 45b4d6dc2362d89b08d2, not compiled. Likely issues: the goto-heavy block_28/block_32/block_33/block_50/block_51 layout is an m2c artifact and needs restructuring to a plain if/else before tuning; the do/while loops use (var << 0x10) >> 14 index math that should be checked against the 0x14-stride record table at D_8008AB28. Next step: compile once to measure, then restructure control flow.",
+  "by": "claude-haiku-79",
+  "created_at": 1797224356.7694132,
+  "score_before": 32002,
+  "score_after": 32002
+ },
+ {
+  "function": "func_80049274",
+  "text": "No match. Best 30356 (revision 188f4297d068e9fd09b2). The draft's globals are declared as scalars but are arrays of records with stride 0x14 (D_8008AB28) and stride 5 (D_8008AB38, D_8008AB2A), and D_80089EE0 is a pointer table; this is why the call arguments and the prologue (0x68 frame with fp saved vs 0x60 here) diverge. Retyping these needs struct layouts worked out first, which this low-effort session did not do. Next step: work out the element structs for D_8008AB28 / D_8008AB38 / D_8008AB2A and D_80089EE0, retype them, then recompile and compare the prologue.",
+  "by": "claude-haiku-79",
+  "created_at": 1797271880.937091,
+  "score_before": 32002,
+  "score_after": 30356,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d23d852a445c255ad4a96486c08fc258349382868bc48100fad24b732ccbd74c"
  }
 ]
