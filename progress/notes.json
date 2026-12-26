@@ -5717,14 +5717,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c70489808fef40fc55597aa1b31352a8b4078bd398943babed156a816b251090"
  },
  {
-  "function": "func_8002BE60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best stays the m2c-based candidate 5da90c2c2db7ec74616c at 41478. Local repairs (6 variants) found nothing better: signedness/narrowing/branch-orientation variants gave 41478 to 41868, and none improved the match. Main gap is structural: the target frame is 0x230 with ~8 Mtx-sized (0x40) locals, while the candidate frame is 0x150 and its sp58[3]/spA8[3] layout overlaps differently. Stack offsets (sw $ra at 0x20c) differ from the first instruction on, so the local layout must be fixed before anything else. Next step: pin down the local layout from the target's stack-offset uses (matrices at sp28, sp68, spA8, spB8, spC8, spE8, sp128, and the sp58/sp168/sp178 arrays), then re-run the body.",
-  "by": "claude-haiku-79",
-  "created_at": 1797228723.8890848,
-  "score_before": 41478,
-  "score_after": 41478
- },
- {
   "function": "func_800421BC",
   "text": "Not attempted in depth. The only compile was a placeholder by mistake, which did not test the candidate. The m2c candidate (revision 85540c726c17849b0ce1) is about 300 lines with many raw M2C_FIELD and D_ offsets, and it still needs its score measured. Next step: compile the stored candidate with compile_and_diff, then fix the local struct layout and the if/else block structure around the D_80089410 and D_8008941C state machine.",
   "by": "claude-haiku-79",
@@ -6329,14 +6321,6 @@
   "score_after": 27845
  },
  {
-  "function": "func_8002BE60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: released before any compile to stop the session. Saved best is still 41478 (revision 5da90c2c2db7ec74616c). The 3604-byte target has a 0x230 frame with about eight 0x40-byte Mtx-sized locals, but the candidate frame is much smaller, so the local set is the first thing to fix. The sp58/spA8/spB8/spC8/sp28 declarations are guesses. Next step: declare the Mtx locals as f32[4][4] blocks (or equivalent) so the frame size matches 0x230, then compile and check the first mismatch.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272458.747458,
-  "score_before": 33388,
-  "score_after": 33388
- },
- {
   "function": "func_80050A0C",
   "text": "Rewrote from assembly as four branches (state 1/-1 x arg3 0/nonzero). Each does a search over a stride-18 record table (Rec18 with s16 key at offset 0), loop index s16, output void* or -1 via *arg1, return 1; early return 0 on the Row20 -1 check. Best candidate revision 284061f586d0d9afc5ea scores 21918 (255 insns vs target 282). Remaining differences: frame is -0x40 in target vs -0x30 here (s1 holds arg0, s3 holds arg1, s2 holds arg3, s0 holds state, ra at 0x38); target re-reads D_800BADD8 and D_800A9868 for each access instead of hoisting them; branch shape around the arg3 test differs.",
   "by": "claude-haiku-79",
@@ -6422,29 +6406,12 @@
   "score_after": 27845
  },
  {
-  "function": "func_8002BE60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; no compile in this session. The 3604-byte target has a 0x230 frame with about eight 0x40-byte Mtx-sized locals, and the candidate frame is much smaller, so the local set is the first thing to fix. Draft uses goto loop_24 / loop_67 / block_83 / block_84 inside a do/while, which should be restructured. Several sp58/spA8/spB8/spC8 accesses are mixed s32/f32 views of the same locals; collapse them to f32[3] arrays first. Next step: declare the Mtx locals as f32[16] to match the 0x40 size, compile, then check the frame with get_assembly.",
-  "by": "claude-haiku-79",
-  "created_at": 1797273392.8443048,
-  "score_before": 33388,
-  "score_after": 33388
- },
- {
   "function": "func_8003EC10",
   "text": "Not matched. 2763 insns / 11052 bytes; stored m2c candidate (rev 0e7294c6b1a5b7da0800) is far from matching (saved score 145694). A compile with a placeholder body failed (no func_8003EC10 defined), so the candidate was not compiled as-is. Released because a 2763-instruction body cannot be verified in this session. Next step: split func_8003EC10 at join labels and match the first region alone, compiling the candidate from get_candidate first.",
   "by": "claude-haiku-79",
   "created_at": 1797274108.223875,
   "score_before": 145694,
   "score_after": 145694
- },
- {
-  "function": "func_8002BE60",
-  "text": "Best candidate c64be0c51db7524bd554, score 33244 (63.1%). Changes from the m2c draft: sp28, sp68, spA8, spB8, spC8, spE8, sp128 retyped as f32[16] matrix locals and passed to guMtxCatF/guMtxF2L/guTranslateF-style calls; this gained ~150 score. Still wrong: frame is 0x2c8 vs target 0x230, so the local set is about 0x98 too large (target has the 0x168 and 0xa8 blocks but some matrix locals are probably absent or shared). try_local_repairs (stack_padding, spill_normalization) has no untried options. Also unrestructured: goto loop_24 / loop_67 / block_83 / block_84 still jump into nested blocks. Next step: drop one or two of the sp28/sp68/spE8/sp128 matrix locals (or merge them into one reused f32[16]) and re-measure the frame offset to 0x230; then restructure the two search loops as plain while loops.",
-  "by": "claude-haiku-79",
-  "created_at": 1797274433.930636,
-  "score_before": 41478,
-  "score_after": 33244,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5e15914bbdfff122ee74c9392e379de7926bb8fbcfb26c5ba1496fe3623cb4e9"
  },
  {
   "function": "func_80063A10",
@@ -7412,5 +7379,38 @@
   "score_before": 103736,
   "score_after": 103736,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:82687856708b6c2e9cf26d62977ea9e8a98e26db1547bd61bb182958ed974fc4"
+ },
+ {
+  "function": "func_8002BE60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best stays the m2c-based candidate 5da90c2c2db7ec74616c at 41478. Local repairs (6 variants) found nothing better: signedness/narrowing/branch-orientation variants gave 41478 to 41868, and none improved the match. Main gap is structural: the target frame is 0x230 with ~8 Mtx-sized (0x40) locals, while the candidate frame is 0x150 and its sp58[3]/spA8[3] layout overlaps differently. Stack offsets (sw $ra at 0x20c) differ from the first instruction on, so the local layout must be fixed before anything else. Next step: pin down the local layout from the target's stack-offset uses (matrices at sp28, sp68, spA8, spB8, spC8, spE8, sp128, and the sp58/sp168/sp178 arrays), then re-run the body.",
+  "by": "claude-haiku-79",
+  "created_at": 1797228723.8890848,
+  "score_before": 41478,
+  "score_after": 41478
+ },
+ {
+  "function": "func_8002BE60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: released before any compile to stop the session. Saved best is still 41478 (revision 5da90c2c2db7ec74616c). The 3604-byte target has a 0x230 frame with about eight 0x40-byte Mtx-sized locals, but the candidate frame is much smaller, so the local set is the first thing to fix. The sp58/spA8/spB8/spC8/sp28 declarations are guesses. Next step: declare the Mtx locals as f32[4][4] blocks (or equivalent) so the frame size matches 0x230, then compile and check the first mismatch.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272458.747458,
+  "score_before": 33388,
+  "score_after": 33388
+ },
+ {
+  "function": "func_8002BE60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; no compile in this session. The 3604-byte target has a 0x230 frame with about eight 0x40-byte Mtx-sized locals, and the candidate frame is much smaller, so the local set is the first thing to fix. Draft uses goto loop_24 / loop_67 / block_83 / block_84 inside a do/while, which should be restructured. Several sp58/spA8/spB8/spC8 accesses are mixed s32/f32 views of the same locals; collapse them to f32[3] arrays first. Next step: declare the Mtx locals as f32[16] to match the 0x40 size, compile, then check the frame with get_assembly.",
+  "by": "claude-haiku-79",
+  "created_at": 1797273392.8443048,
+  "score_before": 33388,
+  "score_after": 33388
+ },
+ {
+  "function": "func_8002BE60",
+  "text": "Best candidate c64be0c51db7524bd554, score 33244 (63.1%). Changes from the m2c draft: sp28, sp68, spA8, spB8, spC8, spE8, sp128 retyped as f32[16] matrix locals and passed to guMtxCatF/guMtxF2L/guTranslateF-style calls; this gained ~150 score. Still wrong: frame is 0x2c8 vs target 0x230, so the local set is about 0x98 too large (target has the 0x168 and 0xa8 blocks but some matrix locals are probably absent or shared). try_local_repairs (stack_padding, spill_normalization) has no untried options. Also unrestructured: goto loop_24 / loop_67 / block_83 / block_84 still jump into nested blocks. Next step: drop one or two of the sp28/sp68/spE8/sp128 matrix locals (or merge them into one reused f32[16]) and re-measure the frame offset to 0x230; then restructure the two search loops as plain while loops.",
+  "by": "claude-haiku-79",
+  "created_at": 1797274433.930636,
+  "score_before": 41478,
+  "score_after": 33244,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5e15914bbdfff122ee74c9392e379de7926bb8fbcfb26c5ba1496fe3623cb4e9"
  }
 ]
