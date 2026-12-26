@@ -5409,14 +5409,6 @@
   "score_after": 49500
  },
  {
-  "function": "func_8006CFA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Draft is 3036 bytes, and the m2c draft uses many invented Rec_ typedefs. Start by checking compile errors, then remove the unused locals.",
-  "by": "claude-haiku-79",
-  "created_at": 1797228052.541417,
-  "score_before": 27845,
-  "score_after": 27845
- },
- {
   "function": "func_8004A740",
   "text": "try_local_repairs families on the m2c draft, and the u32 sp18 patch\nno score change: 69783 in all variants; 1111 differing rows",
   "by": "claude-haiku-79",
@@ -6116,14 +6108,6 @@
   "score_after": 49500
  },
  {
-  "function": "func_8006CFA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released before any compile. The draft (revision c173d70679be6546ff05) is 3036 bytes of text-protocol display-list emission. It uses many invented Rec_func_8006CFA8_* struct typedefs that should be collapsed to one or two real record types first. It also has goto loop_2 / block_52 / block_54 that need a structured do-while rewrite. Next step: compile once after replacing the invented structs with a single display-list word type, then check the stack frame against get_assembly.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272440.199858,
-  "score_before": 27845,
-  "score_after": 27845
- },
- {
   "function": "func_8002BE60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: released before any compile to stop the session. Saved best is still 41478 (revision 5da90c2c2db7ec74616c). The 3604-byte target has a 0x230 frame with about eight 0x40-byte Mtx-sized locals, but the candidate frame is much smaller, so the local set is the first thing to fix. The sp58/spA8/spB8/spC8/sp28 declarations are guesses. Next step: declare the Mtx locals as f32[4][4] blocks (or equivalent) so the frame size matches 0x230, then compile and check the first mismatch.",
   "by": "claude-haiku-79",
@@ -6235,14 +6219,6 @@
   "score_after": 49500
  },
  {
-  "function": "func_8006CFA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; no compile yet. Draft (revision c173d70679be6546ff05) is 3036 bytes of text-protocol display-list emission with many invented Rec_func_8006CFA8_* typedefs that should be collapsed into one or two real record types (a 6-word and an 8-word record cover most uses). It has goto loop_2 and block_52/block_54 labels inside a do/while, and a switch on the character class at D_800A2774. Next step: collapse the typedefs, convert the goto loop into a structured do/while, then compile and check the first 40 instructions with get_assembly.",
-  "by": "claude-haiku-79",
-  "created_at": 1797273386.646392,
-  "score_before": 27845,
-  "score_after": 27845
- },
- {
   "function": "func_8002BE60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; no compile in this session. The 3604-byte target has a 0x230 frame with about eight 0x40-byte Mtx-sized locals, and the candidate frame is much smaller, so the local set is the first thing to fix. Draft uses goto loop_24 / loop_67 / block_83 / block_84 inside a do/while, which should be restructured. Several sp58/spA8/spB8/spC8 accesses are mixed s32/f32 views of the same locals; collapse them to f32[3] arrays first. Next step: declare the Mtx locals as f32[16] to match the 0x40 size, compile, then check the frame with get_assembly.",
   "by": "claude-haiku-79",
@@ -6277,14 +6253,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f6a3d04484b8929a75559d7b59ae1af7d8ccbc26a67a7efabd02bc5a04e6cfd7"
  },
  {
-  "function": "func_8006CFA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a compile. Draft (rev c173d70679be6546ff05) is a 3036-byte text-protocol display-list emitter. It has goto loop_2, block_52 and block_54 that need to become a structured loop, and many invented Rec_func_8006CFA8_* typedefs. Collapse them to two record types: a 2-word (0/4) and a 6-word (0..0x14) type for the sp18 stores. Also replace the float-based (f32)*4.0f expressions with the integer form the game uses. Next step: fix the goto/loop structure first, then compile once and read the first mismatch.",
-  "by": "claude-haiku-79",
-  "created_at": 1797286290.608487,
-  "score_before": 27845,
-  "score_after": 27845
- },
- {
   "function": "func_80030978",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the inherited draft (rev a1c48b3a66530dc88b81) is 4560 bytes and has not been compiled. Declarations that need fixing before compiling: D_800918A0..D8 are f64 constants, and the draft uses many s32/void* locals for the same pointers. Keep the display-list emission blocks (0xFD?00000 / 0xF5?00000 pairs) in a helper form. Next step: compile once after replacing the `void *temp_sN_M` declarations with a single `u32 *` cursor and check the first mismatch.",
   "by": "claude-haiku-79",
@@ -6307,15 +6275,6 @@
   "created_at": 1797286507.914426,
   "score_before": 105217,
   "score_after": 105217
- },
- {
-  "function": "func_8006CFA8",
-  "text": "Cannot get closer in this session at low effort: the saved-best draft (rev c173d70679be6546ff05, score 27845) is a 3036-byte unstructured m2c output (goto loop_2, block_52/block_54 jumping into loop bodies, about 40 invented record typedefs). Restructuring it into the original control flow needs many compiles of a ~20KB source, which exceeds this session's budget. Revision 43ae936e36189351d10c is a stub from my accidental compile and should be ignored. Next step for a future agent: rebuild the outer do/while and the inner text-scan loop from the target assembly (the loop starting at the lhu/addu sequence near the function start) as structured C, then compile.",
-  "by": "claude-haiku-79",
-  "created_at": 1797286802.145958,
-  "score_before": 27845,
-  "score_after": 27845,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:715ad11c67e66f11b110f6744dabdf5f2a304a80fc6906e1863d674eea8ca20d"
  },
  {
   "function": "func_80030978",
@@ -7376,5 +7335,46 @@
   "score_before": 21730,
   "score_after": 21730,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:720aeff385e889852a1c8379b1a30288573cc75eb144bd4c042022c4542150f1"
+ },
+ {
+  "function": "func_8006CFA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Draft is 3036 bytes, and the m2c draft uses many invented Rec_ typedefs. Start by checking compile errors, then remove the unused locals.",
+  "by": "claude-haiku-79",
+  "created_at": 1797228052.541417,
+  "score_before": 27845,
+  "score_after": 27845
+ },
+ {
+  "function": "func_8006CFA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released before any compile. The draft (revision c173d70679be6546ff05) is 3036 bytes of text-protocol display-list emission. It uses many invented Rec_func_8006CFA8_* struct typedefs that should be collapsed to one or two real record types first. It also has goto loop_2 / block_52 / block_54 that need a structured do-while rewrite. Next step: compile once after replacing the invented structs with a single display-list word type, then check the stack frame against get_assembly.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272440.199858,
+  "score_before": 27845,
+  "score_after": 27845
+ },
+ {
+  "function": "func_8006CFA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; no compile yet. Draft (revision c173d70679be6546ff05) is 3036 bytes of text-protocol display-list emission with many invented Rec_func_8006CFA8_* typedefs that should be collapsed into one or two real record types (a 6-word and an 8-word record cover most uses). It has goto loop_2 and block_52/block_54 labels inside a do/while, and a switch on the character class at D_800A2774. Next step: collapse the typedefs, convert the goto loop into a structured do/while, then compile and check the first 40 instructions with get_assembly.",
+  "by": "claude-haiku-79",
+  "created_at": 1797273386.646392,
+  "score_before": 27845,
+  "score_after": 27845
+ },
+ {
+  "function": "func_8006CFA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a compile. Draft (rev c173d70679be6546ff05) is a 3036-byte text-protocol display-list emitter. It has goto loop_2, block_52 and block_54 that need to become a structured loop, and many invented Rec_func_8006CFA8_* typedefs. Collapse them to two record types: a 2-word (0/4) and a 6-word (0..0x14) type for the sp18 stores. Also replace the float-based (f32)*4.0f expressions with the integer form the game uses. Next step: fix the goto/loop structure first, then compile once and read the first mismatch.",
+  "by": "claude-haiku-79",
+  "created_at": 1797286290.608487,
+  "score_before": 27845,
+  "score_after": 27845
+ },
+ {
+  "function": "func_8006CFA8",
+  "text": "Cannot get closer in this session at low effort: the saved-best draft (rev c173d70679be6546ff05, score 27845) is a 3036-byte unstructured m2c output (goto loop_2, block_52/block_54 jumping into loop bodies, about 40 invented record typedefs). Restructuring it into the original control flow needs many compiles of a ~20KB source, which exceeds this session's budget. Revision 43ae936e36189351d10c is a stub from my accidental compile and should be ignored. Next step for a future agent: rebuild the outer do/while and the inner text-scan loop from the target assembly (the loop starting at the lhu/addu sequence near the function start) as structured C, then compile.",
+  "by": "claude-haiku-79",
+  "created_at": 1797286802.145958,
+  "score_before": 27845,
+  "score_after": 27845,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:715ad11c67e66f11b110f6744dabdf5f2a304a80fc6906e1863d674eea8ca20d"
  }
 ]
