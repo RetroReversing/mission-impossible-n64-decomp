@@ -5167,14 +5167,6 @@
   "score_after": 19174
  },
  {
-  "function": "func_80063A10",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The m2c draft at f00e7faef4083d0be873 does not compile. Errors are \"assignment makes pointer from integer\" and \"invalid type argument of unary *\" at lines ~290-450, from the D_8008C524 table being declared as s32 but used as a pointer. Fix that declaration first (edit_context), then the M2C_FIELD casts.",
-  "by": "claude-haiku-79",
-  "created_at": 1797228038.9110851,
-  "score_before": 49500,
-  "score_after": 49500
- },
- {
   "function": "func_8006A6A8",
   "text": "Best 14619 (revision 7086bc08385f9bac07b1, 81.9%). Releasing now because the remaining gap is structural and my last 2 compiles did not move it. Tried: try_local_repairs compare (loop_address_hoist, cfg_integer_lifetimes, signedness; none better); declaring D_8009E600 as s32[] so each store uses its own lui (score unchanged, diff identical). Blocker: target frame is -0x78 with s2..s7/fp/ra saved at 0x58..0x74, candidate is -0x60 with saves at 0x3c..0x5c, so the target has about 0x18 more stack, probably one extra local or spill the draft does not declare. Also D_8008E540 (table) vs D_8009E600 bases differ in one loop (diff rows 314/317), and D_8009EAF8 is typed s32 but passed as a pointer (memcpy warnings). Next step: locate the extra stack local from the target's sp offsets, then fix the D_8009EAF8 type to u32 with casts before re-judging.",
   "by": "claude-haiku-78",
@@ -5744,14 +5736,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d4c59d958c4123f19436bb195d7039d81425c26c7ecf24f295c8b8bd68d0f82a"
  },
  {
-  "function": "func_80063A10",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a score: the draft at revision f00e7faef4083d0be873 does not compile. Errors are at func.c lines 290-450: `assignment makes pointer from integer` and `invalid type argument of unary *`, from the D_8008C524 table (declared s32) used as a base pointer in `*(s32 *)(temp_s0 + D_8008C524)` and similar. Next step: fix the D_8008C524 declaration with edit_context (it is a base address holding 12-byte entries; the code indexes it as sp2E*0xC), then fix the nested `*(s32 *)(s32 *)` casts and the M2C_FIELD casts. Only then compile and read the frame size and first mismatch. The function is a 2972-byte display-list builder with many goto-free blocks but a large variable set, so expect many compiles.",
-  "by": "claude-haiku-79",
-  "created_at": 1797272429.446319,
-  "score_before": 49500,
-  "score_after": 49500
- },
- {
   "function": "func_8002BE60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: released before any compile to stop the session. Saved best is still 41478 (revision 5da90c2c2db7ec74616c). The 3604-byte target has a 0x230 frame with about eight 0x40-byte Mtx-sized locals, but the candidate frame is much smaller, so the local set is the first thing to fix. The sp58/spA8/spB8/spC8/sp28 declarations are guesses. Next step: declare the Mtx locals as f32[4][4] blocks (or equivalent) so the frame size matches 0x230, then compile and check the first mismatch.",
   "by": "claude-haiku-79",
@@ -5828,14 +5812,6 @@
   "score_after": 145694
  },
  {
-  "function": "func_80063A10",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft. The m2c draft at revision f00e7faef4083d0be873 does not compile: \"assignment makes pointer from integer\" and \"invalid type argument of unary *\" at the D_8008C524 table (declared s32 but dereferenced as a base pointer, e.g. *(s32 *)(temp_s0 + D_8008C524)). Fix that declaration first (edit_context, make it a void*/u8* base), then replace the M2C_FIELD chains with plain struct or u32 writes. The draft is a display-list builder with a do/while loop over sp46 entries and goto block_63/block_64. Next step: fix the declaration, make it compile, then compare the first 40 instructions with get_assembly.",
-  "by": "claude-haiku-79",
-  "created_at": 1797273381.5496519,
-  "score_before": 49500,
-  "score_after": 49500
- },
- {
   "function": "func_8002BE60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; no compile in this session. The 3604-byte target has a 0x230 frame with about eight 0x40-byte Mtx-sized locals, and the candidate frame is much smaller, so the local set is the first thing to fix. Draft uses goto loop_24 / loop_67 / block_83 / block_84 inside a do/while, which should be restructured. Several sp58/spA8/spB8/spC8 accesses are mixed s32/f32 views of the same locals; collapse them to f32[3] arrays first. Next step: declare the Mtx locals as f32[16] to match the 0x40 size, compile, then check the frame with get_assembly.",
   "by": "claude-haiku-79",
@@ -5859,15 +5835,6 @@
   "score_before": 41478,
   "score_after": 33244,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5e15914bbdfff122ee74c9392e379de7926bb8fbcfb26c5ba1496fe3623cb4e9"
- },
- {
-  "function": "func_80063A10",
-  "text": "Draft (m2c, rev f00e7faef4083d0be873) did not compile: D_8008C524 was declared s32 but used as a base pointer. Changing it to `extern u8 D_8008C524[];` fixes the compile errors. Revision b046a3cf7225dab70740 compiles and scores 49570 (saved best 49500 is the old non-compiling draft). Measured mismatch: the target's first sequence is `move $t2,$a2; move $v0,$s1; addiu $s1,$s1,8; sw $v1,($v0); sw $zero,4($v0)`, which the candidate does not have. The candidate loads the 0xBA000C02 / 0xBA000602 display words in a different order and the 0xF5000100 / 0x073FC000 pair is swapped. Overall the draft is ~100 insns short (647 vs 743) and most of the body is a 4-way branch chain in the per-entry loop that m2c flattened, so it needs a hand rewrite of the loop rather than tuning. Next step: rewrite the do/while loop body as the four identical if-blocks on flag bits 0x4/0x10/0x8/0x2 (each emits a 0xFD?00000/0xF5?00000 pair), then re-check the first mismatch.",
-  "by": "claude-haiku-79",
-  "created_at": 1797286259.807868,
-  "score_before": 49500,
-  "score_after": 49500,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f6a3d04484b8929a75559d7b59ae1af7d8ccbc26a67a7efabd02bc5a04e6cfd7"
  },
  {
   "function": "func_80030978",
@@ -7376,5 +7343,38 @@
   "created_at": 1797228770.593626,
   "score_before": 54559,
   "score_after": 54559
+ },
+ {
+  "function": "func_80063A10",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The m2c draft at f00e7faef4083d0be873 does not compile. Errors are \"assignment makes pointer from integer\" and \"invalid type argument of unary *\" at lines ~290-450, from the D_8008C524 table being declared as s32 but used as a pointer. Fix that declaration first (edit_context), then the M2C_FIELD casts.",
+  "by": "claude-haiku-79",
+  "created_at": 1797228038.9110851,
+  "score_before": 49500,
+  "score_after": 49500
+ },
+ {
+  "function": "func_80063A10",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a score: the draft at revision f00e7faef4083d0be873 does not compile. Errors are at func.c lines 290-450: `assignment makes pointer from integer` and `invalid type argument of unary *`, from the D_8008C524 table (declared s32) used as a base pointer in `*(s32 *)(temp_s0 + D_8008C524)` and similar. Next step: fix the D_8008C524 declaration with edit_context (it is a base address holding 12-byte entries; the code indexes it as sp2E*0xC), then fix the nested `*(s32 *)(s32 *)` casts and the M2C_FIELD casts. Only then compile and read the frame size and first mismatch. The function is a 2972-byte display-list builder with many goto-free blocks but a large variable set, so expect many compiles.",
+  "by": "claude-haiku-79",
+  "created_at": 1797272429.446319,
+  "score_before": 49500,
+  "score_after": 49500
+ },
+ {
+  "function": "func_80063A10",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft. The m2c draft at revision f00e7faef4083d0be873 does not compile: \"assignment makes pointer from integer\" and \"invalid type argument of unary *\" at the D_8008C524 table (declared s32 but dereferenced as a base pointer, e.g. *(s32 *)(temp_s0 + D_8008C524)). Fix that declaration first (edit_context, make it a void*/u8* base), then replace the M2C_FIELD chains with plain struct or u32 writes. The draft is a display-list builder with a do/while loop over sp46 entries and goto block_63/block_64. Next step: fix the declaration, make it compile, then compare the first 40 instructions with get_assembly.",
+  "by": "claude-haiku-79",
+  "created_at": 1797273381.5496519,
+  "score_before": 49500,
+  "score_after": 49500
+ },
+ {
+  "function": "func_80063A10",
+  "text": "Draft (m2c, rev f00e7faef4083d0be873) did not compile: D_8008C524 was declared s32 but used as a base pointer. Changing it to `extern u8 D_8008C524[];` fixes the compile errors. Revision b046a3cf7225dab70740 compiles and scores 49570 (saved best 49500 is the old non-compiling draft). Measured mismatch: the target's first sequence is `move $t2,$a2; move $v0,$s1; addiu $s1,$s1,8; sw $v1,($v0); sw $zero,4($v0)`, which the candidate does not have. The candidate loads the 0xBA000C02 / 0xBA000602 display words in a different order and the 0xF5000100 / 0x073FC000 pair is swapped. Overall the draft is ~100 insns short (647 vs 743) and most of the body is a 4-way branch chain in the per-entry loop that m2c flattened, so it needs a hand rewrite of the loop rather than tuning. Next step: rewrite the do/while loop body as the four identical if-blocks on flag bits 0x4/0x10/0x8/0x2 (each emits a 0xFD?00000/0xF5?00000 pair), then re-check the first mismatch.",
+  "by": "claude-haiku-79",
+  "created_at": 1797286259.807868,
+  "score_before": 49500,
+  "score_after": 49500,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f6a3d04484b8929a75559d7b59ae1af7d8ccbc26a67a7efabd02bc5a04e6cfd7"
  }
 ]
