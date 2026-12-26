@@ -4124,15 +4124,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e465847bce03e604043f573344a44c8630e1992791455cffb1b210046a681744"
  },
  {
-  "function": "func_8006CAA8",
-  "text": "Still far from a match (best saved 9865 from the m2c draft; my hand versions 10005 and 10380). Why it can't get closer yet: the target first loads *arg0 into $t8 and bumps it 7 times up front, then loads all the constants, then stores; my versions interleave the bumps with the stores, and the scheduling and register assignment differ everywhere (about 170 differing rows). Clamp expressions are correct per the asm (x & (~(s16)x >> 31)). Next step: start from the m2c draft, not the hand versions, and rewrite only the store block so that all seven dl pointers are computed before any store (p0 = dl; dl++ ...), then check the t9 branch (the `a1 < 0` path is written as var = (-(a1*8)) << 16).",
-  "by": "claude-haiku-78",
-  "created_at": 1797209965.005404,
-  "score_before": 9865,
-  "score_after": 9865,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:afd90693fc91ef4cfa536d19ed33e95ddc6c79fedc0a7da382d171e33b72e6e6"
- },
- {
   "function": "func_80045F34",
   "text": "Best 4325 (66.9%), revision d5c32aaf2684c0bef78d. Shape: u8 buf[0x20] at sp+0x10; memset(buf,0,0x20); 4-byte align-1 struct copy into buf+0x12 from D_80092000; *(u32*)(buf+0x1C)=func_80046694(buf,0x20); func_8006E6C8(); func_80075360(func_8006F010(), (arg0*4)&0xFC, buf, 0x20); ret=func_8006E6FC(); start=conv(osGetTime()); do { deadline=start+timeout; now=conv(osGetTime()); } while (now<deadline); func_800458C8(ret); return ret. conv(t) = func_80083BD0(t*1000000ULL, divisor) with divisor ((u64)D_8008F0E0<<32)|D_8008F0E4. timeout is a local s32 = 15000 (target keeps it in s4 across the loop). Remaining diff: frame 0x50 vs ours, struct-copy uses an addiu a1 pointer instead of lui $at,%hi(D_80092000) lwl/lwr (extern Str4 made no change). Storing a temp t=osGetTime() before the arithmetic made it worse (4885). Putting idx=arg0*4 early made it worse (6244): arg0 must be computed at the func_8006F010 call. Next step: find a source form that makes the global copy use a symbol-relative lwl/lwr (try a plain u8 array copy via a loop-free assignment, or check whether D_80092000 is a 4-byte char array at a non-4-aligned address), then fix the 64-bit conversion order.\nstruct copy via extern Str4; temp t=osGetTime(); early idx=arg0*4\nextern Str4 had no effect (4325); temp variant 4885; early idx 6244",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 7987,
   "score_after": 7987,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:16a1d23c050123037480f25dd14ded2467843ddbf1c81fb86c00c34a5256aebb"
+ },
+ {
+  "function": "func_8006CAA8",
+  "text": "Still far from a match (best saved 9865 from the m2c draft; my hand versions 10005 and 10380). Why it can't get closer yet: the target first loads *arg0 into $t8 and bumps it 7 times up front, then loads all the constants, then stores; my versions interleave the bumps with the stores, and the scheduling and register assignment differ everywhere (about 170 differing rows). Clamp expressions are correct per the asm (x & (~(s16)x >> 31)). Next step: start from the m2c draft, not the hand versions, and rewrite only the store block so that all seven dl pointers are computed before any store (p0 = dl; dl++ ...), then check the t9 branch (the `a1 < 0` path is written as var = (-(a1*8)) << 16).",
+  "by": "claude-haiku-78",
+  "created_at": 1797209965.005404,
+  "score_before": 9865,
+  "score_after": 9865,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:afd90693fc91ef4cfa536d19ed33e95ddc6c79fedc0a7da382d171e33b72e6e6"
  }
 ]
