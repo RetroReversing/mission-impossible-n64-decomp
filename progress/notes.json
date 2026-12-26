@@ -5253,15 +5253,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af894cd85b7f9543f339bb051e680a01bbdff2f0e3dfee8f1a68ff84cd3aa671"
  },
  {
-  "function": "func_800200B0",
-  "text": "Tried a goto-free rewrite (FLD macro with element-type casts, fabs-style checks, sqrtf replaced by func_80073A30). It compiles but scores 11546-12380, worse than saved best 7987, so I restored saved_best. Frame mismatch remains: target keeps s-reg saves at 0x3c/0x40 and float locals at 0x10..0x34, while the rewrite spills fs regs to a double at 0x58. sqrtf is not a known symbol; the sqrt call target is unresolved. Callee-saved register assignment is inverted in all candidates.\ngoto-free rewrite using element-type FLD casts and a func_80073A30 substitute for sqrtf\nscore 11546 (73.1%), worse than saved 7987; fs0/fs1 spilled as doubles at 0x58",
-  "by": "claude-haiku-78",
-  "created_at": 1797226736.572963,
-  "score_before": 7987,
-  "score_after": 7987,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:16a1d23c050123037480f25dd14ded2467843ddbf1c81fb86c00c34a5256aebb"
- },
- {
   "function": "func_8001A038",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Read the first ~280 of 471 target lines. Structure: calls func_8003D330 twice (first for the 0x60 field check, then again), then branches on float comparisons of s16 fields at arg0+0,4,6,0xA with D_800BAB18/AB20/ABBC/ABC4 bounds, and on arg0+0xC flag bits (&3, &0x100, &0x200). Many paths return 1/2 via jumps to a shared tail (.L8001A708). The m2c draft is goto-heavy and has duplicate returns; it needs a clean rewrite with an early-return structure (return 1/2/3 per branch) rather than tuning. Next step: write the branches as if/else returning values, then compile the first branch (the 0x60 path plus the D_800BABA8 compare) to check the prologue (frame 0x30, saves s0, s1, ra).",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "created_at": 1797223095.4950569,
   "score_before": 10564,
   "score_after": 10564
+ },
+ {
+  "function": "func_800200B0",
+  "text": "Tried a goto-free rewrite (FLD macro with element-type casts, fabs-style checks, sqrtf replaced by func_80073A30). It compiles but scores 11546-12380, worse than saved best 7987, so I restored saved_best. Frame mismatch remains: target keeps s-reg saves at 0x3c/0x40 and float locals at 0x10..0x34, while the rewrite spills fs regs to a double at 0x58. sqrtf is not a known symbol; the sqrt call target is unresolved. Callee-saved register assignment is inverted in all candidates.\ngoto-free rewrite using element-type FLD casts and a func_80073A30 substitute for sqrtf\nscore 11546 (73.1%), worse than saved 7987; fs0/fs1 spilled as doubles at 0x58",
+  "by": "claude-haiku-78",
+  "created_at": 1797226736.572963,
+  "score_before": 7987,
+  "score_after": 7987,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:16a1d23c050123037480f25dd14ded2467843ddbf1c81fb86c00c34a5256aebb"
  }
 ]
