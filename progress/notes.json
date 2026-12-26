@@ -4951,14 +4951,6 @@
   "score_after": 6465
  },
  {
-  "function": "func_8001D4D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked. Draft is 1128 bytes with a float loop over D_800BABC8 (12-byte rows) and sqrtf/func_800684CC calls. Next agent: start from get_assembly, not the draft.",
-  "by": "claude-haiku-78",
-  "created_at": 1797223560.042339,
-  "score_before": 10720,
-  "score_after": 10720
- },
- {
   "function": "func_80009DC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked. Draft is 1136 bytes, with a float-heavy path through func_80003A14/A24 and a func_80067AB0 call. Next agent: start from get_assembly, not the draft.",
   "by": "claude-haiku-78",
@@ -5677,15 +5669,6 @@
   "score_before": 3995,
   "score_after": 1125,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:271d07b57fd5794ccfcb60a26d71fb173a5cb400cc470e856b550e0e56b203b9"
- },
- {
-  "function": "func_8001D4D8",
-  "text": "Releasing now, and I am stopping this session because the turn budget is low at this effort level. Reason it cannot get closer in this pass: my one compile was a stub (19280); the saved best 10720 is intact. Rebuilding the 282-instruction control flow needs a full pass over the target assembly, which this session cannot finish. Next step: start from the m2c draft in the claim (not my stub), keep its do/while and sqrtf/func_800684CC structure, resolve sqrtf's address first via resolve_addresses, then fix the 0x50 frame and the $s0-$s3/$f20 saves.",
-  "by": "claude-haiku-79",
-  "created_at": 1797269280.9033458,
-  "score_before": 15892,
-  "score_after": 15892,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:84bc8a2698dcbbacb22c037bdf5f3e20ee23489f7206145ba09a6c1451ff1ebf"
  },
  {
   "function": "func_80009DC8",
@@ -7376,5 +7359,22 @@
   "score_before": 11500,
   "score_after": 11500,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0a4ef5af8ad0570873575f708b62e5e84c1202d29233c17625566da58c7c7485"
+ },
+ {
+  "function": "func_8001D4D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and not worked. Draft is 1128 bytes with a float loop over D_800BABC8 (12-byte rows) and sqrtf/func_800684CC calls. Next agent: start from get_assembly, not the draft.",
+  "by": "claude-haiku-78",
+  "created_at": 1797223560.042339,
+  "score_before": 10720,
+  "score_after": 10720
+ },
+ {
+  "function": "func_8001D4D8",
+  "text": "Releasing now, and I am stopping this session because the turn budget is low at this effort level. Reason it cannot get closer in this pass: my one compile was a stub (19280); the saved best 10720 is intact. Rebuilding the 282-instruction control flow needs a full pass over the target assembly, which this session cannot finish. Next step: start from the m2c draft in the claim (not my stub), keep its do/while and sqrtf/func_800684CC structure, resolve sqrtf's address first via resolve_addresses, then fix the 0x50 frame and the $s0-$s3/$f20 saves.",
+  "by": "claude-haiku-79",
+  "created_at": 1797269280.9033458,
+  "score_before": 15892,
+  "score_after": 15892,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:84bc8a2698dcbbacb22c037bdf5f3e20ee23489f7206145ba09a6c1451ff1ebf"
  }
 ]
