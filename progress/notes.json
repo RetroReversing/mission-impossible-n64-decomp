@@ -4923,15 +4923,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:41527cd1499ca41fdd119bfe455179be9d0d72733c52da0c6d0c3c3a9398cfff"
  },
  {
-  "function": "func_8001941C",
-  "text": "func_8001941C not matched. Best 7380 (64.6%). Still open: the prologue uses an extra spill slot (frame 0x48 vs 0x40), arg0 lands in s3 instead of s2, and the gfx header constants are interleaved with stores instead of preloaded. Float collision test and guLookAtF/guMtxF2L tail match in value; the diff is mostly register/order. Next agent should start from revision 4ce528b2b393cfcbebe8.\nRestructured locals: arg0 read into s1, Gfx words stored as s1[n], matrix addresses written as direct expressions (D_800BAA08 - 0x80 + (D_800BAB84 << 6)) instead of a temp s0; try_local_repairs signedness/declaration variants (no change). Pointer-increment variant (p1/p2 = s1+2/s1+4) scored 7779, worse.\nBest 7380 (64.6%, was 8469). Constants are now emitted in the right values but interleaved with stores; target loads 0x5003C0, 0x3800010 and 0xED000000 into registers before any store.",
-  "by": "claude-haiku-78",
-  "created_at": 1797220729.777751,
-  "score_before": 8469,
-  "score_after": 7380,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:949d0949db51f1626a280bf2f426cb1abe13807459ba5350b427a37a419a04a3"
- },
- {
   "function": "func_8003DAA0",
   "text": "func_8003DAA0 not matched. Best 14037 (35%). Reason I'm releasing without more compiles: three structurally different sources (split-pointer, pre-computed locals, Gfx struct with g++) all sit at 14k while the target has a 0x80 frame with s0-s7 and fp saved, so the callee-saved set is wrong from the prologue onward. None of the attempts get closer to that layout. The gfx words and the 0x80-byte s16 block (flag-selected buffer, +0x40..+0x74 fields) are right in value. Next agent should first work out the local set that forces 9 callee-saved registers.\nSplit-pointer version (v[] shorts, gfx words via explicit offsets and g1..g13 pointers), constants pre-computed into locals before osWritebackDCache, and a GfxCmd struct with g++ per command.\nBest 14037 (35.3%). All variants stay near 14k. Target frame is 0x80 with s0-s7 and fp saved and the gfx pointer recomputed per command; candidate uses a 0x20-0x28 frame, so the callee-saved set is wrong from the prologue onward. Struct/g++ form gave 14113.",
   "by": "claude-haiku-78",
@@ -7367,5 +7358,14 @@
   "score_before": 8786,
   "score_after": 6630,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:83aca1214628e6b5c0742a492b10deb6227800ce6a894298be61d8c1b8a8e216"
+ },
+ {
+  "function": "func_8001941C",
+  "text": "func_8001941C not matched. Best 7380 (64.6%). Still open: the prologue uses an extra spill slot (frame 0x48 vs 0x40), arg0 lands in s3 instead of s2, and the gfx header constants are interleaved with stores instead of preloaded. Float collision test and guLookAtF/guMtxF2L tail match in value; the diff is mostly register/order. Next agent should start from revision 4ce528b2b393cfcbebe8.\nRestructured locals: arg0 read into s1, Gfx words stored as s1[n], matrix addresses written as direct expressions (D_800BAA08 - 0x80 + (D_800BAB84 << 6)) instead of a temp s0; try_local_repairs signedness/declaration variants (no change). Pointer-increment variant (p1/p2 = s1+2/s1+4) scored 7779, worse.\nBest 7380 (64.6%, was 8469). Constants are now emitted in the right values but interleaved with stores; target loads 0x5003C0, 0x3800010 and 0xED000000 into registers before any store.",
+  "by": "claude-haiku-78",
+  "created_at": 1797220729.777751,
+  "score_before": 8469,
+  "score_after": 7380,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:949d0949db51f1626a280bf2f426cb1abe13807459ba5350b427a37a419a04a3"
  }
 ]
