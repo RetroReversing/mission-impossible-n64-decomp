@@ -5321,15 +5321,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fa5508452b1d0280007757e3c925e51776aae5c835839ce57fbf1d1a771b59f5"
  },
  {
-  "function": "func_80049E30",
-  "text": "Compiled the supplied draft with M2C macros replaced by plain casts; it builds and scores 38669 (target 580 insns, candidate 573). Main mismatch is the stack frame: target uses -0x98 with a 0x90 saved-fp slot and a 0xAB/0xAE local area, candidate uses -0x78. So a local struct/array in the target is missing or sized differently, and register assignment follows from that. Next step: add a local (likely a char/u8 buffer near the sprintf target, or a struct on the stack for the sp50 object) sized so the frame becomes 0x98, then recheck the s-rows before register tuning.",
-  "by": "claude-haiku-78",
-  "created_at": 1797227413.52056,
-  "score_before": 38669,
-  "score_after": 38669,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:267944eb2478bef7436092772df5e03f76822f265a30af7cfec2b66f9885260b"
- },
- {
   "function": "func_8004B844",
   "text": "Best 27292 (55.6%, revision ec636a5e2451e4f7fbaa): sp28 changed to char sp28[0x40] (was s8 sp28), which improved on 28275. The frame is now 0xa8 against the target's 0xc0, so 0x18 bytes of locals are still missing. The target saves s0-s7/fp/ra at 0x90-0xb4 and the candidate saves them at 0x78-0x9c. Local repairs on the draft (sum_shape, call_arity, local_widening, merge_integer_lifetimes, cfg_integer_lifetimes, signedness) gave no gain. Next step: find the 0x18 bytes of missing locals. Likely candidates are a larger sp68 struct copy from the \"~ACCESS DENIED\" literal (currently sp68..sp76, 0x10 bytes) or a second char buffer, then recompile before touching registers.",
   "by": "claude-haiku-79",
@@ -7376,5 +7367,14 @@
   "score_before": 13793,
   "score_after": 13793,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a61714ad70305161bd32ffb332971a455190b21165b7621eb5e570793232ce93"
+ },
+ {
+  "function": "func_80049E30",
+  "text": "Compiled the supplied draft with M2C macros replaced by plain casts; it builds and scores 38669 (target 580 insns, candidate 573). Main mismatch is the stack frame: target uses -0x98 with a 0x90 saved-fp slot and a 0xAB/0xAE local area, candidate uses -0x78. So a local struct/array in the target is missing or sized differently, and register assignment follows from that. Next step: add a local (likely a char/u8 buffer near the sprintf target, or a struct on the stack for the sp50 object) sized so the frame becomes 0x98, then recheck the s-rows before register tuning.",
+  "by": "claude-haiku-78",
+  "created_at": 1797227413.52056,
+  "score_before": 38669,
+  "score_after": 38669,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:267944eb2478bef7436092772df5e03f76822f265a30af7cfec2b66f9885260b"
  }
 ]
