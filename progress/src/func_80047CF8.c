@@ -15,7 +15,7 @@ void loadPathGrid(s32);
 void func_80007140(void);
 void func_8000C670(s32);
 void func_8000C694(s8);
-void func_8000C764(void);
+void pauseSoundSlots(void);
 void func_8000C860(void);
 void func_8000C948(void);
 void func_8000C994(void);
@@ -389,7 +389,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
                 break;
             }
             func_8006C370();
-            func_8000C764();
+            pauseSoundSlots();
             func_8000C948();
             setMenuButtonLatch(1);
             if (runEntryMenu()) {

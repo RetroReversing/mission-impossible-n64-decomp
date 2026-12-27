@@ -1,0 +1,37 @@
+extern u16 curWeaponId;
+extern s16 weaponPower;
+extern s32 D_80093EEC;
+extern s32 playerFlags;
+
+void func_80023670(s32);
+void func_80023684(f32);
+void func_8000EA90(f32);
+void *getPlayer(void);
+void func_80053B1C(void *, s32);
+void func_800536B0(void *, s32, s32);
+
+/* Script command: turns the gadget weapon on (equipping it and its settings) or off. */
+void setGadgetActive(s32 active) {
+    u8 *playerAnim;
+
+    if (active & 0xFF) {
+        curWeaponId = 0x8000;
+        playerFlags |= 0x80000;
+        playerFlags &= ~0x200;
+        playerFlags &= ~0x400;
+        playerFlags |= 6;
+        func_80023670(0x46);
+        func_80023684(5000.0f);
+        func_8000EA90(55.0f);
+        weaponPower = 0x14;
+        D_80093EEC = 0xE;
+        playerAnim = *(u8 **)((u8 *)getPlayer() + 4);
+        if (*(u16 *)(playerAnim + 4) != 0x32) {
+            func_80053B1C(playerAnim, 0x32);
+        }
+        *(u16 *)(playerAnim + 0xC) = 0xFFFF;
+        func_800536B0(playerAnim, 0x9D, 0);
+        return;
+    }
+    playerFlags &= 0xFFF7FFFF;
+}

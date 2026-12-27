@@ -2514,7 +2514,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a2244b59d75c0cb41ae9fe9d119d7f8dfaecfc487aac68e696973727fae74253"
  },
  {
-  "function": "func_80055D40",
+  "function": "radarComputeBounds",
   "text": "Best candidate scores 110 (98.2%). Loads m0,m6,m4,m8 into s32 locals first, then stores to globals, then for-loop from i=1 with base + i*16. Only remaining diff: target keeps a copy of n in $a1 for the loop-bottom compare (`move $a1,$t0`), and addu operand order. Tried and worse: u32 lim copy of n (180, register shuffle); do-while with pre-check n>1 (1040, 1950); s16 locals for loads (1360, lhu/sign-extension ops); s32 locals with for-loop (1515); (i*16)+base operand order (180). Next step: find a source form that makes the compiler keep a second copy of n live through the loop.\n(The best attempt is now C that does what the game does, score 110: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797194317.824351,
@@ -2532,7 +2532,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0ed6212d0d4ca371992090bdbb026fa8c3422e10a472bff9c54ca0c1748ea797"
  },
  {
-  "function": "func_80068368",
+  "function": "normalizeVec3",
   "text": "Best 800 (variant of saved 1972 with NaN fallback removed; revision 4e75278883a0278b2d83). Target has the NaN fallback (c.eq.s fv1,fv1 then jal func_80073A30) and frame 0x30 with only $fs0-$fs2 saved; our versions allocate an extra fs reg (frame 0x38). Unresolved: the link step reports `sqrtf` as not a known symbol; target uses inline sqrt.s with no jal, so sqrtf likely needs a different spelling or rename. The x==0 / y==0 flag form (var_v0/var_v1) with sqrtf scored 2272 (worse). Flags search: project flags are best. Next step: find how this compiler emits inline sqrt.s (try __builtin_sqrtf or a sqrt wrapper) and restore the NaN fallback branch after it.\n(The best attempt is now C that does what the game does, score 800: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797194403.96943,
@@ -2891,7 +2891,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a1fe3453ac283e623d0442fef4c504622ec5764903777589c9d95e7a8394a660"
  },
  {
-  "function": "func_8000C764",
+  "function": "pauseSoundSlots",
   "text": "Best saved 1270 (the earlier m2c-style draft). Two hand rewrites scored 2663 and 1685, both worse. Facts: D_80093960 is the destination array base (passed to func_80082DC0(dst,0,0x60) first), D_80093900 the source array base; records are 12 bytes, index i is u16 and off = i*12 (computed as (i*3)<<2 in target: sll/addu/sll). Per record: test word at +0 != 0, halfword at +10 == 0xFFFF, word at +4 == 0, then copy 3 words to dst; then func_8000D254(i) if +0 was nonzero. Loop ends at (u16)i < 8. Tail: t = D_80086237; D_80086237 = 0; D_800939C0 = t. Target frame is 0x28: s0 = dst, s2 = src? (s0 holds D_80093960 base, reloaded to a0 for the call), s3 holds 0xFFFF across the loop, s1 is i. Remaining diff: register allocation and the saved-register order (s0 saved first). Next step: start from saved best and keep 0xFFFF in a loop-invariant local so it lives in s3, and use the same base variables as the target (dst in s0, src in s2) with off as i*3 then <<2.\nsrc/dst pointer locals with u16 index\nscore 1685 (saved best 1270)",
   "by": "claude-haiku-78",
   "created_at": 1797197868.828227,
@@ -2918,7 +2918,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dacaba54c658f72581e952be2fe0da976b44f490da5e292a35cef54577094f96"
  },
  {
-  "function": "func_8003423C",
+  "function": "collideNodeCollectAreas",
   "text": "while loop with (u16)n<16 in the condition, u8* record walk, four s16 compares\nscored 7795; still has addiu $sp,-8 prologue and loads D_800B9944 late",
   "by": "claude-haiku-79",
   "created_at": 1797198028.825678,

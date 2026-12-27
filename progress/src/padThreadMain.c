@@ -8,7 +8,7 @@ s32 osSendMesg(void *, s32, s32);
 extern u8 D_8008E722;
 extern s32 padMsgQueue;
 extern s32 D_800A2B50;
-extern s32 D_800A2B68;
+extern s32 padData;
 extern s32 D_800A2B80;
 
 void padThreadMain(void) {
@@ -26,7 +26,7 @@ void padThreadMain(void) {
         }
         osContStartReadData((s32) &padMsgQueue);
         osRecvMesg(&padMsgQueue, &sp28[1], 1);
-        osContGetReadData(&D_800A2B68);
+        osContGetReadData(&padData);
         if (D_8008E722 != 0) {
             osSendMesg(&D_800A2B80, 0, 0);
         }

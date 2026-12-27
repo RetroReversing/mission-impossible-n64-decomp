@@ -1,17 +1,17 @@
 typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errno; } Pad;
 extern u8 numControllers;
-extern Pad D_800A2B68[];
+extern Pad padData[];
 
-void getPadStick(s8 *arg0, s8 *arg1) {
-    u16 i;
+/* Reads the first connected controller without an error and returns its analog stick, clamped to +/-80; both outputs are 0 when no pad is connected. */ void getPadStick(s8 *stickX, s8 *stickY) {
+    u16 padIdx;
 
-    for (i = 0; i < numControllers; i++) { if (D_800A2B68[i].errno == 0) break; }
-    if (i < numControllers && D_800A2B68[i].errno == 0) {
-        *arg0 = D_800A2B68[i].stick_x;
-        *arg1 = D_800A2B68[i].stick_y;
-        if (*arg0 < -80) { *arg0 = -80; } else if (*arg0 > 80) { *arg0 = 80; }
-        if (*arg1 < -80) { *arg1 = -80; } else if (*arg1 > 80) { *arg1 = 80; }
+    for (padIdx = 0; padIdx < numControllers; padIdx++) { if (padData[padIdx].errno == 0) break; }
+    if (padIdx < numControllers && padData[padIdx].errno == 0) {
+        *stickX = padData[padIdx].stick_x;
+        *stickY = padData[padIdx].stick_y;
+        if (*stickX < -80) { *stickX = -80; } else if (*stickX > 80) { *stickX = 80; }
+        if (*stickY < -80) { *stickY = -80; } else if (*stickY > 80) { *stickY = 80; }
     } else {
-        *arg0 = *arg1 = 0;
+        *stickX = *stickY = 0;
     }
 }

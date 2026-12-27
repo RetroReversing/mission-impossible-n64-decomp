@@ -76,7 +76,7 @@ void clearCameraMode(u16);
 f32 atan2Rad(f32, f32);
 f32 tanRadians(f32);
 f32 vec3LengthSq(f32, f32, f32);
-void func_80068368(f32 *);
+void normalizeVec3(f32 *);
 void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 s32 getFrameCount(void);
@@ -290,7 +290,7 @@ void applyCameraMode(void) {
                     { f32 *p = &C.eye.x; *p = nabs1(*p); }
                     { f32 *p = &C.eye.z; *p = nabs1(*p); }
                 }
-                func_80068368(&C.eye.x);
+                normalizeVec3(&C.eye.x);
                 C.eye.x *= 100.0f;
                 C.eye.y *= 100.0f;
                 C.eye.z *= 100.0f;

@@ -10,7 +10,7 @@ s32 osSendMesg(void *, void *, s32);
 extern u8 numControllers;
 extern u8 D_8008E722;
 extern u8 padMsgQueue[];
-extern PadRec D_800A2B68[];
+extern PadRec padData[];
 extern u8 D_800A2B80[];
 extern u8 D_800A2B98[];
 extern u8 D_800A2BA0[];
@@ -40,7 +40,7 @@ extern void pakStatusThread(void *);
     rumblePakMask = 0;
     badPakMask = 0;
     for (i = 0, padBit = 1; i < numControllers; i++, padBit <<= 1) {
-        if (D_800A2B68[i].errno == 0) {
+        if (padData[i].errno == 0) {
             result = osPfsInitPak(padMsgQueue, &D_800A2F58[i], i);
             D_800A3100[i] = result;
             if (result == 0 || (result != 1 && result != 0xA && result != 0xB)) {

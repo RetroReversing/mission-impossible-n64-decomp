@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80068368();                            /* extern */
+M2C_UNK normalizeVec3();                            /* extern */
 extern f32 camState;
 extern f32 camPosY;
 extern f32 camPosZ;
@@ -28,5 +28,5 @@ void getCamLookVec(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0) = (f32) (viewOrigin - camState);
     M2C_FIELD(arg0, f32 *, 4) = (f32) (viewOriginY - camPosY);
     M2C_FIELD(arg0, f32 *, 8) = (f32) (viewOriginZ - camPosZ);
-    func_80068368();
+    normalizeVec3();
 }

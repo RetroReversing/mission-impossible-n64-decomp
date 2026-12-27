@@ -58,7 +58,7 @@ static inline s16 octant(f32 a) {
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-void func_80068368(V3f *v);
+void normalizeVec3(V3f *v);
 f32 atan2Rad(f32 x, f32 z);
 static inline f32 absf(f32 x) { return x < 0.0f ? -x : x; }
 
@@ -87,7 +87,7 @@ u8 sweepAreaHit(V3f *from, V3f *to, Area **out) {
     }
     d.x = to->x - from->x;
     d.z = to->z - from->z;
-    func_80068368(&d);
+    normalizeVec3(&d);
     inv = 1.0f / d.y;
     mask = octant(atan2Rad(d.x, d.z));
     p = &roomVisibilityMasks[areaCount * best];

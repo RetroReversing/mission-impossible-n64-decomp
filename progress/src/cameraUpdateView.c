@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 tanRadians(f32);                             /* extern */
-M2C_UNK func_80068368(void *);                      /* extern */
+M2C_UNK normalizeVec3(void *);                      /* extern */
 extern u8 aspectRatioIdx;
 extern u8 cachedAspectRatioIdx;
 extern f64 D_800913C0;
@@ -55,5 +55,5 @@ join_0:
     M2C_FIELD(viewOffset, f32 *, 0) = (f32) (camState - viewOrigin);
     M2C_FIELD(viewOffset, f32 *, 4) = (f32) (camPosY - viewOriginY);
     M2C_FIELD(viewOffset, f32 *, 8) = (f32) (camPosZ - viewOriginZ);
-    func_80068368(viewOffset);
+    normalizeVec3(viewOffset);
 }

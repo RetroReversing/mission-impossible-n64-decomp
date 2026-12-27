@@ -1,5 +1,5 @@
 extern u8 numControllers;
-extern u8 D_800A2B68[];
+extern u8 padData[];
 extern u8 D_800A2B6C[];
 
 u16 func_8006E430(s32 arg0) {
@@ -10,7 +10,7 @@ u16 func_8006E430(s32 arg0) {
     if (temp_a0 < (u8) numControllers) {
         temp_v1 = temp_a0 * 6;
         if (D_800A2B6C[temp_v1] == 0) {
-            return *(u16 *)(D_800A2B68 + temp_v1);
+            return *(u16 *)(padData + temp_v1);
         }
         return 0;
     }

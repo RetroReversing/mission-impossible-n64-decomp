@@ -3,8 +3,8 @@ s32 pickVoiceAndStart(s32, s32, s32, s32, s32);
 void func_8000D37C(void);
 extern u8 soundReverb;
 extern char soundSlots[];
-extern char D_80093960[];
-extern u8 D_800939C0;
+extern char savedSoundSlots[];
+extern u8 savedSoundReverb;
 
 void func_8000C860(void) {
     u16 i;
@@ -14,11 +14,11 @@ void func_8000C860(void) {
     i = 0;
     do {
         off = (u32)(i * 12);
-        if (*(s32 *)(D_80093960 + off) != 0) {
-            *(Ent *)(soundSlots + off) = *(Ent *)(D_80093960 + off);
+        if (*(s32 *)(savedSoundSlots + off) != 0) {
+            *(Ent *)(soundSlots + off) = *(Ent *)(savedSoundSlots + off);
             ((Ent *)(soundSlots + off))->a = pickVoiceAndStart(*(u16 *)(soundSlots + off + 8), 0x80, 0x80, 0, 0xFF);
         }
         i++;
     } while (i < 8);
-    soundReverb = D_800939C0;
+    soundReverb = savedSoundReverb;
 }
