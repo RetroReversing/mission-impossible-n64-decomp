@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798348068.513779,
- "revision": 2394,
+ "saved_at": 1798348228.2518022,
+ "revision": 2398,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2908,11 +2908,10 @@
    "matched_by": "manual-2722c731fccb4919",
    "readable": false
   },
-  "func_800392EC": {
+  "findFreeSlot": {
    "vram": 2147717868,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/main/func_800392EC.c"
+   "readable": true
   },
   "addWallPair": {
    "vram": 2147718004,
@@ -2936,10 +2935,10 @@
    "matched_by": "manual-4067f11aac76482c",
    "readable": true
   },
-  "func_8003A4D8": {
+  "spawnObjParticle": {
    "vram": 2147722456,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_8003A560": {
    "vram": 2147722592,
@@ -4202,10 +4201,10 @@
    "matched_by": "claude-haiku-78",
    "readable": false
   },
-  "func_8004FB9C": {
+  "syncSlotSettings": {
    "vram": 2147810204,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_8004FC24": {
    "vram": 2147810340,
@@ -4832,11 +4831,10 @@
    "readable": false,
    "build": "src/main/func_80055BD0.c"
   },
-  "func_80055C08": {
+  "radarAddBody": {
    "vram": 2147834888,
    "matched_by": "manual-cd70772007d44e19",
-   "readable": false,
-   "build": "src/main/func_80055C08.c"
+   "readable": true
   },
   "radarRemoveBody": {
    "vram": 2147835024,
@@ -5288,11 +5286,10 @@
    "readable": false,
    "build": "src/main/func_800596B8.c"
   },
-  "func_800596EC": {
+  "scriptGetObjFloorHeight": {
    "vram": 2147849964,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800596EC.c"
+   "readable": true
   },
   "scriptAddEffect": {
    "vram": 2147850096,
@@ -5685,17 +5682,15 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_8005CBCC": {
+  "scriptResetInteractorTask": {
    "vram": 2147863500,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005CBCC.c"
+   "readable": true
   },
-  "func_8005CC50": {
+  "scriptInitObjTask": {
    "vram": 2147863632,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005CC50.c"
+   "readable": true
   },
   "scriptStartActorTask": {
    "vram": 2147863764,
@@ -5789,8 +5784,7 @@
   "func_8005D8A4": {
    "vram": 2147866788,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005D8A4.c"
+   "readable": false
   },
   "func_8005D8FC": {
    "vram": 2147866876,
@@ -6206,11 +6200,10 @@
    "readable": false,
    "build": "src/main/func_8005FE30.c"
   },
-  "func_8005FE58": {
+  "scriptSelectObj": {
    "vram": 2147876440,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8005FE58.c"
+   "readable": true
   },
   "scriptSetInteractorValue": {
    "vram": 2147876576,
@@ -7511,7 +7504,7 @@
   "setVoiceReverb": {
    "vram": 2147941428,
    "matched_by": "manual-4067f11aac76482c",
-   "readable": false
+   "readable": true
   },
   "func_8006FCBC": {
    "vram": 2147941564,
@@ -11994,7 +11987,7 @@
    "status": "open"
   },
   {
-   "name": "func_800392EC",
+   "name": "findFreeSlot",
    "vram": 2147717868,
    "size": 136,
    "status": "open"
@@ -12024,7 +12017,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003A4D8",
+   "name": "spawnObjParticle",
    "vram": 2147722456,
    "size": 136,
    "status": "open"
@@ -13434,7 +13427,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004FB9C",
+   "name": "syncSlotSettings",
    "vram": 2147810204,
    "size": 136,
    "status": "open"
@@ -14148,7 +14141,7 @@
    "status": "open"
   },
   {
-   "name": "func_80055C08",
+   "name": "radarAddBody",
    "vram": 2147834888,
    "size": 136,
    "status": "open"
@@ -14640,7 +14633,7 @@
    "status": "open"
   },
   {
-   "name": "func_800596EC",
+   "name": "scriptGetObjFloorHeight",
    "vram": 2147849964,
    "size": 132,
    "status": "open"
@@ -15078,13 +15071,13 @@
    "status": "open"
   },
   {
-   "name": "func_8005CBCC",
+   "name": "scriptResetInteractorTask",
    "vram": 2147863500,
    "size": 132,
    "status": "open"
   },
   {
-   "name": "func_8005CC50",
+   "name": "scriptInitObjTask",
    "vram": 2147863632,
    "size": 132,
    "status": "open"
@@ -15654,7 +15647,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005FE58",
+   "name": "scriptSelectObj",
    "vram": 2147876440,
    "size": 136,
    "status": "open"
@@ -20882,6 +20875,12 @@
    "kind": "func"
   },
   {
+   "name": "findFreeSlot",
+   "address": 2147717868,
+   "size": 136,
+   "kind": "func"
+  },
+  {
    "name": "addWallPair",
    "address": 2147718004,
    "size": 788,
@@ -20903,6 +20902,12 @@
    "name": "releaseCollisionSlot",
    "address": 2147722072,
    "size": 384,
+   "kind": "func"
+  },
+  {
+   "name": "spawnObjParticle",
+   "address": 2147722456,
+   "size": 136,
    "kind": "func"
   },
   {
@@ -21854,6 +21859,12 @@
    "kind": "func"
   },
   {
+   "name": "radarAddBody",
+   "address": 2147834888,
+   "size": 136,
+   "kind": "func"
+  },
+  {
    "name": "radarRemoveBody",
    "address": 2147835024,
    "size": 176,
@@ -22028,6 +22039,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptGetObjFloorHeight",
+   "address": 2147849964,
+   "size": 132,
+   "kind": "func"
+  },
+  {
    "name": "scriptAddEffect",
    "address": 2147850096,
    "size": 360,
@@ -22169,6 +22186,18 @@
    "name": "scriptPlayObjAnim",
    "address": 2147863268,
    "size": 232,
+   "kind": "func"
+  },
+  {
+   "name": "scriptResetInteractorTask",
+   "address": 2147863500,
+   "size": 132,
+   "kind": "func"
+  },
+  {
+   "name": "scriptInitObjTask",
+   "address": 2147863632,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -25736,6 +25765,12 @@
    "kind": "data"
   },
   {
+   "name": "particleTint",
+   "address": 2148080672,
+   "size": 16,
+   "kind": "data"
+  },
+  {
    "name": "saveGameId",
    "address": 2148081664,
    "size": 16,
@@ -28801,7 +28836,7 @@
   },
   {
    "address": 2148052784,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -30336,7 +30371,7 @@
   },
   {
    "address": 2148089092,
-   "type": "s32",
+   "type": "s8 *",
    "source": "match"
   },
   {
@@ -31436,7 +31471,7 @@
   },
   {
    "address": 2148151648,
-   "type": "Rec *",
+   "type": "ChanC34 *",
    "source": "match"
   },
   {
@@ -32934,6 +32969,7 @@
   "findActorBelow": "collision",
   "findAreaAt": "collision",
   "findAreaHeight": "collision",
+  "findFreeSlot": "ai",
   "findInteractor": "ai",
   "findInteractorTaskId": "ai",
   "findListEntryForActor": "ai",
@@ -33099,6 +33135,7 @@
   "probeObjFloor": "collision",
   "pushOutOfNearbyActors": "collision",
   "queueTimedEvent": "menu",
+  "radarAddBody": "hud",
   "radarBlipFlags": "hud",
   "radarCenterBlip": "hud",
   "radarComputeBounds": "hud",
@@ -33172,7 +33209,9 @@
   "scriptDeactivateActor": "ai",
   "scriptEntityPath": "ai",
   "scriptFindActorTask": "ai",
+  "scriptGetObjFloorHeight": "ai/script",
   "scriptGetSupportTaskId": "ai",
+  "scriptInitObjTask": "ai",
   "scriptKeepInteractorsAtRange": "ai",
   "scriptMoveActorToPoint": "ai",
   "scriptMoveActorToPoint2": "ai",
@@ -33187,7 +33226,9 @@
   "scriptPlaySound": "audio",
   "scriptRandomInRange": "ai",
   "scriptResetInteractorActor": "ai",
+  "scriptResetInteractorTask": "ai/script",
   "scriptRestartObjAnim": "ai",
+  "scriptSelectObj": "ai",
   "scriptSetActorHeight": "ai",
   "scriptSetActorImpulse": "ai",
   "scriptSetActorTargetPos": "ai",
@@ -33254,6 +33295,7 @@
   "setSoundVolume": "audio",
   "setStageTimer": "menu",
   "setSubtitle": "gfx",
+  "setVoiceReverb": "audio",
   "sfxAllocWorkBuffer": "audio",
   "shellSort": "math",
   "shooterIsFarAboveFloor": "collision",
@@ -33273,6 +33315,7 @@
   "spawnBoxPuffGrid": "gfx",
   "spawnBoxPuffs": "gfx",
   "spawnBoxSmallPuffGrid": "gfx",
+  "spawnObjParticle": "collision",
   "spawnParticle": "gfx",
   "spawnTask": "ai",
   "splitTextLines": "gfx",
@@ -33303,6 +33346,7 @@
   "sweepHitBoxTop": "collision",
   "syncObjBoxToBody": "collision",
   "syncObjBoxToPos": "collision",
+  "syncSlotSettings": "menu",
   "tanRadians": "math",
   "taskAlloc": "disk",
   "taskListSpawn": "ai",

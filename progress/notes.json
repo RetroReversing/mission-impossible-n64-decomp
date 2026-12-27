@@ -2019,7 +2019,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:32d2287e41e29359fc91010b5b6054b0e66cf7774cfb0327f28aa21c976ef501"
  },
  {
-  "function": "func_8004FB9C",
+  "function": "syncSlotSettings",
   "text": "Best 200 (revision ed0f35b962e6563733b1). Struct u8 fields at +0xB, +0xC, +0xD of func_8004634C() result; calls DA5C (B), E000 (D), E00C (C); return 0 if all match else update all three and return 1. Only remaining diff: target uses `beql` (branch-likely, return-0 in delay slot) at the final compare; mine emits `beq`. Tried: nested ifs, && chain, goto-update with != , s32 ret variable, return-value swap (400), nested-if chain (200). Next step: compiler_experiments on branch-likely codegen for this profile, or a structure where the final compare's false branch falls into the update block.",
   "by": "claude-haiku-79",
   "created_at": 1797188589.100588,
@@ -2028,7 +2028,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4ee9aefc83513a0472a92ac8507c704cbb354c1655cd7fd3ae1050cc6e7a6b35"
  },
  {
-  "function": "func_80055C08",
+  "function": "radarAddBody",
   "text": "Best 1000 (revision c2133bb27042a4f684a8): u8 frame[8]; val = arg0; if (D_8008AF34 < 0x1E) { i=0 (s16); if (D>0) do { if (*(s32*)((((s32)i<<16)>>14)+D_8008AF30)==val) return; i++; } while (i<D); store val at D*4+base; D+=1 }. Signed (s32)i<<16>>14 gives the sll/sra pair. Remaining: target copies arg0 to a1 before loading D_8008AF34 (lh into v1, shared by slti/blez), we keep it as a0/a1 with a separate lhu reload for the store. Tried s32 index with cached count (2546), unsigned shift (1210). Next step: cache D_8008AF34 in a s16 local `n` used for the slti, blez, loop bound and store, leaving i as the s16 loop index, with val copied first.",
   "by": "claude-haiku-78",
   "created_at": 1797188710.598944,
@@ -2729,7 +2729,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3fc22d4d028004c00e5f066753c6aef44ea9054a8929123a3bdcf791c3c7e0ce"
  },
  {
-  "function": "func_800392EC",
+  "function": "findFreeSlot",
   "text": "Best: score 470 (revision 36bea02bd1589df529f8). Target keeps a u8 frame[8] (addiu sp,-8), loads D_80093D00 once for the loop bound, and uses D_80093D04 directly as the loop pointer with lb 0x29 / lbu 0x1d off v1. Candidate biases the pointer by +0x1d (addiu v1,v0,0x1d; lb -0xc(v1)), the only remaining diff. Tried and worse: s8*/u8* pointer types (830), splitting the two breaks (830), index-based p=D04+i*44 (1130), for-loop with increment in header (910), flipped NULL-return branch (bne/beq layout still differs). Next step: try a struct-typed loop pointer (0x2C-byte record with fields at 0x1D and 0x29) so the compiler cannot hoist 0x1d into the base.",
   "by": "claude-haiku-79",
   "created_at": 1797196029.331269,
@@ -7046,7 +7046,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:cd43aaa38a19f7191e36ddfe788e5134bfd97cf9a7881fc475f57f11ea8550d4"
  },
  {
-  "function": "func_80055C08",
+  "function": "radarAddBody",
   "text": "Rechecked best score 820. Using count in the positive test and adding register to i retained the same diff. Target keeps argument in a1 and count in v1; candidate allocates argument in a0 and count in a1.",
   "by": "codex-gpt-6.1-terra-18",
   "created_at": 1798031029.680217,

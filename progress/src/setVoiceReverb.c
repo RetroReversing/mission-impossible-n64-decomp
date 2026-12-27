@@ -9,8 +9,11 @@ typedef struct {
 extern s32 audioVoiceCount;
 extern ChanC34 *audioChans;
 
+/**
+ * Sets the reverb of every audio channel with a given handle.
+ */
 s32 setVoiceReverb(u32 handle, s32 reverb) {
-    ChanC34 *cp;
+    ChanC34 *chan;
     s32 i, count;
 
     if (!handle) {
@@ -21,10 +24,10 @@ s32 setVoiceReverb(u32 handle, s32 reverb) {
     } else if (reverb > 127) {
         reverb = 127;
     }
-    for (i = 0, cp = audioChans, count = 0; i < audioVoiceCount; ++i, ++cp) {
-        if (cp->handle == handle) {
-            cp->reverb = reverb;
-            cp->old_reverb = 0xff;
+    for (i = 0, chan = audioChans, count = 0; i < audioVoiceCount; ++i, ++chan) {
+        if (chan->handle == handle) {
+            chan->reverb = reverb;
+            chan->old_reverb = 0xff;
             ++count;
         }
     }

@@ -26,8 +26,8 @@ M2C_UNK scriptPlaceActorOnSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartObjAnim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlayInteractorAnim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlayObjAnim(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005CBCC(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005CC50(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptResetInteractorTask(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptInitObjTask(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartActorTask(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CDB8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptResetInteractorActor(s32, s32, M2C_UNK);           /* extern */
@@ -119,7 +119,7 @@ M2C_UNK func_8005FDB8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FDE0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FE08(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FE30(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005FE58(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSelectObj(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorValue(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FF80(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FFE8(s32, s32, M2C_UNK);           /* extern */
@@ -389,10 +389,10 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005FAA0(arg0, arg1, arg2);
         return;
     case 0xAB:
-        func_8005CBCC(arg0, arg1, arg2);
+        scriptResetInteractorTask(arg0, arg1, arg2);
         return;
     case 0xAD:
-        func_8005CC50(arg0, arg1, arg2);
+        scriptInitObjTask(arg0, arg1, arg2);
         return;
     case 0xAC:
         scriptStartActorTask(arg0, arg1, arg2);
@@ -455,7 +455,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005FE30(arg0, arg1, arg2);
         return;
     case 0xC1:
-        func_8005FE58(arg0, arg1, arg2);
+        scriptSelectObj(arg0, arg1, arg2);
         return;
     case 0xC2:
         scriptSetInteractorValue(arg0, arg1, arg2);

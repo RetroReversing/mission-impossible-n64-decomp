@@ -40,7 +40,7 @@ s16 func_80059458(s32, s32, s32);
 s16 scriptAddWall(s32, s32, s32);
 s16 scriptAddCollisionSlots(s32, s32, s32);
 s16 func_800596B8(s32, s32, s32);
-s16 func_800596EC(s32, s32, s32);
+s16 scriptGetObjFloorHeight(s32, s32, s32);
 s16 scriptAddEffect(s32, s32, s32);
 s16 func_800598D8(s32, s32, s32);
 s16 func_8005990C(s32, s32, s32);
@@ -112,7 +112,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x20: r = scriptAddWall(arg0, arg1, arg2); break;
     case 0x21: r = scriptAddCollisionSlots(arg0, arg1, arg2); break;
     case 0x22: r = func_800596B8(arg0, arg1, arg2); break;
-    case 0x23: r = func_800596EC(arg0, arg1, arg2); break;
+    case 0x23: r = scriptGetObjFloorHeight(arg0, arg1, arg2); break;
     case 0x24: r = func_80057898(arg0, arg1, arg2); break;
     case 0x25: r = func_800578B8(arg0, arg1, arg2); break;
     case 0x26: r = scriptAddEffect(arg0, arg1, arg2); break;

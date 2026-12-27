@@ -20,14 +20,17 @@ u8 func_8000DA5C(void); /* matched callee */
 u8 func_8000E000(void); /* matched callee */
 u8 func_8000E00C(void); /* matched callee */
 void * getCurrentSlot(void); /* matched callee */
-s32 func_8004FB9C(void) {
-    void *temp_s0;
+/**
+ * Copies the live settings into the current slot when they have changed.
+ */
+s32 syncSlotSettings(void) {
+    void *slot;
 
-    temp_s0 = getCurrentSlot();
-    if (M2C_FIELD(temp_s0, u8 *, 0xB) != (func_8000DA5C() & 0xFF) || M2C_FIELD(temp_s0, u8 *, 0xD) != (func_8000E000() & 0xFF) || M2C_FIELD(temp_s0, u8 *, 0xC) != (func_8000E00C() & 0xFF)) {
-        M2C_FIELD(temp_s0, u8 *, 0xB) = func_8000DA5C();
-        M2C_FIELD(temp_s0, u8 *, 0xD) = func_8000E000();
-        M2C_FIELD(temp_s0, u8 *, 0xC) = func_8000E00C();
+    slot = getCurrentSlot();
+    if (M2C_FIELD(slot, u8 *, 0xB) != (func_8000DA5C() & 0xFF) || M2C_FIELD(slot, u8 *, 0xD) != (func_8000E000() & 0xFF) || M2C_FIELD(slot, u8 *, 0xC) != (func_8000E00C() & 0xFF)) {
+        M2C_FIELD(slot, u8 *, 0xB) = func_8000DA5C();
+        M2C_FIELD(slot, u8 *, 0xD) = func_8000E000();
+        M2C_FIELD(slot, u8 *, 0xC) = func_8000E00C();
         return 1;
     }
     return 0;

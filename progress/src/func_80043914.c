@@ -15,7 +15,7 @@ void spawnPuff(void *, f32, f32, s16, s16, s32);
 void spawnObjEffect(Obj *, s32, s16, s16, s16);
 void *spawnParticle(s16, s16, S3 *, Trio *, s16, f32, s16, s16, s8);
 s16 addEffectSlot(Src *, s16, s16, s16, s16, s16);
-void func_8003A4D8(S3 *, s16);
+void spawnObjParticle(S3 *, s16);
 Obj *getPlayer(void);
 f32 cosRad(f32);
 f32 sinRad(f32);
@@ -59,7 +59,7 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
         p.x = (f32) h->x;
         p.y = (f32) h->y;
         p.z = (f32) h->z;
-        func_8003A4D8(&p, id == 0xFFFF ? 10 | 2 : 2);
+        spawnObjParticle(&p, id == 0xFFFF ? 10 | 2 : 2);
         return;
     }
     ang = r->ang;

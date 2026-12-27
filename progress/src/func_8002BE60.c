@@ -45,7 +45,7 @@ void *spawnParticle(s16, s16, SV3 *, Trio *, s16, f32, u16, u16, s8);
 void buildCameraMatrices(Cmd **);
 s8 func_8003A560(void);
 void func_8003A56C(s32, SV3 *, SV3 *);
-void func_8003A4D8(void *, s16);
+void spawnObjParticle(void *, s16);
 extern s32 osTvType;
 extern Part *partDlBuf;
 extern u32 D_80087B20[];
@@ -162,7 +162,7 @@ void func_8002BE60(Cmd **arg0) {
                         lo.x = tmp[3][0];
                         lo.y = h;
                         lo.z = tmp[3][2];
-                        func_8003A4D8(&lo, 10);
+                        spawnObjParticle(&lo, 10);
                     }
                 }
                 p->alive = 0;
@@ -230,7 +230,7 @@ void func_8002BE60(Cmd **arg0) {
                         lo.x = tmp[3][0];
                         lo.y = h;
                         lo.z = tmp[3][2];
-                        func_8003A4D8(&lo, 10);
+                        spawnObjParticle(&lo, 10);
                     }
                 }
                 p->alive = 0;

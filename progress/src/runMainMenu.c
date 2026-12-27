@@ -6,7 +6,7 @@ s32 func_800462B8(void);
 void drawMenuScreen(u16);
 u8 runSettingsMenu(void);
 u8 func_8004FB54(void);
-u8 func_8004FB9C(void);
+u8 syncSlotSettings(void);
 u8 func_8004FC24(void);
 s8 getMenuDirection(s32);
 s32 showMenuBlips(void *);
@@ -33,7 +33,7 @@ static inline u8 changedSettings(void) {
 
     changed = func_8004FC24();
     changed |= func_8004FB54();
-    changed |= func_8004FB9C();
+    changed |= syncSlotSettings();
     return changed;
 }
 
@@ -112,7 +112,7 @@ u8 runMainMenu(void) {
     hideMenuBlips(&mainMenuState);
     changed = func_8004FC24();
     changed |= func_8004FB54();
-    changed |= func_8004FB9C();
+    changed |= syncSlotSettings();
     if (changed) {
         func_800462B8();
     }

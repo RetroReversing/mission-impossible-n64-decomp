@@ -1481,7 +1481,7 @@
 <g><title>func_800378B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800392EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>findFreeSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>addWallPair: {&#x27;matched&#x27;: 1}</title>
@@ -1496,7 +1496,7 @@
 <g><title>releaseCollisionSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A4D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnObjParticle: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003A560: {&#x27;matched&#x27;: 1}</title>
@@ -2558,7 +2558,7 @@
 <g><title>func_80055BD0: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055C08: {&#x27;matched&#x27;: 1}</title>
+<g><title>radarAddBody: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>radarRemoveBody: {&#x27;matched&#x27;: 1}</title>
@@ -2804,7 +2804,7 @@
 <g><title>func_800596B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800596EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptGetObjFloorHeight: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptAddEffect: {&#x27;matched&#x27;: 1}</title>
@@ -3023,10 +3023,10 @@
 <g><title>scriptPlayObjAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005CBCC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptResetInteractorTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005CC50: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptInitObjTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptStartActorTask: {&#x27;matched&#x27;: 1}</title>
@@ -4760,7 +4760,7 @@
 <g><title>computeRampRate: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>_getVol: {&#x27;matched&#x27;: 1}</title>
+<g><title>rampVolume: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8007CA90: {&#x27;matched&#x27;: 1}</title>
