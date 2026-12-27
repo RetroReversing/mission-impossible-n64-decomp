@@ -5,8 +5,8 @@ extern s16 menuBlips[];
 void func_80041740(void);
 void setTextAlpha(s32);
 void func_8006C9C8(s32, s32, s32, s32);
-void func_80052618(void *);
-void func_800526AC(void *);
+void showMenuBlips(void *);
+void hideMenuBlips(void *);
 u8 func_80055234(void);
 void func_80055228(s8);
 s8 func_800508B8(u8);
@@ -42,7 +42,7 @@ void func_800490AC(void) {
     func_80041740();
     setTextAlpha(0xFF);
     func_8006C9C8(0xA, 0xA, 0xA, 1);
-    func_80052618(menuBlips);
+    showMenuBlips(menuBlips);
     n = 0;
     while (D_8008A060[n].id) {
         n++;
@@ -57,7 +57,7 @@ void func_800490AC(void) {
                 playSoundAt(7, 0, 0);
                 func_8006C2F0();
                 fn = D_8008A060[cur].fn;
-                func_800526AC(menuBlips);
+                hideMenuBlips(menuBlips);
                 refreshMenuUnlocks();
                 menuButtonLatch = 1;
                 if (fn) {
@@ -65,7 +65,7 @@ void func_800490AC(void) {
                 }
             } else if (getButtonsPressed() & 0x4000) {
                 func_8006C2F0();
-                func_800526AC(menuBlips);
+                hideMenuBlips(menuBlips);
                 menuButtonLatch = 1;
                 return;
             }

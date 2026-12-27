@@ -5,7 +5,7 @@ s32 objHasFlagBits(void *, s32);
 s32 getPlayer(void);
 u8 func_80020B5C(Actor *, Box *, f32, void *, void *);
 u8 func_80021504(Actor *, Box *, f32, void *, void *);
-extern Obj *D_80093A00[];
+extern Obj *nearbyObjs[];
 extern u16 D_800A986A;
 
 u8 func_8001F91C(Actor *arg0, void *arg1, void *arg2, f32 arg3, s16 n, u8 arg5) {
@@ -23,7 +23,7 @@ u8 func_8001F91C(Actor *arg0, void *arg1, void *arg2, f32 arg3, s16 n, u8 arg5) 
         tries++;
         again = 0;
         for (i = 0; i < n; i++) {
-            obj = D_80093A00[i];
+            obj = nearbyObjs[i];
             if (obj->type == 1) {
                 box = obj->box;
                 if (arg5 == 0) { hit = func_80020B5C(arg0, box, arg3, arg1, arg2); } else { hit = func_80021504(arg0, box, arg3, arg1, arg2); }

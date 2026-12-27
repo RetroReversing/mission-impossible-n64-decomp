@@ -26,8 +26,8 @@ void func_8004B844(Msg *, s16, s16, u8, s8 *);
 void runKeyPromptPage(s16);
 s16 func_8004F17C(Msg *);
 s8 func_800508B8(u8);
-void func_80052618(Icon *);
-void func_800526AC(Icon *);
+void showMenuBlips(Icon *);
+void hideMenuBlips(Icon *);
 void checkCheatInput(void);
 void func_8006C2F0(void);
 void func_8006E35C(s32);
@@ -74,9 +74,9 @@ void runMenuLoop(void) {
         while (menuItems[n].key != 0) {
             n++;
         }
-        func_80052618(menuHeaderIcon);
+        showMenuBlips(menuHeaderIcon);
         for (i = 0; i < 5; i++) {
-            func_80052618(menuItemIcons[i]);
+            showMenuBlips(menuItemIcons[i]);
         }
         playSoundAt(0x51, 0, 0);
         while (!done) {
@@ -112,10 +112,10 @@ void runMenuLoop(void) {
                         menuButtonLatch = 1;
                     } else {
                         func_8006C2F0();
-                        func_800526AC(menuHeaderIcon);
+                        hideMenuBlips(menuHeaderIcon);
                         menuButtonLatch = 1;
                         for (i = 0; i < 5; i++) {
-                            func_800526AC(menuItemIcons[i]);
+                            hideMenuBlips(menuItemIcons[i]);
                         }
                         return;
                     }
@@ -152,9 +152,9 @@ void runMenuLoop(void) {
             func_8004B844(menuItems, sel, part, level, &redraw);
         }
         func_8006C2F0();
-        func_800526AC(menuHeaderIcon);
+        hideMenuBlips(menuHeaderIcon);
         for (i = 0; i < 5; i++) {
-            func_800526AC(menuItemIcons[i]);
+            hideMenuBlips(menuItemIcons[i]);
         }
         lastMenuSel = sel;
         lastMenuPart = part;

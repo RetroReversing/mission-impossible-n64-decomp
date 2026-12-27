@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 void func_800469F0(void); /* matched callee */
 M2C_UNK timerStart(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK runSelectMenu(M2C_UNK);                     /* extern */
-M2C_UNK func_80052618(M2C_UNK *);                   /* extern */
-M2C_UNK func_800526AC(M2C_UNK *);                   /* extern */
+M2C_UNK showMenuBlips(M2C_UNK *);                   /* extern */
+M2C_UNK hideMenuBlips(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80089F38;
 
 void func_80050E74(void) {
     timerStart(0, 0xA);
-    func_80052618(&D_80089F38);
+    showMenuBlips(&D_80089F38);
     runSelectMenu(1);
-    func_800526AC(&D_80089F38);
+    hideMenuBlips(&D_80089F38);
     func_800469F0();
 }

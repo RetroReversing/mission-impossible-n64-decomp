@@ -12,8 +12,8 @@ s32 playSoundAt();
 s32 timerStart();
 s32 func_80047CF8();
 s32 runSlideInText();
-s32 func_80052618();
-s32 func_800526AC();
+s32 showMenuBlips();
+s32 hideMenuBlips();
 s32 drawBlip();
 s32 beginFrameDl();
 s32 submitGfxTask();
@@ -54,7 +54,7 @@ void runPromptScreen(void) {
     func_8006C9C8(0xA, 0xA, 0xA, 1);
     timerStart(2, 0x1F4);
     timerStart(1, 5);
-    func_80052618(D_80089C98);
+    showMenuBlips(D_80089C98);
 loop_1:
     func_8006E35C(func_80035E34());
     func_8006E35C(func_80035DCC());
@@ -80,7 +80,7 @@ block_5:
     if (func_8006E530() & 0x9000) {
         playSoundAt(7, 0, 0);
         func_8006C2F0();
-        func_800526AC(D_80089C98);
+        hideMenuBlips(D_80089C98);
         menuButtonLatch = 1;
         if (*(s32 (**)())(D_8008A020 + choice) != NULL) {
             (*(s32 (**)())(D_8008A020 + choice))();

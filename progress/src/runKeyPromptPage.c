@@ -8,8 +8,8 @@ u16 getButtonsPressed(void);
 char *getString(s32);
 void func_80027870(char *);
 s32 func_80051ED8(s32 *, char *, s16 *, u16, u16, u16, s16);
-void func_80052618(Icon *);
-void func_800526AC(Icon *);
+void showMenuBlips(Icon *);
+void hideMenuBlips(Icon *);
 void drawTitleText(s32 *, s32);
 void drawFillRect(s32 *, s16, s16, s16, s16, u8, u8, u8, u8);
 void setBlipPos(s16, s16, s16);
@@ -47,7 +47,7 @@ void runKeyPromptPage(s16 page) {
     if (cheatCodes[page].on == 0) {
         return;
     }
-    func_80052618(keyPageIcons);
+    showMenuBlips(keyPageIcons);
     scrollPos = 0;
     strcpy(titleLine, getString(0x8BE));
     pad = (0xDA - textWidth(getString(cheatCodes[page].title))) / 2;
@@ -105,5 +105,5 @@ void runKeyPromptPage(s16 page) {
     }
     menuButtonLatch = 1;
     func_8006C2F0();
-    func_800526AC(keyPageIcons);
+    hideMenuBlips(keyPageIcons);
 }

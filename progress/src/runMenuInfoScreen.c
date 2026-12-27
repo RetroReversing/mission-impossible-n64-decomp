@@ -10,7 +10,7 @@ extern Vec infoPosB;
 s32 func_80028670(void);
 void func_8006BF10(s32);
 u8 moveMenuCursor(s16 *, Info **, s32, s32);
-void func_80052618(Icon *);
+void showMenuBlips(Icon *);
 s16 func_80050950(u8);
 void func_8005368C(void);
 void func_80054A64(void);
@@ -42,7 +42,7 @@ u16 getButtonsPressed(void);
 void playSoundAt(u16, void *, u16);
 void func_8006C2F0(void);
 void func_800286B8(s32);
-void func_800526AC(Icon *);
+void hideMenuBlips(Icon *);
 void func_80046958(void);
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (b); }
 
@@ -74,7 +74,7 @@ s32 runMenuInfoScreen(s16 index) {
 
     textTable = func_80028670();
     func_8006BF10(1);
-    func_80052618(menuInfoIcons);
+    showMenuBlips(menuInfoIcons);
     angle = 0.0f;
     altExit = index == 2;
     index = 0;
@@ -127,7 +127,7 @@ s32 runMenuInfoScreen(s16 index) {
                     func_8006C2F0();
                     func_800286B8(textTable);
                     func_800551A4(&obj);
-                    func_800526AC(menuInfoIcons);
+                    hideMenuBlips(menuInfoIcons);
                     func_80054BD8();
                     return 1;
                 }
@@ -137,7 +137,7 @@ s32 runMenuInfoScreen(s16 index) {
                     func_8006C2F0();
                     func_800286B8(textTable);
                     func_800551A4(&obj);
-                    func_800526AC(menuInfoIcons);
+                    hideMenuBlips(menuInfoIcons);
                     func_80054BD8();
                     return 0;
                 }
@@ -147,7 +147,7 @@ s32 runMenuInfoScreen(s16 index) {
                     func_8006C2F0();
                     func_800286B8(textTable);
                     func_800551A4(&obj);
-                    func_800526AC(menuInfoIcons);
+                    hideMenuBlips(menuInfoIcons);
                     func_80054BD8();
                     return -altExit;
                 }

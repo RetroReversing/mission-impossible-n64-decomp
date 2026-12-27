@@ -20,7 +20,7 @@ extern u8 lastMenuSel;
 void func_80027324(void);
 u16 func_80027394(void);
 void func_800273AC(s16);
-s8 func_8003B1A8(s32);
+s8 runMenuChoice(s32);
 void func_80046910(u8);
 void func_80046A34(s8);
 s8 func_80047CF8(Msg *, u8, s32);
@@ -60,7 +60,7 @@ loop:
                 result = func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 1);
             } else {
                 if (sfxPlayed) {
-                    func_8003B1A8(2);
+                    runMenuChoice(2);
                 }
                 sfxPlayed = 1;
                 result = func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 3);

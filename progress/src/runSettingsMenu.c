@@ -7,8 +7,8 @@ void timerStart(s16, s16);
 u32 getFrameCount(void);
 u16 playSoundAt(u16, void *, u16);
 void func_8004CA54(s16, u8 *, s16 *, s16 *, s16 *, u8);
-s32 func_80052618(void *);
-s32 func_800526AC(void *);
+s32 showMenuBlips(void *);
+s32 hideMenuBlips(void *);
 s32 func_8006C2F0(void);
 void func_8006E480(s32, s8 *, s8 *);
 u16 func_8006E530(void);
@@ -57,7 +57,7 @@ u8 runSettingsMenu(void) {
     }
     sel = 0;
     a = 0;
-    func_80052618(&D_80089F6C);
+    showMenuBlips(&D_80089F6C);
     dirs = 0;
     time = getFrameCount();
     held = 0;
@@ -151,6 +151,6 @@ u8 runSettingsMenu(void) {
     }
     menuButtonLatch = 1;
     func_8006C2F0();
-    func_800526AC(&D_80089F6C);
+    hideMenuBlips(&D_80089F6C);
     return result;
 }

@@ -908,7 +908,7 @@
 <g><title>func_8001F72C: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001F738: {&#x27;matched&#x27;: 1}</title>
+<g><title>collectNearbyObjs: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001F91C: {&#x27;matched&#x27;: 1}</title>
@@ -1556,7 +1556,7 @@
 <g><title>drawMenuFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003B1A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>runMenuChoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runOptionMenu: {&#x27;matched&#x27;: 1}</title>
@@ -2099,7 +2099,7 @@
 <g><title>func_80048C28: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048C68: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuInputReady: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80048CB0: {&#x27;matched&#x27;: 1}</title>
@@ -2189,7 +2189,7 @@
 <g><title>func_8004F4B4: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004F5B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetMenuState: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004F794: {&#x27;matched&#x27;: 1}</title>
@@ -2273,7 +2273,7 @@
 <g><title>showMenuBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800526AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>hideMenuBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawTitleText: {&#x27;matched&#x27;: 1}</title>

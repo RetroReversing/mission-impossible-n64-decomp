@@ -12,7 +12,7 @@ extern Vec infoPosB;
 s32 func_8002864C(void);
 void func_8006BF10(s32);
 u8 moveMenuCursor(s16 *, Info **, s32, s32);
-void func_80052618(void *);
+void showMenuBlips(void *);
 s16 func_80050950(u8);
 void timerStart(s16, s16);
 void func_8005368C(void);
@@ -46,7 +46,7 @@ void playSoundAt(u16, void *, u16);
 void func_8006C2F0(void);
 void func_8001D9B0(Disp *);
 void func_800286B8(s32);
-void func_800526AC(void *);
+void hideMenuBlips(void *);
 void func_80046958(void);
 #define PKT(cur, a, b) { Cmd *p = cur++; p->w0 = (a); p->w1 = (b); }
 
@@ -89,7 +89,7 @@ s32 runSelectMenu(s16 arg0) {
     func_8006BF10(1);
     arg0 = 0;
     moveMenuCursor(&arg0, &item, 1, 1);
-    func_80052618(selectMenuItems);
+    showMenuBlips(selectMenuItems);
     finished = 0;
     count = func_80050950(1);
     timerStart(1, 4);
@@ -149,7 +149,7 @@ s32 runSelectMenu(s16 arg0) {
                     func_8006C2F0();
                     func_8001D9B0(dispObj);
                     func_800286B8(textHandle);
-                    func_800526AC(selectMenuItems);
+                    hideMenuBlips(selectMenuItems);
                     func_80046958();
                     return 1;
                 }
@@ -159,7 +159,7 @@ s32 runSelectMenu(s16 arg0) {
                     func_8006C2F0();
                     func_8001D9B0(dispObj);
                     func_800286B8(textHandle);
-                    func_800526AC(selectMenuItems);
+                    hideMenuBlips(selectMenuItems);
                     func_80046958();
                     if (returnPad) {
                         return pressed;

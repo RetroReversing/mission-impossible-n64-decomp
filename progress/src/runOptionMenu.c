@@ -4,12 +4,12 @@ u8 timerExpired(s16);
 s32 func_80035DCC(void);
 void func_80035E04(void);
 void setMenuButtonLatch(s8);
-u8 func_80048C68(void);
+u8 menuInputReady(void);
 u8 func_80055524(void);
 void setTextAlpha(u8);
 void timerStart(s16, s16);
-s32 func_80052618(s16 *);
-s32 func_800526AC(s16 *);
+s32 showMenuBlips(s16 *);
+s32 hideMenuBlips(s16 *);
 s32 drawOptionMenu(s32 *, s8, s8);
 s8 func_80055904(void);
 s32 drawBlip(s32 *, s16, s32);
@@ -34,7 +34,7 @@ s32 runOptionMenu(s16 timed) {
         setMenuButtonLatch(1);
         return 0;
     }
-    func_80052618(optionBlips);
+    showMenuBlips(optionBlips);
     func_8006E35C(func_80035DCC());
     setTextAlpha(0xDC);
     optionCount = func_80055904();
@@ -56,7 +56,7 @@ s32 runOptionMenu(s16 timed) {
                 break;
             }
         }
-        if (func_80048C68()) {
+        if (menuInputReady()) {
             if ((getButtonsPressed() & 0x8000) || (getButtonsPressed() & 0x4000)) {
                 result = 0;
                 break;
@@ -68,7 +68,7 @@ s32 runOptionMenu(s16 timed) {
         }
     }
     func_8006C2F0();
-    func_800526AC(optionBlips);
+    hideMenuBlips(optionBlips);
     if (timed != 0) {
         func_80035E04();
     }

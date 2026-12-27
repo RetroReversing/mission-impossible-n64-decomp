@@ -23,7 +23,7 @@ void startFadeIn(s32); /* matched callee */
 void startFadeOut(s32); /* matched callee */
 s32 isFadeActive(void); /* matched callee */
 void setMenuButtonLatch(s8); /* matched callee */
-s32 func_80048C68(void); /* matched callee */
+s32 menuInputReady(void); /* matched callee */
 void func_80063520(s16); /* matched callee */
 void setBlipPos(s16, s16, s16); /* matched callee */
 M2C_UNK timerStart(M2C_UNK, s16);                /* extern */
@@ -52,7 +52,7 @@ void func_8003B590(s16 arg0, s16 arg1, s16 arg2) {
         updateFade(&sp10);
         submitGfxTask(sp10);
         if (!(timerExpired(2) & 0xFF)) {
-            if (!(func_80048C68() & 0xFF) || !(timerExpired(0) & 0xFF) || !(getButtonsPressed() & 0x1000)) {
+            if (!(menuInputReady() & 0xFF) || !(timerExpired(0) & 0xFF) || !(getButtonsPressed() & 0x1000)) {
                 continue;
             }
         }

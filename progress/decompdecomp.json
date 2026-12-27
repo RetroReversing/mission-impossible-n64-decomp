@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337680.5014038,
- "revision": 2093,
+ "saved_at": 1798337747.658839,
+ "revision": 2096,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1989,11 +1989,10 @@
    "readable": false,
    "build": "src/main/func_8001F72C.c"
   },
-  "func_8001F738": {
+  "collectNearbyObjs": {
    "vram": 2147612472,
    "matched_by": "manual-3d7f086ebf734032",
-   "readable": false,
-   "build": "src/main/func_8001F738.c"
+   "readable": true
   },
   "func_8001F91C": {
    "vram": 2147612956,
@@ -3207,10 +3206,10 @@
    "matched_by": "manual-cf79094ba5d544b6",
    "readable": true
   },
-  "func_8003B1A8": {
+  "runMenuChoice": {
    "vram": 2147725736,
    "matched_by": "manual-6b46067b5bc94ffe",
-   "readable": false
+   "readable": true
   },
   "runOptionMenu": {
    "vram": 2147726224,
@@ -3880,8 +3879,7 @@
   "func_80046224": {
    "vram": 2147770916,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046224.c"
+   "readable": false
   },
   "func_80046264": {
    "vram": 2147770980,
@@ -4234,11 +4232,10 @@
    "readable": false,
    "build": "src/main/func_80048C28.c"
   },
-  "func_80048C68": {
+  "menuInputReady": {
    "vram": 2147781736,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80048C68.c"
+   "readable": false
   },
   "func_80048CB0": {
    "vram": 2147781808,
@@ -4294,8 +4291,7 @@
   "func_80049870": {
    "vram": 2147784816,
    "matched_by": "manual-6e6192ab36d04991",
-   "readable": false,
-   "build": "src/main/func_80049870.c"
+   "readable": false
   },
   "runMenuPage": {
    "vram": 2147785056,
@@ -4394,11 +4390,10 @@
    "readable": false,
    "build": "src/main/func_8004F4B4.c"
   },
-  "func_8004F5B4": {
+  "resetMenuState": {
    "vram": 2147808692,
    "matched_by": "manual-1019a79247104ea2",
-   "readable": false,
-   "build": "src/main/func_8004F5B4.c"
+   "readable": false
   },
   "func_8004F794": {
    "vram": 2147809172,
@@ -4542,16 +4537,15 @@
    "matched_by": "manual-29164158856a4626",
    "readable": true
   },
-  "func_80052618": {
+  "showMenuBlips": {
    "vram": 2147821080,
    "matched_by": "claude-haiku-79",
    "readable": false
   },
-  "func_800526AC": {
+  "hideMenuBlips": {
    "vram": 2147821228,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_800526AC.c"
+   "readable": false
   },
   "drawTitleText": {
    "vram": 2147821352,
@@ -11406,7 +11400,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001F738",
+   "name": "collectNearbyObjs",
    "vram": 2147612472,
    "size": 484,
    "status": "open"
@@ -12702,7 +12696,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003B1A8",
+   "name": "runMenuChoice",
    "vram": 2147725736,
    "size": 488,
    "status": "open"
@@ -13788,7 +13782,7 @@
    "status": "open"
   },
   {
-   "name": "func_80048C68",
+   "name": "menuInputReady",
    "vram": 2147781736,
    "size": 72,
    "status": "open"
@@ -13968,7 +13962,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004F5B4",
+   "name": "resetMenuState",
    "vram": 2147808692,
    "size": 480,
    "status": "open"
@@ -14130,13 +14124,13 @@
    "status": "open"
   },
   {
-   "name": "func_80052618",
+   "name": "showMenuBlips",
    "vram": 2147821080,
    "size": 148,
    "status": "open"
   },
   {
-   "name": "func_800526AC",
+   "name": "hideMenuBlips",
    "vram": 2147821228,
    "size": 124,
    "status": "open"
@@ -20372,6 +20366,12 @@
    "kind": "func"
   },
   {
+   "name": "collectNearbyObjs",
+   "address": 2147612472,
+   "size": 484,
+   "kind": "func"
+  },
+  {
    "name": "updateActorProximity",
    "address": 2147613720,
    "size": 1176,
@@ -20684,6 +20684,12 @@
    "kind": "func"
   },
   {
+   "name": "runMenuChoice",
+   "address": 2147725736,
+   "size": 488,
+   "kind": "func"
+  },
+  {
    "name": "runOptionMenu",
    "address": 2147726224,
    "size": 512,
@@ -20900,6 +20906,12 @@
    "kind": "func"
   },
   {
+   "name": "menuInputReady",
+   "address": 2147781736,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "runSlideInText",
    "address": 2147781868,
    "size": 904,
@@ -20984,6 +20996,12 @@
    "kind": "func"
   },
   {
+   "name": "resetMenuState",
+   "address": 2147808692,
+   "size": 480,
+   "kind": "func"
+  },
+  {
    "name": "saveMenuCursor",
    "address": 2147809544,
    "size": 588,
@@ -21047,6 +21065,12 @@
    "name": "showMenuBlips",
    "address": 2147821080,
    "size": 148,
+   "kind": "func"
+  },
+  {
+   "name": "hideMenuBlips",
+   "address": 2147821228,
+   "size": 124,
    "kind": "func"
   },
   {
@@ -23408,6 +23432,12 @@
    "kind": "data"
   },
   {
+   "name": "romDmaMaxChunk",
+   "address": 2148066608,
+   "size": 16,
+   "kind": "data"
+  },
+  {
    "name": "inflateLengthBase",
    "address": 2148066700,
    "size": 64,
@@ -23687,6 +23717,12 @@
    "name": "camRail",
    "address": 2148088288,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "nearbyObjs",
+   "address": 2148088320,
+   "size": 128,
    "kind": "bss"
   },
   {
@@ -24041,6 +24077,12 @@
    "name": "depthSortCount",
    "address": 2148128744,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "romDmaQueue",
+   "address": 2148129984,
+   "size": 24,
    "kind": "bss"
   },
   {
@@ -25272,7 +25314,7 @@
   },
   {
    "address": 2148045588,
-   "type": "s16",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29810,6 +29852,7 @@
   "collectActiveRects": "collision",
   "collectAreaBoxes": "collision",
   "collectNearbyAreas": "collision",
+  "collectNearbyObjs": "collision",
   "collectVisibleActors": "ai",
   "computeRampRate": "audio",
   "cordicSinCos": "audio",
@@ -29885,6 +29928,7 @@
   "runEntryMenu": "menu",
   "runKeyPromptPage": "menu",
   "runMainMenu": "menu",
+  "runMenuChoice": "menu",
   "runMenuDescription": "menu",
   "runMenuInfoScreen": "menu",
   "runMenuLoop": "menu",

@@ -13,7 +13,7 @@ u16 getButtonsPressed(void);
 u16 func_8000EB20(void);
 s32 getFrameCount(void);
 u8 func_8003D0F4(void);
-u8 func_80048C68(void);
+u8 menuInputReady(void);
 u8 func_8003C348(s32);
 s8 updateMenuInput(void);
 void objClearFlags(Obj *, s32);
@@ -296,7 +296,7 @@ void func_800421BC(s32 arg0) {
             menuRestartReq = 0;
         }
         selectedSlot = activeSlot;
-        if (func_80048C68() && (getButtonsPressed() & 0x4000) && !func_8003D0F4() && slotCount > 1) {
+        if (menuInputReady() && (getButtonsPressed() & 0x4000) && !func_8003D0F4() && slotCount > 1) {
             menuState = 1;
         }
         if (!func_8003C348(0x80000)) {

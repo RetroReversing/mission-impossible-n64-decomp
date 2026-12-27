@@ -5,7 +5,7 @@ void startFadeIn(s32);
 void startFadeOut(s32);
 s32 isFadeActive(void);
 void setMenuButtonLatch(s8);
-s32 func_80048C68(void);
+s32 menuInputReady(void);
 void func_80063520(s16);
 void setBlipPos(s16, s16, s16);
 s32 timerStart(s32, s16);
@@ -81,7 +81,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
             updateFade(&dl);
             submitGfxTask(dl);
             if (!(timerExpired(0) & 0xFF)) {
-                if (!(func_80048C68() & 0xFF) || !(getButtonsPressed() & 0x1000) || !(allowSkip)) {
+                if (!(menuInputReady() & 0xFF) || !(getButtonsPressed() & 0x1000) || !(allowSkip)) {
                     continue;
                 }
             }

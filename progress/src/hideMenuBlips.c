@@ -1,0 +1,19 @@
+typedef struct {
+    s16 f0;
+    s16 f2;
+    s16 f4;
+} Entry;
+
+void func_80063520(s16 arg0);
+
+void hideMenuBlips(Entry *arg0) {
+    s16 i;
+
+    i = 0;
+    if (arg0->f0 != 0) {
+        do {
+            func_80063520(arg0[i].f0);
+            i = i + 1;
+        } while (arg0[i].f0 != 0);
+    }
+}

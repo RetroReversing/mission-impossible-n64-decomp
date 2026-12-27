@@ -9,8 +9,8 @@ u8 func_8004FB54(void);
 u8 func_8004FB9C(void);
 u8 func_8004FC24(void);
 s8 func_800508B8(s32);
-s32 func_80052618(void *);
-s32 func_800526AC(void *);
+s32 showMenuBlips(void *);
+s32 hideMenuBlips(void *);
 s32 func_8006C2F0(void);
 u16 func_8006E530(void);
 extern s32 mainMenuState;
@@ -58,7 +58,7 @@ u8 runMainMenu(void) {
         itemCount++;
     }
     selected = 0;
-    func_80052618(&mainMenuState);
+    showMenuBlips(&mainMenuState);
     nextRepeatFrame = getFrameCount();
     while (1) {
         stickDir = func_800508B8(1);
@@ -109,7 +109,7 @@ u8 runMainMenu(void) {
     }
     menuButtonLatch = 1;
     func_8006C2F0();
-    func_800526AC(&mainMenuState);
+    hideMenuBlips(&mainMenuState);
     changed = func_8004FC24();
     changed |= func_8004FB54();
     changed |= func_8004FB9C();

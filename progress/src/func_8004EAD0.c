@@ -18,8 +18,8 @@ void func_80049E30(s16, s16, u8, s16, u8, s16);
 void func_8004A740(s16, s16, u8, s16, u8, s16, Save *);
 void func_8004F794(void);
 s8 func_800508B8(s32);
-void func_80052618(Icon *);
-void func_800526AC(Icon *);
+void showMenuBlips(Icon *);
+void hideMenuBlips(Icon *);
 void func_8006C2F0(void);
 u16 func_8006E530(void);
 
@@ -61,9 +61,9 @@ void func_8004EAD0(void) {
         }
         return;
     }
-    func_80052618(D_80089CFC);
+    showMenuBlips(D_80089CFC);
     ask = 0;
-    func_80052618(D_80089D2C);
+    showMenuBlips(D_80089D2C);
     no = 1;
     func_80046184();
     copying = 0;
@@ -140,8 +140,8 @@ void func_8004EAD0(void) {
             playSoundAt(7, 0, 0);
             func_8004F794();
             func_8006C2F0();
-            func_800526AC(D_80089CFC);
-            func_800526AC(D_80089D2C);
+            hideMenuBlips(D_80089CFC);
+            hideMenuBlips(D_80089D2C);
             menuButtonLatch = 1;
             if (D_8008A030 != NULL) {
                 D_8008A030();

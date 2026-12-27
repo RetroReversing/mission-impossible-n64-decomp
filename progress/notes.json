@@ -3411,7 +3411,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fd915ae04037465d4521924d383b9933129ae03a767f7b8103d44b5555b686a3"
  },
  {
-  "function": "func_8004F5B4",
+  "function": "resetMenuState",
   "text": "Best score 3110 (saved best, revision 2f1b916d73e98639f528). Tail (calls to D9E0/DA50/DA5C/E000/E00C/80055228/80055234/EAB4/EAC0/E304/C2E4/C2F0, p[] stores at 0x4..0x11) and the 4-byte unaligned 'IMF' copy to p+0x12 (lwl/lwr from D_80092124, swl/swr to p+0x12) look right. Remaining diff is the table-walk loops: target keeps loop index i in t0 and computes D_8008AB28[i] (stride 20) with sll/sra each time; my version puts i in a3 and reuses subs pointer differently (a0/a1 shuffle). Tried: i/j declaration order swap (3110, no change); i/j as s32 with (s16) index casts (4955, worse); plain s16 with j=j+1 (3110). Next step: try the inner loop with the subs pointer loaded into a temp before the do-while (e.g. Sub *s = D_8008AB28[i].subs;) so the target's single lw of D_8008AB38 + reuse of a2 index register can match.",
   "by": "claude-haiku-79",
   "created_at": 1797204892.910281,
@@ -3892,7 +3892,7 @@
   "score_after": 2155
  },
  {
-  "function": "func_8001F738",
+  "function": "collectNearbyObjs",
   "text": "My rewrite (1967, 83.7%) is worse than saved best 1608. Logic is right: loop over list via func_80003620 pointer, record type byte at +0x12 == 1, x/y/z distance test with 2.0f/100.0f/200.0f constants, D_80093A00 output array capped at 0x1E. Target frame is 0x50 with x/y temp slots at 0x10 and 0x18, which my version lacks (frame 0x40). Next step (untested): make x and y stored locals (f32 arrays or volatile) so they live at sp+0x10 and sp+0x18, and keep z in a float temp.",
   "by": "claude-haiku-79",
   "created_at": 1797207755.020395,
@@ -3910,7 +3910,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d726cb8819fb0cf0e619cfb62a08db67928f37d9eede5a6c373e2e9eea6d9a3f"
  },
  {
-  "function": "func_8003B1A8",
+  "function": "runMenuChoice",
   "text": "Best 2090 (82.8%). Fixed: temp_s2 = func_80028694() (needs s32 return type, not void). Remaining: target sign-extends arg0 in s0 right after jal func_80035DCC (sll/sra 16) and computes -(arg0==2) before the loop (xori/sltiu/negu into s1, then move s0=s1 on the 0x4000 path); ours keeps arg0 unextended and computes the negation inside the branch. Tried, not better: local s16 copy (2090 same), precomputed neg before the loop (2770).\n(The best attempt is now C that does what the game does, score 2090: the lower-scoring C before it doesn't.)\nprecompute -(arg0==2) before the loop\nworse 2770; target shows sign-extend of arg0 done after the first call",
   "by": "claude-haiku-78",
   "created_at": 1797207889.164667,

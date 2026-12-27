@@ -7,7 +7,7 @@ typedef struct {
 void func_80063480(s16);
 void setBlipPos(s16, s16, s16);
 
-void func_80052618(Ent *arg0) {
+void showMenuBlips(Ent *arg0) {
     s16 i;
 
     i = 0;

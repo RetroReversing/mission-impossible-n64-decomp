@@ -8,8 +8,8 @@ s32 func_80035DCC(void);
 void func_8006E35C(s32);
 void setTextAlpha(u8);
 void func_8006C9C8(u8, u8, u8, u8);
-void func_80052618(void *);
-void func_800526AC(void *);
+void showMenuBlips(void *);
+void hideMenuBlips(void *);
 s32 func_80028694(void);
 void func_800286B8(s32);
 void func_80035E6C(void);
@@ -45,7 +45,7 @@ static inline u8 ready(void) {
     subChoice = 1; func_8006E35C(func_80035E34());  func_8006E35C(func_80035DCC());
     setTextAlpha(0xFF);
     func_8006C9C8(0xA, 0xA, 0xA, 1);
-    func_80052618(D_80089B98);
+    showMenuBlips(D_80089B98);
     selIndex = 0;
     textId = func_80028694();
     while (1) {
@@ -53,7 +53,7 @@ static inline u8 ready(void) {
             if (ready()) {
                 if ((func_8006E530() & 0x1000) || (func_8006E530() & 0x4000)) {
                     func_8006C2F0();
-                    func_800526AC(D_80089B98);
+                    hideMenuBlips(D_80089B98);
                     func_800286B8(textId);
                     func_80035E6C();
                     func_80035E04();
@@ -66,13 +66,13 @@ static inline u8 ready(void) {
                     if (action != NULL) {
                         func_8006C2F0();
                         func_800286B8(textId);
-                        func_800526AC(D_80089B98);
+                        hideMenuBlips(D_80089B98);
                         if (action(0)) {
                             func_80035E6C();
                             func_80035E04();
                             return 0;
                         }
-                        func_80052618(D_80089B98);
+                        showMenuBlips(D_80089B98);
                         textId = func_80028694();
                     } else {
                         inSubmenu = 1;
@@ -89,7 +89,7 @@ static inline u8 ready(void) {
                     
                     if (subChoice == 0) {
                         func_8006C2F0();
-                        func_800526AC(D_80089B98);
+                        hideMenuBlips(D_80089B98);
                         func_800286B8(textId);
                         func_80035E6C();
                         func_80035E04();

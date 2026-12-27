@@ -1,0 +1,69 @@
+void func_8000E100(void);
+u16 getButtonsPressed(void);
+u8 timerExpired(s16);
+s32 func_80028694(void);
+void func_800286B8(s32);
+s32 func_80035DCC(void);
+void setMenuButtonLatch(s8);
+u8 menuInputReady(void);
+void timerStart(s16, s16);
+s32 runMenuDescription(s32 *, s32, s16 *, s16 *, u8 *);
+void showMenuBlips(s32 *);
+void hideMenuBlips(s32 *);
+s32 beginFrameDl(void);
+s32 submitGfxTask(s32);
+s32 func_8006C2F0(void);
+s32 func_8006C3A4(s32 *);
+s32 func_8006E35C(s32);
+extern s32 menuBlipX0;
+
+/* Runs a menu until a button is pressed or the idle timer runs out, then animates it out.
+ * Returns 1 for confirm, -1 for back (mode 2 only) and 0 for cancel or timeout. */
+s8 runMenuChoice(s16 mode) {
+    s32 dl;
+    s16 phase;
+    s16 selection;
+    u8 anim;
+    s32 menu;
+    s16 prevSelection;
+    s8 result;
+
+    menu = func_80028694();
+    phase = 0;
+    selection = 0;
+    anim = 0;
+    showMenuBlips(&menuBlipX0);
+    func_8006E35C(func_80035DCC());
+    timerStart(2, 500);
+    while (1) {
+        dl = beginFrameDl();
+        func_8006C3A4(&dl);
+        prevSelection = selection;
+        runMenuDescription(&dl, menu, &phase, &selection, &anim);
+        submitGfxTask(dl);
+        func_8000E100();
+        if (menuInputReady()) {
+            if (getButtonsPressed() & 0x1000) { result = 1; break; }
+            if (getButtonsPressed() & 0x8000) { result = 0; break; }
+            if (getButtonsPressed() & 0x4000) { result = (mode == 2) ? -1 : 0; break; }
+        }
+        if (prevSelection != selection) {
+            timerStart(2, 500);
+        } else if (timerExpired(2)) {
+            result = 0;
+            break;
+        }
+    }
+    phase = 5;
+    while (anim >= 0x33) {
+        dl = beginFrameDl();
+        func_8006C3A4(&dl);
+        runMenuDescription(&dl, menu, &phase, &selection, &anim);
+        submitGfxTask(dl);
+    }
+    func_8006C2F0();
+    setMenuButtonLatch(1);
+    hideMenuBlips(&menuBlipX0);
+    func_800286B8(menu);
+    return result;
+}

@@ -81,7 +81,7 @@ void func_800438F0(void);
 void func_80046DF4(void);
 void func_80047B04(Cmd **);
 void setMenuButtonLatch(s8);
-u8 func_80048C68(void);
+u8 menuInputReady(void);
 u8 runEntryMenu(void);
 void func_80053364(void);
 void func_80054A88(void);
@@ -364,7 +364,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             func_8000E13C();
             func_8006C384();
         }
-        if (!func_80048C68()) {
+        if (!menuInputReady()) {
             continue;
         }
         if ((D_800898F2 != 0 ? arg2 == 0 : 1) && (getButtonsPressed() & 0x1000)
