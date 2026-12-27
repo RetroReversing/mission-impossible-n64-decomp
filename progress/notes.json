@@ -3285,7 +3285,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2ef2151d6a9dc6355260a27b53d62f8819817ed8d819979a8333aa82370e2fdc"
  },
  {
-  "function": "func_8005CF78",
+  "function": "scriptEntityPath",
   "text": "Best this session 1325 (87.2%, revision e5a064747152d1e66613); saved best 75 is an older source. Structure matches: s0=func_80062734(arg0->0xAC); r=func_8005A820(s0, func_800629E0(arg1,2)); s2=func_80062718(r); then if v4==0 {t=func_80046710(D_800A98CC, (u16)func_800629E0(arg1,3)); func_80009780(s2,t,func_800629E0(arg1,5)); return;} if v4==1 {s0=func_80062734(..); r=func_8005A820(s0, v3); t=func_80062718(r); func_80009A88(s2,t,v5);} if v4==2 {t=func_80046764(D_800A98CC,(u16)v3); func_8000BAE8(s2,t,v5);} with v4 = func_800629E0(arg1,4) (called again each test). Only remaining difference is scheduling: target keeps arg1 saved in $s1 in the delay slot of the first func_80062734 call and places 'move s0,v0' in the delay slot of the next call; mine puts move s0,v0 right after the call. Next step: try writing the first call with arg1 consumed before the s0 assignment, or compare the instruction order with compile_variants on the statement order.",
   "by": "claude-haiku-79",
   "created_at": 1797199860.61741,
@@ -3321,7 +3321,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9fa0cdee69fe0335ae35b9c38c255ab2750669901588a3a24dcb085c795d7ac8"
  },
  {
-  "function": "func_8006BB88",
+  "function": "taskRealloc",
   "text": "Heap realloc-like routine (block header at arg0-0x10: next@0, prev@4, size word@8 with in-use flag in top byte; coalesces with next and prev when free). Best remains the m2c draft at 2885 (saved_best). Struct-based rewrites scored worse: 4022 (extra live local spills s4), 4215 (size computed first, arg1 reg reuse), 3270 (single osize local), 3560 (size before prev check). try_local_repairs compare on saved best: variants 1-2 no change, variant 3 (split var_s3) 3120. Target keeps mask 0xFFFFFF in s2 (one lui/ori, used by memcpy length and merge arithmetic) and reloads prev via -0xC twice. Next step: rebuild the flow from the m2c draft, not from scratch, and try hoisting the mask as the only constant-carrying local so the merge block uses s2 directly.",
   "by": "claude-haiku-79",
   "created_at": 1797200298.282699,
@@ -3767,7 +3767,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d2534879e95ae92d877c2a33cbd044918f9d0e6abc649f67d37bf202fbeedb18"
  },
  {
-  "function": "func_80001DD0",
+  "function": "drawModelObj",
   "text": "Best 1665 (83.9%) at revision cc7cb07ad8d9a36a1ff6. Structure matches (5 display-list words blocks, sltu clamp, guMtxF2L, flag xor). Remaining: callee-saved register swap: target keeps struct (arg1->4) in s1 and display list pointer in s0; candidate does the reverse. Tried: declaration order swap and moving s0=*arg0 after the func_800290CC call (1725, worse). Next step (untested): try writing the list pointer as a separate loop-free running pointer assigned only at the first store, or use s32 for the struct pointer.",
   "by": "claude-haiku-79",
   "created_at": 1797207386.193673,
@@ -6941,7 +6941,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:71fe524de410d6cdc6014cb01c4f038447d0bbed3037c03accddd9876f2e6c54"
  },
  {
-  "function": "func_8006E85C",
+  "function": "initControllers",
   "text": "Improved 1565 to 695 by initializing ch before the condition and expressing the second clearing loop as a for loop. Remaining array address hoisting and loop register/branch differences.\nByte-pointer arithmetic for one status array access\nScore 695 and instruction diff unchanged",
   "by": "codex-gpt-6.1-terra-18",
   "created_at": 1797893173.2773519,

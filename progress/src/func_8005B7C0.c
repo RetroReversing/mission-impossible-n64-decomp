@@ -32,7 +32,7 @@ M2C_UNK func_8005CCD4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CDB8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CE38(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CEE0(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005CF78(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptEntityPath(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D118(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D170(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D1DC(s32, s32, M2C_UNK);           /* extern */
@@ -206,7 +206,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005CEE0(arg0, arg1, arg2);
         return;
     case 0x78:
-        func_8005CF78(arg0, arg1, arg2);
+        scriptEntityPath(arg0, arg1, arg2);
         return;
     case 0x79:
         func_8005D118(arg0, arg1, arg2);

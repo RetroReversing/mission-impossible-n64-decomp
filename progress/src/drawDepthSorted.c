@@ -4,7 +4,7 @@ typedef struct { PObj *obj; f32 z; u16 kind; } PEnt;
 s32 shellSort(void *, s32, s32, void *);
 s32 compareDepthZ();
 void drawAnimatedObj(PGfx **, PObj *);
-void func_80001DD0(PGfx **, PObj *);
+void drawModelObj(PGfx **, PObj *);
 void func_80001F70(PGfx **, PObj *);
 void drawSplitModel(PGfx **, PObj *);
 void func_80030978(PGfx **, PObj *);
@@ -27,7 +27,7 @@ void drawDepthSorted(PGfx **gfx) {
             case 0:
                 switch (e->obj->type) {
                 case 0: drawAnimatedObj(gfx, e->obj); break;
-                case 1: func_80001DD0(gfx, e->obj); break;
+                case 1: drawModelObj(gfx, e->obj); break;
                 case 2: func_80001F70(gfx, e->obj); break;
                 }
                 break;

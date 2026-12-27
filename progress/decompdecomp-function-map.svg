@@ -38,7 +38,7 @@
 <g><title>func_80001D68: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80001DD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawModelObj: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80001F70: {&#x27;matched&#x27;: 1}</title>
@@ -3041,7 +3041,7 @@
 <g><title>func_8005CEE0: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005CF78: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptEntityPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005D118: {&#x27;matched&#x27;: 1}</title>
@@ -3809,7 +3809,7 @@
 <g><title>heapTrimBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006BB88: {&#x27;matched&#x27;: 1}</title>
+<g><title>taskRealloc: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006BD28: {&#x27;matched&#x27;: 1}</title>
@@ -3965,7 +3965,7 @@
 <g><title>func_8006E850: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E85C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initControllers: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006EA04: {&#x27;matched&#x27;: 1}</title>

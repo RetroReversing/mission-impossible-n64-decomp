@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798338618.4549792,
- "revision": 2132,
+ "saved_at": 1798338741.902714,
+ "revision": 2136,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -359,11 +359,10 @@
    "readable": false,
    "build": "src/main/func_80001D68.c"
   },
-  "func_80001DD0": {
+  "drawModelObj": {
    "vram": 2147491280,
    "matched_by": "manual-bf9adbf044bb4eee",
-   "readable": false,
-   "build": "src/main/func_80001DD0.c"
+   "readable": true
   },
   "func_80001F70": {
    "vram": 2147491696,
@@ -5946,11 +5945,10 @@
    "readable": false,
    "build": "src/main/func_8005CEE0.c"
   },
-  "func_8005CF78": {
+  "scriptEntityPath": {
    "vram": 2147864440,
    "matched_by": "manual-c0228fd937ad46d7",
-   "readable": false,
-   "build": "src/main/func_8005CF78.c"
+   "readable": true
   },
   "func_8005D118": {
    "vram": 2147864856,
@@ -7424,11 +7422,10 @@
    "matched_by": "manual-67d7c6dd79024127",
    "readable": true
   },
-  "func_8006BB88": {
+  "taskRealloc": {
    "vram": 2147924872,
    "matched_by": "manual-67d7c6dd79024127",
-   "readable": false,
-   "build": "src/main/func_8006BB88.c"
+   "readable": true
   },
   "func_8006BD28": {
    "vram": 2147925288,
@@ -7712,10 +7709,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8006E85C": {
+  "initControllers": {
    "vram": 2147936348,
    "matched_by": "manual-bdb94524c03d448f",
-   "readable": false
+   "readable": true
   },
   "func_8006EA04": {
    "vram": 2147936772,
@@ -9581,7 +9578,7 @@
    "status": "open"
   },
   {
-   "name": "func_80001DD0",
+   "name": "drawModelObj",
    "vram": 2147491280,
    "size": 416,
    "status": "open"
@@ -15587,7 +15584,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005CF78",
+   "name": "scriptEntityPath",
    "vram": 2147864440,
    "size": 416,
    "status": "open"
@@ -17123,7 +17120,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006BB88",
+   "name": "taskRealloc",
    "vram": 2147924872,
    "size": 416,
    "status": "open"
@@ -17435,7 +17432,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006E85C",
+   "name": "initControllers",
    "vram": 2147936348,
    "size": 424,
    "status": "open"
@@ -19735,6 +19732,12 @@
    "kind": "func"
   },
   {
+   "name": "drawModelObj",
+   "address": 2147491280,
+   "size": 416,
+   "kind": "func"
+  },
+  {
    "name": "updateObjects",
    "address": 2147492072,
    "size": 1168,
@@ -21307,6 +21310,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptEntityPath",
+   "address": 2147864440,
+   "size": 416,
+   "kind": "func"
+  },
+  {
    "name": "scriptCamTransition",
    "address": 2147868900,
    "size": 472,
@@ -21571,6 +21580,12 @@
    "kind": "func"
   },
   {
+   "name": "taskRealloc",
+   "address": 2147924872,
+   "size": 416,
+   "kind": "func"
+  },
+  {
    "name": "beginFrameDl",
    "address": 2147926104,
    "size": 128,
@@ -21640,6 +21655,12 @@
    "name": "padThreadMain",
    "address": 2147936048,
    "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "initControllers",
+   "address": 2147936348,
+   "size": 424,
    "kind": "func"
   },
   {
@@ -26598,7 +26619,7 @@
   },
   {
    "address": 2148067105,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -28813,7 +28834,7 @@
   },
   {
    "address": 2148150104,
-   "type": "Rec_D_800A2B58[]",
+   "type": "ContStatus[]",
    "source": "match"
   },
   {
@@ -30277,6 +30298,7 @@
   "drawMenuFrame": "menu",
   "drawMenuItems": "menu",
   "drawMenuScreen": "menu",
+  "drawModelObj": "gfx",
   "drawObjShadow": "gfx",
   "drawOptionMenu": "menu",
   "drawParticle": "gfx",
@@ -30308,10 +30330,12 @@
   "guLookAtF": "camera",
   "guLookAtHiliteF": "gfx",
   "guPerspectiveF": "gfx",
+  "heapTrimBlock": "disk",
   "inflateBlock": "disk",
   "inflateFixed": "disk",
   "inflateStored": "disk",
   "initControllerPaks": "disk",
+  "initControllers": "disk",
   "initEntityPath": "ai",
   "isCellBlockedAtAngle": "ai",
   "isInCone": "camera",
@@ -30371,6 +30395,7 @@
   "saveMenuCursor": "menu",
   "screenToRay": "camera",
   "scriptCamTransition": "camera",
+  "scriptEntityPath": "ai",
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
   "selectMenuSubItem": "menu",

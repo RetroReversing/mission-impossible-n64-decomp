@@ -10,39 +10,36 @@ extern u8 padThread[];
 extern u8 padMsgQueue[];
 extern u8 padMsgBuf[];
 extern u8 padEventMsg[];
-typedef struct {
-    u16 unk0;
-    u8 pad2[2];
-} Rec_D_800A2B58;
-extern Rec_D_800A2B58 padStatus[];
+extern ContStatus padStatus[];
 extern u8 padThreadMain[];
 
-u8 func_8006E85C(u8 arg0) {
-    u16 i_loop;
-    u8 ch;
+/* Starts the pad thread and enables up to numPlayers controllers. Returns the mask of connected pads, or 0 if pad init fails. */
+u8 initControllers(u8 numPlayers) {
+    u16 i;
+    u8 channels;
 
     osCreateMesgQueue(padMsgQueue, padMsgBuf, 1);
     osSetEventMesg(5, padMsgQueue, padEventMsg);
     if (osContInit(padMsgQueue, &connectedPadMask, (u16 *) padStatus) != 0) {
         return 0;
     }
-    ch = arg0;
-    if (arg0 >= 5) {
-        ch = 4;
-    } else if (arg0 == 0) {
-        ch = 1;
+    channels = numPlayers;
+    if (numPlayers >= 5) {
+        channels = 4;
+    } else if (numPlayers == 0) {
+        channels = 1;
     }
-    numControllers = ch;
-    osContSetCh(ch);
-    for (i_loop = 0; i_loop < arg0; i_loop++) {
-        if ((connectedPadMask >> i_loop) & 1) {
-            if (!(padStatus[i_loop].unk0 & 4) || !(padStatus[i_loop].unk0 & 1)) {
-                connectedPadMask &= ~(1 << i_loop);
+    numControllers = channels;
+    osContSetCh(channels);
+    for (i = 0; i < numPlayers; i++) {
+        if ((connectedPadMask >> i) & 1) {
+            if (!(padStatus[i].type & 4) || !(padStatus[i].type & 1)) {
+                connectedPadMask &= ~(1 << i);
             }
         }
     }
-    for (i_loop = arg0; i_loop < 4; i_loop++) {
-        connectedPadMask &= ~(1 << i_loop);
+    for (i = numPlayers; i < 4; i++) {
+        connectedPadMask &= ~(1 << i);
     }
     osCreateThread(padThread, 7, padThreadMain, 0, padMsgQueue, 0xB);
     osStartThread(padThread);

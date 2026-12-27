@@ -7,7 +7,7 @@ void *func_80068820(void *, void *);
 s32 loadBank(void *, u32);
 Rec *getBankInfo(void *, u32);
 s32 taskAlloc(u32);
-void func_8006BB88(s32, u32);
+void taskRealloc(s32, u32);
 s32 audioInit(Config *);
 void memset(s32, s32, s32);
 s32 func_8006BE40(void);
@@ -85,7 +85,7 @@ void audioSystemInit(void) {
     audioConfig.unk1C = D_800938D0;
     size = audioInit(&audioConfig) + 0x40;
     if (size < 0x493E0) {
-        func_8006BB88(audioWorkBuf, size);
+        taskRealloc(audioWorkBuf, size);
     }
     max = 0;
     func_8006FCBC(D_800938D4, D_800938D8);

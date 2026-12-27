@@ -37,7 +37,7 @@ M2C_UNK func_80056BC0();                            /* extern */
 M2C_UNK func_8006BE58(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8006BF4C(s32, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK gfxInit();                            /* extern */
-M2C_UNK func_8006E85C(M2C_UNK);                     /* extern */
+M2C_UNK initControllers(M2C_UNK);                     /* extern */
 M2C_UNK initControllerPaks();                            /* extern */
 extern s32 osTvType;
 extern M2C_UNK D_80083F30;
@@ -52,7 +52,7 @@ void func_80048988(void) {
     func_8006BE58((-(osTvType == 2) & 0x1E) | 2, 1);
     func_8006BF4C((-(osTvType == 2) & 0x1E) | 2, 1, &D_80089930, 0x1194);
     gfxInit();
-    func_8006E85C(1);
+    initControllers(1);
     initControllerPaks();
     audioSystemInit();
     func_8006C860((s32) &func_80048AB4);

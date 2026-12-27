@@ -24,3 +24,5 @@ typedef int s32_bool;
 
 typedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;
 typedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;
+
+typedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;
