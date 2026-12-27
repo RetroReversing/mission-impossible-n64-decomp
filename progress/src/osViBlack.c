@@ -78,18 +78,18 @@ extern u16 *__osViNext;
 
 /* Turns the VI blank bit (0x20 in the VI control word at __osViNext) on when
  * active is non-zero, off otherwise. Interrupts are disabled around the update. */
-void osViBlack(s32 active)
+/* Turns the video blanking bit (0x20) of the VI control word on or off, under interrupts disabled. */ void osViBlack(s32 blank)
 {
-    s32 saved_int;
-    u16 *ctrl;
+    s32 savedInt;
+    u16 *viCtrl;
 
-    saved_int = __osDisableInt(active);
-    if (active & 0xFF) {
-        ctrl = __osViNext;
-        *ctrl = *ctrl | 0x20;
+    savedInt = __osDisableInt(blank);
+    if (blank & 0xFF) {
+        viCtrl = __osViNext;
+        *viCtrl = *viCtrl | 0x20;
     } else {
-        ctrl = __osViNext;
-        *ctrl = *ctrl & 0xFFDF;
+        viCtrl = __osViNext;
+        *viCtrl = *viCtrl & 0xFFDF;
     }
-    __osRestoreInt(saved_int);
+    __osRestoreInt(savedInt);
 }

@@ -16,15 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getActor(void *); /* matched callee */
-int getInteractorList(char *); /* matched callee */
-M2C_UNK removeSlotOfKind(u8);                          /* extern */
-void *findInteractor(s32, s16);                      /* extern */
-s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
+s32 isActorTargetSet(void *arg0) {
+    s32 var_a0;
+    void *temp_a1;
 
-void func_8005F2A8(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
-
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    removeSlotOfKind(M2C_FIELD(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))), u8 *, 0x13));
+    temp_a1 = M2C_FIELD(arg0, M2C_UNK **, 8);
+    if ((temp_a1 == NULL) || (M2C_FIELD(arg0, u8 *, 0x12) == 1)) {
+        return 0;
+    }
+    var_a0 = 0;
+    if (M2C_FIELD(temp_a1, s32 *, 0x24) != -1) {
+        var_a0 = M2C_FIELD(temp_a1, u16 *, 0x12) != 0xFFFF;
+    }
+    return var_a0;
 }

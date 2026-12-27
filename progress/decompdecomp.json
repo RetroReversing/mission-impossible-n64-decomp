@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798352139.1829062,
- "revision": 2496,
+ "saved_at": 1798352340.207415,
+ "revision": 2503,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -905,23 +905,20 @@
    "matched_by": "manual-78da9cddd57d4d74",
    "readable": true
   },
-  "func_8000BA2C": {
+  "isActorValueZero": {
    "vram": 2147531308,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8000BA2C.c"
+   "readable": false
   },
-  "func_8000BA70": {
+  "isActorLinkUnset": {
    "vram": 2147531376,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000BA70.c"
+   "readable": true
   },
-  "func_8000BAA4": {
+  "isActorTargetSet": {
    "vram": 2147531428,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000BAA4.c"
+   "readable": false
   },
   "initEntityPath": {
    "vram": 2147531496,
@@ -2547,11 +2544,10 @@
    "readable": false,
    "build": "src/main/func_8002A8A0.c"
   },
-  "func_8002A8A8": {
+  "drawPartByFlags": {
    "vram": 2147657896,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8002A8A8.c"
+   "readable": true
   },
   "guLookAtHiliteF": {
    "vram": 2147657988,
@@ -2559,11 +2555,10 @@
    "readable": true,
    "build": "src/gfx/guLookAtHiliteF.c"
   },
-  "func_8002AF68": {
+  "drawPartQuad": {
    "vram": 2147659624,
    "matched_by": "manual-86301aa2b5f84ae7",
-   "readable": false,
-   "build": "src/main/func_8002AF68.c"
+   "readable": false
   },
   "updateAndDrawPart": {
    "vram": 2147661260,
@@ -5059,11 +5054,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80057C38": {
+  "scriptOtherActorValueZero": {
    "vram": 2147843128,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80057C38.c"
+   "readable": true
   },
   "func_80057C94": {
    "vram": 2147843220,
@@ -5156,11 +5150,10 @@
    "matched_by": "codex-gpt-6.1-terra-17",
    "readable": true
   },
-  "func_800590DC": {
+  "scriptIsInteractorLinkUnset": {
    "vram": 2147848412,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800590DC.c"
+   "readable": true
   },
   "scriptGetInteractorAge": {
    "vram": 2147848504,
@@ -5297,11 +5290,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80059C50": {
+  "scriptOtherActorHasTarget": {
    "vram": 2147851344,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80059C50.c"
+   "readable": true
   },
   "func_80059CAC": {
    "vram": 2147851436,
@@ -5933,10 +5925,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005F2A8": {
+  "scriptRemoveInteractorWeapon": {
    "vram": 2147873448,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005F304": {
    "vram": 2147873540,
@@ -6073,11 +6065,10 @@
    "readable": false,
    "build": "src/main/func_8005FCE8.c"
   },
-  "func_8005FD34": {
+  "scriptOtherActorSetFlag800": {
    "vram": 2147876148,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005FD34.c"
+   "readable": true
   },
   "func_8005FD90": {
    "vram": 2147876240,
@@ -6896,11 +6887,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80068B58": {
+  "archiveDmaEntry": {
    "vram": 2147912536,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80068B58.c"
+   "readable": true
   },
   "archiveReadEntry": {
    "vram": 2147912628,
@@ -7482,11 +7472,10 @@
    "readable": false,
    "build": "src/main/blinkTick.c"
   },
-  "func_80070D64": {
+  "updateVoiceVibrato": {
    "vram": 2147945828,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80070D64.c"
+   "readable": true
   },
   "cmdStreamStep": {
    "vram": 2147945920,
@@ -8040,7 +8029,7 @@
   "osViBlack": {
    "vram": 2147963456,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "eepromWriteBlocks": {
    "vram": 2147963744,
@@ -8414,14 +8403,12 @@
   "alAuxBusNew": {
    "vram": 2147987520,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alAuxBusNew.c"
+   "readable": true
   },
   "alMainBusNew": {
    "vram": 2147987612,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alMainBusNew.c"
+   "readable": true
   },
   "alSaveNew": {
    "vram": 2147987704,
@@ -9609,19 +9596,19 @@
    "status": "open"
   },
   {
-   "name": "func_8000BA2C",
+   "name": "isActorValueZero",
    "vram": 2147531308,
    "size": 68,
    "status": "open"
   },
   {
-   "name": "func_8000BA70",
+   "name": "isActorLinkUnset",
    "vram": 2147531376,
    "size": 52,
    "status": "open"
   },
   {
-   "name": "func_8000BAA4",
+   "name": "isActorTargetSet",
    "vram": 2147531428,
    "size": 68,
    "status": "open"
@@ -11487,7 +11474,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002A8A8",
+   "name": "drawPartByFlags",
    "vram": 2147657896,
    "size": 92,
    "status": "open"
@@ -11505,7 +11492,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8002AF68",
+   "name": "drawPartQuad",
    "vram": 2147659624,
    "size": 1636,
    "status": "open"
@@ -14337,7 +14324,7 @@
    "status": "open"
   },
   {
-   "name": "func_80057C38",
+   "name": "scriptOtherActorValueZero",
    "vram": 2147843128,
    "size": 92,
    "status": "open"
@@ -14445,7 +14432,7 @@
    "status": "open"
   },
   {
-   "name": "func_800590DC",
+   "name": "scriptIsInteractorLinkUnset",
    "vram": 2147848412,
    "size": 92,
    "status": "open"
@@ -14601,7 +14588,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059C50",
+   "name": "scriptOtherActorHasTarget",
    "vram": 2147851344,
    "size": 92,
    "status": "open"
@@ -15339,7 +15326,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F2A8",
+   "name": "scriptRemoveInteractorWeapon",
    "vram": 2147873448,
    "size": 92,
    "status": "open"
@@ -15495,7 +15482,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005FD34",
+   "name": "scriptOtherActorSetFlag800",
    "vram": 2147876148,
    "size": 92,
    "status": "open"
@@ -16413,7 +16400,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068B58",
+   "name": "archiveDmaEntry",
    "vram": 2147912536,
    "size": 92,
    "status": "open"
@@ -17097,7 +17084,7 @@
    "status": "open"
   },
   {
-   "name": "func_80070D64",
+   "name": "updateVoiceVibrato",
    "vram": 2147945828,
    "size": 92,
    "status": "open"
@@ -19625,6 +19612,18 @@
    "kind": "func"
   },
   {
+   "name": "isActorLinkUnset",
+   "address": 2147531376,
+   "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "isActorTargetSet",
+   "address": 2147531428,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "initEntityPath",
    "address": 2147531496,
    "size": 1316,
@@ -20765,6 +20764,12 @@
    "kind": "func"
   },
   {
+   "name": "drawPartByFlags",
+   "address": 2147657896,
+   "size": 92,
+   "kind": "func"
+  },
+  {
    "name": "guLookAtHiliteF",
    "address": 2147657988,
    "size": 1424,
@@ -20774,6 +20779,12 @@
    "name": "guLookAtHilite",
    "address": 2147659412,
    "size": 212,
+   "kind": "func"
+  },
+  {
+   "name": "drawPartQuad",
+   "address": 2147659624,
+   "size": 1636,
    "kind": "func"
   },
   {
@@ -22403,6 +22414,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptIsInteractorLinkUnset",
+   "address": 2147848412,
+   "size": 92,
+   "kind": "func"
+  },
+  {
    "name": "scriptGetInteractorAge",
    "address": 2147848504,
    "size": 96,
@@ -22484,6 +22501,12 @@
    "name": "scriptInteractorHasFlag",
    "address": 2147851248,
    "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "scriptOtherActorHasTarget",
+   "address": 2147851344,
+   "size": 92,
    "kind": "func"
   },
   {
@@ -23003,6 +23026,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptRemoveInteractorWeapon",
+   "address": 2147873448,
+   "size": 92,
+   "kind": "func"
+  },
+  {
    "name": "scriptSpawnEffect",
    "address": 2147873628,
    "size": 600,
@@ -23054,6 +23083,12 @@
    "name": "scriptSetObjFlag400",
    "address": 2147875916,
    "size": 116,
+   "kind": "func"
+  },
+  {
+   "name": "scriptOtherActorSetFlag800",
+   "address": 2147876148,
+   "size": 92,
    "kind": "func"
   },
   {
@@ -23585,6 +23620,12 @@
    "kind": "func"
   },
   {
+   "name": "archiveDmaEntry",
+   "address": 2147912536,
+   "size": 92,
+   "kind": "func"
+  },
+  {
    "name": "archiveReadEntry",
    "address": 2147912628,
    "size": 316,
@@ -24050,6 +24091,12 @@
    "name": "blinkTick",
    "address": 2147945740,
    "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "updateVoiceVibrato",
+   "address": 2147945828,
+   "size": 92,
    "kind": "func"
   },
   {
@@ -30382,7 +30429,7 @@
   },
   {
    "address": 2148070420,
-   "type": "V *",
+   "type": "u16 *",
    "source": "match"
   },
   {
@@ -33876,6 +33923,7 @@
   "ageCacheEntries": "disk",
   "alAdpcmPull": "audio",
   "alAudioFrame": "audio",
+  "alAuxBusNew": "audio",
   "alEnvmixerNew": "audio",
   "alEnvmixerParam": "audio",
   "alEnvmixerPull": "audio",
@@ -33884,6 +33932,7 @@
   "alLoadNew": "audio",
   "alLoadParam": "audio",
   "alLowPassSetCutoff": "audio",
+  "alMainBusNew": "audio",
   "alRaw16Pull": "audio",
   "alResampleNew": "audio",
   "alResampleParam": "audio",
@@ -33916,6 +33965,7 @@
   "applyWeaponSettings": "collision",
   "approxAsin": "math",
   "approxSpecialFunc": "audio",
+  "archiveDmaEntry": "disk",
   "archiveReadEntry": "disk",
   "areaHeightAt": "collision",
   "areaRectVisible": "collision",
@@ -34149,6 +34199,7 @@
   "initStageSystems": "collision",
   "initStageTask": "ai",
   "initTaskPools": "ai",
+  "isActorLinkUnset": "ai/script",
   "isCamSnapBlocked": "camera",
   "isCellBlockedAtAngle": "ai",
   "isDrawEnabled": "gfx",
@@ -34232,6 +34283,7 @@
   "osSetTimer": "os",
   "osSpTaskLoad": "gfx",
   "osStartThread": "os",
+  "osViBlack": "os",
   "osViSetSpecialFeatures": "gfx",
   "padThreadMain": "menu",
   "pairActorCheckDone": "camera",
@@ -34380,12 +34432,16 @@
   "scriptIsInteractorActorBit8": "ai/script",
   "scriptIsInteractorActorFlagSet": "ai/script",
   "scriptIsInteractorInRect": "ai/script",
+  "scriptIsInteractorLinkUnset": "ai/script",
   "scriptKeepInteractorsAtRange": "ai",
   "scriptMoveActorToPoint": "ai",
   "scriptMoveActorToPoint2": "ai",
   "scriptMoveActorToSpot": "ai",
   "scriptMoveActorToSpotPos": "ai",
   "scriptNextActorTask": "ai",
+  "scriptOtherActorHasTarget": "ai/script",
+  "scriptOtherActorSetFlag800": "ai/script",
+  "scriptOtherActorValueZero": "ai/script",
   "scriptPlaceAtSpawn": "ai",
   "scriptPlaceOnSurface": "ai",
   "scriptPlayInteractorAnim": "ai/script",
@@ -34394,6 +34450,7 @@
   "scriptPlaySound": "audio",
   "scriptPopStack": "ai/script",
   "scriptRandomInRange": "ai",
+  "scriptRemoveInteractorWeapon": "ai/script",
   "scriptResetInteractorActor": "ai",
   "scriptResetInteractorTask": "ai/script",
   "scriptRestartObjAnim": "ai",
@@ -34623,6 +34680,7 @@
   "updateSoundVolumeAndPan": "audio",
   "updateStageTimer": "menu",
   "updateVoicePitch": "audio",
+  "updateVoiceVibrato": "audio",
   "vec3Cross": "math",
   "vec3Length": "math",
   "viMgrMain": "gfx",

@@ -350,13 +350,13 @@
 <g><title>updateActorMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000BA2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>isActorValueZero: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000BA70: {&#x27;matched&#x27;: 1}</title>
+<g><title>isActorLinkUnset: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000BAA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>isActorTargetSet: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEntityPath: {&#x27;matched&#x27;: 1}</title>
@@ -1289,7 +1289,7 @@
 <g><title>func_8002A8A0: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002A8A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawPartByFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>guLookAtHiliteF: {&#x27;matched&#x27;: 1}</title>
@@ -1298,7 +1298,7 @@
 <g><title>guLookAtHilite: {&#x27;aside&#x27;: 1}</title>
 <rect x="280.000" y="210" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_8002AF68: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawPartQuad: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateAndDrawPart: {&#x27;matched&#x27;: 1}</title>
@@ -2714,7 +2714,7 @@
 <g><title>scriptGetInteractorField44: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80057C38: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptOtherActorValueZero: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80057C94: {&#x27;matched&#x27;: 1}</title>
@@ -2768,7 +2768,7 @@
 <g><title>scriptPlaySound: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800590DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptIsInteractorLinkUnset: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptGetInteractorAge: {&#x27;matched&#x27;: 1}</title>
@@ -2846,7 +2846,7 @@
 <g><title>scriptInteractorHasFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059C50: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptOtherActorHasTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80059CAC: {&#x27;matched&#x27;: 1}</title>
@@ -3215,7 +3215,7 @@
 <g><title>func_8005F280: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F2A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptRemoveInteractorWeapon: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005F304: {&#x27;matched&#x27;: 1}</title>
@@ -3293,7 +3293,7 @@
 <g><title>func_8005FCE8: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FD34: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptOtherActorSetFlag800: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005FD90: {&#x27;matched&#x27;: 1}</title>
@@ -3752,7 +3752,7 @@
 <g><title>getBankEntryCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068B58: {&#x27;matched&#x27;: 1}</title>
+<g><title>archiveDmaEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>archiveReadEntry: {&#x27;matched&#x27;: 1}</title>
@@ -4094,7 +4094,7 @@
 <g><title>blinkTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80070D64: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateVoiceVibrato: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>cmdStreamStep: {&#x27;matched&#x27;: 1}</title>

@@ -1632,7 +1632,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:653c95933084b0a3b9c23a5d6aff19a974a78f9d7f881f0b4493b42bdd1b3158"
  },
  {
-  "function": "func_8000BA2C",
+  "function": "isActorValueZero",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 10 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 15 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797183696.5411258,
@@ -5402,7 +5402,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6520fa3570b5d23c159cac5ee3738ce7dd59a963505abb4c4ee2ff4a30253b0d"
  },
  {
-  "function": "func_8002AF68",
+  "function": "drawPartQuad",
   "text": "Not matched; the best saved score is 17382 (local repair variant 1). Why it can't get closer in this session: the target frame is 0x220 and the draft's is 0xE0, so the original has a roughly 320-byte stack local (display-list or matrix scratch) that the draft lacks. The draft's control flow, the guMtxF2L/osWritebackDCache calls, and the Gfx word writes are not enough to align the register allocation, and 0 of 10 compiles improved. A full structural rewrite of the top-level frame is needed. Next step: declare one large local buffer sized to reach 0x220, then re-check the call ordering before tuning registers.",
   "by": "claude-haiku-78",
   "created_at": 1797226443.506676,

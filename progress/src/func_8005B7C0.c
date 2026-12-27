@@ -87,7 +87,7 @@ M2C_UNK scriptRestartObjAnim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptClearInteractorLink(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetObjSound(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F280(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005F2A8(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptRemoveInteractorWeapon(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F304(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSpawnEffect(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F5B4(s32, s32, M2C_UNK);           /* extern */
@@ -113,7 +113,7 @@ M2C_UNK func_8005FC24(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetObjFlag400(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FCC0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FCE8(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005FD34(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptOtherActorSetFlag800(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FD90(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FDB8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FDE0(s32, s32, M2C_UNK);           /* extern */
@@ -338,7 +338,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005F280(arg0, arg1, arg2);
         return;
     case 0x9B:
-        func_8005F2A8(arg0, arg1, arg2);
+        scriptRemoveInteractorWeapon(arg0, arg1, arg2);
         return;
     case 0x9C:
         func_8005F304(arg0, arg1, arg2);
@@ -431,7 +431,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005FCE8(arg0, arg1, arg2);
         return;
     case 0xB9:
-        func_8005FD34(arg0, arg1, arg2);
+        scriptOtherActorSetFlag800(arg0, arg1, arg2);
         return;
     case 0xBA:
         func_8005FD90(arg0, arg1, arg2);

@@ -40,7 +40,7 @@ void restartVoiceSlot(Voice *, s32);
 void envStepRamp(Voice *);
 void voiceVolumeRampStep(Voice *);
 f32 blinkTick(Voice *);
-f32 func_80070D64(Voice *);
+f32 updateVoiceVibrato(Voice *);
 void cmdStreamStep(Voice *);
 void envelopeStep(Voice *);
 s32 updateSeqChannel(Voice *, s32);
@@ -110,7 +110,7 @@ s32 updateAudioVoices(void) {
             }
             pitch = voice->f2c;
             if (voice->fcd != 0) {
-                pitch += func_80070D64(voice);
+                pitch += updateVoiceVibrato(voice);
             }
             if (voice->fc6 != 0) {
                 pitch += blinkTick(voice);
