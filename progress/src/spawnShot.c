@@ -10,7 +10,7 @@ extern u8 D_800BA8FA;
 extern u8 D_800A7A50;
 extern f32 D_800BA978;
 extern Obj *D_800A9684;
-u8 func_80002624(void *, s32);
+u8 objHasFlagBits(void *, s32);
 Obj **getActorList(void);
 s16 getActorCount(void);
 u8 func_80003B2C(Obj *);
@@ -125,7 +125,7 @@ Obj *spawnShot(Obj *o, s32 spread) {
                 hitA = func_800224A8(t, &r, 1);
                 r.cur = hitA;
             } else {
-                if (func_80002624(t, 0x400) && o->h13 != 0) continue;
+                if (objHasFlagBits(t, 0x400) && o->h13 != 0) continue;
                 if (func_80055234() == 1 && D_800A9684 == t && o != NULL) {
                     r.cur.x = ABS(D_800A9684->pos.x - r.a.x);
                     r.cur.z = ABS(D_800A9684->pos.z - r.a.z);

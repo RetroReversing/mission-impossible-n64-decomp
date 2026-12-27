@@ -43,7 +43,7 @@ extern f32 D_800BACE0;
 extern f32 D_800BACE4;
 extern f32 D_800BACE8;
 
-void func_80015834(void) {
+/* Snaps the camera behind the current target: resets the view offsets and sets the camera yaw to face away from the view origin. */ void snapCameraToTarget(void) {
     { func_8003C32C(4);
     if (!(func_8003C348(0x100000) & 0xFF)) {
         func_800040A0(getPlayer(), 0xFF);

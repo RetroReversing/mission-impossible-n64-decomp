@@ -1,5 +1,5 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-s32 func_80002624(void *, s32);
+s32 objHasFlagBits(void *, s32);
 s32 getActorList(void);
 s16 getActorCount(void);
 s32 func_80003B2C(void *);
@@ -24,7 +24,7 @@ void camFaceNearestTarget(void) {
     actorPtr = (void **) getActorList();
     for (i = 0; i < getActorCount(); i++) {
         actor = *actorPtr;
-        if (M2C_FIELD(actor, u8 *, 0x12) == 0 && M2C_FIELD(actor, u8 *, 0x13) != 0 && (func_80003B2C(actor) & 0xFF) && !(func_80002624(actor, 1) & 0xFF) && (M2C_FIELD(actor, u32 *, 0x54) < bestKey)) {
+        if (M2C_FIELD(actor, u8 *, 0x12) == 0 && M2C_FIELD(actor, u8 *, 0x13) != 0 && (func_80003B2C(actor) & 0xFF) && !(objHasFlagBits(actor, 1) & 0xFF) && (M2C_FIELD(actor, u32 *, 0x54) < bestKey)) {
             dy = M2C_FIELD(actor, f32 *, 0x1C) - M2C_FIELD(camTarget, f32 *, 0x1C);
             if (dy < 0.0f) {
                 if (-dy < 200.0f) {
@@ -33,7 +33,7 @@ void camFaceNearestTarget(void) {
             } else if (dy < 200.0f) {
 take:
 
-                if (!(func_80002624(actor, 2) & 0xFF)) {
+                if (!(objHasFlagBits(actor, 2) & 0xFF)) {
                     best = actor;
                     bestKey = M2C_FIELD(actor, u32 *, 0x54);
                 }

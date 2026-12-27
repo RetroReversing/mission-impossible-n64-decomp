@@ -8,7 +8,7 @@ void func_8003C4EC(s32);
 void func_80055B7C(s32);
 s32 func_80055B88(void);
 void objClearFlags(Obj *, s32);
-void func_80002610(Obj *, s32);
+void objClearFlagBits(Obj *, s32);
 void clearCameraMode(u16);
 void setCameraTrack(s32);
 extern u16 selectedSlot;
@@ -53,7 +53,7 @@ extern s32 savedCamState;
         if (slotTable[selectedSlot].obj != NULL && slotTable[selectedSlot].obj->id != 0xFFFF) {
             objClearFlags(slotTable[selectedSlot].obj, 0x10);
             objClearFlags(slotTable[selectedSlot].obj, 0x20);
-            func_80002610(slotTable[selectedSlot].obj, 0x20);
+            objClearFlagBits(slotTable[selectedSlot].obj, 0x20);
             func_80004244(slotTable[selectedSlot].obj, slotTable[selectedSlot].obj->id);
         } else {
             activeSlot = lastActiveSlot = selectedSlot;

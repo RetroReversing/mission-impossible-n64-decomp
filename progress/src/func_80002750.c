@@ -29,7 +29,7 @@ extern Ent *D_80086190;
 extern Ent *menuObjA;
 extern Ent *menuObjB;
 extern s16 D_80093840;
-extern u16 D_80093844;
+extern u16 actorCount;
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 static inline s16 count(void) { return D_80093840; }
 static inline void clr(Ent *o, s32 m) { o->flags &= ~m; }
@@ -59,7 +59,7 @@ void func_80002750(void) {
     base = D_80086190;
     out = getActorList();
     ids = func_80056A50();
-    D_80093844 = 0;
+    actorCount = 0;
     setMenuFlagA(0);
     setMenuFlagB(0);
     menuObjA = NULL;
@@ -83,14 +83,14 @@ void func_80002750(void) {
         found = 0;
         if (func_80003A04(o) == 0xFFFF) {
             *out++ = o;
-            D_80093844++;
+            actorCount++;
             found = 1;
         } else {
             for (j = 0; j < getPrevRectCount(); j++) {
                 m = *func_80056744(ids[j]);
                 if (func_80003A04(o) & m) {
                     *out++ = o;
-                    D_80093844++;
+                    actorCount++;
                     found = 1;
                     break;
                 }

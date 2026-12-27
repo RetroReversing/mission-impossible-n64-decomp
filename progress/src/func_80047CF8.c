@@ -120,7 +120,7 @@ void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 void drawText(Cmd **, s16, s16, char *, s32);
 void func_8006E35C(s32);
-void func_8006EB64(s8);
+void startRumble(s8);
 void func_8006EBC8(s8);
 void func_8006EC70(s32);
 s32 func_80082BDC(char *);
@@ -326,7 +326,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         }
         func_8006EBC8(0);
         if (D_8009C464 != 0) {
-            func_8006EB64(0);
+            startRumble(0);
         }
         D_8009C464 = 0;
         if (!func_8003D0F4() && func_80027394()) {

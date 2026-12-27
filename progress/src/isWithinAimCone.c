@@ -1,4 +1,4 @@
-s32 func_80002624(void *, s32);
+s32 objHasFlagBits(void *, s32);
 f32 wrapAngleDeg(f32);
 f32 atan2Rad(f32, f32);
 f32 sinRad(f32);
@@ -38,10 +38,10 @@ s32 isWithinAimCone(void *shooter, void *targetPos, f32 *facing, s32 mode) {
                     (*(f32 *)((u8 *)shooterData + 0x18) * *(f32 *)((u8 *)shooterData + 0x18));
     } else {
         if (objType == 0) {
-            if (func_80002624(shooter, 2) & 0xFF) {
+            if (objHasFlagBits(shooter, 2) & 0xFF) {
                 return 0;
             }
-            if (func_80002624(shooter, 0x200) & 0xFF) {
+            if (objHasFlagBits(shooter, 0x200) & 0xFF) {
                 return 0;
             }
         }

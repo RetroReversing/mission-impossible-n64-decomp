@@ -17,7 +17,7 @@ u8 func_80048C68(void);
 u8 func_8003C348(s32);
 s8 updateMenuInput(void);
 void objClearFlags(Obj *, s32);
-void func_80002610(Obj *, s32);
+void objClearFlagBits(Obj *, s32);
 void func_80004244(Obj *, u16);
 void func_8003C4EC(s32);
 void clearCameraMode(u16);
@@ -161,7 +161,7 @@ void func_800421BC(s32 arg0) {
                     if (slotTable[selectedSlot].obj != NULL && slotTable[selectedSlot].obj->id != 0xFFFF && slotTable[selectedSlot].count > 0) {
                         objClearFlags(slotTable[selectedSlot].obj, 0x10);
                         objClearFlags(slotTable[selectedSlot].obj, 0x20);
-                        func_80002610(slotTable[selectedSlot].obj, 0x20);
+                        objClearFlagBits(slotTable[selectedSlot].obj, 0x20);
                         func_80004244(slotTable[selectedSlot].obj, slotTable[selectedSlot].obj->id);
                         liveSlotRingPos = 0;
                         D_800A9854 = getFrameCount();

@@ -81,7 +81,7 @@ s32 snapCameraToRail(void);
 void func_80013AD8(void);
 void updateFollowCam(void);
 void func_80015048(void);
-void func_80015834(void);
+void snapCameraToTarget(void);
 void updateObjCam(s16, f32, f32, f32);
 void func_800166C4(void);
 void updateCamera(u8, s16);
@@ -237,7 +237,7 @@ void func_800178D0(void) {
             clearCameraMode(0x80);
             func_8003C4EC(1);
         } else {
-            func_80015834();
+            snapCameraToTarget();
         }
         return;
     } else if (C.mode & 0x40) {

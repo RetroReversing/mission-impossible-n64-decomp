@@ -74,10 +74,10 @@
 <g><title>func_80002600: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002610: {&#x27;matched&#x27;: 1}</title>
+<g><title>objClearFlagBits: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002624: {&#x27;matched&#x27;: 1}</title>
+<g><title>objHasFlagBits: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80002634: {&#x27;matched&#x27;: 1}</title>
@@ -791,7 +791,7 @@
 <g><title>func_80015814: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80015834: {&#x27;matched&#x27;: 1}</title>
+<g><title>snapCameraToTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateObjCam: {&#x27;matched&#x27;: 1}</title>
@@ -1016,7 +1016,7 @@
 <g><title>func_80026180: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002626C: {&#x27;matched&#x27;: 1}</title>
+<g><title>faceActorToward: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateArcProjectile: {&#x27;matched&#x27;: 1}</title>
@@ -1325,7 +1325,7 @@
 <g><title>spawnObjEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800301C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>blastNearbyActors: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800303AC: {&#x27;matched&#x27;: 1}</title>
@@ -2270,7 +2270,7 @@
 <g><title>drawMenuDescription: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80052618: {&#x27;matched&#x27;: 1}</title>
+<g><title>showMenuBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800526AC: {&#x27;matched&#x27;: 1}</title>
@@ -3971,7 +3971,7 @@
 <g><title>func_8006EA04: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006EB64: {&#x27;matched&#x27;: 1}</title>
+<g><title>startRumble: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006EBC8: {&#x27;matched&#x27;: 1}</title>

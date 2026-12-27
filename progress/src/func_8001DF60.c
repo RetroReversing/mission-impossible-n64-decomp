@@ -4,7 +4,7 @@ typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } Wall;
 typedef struct { u8 pad0[0x18]; SV3 p[6]; u8 pad3C[0]; } Body;
 typedef struct { s32 unk0; Body *body; u8 pad8[0x10]; V3 pos; u8 pad24[0x38]; void *hit; u8 pad60[0x18]; u16 cell; } Actor;
 
-u8 func_80002624(void *, s32);
+u8 objHasFlagBits(void *, s32);
 void getActorBounds(Actor *, V3 *, f32 *, f32);
 u8 func_8001EE44(V3 *, Wall *, f32);
 u8 func_8001EFC0(V3 *, Wall *, V3 *);
@@ -76,7 +76,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
     pts[4].x = pts[2].x;
     pts[4].z = pts[1].z;
     n = collectNearbyAreas(pts, areas, arg1);
-    if (func_80002624(arg0, 2)) {
+    if (objHasFlagBits(arg0, 2)) {
         pos.x = body->p[0].x - arg0->pos.x;
         pos.z = body->p[0].z - arg0->pos.z;
         pos.y = func_800684CC(pos.x, 0.0f, pos.z);

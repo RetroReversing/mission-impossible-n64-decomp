@@ -45,14 +45,14 @@ extern u32 infBitCount;  /* bk */
     if (infInptr >= infInbuf + infInbufSize) FILL() } }
 #define DUMPBITS(n) { b >>= (n); k -= (n); }
 
-s32 func_80069274(u32 *, u32, u32, u16 *, u16 *, struct huft **, s32 *, u8);
-s32 func_80069954(struct huft *, struct huft *, s32, s32);
+s32 huftBuild(u32 *, u32, u32, u16 *, u16 *, struct huft **, s32 *, u8);
+s32 inflateCodes(struct huft *, struct huft *, s32, s32);
 void taskPoolFree(void *);     /* free */
 extern u32 D_8008E540[];        /* border */
-extern u16 D_8008E58C[];        /* cplens */
-extern u16 D_8008E5CC[];        /* cplext */
-extern u16 D_8008E60C[];        /* cpdist */
-extern u16 D_8008E648[];        /* cpdext */
+extern u16 inflateLengthBase[];        /* cplens */
+extern u16 inflateLengthExtra[];        /* cplext */
+extern u16 inflateDistBase[];        /* cpdist */
+extern u16 inflateDistExtra[];        /* cpdext */
 extern u32 D_8009E600[];        /* ll */
 
 static inline void huft_free(struct huft *t) {
@@ -103,7 +103,7 @@ s32 inflateDynamic(void) {
     for (; j < 19; j++)
         D_8009E600[D_8008E540[j]] = 0;
     bl = 7;
-    if ((i = func_80069274(D_8009E600, 19, 19, 0, 0, &tl, &bl, 0)) != 0) {
+    if ((i = huftBuild(D_8009E600, 19, 19, 0, 0, &tl, &bl, 0)) != 0) {
         if (i == 1)
             huft_free(tl);
         return i;
@@ -150,19 +150,19 @@ s32 inflateDynamic(void) {
     infBitBuf = b;
     infBitCount = k;
     bl = 9;
-    if ((i = func_80069274(D_8009E600, nl, 257, D_8008E58C, D_8008E5CC, &tl, &bl, 0)) != 0) {
+    if ((i = huftBuild(D_8009E600, nl, 257, inflateLengthBase, inflateLengthExtra, &tl, &bl, 0)) != 0) {
         if (i == 1)
             huft_free(tl);
         return i;
     }
     bd = 6;
-    if ((i = func_80069274(D_8009E600 + nl, nd, 0, D_8008E60C, D_8008E648, &td, &bd, 0)) != 0) {
+    if ((i = huftBuild(D_8009E600 + nl, nd, 0, inflateDistBase, inflateDistExtra, &td, &bd, 0)) != 0) {
         if (i == 1)
             huft_free(td);
         huft_free(tl);
         return i;
     }
-    if (func_80069954(tl, td, bl, bd))
+    if (inflateCodes(tl, td, bl, bd))
         return 1;
     huft_free(tl);
     huft_free(td);

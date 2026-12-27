@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK clearCameraMode(M2C_UNK);                     /* extern */
 s32 func_8006BEC4();                                /* extern */
-M2C_UNK func_8006EB64(M2C_UNK);                     /* extern */
+M2C_UNK startRumble(M2C_UNK);                     /* extern */
 extern s32 D_80086284;
 extern f32 camState;
 extern f32 D_800BAB10;
@@ -44,7 +44,7 @@ void func_80014E74(void) {
         camState = cameraState + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         D_800BAB10 = D_800BAB1C + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         D_800BAB14 = D_800BAB20 + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        func_8006EB64(0);
+        startRumble(0);
         temp_v0 = D_80086284 + 1;
         D_80086284 = temp_v0;
         if (temp_v0 == 0x29) {

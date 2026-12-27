@@ -65,12 +65,12 @@ extern Cam camMtxBuf;
 u16 func_8000E2EC(void);
 Obj **getActorList(void);
 s16 getActorCount(void);
-s32 func_80002624(Obj *, s32);
+s32 objHasFlagBits(Obj *, s32);
 void func_800040A0(Obj *, s32);
 Obj *getPlayer(void);
 void func_80010710(void);
 void updateCameraOcclusion(void);
-void func_80015834(void);
+void snapCameraToTarget(void);
 void updateCamera(u8, s16);
 void clearCameraMode(u16);
 f32 atan2Rad(f32, f32);
@@ -165,7 +165,7 @@ void func_800166C4(void) {
             i = 0;
             while (i < getActorCount()) {
                 obj = *list;
-                if (obj->b12 == 0 && obj->b13 != 0 && !(u8) func_80002624(obj, 2)) {
+                if (obj->b12 == 0 && obj->b13 != 0 && !(u8) objHasFlagBits(obj, 2)) {
                     func_800040A0(obj, 0xFF);
                 }
                 list++;
@@ -242,7 +242,7 @@ void func_800166C4(void) {
     } else {
         C.b86 = 0;
         if (C.mode & 0x80) {
-            func_80015834();
+            snapCameraToTarget();
             C.flags = R[3].flags;
         } else if (C.mode & 0x40) {
             func_800040A0(getPlayer(), 0xFF);

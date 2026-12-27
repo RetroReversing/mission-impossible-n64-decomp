@@ -1,44 +1,45 @@
-s32 func_80069274();
-s32 func_80069954();
-extern char D_8008E58C[];
-extern char D_8008E5CC[];
-extern char D_8008E60C[];
-extern char D_8008E648[];
-extern s32 D_8008E6A8;
-extern s32 D_8009E180[];
-extern s32 D_8009EB10;
-extern s32 D_8009EB14;
-extern s32 D_8009EB18;
+s32 huftBuild();
+s32 inflateCodes();
+extern char inflateLengthBase[];
+extern char inflateLengthExtra[];
+extern char inflateDistBase[];
+extern char inflateDistExtra[];
+extern s32 inflateLitTree;
+extern s32 inflateCodeLengths[];
+extern s32 inflateDistTree;
+extern s32 inflateLitBits;
+extern s32 inflateDistBits;
 
+/* Builds the fixed Huffman tables from RFC 1951 (once) and decodes a block with them. */
 s32 inflateFixed(void) {
     s32 i;
 
-    if (D_8008E6A8 == 0) {
+    if (inflateLitTree == 0) {
         for (i = 0; i < 144; i++) {
-            D_8009E180[i] = 8;
+            inflateCodeLengths[i] = 8;
         }
         for (; i < 256; i++) {
-            D_8009E180[i] = 9;
+            inflateCodeLengths[i] = 9;
         }
         for (; i < 280; i++) {
-            D_8009E180[i] = 7;
+            inflateCodeLengths[i] = 7;
         }
         for (; i < 288; i++) {
-            D_8009E180[i] = 8;
+            inflateCodeLengths[i] = 8;
         }
-        D_8009EB14 = 7;
-        if ((i = func_80069274(D_8009E180, 288, 257, D_8008E58C, D_8008E5CC, &D_8008E6A8, &D_8009EB14, 1)) != 0) {
-            D_8008E6A8 = 0;
+        inflateLitBits = 7;
+        if ((i = huftBuild(inflateCodeLengths, 288, 257, inflateLengthBase, inflateLengthExtra, &inflateLitTree, &inflateLitBits, 1)) != 0) {
+            inflateLitTree = 0;
             return i;
         }
         for (i = 0; i < 30; i++) {
-            D_8009E180[i] = 5;
+            inflateCodeLengths[i] = 5;
         }
-        D_8009EB18 = 5;
-        if ((i = func_80069274(D_8009E180, 30, 0, D_8008E60C, D_8008E648, &D_8009EB10, &D_8009EB18, 1)) > 1) {
-            D_8008E6A8 = 0;
+        inflateDistBits = 5;
+        if ((i = huftBuild(inflateCodeLengths, 30, 0, inflateDistBase, inflateDistExtra, &inflateDistTree, &inflateDistBits, 1)) > 1) {
+            inflateLitTree = 0;
             return i;
         }
     }
-    return func_80069954(D_8008E6A8, D_8009EB10, D_8009EB14, D_8009EB18) != 0;
+    return inflateCodes(inflateLitTree, inflateDistTree, inflateLitBits, inflateDistBits) != 0;
 }

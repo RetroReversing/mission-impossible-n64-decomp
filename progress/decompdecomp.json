@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337548.465507,
- "revision": 2087,
+ "saved_at": 1798337680.5014038,
+ "revision": 2093,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -424,17 +424,15 @@
    "readable": false,
    "build": "src/main/func_80002600.c"
   },
-  "func_80002610": {
+  "objClearFlagBits": {
    "vram": 2147493392,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80002610.c"
+   "readable": false
   },
-  "func_80002624": {
+  "objHasFlagBits": {
    "vram": 2147493412,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80002624.c"
+   "readable": false
   },
   "func_80002634": {
    "vram": 2147493428,
@@ -488,26 +486,22 @@
   "getActorList": {
    "vram": 2147497504,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/getActorList.c"
+   "readable": false
   },
   "getActorCount": {
    "vram": 2147497516,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/getActorCount.c"
+   "readable": false
   },
   "func_80003638": {
    "vram": 2147497528,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80003638.c"
+   "readable": false
   },
   "func_800036B4": {
    "vram": 2147497652,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800036B4.c"
+   "readable": false
   },
   "func_8000375C": {
    "vram": 2147497820,
@@ -1589,8 +1583,7 @@
   "func_8001066C": {
    "vram": 2147550828,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8001066C.c"
+   "readable": false
   },
   "func_80010710": {
    "vram": 2147550992,
@@ -1772,10 +1765,10 @@
    "readable": false,
    "build": "src/main/func_80015814.c"
   },
-  "func_80015834": {
+  "snapCameraToTarget": {
    "vram": 2147571764,
    "matched_by": "manual-d394532b2c1a4463",
-   "readable": false
+   "readable": true
   },
   "updateObjCam": {
    "vram": 2147572252,
@@ -2005,8 +1998,7 @@
   "func_8001F91C": {
    "vram": 2147612956,
    "matched_by": "manual-2f6059715cf24463",
-   "readable": false,
-   "build": "src/main/func_8001F91C.c"
+   "readable": false
   },
   "func_8001FAEC": {
    "vram": 2147613420,
@@ -2022,8 +2014,7 @@
   "func_800200B0": {
    "vram": 2147614896,
    "matched_by": "manual-04af2a889926413f",
-   "readable": false,
-   "build": "src/main/func_800200B0.c"
+   "readable": false
   },
   "func_80020768": {
    "vram": 2147616616,
@@ -2094,8 +2085,7 @@
   "func_80021504": {
    "vram": 2147620100,
    "matched_by": "manual-b227fba303c243a9",
-   "readable": false,
-   "build": "src/main/func_80021504.c"
+   "readable": false
   },
   "func_80021B54": {
    "vram": 2147621716,
@@ -2117,8 +2107,7 @@
   "sweepHitBodyCylinder": {
    "vram": 2147627204,
    "matched_by": "manual-1b258ec10de94faa",
-   "readable": true,
-   "build": "src/collision/sweepHitBodyCylinder.c"
+   "readable": true
   },
   "func_80023670": {
    "vram": 2147628656,
@@ -2205,11 +2194,10 @@
    "readable": false,
    "build": "src/main/func_80026180.c"
   },
-  "func_8002626C": {
+  "faceActorToward": {
    "vram": 2147639916,
    "matched_by": "manual-c0228fd937ad46d7",
-   "readable": false,
-   "build": "src/main/func_8002626C.c"
+   "readable": false
   },
   "updateArcProjectile": {
    "vram": 2147640208,
@@ -2786,11 +2774,10 @@
    "matched_by": "manual-15f58c610b4b470e",
    "readable": false
   },
-  "func_800301C0": {
+  "blastNearbyActors": {
    "vram": 2147680704,
    "matched_by": "manual-7d43db1df5544c69",
-   "readable": false,
-   "build": "src/main/func_800301C0.c"
+   "readable": true
   },
   "func_800303AC": {
    "vram": 2147681196,
@@ -4951,8 +4938,7 @@
   "func_8005509C": {
    "vram": 2147831964,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005509C.c"
+   "readable": false
   },
   "func_800551A4": {
    "vram": 2147832228,
@@ -5432,8 +5418,7 @@
   "func_80058A10": {
    "vram": 2147846672,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80058A10.c"
+   "readable": false
   },
   "func_80058A88": {
    "vram": 2147846792,
@@ -6087,8 +6072,7 @@
   "func_8005D830": {
    "vram": 2147866672,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005D830.c"
+   "readable": false
   },
   "func_8005D8A4": {
    "vram": 2147866788,
@@ -7444,11 +7428,10 @@
    "readable": false,
    "build": "src/main/func_80069250.c"
   },
-  "func_80069274": {
+  "huftBuild": {
    "vram": 2147914356,
    "matched_by": "manual-0912395f86274d93",
-   "readable": false,
-   "build": "src/main/func_80069274.c"
+   "readable": false
   },
   "huft_free": {
    "vram": 2147916056,
@@ -7456,11 +7439,10 @@
    "readable": false,
    "build": "src/main/huft_free.c"
   },
-  "func_80069954": {
+  "inflateCodes": {
    "vram": 2147916116,
    "matched_by": "manual-6ec72f8f5c0e44d9",
-   "readable": false,
-   "build": "src/main/func_80069954.c"
+   "readable": false
   },
   "inflateStored": {
    "vram": 2147918104,
@@ -7471,7 +7453,7 @@
   "inflateFixed": {
    "vram": 2147919036,
    "matched_by": "manual-7d43db1df5544c69",
-   "readable": false
+   "readable": true
   },
   "inflateDynamic": {
    "vram": 2147919528,
@@ -7812,7 +7794,7 @@
    "readable": false,
    "build": "src/main/func_8006EA04.c"
   },
-  "func_8006EB64": {
+  "startRumble": {
    "vram": 2147937124,
    "matched_by": "claude-haiku-78",
    "readable": false
@@ -9756,13 +9738,13 @@
    "status": "open"
   },
   {
-   "name": "func_80002610",
+   "name": "objClearFlagBits",
    "vram": 2147493392,
    "size": 20,
    "status": "open"
   },
   {
-   "name": "func_80002624",
+   "name": "objHasFlagBits",
    "vram": 2147493412,
    "size": 16,
    "status": "open"
@@ -11190,7 +11172,7 @@
    "status": "open"
   },
   {
-   "name": "func_80015834",
+   "name": "snapCameraToTarget",
    "vram": 2147571764,
    "size": 488,
    "status": "open"
@@ -11640,7 +11622,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002626C",
+   "name": "faceActorToward",
    "vram": 2147639916,
    "size": 292,
    "status": "open"
@@ -12258,7 +12240,7 @@
    "status": "open"
   },
   {
-   "name": "func_800301C0",
+   "name": "blastNearbyActors",
    "vram": 2147680704,
    "size": 492,
    "status": "open"
@@ -17154,7 +17136,7 @@
    "status": "open"
   },
   {
-   "name": "func_80069274",
+   "name": "huftBuild",
    "vram": 2147914356,
    "size": 1700,
    "status": "open"
@@ -17166,7 +17148,7 @@
    "status": "open"
   },
   {
-   "name": "func_80069954",
+   "name": "inflateCodes",
    "vram": 2147916116,
    "size": 1988,
    "status": "open"
@@ -17550,7 +17532,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006EB64",
+   "name": "startRumble",
    "vram": 2147937124,
    "size": 100,
    "status": "open"
@@ -19874,6 +19856,18 @@
    "kind": "func"
   },
   {
+   "name": "objClearFlagBits",
+   "address": 2147493392,
+   "size": 20,
+   "kind": "func"
+  },
+  {
+   "name": "objHasFlagBits",
+   "address": 2147493412,
+   "size": 16,
+   "kind": "func"
+  },
+  {
    "name": "updateObjVisibility",
    "address": 2147495960,
    "size": 952,
@@ -20312,6 +20306,12 @@
    "kind": "func"
   },
   {
+   "name": "snapCameraToTarget",
+   "address": 2147571764,
+   "size": 488,
+   "kind": "func"
+  },
+  {
    "name": "updateObjCam",
    "address": 2147572252,
    "size": 3240,
@@ -20444,6 +20444,12 @@
    "kind": "func"
   },
   {
+   "name": "faceActorToward",
+   "address": 2147639916,
+   "size": 292,
+   "kind": "func"
+  },
+  {
    "name": "updateArcProjectile",
    "address": 2147640208,
    "size": 1252,
@@ -20555,6 +20561,12 @@
    "name": "spawnObjEffect",
    "address": 2147673336,
    "size": 7368,
+   "kind": "func"
+  },
+  {
+   "name": "blastNearbyActors",
+   "address": 2147680704,
+   "size": 492,
    "kind": "func"
   },
   {
@@ -21032,6 +21044,12 @@
    "kind": "func"
   },
   {
+   "name": "showMenuBlips",
+   "address": 2147821080,
+   "size": 148,
+   "kind": "func"
+  },
+  {
    "name": "drawTitleText",
    "address": 2147821352,
    "size": 172,
@@ -21485,6 +21503,12 @@
    "name": "drawText",
    "address": 2147933060,
    "size": 2008,
+   "kind": "func"
+  },
+  {
+   "name": "startRumble",
+   "address": 2147937124,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -23000,6 +23024,12 @@
    "kind": "data"
   },
   {
+   "name": "actorList",
+   "address": 2148032916,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "menuObjA",
    "address": 2148032920,
    "size": 4,
@@ -23378,6 +23408,36 @@
    "kind": "data"
   },
   {
+   "name": "inflateLengthBase",
+   "address": 2148066700,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "inflateLengthExtra",
+   "address": 2148066764,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "inflateDistBase",
+   "address": 2148066828,
+   "size": 60,
+   "kind": "data"
+  },
+  {
+   "name": "inflateDistExtra",
+   "address": 2148066888,
+   "size": 60,
+   "kind": "data"
+  },
+  {
+   "name": "inflateLitTree",
+   "address": 2148066984,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gfxWidth",
    "address": 2148067026,
    "size": 2,
@@ -23574,6 +23634,12 @@
    "address": 2148087704,
    "size": 8,
    "kind": "data"
+  },
+  {
+   "name": "actorCount",
+   "address": 2148087876,
+   "size": 12,
+   "kind": "bss"
   },
   {
    "name": "tiltAngle",
@@ -23978,6 +24044,12 @@
    "kind": "bss"
   },
   {
+   "name": "inflateCodeLengths",
+   "address": 2148131200,
+   "size": 572,
+   "kind": "bss"
+  },
+  {
    "name": "infInptr",
    "address": 2148133616,
    "size": 4,
@@ -24023,6 +24095,24 @@
    "name": "infBitCount",
    "address": 2148133644,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "inflateDistTree",
+   "address": 2148133648,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "inflateLitBits",
+   "address": 2148133652,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "inflateDistBits",
+   "address": 2148133656,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -25867,22 +25957,22 @@
   },
   {
    "address": 2148066700,
-   "type": "u16[]",
+   "type": "char[]",
    "source": "match"
   },
   {
    "address": 2148066764,
-   "type": "u16[]",
+   "type": "char[]",
    "source": "match"
   },
   {
    "address": 2148066828,
-   "type": "u16[]",
+   "type": "char[]",
    "source": "match"
   },
   {
    "address": 2148066888,
-   "type": "u16[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -29217,7 +29307,7 @@
   },
   {
    "address": 2148248416,
-   "type": "u8[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -29337,7 +29427,7 @@
   },
   {
    "address": 2148248488,
-   "type": "s32",
+   "type": "f32",
    "source": "match"
   },
   {
@@ -29703,6 +29793,7 @@
   "atan2Rad": "ai",
   "audioInit": "audio",
   "audioSystemInit": "audio",
+  "blastNearbyActors": "ai",
   "boxInViewCone": "collision",
   "buildCameraMatrices": "gfx",
   "buildModelDl": "gfx",
@@ -29761,6 +29852,7 @@
   "guLookAtF": "camera",
   "guLookAtHiliteF": "gfx",
   "inflateBlock": "disk",
+  "inflateFixed": "disk",
   "inflateStored": "disk",
   "initControllerPaks": "disk",
   "initEntityPath": "ai",
@@ -29824,6 +29916,7 @@
   "smoothPathRoute": "ai",
   "snapAimToActor": "collision",
   "snapCameraToRail": "camera",
+  "snapCameraToTarget": "camera",
   "spawnParticle": "gfx",
   "sqrt": "ai",
   "startActorPairCam": "camera",

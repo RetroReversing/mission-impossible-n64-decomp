@@ -10,7 +10,7 @@ void objSetFlags(void *, s32);
 void objClearFlags(void *, s32);
 u8 objHasFlags(void *, s32);
 void func_80002600(void *, s32);
-u8 func_80002624(void *, s32);
+u8 objHasFlagBits(void *, s32);
 u8 func_80003B2C(void *);
 void setObjHeading(void *, f32);
 void func_80004244(void *, u16);
@@ -243,7 +243,7 @@ void func_800007BC(Actor *a) {
                 }
             }
         }
-        if (func_80002624(a, 2)) {
+        if (objHasFlagBits(a, 2)) {
             func_8001DF60(a, &v);
         }
         if (objHasFlags(a, 0x800)) {

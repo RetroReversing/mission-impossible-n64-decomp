@@ -11,7 +11,7 @@ void func_8002CC74(Obj *, s16, s16);
 void func_8002CDF8(Obj *, s16, s16);
 void func_8002CF7C(Obj *, s16, s16);
 void func_8002D100(Pt3s *, s16, s32);
-void func_800301C0(Obj *, s16);
+void blastNearbyActors(Obj *, s16);
 void spawnParticle(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
 s32 areaHeightAt(s16, s16);
 void func_80054214(void);
@@ -123,7 +123,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         for (i = 0; i < 6; i++) {
             spawnParticle(0x23, 0x23, &pos, &col, 200, arg2 / 2, TV(i * 30, i * 25), TV(600, 500), 5);
         }
-        func_800301C0(arg0, arg3);
+        blastNearbyActors(arg0, arg3);
         return;
     }
     col.r = col.g = col.b = 200;
@@ -271,6 +271,6 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         }
     }
     if (arg3 != 0) {
-        func_800301C0(arg0, arg3);
+        blastNearbyActors(arg0, arg3);
     }
 }

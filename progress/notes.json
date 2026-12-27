@@ -3534,7 +3534,7 @@
   "score_after": 3230
  },
  {
-  "function": "func_8002626C",
+  "function": "faceActorToward",
   "text": "Stalled at 320 (saved best 100, permuter 237cf92a72061bbd57de). Target has `mov.s $f8,$f0` right after jal func_80067D04, and D_80091670 loaded into $f0 where candidates use $f2. Tried with no change: stores in target order; t used for both m44 and d; separate f32 t2 = t for the m44 store. Each gives 320 with the mov still missing, so the copy is not produced by a local copy. Likely a different variable/expression shape for the return value (e.g. the call result feeding the d chain via a temp of a different type). Next step: try computing d from a separate f32 copy of the call result, or writing the m44 store from `(f32)` cast of t.\nseparate f32 t2 copy of call result for m44 store\nno effect; score 320, mov.s still missing",
   "by": "claude-haiku-79",
   "created_at": 1797205956.098397,
@@ -3919,7 +3919,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:803179973e2bc980d856a04b6c88aecee4c36effa85d2888487a9b04fb4f8f6f"
  },
  {
-  "function": "func_80015834",
+  "function": "snapCameraToTarget",
   "text": "Unmatched; best 1335 (89%) at revision 4a4952e56dcc75817ad2: m2c-style M2C_FIELD writes through D_800BAB60 (char[]), D_800BACC8 fields reread per use. A cached Cc* pointer added an s1 spill/0x20 frame (6885-7498). Moving the t4/t8/tc loads earlier regressed (1785). Moving D_800BAB10 += after the BACDC store: no change. Remaining diff is the tail after the second func_80067500 call: target emits add.s for D_800BAB10 += 0x1C after loading BACD4/BACD8/BACDC, and loads -0x4c before the 0x20 field. Next step: try computing the D_800BAB10 update and the -0x4c += 0x20 update as separate temporaries, or a different struct field type for D_800BACC8.",
   "by": "claude-haiku-79",
   "created_at": 1797207936.740271,
@@ -3937,7 +3937,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:23d38ce1b2ec99f8d61b1660696882be8656c82155b6962d2be42f236b83ba17"
  },
  {
-  "function": "func_800301C0",
+  "function": "blastNearbyActors",
   "text": "Best 1215 (90.1%), revision 48ae8241c437291e7569. Got the frame right (sp10 at 0x10..0x18), hoisted 0x80000000 into `hibit` set after the func_80003620() call (target loads s4 in that call's delay slot), and wrote the big-value branch as `temp < 2^31 ? trunc(temp) : trunc(temp - 2^31) | hibit`. Remaining: target branch is `c.le.s 2^31, x` with `bc1tl` and the sub.s in its delay slot; ours emits c.lt.s + bc1fl. Also `if (var & 0xFFFF)` ends up as andi in ours but as move/sh in the target. Tried: other branch orientation (1275), hibit at function top (1395), local-variant repairs (no gain).",
   "by": "claude-haiku-78",
   "created_at": 1797208079.3057961,
@@ -5366,7 +5366,7 @@
   "score_after": 4340
  },
  {
-  "function": "func_80069274",
+  "function": "huftBuild",
   "text": "Target is a zlib-style Huffman table builder (425 insns, 0x1d0 frame). The saved best (m2c, score 20057) is a tangled literal translation with duplicated returns and goto labels. My structured stub (revision 952d0b385e459f73b49f, score 38066) only covers the count/length-check prologue and emits 92 of 425 instructions, so it is worse and should not be used as the start. Next step: write the full table-build body (count, min/max length, build loop with the 0x100 literal threshold, table fill, and the final *arg6 store) as one structured function, then compile before tuning registers. The frame size needs to reach 0x1d0.",
   "by": "claude-haiku-78",
   "created_at": 1797225975.451831,
@@ -5480,7 +5480,7 @@
   "score_after": 32045
  },
  {
-  "function": "func_80069954",
+  "function": "inflateCodes",
   "text": "Cannot get closer with local edits in this lease. The draft is 26.0% (36736). The frame is 0x78 with ra and fp saved, versus 0x60 in the draft. The decoder keeps bit-reader state in globals, but the target keeps it in registers across a struct-like base, and the goto-heavy loop bodies do not line up. A match needs a struct model of the bit reader and loops rewritten as while/do-while. That is a rewrite, not a repair, so I am releasing it with that plan in the handoff.\nmachine draft with scalar globals and goto loops\nscore 36736 (26.0%); frame 0x60 vs 0x78, fp/ra saves missing",
   "by": "claude-haiku-78",
   "created_at": 1797227011.0164502,
@@ -6789,7 +6789,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:463c9c25e52accb67bd9a9d885acbcd00a3cbe96cb1fa87c1b3a4ea5ae7ba3dc"
  },
  {
-  "function": "func_80015834",
+  "function": "snapCameraToTarget",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8205 under its own settings (the saved C: 450); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703422.1348622,

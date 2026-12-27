@@ -17,7 +17,7 @@ void playSoundAt(s32, void *, s32);
 Shot *spawnShot(void *, s32);
 void func_80043454(void);
 s32 func_8006BEC4(void);
-void func_8006EB64(s32);
+void startRumble(s32);
 extern s32 osTvType;
 extern u8 D_80089373;
 extern void *shooterObj;
@@ -108,7 +108,7 @@ void fireWeapon(u16 weapon) {
         }
         playSoundAt(sound, origin, 0);
         if (shake) {
-            func_8006EB64(0);
+            startRumble(0);
             screenShakeOn = 1;
         } else {
             screenShakeOn = 0;

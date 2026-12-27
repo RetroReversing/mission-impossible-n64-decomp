@@ -2,8 +2,8 @@ typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 pad0[2]; s16 x0, y0, z0, x1, y1, z1; } Box;
 typedef struct { s32 unk0; Box *box; u8 pad8[0xA]; u8 type; u8 active; u8 pad14[4]; V3 pos; u8 pad24[0x30]; u32 dist; u8 pad58[4]; void *hit; u8 pad60[8]; u16 sound; } Actor;
 void func_80002600(void *, s32);
-void func_80002610(void *, s32);
-s32 func_80002624(void *, s32);
+void objClearFlagBits(void *, s32);
+s32 objHasFlagBits(void *, s32);
 Actor **getActorList(void);
 s16 getActorCount(void);
 s32 func_80003B2C(void *);
@@ -50,18 +50,18 @@ void updateActorProximity(Actor *arg0, V3 *arg1) {
                     arg0->hit = obj;
                 }
             }
-            if (obj->type == 0 && obj->active && !(u8) func_80002624(obj, 0x200)) {
+            if (obj->type == 0 && obj->active && !(u8) objHasFlagBits(obj, 0x200)) {
                 if ((u8) func_80003B2C(obj) && obj->dist < 40000.0f) {
                     func_800200B0(arg0, obj, arg1);
                 }
-                if (!(u8) func_80002624(obj, 2)) {
+                if (!(u8) objHasFlagBits(obj, 2)) {
                     if ((D_800BA8FA && obj->dist < D_800A9844) || (D_800A7A50 && obj->dist < 900) ||
-                        ((u8) func_80002624((void *) getPlayer(), 1) && obj->dist < D_800A9200)) {
+                        ((u8) objHasFlagBits((void *) getPlayer(), 1) && obj->dist < D_800A9200)) {
                         func_80002600(obj, 0x40);
                     }
                 }
             }
-            if (obj->type == 2 && !(u8) func_80002624(obj, 0x80) && !(u8) func_80002624(obj, 0x200) && obj->dist < 3600.0f) {
+            if (obj->type == 2 && !(u8) objHasFlagBits(obj, 0x80) && !(u8) objHasFlagBits(obj, 0x200) && obj->dist < 3600.0f) {
                 dy = arg0->pos.y - obj->pos.y;
                 if (dy < 0.0f ? -dy < 150.0f : dy < 150.0f) {
                     func_80002600(obj, 0x80);
@@ -70,7 +70,7 @@ void updateActorProximity(Actor *arg0, V3 *arg1) {
                     func_80055C90(obj);
                     func_80002600(obj, 0x20);
                     if (obj->sound != 0xFFFF) {
-                        func_80002610(obj, 0x20);
+                        objClearFlagBits(obj, 0x20);
                         func_80004244(obj, obj->sound);
                     }
                 }

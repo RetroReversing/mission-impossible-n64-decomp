@@ -41,8 +41,8 @@ typedef struct { char pad0[4]; u16 id; } Item;
 typedef struct { f32 x; f32 y; f32 z; } Vec;
 
 u8 objHasFlags(void *, s32);
-void func_80002610(void *, s32);
-u8 func_80002624(void *, s32);
+void objClearFlagBits(void *, s32);
+u8 objHasFlagBits(void *, s32);
 u16 playSoundAt(u16, void *, u16);
 void func_8000D2B0(void *, u16);
 u16 getButtonsPressed(void);
@@ -78,7 +78,7 @@ f32 angleDiffDeg(f32, f32);
 s32 func_8006BEC4(void);
 u32 getFrameCount(void);
 void func_8006E5CC(s8 *, s8 *);
-void func_8006EB64(s8);
+void startRumble(s8);
 
 extern s32 osTvType;
 extern f32 D_80089360[];
@@ -431,11 +431,11 @@ void func_8003EC10(s16 arg0) {
         if (D_80093D98 == 0.0f) {
             playerFlags &= ~0x20;
         } else {
-            func_8006EB64(0);
+            startRumble(0);
         }
     }
-    if (func_80002624(shooterObj, 0x40)) {
-        func_80002610(shooterObj, 0x40);
+    if (objHasFlagBits(shooterObj, 0x40)) {
+        objClearFlagBits(shooterObj, 0x40);
         if (!test(0x80000)) {
             switch ((u16) func_8006BEC4() % 5) {
             case 0:
@@ -460,7 +460,7 @@ void func_8003EC10(s16 arg0) {
         } else {
             playSoundAt(0x4E, shooterObj, 0);
         }
-        func_8006EB64(0);
+        startRumble(0);
         if (!test(0x80000)) {
             if (!test(0x20)) {
                 if (func_8006BEC4() & 1) {
@@ -485,13 +485,13 @@ void func_8003EC10(s16 arg0) {
             playerFlags &= ~8;
             id = (id0 == 0xAE || id0 == 0xAF) ? 0xB1 : 0xE0;
             func_800536B0(D_80093D5C, id, 0);
-            func_8006EB64(0);
+            startRumble(0);
             playSoundAt(0x2D, shooterObj, 0);
             return;
         }
         if (id0 == 0xE0 || id0 == 0xB1) {
             if (func_80053C0C(D_80093D5C, id0) < 10) {
-                func_8006EB64(0);
+                startRumble(0);
             }
             if (D_80093D5C->t[0].f6 != 0) {
                 playerFlags &= ~0x40000;
@@ -547,7 +547,7 @@ void func_8003EC10(s16 arg0) {
         }
         n = func_80053C0C(D_80093D5C, id0);
         if (n >= 0x28 && n <= 0x32) {
-            func_8006EB64(0);
+            startRumble(0);
         }
         if (D_80093D5C->t[0].f6 == 0) {
             return;
@@ -656,7 +656,7 @@ void func_8003EC10(s16 arg0) {
             }
         }
     } else if (screenShakeOn != 0) {
-        func_8006EB64(0);
+        startRumble(0);
         screenShakeOn--;
     }
     if (test(0x80000)) {

@@ -4,7 +4,7 @@ s32 getPlayer();
 f32 wrapAngleDeg(f32);
 s32 func_80010710();
 s32 updateFollowCam();
-s32 func_80015834();
+s32 snapCameraToTarget();
 s32 updateObjCam();
 f32 atan2Rad(f32, f32);
 s32 guLookAtF(void *, s32, s32, s32, f32, f32, f32, s32, f32, s32);
@@ -49,7 +49,7 @@ extern s32 camFollowObj;
     } else {
 block_7:
         if ((camMode & 0x80) && ((u16) camMode < 0x100U)) {
-            func_80015834();
+            snapCameraToTarget();
             moved = 1;
         } else if ((camMode & 0x20) && ((u16) camMode < 0x40U)) {
             if (!(camMode & 8) || (camFollowObj == getPlayer())) {
