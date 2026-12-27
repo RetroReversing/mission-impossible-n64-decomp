@@ -145,7 +145,7 @@ static inline void move_eye(s16 n, f32 x, f32 y, f32 z) {
     }
 }
 
-void func_800166C4(void) {
+void applyCameraMode(void) {
     s16 i;
     Obj **list;
     Obj *obj;

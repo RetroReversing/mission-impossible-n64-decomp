@@ -22,7 +22,7 @@ void func_800040A0(Act *, s32);
 void func_8001066C(void);
 void func_80012520(s32, s16, f32 *, f32 *, f32 *);
 void resetCameraView(void);
-void func_800166C4(void);
+void applyCameraMode(void);
 void func_8003A670(s32);
 void func_8003A688(void);
 f32 atan2Rad(f32, f32);
@@ -92,6 +92,6 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
                 resetCameraView();
             }
         }
-        }func_800166C4();
+        }applyCameraMode();
     }
 }

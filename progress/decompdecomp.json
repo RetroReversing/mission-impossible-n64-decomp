@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798338381.6654809,
- "revision": 2124,
+ "saved_at": 1798338463.588369,
+ "revision": 2127,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1513,8 +1513,7 @@
   "func_8000EF90": {
    "vram": 2147544976,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8000EF90.c"
+   "readable": false
   },
   "func_8000F090": {
    "vram": 2147545232,
@@ -1552,10 +1551,10 @@
    "matched_by": "manual-61e8314da5584e9b",
    "readable": true
   },
-  "func_8000FD40": {
+  "setCameraSnapTarget": {
    "vram": 2147548480,
    "matched_by": "manual-61e8314da5584e9b",
-   "readable": false
+   "readable": true
   },
   "addCamAngleLimit": {
    "vram": 2147548912,
@@ -1773,7 +1772,7 @@
    "matched_by": "manual-65025d6a7343437d",
    "readable": false
   },
-  "func_800166C4": {
+  "applyCameraMode": {
    "vram": 2147575492,
    "matched_by": "manual-65025d6a7343437d",
    "readable": false
@@ -2843,8 +2842,7 @@
   "floorHeightAt": {
    "vram": 2147694692,
    "matched_by": "manual-a24fe910c30340d4",
-   "readable": false,
-   "build": "src/main/floorHeightAt.c"
+   "readable": true
   },
   "areaHeightAt": {
    "vram": 2147695124,
@@ -9020,8 +9018,7 @@
   "alLoadParam": {
    "vram": 2147989792,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alLoadParam.c"
+   "readable": true
   },
   "_decodeChunk": {
    "vram": 2147990220,
@@ -10874,7 +10871,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000FD40",
+   "name": "setCameraSnapTarget",
    "vram": 2147548480,
    "size": 432,
    "status": "open"
@@ -11126,7 +11123,7 @@
    "status": "open"
   },
   {
-   "name": "func_800166C4",
+   "name": "applyCameraMode",
    "vram": 2147575492,
    "size": 4620,
    "status": "open"
@@ -20176,6 +20173,12 @@
    "kind": "func"
   },
   {
+   "name": "setCameraSnapTarget",
+   "address": 2147548480,
+   "size": 432,
+   "kind": "func"
+  },
+  {
    "name": "addCamAngleLimit",
    "address": 2147548912,
    "size": 648,
@@ -20287,6 +20290,12 @@
    "name": "updateObjCam",
    "address": 2147572252,
    "size": 3240,
+   "kind": "func"
+  },
+  {
+   "name": "applyCameraMode",
+   "address": 2147575492,
+   "size": 4620,
    "kind": "func"
   },
   {
@@ -25033,6 +25042,66 @@
    "name": "camPathArmed",
    "address": 2148248770,
    "size": 6,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetObj",
+   "address": 2148248776,
+   "size": 12,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetX",
+   "address": 2148248788,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetY",
+   "address": 2148248792,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetZ",
+   "address": 2148248796,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetLo",
+   "address": 2148248800,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetType",
+   "address": 2148248804,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetHi",
+   "address": 2148248808,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetFlags",
+   "address": 2148248812,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetValid",
+   "address": 2148248814,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetExtra",
+   "address": 2148248816,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -30063,6 +30132,7 @@
   "alEnvmixerPull": "audio",
   "alFxParamHdl": "audio",
   "alFxPull": "audio",
+  "alLoadParam": "audio",
   "alRaw16Pull": "audio",
   "alResamplePull": "audio",
   "alSynNew": "audio",
@@ -30122,6 +30192,7 @@
   "drawTimerHud": "menu",
   "drawTwoChoiceMenu": "menu",
   "eepromWriteBlocks": "save",
+  "emitBoxVertices": "collision",
   "emitCameraMatrices": "camera",
   "engineTaskOp": "ai",
   "envStepRamp": "audio",
@@ -30129,6 +30200,7 @@
   "findPathAStar": "ai",
   "findSweepHit": "collision",
   "fireWeapon": "collision",
+  "floorHeightAt": "collision",
   "getActorBounds": "collision",
   "getAnimRootMotion": "ai",
   "getFlaggedPathNeighbor": "ai",
@@ -30205,6 +30277,7 @@
   "setCamFollowGoal": "camera",
   "setCameraPathActive": "camera",
   "setCameraRail": "camera",
+  "setCameraSnapTarget": "camera",
   "setCameraTargets": "camera",
   "setCameraTrack": "camera",
   "setEntryBounds": "collision",

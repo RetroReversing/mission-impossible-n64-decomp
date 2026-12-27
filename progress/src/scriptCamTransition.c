@@ -3,7 +3,7 @@ s32 findInteractor(s32, s32);
 s32 getActor(void *);
 int getInteractorList(char *);
 s32 getFrameCount(void);
-s32 func_8000FD40(s16, s32, s16, s16, s16, s16, s16, s16, s32);
+s32 setCameraSnapTarget(s16, s32, s16, s16, s16, s16, s16, s16, s32);
 extern s32 osTvType;
 
 /* Script command: starts a camera move to the named interactor. Args come off the script stack:
@@ -23,5 +23,5 @@ void scriptCamTransition(void *script, void *stack) {
     } else {
         endFrame = -1;
     }
-    func_8000FD40(scriptStackTop(stack, 2), target, scriptStackTop(stack, 4), scriptStackTop(stack, 5), scriptStackTop(stack, 6), scriptStackTop(stack, 7), scriptStackTop(stack, 8), scriptStackTop(stack, 9), endFrame);
+    setCameraSnapTarget(scriptStackTop(stack, 2), target, scriptStackTop(stack, 4), scriptStackTop(stack, 5), scriptStackTop(stack, 6), scriptStackTop(stack, 7), scriptStackTop(stack, 8), scriptStackTop(stack, 9), endFrame);
 }

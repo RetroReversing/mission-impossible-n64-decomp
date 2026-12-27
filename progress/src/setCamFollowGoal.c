@@ -1,4 +1,4 @@
-void func_800166C4(void);
+void applyCameraMode(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
 extern u16 camMode;
 extern u8 camUseOverride;
@@ -34,5 +34,5 @@ void setCamFollowGoal(void *target, s16 goalX, s16 goalY, s16 goalZ, s16 flags) 
     if (!((camMode & 0x20) && camMode < 0x40 && camFollowObj == getPlayer())) {
         D_800BAB60 = 55.0f;
     }
-    func_800166C4();
+    applyCameraMode();
 }

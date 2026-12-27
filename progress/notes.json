@@ -3803,7 +3803,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0f3576fbf30544e56ca19d0383043e9e82f1e60260facd3b2fbc16081841bd5e"
  },
  {
-  "function": "func_8000FD40",
+  "function": "setCameraSnapTarget",
   "text": "Best 1290 (88.0%). Structure matches: the block that copies D_800BABA4/A8/AC into D_800BAB24/28/2C is guarded by a flag test (flag<4 path skipped) written with goto skip; the 0x20..0x21 range test and flag&8 / <0x10 / D_800BAD1A test are right; the stores are in the target's order. Remaining diff: register allocation of the stack args (target loads arg4..arg8 from the frame before the flag test; ours loads them later) and the flag local ends up in a different register. Tried: plain-if form (1780), goto form (1290), u16 local flag (same 1290). Next step: read the stack args into s32 locals at the top in the target order (arg8 first, then arg4..arg7), so the loads are hoisted.\n(The best attempt is now C that does what the game does, score 1290: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797207472.420605,
@@ -5798,7 +5798,7 @@
   "score_after": 105217
  },
  {
-  "function": "func_800166C4",
+  "function": "applyCameraMode",
   "text": "Moving on: this 1155-instruction function cannot get closer with local edits. The machine draft's stack frame (0x58, extra s3 spill) differs from the target (0x48), and the frame needs its locals restructured by hand, which is a multi-session job. Best revision ef881dd1388f81b6c799 at 35903. Local repairs gave no further gain: hoist scored 42723 (worse), declaration_order equal at 36428. Next step: restructure locals to match the 0x48 frame, starting from the top of the function.",
   "by": "claude-haiku-79",
   "created_at": 1797229000.8340359,

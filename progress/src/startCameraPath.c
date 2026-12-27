@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0x14]; s16 *path; } Ent;
 typedef struct { s16 *a[2]; s16 h8[2]; s16 hC[2]; s16 h10[2]; V v14; V v20; s8 b2C; s8 b2D; } Cam;
-void func_800166C4(void); void func_8003A688(void); void setCameraPathActive(s16); void *taskAlloc(s32);
+void applyCameraMode(void); void func_8003A688(void); void setCameraPathActive(s16); void *taskAlloc(s32);
 void func_80012224(s16); void func_80012520(s16, s16, f32 *, f32 *, f32 *);
 extern Cam *camTrackState; typedef struct { s16 **p; } PP; extern PP camPathTable;
 extern u16 camFlags, camMode; extern s8 D_800BAB85;
@@ -19,7 +19,7 @@ extern u8 D_800BAB60[];
     camFlags |= 3;
     D_800BAB85 = 0;
     F60 = 55.0f;
-    func_800166C4();
+    applyCameraMode();
     setCameraPathActive(1);
     if (camTrackState == NULL) {
         camTrackState = taskAlloc(0x30);
@@ -41,5 +41,5 @@ extern u8 D_800BAB60[];
     cameraState.x = B.x + camTrackState->v20.x;
     cameraState.y = B.y + camTrackState->v20.y;
     cameraState.z = B.z + camTrackState->v20.z;
-    func_800166C4();
+    applyCameraMode();
 }

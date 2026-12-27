@@ -1,4 +1,4 @@
-void func_800166C4(void);
+void applyCameraMode(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
 extern u16 camMode;
 extern u8 camUseOverride;
@@ -48,5 +48,5 @@ void setCameraTargets(s16 mode, Act *from, Act *to) {
     func_800040A0(from, 0xFF);
     func_800040A0(to, 0xFF);
     camNeedsUpdate = 1;
-    func_800166C4();
+    applyCameraMode();
 }

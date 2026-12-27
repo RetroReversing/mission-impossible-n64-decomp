@@ -1,4 +1,4 @@
-void func_800166C4(void);
+void applyCameraMode(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
 extern u16 camMode;
 extern u8 camUseOverride;
@@ -37,5 +37,5 @@ void camSetPathPoint(void *target, s16 pointIdx, s16 flagsOverride, u8 useOverri
     if (!((camMode & 0x20) && camMode < 0x40 && *r == getPlayer())) {
         D_800BAB60 = 55.0f;
     } }
-    func_800166C4();
+    applyCameraMode();
 }

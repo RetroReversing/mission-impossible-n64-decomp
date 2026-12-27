@@ -46,7 +46,7 @@ u16 getButtonsPressed(void);
 u16 func_8000E2EC(void);
 u8 func_8003C348(s32);
 void updateCameraMode(void);
-void func_800166C4(void);
+void applyCameraMode(void);
 s32 moveBlocked(f32 *, f32 *, u8);
 void rotateVec2Deg(f32, f32 *, f32 *);
 void func_8006E5CC(s8 *, s8 *);
@@ -73,7 +73,7 @@ static inline void start_mode(s16 arg0) {
         func_8003C314(4);
         C.height = 10.0f;
     }
-    func_800166C4();
+    applyCameraMode();
 }
 
 void func_80014080(void) {
@@ -89,7 +89,7 @@ void func_80014080(void) {
             if (C.b89 == 1) {
                 C.b89 = 0;
                 if ((C.mode & 8) && camSnapFlag != 0) {
-                    func_800166C4();
+                    applyCameraMode();
                 }
             } else {
                 C.b89 = 1;

@@ -45,7 +45,7 @@ extern s32 camSnapFlag;
 #define C camFlags
 #define sqrtf __builtin_sqrtf
 u16 func_8000E2EC(void);
-void func_800166C4(void);
+void applyCameraMode(void);
 void moveCameraAlongPath(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
 s32 findAreaHeight(s32, s32, s32, s32);
@@ -180,7 +180,7 @@ void updateObjCam(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
     if (C.actor->id == 0x93 || C.actor->id == 0x72 || C.actor->id == 0xAD || C.actor->id == 0x77) {
         if ((C.mode & 8) && camSnapFlag != 0 && (C.mode & 1) && (C.b89 != 0 || C.b88 == 1)) {
             C.b88 = 2;
-            func_800166C4();
+            applyCameraMode();
         }
         C.b88 = 2;
     }

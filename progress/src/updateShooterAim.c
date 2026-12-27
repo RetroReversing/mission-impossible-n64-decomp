@@ -4,7 +4,7 @@ typedef struct {
     f32 y;
     f32 z;
 } Obj;
-void func_8000FD40(s16, Obj *, s16, s16, s16, s16, s16, s16, s32);
+void setCameraSnapTarget(s16, Obj *, s16, s16, s16, s16, s16, s16, s32);
 f32 atan2Rad(f32, f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 extern Obj *shooterObj;
@@ -36,7 +36,7 @@ void updateShooterAim(u8 which) {
             }
             sightAngle = -(atan2Rad(y, z) * 180.0f / 3.14159265358979323846);
         }
-        func_8000FD40(0, sightObj, 0, -y, -z, 0, 0, 0, -1);
+        setCameraSnapTarget(0, sightObj, 0, -y, -z, 0, 0, 0, -1);
     } else {
         aimObj->x = shooterObj->x;
         aimObj->y = shooterObj->y;
@@ -47,6 +47,6 @@ void updateShooterAim(u8 which) {
         y2 = 13.0f;
         z2 = 10.0f;
         rotateVec2Deg(aimAngle, &z2, &y2);
-        func_8000FD40(0, aimObj, 0, y2, z2, 0, y, z, -1);
+        setCameraSnapTarget(0, aimObj, 0, y2, z2, 0, y, z, -1);
     }
 }

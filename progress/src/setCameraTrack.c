@@ -1,4 +1,4 @@
-void func_800166C4(void);
+void applyCameraMode(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
 extern u16 camMode;
 extern u8 camUseOverride;
@@ -34,5 +34,5 @@ void setCameraTrack(s16 trackId) {
     }
     (*(CamFrac *)&D_800BAB60).value = camTracks[camTrackIdx].w >> 16;
     (*(CamFrac *)&D_800BAB60).value = ((*(CamFrac *)&D_800BAB60).value - (camTracks[camTrackIdx].w - ((s32) (*(CamFrac *)&D_800BAB60).value << 16))) / 2.0f;
-    func_800166C4();
+    applyCameraMode();
 }

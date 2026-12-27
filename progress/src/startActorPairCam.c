@@ -1,4 +1,4 @@
-void func_800166C4(void);
+void applyCameraMode(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
 extern u16 camMode;
 extern u8 camUseOverride;
@@ -38,5 +38,5 @@ extern Act *pairActorA, *pairActorB; extern s32 D_800BAD28; extern f32 D_800BAD2
     actorB->z += dz;
     playAnim(actorA->m4, 0x2E, 0, 10);
     playAnim(actorB->m4, 0x2E, 0, 10);
-    func_800166C4();
+    applyCameraMode();
 }

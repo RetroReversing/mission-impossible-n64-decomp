@@ -1,4 +1,4 @@
-void func_800166C4(void);
+void applyCameraMode(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
 extern u16 camMode;
 extern u8 camUseOverride;
@@ -28,5 +28,5 @@ f32 sinRad(f32); f32 cosRad(f32);
     camPathTime = pathTime;
     camPathArmed = 1;
     D_800BAB60 = 55.0f;
-    func_800166C4();
+    applyCameraMode();
 }

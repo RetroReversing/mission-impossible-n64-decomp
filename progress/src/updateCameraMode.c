@@ -6,7 +6,7 @@ u8 func_8003C348(s32);
 u8 func_8003D0F4(void);
 void clearCameraMode(u16);
 void camFaceNearestTarget(void);
-void func_800166C4(void);
+void applyCameraMode(void);
 void func_8003A688(void);
 extern u16 camFlags;
 extern u16 D_800BAB0A;
@@ -22,16 +22,16 @@ extern u8 D_800BAB89;
 extern f32 viewOrigin;
 extern f32 viewOriginY;
 extern f32 viewOriginZ;
-extern s32 D_800BACC8;
-extern f32 D_800BACD4;
-extern f32 D_800BACD8;
-extern f32 D_800BACDC;
-extern f32 D_800BACE0;
-extern f32 D_800BACE4;
-extern f32 D_800BACE8;
-extern s16 D_800BACEC;
-extern s8 D_800BACEE;
-extern s32 D_800BACF0;
+extern s32 camTargetObj;
+extern f32 camTargetX;
+extern f32 camTargetY;
+extern f32 camTargetZ;
+extern f32 camTargetLo;
+extern f32 camTargetType;
+extern f32 camTargetHi;
+extern s16 camTargetFlags;
+extern s8 camTargetValid;
+extern s32 camTargetExtra;
 extern u8 camUseOverride;
 
 static inline u8 lookPredA(void) {
@@ -66,7 +66,7 @@ static inline void startCamMode(s16 arg0) {
         func_8003C314(4);
         D_800BAB50 = 10.0f;
     }
-    func_800166C4();
+    applyCameraMode();
 }
 static inline void startCamLook(s16 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8) {
     if (camMode < 4 || lookPredA() || lookPredB()) {
@@ -74,24 +74,24 @@ static inline void startCamLook(s16 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4
         savedViewY = viewOriginY;
         savedViewZ = viewOriginZ;
     }
-    D_800BACC8 = arg1;
-    D_800BACD4 = (f32)arg2;
-    D_800BACD8 = (f32)arg3;
-    D_800BACDC = (f32)arg4;
-    D_800BACE0 = (f32)arg5;
-    D_800BACE4 = (f32)arg6;
-    D_800BACE8 = (f32)arg7;
-    D_800BACF0 = arg8;
-    D_800BACEC = arg0;
-    D_800BACEE = 1;
+    camTargetObj = arg1;
+    camTargetX = (f32)arg2;
+    camTargetY = (f32)arg3;
+    camTargetZ = (f32)arg4;
+    camTargetLo = (f32)arg5;
+    camTargetType = (f32)arg6;
+    camTargetHi = (f32)arg7;
+    camTargetExtra = arg8;
+    camTargetFlags = arg0;
+    camTargetValid = 1;
     camMode |= 0x80;
-    func_800166C4();
+    applyCameraMode();
 }
 
 /* Per-frame camera mode update: starts the default mode when the player's input and state allow it, and falls back to the queued look when the mode ends. */
 void updateCameraMode(void) {
     if ((func_8000E2EC() & 0x10) && func_80027394() && !func_8003D0F4() && func_8003C348(0x80)) {
-        if ((camMode & 0x80) && camMode < 0x100 && D_800BACF0 == -1) {
+        if ((camMode & 0x80) && camMode < 0x100 && camTargetExtra == -1) {
             clearCameraMode(0x80);
             D_800BAB0A |= 1;
         }
@@ -109,7 +109,7 @@ void updateCameraMode(void) {
         func_8003C32C(4);
         clearCameraMode(0x20);
         if (D_800BAB0A & 1) {
-            startCamLook(D_800BACEC, D_800BACC8, D_800BACD4, D_800BACD8, D_800BACDC, D_800BACE0, D_800BACE4, D_800BACE8, D_800BACF0);
+            startCamLook(camTargetFlags, camTargetObj, camTargetX, camTargetY, camTargetZ, camTargetLo, camTargetType, camTargetHi, camTargetExtra);
             D_800BAB0A &= ~1;
         }
     }

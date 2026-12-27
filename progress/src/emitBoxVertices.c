@@ -2,8 +2,9 @@ typedef struct { s16 x0, y0, z0, x1, y1, z1; } Box;
 typedef struct { s16 pos[3]; u16 flag; s16 uv[2]; u8 color[4]; } Vertex;
 extern s32 boxVertCount;
 
-/* Writes the eight corners of box as vertices at *vertPtr, with texture coordinates
- * for each face, and advances *vertPtr past them. Counts the vertices in boxVertCount. */
+/* Writes the eight corners of box as vertices, starting at *vertPtr, with texture
+ * coordinates for each face. *vertPtr itself is not changed. Counts the vertices in
+ * boxVertCount. */
 void emitBoxVertices(Vertex **vertPtr, Box *box) {
     Vertex *v = *vertPtr;
 

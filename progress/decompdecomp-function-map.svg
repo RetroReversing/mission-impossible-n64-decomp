@@ -671,7 +671,7 @@
 <g><title>startCameraPathTo: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FD40: {&#x27;matched&#x27;: 1}</title>
+<g><title>setCameraSnapTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>addCamAngleLimit: {&#x27;matched&#x27;: 1}</title>
@@ -797,7 +797,7 @@
 <g><title>updateObjCam: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800166C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyCameraMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800178D0: {&#x27;matched&#x27;: 1}</title>

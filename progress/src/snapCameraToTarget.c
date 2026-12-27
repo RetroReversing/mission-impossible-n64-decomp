@@ -35,13 +35,13 @@ extern f32 D_800BAB70;
 extern f32 viewOrigin;
 extern f32 viewOriginY;
 extern f32 viewOriginZ;
-extern void *D_800BACC8;
-extern f32 D_800BACD4;
-extern f32 D_800BACD8;
-extern f32 D_800BACDC;
-extern f32 D_800BACE0;
-extern f32 D_800BACE4;
-extern f32 D_800BACE8;
+extern void *camTargetObj;
+extern f32 camTargetX;
+extern f32 camTargetY;
+extern f32 camTargetZ;
+extern f32 camTargetLo;
+extern f32 camTargetType;
+extern f32 camTargetHi;
 
 /* Snaps the camera behind the current target: resets the view offsets and sets the camera yaw to face away from the view origin. */ void snapCameraToTarget(void) {
     { func_8003C32C(4);
@@ -49,20 +49,20 @@ extern f32 D_800BACE8;
         func_800040A0(getPlayer(), 0xFF);
     }
     M2C_FIELD(D_800BAB60, f32 *, 0) = (f32) D_800BAB6C;
-    M2C_FIELD(D_800BAB60, f32 *, -0x54) = (f32) D_800BACE0;
-    D_800BAB10 = D_800BACE4;
-    M2C_FIELD(D_800BAB60, f32 *, -0x4C) = (f32) D_800BACE8;
+    M2C_FIELD(D_800BAB60, f32 *, -0x54) = (f32) camTargetLo;
+    D_800BAB10 = camTargetType;
+    M2C_FIELD(D_800BAB60, f32 *, -0x4C) = (f32) camTargetHi;
     D_800BAB70 = (D_800BAB6C + 7.0f) / 62.0f;
-    rotateVec2Deg(M2C_FIELD(D_800BACC8, f32 *, 0x44), D_800BAB60 - 0x54, D_800BAB60 - 0x4C);
-    M2C_FIELD(D_800BAB60, f32 *, -0x54) += M2C_FIELD(D_800BACC8, f32 *, 0x18);
-    D_800BAB10 += M2C_FIELD(D_800BACC8, f32 *, 0x1C);
-    M2C_FIELD(D_800BAB60, f32 *, -0x4C) += M2C_FIELD(D_800BACC8, f32 *, 0x20);
-    M2C_FIELD(D_800BAB60, f32 *, 0x44) = (f32) D_800BACD4;
-    viewOriginY = D_800BACD8;
-    M2C_FIELD(D_800BAB60, f32 *, 0x4C) = (f32) D_800BACDC;
-    rotateVec2Deg(M2C_FIELD(D_800BACC8, f32 *, 0x44), D_800BAB60 + 0x44, D_800BAB60 + 0x4C);
-    M2C_FIELD(D_800BAB60, f32 *, 0x44) += M2C_FIELD(D_800BACC8, f32 *, 0x18);
-    do { viewOriginY += M2C_FIELD(D_800BACC8, f32 *, 0x1C); M2C_FIELD(D_800BAB60, f32 *, 0x4C) += M2C_FIELD(D_800BACC8, f32 *, 0x20); } while (0);
+    rotateVec2Deg(M2C_FIELD(camTargetObj, f32 *, 0x44), D_800BAB60 - 0x54, D_800BAB60 - 0x4C);
+    M2C_FIELD(D_800BAB60, f32 *, -0x54) += M2C_FIELD(camTargetObj, f32 *, 0x18);
+    D_800BAB10 += M2C_FIELD(camTargetObj, f32 *, 0x1C);
+    M2C_FIELD(D_800BAB60, f32 *, -0x4C) += M2C_FIELD(camTargetObj, f32 *, 0x20);
+    M2C_FIELD(D_800BAB60, f32 *, 0x44) = (f32) camTargetX;
+    viewOriginY = camTargetY;
+    M2C_FIELD(D_800BAB60, f32 *, 0x4C) = (f32) camTargetZ;
+    rotateVec2Deg(M2C_FIELD(camTargetObj, f32 *, 0x44), D_800BAB60 + 0x44, D_800BAB60 + 0x4C);
+    M2C_FIELD(D_800BAB60, f32 *, 0x44) += M2C_FIELD(camTargetObj, f32 *, 0x18);
+    do { viewOriginY += M2C_FIELD(camTargetObj, f32 *, 0x1C); M2C_FIELD(D_800BAB60, f32 *, 0x4C) += M2C_FIELD(camTargetObj, f32 *, 0x20); } while (0);
     }
     camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - D_800BAB14, camState - viewOrigin) * 180.0f) / D_80091470) + D_80091478));
 }

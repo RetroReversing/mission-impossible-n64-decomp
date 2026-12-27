@@ -83,7 +83,7 @@ void updateFollowCam(void);
 void func_80015048(void);
 void snapCameraToTarget(void);
 void updateObjCam(s16, f32, f32, f32);
-void func_800166C4(void);
+void applyCameraMode(void);
 void updateCamera(u8, s16);
 void moveCameraAlongPath(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
@@ -324,7 +324,7 @@ void func_800178D0(void) {
                 C.flags |= 3;
                 C.fov = 55.0f;
                 C.b85 = 0;
-                func_800166C4();
+                applyCameraMode();
                 return;
             }
             dist = sqrtf(v[0] * v[0] + v[1] * v[1]);
@@ -358,7 +358,7 @@ void func_800178D0(void) {
                 C.mode |= 2;
                 C.flags |= 3;
                 C.fov = 55.0f;
-                func_800166C4();
+                applyCameraMode();
             }
             if (dist > C.near.z) {
                 f32 k = C.near.z / dist;

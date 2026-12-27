@@ -1,4 +1,4 @@
-void func_800166C4(void);
+void applyCameraMode(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ;
 extern u16 camMode;
 extern u8 camUseOverride;
@@ -21,7 +21,7 @@ camLimitRecs = arg0;
 D_800BAC4C = *(s32 *)((s8 *)arg0 + 4);
 D_800BAC68 = arg1;
 D_800BAC6A = 1;
-    func_800166C4();
+    applyCameraMode();
 }
 /* Starts a camera transition: tries the two-shot camera first, otherwise switches to the target camera and marks the transition as in progress. */ void beginCameraTransition(void) {
     s32 *transMode = &camTransMode;
