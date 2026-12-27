@@ -17,7 +17,7 @@ extern Icon D_80089CFC[];
 extern Entry D_8008A044[];
 extern Msg menuItems[];
 char *getString(s32);
-Save *func_8004634C(void);
+Save *getCurrentSlot(void);
 u8 func_800463AC(s16);
 void drawChoiceMenu(s32 *, s16, u16);
 void func_80051DD8(s32 *, s16, s16, s16, s16);
@@ -42,7 +42,7 @@ void func_80049E30(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5) {
     s16 i;
     Save *save;
 
-    save = func_8004634C();
+    save = getCurrentSlot();
     g = beginFrameDl();
     func_8006C3A4(&g);
     drawBlip(&g, D_80089CFC[0].id, 0xFF);

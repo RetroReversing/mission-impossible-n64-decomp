@@ -2,7 +2,7 @@ typedef struct { u16 key; u8 flags; u8 pad[0x11]; } Sub;
 typedef struct { u16 key; u8 flags; u8 pad[0xD]; Sub *subs; } Ent;
 typedef struct { u8 pad[4]; u8 a[3]; u8 b[3]; u8 cur; } Save;
 extern Ent menuItems[];
-Save *func_8004634C(void);
+Save *getCurrentSlot(void);
 u8 func_80055234(void);
 s32 func_800462B8(void);
 
@@ -27,7 +27,7 @@ s32 refreshMenuUnlocks(void) {
     s16 b;
 
     clearAll();
-    save = func_8004634C();
+    save = getCurrentSlot();
     a = save->a[func_80055234()];
     b = save->b[func_80055234()];
     for (i = 0; i < a; i++) {

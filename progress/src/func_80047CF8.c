@@ -88,7 +88,7 @@ void func_80054A88(void);
 void func_80054BD8(void);
 void func_800551E0(s32);
 void func_80055204(void);
-s8 func_800553B8(void);
+s8 checkMenuEntries(void);
 void func_80055B7C(Obj *);
 void func_80055BA0(void);
 void func_80055BD0(void);
@@ -99,7 +99,7 @@ void func_8005A44C(void);
 void func_80063300(void);
 void func_80063324(void);
 void func_800633E4(void);
-s32 func_80068820(s32, s32);
+s32 loadArchive(s32, s32);
 void func_80068990(s32);
 void *loadBank(s32, u32);
 void taskPoolFree(void *);
@@ -213,7 +213,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     menuResetSlots(D_80089929);
     func_80027420(1);
     setTextColor(0xFF, 0xFF, 0xFF);
-    D_800A9654 = func_80068820(arg0->rom, arg0->size);
+    D_800A9654 = loadArchive(arg0->rom, arg0->size);
     func_800551E0(D_800A9654);
     if (arg2 & 2) {
         runOptionMenu(20);
@@ -435,7 +435,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         ret = 0;
     } else if (func_80027394() == 0) {
         ret = 1;
-    } else if (func_800553B8() == 1) {
+    } else if (checkMenuEntries() == 1) {
         ret = 2;
     } else {
         ret = 1;

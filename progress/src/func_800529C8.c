@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8004634C(void); /* matched callee */
+void * getCurrentSlot(void); /* matched callee */
 M2C_UNK saveMenuCursor();                            /* extern */
 M2C_UNK refreshMenuUnlocks();                            /* extern */
 
 void func_800529C8(s8 arg0, s8 arg1) {
     void *temp_v0;
 
-    temp_v0 = func_8004634C();
+    temp_v0 = getCurrentSlot();
     M2C_FIELD(temp_v0, s8 *, 4) = arg0;
     M2C_FIELD(temp_v0, s8 *, 5) = arg0;
     M2C_FIELD(temp_v0, s8 *, 7) = arg1;

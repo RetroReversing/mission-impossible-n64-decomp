@@ -2,7 +2,7 @@ typedef struct { u16 a; u8 flags; u8 pad[0x11]; } Sub;
 typedef struct { u16 a; u8 flags; u8 pad[0xD]; Sub *subs; } Ent;
 typedef struct { u8 pad[4]; u8 a[3]; u8 b[3]; } Save;
 extern Ent menuItems[];
-Save *func_8004634C(void);
+Save *getCurrentSlot(void);
 u8 func_80055234(void);
 void func_800462B8(void);
 
@@ -28,7 +28,7 @@ static inline s16 findOpen(Sub *entries) {
     s16 subIdx;
     u8 changed;
 
-    save = func_8004634C();
+    save = getCurrentSlot();
     changed = 0;
     itemIdx = findOpen((Sub *)menuItems);
     subIdx = findOpen(menuItems[itemIdx].subs);

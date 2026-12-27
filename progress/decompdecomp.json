@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798339552.4328508,
- "revision": 2167,
+ "saved_at": 1798339735.495435,
+ "revision": 2172,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1134,11 +1134,10 @@
    "readable": false,
    "build": "src/main/func_8000D9D4.c"
   },
-  "func_8000D9E0": {
+  "setAudioLevels": {
    "vram": 2147539424,
    "matched_by": "manual-02457493430c471f",
-   "readable": false,
-   "build": "src/main/func_8000D9E0.c"
+   "readable": false
   },
   "func_8000DA50": {
    "vram": 2147539536,
@@ -1336,11 +1335,10 @@
    "readable": false,
    "build": "src/main/func_8000EA9C.c"
   },
-  "func_8000EAB4": {
+  "setAspectRatio": {
    "vram": 2147543732,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EAB4.c"
+   "readable": false
   },
   "func_8000EAC0": {
    "vram": 2147543744,
@@ -2427,8 +2425,7 @@
   "func_80028604": {
    "vram": 2147649028,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80028604.c"
+   "readable": false
   },
   "func_8002864C": {
    "vram": 2147649100,
@@ -2506,8 +2503,7 @@
   "func_80028CB8": {
    "vram": 2147650744,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80028CB8.c"
+   "readable": false
   },
   "func_80028CEC": {
    "vram": 2147650796,
@@ -2909,8 +2905,7 @@
   "func_80035CC0": {
    "vram": 2147704000,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80035CC0.c"
+   "readable": false
   },
   "func_80035CFC": {
    "vram": 2147704060,
@@ -3262,11 +3257,10 @@
    "readable": false,
    "build": "src/main/func_8003C2E4.c"
   },
-  "func_8003C2F0": {
+  "toggleMirrorFlag": {
    "vram": 2147730160,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/main/func_8003C2F0.c"
+   "readable": false
   },
   "func_8003C314": {
    "vram": 2147730196,
@@ -3602,10 +3596,10 @@
    "matched_by": "manual-bdb94524c03d448f",
    "readable": true
   },
-  "func_80041CB8": {
+  "adjustSlotValue": {
    "vram": 2147753144,
    "matched_by": "manual-bdb94524c03d448f",
-   "readable": false
+   "readable": true
   },
   "menuResetSlots": {
    "vram": 2147753512,
@@ -3831,11 +3825,10 @@
    "readable": false,
    "build": "src/main/clearSaveSlot.c"
   },
-  "func_8004634C": {
+  "getCurrentSlot": {
    "vram": 2147771212,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8004634C.c"
+   "readable": false
   },
   "func_80046368": {
    "vram": 2147771240,
@@ -4031,14 +4024,12 @@
   "func_80046BF8": {
    "vram": 2147773432,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046BF8.c"
+   "readable": false
   },
   "func_80046C2C": {
    "vram": 2147773484,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046C2C.c"
+   "readable": false
   },
   "func_80046C50": {
    "vram": 2147773520,
@@ -4324,11 +4315,10 @@
    "matched_by": "manual-1019a79247104ea2",
    "readable": true
   },
-  "func_8004F794": {
+  "applySettingsSlot": {
    "vram": 2147809172,
    "matched_by": "manual-422f40c6e1e64cc9",
-   "readable": false,
-   "build": "src/main/func_8004F794.c"
+   "readable": true
   },
   "saveMenuCursor": {
    "vram": 2147809544,
@@ -4338,20 +4328,17 @@
   "func_8004FB54": {
    "vram": 2147810132,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8004FB54.c"
+   "readable": false
   },
   "func_8004FB9C": {
    "vram": 2147810204,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8004FB9C.c"
+   "readable": false
   },
   "func_8004FC24": {
    "vram": 2147810340,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8004FC24.c"
+   "readable": false
   },
   "refreshMenuUnlocks": {
    "vram": 2147810472,
@@ -4927,11 +4914,10 @@
    "readable": false,
    "build": "src/main/func_80055398.c"
   },
-  "func_800553B8": {
+  "checkMenuEntries": {
    "vram": 2147832760,
    "matched_by": "manual-cbff6ade6a474d5f",
-   "readable": false,
-   "build": "src/main/func_800553B8.c"
+   "readable": true
   },
   "func_80055524": {
    "vram": 2147833124,
@@ -6360,8 +6346,7 @@
   "func_8005FB58": {
    "vram": 2147875672,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005FB58.c"
+   "readable": false
   },
   "func_8005FBD0": {
    "vram": 2147875792,
@@ -6981,8 +6966,7 @@
   "func_800632B8": {
    "vram": 2147889848,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800632B8.c"
+   "readable": false
   },
   "func_80063300": {
    "vram": 2147889920,
@@ -7245,11 +7229,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_80068820": {
+  "loadArchive": {
    "vram": 2147911712,
    "matched_by": "manual-c6d8f6c037a348f4",
-   "readable": false,
-   "build": "src/main/func_80068820.c"
+   "readable": true
   },
   "func_80068990": {
    "vram": 2147912080,
@@ -9036,14 +9019,12 @@
   "_loadBuffer": {
    "vram": 2147997340,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/_loadBuffer.c"
+   "readable": true
   },
   "_saveBuffer": {
    "vram": 2147997708,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/_saveBuffer.c"
+   "readable": true
   },
   "_filterBuffer": {
    "vram": 2147998076,
@@ -10374,7 +10355,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000D9E0",
+   "name": "setAudioLevels",
    "vram": 2147539424,
    "size": 112,
    "status": "open"
@@ -10578,7 +10559,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000EAB4",
+   "name": "setAspectRatio",
    "vram": 2147543732,
    "size": 12,
    "status": "open"
@@ -12690,7 +12671,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C2F0",
+   "name": "toggleMirrorFlag",
    "vram": 2147730160,
    "size": 36,
    "status": "open"
@@ -13050,7 +13031,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041CB8",
+   "name": "adjustSlotValue",
    "vram": 2147753144,
    "size": 368,
    "status": "open"
@@ -13296,7 +13277,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004634C",
+   "name": "getCurrentSlot",
    "vram": 2147771212,
    "size": 28,
    "status": "open"
@@ -13830,7 +13811,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004F794",
+   "name": "applySettingsSlot",
    "vram": 2147809172,
    "size": 372,
    "status": "open"
@@ -14496,7 +14477,7 @@
    "status": "open"
   },
   {
-   "name": "func_800553B8",
+   "name": "checkMenuEntries",
    "vram": 2147832760,
    "size": 364,
    "status": "open"
@@ -16908,7 +16889,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068820",
+   "name": "loadArchive",
    "vram": 2147911712,
    "size": 368,
    "status": "open"
@@ -20042,6 +20023,12 @@
    "kind": "func"
   },
   {
+   "name": "setAudioLevels",
+   "address": 2147539424,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "audioSystemInit",
    "address": 2147539616,
    "size": 752,
@@ -20075,6 +20062,12 @@
    "name": "cacheFreeSlot",
    "address": 2147542712,
    "size": 148,
+   "kind": "func"
+  },
+  {
+   "name": "setAspectRatio",
+   "address": 2147543732,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -20792,6 +20785,12 @@
    "kind": "func"
   },
   {
+   "name": "toggleMirrorFlag",
+   "address": 2147730160,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "applyWeaponSettings",
    "address": 2147732020,
    "size": 980,
@@ -20867,6 +20866,12 @@
    "name": "removeSlotOfKind",
    "address": 2147752700,
    "size": 444,
+   "kind": "func"
+  },
+  {
+   "name": "adjustSlotValue",
+   "address": 2147753144,
+   "size": 368,
    "kind": "func"
   },
   {
@@ -20951,6 +20956,12 @@
    "name": "clearSaveSlot",
    "address": 2147771148,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "getCurrentSlot",
+   "address": 2147771212,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -21128,6 +21139,12 @@
    "kind": "func"
   },
   {
+   "name": "applySettingsSlot",
+   "address": 2147809172,
+   "size": 372,
+   "kind": "func"
+  },
+  {
    "name": "saveMenuCursor",
    "address": 2147809544,
    "size": 588,
@@ -21269,6 +21286,12 @@
    "name": "getObjDisplayList",
    "address": 2147831572,
    "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "checkMenuEntries",
+   "address": 2147832760,
+   "size": 364,
    "kind": "func"
   },
   {
@@ -21593,6 +21616,12 @@
    "name": "romDmaRead",
    "address": 2147911224,
    "size": 480,
+   "kind": "func"
+  },
+  {
+   "name": "loadArchive",
+   "address": 2147911712,
+   "size": 368,
    "kind": "func"
   },
   {
@@ -23288,6 +23317,12 @@
    "kind": "func"
   },
   {
+   "name": "atan",
+   "address": 2148018488,
+   "size": 280,
+   "kind": "func"
+  },
+  {
    "name": "atan2",
    "address": 2148018768,
    "size": 364,
@@ -23327,6 +23362,12 @@
    "name": "strcpy",
    "address": 2148022048,
    "size": 200,
+   "kind": "func"
+  },
+  {
+   "name": "mathLibError",
+   "address": 2148022256,
+   "size": 108,
    "kind": "func"
   },
   {
@@ -30538,8 +30579,10 @@
   "__osDevMgrMain": "disk",
   "__osLeoInterrupt": "disk",
   "__scSchedule": "gfx",
+  "_loadBuffer": "audio",
   "_loadOutputBuffer": "audio",
   "_pullSubFrame": "audio",
+  "_saveBuffer": "audio",
   "acquireAnimBank": "audio",
   "addCamAngleLimit": "camera",
   "addCollisionSlots": "collision",
@@ -30547,6 +30590,7 @@
   "addRadarSlot": "camera",
   "addTextBoxGfx": "gfx",
   "addWallPair": "collision",
+  "adjustSlotValue": "camera",
   "advanceAnimTracks": "audio",
   "alAdpcmPull": "audio",
   "alAudioFrame": "audio",
@@ -30561,6 +30605,7 @@
   "amDmaGetPhysAddr": "audio",
   "amInit": "audio",
   "appendObjDisplayList": "gfx",
+  "applySettingsSlot": "menu",
   "applyWeaponSettings": "collision",
   "approxAsin": "math",
   "approxSpecialFunc": "audio",
@@ -30656,6 +30701,7 @@
   "isCellBlockedAtAngle": "ai",
   "isInCone": "camera",
   "isWithinAimCone": "collision",
+  "loadArchive": "disk",
   "loadBank": "disk",
   "loadCachedBank": "disk",
   "loadPakEntryByName": "disk",

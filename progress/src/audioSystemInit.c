@@ -3,7 +3,7 @@ typedef struct {
     s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; s32 unk1C;
     u8 *unk20; u8 *unk24; s32 unk28; s32 unk2C; s32 unk30; s32 unk34; s32 unk38; s32 unk3C;
 } Config;
-void *func_80068820(void *, void *);
+void *loadArchive(void *, void *);
 s32 loadBank(void *, u32);
 Rec *getBankInfo(void *, u32);
 s32 taskAlloc(u32);
@@ -59,8 +59,8 @@ void audioSystemInit(void) {
     u32 max;
     u16 i;
 
-    audioBank = func_80068820(D_94440, D_94440 + 0x269E60);
-    sfxBank = func_80068820(D_2FE2A0, D_30D890);
+    audioBank = loadArchive(D_94440, D_94440 + 0x269E60);
+    sfxBank = loadArchive(D_2FE2A0, D_30D890);
     D_800938D4 = loadBank(audioBank, 3);
     D_800938D8 = getBankInfo(audioBank, 2)->unkC;
     D_800938CC = loadBank(audioBank, 1);

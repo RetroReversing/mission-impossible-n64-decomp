@@ -1659,7 +1659,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c64810dceb9d4d6c7636dc5783b614415b96fda66eda09e9044bed215b2f0eaa"
  },
  {
-  "function": "func_8000D9E0",
+  "function": "setAudioLevels",
   "text": "Profile probe: this saved C scores 2345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797183869.253505,
@@ -2577,7 +2577,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:cf2eecd6903ff5e14c96aca01a3cec3d17aaedf8f98cef5f41aa97292ee519b3"
  },
  {
-  "function": "func_8003C2F0",
+  "function": "toggleMirrorFlag",
   "text": "var=1; if (D==1) var=-1; D=var (s8 and s32 forms); if (D!=1) {} else var=-1\nall compile to xori/sltiu/negu/ori (score 810); target loads D into v1, branches bne v1,1 with v0=1 in delay slot, then addiu v0,-1",
   "by": "claude-haiku-79",
   "created_at": 1797194624.223113,
@@ -2649,7 +2649,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:34f208579a11e300d60ae5176adff3a705825ed148e6e2b5c2c92e3b7c0f03a8"
  },
  {
-  "function": "func_8000D9E0",
+  "function": "setAudioLevels",
   "text": "Best score 70 (revision f152f0bb45106c246686): var_s0 = arg1 copied first, then var_v0 = arg0 & 0xFF; D_800939C1 store, branch-select 0x fff, call(1, v); var_v0 = var_s0 & 0xFF; store D_800939C2; branch-select 0x7ff; call(2, v). Remaining diff: target does `move $s0,$a1` after the `sw $s0` prologue and before `andi $v0,$a0,0xff` (i.e., the andi is later); candidate puts andi first. Declaration-initializer variant also 70. Next step: try the target's branch layout (beqz to a shared `addiu $a0,$zero,1` block) by expressing the first arm as a single conditional expression on var_v0, or try the 0x7FF/0xFFF selects with the OR written in the other operand order.",
   "by": "claude-haiku-79",
   "created_at": 1797195346.30421,
@@ -3177,7 +3177,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:de7dde7fcac4aa51cb675afbc88246db7a250ba07eaa17aae21a38504d627d4c"
  },
  {
-  "function": "func_800553B8",
+  "function": "checkMenuEntries",
   "text": "Control flow now understood (2ae6ade10a57f7bf2b5b, score 6543, not saved best): mask=sel(D_8008AF20) with D==1\u21922, D==0\u21921, D==2\u21924, else 0; first block: if (mask & (s8)flags) { if (!(flags&0x20)) { if (flags&0x10) s1=1; else s0=0; } } then loop: m1=(s8)p[1]; while m1!=-1: if p[0]==0 { if (mask&m1 && !(m1&0x20)) { if (m1&0x10) s1=1; s0=0; } } p++. Return: s1?0:(s0?1:-1). Blocker: target frame is 0x28 (saves s0 0x18, s1 0x1c, ra 0x20; 8 unexplained bytes of locals) while my C gets 0x20; no stack use in target. Next step: find the local that reserves the extra 8 bytes (try a struct-typed local for the record or a 2-element local) before tuning registers.",
   "by": "claude-haiku-79",
   "created_at": 1797199294.380919,
@@ -3186,7 +3186,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f15d355a66e716040f4b611fa6beee89f8921bfe79d4b7dd2503b8e269fa4d20"
  },
  {
-  "function": "func_80041CB8",
+  "function": "adjustSlotValue",
   "text": "Best score 1095 (88% match). Source: u16 i/k/id/s1, s32 val, s16 s0; i=0 hoisted above the D_80089412==0 check; first loop `for (; i<D_80089412; i++) if (tbl[i].id==id) break;`; `if (i<D_80089412 && i!=0)` block; val clamp 99/0; `if (s0==0)` calls func_80041AFC(arg0&0xFFFF, val, i*16, id) then second for-loop over k setting D_8008941A. Remaining diff: target keeps loop index in v1 and id in a3 (andi a3,a0 once); candidate uses t0 as index and re-andi's id each time. Tried and worse: do-while loops (5065), local n copy (4890), s32 i (2595), no i=0 hoist (1290).\nhoisted i=0 before count check; for-loop search with u16 i, u16 id, s32 val, s16 s0\nscore 1095 (88%); remaining diff is loop index register allocation (target index in v1, id re-masked into a3 once)",
   "by": "claude-haiku-78",
   "created_at": 1797199420.3605819,
@@ -3195,7 +3195,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:424eb2a180c819944bde1dc446786936c1a8e028eac11f2b0271742053d23637"
  },
  {
-  "function": "func_80068820",
+  "function": "loadArchive",
   "text": "Best 1040 (88.6%) at revision 32b4882dccc92e9f7cda's predecessor family; current source: Hdr struct {u32 count; u32 *tab; u32 *aux; s32 base; s32 size; s32 adj;} with h=func_8006B790(0x18); sp10[4] (the extra 8 bytes of frame: target frame 0x38 needs u32 sp10[4] - matched frame now). Remaining: fixup loop. Target keeps a1=tab+0xC and uses lw/sw -4(a1) then +0 and a1+=0x14, reloading h->tab each loop entry; mine folds to a1=tab+8 (addiu a1,v0,8). Also aux/off loads go through a0 instead of v0 (register only). Tried: q=(u8*)tab+0xC with q-4 (1040, same), u32 *q=tab+3 with q[-1]/q[0] (1040, same), e=tab+3 e[-1] (1040). Next step: write the loop with h->tab reloaded from the header inside the loop (e.g. index h->tab[...] each iteration) so gcc cannot fold the -4 into the base; or try compiler_experiments for the loop shape.",
   "by": "claude-haiku-79",
   "created_at": 1797199637.9651132,
@@ -3204,7 +3204,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:de26da39f2028bd9093d33fa1e82a7f6f5f2f761860416dc268d8293a9842be9"
  },
  {
-  "function": "func_8004F794",
+  "function": "applySettingsSlot",
   "text": "Best 655 (92.9%). Structure: p=func_8004634C(); calls with p[0xC],p[0xD],p[0xB],(s8)p[0xA],p[0x11]; if (p[0x10]!=func_8003C2E4()) func_8003C2F0(0); func_8000EAB4(p[0xE]); then table D_8008AB28 of 20-byte entries {u16 key; u8 flags@2; Sub *subs@0x10}, nested subs {u16 key; u8 flags@2}; both loops do-while, flags &= 0xF8. Remaining diff: target sets i=0 after the first key check, keeps i sign-extended in a3 (sll/sra 16) for reuse as inner index; candidate keeps separate regs. Tried, not better: u16 i/j (655), i=0 inside if (655), s32 i/j with (s16) casts (2305), Ent *e pointer (2490).\ns16 i/j do-while over Ent/Sub with i=0 hoisted\nscore 655 (92.9%); index register allocation differs (t0 vs a3)",
   "by": "claude-haiku-78",
   "created_at": 1797199656.783392,
@@ -6600,7 +6600,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e5164b68c6e1f2643629ebd716efaf557ed9cc27225650b66ff7d6c4c9888bd8"
  },
  {
-  "function": "func_8000D9E0",
+  "function": "setAudioLevels",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2635 under its own settings (the saved C: 60); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703381.953202,

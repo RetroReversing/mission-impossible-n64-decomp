@@ -1,6 +1,6 @@
 typedef struct { s16 a; s16 b; s16 val; } Item;
 typedef struct { u16 a; u16 count; Item *list; u32 c; } Entry;
-s32 func_80068820(void *, void *);
+s32 loadArchive(void *, void *);
 void *func_8000E8F4(u16, s32);
 s32 func_80068B50(s32);
 Entry *loadBank(s32, u32);
@@ -35,7 +35,7 @@ void initAnimBanks(void) {
     u32 n;
     u32 i;
 
-    animBankArchive = func_80068820(D_63E510, D_785160);
+    animBankArchive = loadArchive(D_63E510, D_785160);
     animCache = func_8000E8F4(0xC, osTvType ? 0x2A30 : 0x2328);
     n = func_80068B50(animBankArchive);
     animInfos = loadBank(animBankArchive, n - 1);

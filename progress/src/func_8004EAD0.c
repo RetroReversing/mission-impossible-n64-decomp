@@ -10,13 +10,13 @@ void func_80046184(void);
 s32 func_80046224(s16);
 s32 func_800462B8(void);
 void clearSaveSlot(s16);
-Save *func_8004634C(void);
+Save *getCurrentSlot(void);
 u8 func_80046368(void);
 void func_80046398(s16);
 u8 func_800463AC(s16);
 void func_80049E30(s16, s16, u8, s16, u8, s16);
 void func_8004A740(s16, s16, u8, s16, u8, s16, Save *);
-void func_8004F794(void);
+void applySettingsSlot(void);
 s8 func_800508B8(s32);
 void showMenuBlips(Icon *);
 void hideMenuBlips(Icon *);
@@ -138,7 +138,7 @@ void func_8004EAD0(void) {
                 break;
             }
             playSoundAt(7, 0, 0);
-            func_8004F794();
+            applySettingsSlot();
             func_8006C2F0();
             hideMenuBlips(D_80089CFC);
             hideMenuBlips(D_80089D2C);
@@ -165,7 +165,7 @@ void func_8004EAD0(void) {
                                 err = func_80046224(slot);
                             }
                             if (err == 0) {
-                                *func_8004634C() = copy;
+                                *getCurrentSlot() = copy;
                                 err = func_800462B8();
                             }
                         }
@@ -190,7 +190,7 @@ void func_8004EAD0(void) {
                     if (func_800463AC(slot)) {
                         copying = 1;
                         menu = 0;
-                        copy = *func_8004634C();
+                        copy = *getCurrentSlot();
                         src = slot;
                         playSoundAt(7, 0, 0);
                     } else {

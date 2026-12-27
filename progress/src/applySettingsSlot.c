@@ -1,0 +1,36 @@
+typedef struct Sub { u16 key; u8 flags; u8 pad[17]; } Sub;
+typedef struct Ent { u16 key; u8 flags; u8 pad[13]; Sub *subs; } Ent;
+
+extern Ent menuItems[];
+
+void *getCurrentSlot(void);
+void setAudioLevels(u8, u8);
+void func_8000DA50(u8);
+void func_80055228(s8);
+void func_8000E304(u8);
+s8 func_8003C2E4(void);
+void toggleMirrorFlag(s32);
+void setAspectRatio(u8);
+
+/* Push the current slot's saved options to audio, display and menu state, then clear the low 3 flag bits on every menu item and sub-item. */
+void applySettingsSlot(void) {
+    u8 *settings;
+    s16 itemIdx;
+    s16 subIdx;
+
+    settings = getCurrentSlot();
+    setAudioLevels(settings[0xC], settings[0xD]);
+    func_8000DA50(settings[0xB]);
+    func_80055228(*(s8 *)(settings + 0xA));
+    func_8000E304(settings[0x11]);
+    if (settings[0x10] != func_8003C2E4()) {
+        toggleMirrorFlag(0);
+    }
+    setAspectRatio(settings[0xE]);
+    for (itemIdx = 0; menuItems[itemIdx].key != 0; itemIdx++) {
+        menuItems[itemIdx].flags &= 0xF8;
+        for (subIdx = 0; menuItems[itemIdx].subs[subIdx].key != 0; subIdx++) {
+            menuItems[itemIdx].subs[subIdx].flags &= 0xF8;
+        }
+    }
+}

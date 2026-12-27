@@ -12,7 +12,7 @@ typedef struct { u8 pad0[4]; u8 mission[3]; u8 part[3]; u8 padA[0x16]; } Save;
 extern Icon D_80089D2C[];
 extern Msg menuItems[];
 char *getString(s32);
-Save *func_8004634C(void);
+Save *getCurrentSlot(void);
 u8 func_800463AC(s16);
 void drawChoiceMenu(s32 *, s16, u16);
 void func_80051DD8(s32 *, s16, s16, s16, s16);
@@ -36,7 +36,7 @@ void func_8004A740(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5, Sav
     s32 g;
     Save *save;
 
-    save = func_8004634C();
+    save = getCurrentSlot();
     g = beginFrameDl();
     func_8006C3A4(&g);
     drawBlip(&g, D_80089D2C[0].id, 0xFF);

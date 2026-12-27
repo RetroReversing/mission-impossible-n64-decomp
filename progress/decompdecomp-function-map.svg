@@ -464,7 +464,7 @@
 <g><title>func_8000D9D4: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000D9E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setAudioLevels: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000DA50: {&#x27;matched&#x27;: 1}</title>
@@ -566,7 +566,7 @@
 <g><title>func_8000EA9C: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EAB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setAspectRatio: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000EAC0: {&#x27;matched&#x27;: 1}</title>
@@ -1622,7 +1622,7 @@
 <g><title>func_8003C2E4: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C2F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>toggleMirrorFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C314: {&#x27;matched&#x27;: 1}</title>
@@ -1802,7 +1802,7 @@
 <g><title>removeSlotOfKind: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041CB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>adjustSlotValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>menuResetSlots: {&#x27;matched&#x27;: 1}</title>
@@ -1925,7 +1925,7 @@
 <g><title>clearSaveSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004634C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getCurrentSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046368: {&#x27;matched&#x27;: 1}</title>
@@ -2192,7 +2192,7 @@
 <g><title>resetMenuState: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004F794: {&#x27;matched&#x27;: 1}</title>
+<g><title>applySettingsSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>saveMenuCursor: {&#x27;matched&#x27;: 1}</title>
@@ -2525,7 +2525,7 @@
 <g><title>func_80055398: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800553B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkMenuEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80055524: {&#x27;matched&#x27;: 1}</title>
@@ -3731,7 +3731,7 @@
 <g><title>romDmaRead: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068820: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadArchive: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068990: {&#x27;matched&#x27;: 1}</title>

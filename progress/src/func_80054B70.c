@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 int func_80068B50(char *); /* matched callee */
 s32 func_8000E8F4(M2C_UNK, M2C_UNK);                /* extern */
-s8 *func_80068820(M2C_UNK *, M2C_UNK *);            /* extern */
+s8 *loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
 extern s32 osTvType;
 extern s32 bankSlots;
 extern s8 *bankDataBase;
@@ -30,7 +30,7 @@ void func_80054B70(void) {
     M2C_UNK var_a1;
     s8 *temp_v0;
 
-    temp_v0 = func_80068820(&D_801470, &D_82A280);
+    temp_v0 = loadArchive(&D_801470, &D_82A280);
     bankDataBase = temp_v0;
     D_8009C768 = func_80068B50(temp_v0);
     var_a1 = 0xBB8;
