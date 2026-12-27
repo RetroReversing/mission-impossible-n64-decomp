@@ -19,19 +19,19 @@ extern f32 m2c_fbits;
 s32 debugPrint();
 s32 sprintf();
 
-void scriptDumpStack(s16 *arg0) {
-    char sp10[0x40];
-    char *var_s1;
-    s32 var_s0;
+/* Debug helper: prints each value on the script stack, bottom to top, through debugPrint (a no-op in this build). */ void scriptDumpStack(s16 *script) {
+    char line[0x40];
+    char *entry;
+    s32 i;
 
-    var_s0 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x98) > 0) {
-        var_s1 = arg0;
+    i = 0;
+    if (M2C_FIELD(script, s32 *, 0x98) > 0) {
+        entry = script;
         do {
-            sprintf(sp10, "SOOLStack[%d]=%d", var_s0, *(s16 *)var_s1);
-            debugPrint(sp10);
-            var_s0 += 1;
-            var_s1 += 2;
-        } while (var_s0 < M2C_FIELD(arg0, s32 *, 0x98));
+            sprintf(line, "SOOLStack[%d]=%d", i, *(s16 *)entry);
+            debugPrint(line);
+            i += 1;
+            entry += 2;
+        } while (i < M2C_FIELD(script, s32 *, 0x98));
     }
 }

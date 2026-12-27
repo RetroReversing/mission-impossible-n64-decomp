@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003A91C();
+M2C_UNK clearRadarBlips();
 M2C_UNK drawRadarBlips(s32);
 s32 runMenuFade(s32);
-s32 func_8003AAD0();
+s32 updateMenuFade();
 s32 runSelectMenuTitle(s32);
 M2C_UNK drawMenuFrame(s32);
 M2C_UNK drawFillRect(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32);
@@ -31,7 +31,7 @@ extern u16 menuFlags;
 s32 updateMenuScreen(s32 ctx) {
     if (menuFlags & 4) {
         menuFlags &= 0xDF;
-        if (func_8003AAD0() & 0xFF) {
+        if (updateMenuFade() & 0xFF) {
             menuFlags &= 0xFB;
         }
     } else if (menuFlags & 8) {
@@ -50,7 +50,7 @@ s32 updateMenuScreen(s32 ctx) {
         drawFillRect(ctx, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
     }
     if (menuFlags & 0x80) {
-        func_8003A91C();
+        clearRadarBlips();
         menuFlags &= 0x7F;
     } else if (menuFlags & 1) {
         drawMenuFrame(ctx);

@@ -36,7 +36,7 @@ void updateCameraMatrices(Cmd **);
 void loadCollisionArea(s32);
 void func_8001DB74(void);
 void func_80026980(void);
-u16 func_80027394(void);
+u16 getMenuCursor(void);
 void func_80027420(s8);
 void func_8002742C(void);
 void drawCurrentAreaBlip(Cmd **);
@@ -65,7 +65,7 @@ void func_8003A618(s32);
 void func_8003A630(s16);
 s16 func_8003A6DC(void);
 void updateMenuScreen(Cmd **);
-void func_8003A91C(void);
+void clearRadarBlips(void);
 s32 runOptionMenu(s16);
 void showImageScreen(s16, s16, u8, s16, s32);
 void func_8003BE94(void);
@@ -329,7 +329,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             startRumble(0);
         }
         D_8009C464 = 0;
-        if (!func_8003D0F4() && func_80027394()) {
+        if (!func_8003D0F4() && getMenuCursor()) {
             func_8003EC10(func_8000EB20());
         }
         if (func_80027EFC() && (getButtonsPressed() & 0x8000)) {
@@ -417,7 +417,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     clearBankSlotTableCache();
     stopSoundSlots();
     func_8000C694(0);
-    func_8003A91C();
+    clearRadarBlips();
     func_80055BD0();
     freeTaskPools();
     freeStageLists();
@@ -433,7 +433,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         ret = 2;
     } else if (D_80089928 == 0) {
         ret = 0;
-    } else if (func_80027394() == 0) {
+    } else if (getMenuCursor() == 0) {
         ret = 1;
     } else if (checkMenuEntries() == 1) {
         ret = 2;

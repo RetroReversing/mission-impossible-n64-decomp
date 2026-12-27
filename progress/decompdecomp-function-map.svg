@@ -1028,7 +1028,7 @@
 <g><title>func_80026980: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800269B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getElapsedTimerTicks: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80026A24: {&#x27;matched&#x27;: 1}</title>
@@ -1055,13 +1055,13 @@
 <g><title>func_80027324: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027394: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMenuCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800273A0: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800273AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMenuCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80027420: {&#x27;matched&#x27;: 1}</title>
@@ -1538,7 +1538,7 @@
 <g><title>updateMenuScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A91C: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearRadarBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawRadarBlips: {&#x27;matched&#x27;: 1}</title>
@@ -1547,7 +1547,7 @@
 <g><title>runMenuFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003AAD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateMenuFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runSelectMenuTitle: {&#x27;matched&#x27;: 1}</title>

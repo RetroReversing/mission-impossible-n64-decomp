@@ -2667,7 +2667,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3fcc4a1a411a0a21430a1c708f0dd00545f165e8bb8d5580f6bf62a6998d41ee"
  },
  {
-  "function": "func_800273AC",
+  "function": "setMenuCursor",
   "text": "Best 495 (82.9%). Remaining diff is block layout: target tests arg0<=0 with blez jumping to a zero-store block placed mid-function, then beqz on D_800862B5 falls to a B1<arg0 test; candidate always emits blez to the zero block at the end (blez 0x64) and reorders the three stores. Tried: zero-case-first early return (525, bgtz form), `if (B5)` instead of `!= 0` (495 same diff), if/else-if/else chain (495 same diff). Next step: try a switch-free form where the B2=0 store is shared with the final else (e.g. assign D_800862B2 inside a single if/else with the 0 branch being the else of arg0>0 but storing via a temp), or try_local_repairs(branch_orientation) on the saved 495 revision.",
   "by": "claude-haiku-78",
   "created_at": 1797195392.4768698,
@@ -2676,7 +2676,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b0ce254374abac353bbb0e83b1872183e7c2ebd8502b2fd63b3d8932d706f943"
  },
  {
-  "function": "func_8003A91C",
+  "function": "clearRadarBlips",
   "text": "Loop over a 2-byte-stride array at D_8008932C: arg = D[i] (lh, offset 2*i), loop test on D[6*i] (new i). Target keeps a single counter in $s0 with a 0x18 frame (only ra+s0 saved) and re-materialises the D address per access (lui/lh each time). Best C scored 786 in saved history, not reproduced: writing the address via hoisted pointer or via (s8*)&D + offset makes gcc spill extra $s1/$s2 and grow the frame to 0x20. Tried: u8 counter (1352), s32 counter with &D + (i*2) (1787). Next step: find a loop form that avoids hoisting the global address (e.g. index through a volatile-like temporary, or write the test with the same expression as the body), and check the saved best revision before rewriting.",
   "by": "claude-haiku-79",
   "created_at": 1797195490.712959,
@@ -2694,7 +2694,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dd61bb449e9be0e5a8a8f8f6d4aad2ec565b0fa3033a6406a02a373e84aa2f07"
  },
  {
-  "function": "func_8003AAD0",
+  "function": "updateMenuFade",
   "text": "Best 110 (revision 5baadc4819e8f5437fef): func_8003AAD0(s32 arg0) passes arg0 through as the first of nine args to func_80056300 (4 register args + 5 stack args, last is (s32)D_800892E5). Remaining diff: result variable lives in $v0 in target (move $v0,$zero / addiu $v0,$zero,1) but in $v1 in ours with an extra move $v0,$v1. Tried: s16 temp (110), return-in-branch form (200, bgtzl), flipping the signed temp (110). Next step: make the result variable an s32 that is assigned only once on each path (e.g. select via a ternary) to get the return in $v0 without the trailing move.",
   "by": "claude-haiku-79",
   "created_at": 1797195548.392283,

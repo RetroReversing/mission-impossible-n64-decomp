@@ -18,8 +18,8 @@ extern u8 menuButtonLatch;
 extern u8 lastMenuPart;
 extern u8 lastMenuSel;
 void func_80027324(void);
-u16 func_80027394(void);
-void func_800273AC(s16);
+u16 getMenuCursor(void);
+void setMenuCursor(s16);
 s8 runMenuChoice(s32);
 void func_80046910(u8);
 void func_80046A34(s8);
@@ -72,7 +72,7 @@ loop:
                 return 0;
             }
             if (result == 1) {
-                if (func_80027394()) {
+                if (getMenuCursor()) {
                     switch (D_8008AC28) { case 0: pairIdx = item*2; break; case 1: pairIdx = item*2+1; break; case -1: default: pairIdx = -1; break; }
                     if (pairIdx != -1 && D_8008A4E8[pairIdx].unk4 != 0 && D_8008A4E8[pairIdx].unk8 != 0) {
                         func_80047CF8(&D_8008A4E8[pairIdx], 1, 0);
@@ -117,7 +117,7 @@ loop:
                     return *stepCount == sub;
                 }
             }
-            func_800273AC(func_80027394());
+            setMenuCursor(getMenuCursor());
         }
         (*stepCount)++;
         sub++;

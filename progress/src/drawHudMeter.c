@@ -1,5 +1,5 @@
 u8 objHasFlagBits(void *, s32);
-u16 func_80027394(void);
+u16 getMenuCursor(void);
 u8 func_80027778(void);
 u8 func_8003C348(s32);
 u8 func_8003D0F4(void);
@@ -13,7 +13,7 @@ void drawBlip(void *, s16, s32);
 void func_80065AF8(void *, s32, s32, s32, s32, s32, s32);
 extern s32 osTvType;
 extern u8 menuPendingFlags;
-extern u8 D_800862B1;
+extern u8 menuCursorMax;
 extern u8 D_800862B4;
 extern s16 D_800862B6;
 extern u8 D_800862B8;
@@ -21,7 +21,7 @@ extern s16 D_80093A80;
 extern s16 D_80093A82;
 extern s16 D_80093A84;
 extern u32 D_800A9278;
-extern u32 D_800BB238;
+extern u32 timerBaseFrame;
 
 /* Draws the HUD meter and its icon. The icon follows the held powerup bits in menuPendingFlags; the meter
  * bar advances one step every 5 (or 6) ticks while the frame counter is below 4. */
@@ -79,7 +79,7 @@ void drawHudMeter(void *arg0) {
     drawFillRect(arg0, 0x3C, 0xDA, 0x123, 0xDC, 0xFF, 0, 0, 0x4B);
     if (func_8003C348(0x20) || objHasFlagBits(getPlayer(), 0x40) || D_800862B8 == 0) {
         D_800862B8 = 0;
-        D_80093A80 = func_80027394() * 231 / D_800862B1;
+        D_80093A80 = getMenuCursor() * 231 / menuCursorMax;
         offset = D_80093A82 - D_80093A80;
         offset = D_800862B6 * (offset / 4) - 0x3C;
         D_80093A84 = D_80093A82 - offset;
@@ -88,9 +88,9 @@ void drawHudMeter(void *arg0) {
         setBlipPos(D_800862B6 + 0x6F, D_80093A84 - 8, 0xD2);
         drawBlip(arg0, D_800862B6 + 0x6F, 0xFF);
         if (osTvType != 0) {
-            ticks = (getFrameCount() - D_800BB238) / 6;
+            ticks = (getFrameCount() - timerBaseFrame) / 6;
         } else {
-            ticks = (getFrameCount() - D_800BB238) / 5;
+            ticks = (getFrameCount() - timerBaseFrame) / 5;
         }
         if (ticks > 0) {
             D_800862B6++;
@@ -99,26 +99,26 @@ void drawHudMeter(void *arg0) {
                 D_800862B8 = 1;
                 D_80093A82 = D_80093A80;
             }
-            D_800BB238 = getFrameCount();
+            timerBaseFrame = getFrameCount();
             D_800862B4 = 1;
         }
     } else {
-        D_80093A82 = D_80093A80 = func_80027394() * 231 / D_800862B1;
+        D_80093A82 = D_80093A80 = getMenuCursor() * 231 / menuCursorMax;
         func_80065AF8(arg0, 0x39, 0x3C, 0xD9, (s16)(D_80093A80 + 0x3C), 0xDD, 0xFF);
         radarLoadBlip(D_800862B6 + 0x15);
         setBlipPos(D_800862B6 + 0x15, D_80093A80 + 0x34, 0xD3);
         drawBlip(arg0, D_800862B6 + 0x15, 0xFF);
         if (osTvType != 0) {
-            ticks = (getFrameCount() - D_800BB238) / 6;
+            ticks = (getFrameCount() - timerBaseFrame) / 6;
         } else {
-            ticks = (getFrameCount() - D_800BB238) / 5;
+            ticks = (getFrameCount() - timerBaseFrame) / 5;
         }
         if (ticks > 0) {
             D_800862B6++;
             if (D_800862B6 >= 4) {
                 D_800862B6 = 0;
             }
-            D_800BB238 = getFrameCount();
+            timerBaseFrame = getFrameCount();
             D_800862B4 = 1;
         }
     }

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798349431.761258,
- "revision": 2429,
+ "saved_at": 1798349603.523886,
+ "revision": 2433,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2098,14 +2098,12 @@
   "func_80026980": {
    "vram": 2147641728,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80026980.c"
+   "readable": false
   },
-  "func_800269B0": {
+  "getElapsedTimerTicks": {
    "vram": 2147641776,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_800269B0.c"
+   "readable": true
   },
   "func_80026A24": {
    "vram": 2147641892,
@@ -2141,32 +2139,27 @@
   "func_80027318": {
    "vram": 2147644184,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80027318.c"
+   "readable": false
   },
   "func_80027324": {
    "vram": 2147644196,
    "matched_by": "manual-5f8ae2b05add4175",
-   "readable": false,
-   "build": "src/main/func_80027324.c"
+   "readable": false
   },
-  "func_80027394": {
+  "getMenuCursor": {
    "vram": 2147644308,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80027394.c"
+   "readable": false
   },
   "func_800273A0": {
    "vram": 2147644320,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800273A0.c"
+   "readable": false
   },
-  "func_800273AC": {
+  "setMenuCursor": {
    "vram": 2147644332,
    "matched_by": "manual-2cb48e9fca564710",
-   "readable": false,
-   "build": "src/main/func_800273AC.c"
+   "readable": true
   },
   "func_80027420": {
    "vram": 2147644448,
@@ -2999,10 +2992,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8003A91C": {
+  "clearRadarBlips": {
    "vram": 2147723548,
    "matched_by": "manual-ecde735958e84f61",
-   "readable": false
+   "readable": true
   },
   "drawRadarBlips": {
    "vram": 2147723664,
@@ -3014,10 +3007,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8003AAD0": {
+  "updateMenuFade": {
    "vram": 2147723984,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "runSelectMenuTitle": {
    "vram": 2147724100,
@@ -5319,8 +5312,7 @@
   "func_80059AC8": {
    "vram": 2147850952,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80059AC8.c"
+   "readable": false
   },
   "func_80059AEC": {
    "vram": 2147850988,
@@ -6021,8 +6013,7 @@
   "func_8005F654": {
    "vram": 2147874388,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F654.c"
+   "readable": false
   },
   "func_8005F680": {
    "vram": 2147874432,
@@ -6632,7 +6623,7 @@
   "scriptDumpStack": {
    "vram": 2147887688,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "resetDepthSort": {
    "vram": 2147887808,
@@ -11041,7 +11032,7 @@
    "status": "open"
   },
   {
-   "name": "func_800269B0",
+   "name": "getElapsedTimerTicks",
    "vram": 2147641776,
    "size": 116,
    "status": "open"
@@ -11095,7 +11086,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027394",
+   "name": "getMenuCursor",
    "vram": 2147644308,
    "size": 12,
    "status": "open"
@@ -11107,7 +11098,7 @@
    "status": "open"
   },
   {
-   "name": "func_800273AC",
+   "name": "setMenuCursor",
    "vram": 2147644332,
    "size": 116,
    "status": "open"
@@ -12061,7 +12052,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003A91C",
+   "name": "clearRadarBlips",
    "vram": 2147723548,
    "size": 116,
    "status": "open"
@@ -12079,7 +12070,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003AAD0",
+   "name": "updateMenuFade",
    "vram": 2147723984,
    "size": 116,
    "status": "open"
@@ -20523,6 +20514,12 @@
    "kind": "func"
   },
   {
+   "name": "getElapsedTimerTicks",
+   "address": 2147641776,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "drawHudMeter",
    "address": 2147641960,
    "size": 1560,
@@ -20544,6 +20541,18 @@
    "name": "setMenuFlagB",
    "address": 2147644132,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "getMenuCursor",
+   "address": 2147644308,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "setMenuCursor",
+   "address": 2147644332,
+   "size": 116,
    "kind": "func"
   },
   {
@@ -21039,6 +21048,12 @@
    "kind": "func"
   },
   {
+   "name": "clearRadarBlips",
+   "address": 2147723548,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "drawRadarBlips",
    "address": 2147723664,
    "size": 200,
@@ -21048,6 +21063,12 @@
    "name": "runMenuFade",
    "address": 2147723864,
    "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "updateMenuFade",
+   "address": 2147723984,
+   "size": 116,
    "kind": "func"
   },
   {
@@ -25395,6 +25416,24 @@
    "kind": "data"
   },
   {
+   "name": "menuCursorMax",
+   "address": 2148033201,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "menuCursor",
+   "address": 2148033202,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "menuJumpToLast",
+   "address": 2148033205,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "partDlBuf",
    "address": 2148033264,
    "size": 4,
@@ -25427,6 +25466,12 @@
   {
    "name": "menuFadeAlpha",
    "address": 2148045539,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "menuFadeLevel",
+   "address": 2148045540,
    "size": 1,
    "kind": "data"
   },
@@ -28241,6 +28286,12 @@
   {
    "name": "stageSlotTable",
    "address": 2148249704,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "timerBaseFrame",
+   "address": 2148250168,
    "size": 8,
    "kind": "bss"
   },
@@ -33044,7 +33095,7 @@
   },
   {
    "address": 2148250168,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -33300,6 +33351,7 @@
   "clearCameraMode": "camera",
   "clearMenuItemStates": "menu",
   "clearMessageState": "gfx",
+  "clearRadarBlips": "menu",
   "cmdStreamStep": "audio",
   "collectActiveRects": "collision",
   "collectAreaBoxes": "collision",
@@ -33636,6 +33688,7 @@
   "scriptCheckAttackHit": "ai",
   "scriptClearObjFlags": "ai/script",
   "scriptDeactivateActor": "ai",
+  "scriptDumpStack": "ai/script",
   "scriptEntityPath": "ai",
   "scriptFindActorTask": "ai",
   "scriptGetActorAnimPercent": "ai/script",
@@ -33687,6 +33740,7 @@
   "scriptSetObjMoveProgress": "ai/script",
   "scriptSetObjRadius": "ai/script",
   "scriptSetObjSound": "ai/script",
+  "scriptSetRecordByte": "ai/script",
   "scriptSetSightAndAim": "ai",
   "scriptSetSightSpot": "ai",
   "scriptSetSoundSource": "audio",
@@ -33725,6 +33779,7 @@
   "setEntryBounds": "collision",
   "setGadgetActive": "ai",
   "setInteractorField": "ai",
+  "setMenuCursor": "menu",
   "setMenuItemTextStyle": "menu",
   "setMessage": "hud",
   "setMusicTrack": "audio",
@@ -33825,6 +33880,7 @@
   "updateClipModes": "camera",
   "updateEntityPath": "ai",
   "updateFade": "collision",
+  "updateMenuFade": "menu",
   "updateMenuInput": "menu",
   "updateMenuScreen": "menu",
   "updateObjAnims": "ai",

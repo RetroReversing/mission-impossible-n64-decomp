@@ -26065,7 +26065,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_800269B0": {
+  "getElapsedTimerTicks": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -26075,12 +26075,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1797195405.6515,
-   "attempt_id": 1267015358781,
-   "source_sha256": "af6c8d3083ea958266f29110412388bcb469a1667178800e78f9894a8cbd6649",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "49470ad0df9c29e3419d20cd3b1b76034264159d6d8989321b664449f03609f3",
+   "recorded_at": 1798349577.235685,
+   "attempt_id": 1267015363376,
+   "source_sha256": "01334b7ee2eda6a3d09ce311b99eafd87fa0bd99c19125d7dcbfccf25dd6332d",
+   "header_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41",
+   "context_version": 20,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -26094,7 +26094,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -26116,7 +26116,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -26125,24 +26125,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41"
    },
    "target_sha256": "11046b2cb48d00276ddc25c69d97652c31287fc685cbc3817b4155323f7a7993",
    "relocations_sha256": "5d024316e1782329f1eb39f99c15e877d50e47ae85ca1b5a8d6d5648c1a56ee3",
@@ -26800,7 +26785,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80027394": {
+  "getMenuCursor": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -26970,7 +26955,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_800273AC": {
+  "setMenuCursor": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -26980,12 +26965,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "2e06a91866a4883afc7b869624d43a2d798cb053fa13ff7362157944e4e402d4",
-   "recorded_at": 1798254343.208991,
-   "attempt_id": 1267015362184,
-   "source_sha256": "d2e721797bfb661ce8f34f6cf8a5f623a182f3bd550ef38ae1f058efdf4d2104",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "22fc08631e241737c93d59d46fadb6e76e9aa5d612abc4f83bb30e335b29dadc",
+   "recorded_at": 1798349533.2921002,
+   "attempt_id": 1267015363375,
+   "source_sha256": "947ba1f72612eff18fe421e725dd3aa85568a9e56d4519fe5ca3b1996d66e98d",
+   "header_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41",
+   "context_version": 20,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -27021,7 +27006,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -27030,24 +27015,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41"
    },
    "target_sha256": "95c13bac47958cdc380d2abb30e5e5a2feff4b18f5079036a986183177e905fe",
    "relocations_sha256": "f69be61819d62ed2a78147d679688868fa9f3a4f5e56a875a21a133ce9577d18",
@@ -39500,7 +39470,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8003A91C": {
+  "clearRadarBlips": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -39510,12 +39480,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "2e06a91866a4883afc7b869624d43a2d798cb053fa13ff7362157944e4e402d4",
-   "recorded_at": 1798254216.561973,
-   "attempt_id": 1267015362179,
-   "source_sha256": "cce7bf421725d7ac10815e388178c7d69de2c7043f4c87295db8ba9ab657f527",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "a98dc873d8666dace7299930fbe3132060b131f86e1910c4db813326b6aed58e",
+   "recorded_at": 1798349451.061404,
+   "attempt_id": 1267015363373,
+   "source_sha256": "8b6db004f9617cd26b09702e488e4e1ab43e532f024aec52569287251953cfd2",
+   "header_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41",
+   "context_version": 20,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -39551,7 +39521,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -39560,24 +39530,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41"
    },
    "target_sha256": "d0b45189df1f861f57249c0f1c508775562de01febf3ce86c6363bf8e3e8041e",
    "relocations_sha256": "ebddfaa955e8232bccd5d35c3ca7d997e19a0d1d1b90ed441b7e72a3e72ac6c7",
@@ -39725,7 +39680,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8003AAD0": {
+  "updateMenuFade": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -39735,12 +39690,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1797204193.720126,
-   "attempt_id": 1267015359221,
-   "source_sha256": "d92bd67a4dbf1a0861712e783b237a19230252577021458d62bd8635fb78b18c",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "e833fdafbb284e070e3c445b817ed61b5d53efc3dbb6eb82c0188ddd4fa05855",
+   "recorded_at": 1798349523.0568168,
+   "attempt_id": 1267015363374,
+   "source_sha256": "ab9adf9ed2cb2b92aa0065601b450a579502157adc066cca9efd0c4432a12938",
+   "header_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41",
+   "context_version": 20,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -39754,7 +39709,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -39776,7 +39731,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -39785,24 +39740,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41"
    },
    "target_sha256": "ec2d21dea8ba81d2c65aff0c0a81254cb3b6faa8f60c6128c3325b9445d3894d",
    "relocations_sha256": "e5415213b23ef1b76ae43eb106e05810d8464ec0349a9d11e04d613f7633d631",
@@ -92810,12 +92750,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1797185241.2065809,
-   "attempt_id": 1267015357970,
-   "source_sha256": "962f0c191c92c74bd02fe25f013125bb2962e9a6fff69ed2192ef2e8f3d9b6af",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "a98dc873d8666dace7299930fbe3132060b131f86e1910c4db813326b6aed58e",
+   "recorded_at": 1798349450.6834838,
+   "attempt_id": 1267015363372,
+   "source_sha256": "36dba1115f4b9cf84fe94ba3fa5e2ea5b326b228a276297cf4bec1c6a6f9fb08",
+   "header_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41",
+   "context_version": 20,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -92829,7 +92769,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -92851,7 +92791,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -92860,24 +92800,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41"
    },
    "target_sha256": "b9799de7e83b4b85c13c73113e16e511390803cd9e653a0bdeffd245d3a9408f",
    "relocations_sha256": "618905210c1d2fc83caffe43f6f508d7a39827f67a7a566c3663c31a59465d24",
@@ -125765,7 +125690,7 @@
   "3d3b2d938fd1d0c5a684207bc00754974bebee1db7acb403d6c5373c9e34bf1e": "typedef struct { f32 x, y, z; } Vec3;\ntypedef struct { s16 x, index, z; } Cell;\ntypedef struct {\n    u8 pad00[0x12];\n    u8 kind;\n    u8 pad13;\n    u16 flags;\n    u8 pad16[2];\n    Vec3 pos;\n    Vec3 start;\n    u16 ground;\n    u16 pad32;\n    f32 angle;\n    s32 unk38;\n    f32 t;\n} Obj;\n\nvoid objSetFlags(void *, s32);\nvoid objClearFlags(void *, s32);\nvoid objSetPosition(void *, void *);\ns32 pathCellFlags(u16, u16, s32);\nvoid worldToCell(void *);\ns32 moveBlocked(f32 *, f32 *, u8);\ns32 floorHeightAt(s32, s32, s32);\ns16 findAreaAt(s32, s32, s32);\ns32 sweepAreaHit(f32 *, f32 *, void *);\nf32 sinRad(f32);\nf32 cosRad(f32);\nextern s32 osTvType;\nextern u8 arcHorizLock;\nextern u8 arcHorizLockEnabled;\n\n/* Advances an arc-flying object by one frame: a parabolic hop (kind 0 or 1),\n * stopped by floors, walls and the ground height it last landed on. */\nvoid updateArcProjectile(Obj *o, f32 dt) {\n    Vec3 dir;\n    Vec3 d;\n    Cell c;\n    Vec3 a;\n    Vec3 b;\n    s32 hit;\n    f32 t;\n    s16 h;\n\n    a.x = o->pos.x;\n    a.y = o->pos.y;\n    a.z = o->pos.z;\n    dir.x = sinRad(o->angle);\n    dir.z = cosRad(o->angle);\n    t = o->t + dt / (osTvType != 0 ? 60.0f : 50.0f);\n    o->t = t;\n    d.x = 0.0f;\n    if (o->kind == 0) {\n        d.z = t * 300.0f;\n        b.y = t * -500.0f * t + t * 500.0f + o->start.y;\n    } else {\n        d.z = t * 800.0f;\n        b.y = t * -500.0f * t + t * 250.0f + o->start.y;\n    }\n    if (arcHorizLock != 0) {\n        b.x = a.x;\n        b.z = a.z;\n    } else {\n        b.x = d.x * dir.z + d.z * dir.x;\n        b.z = -d.x * dir.x + d.z * dir.z;\n        b.x += o->start.x;\n        b.z += o->start.z;\n    }\n    h = floorHeightAt(b.x, b.z, b.y);\n    if (b.y <= h) {\n        if (o->ground != 10000) {\n            if (o->ground < h) {\n                if ((u8)sweepAreaHit(&a.x, &b.x, &hit)) {\n                    b.y = a.y;\n                } else {\n                    b.y = o->ground;\n                }\n            } else {\n                b.y = h;\n            }\n            b.x = a.x;\n            b.z = a.z;\n            objClearFlags(o, 0x40);\n            objSetPosition(o, &b);\n        } else {\n            b.x = a.x;\n            b.z = a.z;\n            objClearFlags(o, 0x40);\n            objSetPosition(o, &b);\n            objSetFlags(o, 0x100);\n        }\n        return;\n    }\n    if (h < o->ground) {\n        if (o->ground != 10000) {\n          if (a.x != b.x || a.z != b.z) {\n            if ((u8)sweepAreaHit(&a.x, &b.x, &hit)) {\n                b.x = a.x;\n                b.y = a.y;\n                b.z = a.z;\n                objClearFlags(o, 0x40);\n                objSetPosition(o, &b);\n                return;\n            }\n            b.y = o->ground;\n          }\n        } else {\n            o->ground = h;\n        }\n    }\n    if (o->kind == 0) {\n        c.x = b.x;\n        c.z = b.z;\n        worldToCell(&c);\n        if ((u8)pathCellFlags(c.x, c.z, 0xA)) {\n            b.x = a.x;\n            b.z = a.z;\n        } else if ((u8)moveBlocked(&a.x, &b.x, 1)) {\n            b.x = a.x;\n            b.z = a.z;\n            o->unk38 = 0;\n            objClearFlags(o, 0x40);\n            objSetFlags(o, 0x100);\n        }\n    } else if (a.x != b.x || a.z != b.z) {\n        if ((u8)moveBlocked(&a.x, &b.x, 1)) {\n            b.x = a.x;\n            b.z = a.z;\n            b.y = o->ground;\n            if (arcHorizLockEnabled != 0) {\n                objClearFlags(o, 0x40);\n            } else {\n                arcHorizLock = 1;\n            }\n        }\n    }\n    if (findAreaAt(0, b.x, b.z) == -1) {\n        objClearFlags(o, 0x40);\n    }\n    objSetPosition(o, &b);\n}\n",
   "24669bbd65048fd5ee07fcc0784e262859019b15ff45b4b38a68959e5d606e59": "typedef struct { f32 x, y, z; } Vec;\ntypedef struct { u8 pad[0x18]; f32 x, y, z; u8 pad2[0x20]; f32 ang; } Cam;\ntypedef struct { s16 a, b, x0, y0, z0, x1, y1, z1; } Box;\ntypedef struct { s32 a; Box *box; u8 pad[0xA]; u8 kind; u8 p2[5]; f32 x, y, z; } Obj;\nextern void rotateVec2Deg(f32, f32 *, f32 *);\n/* Returns 1 if obj's position (or the centre of its box, for kind 1) lies in front of the player, relative to the player's facing angle, else 0. */ s32 isObjInFrontOfPlayer(Obj *obj) {\n    Vec v;\n    if (obj->kind == 1) {\n        s8 *b = (s8 *)obj->box;\n        v.x = (*(s16 *)(b + 4) + *(s16 *)(b + 0xA)) / 2.0f;\n        v.z = (*(s16 *)(b + 8) + *(s16 *)(b + 0xE)) / 2.0f;\n        v.x = v.x - ((Cam *)getPlayer())->x;\n        v.z = v.z - ((Cam *)getPlayer())->z;\n    } else {\n        v.x = obj->x - ((Cam *)getPlayer())->x;\n        v.z = obj->z - ((Cam *)getPlayer())->z;\n    }\n    rotateVec2Deg(-((Cam *)getPlayer())->ang, &v.x, &v.z);\n    if (v.z < 0.0f) return 0;\n    return 1;\n}\n",
   "d3d63de42bac312fdda69aad52e61bdd3fa89d0080db9f3df15f7dbc21645deb": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_8006C364(void); /* matched callee */\nextern s8 D_800862B4;\nextern s32 D_800BB238;\n\nvoid func_80026980(void) {\n    D_800BB238 = func_8006C364();\n    D_800862B4 = 1;\n}\n",
-  "af6c8d3083ea958266f29110412388bcb469a1667178800e78f9894a8cbd6649": "s32 func_8006C364(void);\nextern s32 D_80000300;\nextern s32 D_800BB238;\n\nu32 func_800269B0(void) {\n    u32 var_hi;\n\n    if (D_80000300 == 0) {\n        var_hi = (u32)(func_8006C364() - D_800BB238) / 5u;\n    } else {\n        var_hi = (u32)(func_8006C364() - D_800BB238) / 6u;\n    }\n    return var_hi;\n}\n",
+  "01334b7ee2eda6a3d09ce311b99eafd87fa0bd99c19125d7dcbfccf25dd6332d": "s32 getFrameCount(void);\nextern s32 osTvType;\nextern s32 timerBaseFrame;\n\n/* Returns how many timer ticks have passed since timerBaseFrame: one tick every 5 frames on NTSC, every 6 on PAL. */ u32 getElapsedTimerTicks(void) {\n    u32 ticks;\n\n    if (osTvType == 0) {\n        ticks = (u32)(getFrameCount() - timerBaseFrame) / 5u;\n    } else {\n        ticks = (u32)(getFrameCount() - timerBaseFrame) / 6u;\n    }\n    return ticks;\n}\n",
   "e2fbbdc3f8c7e07affc66ea365cf6f2a8fca227a69f38cf2f9df1dc8684c0766": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_8006C364(void); /* matched callee */\nextern s32 D_80000300;\nextern s32 D_800A9278;\n\nvoid func_80026A24(void) {\n    s32 var_v0;\n\n    if (D_80000300 != 0) {\n        var_v0 = func_8006C364() + 0x12C;\n    } else {\n        var_v0 = func_8006C364() + 0xFA;\n    }\n    D_800A9278 = var_v0;\n}\n",
   "2ae22b2737c4d769c1d523b6f1f0e9cd49bce01da0d12d63d9661d8beadd5145": "u8 func_80002624(void *, s32);\nu16 func_80027394(void);\nu8 func_80027778(void);\nu8 func_8003C348(s32);\nu8 func_8003D0F4(void);\nvoid *func_8003D330(void);\nvoid func_800638FC(s16, s16, s16);\nu32 func_8006C364(void);\nvoid func_8000D014(s32, s32, s32);\nvoid func_80056300(void *, s32, s32, s32, s32, s32, s32, s32, s32);\nvoid func_80063480(s16);\nvoid func_80063A10(void *, s16, s32);\nvoid func_80065AF8(void *, s32, s32, s32, s32, s32, s32);\nextern s32 D_80000300;\nextern u8 D_800862B0;\nextern u8 D_800862B1;\nextern u8 D_800862B4;\nextern s16 D_800862B6;\nextern u8 D_800862B8;\nextern s16 D_80093A80;\nextern s16 D_80093A82;\nextern s16 D_80093A84;\nextern u32 D_800A9278;\nextern u32 D_800BB238;\n\n/* Draws the HUD meter and its icon. The icon follows the held powerup bits in D_800862B0; the meter\n * bar advances one step every 5 (or 6) ticks while the frame counter is below 4. */\nvoid drawHudMeter(void *arg0) {\n    s16 icon;\n    s16 offset;\n    s32 ticks;\n    s32 n;\n\n    func_80063480(0x28);\n    func_80063480(0x28);\n    func_800638FC(0x28, 0x1D, 0xAE);\n    func_80063480(0x3D);\n    func_800638FC(0x3D, 0x1D, 0xAE);\n    func_80063480(5);\n    func_800638FC(5, 0x1D, 0xAE);\n    func_80063480(0x50);\n    func_800638FC(0x50, 0x1D, 0xAE);\n    if (!func_8003D0F4() && func_8003C348(0x80)) {\n        if (D_800862B0 & 4) {\n            if (func_80027778()) {\n                icon = 0x3D;\n                if (func_8006C364() >= D_800A9278) {\n                    func_8000D014(5, 0, 2);\n                    if (D_80000300 != 0) {\n                        D_800A9278 = func_8006C364() + 300;\n                    } else {\n                        D_800A9278 = func_8006C364() + 250;\n                    }\n                }\n            } else {\n                icon = 0x28;\n            }\n        } else if (D_800862B0 & 2) {\n            if (func_80027778()) {\n                icon = 5;\n            } else {\n                icon = 0x28;\n            }\n        } else if (D_800862B0 & 1) {\n            if (func_80027778()) {\n                icon = 0x50;\n            } else {\n                icon = 0x28;\n            }\n        } else {\n            icon = 0x28;\n        }\n    } else {\n        icon = 0x28;\n    }\n    func_80056300(arg0, 0x1C, 0xAD, 0x37, 0xE1, 0xA, 0xA, 0xA, 0xA);\n    func_80063A10(arg0, icon, 0xFF);\n    func_80056300(arg0, 0x3B, 0xD9, 0x124, 0xDD, 0xA, 0xA, 0xA, 0x32);\n    func_80056300(arg0, 0x3C, 0xDA, 0x123, 0xDC, 0xFF, 0, 0, 0x4B);\n    if (func_8003C348(0x20) || func_80002624(func_8003D330(), 0x40) || D_800862B8 == 0) {\n        D_800862B8 = 0;\n        D_80093A80 = func_80027394() * 231 / D_800862B1;\n        offset = D_80093A82 - D_80093A80;\n        offset = D_800862B6 * (offset / 4) - 0x3C;\n        D_80093A84 = D_80093A82 - offset;\n        func_80065AF8(arg0, 0x39, 0x3C, 0xD9, D_80093A84, 0xDD, 0xFF);\n        func_80063480(D_800862B6 + 0x6F);\n        func_800638FC(D_800862B6 + 0x6F, D_80093A84 - 8, 0xD2);\n        func_80063A10(arg0, D_800862B6 + 0x6F, 0xFF);\n        if (D_80000300 != 0) {\n            ticks = (func_8006C364() - D_800BB238) / 6;\n        } else {\n            ticks = (func_8006C364() - D_800BB238) / 5;\n        }\n        if (ticks > 0) {\n            D_800862B6++;\n            if (D_800862B6 >= 4) {\n                D_800862B6 = 0;\n                D_800862B8 = 1;\n                D_80093A82 = D_80093A80;\n            }\n            D_800BB238 = func_8006C364();\n            D_800862B4 = 1;\n        }\n    } else {\n        D_80093A82 = D_80093A80 = func_80027394() * 231 / D_800862B1;\n        func_80065AF8(arg0, 0x39, 0x3C, 0xD9, (s16)(D_80093A80 + 0x3C), 0xDD, 0xFF);\n        func_80063480(D_800862B6 + 0x15);\n        func_800638FC(D_800862B6 + 0x15, D_80093A80 + 0x34, 0xD3);\n        func_80063A10(arg0, D_800862B6 + 0x15, 0xFF);\n        if (D_80000300 != 0) {\n            ticks = (func_8006C364() - D_800BB238) / 6;\n        } else {\n            ticks = (func_8006C364() - D_800BB238) / 5;\n        }\n        if (ticks > 0) {\n            D_800862B6++;\n            if (D_800862B6 >= 4) {\n                D_800862B6 = 0;\n            }\n            D_800BB238 = func_8006C364();\n            D_800862B4 = 1;\n        }\n    }\n}\n",
   "692ac795aee7d2d80725967f3db3977fc0a834f91261983f7f1d41c90d18dc1e": "s32 getMenuObjA(void);\ns32 getMenuObjB(void);\nu16 getButtonsPressed(void);\nvoid setMenuFlagA(s32);\nvoid setMenuFlagB(s32);\ns32 hasMessage(void);\ns32 func_8003C348(s32);\ns32 getPlayer(void);\nu8 getMenuState(void);\nvoid setMenuState(s8);\ns32 hasSlotChanged(void);\nvoid func_80004244(s32, u16);\nvoid playSoundAt(s32, s32, s32);\nvoid showMessage(void);\ns32 closeMessage(void);\ns32 func_8006BEC4(void);\nextern u8 menuPendingFlags;\n\n/* Per-frame menu input. Returns 1 when the selected slot changed, 2 when the menu is idle and no pending state needs handling, otherwise 0. Button 0x8000 is A. */ s32 updateMenuInput(void) {\n    s32 obj;\n    s32 target;\n    s32 sound;\n    s32 choice;\n\n    if (func_8003C348(0x10) & 0xFF) {\n        return 0;\n    }\n    if (!(getButtonsPressed() & 0x8000)) {\n        return 0;\n    }\n    if (hasSlotChanged() & 0xFF) {\n        return 1;\n    }\n    if (menuPendingFlags & 4) {\n        setMenuState(0);\n        showMessage();\n        return 0;\n    }\n    if (hasMessage() & 0xFF) {\n        if (closeMessage() & 0xFF) {\n            return 0;\n        }\n        choice = func_8006BEC4() & 3;\n        switch (choice) {\n        case 0:\n            sound = 0x7D;\n            break;\n        case 1:\n            sound = 0x7E;\n            break;\n        case 2:\n            sound = 0x5F;\n            break;\n        default:\n            sound = 0;\n            break;\n        }\n        target = sound & 0xFFFF;\n        if (target == 0) {\n            return 0;\n        }\n        playSoundAt(target, getPlayer(), 0);\n        return 0;\n    }\n    if (menuPendingFlags & 2) {\n        if (getMenuObjA() == 0) {\n            return 0;\n        }\n        setMenuState(0);\n        setMenuFlagA(0);\n        if (*(u16 *) ((s8 *) getMenuObjA() + 0x6A) == 0xFFFF) {\n            return 0;\n        }\n        obj = getMenuObjA();\n        target = getMenuObjA();\n        func_80004244(obj, *(u16 *) ((s8 *) target + 0x6A));\n        return 0;\n    }\n    if (!(menuPendingFlags & 1)) {\n        if (!(getMenuState() & 0xFF)) {\n            return 2;\n        }\n    } else {\n    if (getMenuObjB() == 0) {\n        return 0;\n    }\n    setMenuState(0);\n    setMenuFlagB(0);\n    if (*(u16 *) ((s8 *) getMenuObjB() + 0x6A) == 0xFFFF) {\n        return 0;\n    }\n    obj = getMenuObjB();\n    target = getMenuObjB();\n    func_80004244(obj, *(u16 *) ((s8 *) target + 0x6A));\n    }\n    return 0;\n}\n",
@@ -125776,7 +125701,7 @@
   "a8022bbd4423b501c70c25e3b81a23149cd84100b3c55d005287b9aaafcd51d1": "u8 func_80055234(void);\nextern u8 D_800862B1;\nextern u8 D_800862B2;\nextern u8 D_800862B3;\n\nvoid func_80027324(void) {\n    s32 temp_v1;\n    u8 var_v0;\n\n    temp_v1 = func_80055234() & 0xFF;\n    switch (temp_v1) {\n        case 0:\n            var_v0 = 0xFF;\n            D_800862B2 = var_v0;\n            D_800862B1 = var_v0;\n            D_800862B3 = var_v0;\n            break;\n        case 1:\n            var_v0 = 0xE6;\n            D_800862B2 = var_v0;\n            D_800862B1 = var_v0;\n            D_800862B3 = var_v0;\n            break;\n        case 2:\n            var_v0 = 0xCD;\n            D_800862B2 = var_v0;\n            D_800862B1 = var_v0;\n            D_800862B3 = var_v0;\n            break;\n    }\n    return;\n}\n",
   "4e5e183bdb32e513fc7650c797bd594c3cd810b64742156ae47d032bfe06e616": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern u8 D_800862B2;\n\nu8 func_80027394(void) {\n    return D_800862B2;\n}\n",
   "f32a5eaabc76a109da0c7e777e8bb63023dfd78aa3c38e6ffc75d260f4adc81e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s8 D_800862B5;\n\nvoid func_800273A0(s8 arg0) {\n    D_800862B5 = arg0;\n}\n",
-  "d2e721797bfb661ce8f34f6cf8a5f623a182f3bd550ef38ae1f058efdf4d2104": "extern u8 D_800862B1; extern u8 D_800862B2; extern u8 D_800862B5;\nvoid func_800273AC(s16 a){ if (a > 0) { if (D_800862B5 != 0) { D_800862B2 = D_800862B1; return; } } else { D_800862B2 = 0; return; } if (a > D_800862B1) { D_800862B2 = D_800862B1; } else { D_800862B2 = a; } }\n",
+  "947ba1f72612eff18fe421e725dd3aa85568a9e56d4519fe5ca3b1996d66e98d": "extern u8 menuCursorMax; extern u8 menuCursor; extern u8 menuJumpToLast;\n/* Sets the menu cursor from a requested position: positions at or below 0 select the first item, a set menuJumpToLast flag selects the last item, and anything else is clamped to menuCursorMax. */ void setMenuCursor(s16 pos){ if (pos > 0) { if (menuJumpToLast != 0) { menuCursor = menuCursorMax; return; } } else { menuCursor = 0; return; } if (pos > menuCursorMax) { menuCursor = menuCursorMax; } else { menuCursor = pos; } }\n",
   "cad7faeb2deee895109629104ba8471378d48ffe3619e3cfdd75228bed56752c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s8 D_80093A90;\n\nvoid func_80027420(s8 arg0) {\n    D_80093A90 = arg0;\n}\n",
   "00ab9d760024a7f4b7f38a31b2ff22e3761bf717c76d2aaeda75bb5acd38ee29": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s8 D_800862C5;\n\nvoid func_8002742C(void) {\n    D_800862C5 = 1;\n}\n",
   "4b92b33cfd3848babac40e114059cf37b2fed115295c46da8d896775588efc70": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\n#endif\n\ns32 func_8003C348(s32);\nu16 func_8003C71C(void);\nvoid setBlipPos(s16, s16, s16);\nvoid func_80063928(s16, u16 *, u16 *);\nvoid func_8003C3C8(u16 *);\nvoid func_80063480(s16);\nvoid func_80063764(s16);\nvoid drawBlip(s32, s16, s32);\n\n/* Picks the blip icon for the current area code and, if there is one, draws it at the player's position on the map. */ void drawCurrentAreaBlip(s32 layer) {\n    u16 myPos[2];\n    u16 offset[2];\n    s16 blipId;\n    u32 areaCode;\n\n    blipId = -1;\n    areaCode = func_8003C71C() & 0xFFFF;\n    switch (areaCode) {\n    case 0xB:\n    case 0xC:\n        blipId = 0xD7;\n        break;\n    case 0x1F:\n    case 0x24:\n    case 0x27:\n        blipId = 0x7D;\n        break;\n    case 0x0:\n    case 0x1:\n    case 0x2:\n    case 0x2D:\n    case 0x34:\n    case 0x36:\n        blipId = 0xD6;\n        break;\n    default:\n        if (func_8003C348(0x80000) & 0xFF) {\n            blipId = 0xD8;\n        }\n        break;\n    }\n    if (blipId != -1) {\n        func_8003C3C8(myPos);\n        func_80063480(blipId);\n        func_80063764(blipId);\n        func_80063928(blipId, offset, &offset[1]);\n        setBlipPos(blipId, (s16)(myPos[0] - offset[0] + 2), (s16)(myPos[1] - offset[1] - 1));\n        drawBlip(layer, blipId, 0xFF);\n    }\n}\n",
@@ -125934,10 +125859,10 @@
   "e8d37faf4ea959dfa8f13098d26bf2d5db99ea628f34d0bea78f096bf8fa7f31": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s16 D_800892E0;\nextern s16 D_800892E2;\nextern s16 D_800892E4;\nextern s16 D_800A9510;\n\nvoid func_8003A6B0(void) {\n    D_800892E4 = 0xFF;\n    D_800892E2 = 0;\n    D_800892E0 = 0;\n    D_800A9510 = 0x80;\n}\n",
   "f09c4558861e3b1d378468f1a0313d1d62eacf391f913d2bb6581973193f1c52": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s16 D_800A9510;\n\ns16 func_8003A6DC(void) {\n    return D_800A9510;\n}\n",
   "8300151e8f008a3e78cc5a84e3e630648117c5ece57b8517d1973d5b1a1b8710": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8003A91C();\nM2C_UNK func_8003A990(s32);\ns32 func_8003AA58(s32);\ns32 func_8003AAD0();\ns32 runSelectMenuTitle(s32);\nM2C_UNK drawMenuFrame(s32);\nM2C_UNK drawFillRect(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32);\nextern u8 D_80093D30;\nextern u8 D_80093D31;\nextern u16 menuFlags;\n\n/* Runs one frame of the menu screen. menuFlags bits: 0x01 frame, 0x02 list, 0x04 closing, 0x08/0x10 transitions, 0x20 redraw background, 0x40 bars, 0x80 reset. */\ns32 updateMenuScreen(s32 ctx) {\n    if (menuFlags & 4) {\n        menuFlags &= 0xDF;\n        if (func_8003AAD0() & 0xFF) {\n            menuFlags &= 0xFB;\n        }\n    } else if (menuFlags & 8) {\n        if (func_8003AA58(ctx) & 0xFF) {\n            menuFlags = (menuFlags | 0x20) & 0xF7;\n        }\n    } else if (menuFlags & 0x10) {\n        if (runSelectMenuTitle(ctx) & 0xFF) {\n            menuFlags = (menuFlags & 0xEF) | 0x20;\n        }\n    } else if (menuFlags & 0x40) {\n        drawFillRect(ctx, 0, 0, 0x140, 0x23, 0, 0, 0, 0xFF);\n        drawFillRect(ctx, 0, 0xCD, 0x140, 0xF0, 0, 0, 0, 0xFF);\n    }\n    if (menuFlags & 0x20) {\n        drawFillRect(ctx, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);\n    }\n    if (menuFlags & 0x80) {\n        func_8003A91C();\n        menuFlags &= 0x7F;\n    } else if (menuFlags & 1) {\n        drawMenuFrame(ctx);\n        if (D_80093D30 != 0) {\n            menuFlags &= 0xFE;\n        }\n    } else if (menuFlags & 2) {\n        func_8003A990(ctx);\n    }\n    if (D_80093D31 != 0) {\n        menuFlags |= 1;\n    }\n    D_80093D30 = 0;\n    D_80093D31 = 0;\n    return 0;\n}\n",
-  "cce7bf421725d7ac10815e388178c7d69de2c7043f4c87295db8ba9ab657f527": "typedef struct { s16 a; s16 b; s16 c; } Rec3; extern Rec3 D_8008932C[]; void func_80063520(s16);\nvoid func_8003A91C(void) {\n    u8 i;\n    for (i = 0; D_8008932C[i].a != 0; i++) func_80063520(D_8008932C[i].a);\n}\n",
+  "8b6db004f9617cd26b09702e488e4e1ab43e532f024aec52569287251953cfd2": "typedef struct { s16 a; s16 b; s16 c; } Rec3; extern Rec3 radarBlipTable[]; void freeRadarBlip(s16);\n/* Frees every radar blip listed in radarBlipTable, which ends at an entry whose first field is 0. */ void clearRadarBlips(void) {\n    u8 idx;\n    for (idx = 0; radarBlipTable[idx].a != 0; idx++) freeRadarBlip(radarBlipTable[idx].a);\n}\n",
   "0bf9c8dcc6309e11034cf973bb364fd2c10258e8647b3e91eb64658f16d0adcf": "typedef struct { s16 id; s16 x; s16 z; } RadarBlip;\nextern RadarBlip radarBlipTable[];\n\nvoid setBlipPos(s32, s32, s32);\ns32 radarLoadBlip(s32);\ns32 drawBlip(s32, s32, s32);\n\n/* Draws the radar blips listed in radarBlipTable (ends at the first entry with id 0). Each blip is loaded, placed at its x and z, and drawn with full alpha. */\nvoid drawRadarBlips(s32 arg0) {\n    s32 count;\n    s32 i;\n\n    count = 0;\n    if (radarBlipTable[0].id != 0) {\n        i = 0;\n        do {\n            i = count & 0xFF;\n            count += 1;\n            radarLoadBlip(radarBlipTable[i].id);\n            setBlipPos(radarBlipTable[i].id, radarBlipTable[i].x, radarBlipTable[i].z);\n            drawBlip(arg0, radarBlipTable[i].id, 0xFF);\n        } while (radarBlipTable[count & 0xFF].id != 0);\n    }\n}\n",
   "cb95c831907c9be61ae011a1a00b52d30c3d7692541b7305e8256c34f9334e89": "s32 drawFillRect(s32, s32, s32, s32, s32, s32, s32, s32, s32);\nextern u16 menuFadeTimer;\nextern u8 menuFadeAlpha;\n\n/* Draws one frame of the menu fade over the full screen and advances menuFadeTimer by 20. Returns 1 and resets the timer once it reaches 255. */ s32 runMenuFade(void) {\n    u16 timer;\n    s32 dl;\n\n    drawFillRect(dl, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) menuFadeAlpha);\n    timer = menuFadeTimer + 0x14;\n    menuFadeTimer = timer;\n    if ((s16) timer >= 0xFF) {\n        menuFadeTimer = 0;\n        return 1;\n    }\n    return 0;\n}\n",
-  "d92bd67a4dbf1a0861712e783b237a19230252577021458d62bd8635fb78b18c": "s32 func_80056300(s32, s32, s32, s32, s32, s32, s32, s32, s32);\nextern u16 D_800892E4;\nextern u8 D_800892E5;\n\ns32 func_8003AAD0(s32 arg0) {\n    s32 var_v0;\n    u16 temp_v0;\n\n    func_80056300(arg0, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_800892E5);\n    temp_v0 = D_800892E4 - 0x14;\n    D_800892E4 = temp_v0;\n    if ((temp_v0 << 0x10) > 0)\n    {\n      var_v0 = 0;\n    }\n    else\n    {\n        D_800892E4 = 0xFF;\n        var_v0 = 1;\n    }\n    return var_v0;\n}\n",
+  "ab9adf9ed2cb2b92aa0065601b450a579502157adc066cca9efd0c4432a12938": "s32 drawFillRect(s32, s32, s32, s32, s32, s32, s32, s32, s32);\nextern u16 menuFadeLevel;\nextern u8 D_800892E5;\n\n/* Draws the black menu fade over the screen, then steps menuFadeLevel down by 20 each frame; returns 1 and resets the level to 255 once the fade has finished. */ s32 updateMenuFade(s32 dl) {\n    s32 done;\n    u16 level;\n\n    drawFillRect(dl, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_800892E5);\n    level = menuFadeLevel - 0x14;\n    menuFadeLevel = level;\n    if ((level << 0x10) > 0)\n    {\n      done = 0;\n    }\n    else\n    {\n        menuFadeLevel = 0xFF;\n        done = 1;\n    }\n    return done;\n}\n",
   "9a1b108afa7faba79faa1ace8956d56de5c85832b8a2489300472857f63ee535": "void func_80056300(s32, s32, s32, s32, s32, s32, s32, s32, s32);\nextern s16 titleAnimStep;\n\n/* Draws one frame of the select-menu title animation for the current step, advancing the step each frame. Returns 1 once the animation has finished, and resets it. */\ns32 runSelectMenuTitle(s32 dl)\n{\n  switch (titleAnimStep)\n  {\n    case 0:\n      func_80056300(dl, 0, 0, 0x140, 0x69, 0, 0, 0, 0xE6);\n      func_80056300(dl, 0, 0x73, 0x140, 0xF0, 0, 0, 0, 0xE6);\n      titleAnimStep = ((u16) titleAnimStep) + 1;\n      break;\n\n    case 1:\n      func_80056300(dl, 0, 0x6D, 0x140, 0x6E, 0xFF, 0xFF, 0xFF, 0xF0);\n      func_80056300(dl, 0, 0, 0x140, 0x6D, 0, 0, 0, 0xF0);\n      func_80056300(dl, 0, 0x6E, 0x140, 0xF0, 0, 0, 0, 0xF0);\n      titleAnimStep = ((u16) titleAnimStep) + 1;\n      break;\n\n    case 2:\n      func_80056300(dl, 0, 0x6D, 0x140, 0x6E, 0xFF, 0xFF, 0xFF, 0xFF);\n      func_80056300(dl, 0, 0, 0x140, 0x6D, 0, 0, 0, 0xFF);\n      func_80056300(dl, 0, 0x6E, 0x140, 0xF0, 0, 0, 0, 0xFF);\n      func_80056300(dl, 0, 0x6D, 0x50, 0x6E, 0, 0, 0, 0xFF);\n      func_80056300(dl, 0xF0, 0x6D, 0x140, 0x6E, 0, 0, 0, 0xFF);\n      titleAnimStep = ((u16) titleAnimStep) + 1;\n      break;\n\n    case 3:\n      func_80056300(dl, 0, 0x6D, 0x140, 0x6E, 0xFF, 0xFF, 0xFF, 0xFF);\n      func_80056300(dl, 0, 0, 0x140, 0x6D, 0, 0, 0, 0xFF);\n      func_80056300(dl, 0, 0x6E, 0x140, 0xF0, 0, 0, 0, 0xFF);\n      func_80056300(dl, 0, 0x6D, 0x8C, 0x6E, 0, 0, 0, 0xFF);\n      func_80056300(dl, 0xB4, 0x6D, 0x140, 0x6E, 0, 0, 0, 0xFF);\n      titleAnimStep = ((u16) titleAnimStep) + 1;\n      break;\n\n    case 4:\n\n    case 5:\n      func_80056300(dl, 0x9F, 0x6D, 0xA1, 0x6E, 0xFF, 0xFF, 0xFF, 0xFF);\n      func_80056300(dl, 0, 0, 0x140, 0x6D, 0, 0, 0, 0xFF);\n      func_80056300(dl, 0, 0x6E, 0x140, 0xF0, 0, 0, 0, 0xFF);\n      func_80056300(dl, 0, 0x6D, 0xA0, 0x6E, 0, 0, 0, 0xFF);\n      func_80056300(dl, 0xA1, 0x6D, 0x140, 0x6E, 0, 0, 0, 0xFF);\n      titleAnimStep = ((u16) titleAnimStep) + 1;\n      break;\n\n    default:\n { func_80056300(dl, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF); }\n      titleAnimStep = 0;\n      return 1;\n\n  }\n  return 0;\n}",
   "822e27f1b3a3f20f479e32893d367358c725357551138d174295e5bb82488d65": "typedef struct Gfx {\n    u32 w0;\n    u32 w1;\n} Gfx;\n\n#define MENU_FRAME_SPRITE 0xA8\n\nvoid drawFillRect(Gfx **gfxp, s32 x0, s32 y0, s32 x1, s32 y1, s32 r, s32 g, s32 b, s32 a);\ns32 drawSpriteRect(Gfx **gfxp, s32 id, s32 x0, s32 y0, s32 x1, s32 y1, s32 alpha, s32 mirrorS, s32 mirrorT);\n\n/* Draws the menu backdrop: black grid lines and tick marks, then four mirrored sprite quadrants on top. */\nvoid drawMenuFrame(Gfx **gfxp) {\n    u8 i;\n\n    drawFillRect(gfxp, 0x9F, 0, 0xA0, 0xF0, 0, 0, 0, 0xC8);\n    drawFillRect(gfxp, 0, 0x77, 0x140, 0x78, 0, 0, 0, 0xC8);\n    for (i = 1; i < 8; i++) {\n        s16 x = i * 20;\n        s16 xEnd = x + 1;\n        drawFillRect(gfxp, x, 0x73, xEnd, 0x7D, 0, 0, 0, 0xC8);\n    }\n    for (i = 9; i < 16; i++) {\n        s16 x = i * 20;\n        s16 xEnd = x + 1;\n        drawFillRect(gfxp, x, 0x73, xEnd, 0x7D, 0, 0, 0, 0xC8);\n    }\n    for (i = 1; i < 6; i++) {\n        s16 y = i * 20;\n        s16 yEnd = y + 1;\n        drawFillRect(gfxp, 0x9B, y, 0xA5, yEnd, 0, 0, 0, 0xC8);\n    }\n    for (i = 7; i < 12; i++) {\n        s16 y = i * 20;\n        s16 yEnd = y + 1;\n        drawFillRect(gfxp, 0x9B, y, 0xA5, yEnd, 0, 0, 0, 0xC8);\n    }\n    drawSpriteRect(gfxp, MENU_FRAME_SPRITE, 0, 0, 0xA0, 0x78, 0xFF, 0, 0);\n    drawSpriteRect(gfxp, MENU_FRAME_SPRITE, 0xA0, 0, 0x140, 0x78, 0xFF, 1, 0);\n    drawSpriteRect(gfxp, MENU_FRAME_SPRITE, 0, 0x78, 0xA0, 0xF0, 0xFF, 0, 1);\n    drawSpriteRect(gfxp, MENU_FRAME_SPRITE, 0xA0, 0x78, 0x140, 0xF0, 0xFF, 1, 1);\n}\n",
   "828094b8043e929c68fd81c10bd8746a794592defb9aeafdb236f02b13ddab65": "void func_8000E100(void);\nu16 getButtonsPressed(void);\nu8 timerExpired(s16);\ns32 func_80028694(void);\nvoid func_800286B8(s32);\ns32 func_80035DCC(void);\nvoid setMenuButtonLatch(s8);\nu8 menuInputReady(void);\nvoid timerStart(s16, s16);\ns32 runMenuDescription(s32 *, s32, s16 *, s16 *, u8 *);\nvoid showMenuBlips(s32 *);\nvoid hideMenuBlips(s32 *);\ns32 beginFrameDl(void);\ns32 submitGfxTask(s32);\ns32 func_8006C2F0(void);\ns32 func_8006C3A4(s32 *);\ns32 func_8006E35C(s32);\nextern s32 menuBlipX0;\n\n/* Runs a menu until a button is pressed or the idle timer runs out, then animates it out.\n * Returns 1 for confirm, -1 for back (mode 2 only) and 0 for cancel or timeout. */\ns8 runMenuChoice(s16 mode) {\n    s32 dl;\n    s16 phase;\n    s16 selection;\n    u8 anim;\n    s32 menu;\n    s16 prevSelection;\n    s8 result;\n\n    menu = func_80028694();\n    phase = 0;\n    selection = 0;\n    anim = 0;\n    showMenuBlips(&menuBlipX0);\n    func_8006E35C(func_80035DCC());\n    timerStart(2, 500);\n    while (1) {\n        dl = beginFrameDl();\n        func_8006C3A4(&dl);\n        prevSelection = selection;\n        runMenuDescription(&dl, menu, &phase, &selection, &anim);\n        submitGfxTask(dl);\n        func_8000E100();\n        if (menuInputReady()) {\n            if (getButtonsPressed() & 0x1000) { result = 1; break; }\n            if (getButtonsPressed() & 0x8000) { result = 0; break; }\n            if (getButtonsPressed() & 0x4000) { result = (mode == 2) ? -1 : 0; break; }\n        }\n        if (prevSelection != selection) {\n            timerStart(2, 500);\n        } else if (timerExpired(2)) {\n            result = 0;\n            break;\n        }\n    }\n    phase = 5;\n    while (anim >= 0x33) {\n        dl = beginFrameDl();\n        func_8006C3A4(&dl);\n        runMenuDescription(&dl, menu, &phase, &selection, &anim);\n        submitGfxTask(dl);\n    }\n    func_8006C2F0();\n    setMenuButtonLatch(1);\n    hideMenuBlips(&menuBlipX0);\n    func_800286B8(menu);\n    return result;\n}",
@@ -126608,7 +126533,7 @@
   "ac8f3960438c011e18a660eae034ace34f6064ac549e70292ad192a0cf41653a": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80057130(M2C_UNK *);                   /* extern */\n\nstatic inline s8 stack_is_empty(void *arg0) {\n    if (M2C_FIELD(arg0, s32 *, 0x98) <= 0) {\n        return 1;\n    }\n    return 0;\n}\n\nvoid func_80062980(void *arg0, s32 arg1) {\n    if (stack_is_empty(arg0)) {\n        func_80057130(\"SOOL Engine: Trying to Pop() an empty scenaric stack.\");\n    }\n    M2C_FIELD(arg0, s32 *, 0x98) = (s32) (M2C_FIELD(arg0, s32 *, 0x98) - arg1);\n}\n",
   "b1c7d043688f0ee4640b9f97ae62ec29a42a02d74add5f5359e3ccf356e2e435": "void func_80057130(const char *msg);\n\ns16 func_800629E0(void *arg0, s32 arg1) {\n    s32 idx;\n\n    if (arg1 <= 0 || (*(s32 *)((u8 *)arg0 + 0x98) - arg1) < 0) {\n        func_80057130(\"SOOL Engine: Invalid stack::Top(i) parameter on a scenaric stack.\");\n    }\n    idx = *(s32 *)((u8 *)arg0 + 0x98) - arg1;\n    return ((s16 *)arg0)[idx];\n}\n",
   "a96a4a4c06c03a803b4dfd4b317b5af1813a2e596a2ecc2e43f64355ea369e33": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80062A40(void *arg0) {\n    M2C_FIELD(arg0, s32 *, 0x98) = 0;\n}\n",
-  "962f0c191c92c74bd02fe25f013125bb2962e9a6fff69ed2192ef2e8f3d9b6af": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80057138();\ns32 sprintf();\n\nvoid func_80062A48(s16 *arg0) {\n    char sp10[0x40];\n    char *var_s1;\n    s32 var_s0;\n\n    var_s0 = 0;\n    if (M2C_FIELD(arg0, s32 *, 0x98) > 0) {\n        var_s1 = arg0;\n        do {\n            sprintf(sp10, \"SOOLStack[%d]=%d\", var_s0, *(s16 *)var_s1);\n            func_80057138(sp10);\n            var_s0 += 1;\n            var_s1 += 2;\n        } while (var_s0 < M2C_FIELD(arg0, s32 *, 0x98));\n    }\n}\n",
+  "36dba1115f4b9cf84fe94ba3fa5e2ea5b326b228a276297cf4bec1c6a6f9fb08": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 debugPrint();\ns32 sprintf();\n\n/* Debug helper: prints each value on the script stack, bottom to top, through debugPrint (a no-op in this build). */ void scriptDumpStack(s16 *script) {\n    char line[0x40];\n    char *entry;\n    s32 i;\n\n    i = 0;\n    if (M2C_FIELD(script, s32 *, 0x98) > 0) {\n        entry = script;\n        do {\n            sprintf(line, \"SOOLStack[%d]=%d\", i, *(s16 *)entry);\n            debugPrint(line);\n            i += 1;\n            entry += 2;\n        } while (i < M2C_FIELD(script, s32 *, 0x98));\n    }\n}\n",
   "7953610b2c91d0eb0b59ee503f1bb442c1aaef6e94a242e26129af6fe11daa7d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s32 D_8009D7E8;\nextern u16 D_800B994A;\n\nvoid func_80062AC0(void) {\n    D_8009D7E8 = 0;\n    D_800B994A = 0xFFFF;\n}\n",
   "0cc7c8bf217d651b289637c18948bef499998680e5ca0c3e72a508f2a08d4462": "typedef struct { s16 x; s16 y; s16 z; } S3;\ntypedef struct { S3 min; S3 max; } Box;\ntypedef struct { s32 unk0; struct { s32 u; Box box; } *anim; u8 p8[0xB]; u8 kind; u8 p14[4]; f32 x; f32 y; f32 z; } PObj;\ntypedef struct { Box box; u8 pC[4]; u16 flags; u8 p12[2]; S3 pos; } PA;\ntypedef struct { Box box; u8 pC[0x11]; u8 type; } PB;\ntypedef struct { u8 p0[0x80]; S3 pos; } PC;\ntypedef struct { void *obj; f32 z; u16 kind; } DepthSortEntry;\nvoid func_8000EC48(f32 *, f32 *, f32 *);\nu8 func_8003C348(s32);\nvoid *getPlayer(void);\nextern DepthSortEntry depthSortList[];\nextern u32 depthSortCount;\nextern f32 farDepth;\n\n/* Queues one object for depth sorting: stores its squared distance from the camera (or farDepth if it has no position) in depthSortList. */\nvoid addDepthSortEntry(void *obj, u16 kind) {\n    f32 camX, camY, camZ;\n    f32 x, y, z, dist2;\n    if (depthSortCount < 0x15E) {\n        func_8000EC48(&camX, &camY, &camZ);\n        switch (kind) {\n        case 0: {\n            PObj *o = obj;\n            if (o->kind != 1) {\n                if (o == getPlayer() && func_8003C348(4)) {\n                    x = camX; y = camY; z = camZ;\n                } else {\n                    x = o->x; y = o->y; z = o->z;\n                }\n            } else {\n                x = (o->anim->box.min.x + o->anim->box.max.x) / 2;\n                y = (o->anim->box.min.y + o->anim->box.max.y) / 2;\n                z = (o->anim->box.min.z + o->anim->box.max.z) / 2;\n            }\n            break;\n        }\n        case 1: {\n            PA *o = obj;\n            if (o->flags & 2) {\n                x = o->pos.x; y = o->pos.y; z = o->pos.z;\n            } else {\n                x = (o->box.min.x + o->box.max.x) >> 1;\n                y = (o->box.min.y + o->box.max.y) >> 1;\n                z = (o->box.min.z + o->box.max.z) >> 1;\n            }\n            break;\n        }\n        case 2: {\n            S3 *o = obj;\n            x = o->x; y = o->y; z = o->z;\n            break;\n        }\n        case 3: {\n            PB *o = obj;\n            switch (o->type) {\n            case 1: case 5: case 6: case 13: case 40:\n                y = 32766.0f; x = 32766.0f; z = 32766.0f;\n                break;\n            case 10: case 15: case 20:\n                x = (o->box.min.x + o->box.max.x) / 2;\n                y = (o->box.min.y + o->box.max.y) / 2;\n                z = (o->box.min.z + o->box.max.z) / 2;\n                break;\n            }\n            break;\n        }\n        case 4: {\n            PC *o = obj;\n            x = o->pos.x; y = o->pos.y; z = o->pos.z;\n            break;\n        }\n        }\n        if (x != 32766.0f && y != 32766.0f && z != 32766.0f) {\n            x -= camX; y -= camY; z -= camZ;\n            dist2 = x * x + y * y + z * z;\n        } else {\n            dist2 = farDepth;\n        }\n        depthSortList[depthSortCount].obj = obj;\n        depthSortList[depthSortCount].z = dist2;\n        depthSortList[depthSortCount].kind = kind;\n        depthSortCount++;\n    }\n}\n",
   "f3645708d715580d0c42eef3a7feee36b6f8df1e4a9e86ad4309ead702de2cc5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80062E44(void *arg0, void *arg1) {\n    f32 temp_fv0;\n    f32 temp_fv1;\n    s32 var_v0;\n\n    temp_fv1 = M2C_FIELD(arg0, f32 *, 4);\n    temp_fv0 = M2C_FIELD(arg1, f32 *, 4);\n    if (temp_fv0 < temp_fv1) {\n        return -1;\n    }\n    var_v0 = 1;\n    if (!(temp_fv1 < temp_fv0)) {\n        var_v0 = 0;\n    }\n    return var_v0;\n}\n",
