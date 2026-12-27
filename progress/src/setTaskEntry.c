@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setTaskEntry(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((arg1 * 4) + M2C_FIELD(arg0, s32 *, 4)) = arg2;
+/* Stores a task block pointer at index in the task slot table. */ void setTaskEntry(void *table, s32 index, s32 entry) {
+    *(s32 *)((index * 4) + M2C_FIELD(table, s32 *, 4)) = entry;
 }

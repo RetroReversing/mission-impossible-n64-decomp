@@ -4,7 +4,7 @@ void func_80035E6C(void);
 void func_80048CBC(s8);
 void func_80048CD4(s8);
 void func_80049074(void);
-s32 func_80027324(void);
+s32 resetMenuCursor(void);
 s32 func_80047CF8(s32, s32, s32);
 s32 hideMenuBlips(s32);
 s32 waitGfxTaskAcks(void);
@@ -34,7 +34,7 @@ void menuRunScreen(s16 menuIndex, s16 itemIndex) {
 loop_3:
     func_8000D4B4();
     func_80049074();
-    func_80027324();
+    resetMenuCursor();
     func_80047CF8(*(s32 *)((s8 *)&menuDefs + off0) + off1, 1, 1);
     goto loop_3;
 }

@@ -3,7 +3,7 @@ typedef struct { u16 key; u8 flags; u8 pad[0xD]; Sub *subs; } Ent;
 typedef struct { u8 pad[4]; u8 a[3]; u8 b[3]; u8 cur; } Save;
 extern Ent menuItems[];
 Save *getCurrentSlot(void);
-u8 func_80055234(void);
+u8 getMenuMode(void);
 s32 func_800462B8(void);
 
 static inline void clearAll(void) {
@@ -28,8 +28,8 @@ s32 refreshMenuUnlocks(void) {
 
     clearAll();
     save = getCurrentSlot();
-    a = save->a[func_80055234()];
-    b = save->b[func_80055234()];
+    a = save->a[getMenuMode()];
+    b = save->b[getMenuMode()];
     for (i = 0; i < a; i++) {
         menuItems[i].flags |= 1;
         for (j = 0; menuItems[i].subs[j].key != 0; j++) {
@@ -39,8 +39,8 @@ s32 refreshMenuUnlocks(void) {
     for (j = 0; j < b; j++) {
         menuItems[i].subs[j].flags |= 1;
     }
-    if (func_80055234() != save->cur) {
-        save->cur = func_80055234();
+    if (getMenuMode() != save->cur) {
+        save->cur = getMenuMode();
         func_800462B8();
         return 1;
     }

@@ -26,7 +26,7 @@ void func_8003A56C(u16, S3 *, S3 *);
 void func_8003C3C8(S2 *);
 Obj *getPlayer(void);
 void func_80043914(Obj *, Hit *, R *, f32);
-u8 func_80055234(void);
+u8 getMenuMode(void);
 f32 cosRad(f32);
 f32 sinRad(f32);
 
@@ -126,14 +126,14 @@ Obj *spawnShot(Obj *o, s32 spread) {
                 r.cur = hitA;
             } else {
                 if (objHasFlagBits(t, 0x400) && o->h13 != 0) continue;
-                if (func_80055234() == 1 && D_800A9684 == t && o != NULL) {
+                if (getMenuMode() == 1 && D_800A9684 == t && o != NULL) {
                     r.cur.x = ABS(D_800A9684->pos.x - r.a.x);
                     r.cur.z = ABS(D_800A9684->pos.z - r.a.z);
                     r.hit.x = 0.0f;
                     r.hit.y = t->pos.y;
                     r.hit.z = 0.0f;
                     t->side = 8;
-                } else if (func_80055234() == 0 && getPlayer() == o && (!(((u16)id >> 5) & 1) || id >= 0x40)) {
+                } else if (getMenuMode() == 0 && getPlayer() == o && (!(((u16)id >> 5) & 1) || id >= 0x40)) {
                     dy = o->pos.y - t->pos.y;
                     if (ABS(dy) > 240.0f) {
                         r.cur.x = -1.0f;

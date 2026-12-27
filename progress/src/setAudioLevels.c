@@ -2,23 +2,23 @@ void setPairChannels(s32, s16);
 extern s8 pairFirstSetting;
 extern s8 pairSecondSetting;
 
-void setAudioLevels(u8 arg0, s32 arg1) {
-    s32 var_v0;
-    s32 var_v0_b1;
-    u8 var_s0;
+/* Stores the two audio pair levels and sets each pair's channel bits from its 3-bit level (zero means muted). */ void setAudioLevels(u8 firstLevel, s32 secondLevel) {
+    s32 channelBits;
+    s32 secondVal;
+    u8 secondByte;
 
-    var_v0 = arg0;
-    pairFirstSetting = var_v0;
-    if (var_v0 != 0) {
-        var_v0 = ((var_v0 & 7) << 0xC) | 0xFFF;
+    channelBits = firstLevel;
+    pairFirstSetting = channelBits;
+    if (channelBits != 0) {
+        channelBits = ((channelBits & 7) << 0xC) | 0xFFF;
     }
-    setPairChannels(1, var_v0);
-    var_s0 = arg1;
-    var_v0_b1 = var_s0 & 0xFF;
-    pairSecondSetting = var_v0_b1;
-    var_v0 = var_s0 & 0xFF;
-    if (var_v0 != 0) {
-        var_v0 = ((var_v0 & 7) << 0xB) | 0x7FF;
+    setPairChannels(1, channelBits);
+    secondByte = secondLevel;
+    secondVal = secondByte & 0xFF;
+    pairSecondSetting = secondVal;
+    channelBits = secondByte & 0xFF;
+    if (channelBits != 0) {
+        channelBits = ((channelBits & 7) << 0xB) | 0x7FF;
     }
-    setPairChannels(2, var_v0);
+    setPairChannels(2, channelBits);
 }

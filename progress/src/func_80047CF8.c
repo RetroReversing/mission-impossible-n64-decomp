@@ -18,7 +18,7 @@ void func_8000C694(s8);
 void pauseSoundSlots(void);
 void resumeSoundSlots(void);
 void func_8000C948(void);
-void func_8000C994(void);
+void playPendingSound(void);
 void updateSoundVolumeAndPan(void);
 void updateSoundSlots(void);
 void stopSoundSlots(void);
@@ -399,7 +399,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             setMenuButtonLatch(1);
             func_800279C4();
             resumeSoundSlots();
-            func_8000C994();
+            playPendingSound();
             func_8006C384();
         }
         if (D_80089928 != 0) {

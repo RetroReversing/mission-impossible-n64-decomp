@@ -10,7 +10,7 @@ u8 func_8000DA5C(void);
 u8 func_8000E000(void);
 u8 func_8000E00C(void);
 void func_80055228(s8);
-u8 func_80055234(void);
+u8 getMenuMode(void);
 void setAspectRatio(u8);
 u8 func_8000EAC0(void);
 void func_8000E304(u8);
@@ -42,7 +42,7 @@ extern B4 D_80092124;
     func_80055228(0);
     menuState[4] = 0;
     menuState[7] = 0;
-    menuState[0xA] = func_80055234();
+    menuState[0xA] = getMenuMode();
     setAspectRatio(0);
     menuState[0xE] = func_8000EAC0();
     if (menuState[0x11]) {

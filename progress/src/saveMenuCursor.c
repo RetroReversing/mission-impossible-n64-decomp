@@ -3,7 +3,7 @@ typedef struct { u16 a; u8 flags; u8 pad[0xD]; Sub *subs; } Ent;
 typedef struct { u8 pad[4]; u8 a[3]; u8 b[3]; } Save;
 extern Ent menuItems[];
 Save *getCurrentSlot(void);
-u8 func_80055234(void);
+u8 getMenuMode(void);
 void func_800462B8(void);
 
 /* Returns the index of the first entry that is not flagged as open (or is open but
@@ -32,12 +32,12 @@ static inline s16 findOpen(Sub *entries) {
     changed = 0;
     itemIdx = findOpen((Sub *)menuItems);
     subIdx = findOpen(menuItems[itemIdx].subs);
-    if (save->a[func_80055234()] != itemIdx || save->b[func_80055234()] != subIdx) {
+    if (save->a[getMenuMode()] != itemIdx || save->b[getMenuMode()] != subIdx) {
         changed = 1;
-        save->a[func_80055234()] = itemIdx;
-        save->b[func_80055234()] = subIdx;
+        save->a[getMenuMode()] = itemIdx;
+        save->b[getMenuMode()] = subIdx;
     }
-    if (func_80055234() != 0) {
+    if (getMenuMode() != 0) {
         if (save->a[0] < itemIdx || (itemIdx == save->a[0] && save->b[0] < subIdx)) {
             changed = 1;
             save->a[0] = itemIdx;

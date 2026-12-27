@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getTaskEntry(void *arg0, s32 arg1) {
-    return *(s32 *)((arg1 * 4) + M2C_FIELD(arg0, s32 *, 4));
+/* Returns the task block pointer stored at index in the task slot table. */ s32 getTaskEntry(void *table, s32 index) {
+    return *(s32 *)((index * 4) + M2C_FIELD(table, s32 *, 4));
 }

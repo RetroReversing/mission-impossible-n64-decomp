@@ -1704,7 +1704,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:46c787c0a8d79cf9e3c7f3d5428a5a70ab5ce62fd5f7cbb55ae289b513f514f4"
  },
  {
-  "function": "func_8006FB38",
+  "function": "setOwnerChannelValue",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1655 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1920 under its own settings (the saved C: 450); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797183905.8380291,
@@ -2631,7 +2631,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dda93df1a0e53dd808a42749fb941c11c4ba079595955b000e29619ae42a7c8f"
  },
  {
-  "function": "func_8000C994",
+  "function": "playPendingSound",
   "text": "Call signatures worked out: func_8000D5B0 and func_8000D73C/func_8000D798 take (u16, s32, u16) \u2014 the D5B0 path leaves $a1 unset (passes the caller's garbage), so C needs an uninitialized s32 for arg1; D73C gets 0x80 in $a1; D798 gets D_800938F4 in $a1. Best reached ~660 (76%) with the nested `if (F8 != 0xFFFF) { if (FA == 0xFFFF) { if (FC != 0x80) {D5B0; return;} D73C(...); return;} D798(...) }` shape. Remaining diff: target uses `beq $v1,$v0` to jump to the D73C block (0x80 path taken as branch), with 0xFFFF held in $v0 shared across the first compares rather than re-materialised with ori. Next step: keep the 660 shape and try the 0xFFFF compares via a shared constant local, or try_local_repairs(branch_orientation) on that revision.",
   "by": "claude-haiku-78",
   "created_at": 1797195278.498795,
@@ -2658,7 +2658,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:46ff50d56f05d7ff2314f92c2d54ed6ca68c049f92fb1da0d7ccbf43689d57da"
  },
  {
-  "function": "func_80027324",
+  "function": "resetMenuCursor",
   "text": "Best 1350 (51.7%) at revision 873e128c4ec7880adc18: outer `if (v1 != 1)`, inner `if (v1 >= 2) { if (v1 != 2) return; CD } else { if (v1 != 0) return; FF }`, then E6 for v1==1 and shared store block. Target uses beql on slti(v1<2)==0 with delay-slot constant 2 reused by the beq; candidate emits bnez on the slti result with reloaded constants (8 rows differ: branch orientation and registers). Tried: v1<2-first (1550), v1>1 nested (1350, same diff), v1==1 then >=2 then else (1900), all worse. Next step: hoist the constant 2 or reorder so the >=2 test is the fallthrough; try try_local_repairs(branch_orientation) on 873e128c4ec7880adc18.",
   "by": "claude-haiku-78",
   "created_at": 1797195353.651212,

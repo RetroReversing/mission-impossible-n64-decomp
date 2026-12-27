@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798350035.7881448,
- "revision": 2445,
+ "saved_at": 1798350245.849879,
+ "revision": 2449,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1012,13 +1012,12 @@
   "func_8000C948": {
    "vram": 2147535176,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000C948.c"
+   "readable": false
   },
-  "func_8000C994": {
+  "playPendingSound": {
    "vram": 2147535252,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getSoundVolumeAndPan": {
    "vram": 2147535364,
@@ -1109,7 +1108,7 @@
   "setAudioLevels": {
    "vram": 2147539424,
    "matched_by": "manual-02457493430c471f",
-   "readable": false
+   "readable": true
   },
   "func_8000DA50": {
    "vram": 2147539536,
@@ -2140,10 +2139,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80027324": {
+  "resetMenuCursor": {
    "vram": 2147644196,
    "matched_by": "manual-5f8ae2b05add4175",
-   "readable": false
+   "readable": true
   },
   "getMenuCursor": {
    "vram": 2147644308,
@@ -4704,7 +4703,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80055234": {
+  "getMenuMode": {
    "vram": 2147832372,
    "matched_by": "autopilot",
    "readable": false
@@ -4968,12 +4967,12 @@
   "getTaskEntry": {
    "vram": 2147839896,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setTaskEntry": {
    "vram": 2147839916,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80056FC0": {
    "vram": 2147839936,
@@ -7432,11 +7431,10 @@
    "matched_by": "codex-gpt-6.1-terra-18",
    "readable": false
   },
-  "func_8006FB38": {
+  "setOwnerChannelValue": {
    "vram": 2147941176,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8006FB38.c"
+   "readable": true
   },
   "setSoundVolume": {
    "vram": 2147941288,
@@ -9779,7 +9777,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000C994",
+   "name": "playPendingSound",
    "vram": 2147535252,
    "size": 112,
    "status": "open"
@@ -11063,7 +11061,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027324",
+   "name": "resetMenuCursor",
    "vram": 2147644196,
    "size": 112,
    "status": "open"
@@ -13967,7 +13965,7 @@
    "status": "open"
   },
   {
-   "name": "func_80055234",
+   "name": "getMenuMode",
    "vram": 2147832372,
    "size": 12,
    "status": "open"
@@ -17039,7 +17037,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006FB38",
+   "name": "setOwnerChannelValue",
    "vram": 2147941176,
    "size": 112,
    "status": "open"
@@ -19735,6 +19733,12 @@
    "kind": "func"
   },
   {
+   "name": "playPendingSound",
+   "address": 2147535252,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "getSoundVolumeAndPan",
    "address": 2147535364,
    "size": 716,
@@ -20536,6 +20540,12 @@
    "name": "setMenuFlagB",
    "address": 2147644132,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "resetMenuCursor",
+   "address": 2147644196,
+   "size": 112,
    "kind": "func"
   },
   {
@@ -22012,6 +22022,12 @@
    "name": "attachObjBoundsTask",
    "address": 2147831964,
    "size": 264,
+   "kind": "func"
+  },
+  {
+   "name": "getMenuMode",
+   "address": 2147832372,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -23631,6 +23647,12 @@
   {
    "name": "setVoiceChannelsByOwner",
    "address": 2147941064,
+   "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "setOwnerChannelValue",
+   "address": 2147941176,
    "size": 112,
    "kind": "func"
   },
@@ -25519,6 +25541,12 @@
    "kind": "data"
   },
   {
+   "name": "menuSavedCursor",
+   "address": 2148033203,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "menuJumpToLast",
    "address": 2148033205,
    "size": 1,
@@ -26487,6 +26515,24 @@
   {
    "name": "soundSourceObj",
    "address": 2148088052,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "pendingSoundId",
+   "address": 2148088056,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "pendingSoundParam",
+   "address": 2148088058,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "pendingSoundVol",
+   "address": 2148088060,
    "size": 4,
    "kind": "bss"
   },
@@ -30709,12 +30755,12 @@
   },
   {
    "address": 2148088257,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
    "address": 2148088258,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -32059,7 +32105,7 @@
   },
   {
    "address": 2148151648,
-   "type": "AudioChan *",
+   "type": "Chan *",
    "source": "match"
   },
   {
@@ -33614,6 +33660,7 @@
   "getSideSector": "gfx",
   "getSlotAnimPercent": "ai",
   "getSoundVolumeAndPan": "audio",
+  "getTaskEntry": "ai",
   "gfxClearColorBuffer": "gfx",
   "gfxClearZBuffer": "gfx",
   "gfxFreeTaskBuffers": "gfx",
@@ -33746,6 +33793,7 @@
   "planEntityPath": "ai",
   "playAnim": "ai",
   "playHitSound": "collision",
+  "playPendingSound": "audio",
   "playSoundAt": "audio",
   "playSoundOpcode": "audio",
   "pointDistance": "math",
@@ -33780,6 +33828,7 @@
   "requestBank": "disk",
   "resetCameraView": "camera",
   "resetIdleActors": "ai",
+  "resetMenuCursor": "menu",
   "resetMenuState": "menu",
   "resetMessageState": "gfx",
   "resetPlayerShooter": "ai",
@@ -33923,6 +33972,7 @@
   "seqPushCallFrame": "audio",
   "seqReadEnvelope": "audio",
   "seqUpdateVolPan": "audio",
+  "setAudioLevels": "audio",
   "setBoxFromPos": "gfx",
   "setCamFollowGoal": "camera",
   "setCameraPathActive": "camera",
@@ -33943,6 +33993,7 @@
   "setObjMoveProgress": "ai",
   "setObjRotation": "ai",
   "setObjVelocity": "ai",
+  "setOwnerChannelValue": "audio",
   "setPlayerState": "ai",
   "setScriptRgb": "ai/script",
   "setSightAndAimObjs": "ai",
@@ -33952,6 +34003,7 @@
   "setSoundVolume": "audio",
   "setStageTimer": "menu",
   "setSubtitle": "gfx",
+  "setTaskEntry": "ai",
   "setVoiceFade": "audio",
   "setVoiceReverb": "audio",
   "sfxAllocWorkBuffer": "audio",

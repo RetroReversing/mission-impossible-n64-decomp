@@ -20,20 +20,20 @@ void setMusicTrack(u16); /* matched callee */
 void func_8000D73C(s32, s32); /* matched callee */
 M2C_UNK startSfxVoices(u16, s32, u16);               /* extern */
 extern s32 soundSourceObj;
-extern u16 D_800938F8;
-extern u16 D_800938FA;
-extern u8 D_800938FC;
+extern u16 pendingSoundId;
+extern u16 pendingSoundParam;
+extern u8 pendingSoundVol;
 
-void func_8000C994(void) {
-    if (D_800938F8 != 0xFFFF) {
-        if (D_800938FA == 0xFFFF) {
-            if (D_800938FC != 0x80) {
-                setMusicTrack(D_800938F8);
+/* Starts the music track or sound effect queued in pendingSoundId, once sound is resumed. */ void playPendingSound(void) {
+    if (pendingSoundId != 0xFFFF) {
+        if (pendingSoundParam == 0xFFFF) {
+            if (pendingSoundVol != 0x80) {
+                setMusicTrack(pendingSoundId);
                 return;
             }
-            func_8000D73C((s32) D_800938F8, 0x80);
+            func_8000D73C((s32) pendingSoundId, 0x80);
             return;
         }
-        startSfxVoices(D_800938F8, soundSourceObj, D_800938FA);
+        startSfxVoices(pendingSoundId, soundSourceObj, pendingSoundParam);
     }
 }

@@ -410,7 +410,7 @@
 <g><title>func_8000C948: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C994: {&#x27;matched&#x27;: 1}</title>
+<g><title>playPendingSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getSoundVolumeAndPan: {&#x27;matched&#x27;: 1}</title>
@@ -1052,7 +1052,7 @@
 <g><title>func_80027318: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027324: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetMenuCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getMenuCursor: {&#x27;matched&#x27;: 1}</title>
@@ -2504,7 +2504,7 @@
 <g><title>func_80055228: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055234: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMenuMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80055240: {&#x27;matched&#x27;: 1}</title>
@@ -4040,7 +4040,7 @@
 <g><title>setVoiceChannelsByOwner: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006FB38: {&#x27;matched&#x27;: 1}</title>
+<g><title>setOwnerChannelValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setSoundVolume: {&#x27;matched&#x27;: 1}</title>

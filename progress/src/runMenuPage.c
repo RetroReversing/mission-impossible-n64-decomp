@@ -17,7 +17,7 @@ extern s16 D_8008AC28;
 extern u8 menuButtonLatch;
 extern u8 lastMenuPart;
 extern u8 lastMenuSel;
-void func_80027324(void);
+void resetMenuCursor(void);
 u16 getMenuCursor(void);
 void setMenuCursor(s16);
 s8 runMenuChoice(s32);
@@ -48,7 +48,7 @@ u8 runMenuPage(s32 unused, u8 inputMode, s16 *stepCount) {
     if (!runMenuSequence()) {
         return 0;
     }
-    func_80027324();
+    resetMenuCursor();
 loop:
     if (menuItems[item].u.subs[sub].unk4 != 0 && menuItems[item].u.subs[sub].unk8 != 0) {
         if (menuItems[item].u.subs[sub].flags & 0x80) {

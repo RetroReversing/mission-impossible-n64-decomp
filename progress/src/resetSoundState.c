@@ -6,9 +6,9 @@ extern s32 D_800938E4;
 extern s32 D_800938E8;
 extern s32 D_800938EC;
 extern s32 soundHandle;
-extern u16 D_800938F8;
-extern u16 D_800938FA;
-extern u8 D_800938FC;
+extern u16 pendingSoundId;
+extern u16 pendingSoundParam;
+extern u8 pendingSoundVol;
 
 /* Fades out the voices in group 2, waits until none are left, then resets the sound state globals. */
 void resetSoundState(void) {
@@ -22,10 +22,10 @@ void resetSoundState(void) {
     D_800938E4 = 0;
     D_80086230 = 0xFFFF;
     D_800938E8 = 0;
-    D_800938F8 = 0xFFFF;
-    D_800938FC = 0x80;
+    pendingSoundId = 0xFFFF;
+    pendingSoundVol = 0x80;
     D_800938EC = 0;
     D_80086232 = 0xFFFF;
     soundHandle = 0;
-    D_800938FA = 0xFFFF;
+    pendingSoundParam = 0xFFFF;
 }

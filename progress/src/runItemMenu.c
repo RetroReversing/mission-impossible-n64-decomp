@@ -7,7 +7,7 @@ void setTextAlpha(s32);
 void func_8006C9C8(s32, s32, s32, s32);
 void showMenuBlips(void *);
 void hideMenuBlips(void *);
-u8 func_80055234(void);
+u8 getMenuMode(void);
 void func_80055228(s8);
 s8 getMenuDirection(u8);
 u16 getFirstPadButtons(void);
@@ -42,7 +42,7 @@ void runItemMenu(void) {
     while (menuItemTable[itemCount].id) {
         itemCount++;
     }
-    cursor = func_80055234();
+    cursor = getMenuMode();
     for (;;) {
         cursor += getMenuDirection(0);
         if (cursor < 0) { cursor = itemCount - 1; } else if (cursor >= itemCount) { cursor = 0; }

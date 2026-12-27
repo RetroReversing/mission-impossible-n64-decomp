@@ -24,7 +24,7 @@ s16 menuFindNextItem(Msg *);
 void drawTextInBox(Cmd **, s16, s16, s16, s16, char *);
 void drawMenuHeading(Cmd **, char *);
 void setMenuItemTextStyle(s32, Cmd **);
-u8 func_80055234(void);
+u8 getMenuMode(void);
 void drawFillRect(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void drawMenuBox(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void drawBlip(Cmd **, s16, u8);
@@ -129,7 +129,7 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
     }
     setMenuItemTextStyle(0x20, &g);
     strcpy(buf, getString(0x17A));
-    if (func_80055234()) {
+    if (getMenuMode()) {
         strcat(buf, getString(0x138));
     } else {
         strcat(buf, getString(0x143));
