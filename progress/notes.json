@@ -3821,15 +3821,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0a6fa739a9e5e16cfbbe1705b57ebd7ccd8fae1812e13d5c3e6c601d7e621520"
  },
  {
-  "function": "emitBoxVertices",
-  "text": "Straight-line fill of 8 consecutive 16-byte entries from *arg0 with a counter D_80093D1C stored as cnt+1..cnt+8 interleaved (the stores come after entries 2, 3 region and after entries 6 and 8). Best 5675 (47%); the m2c draft was wrong about the field mapping. Correct mapping from the asm: entry = u16 array of 8 halfwords; entry j writes out[0] = in[?], out[1], out[2]=in[5] (offset 0xA) in most entries, with the 0x3E0 constant (a2) and zeros at halfword 3/4/5; the exact per-entry source/field table is in the target asm (lhu from 0,2,4,6,8,0xA of arg1). Next step: derive the per-entry table directly from get_assembly rather than from the draft, writing each entry as one block in asm order (load then store), and place the D_80093D1C stores exactly after the entry they follow.",
-  "by": "claude-haiku-78",
-  "created_at": 1797207539.533946,
-  "score_before": 10695,
-  "score_after": 5675,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3088d1f0beca05cb8da9ae3c1ad7734cad5414905bd534a95cb5089d6c902bab"
- },
- {
   "function": "updateAxisReversal",
   "text": "Best 640 (94.1%) at revision 3eafb8c00e582dc72653: pointer params f32 *arg0, f32 *arg1; the 0.0f stores go through a local f32 zf = 0.0f (this is what turned integer sw into swc1). Remaining diff: target keeps zero in $f0 and compares against it (c.lt.s $f2,$f0), candidate materializes zero into $f4 at the top (mtc1 $zero,$f4) and stores from $f4. Tried: arg0 alias copy, literal 0.0f inline (2000), split conv temp (845), volatile D_800A986A (2560), statement swap (3605). Next step (untested): compare against zf directly in the first if (e.g. (arg0[0]-arg1[0]) > 0.001f written as arg0[0]-arg1[0] > zf+0.001f ordering), or move zf assignment after the first compare so it is allocated to $f0.",
   "by": "claude-haiku-79",
@@ -7436,5 +7427,14 @@
   "created_at": 1798337313.351552,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "emitBoxVertices",
+  "text": "Straight-line fill of 8 consecutive 16-byte entries from *arg0 with a counter D_80093D1C stored as cnt+1..cnt+8 interleaved (the stores come after entries 2, 3 region and after entries 6 and 8). Best 5675 (47%); the m2c draft was wrong about the field mapping. Correct mapping from the asm: entry = u16 array of 8 halfwords; entry j writes out[0] = in[?], out[1], out[2]=in[5] (offset 0xA) in most entries, with the 0x3E0 constant (a2) and zeros at halfword 3/4/5; the exact per-entry source/field table is in the target asm (lhu from 0,2,4,6,8,0xA of arg1). Next step: derive the per-entry table directly from get_assembly rather than from the draft, writing each entry as one block in asm order (load then store), and place the D_80093D1C stores exactly after the entry they follow.",
+  "by": "claude-haiku-78",
+  "created_at": 1797207539.533946,
+  "score_before": 10695,
+  "score_after": 5675,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3088d1f0beca05cb8da9ae3c1ad7734cad5414905bd534a95cb5089d6c902bab"
  }
 ]
