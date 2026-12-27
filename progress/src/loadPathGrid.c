@@ -5,21 +5,26 @@ s32 taskPoolFree(void *);
 void *memcpy(void *, const void *, u32);
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
-extern void *D_800861BC;
-extern void *D_800861C0;
+extern void *pathNodeBuf;
+extern void *pathWorkBuf;
 extern s32 aiSightRange;
 extern s8 blockedMask;
 extern Grid pathGridOriginX;
 extern s32 pathMaxNodes;
 extern s32 D_800B992C;
-void func_80006FB0(s32 a0) {
+
+/* Loads path grid bank bankId: copies its header and cell map, allocates the
+   node buffer (24 bytes per node) and the work buffer, then sets the AI sight
+   range from the grid size. Frees the bank afterwards. */
+void loadPathGrid(s32 bankId) {
     Grid *base;
-    base = loadBank(a0, 5);
+
+    base = loadBank(bankId, 5);
     pathGridOriginX = *base;
     pathMaxNodes = pathGridOriginX.count;
     pathGridOriginX.cells = taskAlloc(pathGridOriginX.w * pathGridOriginX.h);
-    D_800861BC = taskAlloc(pathMaxNodes * 0x18);
-    D_800861C0 = taskAlloc(pathGridOriginX.w * (pathGridOriginX.h << 1));
+    pathNodeBuf = taskAlloc(pathMaxNodes * 0x18);
+    pathWorkBuf = taskAlloc(pathGridOriginX.w * (pathGridOriginX.h << 1));
     memcpy(pathGridOriginX.cells, (u8 *)base + 0x28, pathGridOriginX.w * pathGridOriginX.h);
     pathGridWidth = pathGridOriginX.w;
     pathGridHeight = pathGridOriginX.h;

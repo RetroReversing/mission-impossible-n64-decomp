@@ -3249,7 +3249,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1880cfd2e2636290a7b6fc0881ad61a18a9a94d110062bb7360781d41155a348"
  },
  {
-  "function": "func_8005E38C",
+  "function": "scriptStartActorPairCam",
   "text": "Call sequence in the asm, confirmed: A=func_80062734(arg0->0xAC); B=func_800629E0(arg1,3); r=func_8005A820(A,B) (returns s32 in v0, unused type); fp=func_80062718(r); A=func_80062734(arg0->0xAC); B=func_800629E0(arg1,4); r=func_8005A820(A,B); s7=func_80062718(r); then s5=629E0(arg1,2), s6=(5), s4=(6), s3=(7), s1=(8), s0=(9), last=(10); func_8001108C(s5, fp, s7, s6, s4, s3, s1, s0, last). Note: func_8005A820 must return s32 for the second-chain value to reach func_80062718; use s32 prototype. Compiles at 3486 (saved best 2685 by autopilot is better). Remaining diff: target keeps arg0 in s1 across calls and arg1 in s2, and needs 10 callee-saved slots (ra, fp, s0-s7) -> frame 0x50; candidate frame and s-reg choice differ. Next step: keep arg0 and arg1 as named locals saved across the first call (e.g. 'void *p = arg0;' and 's32 arg1 = arg1') to force s1/s2 usage.\nexplicit call sequence with s32 prototypes for 8005A820/62718/62734 and 629E0 returning s16\nscore 3486 (63.6%) vs saved 2685; register/frame layout differs (target saves ra,fp,s0-s7)",
   "by": "claude-haiku-78",
   "created_at": 1797199777.445741,
@@ -3669,7 +3669,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:457b5d6c001d6d6f618c5866834a4a5843ce1c4c87991cffe9fba6eefd17fb53"
  },
  {
-  "function": "func_80027D40",
+  "function": "setSubtitle",
   "text": "Best 2594 (revision ae4acc6d5f7f1a1f84d9). Tried retyping loop bytes as s8 with direct comparisons: 3019, worse. The target reads bytes as lbu (unsigned) into $a2 and uses lb once for the second loop, so the mix of signed and unsigned reads is the thing to get right; the explicit range checks (`>= 0x41 && < 0x5B`) also changed the branch shape. Frame size is still 0x38 in target vs 0x28 in mine, which means the draft is missing about four extra saved words (probably s0..s2 for the two pointers and the counter). Next step: keep the 2594 draft and add `s32 saved_a0 = (s32) arg0;` plus one more live local to reach the 0x38 frame before touching byte types.\nretype loop bytes as s8 with explicit range checks\nworse: 2594 -> 3019; branch shape and frame changed",
   "by": "claude-haiku-79",
   "created_at": 1797206593.639349,
@@ -3723,7 +3723,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f162cad8e682905f1ec53164fcf773e110bbf65bce4abbbea12183d19c33bf52"
  },
  {
-  "function": "func_80006FB0",
+  "function": "loadPathGrid",
   "text": "Best 965 (90.0%) at revision d2e36f2506c2dd6b2d37. Remaining diffs are register allocation in the loop body and tail, plus move s0,v0 / lui a3 ordering. Tried: dst before call (1763, worse); first mult operand swap (1100, worse). Next step (untested): put src increment before the stores, or reuse loop temporaries for the tail copy.",
   "by": "claude-haiku-79",
   "created_at": 1797207087.1938372,

@@ -11,7 +11,7 @@ typedef struct { char pad0[6]; u16 near; u16 far; } FogInfo;
 
 void func_80003638(s16);
 void func_800036B4(void);
-void func_80006FB0(s32);
+void loadPathGrid(s32);
 void func_80007140(void);
 void func_8000C670(s32);
 void func_8000C694(s8);
@@ -223,7 +223,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_80033430(D_800A9654);
     func_800136D4(D_800A9654);
     func_8001DA88(D_800A9654);
-    func_80006FB0(D_800A9654);
+    loadPathGrid(D_800A9654);
     func_80029974(D_800A9654);
     D_80096000 = loadBank(D_800A9840, (u8) stageNumber());
     if (D_80096000 != NULL) {

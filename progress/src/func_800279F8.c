@@ -20,7 +20,7 @@ s32 func_8006E3C8(s32); /* matched callee */
 M2C_UNK func_8006E35C(s32);                         /* extern */
 extern s16 D_800862E0;
 extern s8 D_800862E2;
-extern s32 D_800A91B0;
+extern s32 subtitleNext;
 extern s32 D_800A950C;
 extern s32 messageDeadline;
 extern s32 messageText;
@@ -38,7 +38,7 @@ void func_800279F8(void) {
     func_8006E35C(temp_v0);
     messageSrc = 0;
     subtitleText = 0;
-    D_800A91B0 = 0;
+    subtitleNext = 0;
     D_800A9848 = 0;
     subtitleExpireFrame = 0;
     messageText = 0;

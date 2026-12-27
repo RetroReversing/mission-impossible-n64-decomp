@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798339256.2180989,
- "revision": 2156,
+ "saved_at": 1798339332.033112,
+ "revision": 2159,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -769,10 +769,10 @@
    "readable": false,
    "build": "src/main/func_80006FA4.c"
   },
-  "func_80006FB0": {
+  "loadPathGrid": {
    "vram": 2147512240,
    "matched_by": "manual-c854956e36c74aee",
-   "readable": false
+   "readable": true
   },
   "func_80007134": {
    "vram": 2147512628,
@@ -783,8 +783,7 @@
   "func_80007140": {
    "vram": 2147512640,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80007140.c"
+   "readable": false
   },
   "CloseChoice": {
    "vram": 2147512700,
@@ -864,14 +863,12 @@
   "clearPathGrid": {
    "vram": 2147520068,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/clearPathGrid.c"
+   "readable": false
   },
   "func_80008EB0": {
    "vram": 2147520176,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80008EB0.c"
+   "readable": false
   },
   "nudgeRoutePoints": {
    "vram": 2147520300,
@@ -2362,10 +2359,10 @@
    "matched_by": "manual-bf9adbf044bb4eee",
    "readable": true
   },
-  "func_80027D40": {
+  "setSubtitle": {
    "vram": 2147646784,
    "matched_by": "manual-aa0394a9a5624018",
-   "readable": false
+   "readable": true
   },
   "func_80027EC0": {
    "vram": 2147647168,
@@ -4744,19 +4741,17 @@
   "func_80054560": {
    "vram": 2147829088,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80054560.c"
+   "readable": false
   },
   "func_800545C4": {
    "vram": 2147829188,
    "matched_by": "manual-6e6192ab36d04991",
-   "readable": false,
-   "build": "src/main/func_800545C4.c"
+   "readable": false
   },
   "initAnimBanks": {
    "vram": 2147829376,
    "matched_by": "manual-a0bfa2612039464b",
-   "readable": false
+   "readable": true
   },
   "func_80054800": {
    "vram": 2147829760,
@@ -6111,10 +6106,10 @@
    "readable": false,
    "build": "src/main/func_8005E360.c"
   },
-  "func_8005E38C": {
+  "scriptStartActorPairCam": {
    "vram": 2147869580,
    "matched_by": "manual-9d347915f7384f0d",
-   "readable": false
+   "readable": true
   },
   "func_8005E50C": {
    "vram": 2147869964,
@@ -6710,8 +6705,7 @@
   "func_800611B0": {
    "vram": 2147881392,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800611B0.c"
+   "readable": false
   },
   "func_80061214": {
    "vram": 2147881492,
@@ -9981,7 +9975,7 @@
    "status": "open"
   },
   {
-   "name": "func_80006FB0",
+   "name": "loadPathGrid",
    "vram": 2147512240,
    "size": 388,
    "status": "open"
@@ -11709,7 +11703,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027D40",
+   "name": "setSubtitle",
    "vram": 2147646784,
    "size": 384,
    "status": "open"
@@ -15741,7 +15735,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005E38C",
+   "name": "scriptStartActorPairCam",
    "vram": 2147869580,
    "size": 384,
    "status": "open"
@@ -19853,6 +19847,12 @@
    "kind": "func"
   },
   {
+   "name": "loadPathGrid",
+   "address": 2147512240,
+   "size": 388,
+   "kind": "func"
+  },
+  {
    "name": "CloseChoice",
    "address": 2147512700,
    "size": 40,
@@ -20480,6 +20480,12 @@
    "name": "showSubtitle",
    "address": 2147646348,
    "size": 436,
+   "kind": "func"
+  },
+  {
+   "name": "setSubtitle",
+   "address": 2147646784,
+   "size": 384,
    "kind": "func"
   },
   {
@@ -21359,6 +21365,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptStartActorPairCam",
+   "address": 2147869580,
+   "size": 384,
+   "kind": "func"
+  },
+  {
    "name": "scriptAttachActor",
    "address": 2147871472,
    "size": 412,
@@ -21818,6 +21830,12 @@
    "name": "relocateSoundBank",
    "address": 2147946796,
    "size": 408,
+   "kind": "func"
+  },
+  {
+   "name": "pickVoiceSlot",
+   "address": 2147947660,
+   "size": 384,
    "kind": "func"
   },
   {
@@ -23333,6 +23351,18 @@
    "kind": "data"
   },
   {
+   "name": "pathNodeBuf",
+   "address": 2148032956,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "pathWorkBuf",
+   "address": 2148032960,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "pathNeighbourDirs",
    "address": 2148032964,
    "size": 4,
@@ -23948,6 +23978,12 @@
    "name": "saveGameId",
    "address": 2148081664,
    "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "animValueScale",
+   "address": 2148082008,
+   "size": 8,
    "kind": "data"
   },
   {
@@ -24833,6 +24869,12 @@
    "kind": "bss"
   },
   {
+   "name": "subtitleNext",
+   "address": 2148176304,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "activeRectFlags",
    "address": 2148176308,
    "size": 12,
@@ -24949,6 +24991,12 @@
   {
    "name": "leoDiskBuffer",
    "address": 2148177532,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "animAverages",
+   "address": 2148177536,
    "size": 4,
    "kind": "bss"
   },
@@ -25502,6 +25550,18 @@
    "name": "liveSlotRingLen",
    "address": 2148249432,
    "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "subtitleFlags",
+   "address": 2148249434,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "subtitleLine",
+   "address": 2148249440,
+   "size": 32,
    "kind": "bss"
   },
   {
@@ -29376,7 +29436,7 @@
   },
   {
    "address": 2148176388,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -29386,7 +29446,7 @@
   },
   {
    "address": 2148176400,
-   "type": "V3",
+   "type": "Grid",
    "source": "match"
   },
   {
@@ -29826,7 +29886,7 @@
   },
   {
    "address": 2148247932,
-   "type": "Slot *",
+   "type": "Entry *",
    "source": "match"
   },
   {
@@ -30525,6 +30585,7 @@
   "inflateBlock": "disk",
   "inflateFixed": "disk",
   "inflateStored": "disk",
+  "initAnimBanks": "audio",
   "initControllerPaks": "disk",
   "initControllers": "disk",
   "initEntityPath": "ai",
@@ -30536,6 +30597,7 @@
   "loadBank": "disk",
   "loadCachedBank": "disk",
   "loadPakEntryByName": "disk",
+  "loadPathGrid": "ai",
   "loadSaveSlot": "save",
   "makeRotYMtxF": "gfx",
   "makeShotRay": "collision",
@@ -30595,6 +30657,7 @@
   "scriptEntityPath": "ai",
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
+  "scriptStartActorPairCam": "camera",
   "selectMenuSubItem": "menu",
   "setCamFollowGoal": "camera",
   "setCameraPathActive": "camera",
@@ -30606,6 +30669,7 @@
   "setMusicTrack": "audio",
   "setObjRotation": "ai",
   "setSightTarget": "collision",
+  "setSubtitle": "gfx",
   "shooterTryAltAnim": "ai",
   "showImageScreen": "menu",
   "showSubtitle": "gfx",

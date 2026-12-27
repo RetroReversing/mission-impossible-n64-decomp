@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_8006E35C(s32);                         /* extern */
 extern s16 D_800862E0;
 extern s8 D_800862E2;
-extern s32 D_800A91B0;
+extern s32 subtitleNext;
 extern s32 D_800A950C;
 extern s32 messageDeadline;
 extern s32 messageText;
@@ -33,7 +33,7 @@ void func_8002794C(void) {
     func_8006E35C(D_800A950C);
     messageSrc = 0;
     subtitleText = 0;
-    D_800A91B0 = 0;
+    subtitleNext = 0;
     D_800A9848 = 0;
     subtitleExpireFrame = 0;
     messageText = 0;

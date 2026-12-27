@@ -19,7 +19,7 @@ M2C_UNK drawText(void **, M2C_UNK, M2C_UNK, M2C_UNK *, s32);
 M2C_UNK func_8006E35C(s32);
 extern u16 D_800862E0;
 extern s8 D_800862E2;
-extern M2C_UNK *D_800A91B0;
+extern M2C_UNK *subtitleNext;
 extern M2C_UNK D_800A9240;
 extern s32 D_800A950C;
 extern u16 D_800A9648;
@@ -32,8 +32,8 @@ extern u32 subtitleExpireFrame;
 extern u32 D_800BA8B8;
 extern s32 D_800BA8F4;
 extern M2C_UNK *subtitleText;
-extern s8 D_800BAF5A;
-extern M2C_UNK D_800BAF60;
+extern s8 subtitleFlags;
+extern M2C_UNK subtitleLine;
 
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef gRawWords
@@ -94,15 +94,15 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             drawText(dlPtr, 0x20, 0x1E, &D_800A9240, 1);
         }
     }
-    if (D_800A91B0 != NULL) {
+    if (subtitleNext != NULL) {
         if ((u32) subtitleExpireFrame < getFrameCount()) {
-            D_800A91B0 = NULL;
+            subtitleNext = NULL;
             return;
         }
         func_8006E35C(D_800A9858);
         setTextColor(0xF0, 0x10, 0x10);
         setTextAlpha(0xFF);
-        if (D_800BAF5A != 0) {
+        if (subtitleFlags != 0) {
             boxX = 0xB4;
             boxW = 0x82;
         
@@ -112,12 +112,12 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
         
         func_8006CA10(boxX, 0x28, boxW, 0x64);}
         func_8006C9C8(0xA, 0xA, 0xA, 1);
-        func_8006CFA8(dlPtr, 0, 0, &D_800BAF60);
+        func_8006CFA8(dlPtr, 0, 0, &subtitleLine);
         func_8006E35C(D_800BA8F4);
         setTextColor(0xFF, 0xFF, 0xFF);
         setTextAlpha(0xFF);
         boxX2 = 0xB4;
-        if (D_800BAF5A != 0) {
+        if (subtitleFlags != 0) {
             boxW2 = 0x82;
         
         func_8006CA10(boxX2, 0x3C, boxW2, 0x64);} else {
@@ -126,7 +126,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
         
         func_8006CA10(boxX2, 0x3C, boxW2, 0x64);}
         func_8006C9C8(0xA, 0xA, 0xA, 1);
-        func_8006CFA8(dlPtr, 0, 0, D_800A91B0);
+        func_8006CFA8(dlPtr, 0, 0, subtitleNext);
         { gfx = (*(Gfx **) dlPtr);
             gRawWords(gfx++, 0xED000000, 0x5003C0);
             (*(Gfx **) dlPtr) = gfx; }

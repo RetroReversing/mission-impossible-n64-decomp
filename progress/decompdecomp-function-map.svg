@@ -260,7 +260,7 @@
 <g><title>func_80006FA4: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006FB0: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadPathGrid: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80007134: {&#x27;matched&#x27;: 1}</title>
@@ -1124,7 +1124,7 @@
 <g><title>showSubtitle: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027D40: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSubtitle: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80027EC0: {&#x27;matched&#x27;: 1}</title>
@@ -3140,7 +3140,7 @@
 <g><title>func_8005E360: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E38C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStartActorPairCam: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005E50C: {&#x27;matched&#x27;: 1}</title>

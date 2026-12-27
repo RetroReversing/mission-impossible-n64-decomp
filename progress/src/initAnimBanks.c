@@ -8,12 +8,13 @@ void *taskAlloc(s32);
 extern u8 D_63E510[], D_785160[];
 extern s32 osTvType;
 extern void *animCache;
-extern f32 *D_800A9680;
+extern f32 *animAverages;
 extern s32 animBankArchive;
 extern Entry *animInfos;
-extern f64 D_80092158;
+extern f64 animValueScale;
 
-static inline void avg(u16 id) {
+/* Stores the average Item value of animation bank `id` into animAverages. */
+static inline void computeAnimAverage(u16 id) {
     f32 sum = 0.0f;
     u16 n;
     Item *p;
@@ -24,11 +25,12 @@ static inline void avg(u16 id) {
     for (i = 0; i < animInfos[id].count; i++, p++) {
         sum += p->val;
     }
-    sum /= D_80092158;
+    sum /= animValueScale;
     sum /= animInfos[id].count;
-    D_800A9680[id] = sum;
+    animAverages[id] = sum;
 }
 
+/* Loads the animation bank archive, allocates the bank table and cache, and precomputes each bank's average. */
 void initAnimBanks(void) {
     u32 n;
     u32 i;
@@ -37,9 +39,9 @@ void initAnimBanks(void) {
     animCache = func_8000E8F4(0xC, osTvType ? 0x2A30 : 0x2328);
     n = func_80068B50(animBankArchive);
     animInfos = loadBank(animBankArchive, n - 1);
-    D_800A9680 = taskAlloc((n - 1) * 4);
+    animAverages = taskAlloc((n - 1) * 4);
     for (i = 0; i < n - 1; i++) {
         animInfos[i].list = (Item *) ((s32) animInfos[i].list + (s32) animInfos);
-        avg(i);
+        computeAnimAverage(i);
     }
 }
