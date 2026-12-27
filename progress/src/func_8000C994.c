@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void setMusicTrack(u16); /* matched callee */
 void func_8000D73C(s32, s32); /* matched callee */
 M2C_UNK startSfxVoices(u16, s32, u16);               /* extern */
-extern s32 D_800938F4;
+extern s32 soundSourceObj;
 extern u16 D_800938F8;
 extern u16 D_800938FA;
 extern u8 D_800938FC;
@@ -34,6 +34,6 @@ void func_8000C994(void) {
             func_8000D73C((s32) D_800938F8, 0x80);
             return;
         }
-        startSfxVoices(D_800938F8, D_800938F4, D_800938FA);
+        startSfxVoices(D_800938F8, soundSourceObj, D_800938FA);
     }
 }

@@ -10,7 +10,7 @@ void func_8004CA54(s16, u8 *, s16 *, s16 *, s16 *, u8);
 s32 showMenuBlips(void *);
 s32 hideMenuBlips(void *);
 s32 func_8006C2F0(void);
-void func_8006E480(s32, s8 *, s8 *);
+void getControllerStick(s32, s8 *, s8 *);
 u16 func_8006E530(void);
 extern s32 osTvType;
 extern s32 D_80089F6C;
@@ -63,7 +63,7 @@ u8 runSettingsMenu(void) {
     held = 0;
     timerStart(2, 50);
     while (1) {
-        func_8006E480(0, &stickX, &stickY);
+        getControllerStick(0, &stickX, &stickY);
         dx = 0;
         func_8000E100();
         dy = 0;

@@ -5,7 +5,7 @@ extern s32 timedMessageExpire;
 
 s32 getString(s32);
 s32 getFrameCount(void);
-void func_80083560(void *, const char *);
+void strcat(void *, const char *);
 void strcpy(void *, s32);
 
 /* Builds a message in timedMessageBuf from `text`, adds an optional " : " suffix
@@ -20,15 +20,15 @@ void showTimedMessage(s32 text, s32 flags) {
     buf = &timedMessageBuf;
     strcpy(buf, text);
     if (flags & 0x10) {
-        func_80083560(buf, " : ");
+        strcat(buf, " : ");
         strId = 5;
         goto block_4;
     }
     if (flags & 0x20) {
-        func_80083560(buf, " : ");
+        strcat(buf, " : ");
         strId = 0;
 block_4:
-        func_80083560(buf, (void *)getString(strId));
+        strcat(buf, (void *)getString(strId));
     }
     frameBase = getFrameCount();
     if (osTvType != 0) {

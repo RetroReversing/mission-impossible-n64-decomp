@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getFrameCount(void); /* matched callee */
-M2C_UNK func_8006E480(M2C_UNK, s8 *, s8 *);         /* extern */
+M2C_UNK getControllerStick(M2C_UNK, s8 *, s8 *);         /* extern */
 u16 func_8006E530();                                /* extern */
 extern s32 osTvType;
 extern u16 menuDirsHeld;
@@ -34,7 +34,7 @@ extern u32 menuRepeatFrame;
 
     frame = getFrameCount();
     held = func_8006E530();
-    func_8006E480(0, &stickX, &stickY);
+    getControllerStick(0, &stickX, &stickY);
     if (stickY >= 0x1F) {
         held |= 0x800;
     } else if (stickY < -0x1E) {

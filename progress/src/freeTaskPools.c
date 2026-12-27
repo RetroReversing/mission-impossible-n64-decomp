@@ -22,18 +22,19 @@ extern s32 taskPool;
 extern s32 actorList;
 extern s16 taskCount;
 
-void func_800036B4(void) {
-    s16 temp_v0;
-    s16 var_s0;
+/* Frees each task's object data, then the task pool, and the actor list. Each pointer is cleared once freed. */
+void freeTaskPools(void) {
+    s16 nextIndex;
+    s16 index;
 
     if (taskPool != 0) {
-        var_s0 = 0;
+        index = 0;
         if (taskCount > 0) {
             do {
-                freeObjData(taskPool + ((s32) (var_s0 << 0x10) >> 9));
-                temp_v0 = var_s0 + 1;
-                var_s0 = temp_v0;
-            } while (temp_v0 < taskCount);
+                freeObjData(taskPool + ((s32) (index << 0x10) >> 9));
+                nextIndex = index + 1;
+                index = nextIndex;
+            } while (nextIndex < taskCount);
         }
         taskPoolFree(taskPool);
         taskPool = 0;

@@ -112,3 +112,15 @@ typedef struct VolumeRamp {
     u8 accum;
     u8 direction;
 } VolumeRamp;
+
+/* Scheduler task (libultra OSScTask). state and flags are bit masks; list.t.type is 1 for a graphics task. msgQ and msg are notified when the task completes. */
+typedef struct OSScTask {
+    void *next;
+    u32 state;
+    u32 flags;
+    void *framebuffer;
+    s32 listType;
+    u8 pad14[0x50 - 0x14];
+    void *msgQ;
+    s32 msg;
+} OSScTask;

@@ -43,7 +43,7 @@ s32 pathCellIndex(u16, u16);
 void pathCellToXY(s32, u16 *, u16 *);
 f32 distSqXZ(void *, void *);
 s32 getPlayer(void);
-s32 func_8003DE34(void);
+s32 shooterIsFarAboveFloor(void);
 void playAnim(void *, s32, u8, u16);
 f32 func_80054560(s32);
 f32 atan2Rad(f32, f32);
@@ -122,7 +122,7 @@ void func_8000A238(Ent *e) {
     } else {
         dir = getPathNeighbor(cell, e->angle, 2);
     }
-    if (!(u8)func_8003DE34()) {
+    if (!(u8)shooterIsFarAboveFloor()) {
         d = distSqXZ((void *)(getPlayer() + 0x18), &a);
     } else {
         d = 10000.0f;

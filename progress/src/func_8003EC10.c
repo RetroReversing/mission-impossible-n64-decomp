@@ -67,7 +67,7 @@ void func_800539E4(Model *, f32);
 void func_80053A0C(Model *, f32);
 void func_80053A58(Model *, s32);
 void func_80053A60(Model *, s32);
-void func_80053BBC(Model *, s16, s16, s16);
+void setActorTargetPos(Model *, s16, s16, s16);
 s16 getSlotAnimPercent(Model *, s32);
 f32 func_80054560(s32);
 f32 atan2Rad(f32, f32);
@@ -834,7 +834,7 @@ void func_8003EC10(s16 arg0) {
         playAnim(D_80093D5C, id, flags | kind, 0xA);
         func_80053A0C(D_80093D5C, spd);
         if (id == 0xC7) {
-            func_80053BBC(D_80093D5C, 0, 5, 0);
+            setActorTargetPos(D_80093D5C, 0, 5, 0);
         }
     } else if (id == id0) {
         func_800539E4(D_80093D5C, spd);

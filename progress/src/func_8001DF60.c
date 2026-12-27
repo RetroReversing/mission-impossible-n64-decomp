@@ -18,7 +18,7 @@ u8 moveBlocked(V3 *, V3 *, u8);
 s16 func_8003C234(void);
 u8 func_8003C348(s32);
 Actor *getPlayer(void);
-u8 func_8003DE34(void);
+u8 shooterIsFarAboveFloor(void);
 f32 atan2Rad(f32, f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
@@ -236,7 +236,7 @@ list++;
     cell.x = (s16) pos.x + arg1->x;
     cell.z = (s16) pos.z + arg1->z;
     worldToCell(&cell);
-    if (!func_8003DE34()) {
+    if (!shooterIsFarAboveFloor()) {
         pathCellFlagGrid.cells[cell.y] |= 1;
     }
     D_800BA8FA = 0;

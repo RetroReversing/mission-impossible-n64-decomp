@@ -1794,7 +1794,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:84bdef97af8070e0da200d867b9e6bcf178e28d638470db46b8c5f9128fbbfaa"
  },
  {
-  "function": "func_80012174",
+  "function": "pairActorCheckDone",
   "text": "Profile probe: this saved C scores 1325 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1671 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797184428.298163,
@@ -2154,7 +2154,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4777c10ad99081022434cf319791b54707a0f54296615621e03325dab4cb3caf"
  },
  {
-  "function": "func_8005EC8C",
+  "function": "scriptAddRadarBlip",
   "text": "Target structure from asm: 80062734(arg0->0xAC) result discarded; r=800629E0(arg1,2); 8005A820(r,(s16)r) whose return feeds 80062718 (result discarded); p=800629E0(arg1,3) (kept in s0, used as pointer: lbu p+0x13 is the first arg of 80041970, p is the second); c4=800629E0(arg1,4)&0xFFFF in s2; c5=800629E0(arg1,5)&0xFFFF in s1 and reused as the 5th (stack) arg. Frame 0x28 with ra,s0,s1,s2 saved, arg1 in s1. The m2c draft (historical score 5) uses the wrong pointer (80062718 result) for p. My corrected source (score 1581) gets the call order right in principle, but calls to 800629E0 come out reordered and the register set is off (only ra + 1 saved reg). Saved-best draft (score 5) is the closest historical match.\nCorrected structure: 80062718(8005A820(r,(s16)r)) then p=800629E0(arg1,3) then c4,c5 with &0xFFFF; compiled as score 1581 with reordered 800629E0 calls and a pointer-from-integer cast warning.\nCalls reordered; register set off; 0x28 frame not reproduced.",
   "by": "claude-haiku-79",
   "created_at": 1797190755.582894,
@@ -2172,7 +2172,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3fa5f2ffcc2caae89850c0c05fbbdab5e82e4f0cde8be0380d81cc6ed5177419"
  },
  {
-  "function": "func_8005F8E8",
+  "function": "scriptSetActorTargetPos",
   "text": "Target asm: frame 0x28, saves ra,s0-s3. 80062734(arg0->0xAC) discarded; r=800629E0(arg1,2); 80062718(8005A820(r,(s16)r)) result discarded; s3=p=800629E0(arg1,3) (pointer, later lw 4(p) is first arg); s2=(u16)800629E0(arg1,4); s0=(u16)800629E0(arg1,5) reused as 4th/5th args; arg1 kept in s1. Sequential C with these calls scores 1722 (frame 0x20, only ra+1 saved reg, so p/arg1 lifetimes are not preserved). Saved best is the m2c draft (score 5) with the wrong 80062718 result. Next step: see whether 800629E0 must return a pointer (for lw 4(p)) and keep arg1 live across all calls.\nSequential C: 80062718(8005A820(r,(s16)r)), p=800629E0(arg1,3), c4/c5 as u16, then 80053BBC(*(p+4),c4,c5,c5).\nScore 1722; frame 0x20 vs 0x28, saved regs missing.",
   "by": "claude-haiku-79",
   "created_at": 1797190807.292243,
@@ -2181,7 +2181,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ed8c65d199c0a4e9ac45af2bbb0b22aa5cc3bb22cea9e4dbaebe7fbc30666530"
  },
  {
-  "function": "func_80068A50",
+  "function": "findNamedEntry",
   "text": "Not matched. Frame size needs the volatile u64 scratch (without it frame is 0x28; target is 0x30 with s0 at 0x18). Best this claim: revision 2172e102376334626822 (score 770); saved best 665 is historical. Remaining diff is register assignment: target has arg0 in s1, i in s0, off in s2, arg1 in s3; ours puts arg0 in s0 and i in s1. Declaration order changes made it worse (1020, 1030). Target keeps count re-read from memory each time (no cached local). Next step: try a loop written with goto loop_2 matching the m2c draft control flow, or try_local_repairs on the 770 candidate for the register swap.",
   "by": "claude-haiku-78",
   "created_at": 1797190830.8608441,
@@ -2190,7 +2190,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:00de04a3aea2ef2153c5eccd9fe7bc3a630be197d56312440b1fdd9b575f4ea3"
  },
  {
-  "function": "func_8006F6F0",
+  "function": "startVoiceForSound",
   "text": "Best: revision 3578fd5f1f327349e5e3, score 214 (95%). Loop logic matches; func_80071670 called with 5 args (p, arg0, 0x80, 0x80, t0), t0 stored at 0x10(sp). Remaining diff is frame: target frame 0x28 with ra at 0x20, mine 0x20 with ra at 0x18; target also has a 'beqz' vs mine 'beqz+slt' reorder in the loop tail. Adding a 6th param to func_80071670 made it worse (894). stack_padding / spill_normalization repairs had no untried applicable variants. Next step: find the 8 bytes of extra stack (perhaps a local whose address is taken, or a larger outgoing area) and restore the bnel layout at the loop tail.",
   "by": "claude-haiku-79",
   "created_at": 1797190870.443956,
@@ -2199,7 +2199,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c8c23927b4e12430c0245c197967e5bcf74c831701b4658b51a830ec48333f93"
  },
  {
-  "function": "func_80055C90",
+  "function": "radarRemoveBody",
   "text": "Best: revision 875c738f3d8b78c5d188 (score 1100, 75%). Adding 'volatile u64 scratch[2]' fixes the frame (0x28, ra at 0x20). Remaining: target loads lh D_8008AF34 into v0 for the blez and lhu into a2 for the count, both before the loop; the loop index is s16 (sll 16 / sra 16) and the compare with arg0 uses t0 (arg0 kept in t0). Pointer base is D_8008AF30 with *4 index. memcpy(p, p+4 bytes, ((s16)cnt-(idx+1))*4) then D_8008AF34 = (u16)D_8008AF34 - 1. Tried: count loaded before/after the test (same 1100). Next step: try ordering the lh/lhu reads so the lh for the test is in v0 (register choice) and keep arg0 in a register that survives the loop.",
   "by": "claude-haiku-79",
   "created_at": 1797191041.373045,
@@ -2208,7 +2208,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3a5f4a3bd3acfc2519f2df34e6bef741c425441cb1c6ae149df82e709a4365a7"
  },
  {
-  "function": "func_80063044",
+  "function": "addNearDepthEntry",
   "text": "Best: score 250 (94%). Math and calls match. Remaining diff is scheduling only: target computes the index (old D*3*4) between the two add.s terms of the distance sum, then D+1 store, then the two stores. Tried: idx before sums (250), n/idx/dist temporaries (250), separate dist local (250). Next step: try the sum as (dx*dx + dy*dy) + dz*dz with idx computed between the first add and the second add, or use an s32 index variable with explicit D*12 offset.",
   "by": "claude-haiku-79",
   "created_at": 1797191220.768754,
@@ -2774,7 +2774,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:945d8537758cd7a19d9aaa5dbf4d2944c2d3147835afe3ab028f0b462ebb9cea"
  },
  {
-  "function": "func_8003DE34",
+  "function": "shooterIsFarAboveFloor",
   "text": "Not matched. Best 1010 (77%), revision 09562e0439726e2f00cb (ternary flag: var_v0 = (D_80093EF4 & 0x100000) ? 1 : 0; if (var_v0 & 0xFF) { if ((f32)(func_80033864(p[6],p[8],p[7]) + 0xB4) < p[7]) return 1; } return 0; with p = (f32*)D_80093D58). Tail (trunc/call/compare) is right. Remaining diff is the first test: target does lui 0x10; and; beqz on the raw masked value, mine computes srl/andi as a bool. Also target reloads D_80093D58 after the call (no s0 save), and frame is 0x18 with ra at 0x10. Tried and worse: local f32* p kept across call (1046, uses s0), if/else with var_v0=0 init then nested (1881, uses s0). Next step: find a form where the flag is the raw D&0x100000 value tested with beqz (e.g. store D&0x100000 to a s32 and test it directly, or use a sign-extend-free compare), then keep the andi 0xFF on the result.",
   "by": "claude-haiku-79",
   "created_at": 1797196652.941406,
@@ -7064,7 +7064,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:32099d351829007767380df33acddb92493651631f17d2fc3cac7bfc028f70a7"
  },
  {
-  "function": "func_80068A50",
+  "function": "findNamedEntry",
   "text": "Session context nearly exhausted. Score 80; cached count reloaded after call recovers loop. Remaining five rows are final return register and branch scheduling. Explicit result temp worsened to 195; direct returns scored 460; ternary scored 720.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798034307.270928,
@@ -7073,7 +7073,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:00de04a3aea2ef2153c5eccd9fe7bc3a630be197d56312440b1fdd9b575f4ea3"
  },
  {
-  "function": "func_80055C90",
+  "function": "radarRemoveBody",
   "text": "Moving count assignment inside the positive-count branch left the output unchanged at 835. Target retains separate signed and unsigned count loads and additional copy-size arithmetic.\nMove count assignment inside positive-count branch\nIdentical output, score 835",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798035440.723138,

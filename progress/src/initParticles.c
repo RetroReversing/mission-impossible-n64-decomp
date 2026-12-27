@@ -25,13 +25,13 @@ extern s32 D_80093BE0;
 extern s32 D_80093BE4;
 extern s32 particlePool;
 
-void func_800303AC(s32 arg0) {
-    s32 temp_v0;
+/* Allocates and clears a pool for count particles, plus two per-particle work buffers, and resets the particle list. */ void initParticles(s32 count) {
+    s32 pool;
 
-    particleCount = arg0;
-    temp_v0 = taskAlloc(arg0 * 0xB8);
-    particlePool = temp_v0;
-    memset(temp_v0, 0, particleCount * 0xB8);
+    particleCount = count;
+    pool = taskAlloc(count * 0xB8);
+    particlePool = pool;
+    memset(pool, 0, particleCount * 0xB8);
     D_80093BE0 = taskAlloc(particleCount << 6);
     D_80093BE4 = taskAlloc(particleCount << 6);
     particleNext = 0;

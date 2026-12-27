@@ -21,19 +21,19 @@ int listCount(char *); /* matched callee */
 int taskIdOf(char *); /* matched callee */
 M2C_UNK engineError(M2C_UNK *);                   /* extern */
 
-void findInteractor(s32 arg0, s32 arg1) {
-    s32 var_s0;
-    s8 *temp_s1;
+/* Returns the entry in obj's interactor list whose task id is interactorId; errors out if there is none. */ void findInteractor(s32 obj, s32 interactorId) {
+    s32 i;
+    s8 *list;
 
-    temp_s1 = arg0 + 0x24;
-    var_s0 = 0;
+    list = obj + 0x24;
+    i = 0;
 loop_1:
-    if ((var_s0 < listCount(temp_s1)) && ((listGet(temp_s1, var_s0) == 0) || (taskIdOf(listGet(temp_s1, var_s0)) != arg1))) {
-        var_s0 += 1;
+    if ((i < listCount(list)) && ((listGet(list, i) == 0) || (taskIdOf(listGet(list, i)) != interactorId))) {
+        i += 1;
         goto loop_1;
     }
-    if (var_s0 == listCount(temp_s1)) {
+    if (i == listCount(list)) {
         engineError("SOOL Engine: impossible to access an interactor with an incorrect interactor number.");
     }
-    listGet(temp_s1, var_s0);
+    listGet(list, i);
 }

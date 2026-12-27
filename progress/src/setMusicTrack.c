@@ -32,7 +32,7 @@ extern s32 sfxWorkBuffer;
 extern s32 D_800938E4;
 extern s32 D_800938E8;
 extern s32 D_800938EC;
-extern s32 D_800938F0;
+extern s32 soundHandle;
 
 /* Switches the music to trackId. Stops the playing song first, and starts the new one once its bank is loaded. Does nothing if the track is already set. */ void setMusicTrack(u16 trackId) {
     s32 songHandle;
@@ -46,7 +46,7 @@ extern s32 D_800938F0;
             } while (func_8006F924(2) & 0xFFFF);
         }
         D_800938E8 = 0;
-        D_800938F0 = 0;
+        soundHandle = 0;
         D_80086232 = 0xFFFF;
         D_800938EC = 0;
     }
@@ -58,7 +58,7 @@ extern s32 D_800938F0;
             } while (func_8006F924(2) & 0xFFFF);
         }
         D_800938E8 = 0;
-        D_800938F0 = 0;
+        soundHandle = 0;
         D_80086230 = trackId;
         D_800938E4 = sfxWorkBuffer;
         if (!(archiveReadEntry(sfxBank, trackId & 0xFFFF, sfxWorkBuffer) & 0xFF)) {

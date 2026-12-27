@@ -8,7 +8,7 @@ s32 objHasFlagBits(void *, s32);
 s32 func_80003B2C(void *);
 s32 func_8003C348(s32);
 s32 getPlayer(void);
-s32 func_8003DE34(void);
+s32 shooterIsFarAboveFloor(void);
 s16 getSlotAnimPercent(void *, u16);
 f32 func_80054560(u16);
 f32 atan2Rad(f32, f32);
@@ -45,7 +45,7 @@ s32 func_800200B0(Actor *arg0, Actor *arg1, V3 *arg2) {
     if ((u8) objHasFlagBits(arg1, 0x800)) {
         return 0;
     }
-    if ((u8) func_8003DE34() && (arg0->active == 0 || arg1->active == 0)) {
+    if ((u8) shooterIsFarAboveFloor() && (arg0->active == 0 || arg1->active == 0)) {
         return 0;
     }
     dy = arg0->pos.y - arg1->pos.y;

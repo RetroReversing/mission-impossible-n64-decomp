@@ -2,14 +2,15 @@ extern s32 pathGridWidth;
 extern s32 pathGridHeight;
 extern s32 pathGridCols;
 
-void pathCellToXY(s32 arg0, s16 *arg1, s16 *arg2) {
-    s32 *p;
+/* Converts a path grid cell index into its column (x) and row (y). An index past the end of the grid gives 0, 0 first, but the division below still writes the row and column. */
+void pathCellToXY(s32 cellIndex, s16 *outX, s16 *outY) {
+    s32 *cols;
 
-    if (arg0 >= (pathGridWidth * pathGridHeight)) {
-        *arg1 = 0;
-        *arg2 = 0;
+    if (cellIndex >= (pathGridWidth * pathGridHeight)) {
+        *outX = 0;
+        *outY = 0;
     }
-    p = &pathGridCols;
-    *arg1 = (s16)(arg0 % *p);
-    *arg2 = (s16)(arg0 / *p);
+    cols = &pathGridCols;
+    *outX = (s16)(cellIndex % *cols);
+    *outY = (s16)(cellIndex / *cols);
 }

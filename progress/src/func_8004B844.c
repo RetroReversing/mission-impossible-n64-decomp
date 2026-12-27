@@ -33,7 +33,7 @@ void submitGfxTask(Cmd *);
 u32 getFrameCount(void);
 void gfxClearColorBuffer(Cmd **);
 char *strcpy(char *, const char *);
-char *func_80083560(char *, const char *);
+char *strcat(char *, const char *);
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (b); }
 #define SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))
 #define SCISSOR(ulx, uly, lrx, lry) \
@@ -130,9 +130,9 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
     setMenuItemTextStyle(0x20, &g);
     strcpy(buf, getString(0x17A));
     if (func_80055234()) {
-        func_80083560(buf, getString(0x138));
+        strcat(buf, getString(0x138));
     } else {
-        func_80083560(buf, getString(0x143));
+        strcat(buf, getString(0x143));
     }
     drawTextInBox(&g, 0x71, 0xAE, 0xA8, 0xB, buf);
     submitGfxTask(g);

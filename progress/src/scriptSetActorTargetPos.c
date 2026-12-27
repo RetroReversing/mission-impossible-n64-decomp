@@ -19,19 +19,19 @@ extern f32 m2c_fbits;
 s32 findInteractor(s32, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
-M2C_UNK addRadarSlot(u8, s32, s32, s32, s32);      /* extern */
+M2C_UNK setActorTargetPos(s32, s32, s32, s32);          /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_8005EC8C(void *arg0, M2C_UNK arg1) {
+/* Script command: finds the actor named by script arg 2 and sets its target position from args 3-5. */ void scriptSetActorTargetPos(void *ctx, M2C_UNK scriptArgs) {
     s32 unset_v0;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s1;
-    s32 temp_s2;
+    s32 interactorList;
+    s32 y;
+    s32 x;
+    s32 actor;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_s0_2 = getActor(findInteractor(temp_s0, (s32) scriptStackTop(arg1, 2)));
-    temp_s2 = scriptStackTop(arg1, 3) & 0xFFFF;
-    temp_s1 = scriptStackTop(arg1, 4) & 0xFFFF;
-    addRadarSlot(M2C_FIELD(temp_s0_2, u8 *, 0x13), temp_s0_2, temp_s2, temp_s1, scriptStackTop(arg1, 5) & 0xFFFF);
+    interactorList = getInteractorList(M2C_FIELD(ctx, s8 **, 0xAC));
+    actor = getActor(findInteractor(interactorList, (s32) scriptStackTop(scriptArgs, 2)));
+    x = scriptStackTop(scriptArgs, 3) & 0xFFFF;
+    y = scriptStackTop(scriptArgs, 4) & 0xFFFF;
+    setActorTargetPos(M2C_FIELD(actor, s32 *, 4), x, y, scriptStackTop(scriptArgs, 5) & 0xFFFF);
 }

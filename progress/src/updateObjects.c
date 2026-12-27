@@ -23,7 +23,7 @@ void updateBoneTree(Anim *, s32, V3 *);
 Obj *func_8003D330(void);
 void updateObjVisibility(void *);
 void addDepthSortEntry(Obj *, s32);
-void func_80063044(Obj *);
+void addNearDepthEntry(Obj *);
 void drawSortedObjs(void *);
 void drawDepthSorted(void *);
 extern u16 cycleAnimIdx;
@@ -146,7 +146,7 @@ void updateObjects(void *arg0) {
             if (objHasFlags(o, 0x80)) {
                 addDepthSortEntry(o, 0);
             } else {
-                func_80063044(o);
+                addNearDepthEntry(o);
             }
         } else {
             objClearFlags(o, 0x200);

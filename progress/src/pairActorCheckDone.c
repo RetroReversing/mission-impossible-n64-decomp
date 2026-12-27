@@ -24,19 +24,19 @@ extern M2C_UNK pairActorA;
 extern void *pairActorB;
 extern s32 D_800BAD28;
 
-s32 func_80012174(void) {
-    s32 temp_s0;
-    s32 var_v0;
+/* Checks the pairActorA handles: when the first is below 3 and the second is 0xFD or more, it releases pairActorB, resets both handles, clears their 0x800 flag bits, and returns 1; otherwise returns 0. */ s32 pairActorCheckDone(void) {
+    s32 state0;
+    s32 done;
 
-    temp_s0 = func_800040FC(M2C_FIELD(&pairActorA, M2C_UNK **, 0));
-    var_v0 = 0;
-    if (((u32) (temp_s0 & 0xFF) < 3U) & ((u32) (func_800040FC(M2C_FIELD(&pairActorA, M2C_UNK **, 4)) & 0xFF) >= 0xFDU)) {
+    state0 = func_800040FC(M2C_FIELD(&pairActorA, M2C_UNK **, 0));
+    done = 0;
+    if (((u32) (state0 & 0xFF) < 3U) & ((u32) (func_800040FC(M2C_FIELD(&pairActorA, M2C_UNK **, 4)) & 0xFF) >= 0xFDU)) {
         func_80053B1C(D_800BAD28, M2C_FIELD(M2C_FIELD(pairActorB, M2C_UNK **, 4), u16 *, 4));
         func_800040A0(M2C_FIELD(&pairActorA, M2C_UNK **, 0), 0xFF);
         func_800040A0(M2C_FIELD(&pairActorA, M2C_UNK **, 4), 0);
         objClearFlagBits(M2C_FIELD(&pairActorA, M2C_UNK **, 0), 0x800);
         objClearFlagBits(M2C_FIELD(&pairActorA, M2C_UNK **, 4), 0x800);
-        var_v0 = 1;
+        done = 1;
      return 1; }
     return 0;
 }

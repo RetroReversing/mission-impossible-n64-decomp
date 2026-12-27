@@ -21,7 +21,7 @@ M2C_UNK setCurFont(s32);                         /* extern */
 extern s16 D_800862E0;
 extern s8 D_800862E2;
 extern s32 subtitleNext;
-extern s32 D_800A950C;
+extern s32 debugFont;
 extern s32 messageDeadline;
 extern s32 messageText;
 extern s32 messageSrc;
@@ -34,7 +34,7 @@ void func_800279F8(void) {
     s32 temp_v0;
 
     temp_v0 = func_8006E3C8(0);
-    D_800A950C = temp_v0;
+    debugFont = temp_v0;
     setCurFont(temp_v0);
     messageSrc = 0;
     subtitleText = 0;

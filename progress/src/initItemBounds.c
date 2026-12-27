@@ -1,7 +1,7 @@
 int getBankEntryCount(char *);
 s32 func_8000E8F4(u16, s32);
 void *func_80046C6C(void);
-s32 func_80068A50(s8 *, void *);
+s32 findNamedEntry(s8 *, void *);
 s32 loadBank(s8 *, s32);
 s32 taskAlloc(s32);
 extern s8 *bankArchive;
@@ -48,7 +48,7 @@ void initItemBounds(void)
       {
         idx = i & 0xFFFF;
         ;
-        (&((struct __rows_D_80093AC8_4 *) itemBoundsIdx)->e[idx])->m0 = func_80068A50(bankArchive, items + (idx * 0x2C));
+        (&((struct __rows_D_80093AC8_4 *) itemBoundsIdx)->e[idx])->m0 = findNamedEntry(bankArchive, items + (idx * 0x2C));
         i += 1;
       }
       while (((u32) (i & 0xFFFF)) < ((u16) itemCount));

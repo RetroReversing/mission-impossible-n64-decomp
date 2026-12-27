@@ -11,14 +11,14 @@ inline static s32 inline_fn(int arg0, s32 arg1)
   return (s32) (arg0 - (textWidth(arg1) & 0xFFFF));
 }
 
-void drawTitleText(s32 arg0, s32 arg1)
+/* Draws a string-table title centered near the top of the screen in a fixed blue color. */
+void drawTitleText(s32 gfxPtr, s32 stringId)
 {
-  s32 temp_v0;
+  s32 titleStr;
   setCurFont(func_80035E34());
   setTextAlpha(0xC8);
   setTextColor(0x37, 0x58, 0xF9);
-  temp_v0 = getString(arg1 & 0xFFFF);
-  drawText(arg0, (s16) ((inline_fn(0x109, temp_v0) / 2) + 0x1B), 0x2D, temp_v0, 0);
+  titleStr = getString(stringId & 0xFFFF);
+  drawText(gfxPtr, (s16) ((inline_fn(0x109, titleStr) / 2) + 0x1B), 0x2D, titleStr, 0);
   setCurFont(getDefaultFont());
 }
-

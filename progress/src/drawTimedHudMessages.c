@@ -21,7 +21,7 @@ extern u16 D_800862E0;
 extern s8 D_800862E2;
 extern M2C_UNK *subtitleNext;
 extern M2C_UNK timedMessageBuf;
-extern s32 D_800A950C;
+extern s32 debugFont;
 extern u16 D_800A9648;
 extern u32 messageDeadline;
 extern u16 subtitleHeight;
@@ -52,7 +52,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             subtitleText = NULL;
             D_800862E2 = 0;
         } else {
-            setCurFont(D_800A950C);
+            setCurFont(debugFont);
             setTextColor(0xFF, 0xFF, 0xFF);
             setTextAlpha(0xFF);
             func_8006C9C8(5, 5, 5, 0x80);
@@ -72,7 +72,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             messageText = NULL;
             D_800862E0 = D_800A9648;
         } else {
-            setCurFont(D_800A950C);
+            setCurFont(debugFont);
             setTextColor(0xFF, 0xFF, 0xFF);
             setTextAlpha(0xFF);
             setTextBoxRect(0x3C, 0xA5, 0xEA, 0x2E);
@@ -87,7 +87,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
         if ((u32) timedMessageExpire < getFrameCount()) {
             timedMessageActive = 0;
         } else {
-            setCurFont(D_800A950C);
+            setCurFont(debugFont);
             setTextColor(0xFF, 0xFF, 0xFF);
             setTextAlpha(0xFF);
             func_8006C9C8(5, 5, 5, 0x80);

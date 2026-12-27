@@ -13,7 +13,7 @@ s16 checkAttackHit(Actor *, Actor *, V3 *, s16);
 void func_800200B0(Actor *, Actor *, V3 *);
 s32 func_8003C348(s32);
 Actor *getPlayer(void);
-void func_80055C90(void *);
+void radarRemoveBody(void *);
 extern u8 D_800A7A50;
 extern u32 D_800A9200;
 extern u32 D_800A9844;
@@ -67,7 +67,7 @@ void updateActorProximity(Actor *arg0, V3 *arg1) {
                     func_80002600(obj, 0x80);
                     func_80002600(obj, 0x200);
                     playSoundAt(7, NULL, 0);
-                    func_80055C90(obj);
+                    radarRemoveBody(obj);
                     func_80002600(obj, 0x20);
                     if (obj->sound != 0xFFFF) {
                         objClearFlagBits(obj, 0x20);

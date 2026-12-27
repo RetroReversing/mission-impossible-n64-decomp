@@ -21,7 +21,7 @@ f32 getObjZ(void *);
 void turnToAngle(void *, s16, s16);
 f32 distSqXZ(void *, void *);
 s32 getPlayer(void);
-s32 func_8003DE34(void);
+s32 shooterIsFarAboveFloor(void);
 void playAnim(void *, s32, u8, u16);
 f32 func_80054560(s32);
 f32 atan2Rad(f32, f32);
@@ -58,7 +58,7 @@ void updatePathFollower(Ent *ent) {
             return;
         }
     }
-    if (!(u8)func_8003DE34()) {
+    if (!(u8)shooterIsFarAboveFloor()) {
         distSq = distSqXZ((void *)(getPlayer() + 0x18), &pos);
     } else {
         distSq = 10000.0f;

@@ -20,7 +20,7 @@ void func_8006C2F0(void);
 void gfxClearColorBuffer(s32 *);
 u16 textWidth(char *);
 u16 func_8006E530(void);
-char *func_80083560(char *, const char *);
+char *strcat(char *, const char *);
 char *strcpy(char *, const char *);
 
 static inline u8 buttonReleased(void) {
@@ -53,11 +53,11 @@ void runKeyPromptPage(s16 page) {
     pad = (0xDA - textWidth(getString(cheatCodes[page].title))) / 2;
     pad /= 7;
     while (pad != 0) {
-        func_80083560(titleLine, " ");
+        strcat(titleLine, " ");
         pad--;
     }
-    func_80083560(titleLine, getString(cheatCodes[page].title));
-    func_80083560(titleLine, getString(0x941));
+    strcat(titleLine, getString(cheatCodes[page].title));
+    strcat(titleLine, getString(0x941));
     encodeFontText(titleLine);
     while (1) {
         func_8000E100();

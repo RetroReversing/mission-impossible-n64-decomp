@@ -116,7 +116,7 @@
 <g><title>func_80003638: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800036B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeTaskPools: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>freeObjData: {&#x27;matched&#x27;: 1}</title>
@@ -389,7 +389,7 @@
 <g><title>func_8000C55C: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C5C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>pointDistance: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000C670: {&#x27;matched&#x27;: 1}</title>
@@ -419,7 +419,7 @@
 <g><title>func_8000CCD0: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000CD48: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSoundVolumeAndPan: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSoundSlots: {&#x27;matched&#x27;: 1}</title>
@@ -716,7 +716,7 @@
 <g><title>func_800120D4: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012174: {&#x27;matched&#x27;: 1}</title>
+<g><title>pairActorCheckDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>camComputeTrackStep: {&#x27;matched&#x27;: 1}</title>
@@ -1268,7 +1268,7 @@
 <g><title>func_80029794: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80029834: {&#x27;matched&#x27;: 1}</title>
+<g><title>mtxMakeRotateX: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800298D8: {&#x27;matched&#x27;: 1}</title>
@@ -1328,7 +1328,7 @@
 <g><title>blastNearbyActors: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800303AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>initParticles: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80030454: {&#x27;matched&#x27;: 1}</title>
@@ -1760,7 +1760,7 @@
 <g><title>func_8003DE10: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003DE34: {&#x27;matched&#x27;: 1}</title>
+<g><title>shooterIsFarAboveFloor: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003DEE4: {&#x27;matched&#x27;: 1}</title>
@@ -1874,7 +1874,7 @@
 <g><title>setEntryBounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800450E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setBoxFromPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawEntryBoxes: {&#x27;matched&#x27;: 1}</title>
@@ -1991,7 +1991,7 @@
 <g><title>func_80046A34: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046A40: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawDebugStats: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046AF0: {&#x27;matched&#x27;: 1}</title>
@@ -2369,7 +2369,7 @@
 <g><title>func_80053BAC: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053BBC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setActorTargetPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80053BF0: {&#x27;matched&#x27;: 1}</title>
@@ -2561,7 +2561,7 @@
 <g><title>func_80055C08: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055C90: {&#x27;matched&#x27;: 1}</title>
+<g><title>radarRemoveBody: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>radarComputeBounds: {&#x27;matched&#x27;: 1}</title>
@@ -2693,7 +2693,7 @@
 <g><title>func_800578F8: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80057918: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptRandomInRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800579C8: {&#x27;matched&#x27;: 1}</title>
@@ -2963,7 +2963,7 @@
 <g><title>func_8005B00C: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B0A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>findInteractorTaskId: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setInteractorField: {&#x27;matched&#x27;: 1}</title>
@@ -3035,7 +3035,7 @@
 <g><title>func_8005CDB8: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005CE38: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptResetInteractorActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005CEE0: {&#x27;matched&#x27;: 1}</title>
@@ -3173,7 +3173,7 @@
 <g><title>scriptAttachActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005EC8C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptAddRadarBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005ED38: {&#x27;matched&#x27;: 1}</title>
@@ -3251,7 +3251,7 @@
 <g><title>func_8005F8C0: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F8E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetActorTargetPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetInteractorVelocity: {&#x27;matched&#x27;: 1}</title>
@@ -3326,10 +3326,10 @@
 <g><title>func_80060040: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060098: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptMoveActorToPoint: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060148: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptMoveActorToPoint2: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSnapActorHeight: {&#x27;matched&#x27;: 1}</title>
@@ -3404,7 +3404,7 @@
 <g><title>func_80060C40: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060C98: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptMoveActorToSpotPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80060D48: {&#x27;matched&#x27;: 1}</title>
@@ -3578,7 +3578,7 @@
 <g><title>func_80063038: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80063044: {&#x27;matched&#x27;: 1}</title>
+<g><title>addNearDepthEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800630F4: {&#x27;matched&#x27;: 1}</title>
@@ -3743,7 +3743,7 @@
 <g><title>func_80068A10: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068A50: {&#x27;matched&#x27;: 1}</title>
+<g><title>findNamedEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068AFC: {&#x27;matched&#x27;: 1}</title>
@@ -3941,7 +3941,7 @@
 <g><title>func_8006E430: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E480: {&#x27;matched&#x27;: 1}</title>
+<g><title>getControllerStick: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006E530: {&#x27;matched&#x27;: 1}</title>
@@ -4016,7 +4016,7 @@
 <g><title>startSongVoices: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006F6F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>startVoiceForSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pickVoiceAndStart: {&#x27;matched&#x27;: 1}</title>
@@ -4190,7 +4190,7 @@
 <g><title>seqPushCallFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80071D78: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceStreamEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>Fwobble: {&#x27;matched&#x27;: 1}</title>
@@ -4700,7 +4700,7 @@
 <g><title>osLeoDiskInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007A910: {&#x27;matched&#x27;: 1}</title>
+<g><title>alLowPassSetCutoff: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alFxNew: {&#x27;aside&#x27;: 1}</title>
@@ -5063,7 +5063,7 @@
 <g><title>sqrt: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80083560: {&#x27;matched&#x27;: 1}</title>
+<g><title>strcat: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>strCompare: {&#x27;matched&#x27;: 1}</title>

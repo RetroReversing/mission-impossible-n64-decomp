@@ -22,21 +22,21 @@ M2C_UNK func_8006FA68(s32, u8);                     /* extern */
 M2C_UNK func_8006FAC8(s32, u8);                     /* extern */
 extern u16 D_80086232;
 extern u8 D_80086235;
-extern s32 D_800938F0;
-extern void *D_800938F4;
+extern s32 soundHandle;
+extern void *soundSourceObj;
 
-void func_8000CD48(void) {
-    u8 sp10;
-    u8 sp11;
+/* Updates the playing sound's volume and pan from its source object, or centers it at full volume when there is no source. */ void updateSoundVolumeAndPan(void) {
+    u8 volume;
+    u8 pan;
 
-    if ((D_80086232 != 0xFFFF) && (D_800938F0 != 0)) {
-        if ((D_800938F4 != NULL) && !(objHasFlags(D_800938F4, 0x20) & 0xFF)) {
-            getSoundVolumeAndPan(D_800938F4, &sp10, &sp11);
+    if ((D_80086232 != 0xFFFF) && (soundHandle != 0)) {
+        if ((soundSourceObj != NULL) && !(objHasFlags(soundSourceObj, 0x20) & 0xFF)) {
+            getSoundVolumeAndPan(soundSourceObj, &volume, &pan);
         } else {
-            sp11 = 0x80;
-            sp10 = D_80086235;
+            pan = 0x80;
+            volume = D_80086235;
         }
-        func_8006FA68(D_800938F0, sp10);
-        func_8006FAC8(D_800938F0, sp11);
+        func_8006FA68(soundHandle, volume);
+        func_8006FAC8(soundHandle, pan);
     }
 }

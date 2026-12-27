@@ -10,7 +10,7 @@ typedef struct { char pad0[6]; u16 near; u16 far; } FogInfo;
 #define CMD(p, a, b) { Cmd *_g = (p)++; _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
 void func_80003638(s16);
-void func_800036B4(void);
+void freeTaskPools(void);
 void loadPathGrid(s32);
 void func_80007140(void);
 void func_8000C670(s32);
@@ -19,7 +19,7 @@ void pauseSoundSlots(void);
 void resumeSoundSlots(void);
 void func_8000C948(void);
 void func_8000C994(void);
-void func_8000CD48(void);
+void updateSoundVolumeAndPan(void);
 void updateSoundSlots(void);
 void func_8000D37C(void);
 void func_8000E100(void);
@@ -144,7 +144,7 @@ extern u8 D_80096013;
 extern u8 D_80096014;
 extern u8 D_8009C464;
 extern s16 D_800A7A52;
-extern s32 D_800A950C;
+extern s32 debugFont;
 extern s32 D_800A9654;
 extern s32 D_800A9840;
 extern u8 D_800A98C8;
@@ -183,7 +183,7 @@ static inline void drawFps(Cmd **gfx, s32 frames) {
     s32 b;
 
     fps = 60 / frames;
-    setCurFont(D_800A950C);
+    setCurFont(debugFont);
     setTextColor(0xFF, 0xFF, 0xFF);
     setTextAlpha(0xFF);
     a = heapLargestFree();
@@ -294,7 +294,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     while (1) {
         func_8000E13C();
         updateSoundSlots();
-        func_8000CD48();
+        updateSoundVolumeAndPan();
         expireRadarBlips();
         func_8006BF10(((D_80096012 << 8) & 0xF800) | ((D_80096013 << 3) & 0x7C0) | ((D_80096014 >> 2) & 0x3E) | 1);
         gfx = beginFrameDl();
@@ -419,7 +419,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_8000C694(0);
     func_8003A91C();
     func_80055BD0();
-    func_800036B4();
+    freeTaskPools();
     freeStageLists();
     taskPoolFree(sceneBase);
     func_80029454();
