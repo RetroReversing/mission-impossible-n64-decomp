@@ -105,7 +105,7 @@ extern f32 D_80093D90;
 extern f32 D_80093D94;
 extern f32 D_80093D98;
 extern u16 D_80093ED8;
-extern u32 D_80093EDC;
+extern u32 playerRecoverFrame;
 extern u8 shooterAnimMask;
 extern u8 D_80093EE1;
 typedef struct { s16 x; s16 y; } Point;
@@ -555,7 +555,7 @@ void func_8003EC10(s16 arg0) {
         playerFlags &= ~8;
         playerFlags |= 0x4000;
         t = getFrameCount();
-        D_80093EDC = (osTvType != 0) ? t + 10 : t + 12;
+        playerRecoverFrame = (osTvType != 0) ? t + 10 : t + 12;
     }
     if (test(0x10)) {
         if (id0 != 0xD9) {
@@ -626,8 +626,8 @@ void func_8003EC10(s16 arg0) {
             playerFlags &= ~1;
             playerFlags &= ~0x40000;
             t = getFrameCount();
-            D_80093EDC = (osTvType != 0) ? t + 10 : t + 12;
-        } else if (getFrameCount() >= D_80093EDC) {
+            playerRecoverFrame = (osTvType != 0) ? t + 10 : t + 12;
+        } else if (getFrameCount() >= playerRecoverFrame) {
             playerFlags &= ~0x4000;
         }
     }

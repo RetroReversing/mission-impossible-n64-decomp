@@ -16,17 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK silenceIdleVoices();                            /* extern */
-extern u16 D_80086230;
-extern u16 D_80086232;
-extern u8 D_80086234;
-extern u16 pendingSoundId;
-extern u16 pendingSoundParam;
-extern u8 pendingSoundVol;
+M2C_UNK cacheTableFree(s32);                         /* extern */
+M2C_UNK taskPoolFree(s32);                         /* extern */
+extern u16 itemCount;
+extern s32 itemBoundsIdx;
+extern s32 bankCache;
+extern s32 objBoundsTable;
 
-void func_8000C948(void) {
-    silenceIdleVoices();
-    pendingSoundId = D_80086230;
-    pendingSoundParam = D_80086232;
-    pendingSoundVol = D_80086234;
+/* Frees the item data buffers (bank cache, bounds index and bounds table) if items are loaded, then clears itemCount. */ void freeItemBuffers(void) {
+    if (itemCount != 0) {
+        cacheTableFree(bankCache);
+        taskPoolFree(itemBoundsIdx);
+        taskPoolFree(objBoundsTable);
+        itemCount = 0;
+    }
 }

@@ -20,7 +20,7 @@ s32 objHasFlags(void *, s32); /* matched callee */
 M2C_UNK getSoundVolumeAndPan(void *, u8 *, u8 *);          /* extern */
 M2C_UNK setChannelValueByOwner(s32, u8);                     /* extern */
 M2C_UNK setVoiceChannelsByOwner(s32, u8);                     /* extern */
-extern u16 D_80086232;
+extern u16 defaultSoundParam;
 extern u8 D_80086235;
 extern s32 soundHandle;
 extern void *soundSourceObj;
@@ -29,7 +29,7 @@ extern void *soundSourceObj;
     u8 volume;
     u8 pan;
 
-    if ((D_80086232 != 0xFFFF) && (soundHandle != 0)) {
+    if ((defaultSoundParam != 0xFFFF) && (soundHandle != 0)) {
         if ((soundSourceObj != NULL) && !(objHasFlags(soundSourceObj, 0x20) & 0xFF)) {
             getSoundVolumeAndPan(soundSourceObj, &volume, &pan);
         } else {

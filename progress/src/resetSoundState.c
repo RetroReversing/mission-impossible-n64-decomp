@@ -1,7 +1,7 @@
 s32 countVoicesMatching(s32);
 void setVoiceFade(s32, s32);
-extern u16 D_80086230;
-extern u16 D_80086232;
+extern u16 defaultSoundId;
+extern u16 defaultSoundParam;
 extern s32 D_800938E4;
 extern s32 D_800938E8;
 extern s32 D_800938EC;
@@ -20,12 +20,12 @@ void resetSoundState(void) {
     D_800938E8 = 0;
     soundHandle = 0;
     D_800938E4 = 0;
-    D_80086230 = 0xFFFF;
+    defaultSoundId = 0xFFFF;
     D_800938E8 = 0;
     pendingSoundId = 0xFFFF;
     pendingSoundVol = 0x80;
     D_800938EC = 0;
-    D_80086232 = 0xFFFF;
+    defaultSoundParam = 0xFFFF;
     soundHandle = 0;
     pendingSoundParam = 0xFFFF;
 }

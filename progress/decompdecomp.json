@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798353501.393454,
- "revision": 2536,
+ "saved_at": 1798353666.578371,
+ "revision": 2539,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "387512:2147868088": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "scriptStartCameraMove",
-   "vram": 2147868088
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -1014,10 +1000,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8000C948": {
+  "resetPendingSound": {
    "vram": 2147535176,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "playPendingSound": {
    "vram": 2147535252,
@@ -1107,8 +1093,7 @@
   "func_8000D9D4": {
    "vram": 2147539412,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000D9D4.c"
+   "readable": false
   },
   "setAudioLevels": {
    "vram": 2147539424,
@@ -2455,10 +2440,10 @@
    "readable": false,
    "build": "src/main/func_8002941C.c"
   },
-  "func_80029454": {
+  "freeItemBuffers": {
    "vram": 2147652692,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setObjValue": {
    "vram": 2147652768,
@@ -3389,11 +3374,10 @@
    "matched_by": "manual-4f9c5424c3774a5c",
    "readable": false
   },
-  "func_8003E738": {
+  "startPlayerRecover": {
    "vram": 2147739448,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8003E738.c"
+   "readable": true
   },
   "fireWeapon": {
    "vram": 2147739528,
@@ -4288,10 +4272,10 @@
    "matched_by": "manual-29164158856a4626",
    "readable": true
   },
-  "func_800529C8": {
+  "setStartingUnlocks": {
    "vram": 2147822024,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "checkCheatInput": {
    "vram": 2147822100,
@@ -5533,10 +5517,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005B740": {
+  "runTaskSlotOp": {
    "vram": 2147858240,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005B78C": {
    "vram": 2147858316,
@@ -7825,11 +7809,10 @@
    "readable": false,
    "build": "src/main/_timeToSamplesNoRound.c"
   },
-  "_timeToSamples": {
+  "timeUsToSamples": {
    "vram": 2147955404,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/_timeToSamples.c"
+   "readable": true
   },
   "__nextSampleTime": {
    "vram": 2147955480,
@@ -8529,8 +8512,7 @@
   "osSpTaskYielded": {
    "vram": 2147999552,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osSpTaskYielded.c"
+   "readable": true
   },
   "__osViInit": {
    "vram": 2147999632,
@@ -8565,7 +8547,7 @@
   "osViSetMode": {
    "vram": 2148000944,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osViSwapBuffer": {
    "vram": 2148001024,
@@ -8723,11 +8705,10 @@
    "readable": false,
    "build": "src/main/func_80081740.c"
   },
-  "func_80081760": {
+  "__osSpGetStatus": {
    "vram": 2148013920,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80081760.c"
+   "readable": false
   },
   "func_80081770": {
    "vram": 2148013936,
@@ -9669,7 +9650,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000C948",
+   "name": "resetPendingSound",
    "vram": 2147535176,
    "size": 76,
    "status": "open"
@@ -11325,7 +11306,7 @@
    "status": "open"
   },
   {
-   "name": "func_80029454",
+   "name": "freeItemBuffers",
    "vram": 2147652692,
    "size": 76,
    "status": "open"
@@ -12387,7 +12368,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003E738",
+   "name": "startPlayerRecover",
    "vram": 2147739448,
    "size": 80,
    "status": "open"
@@ -13425,7 +13406,7 @@
    "status": "open"
   },
   {
-   "name": "func_800529C8",
+   "name": "setStartingUnlocks",
    "vram": 2147822024,
    "size": 76,
    "status": "open"
@@ -14835,7 +14816,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005B740",
+   "name": "runTaskSlotOp",
    "vram": 2147858240,
    "size": 76,
    "status": "open"
@@ -17475,7 +17456,7 @@
    "status": "open"
   },
   {
-   "name": "_timeToSamples",
+   "name": "timeUsToSamples",
    "vram": 2147955404,
    "size": 76,
    "status": "open"
@@ -18819,7 +18800,7 @@
    "status": "open"
   },
   {
-   "name": "func_80081760",
+   "name": "__osSpGetStatus",
    "vram": 2148013920,
    "size": 16,
    "status": "open"
@@ -19676,6 +19657,12 @@
    "name": "resumeSoundSlots",
    "address": 2147534944,
    "size": 232,
+   "kind": "func"
+  },
+  {
+   "name": "resetPendingSound",
+   "address": 2147535176,
+   "size": 76,
    "kind": "func"
   },
   {
@@ -20753,6 +20740,12 @@
    "kind": "func"
   },
   {
+   "name": "freeItemBuffers",
+   "address": 2147652692,
+   "size": 76,
+   "kind": "func"
+  },
+  {
    "name": "setObjValue",
    "address": 2147652768,
    "size": 24,
@@ -21344,6 +21337,12 @@
    "name": "shooterIsFarAboveFloor",
    "address": 2147737140,
    "size": 176,
+   "kind": "func"
+  },
+  {
+   "name": "startPlayerRecover",
+   "address": 2147739448,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -22034,6 +22033,12 @@
    "name": "setMenuItemTextStyle",
    "address": 2147821684,
    "size": 340,
+   "kind": "func"
+  },
+  {
+   "name": "setStartingUnlocks",
+   "address": 2147822024,
+   "size": 76,
    "kind": "func"
   },
   {
@@ -22826,6 +22831,12 @@
    "name": "freeTaskSlot",
    "address": 2147858128,
    "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "runTaskSlotOp",
+   "address": 2147858240,
+   "size": 76,
    "kind": "func"
   },
   {
@@ -24677,7 +24688,7 @@
    "kind": "func"
   },
   {
-   "name": "_timeToSamples",
+   "name": "timeUsToSamples",
    "address": 2147955404,
    "size": 76,
    "kind": "func"
@@ -25943,6 +25954,12 @@
    "kind": "func"
   },
   {
+   "name": "__osSpGetStatus",
+   "address": 2148013920,
+   "size": 16,
+   "kind": "func"
+  },
+  {
    "name": "__osSpSetPc",
    "address": 2148013952,
    "size": 48,
@@ -26186,6 +26203,24 @@
    "name": "pathNeighbourCosts",
    "address": 2148033040,
    "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "defaultSoundId",
+   "address": 2148033072,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "defaultSoundParam",
+   "address": 2148033074,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "defaultSoundVol",
+   "address": 2148033076,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -27673,6 +27708,12 @@
   {
    "name": "aimAngle",
    "address": 2148089556,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "playerRecoverFrame",
+   "address": 2148089564,
    "size": 4,
    "kind": "bss"
   },
@@ -29467,7 +29508,7 @@
   },
   {
    "address": 2148033076,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -31727,7 +31768,7 @@
   },
   {
    "address": 2148088520,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -31737,7 +31778,7 @@
   },
   {
    "address": 2148088528,
-   "type": "Box *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32267,7 +32308,7 @@
   },
   {
    "address": 2148089564,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -34549,6 +34590,7 @@
   "freeAllTaskSlots": "ai",
   "freeAreaData": "collision",
   "freeCachesForHeap": "disk",
+  "freeItemBuffers": "disk",
   "freeMessageFonts": "gfx",
   "freeObjBuffers": "disk",
   "freeObjData": "ai",
@@ -34723,9 +34765,11 @@
   "osSetThreadPri": "os",
   "osSetTimer": "os",
   "osSpTaskLoad": "gfx",
+  "osSpTaskYielded": "os",
   "osStartThread": "os",
   "osViBlack": "os",
   "osViSetEvent": "os",
+  "osViSetMode": "os",
   "osViSetSpecialFeatures": "gfx",
   "osVirtualToPhysical": "os",
   "padThreadMain": "menu",
@@ -34796,6 +34840,7 @@
   "resetMenuCursor": "menu",
   "resetMenuState": "menu",
   "resetMessageState": "gfx",
+  "resetPendingSound": "audio",
   "resetPlayerShooter": "ai",
   "resetSoundState": "audio",
   "resetVoice": "audio",
@@ -34831,6 +34876,7 @@
   "runSettingsMenu": "menu",
   "runSlideInText": "menu",
   "runTaskScheduler": "ai",
+  "runTaskSlotOp": "ai",
   "saveCrc": "save",
   "saveCurrentSlot": "save",
   "saveMenuCursor": "menu",
@@ -35039,6 +35085,7 @@
   "setSoundSource": "audio",
   "setSoundVolume": "audio",
   "setStageTimer": "menu",
+  "setStartingUnlocks": "menu",
   "setSubtitle": "gfx",
   "setTaskEntry": "ai",
   "setVoiceChannelsByOwner": "audio",
@@ -35084,6 +35131,7 @@
   "startFadeOut": "collision",
   "startGameThread": "os",
   "startPathSearch": "ai",
+  "startPlayerRecover": "ai",
   "startRumble": "disk",
   "startSfxVoices": "audio",
   "startSongVoices": "audio",
@@ -35116,6 +35164,7 @@
   "taskPoolFree": "disk",
   "taskRealloc": "disk",
   "textWidth": "gfx",
+  "timeUsToSamples": "audio",
   "timerStart": "os",
   "traceGridLine": "ai",
   "trailDropOldest": "camera",

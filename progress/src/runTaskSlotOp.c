@@ -16,18 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK cacheTableFree(s32);                         /* extern */
-M2C_UNK taskPoolFree(s32);                         /* extern */
-extern u16 itemCount;
-extern s32 itemBoundsIdx;
-extern s32 bankCache;
-extern s32 objBoundsTable;
+s32 getTaskEntry(void *, s32); /* matched callee */
+M2C_UNK engineTaskOp(s32, M2C_UNK, M2C_UNK);       /* extern */
+extern M2C_UNK taskSlots;
 
-void func_80029454(void) {
-    if (itemCount != 0) {
-        cacheTableFree(bankCache);
-        taskPoolFree(itemBoundsIdx);
-        taskPoolFree(objBoundsTable);
-        itemCount = 0;
-    }
+/* Runs engineTaskOp on task slot (slot is 1-based) in taskSlots. */ void runTaskSlotOp(s32 slot, M2C_UNK mode, M2C_UNK test) {
+    engineTaskOp(getTaskEntry(&taskSlots, slot - 1), mode, test);
 }

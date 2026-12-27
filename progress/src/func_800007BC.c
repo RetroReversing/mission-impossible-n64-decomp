@@ -41,7 +41,7 @@ u8 func_8003D0F4(void);
 Actor *getPlayer(void);
 Level *func_8003DE04(void);
 void func_8003DE10(V3 *);
-void func_8003E738(void);
+void startPlayerRecover(void);
 void advanceAnimTracks(void *);
 void syncObjBoxToBody(void *, V3 *);
 void rotateVec2Deg(f32, f32 *, f32 *);
@@ -131,7 +131,7 @@ void func_800007BC(Actor *a) {
         }
         if (func_8003C348(8) && a->hit != NULL) {
             if (a->hit->type == 0) {
-                func_8003E738();
+                startPlayerRecover();
             }
             if (a->hit->sound != 0xFFFF) {
                 a->hit->owner = a;

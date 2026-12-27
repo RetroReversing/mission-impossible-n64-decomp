@@ -407,7 +407,7 @@
 <g><title>resumeSoundSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C948: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetPendingSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>playPendingSound: {&#x27;matched&#x27;: 1}</title>
@@ -1235,7 +1235,7 @@
 <g><title>func_8002941C: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80029454: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeItemBuffers: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setObjValue: {&#x27;matched&#x27;: 1}</title>
@@ -1766,7 +1766,7 @@
 <g><title>func_8003DEE4: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E738: {&#x27;matched&#x27;: 1}</title>
+<g><title>startPlayerRecover: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>fireWeapon: {&#x27;matched&#x27;: 1}</title>
@@ -2285,7 +2285,7 @@
 <g><title>setMenuItemTextStyle: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800529C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setStartingUnlocks: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checkCheatInput: {&#x27;matched&#x27;: 1}</title>
@@ -2990,7 +2990,7 @@
 <g><title>freeTaskSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B740: {&#x27;matched&#x27;: 1}</title>
+<g><title>runTaskSlotOp: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005B78C: {&#x27;matched&#x27;: 1}</title>
@@ -4310,7 +4310,7 @@
 <g><title>_timeToSamplesNoRound: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>_timeToSamples: {&#x27;matched&#x27;: 1}</title>
+<g><title>timeUsToSamples: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__nextSampleTime: {&#x27;matched&#x27;: 1}</title>
@@ -4982,7 +4982,7 @@
 <g><title>func_80081740: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80081760: {&#x27;matched&#x27;: 1}</title>
+<g><title>__osSpGetStatus: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80081770: {&#x27;matched&#x27;: 1}</title>

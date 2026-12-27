@@ -25,9 +25,9 @@ M2C_UNK setVoiceFade(M2C_UNK, M2C_UNK);
 M2C_UNK setChannelValueByOwner(s32, u8);
 M2C_UNK setVoiceChannelsByOwner(s32, u8);
 M2C_UNK setSoundVolume(s32, M2C_UNK);
-extern u16 D_80086230;
-extern u16 D_80086232;
-extern s8 D_80086234;
+extern u16 defaultSoundId;
+extern u16 defaultSoundParam;
+extern s8 defaultSoundVol;
 extern u8 D_80086235;
 extern u8 animSpeedDouble;
 extern void *D_800938D4;
@@ -56,17 +56,17 @@ void startSfxVoices(u16 arg0, s32 arg1, u16 arg2) {
     }
     D_800938E8 = 0;
     soundHandle = 0;
-    (*(u8 *)&D_80086234) = 0x80;
-    if (D_80086230 != arg0) {
-        D_80086230 = arg0;
+    (*(u8 *)&defaultSoundVol) = 0x80;
+    if (defaultSoundId != arg0) {
+        defaultSoundId = arg0;
         D_800938E4 = sfxWorkBuffer;
-        if ((archiveReadEntry(sfxBank, arg0, sfxWorkBuffer) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; soundHandle = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
+        if ((archiveReadEntry(sfxBank, arg0, sfxWorkBuffer) & 0xFF) == 0) { D_800938E8 = 0; defaultSoundId = 0xFFFF; D_800938E4 = 0; soundHandle = 0; defaultSoundParam = 0xFFFF; D_800938EC = 0; return; }
     }
-    if (D_80086232 != arg2) {
-        D_80086232 = arg2;
+    if (defaultSoundParam != arg2) {
+        defaultSoundParam = arg2;
         temp_a2 = sfxWorkBuffer + ((*(s32 *)getBankInfo(sfxBank, arg0) + 0x10) & ~0xF);
         D_800938EC = temp_a2;
-        if ((archiveReadEntry(sfxBank, arg2, temp_a2) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; soundHandle = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
+        if ((archiveReadEntry(sfxBank, arg2, temp_a2) & 0xFF) == 0) { D_800938E8 = 0; defaultSoundId = 0xFFFF; D_800938E4 = 0; soundHandle = 0; defaultSoundParam = 0xFFFF; D_800938EC = 0; return; }
     }
     soundSourceObj = arg1;
     if (arg1 != 0) {

@@ -20,14 +20,14 @@ void * getCurrentSlot(void); /* matched callee */
 M2C_UNK saveMenuCursor();                            /* extern */
 M2C_UNK refreshMenuUnlocks();                            /* extern */
 
-void func_800529C8(s8 arg0, s8 arg1) {
-    void *temp_v0;
+/* Sets the starting item and sub-item unlock counts for both menu modes in the current save slot, then refreshes the menu and saves the slot. */ void setStartingUnlocks(s8 itemCount, s8 subCount) {
+    void *slot;
 
-    temp_v0 = getCurrentSlot();
-    M2C_FIELD(temp_v0, s8 *, 4) = arg0;
-    M2C_FIELD(temp_v0, s8 *, 5) = arg0;
-    M2C_FIELD(temp_v0, s8 *, 7) = arg1;
-    M2C_FIELD(temp_v0, s8 *, 8) = arg1;
+    slot = getCurrentSlot();
+    M2C_FIELD(slot, s8 *, 4) = itemCount;
+    M2C_FIELD(slot, s8 *, 5) = itemCount;
+    M2C_FIELD(slot, s8 *, 7) = subCount;
+    M2C_FIELD(slot, s8 *, 8) = subCount;
     refreshMenuUnlocks();
     saveMenuCursor();
 }

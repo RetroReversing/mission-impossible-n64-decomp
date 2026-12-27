@@ -21,7 +21,7 @@
 /* identical to func_80007550 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alSynSetVol in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 void *__allocParam();
-s32 _timeToSamples(void *, s32, s32);
+s32 timeUsToSamples(void *, s32, s32);
 
 /* Queues a set-volume parameter (type 0xB) on the voice's unit, timed from
  * the synth clock plus the unit delay, and sends it to the unit's sink
@@ -45,7 +45,7 @@ s32 _timeToSamples(void *, s32, s32);
             *(s16 *)(param + 8) = 0xB;
             *(s32 *)(param + 0xC) = (s16)volume;
             *(s32 *)(param + 4) = synthTime + unitDelay;
-            *(s32 *)(param + 0x10) = _timeToSamples(synth, time, unitDelay);
+            *(s32 *)(param + 0x10) = timeUsToSamples(synth, time, unitDelay);
             *(s32 *)param = 0;
             sink = *(char **)(*(char **)((char *)voice + 8) + 0xC);
             handler = *(void (**)(void *, s32, void *))(sink + 8);

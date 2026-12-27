@@ -16,10 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getTaskEntry(void *, s32); /* matched callee */
-M2C_UNK engineTaskOp(s32, M2C_UNK, M2C_UNK);       /* extern */
-extern M2C_UNK taskSlots;
+M2C_UNK silenceIdleVoices();                            /* extern */
+extern u16 defaultSoundId;
+extern u16 defaultSoundParam;
+extern u8 defaultSoundVol;
+extern u16 pendingSoundId;
+extern u16 pendingSoundParam;
+extern u8 pendingSoundVol;
 
-void func_8005B740(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    engineTaskOp(getTaskEntry(&taskSlots, arg0 - 1), arg1, arg2);
+/* Silences the idle voices, then loads the default id, parameter and volume into the pending sound. */ void resetPendingSound(void) {
+    silenceIdleVoices();
+    pendingSoundId = defaultSoundId;
+    pendingSoundParam = defaultSoundParam;
+    pendingSoundVol = defaultSoundVol;
 }

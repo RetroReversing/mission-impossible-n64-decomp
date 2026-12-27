@@ -47,20 +47,20 @@ extern void *__osViNext;
 
 /* Makes `mode` the current VI mode: stores it in the VI context (+8), flags the context for update
  * (+0), and copies the mode's control word (mode+4) into the context at +0xC. Restores the interrupt state. */
-void osViSetMode(void *mode)
+/* Makes mode the current VI mode: stores it in the VI context, flags the context for update and copies the mode's control word into it, all with interrupts off. */ void osViSetMode(void *mode)
 {
-  void *modePtr;
-  void **modeSlot;
-  char *ctx;
-  s32 savedInt;
+  void *storedMode;
+  void **modeField;
+  char *viContext;
+  s32 intState;
   void *temp_a1;
-  savedInt = __osDisableInt();
-  ctx = (char *) __osViNext;
+  intState = __osDisableInt();
+  viContext = (char *) __osViNext;
   *((void **) (((char *) __osViNext) + 8)) = mode;
   ;
-  modeSlot = (void **) (((char *) __osViNext) + 8);
-  *((s16 *) (ctx + 0)) = 1;
-  modePtr = *modeSlot;
-  *((s32 *) (ctx + 0xC)) = (s32) (*((s32 *) (((char *) (*modeSlot)) + 4)));
-  __osRestoreInt(savedInt, modePtr);
+  modeField = (void **) (((char *) __osViNext) + 8);
+  *((s16 *) (viContext + 0)) = 1;
+  storedMode = *modeField;
+  *((s32 *) (viContext + 0xC)) = (s32) (*((s32 *) (((char *) (*modeField)) + 4)));
+  __osRestoreInt(intState, storedMode);
 }
