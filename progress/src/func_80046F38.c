@@ -1,4 +1,4 @@
-void func_800343F0(s32);
+void buildNodeAreaLists(s32);
 void sceneRelocateSplitTree(void);
 void *loadBank();
 s32 taskPoolFree(void *);
@@ -25,7 +25,7 @@ void func_80046F38(s32 arg0) {
     if (temp_v0_2 != NULL) {
         sceneRelocateSplitTree();
         if (sceneSplitTree != 0) {
-            func_800343F0(sceneSplitTree);
+            buildNodeAreaLists(sceneSplitTree);
         }
     }
 }

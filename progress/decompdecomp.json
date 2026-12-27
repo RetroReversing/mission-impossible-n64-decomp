@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798344238.051878,
- "revision": 2287,
+ "saved_at": 1798344519.3235881,
+ "revision": 2295,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -600,11 +600,10 @@
    "matched_by": "manual-22c736a6790944a8",
    "readable": true
   },
-  "func_80003F98": {
+  "setObjVelocity": {
    "vram": 2147499928,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80003F98.c"
+   "readable": true
   },
   "func_80004060": {
    "vram": 2147500128,
@@ -1064,11 +1063,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8000D2B0": {
+  "objSetSoundId": {
    "vram": 2147537584,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8000D2B0.c"
+   "readable": true
   },
   "func_8000D37C": {
    "vram": 2147537788,
@@ -2796,21 +2794,20 @@
    "matched_by": "manual-912933cd6b45478d",
    "readable": true
   },
-  "func_8003433C": {
+  "numberTreeLeaves": {
    "vram": 2147697468,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003433C.c"
+   "readable": false
   },
-  "func_800343A0": {
+  "collectTreeLeafAreas": {
    "vram": 2147697568,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800343F0": {
+  "buildNodeAreaLists": {
    "vram": 2147697648,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "areaRectVisible": {
    "vram": 2147697848,
@@ -2825,8 +2822,7 @@
   "findAreaAt": {
    "vram": 2147698300,
    "matched_by": "manual-82db537a7dd544b5",
-   "readable": false,
-   "build": "src/main/findAreaAt.c"
+   "readable": true
   },
   "objHitsArea": {
    "vram": 2147698504,
@@ -3054,13 +3050,12 @@
   "func_8003A91C": {
    "vram": 2147723548,
    "matched_by": "manual-ecde735958e84f61",
-   "readable": false,
-   "build": "src/main/func_8003A91C.c"
+   "readable": false
   },
-  "func_8003A990": {
+  "drawRadarBlips": {
    "vram": 2147723664,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_8003AA58": {
    "vram": 2147723864,
@@ -3550,7 +3545,7 @@
   "rebuildSlotRings": {
    "vram": 2147754224,
    "matched_by": "manual-422f40c6e1e64cc9",
-   "readable": false
+   "readable": true
   },
   "func_800421BC": {
    "vram": 2147754428,
@@ -4362,10 +4357,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005233C": {
+  "drawTextCentered": {
    "vram": 2147820348,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "drawMenuDescription": {
    "vram": 2147820544,
@@ -5592,11 +5587,10 @@
    "readable": false,
    "build": "src/main/func_8005A35C.c"
   },
-  "func_8005A384": {
+  "stageLoadBanks": {
    "vram": 2147853188,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005A384.c"
+   "readable": true
   },
   "func_8005A44C": {
    "vram": 2147853388,
@@ -6109,8 +6103,7 @@
   "func_8005F20C": {
    "vram": 2147873292,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F20C.c"
+   "readable": false
   },
   "func_8005F280": {
    "vram": 2147873408,
@@ -6156,10 +6149,10 @@
    "readable": false,
    "build": "src/main/func_8005F680.c"
   },
-  "func_8005F6C0": {
+  "scriptSetInteractorBounds": {
    "vram": 2147874496,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_8005F78C": {
    "vram": 2147874700,
@@ -6194,8 +6187,7 @@
   "func_8005F994": {
    "vram": 2147875220,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_8005F994.c"
+   "readable": false
   },
   "func_8005FA4C": {
    "vram": 2147875404,
@@ -7731,8 +7723,7 @@
   "cmdStreamStep": {
    "vram": 2147945920,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/cmdStreamStep.c"
+   "readable": true
   },
   "envelopeStep": {
    "vram": 2147946116,
@@ -8427,7 +8418,7 @@
   "osSetThreadPri": {
    "vram": 2147971632,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osSetTimer": {
    "vram": 2147971840,
@@ -8975,8 +8966,7 @@
   "__osCheckId": {
    "vram": 2148004416,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osCheckId.c"
+   "readable": true
   },
   "__osPfsRWInode": {
    "vram": 2148004612,
@@ -9219,8 +9209,7 @@
   "strcpy": {
    "vram": 2148022048,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/strcpy.c"
+   "readable": true
   },
   "mathLibError": {
    "vram": 2148022256,
@@ -9560,7 +9549,7 @@
    "status": "open"
   },
   {
-   "name": "func_80003F98",
+   "name": "setObjVelocity",
    "vram": 2147499928,
    "size": 200,
    "status": "open"
@@ -10076,7 +10065,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000D2B0",
+   "name": "objSetSoundId",
    "vram": 2147537584,
    "size": 204,
    "status": "open"
@@ -12014,19 +12003,19 @@
    "status": "open"
   },
   {
-   "name": "func_8003433C",
+   "name": "numberTreeLeaves",
    "vram": 2147697468,
    "size": 100,
    "status": "open"
   },
   {
-   "name": "func_800343A0",
+   "name": "collectTreeLeafAreas",
    "vram": 2147697568,
    "size": 80,
    "status": "open"
   },
   {
-   "name": "func_800343F0",
+   "name": "buildNodeAreaLists",
    "vram": 2147697648,
    "size": 200,
    "status": "open"
@@ -12296,7 +12285,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003A990",
+   "name": "drawRadarBlips",
    "vram": 2147723664,
    "size": 200,
    "status": "open"
@@ -13742,7 +13731,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005233C",
+   "name": "drawTextCentered",
    "vram": 2147820348,
    "size": 196,
    "status": "open"
@@ -15074,7 +15063,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A384",
+   "name": "stageLoadBanks",
    "vram": 2147853188,
    "size": 200,
    "status": "open"
@@ -15686,7 +15675,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F6C0",
+   "name": "scriptSetInteractorBounds",
    "vram": 2147874496,
    "size": 204,
    "status": "open"
@@ -19582,6 +19571,12 @@
    "kind": "func"
   },
   {
+   "name": "setObjVelocity",
+   "address": 2147499928,
+   "size": 200,
+   "kind": "func"
+  },
+  {
    "name": "startEntityMove",
    "address": 2147500916,
    "size": 716,
@@ -19873,6 +19868,12 @@
    "name": "stopSoundSlot",
    "address": 2147537492,
    "size": 92,
+   "kind": "func"
+  },
+  {
+   "name": "objSetSoundId",
+   "address": 2147537584,
+   "size": 204,
    "kind": "func"
   },
   {
@@ -20764,6 +20765,24 @@
    "kind": "func"
   },
   {
+   "name": "numberTreeLeaves",
+   "address": 2147697468,
+   "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "collectTreeLeafAreas",
+   "address": 2147697568,
+   "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "buildNodeAreaLists",
+   "address": 2147697648,
+   "size": 200,
+   "kind": "func"
+  },
+  {
    "name": "areaRectVisible",
    "address": 2147697848,
    "size": 240,
@@ -20851,6 +20870,12 @@
    "name": "updateMenuScreen",
    "address": 2147722984,
    "size": 564,
+   "kind": "func"
+  },
+  {
+   "name": "drawRadarBlips",
+   "address": 2147723664,
+   "size": 200,
    "kind": "func"
   },
   {
@@ -21454,6 +21479,12 @@
    "kind": "func"
   },
   {
+   "name": "drawTextCentered",
+   "address": 2147820348,
+   "size": 196,
+   "kind": "func"
+  },
+  {
    "name": "drawMenuDescription",
    "address": 2147820544,
    "size": 536,
@@ -21748,6 +21779,12 @@
    "kind": "func"
   },
   {
+   "name": "stageLoadBanks",
+   "address": 2147853188,
+   "size": 200,
+   "kind": "func"
+  },
+  {
    "name": "taskListSpawn",
    "address": 2147853880,
    "size": 228,
@@ -21892,6 +21929,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetInteractorBounds",
+   "address": 2147874496,
+   "size": 204,
+   "kind": "func"
+  },
+  {
    "name": "scriptSnapActorHeight",
    "address": 2147877368,
    "size": 292,
@@ -21901,6 +21944,12 @@
    "name": "scriptPlaceOnSurface",
    "address": 2147877660,
    "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSnapActorToFloor",
+   "address": 2147880492,
+   "size": 196,
    "kind": "func"
   },
   {
@@ -24274,6 +24323,12 @@
    "kind": "data"
   },
   {
+   "name": "radarBlipTable",
+   "address": 2148045612,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "timerEnabled",
    "address": 2148045648,
    "size": 2,
@@ -25219,6 +25274,18 @@
    "name": "nodeAreaLists",
    "address": 2148089048,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "nodeLeafTotal",
+   "address": 2148089052,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "nodeLeafCount",
+   "address": 2148089060,
+   "size": 12,
    "kind": "bss"
   },
   {
@@ -27173,7 +27240,7 @@
   },
   {
    "address": 2148045612,
-   "type": "Rec[]",
+   "type": "RadarBlip[]",
    "source": "match"
   },
   {
@@ -29008,7 +29075,7 @@
   },
   {
    "address": 2148088064,
-   "type": "char[]",
+   "type": "Ent[]",
    "source": "match"
   },
   {
@@ -29253,7 +29320,7 @@
   },
   {
    "address": 2148089048,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30513,7 +30580,7 @@
   },
   {
    "address": 2148169280,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -30583,7 +30650,7 @@
   },
   {
    "address": 2148175504,
-   "type": "Slot[]",
+   "type": "SlotEntry[]",
    "source": "match"
   },
   {
@@ -30753,7 +30820,7 @@
   },
   {
    "address": 2148177512,
-   "type": "u16",
+   "type": "s16[]",
    "source": "match"
   },
   {
@@ -30978,7 +31045,7 @@
   },
   {
    "address": 2148243800,
-   "type": "u16",
+   "type": "s16[]",
    "source": "match"
   },
   {
@@ -31498,7 +31565,7 @@
   },
   {
    "address": 2148249432,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -31665,6 +31732,7 @@
   }
  ],
  "source_folders": {
+  "__osCheckId": "disk",
   "__osDevMgrMain": "disk",
   "__osInsertTimer": "os",
   "__osLeoAbnormalResume": "disk",
@@ -31735,6 +31803,7 @@
   "boxOverlapsSlopeZ": "collision",
   "buildCameraMatrices": "gfx",
   "buildModelDl": "gfx",
+  "buildNodeAreaLists": "collision",
   "cacheAcquireBank": "audio",
   "cacheClearEntries": "disk",
   "cacheFindSlot": "disk",
@@ -31763,6 +31832,7 @@
   "clearAudioDmaQueue": "audio",
   "clearCameraMode": "camera",
   "clearMenuItemStates": "menu",
+  "cmdStreamStep": "audio",
   "collectActiveRects": "collision",
   "collectAreaBoxes": "collision",
   "collectNearbyAreas": "collision",
@@ -31802,12 +31872,14 @@
   "drawOptionMenu": "menu",
   "drawParticle": "gfx",
   "drawRadar": "hud",
+  "drawRadarBlips": "menu",
   "drawRadarDot": "camera",
   "drawShooterSight": "gfx",
   "drawSlotPips": "menu",
   "drawSortedObjs": "camera",
   "drawSplitModel": "gfx",
   "drawSplitNode": "gfx",
+  "drawTextCentered": "gfx",
   "drawTimedHudMessages": "hud",
   "drawTimerHud": "menu",
   "drawTwoChoiceMenu": "menu",
@@ -31824,6 +31896,7 @@
   "faceActorToward": "collision",
   "fastArccos": "math",
   "findActorBelow": "collision",
+  "findAreaAt": "collision",
   "findAreaHeight": "collision",
   "findPathAStar": "ai",
   "findPathRoute": "ai",
@@ -31901,6 +31974,7 @@
   "objPlaceAtSpawn": "collision",
   "objSetMoveTarget": "ai",
   "objSetPosition": "ai",
+  "objSetSoundId": "audio",
   "osAiSetFrequency": "audio",
   "osCreateScheduler": "gfx",
   "osCreateThread": "os",
@@ -31912,6 +31986,7 @@
   "osLeoDiskInit": "disk",
   "osRecvMesg": "disk",
   "osSendMesg": "os",
+  "osSetThreadPri": "os",
   "osSpTaskLoad": "gfx",
   "osStartThread": "os",
   "osViSetSpecialFeatures": "gfx",
@@ -31942,6 +32017,7 @@
   "radarComputeBounds": "hud",
   "radarUpdateBlip": "gfx",
   "readSoolHeader": "disk",
+  "rebuildSlotRings": "menu",
   "refreshMenuUnlocks": "menu",
   "releaseCollisionSlot": "collision",
   "relocateSoundBank": "audio",
@@ -31956,6 +32032,7 @@
   "resumeSoundSlots": "audio",
   "romDmaRead": "disk",
   "rotateVec2Deg": "camera",
+  "rotateVecXZ": "math",
   "runBlipScreen": "menu",
   "runEntryMenu": "menu",
   "runItemMenu": "menu",
@@ -32001,6 +32078,7 @@
   "scriptPlaceOnSurface": "ai",
   "scriptPlayObjAnim": "ai",
   "scriptSetActorWait": "ai",
+  "scriptSetInteractorBounds": "ai",
   "scriptSetInteractorPos": "ai",
   "scriptSnapActorHeight": "ai",
   "scriptSpawnEffect": "gfx",
@@ -32031,6 +32109,7 @@
   "setObjBoxFromBody": "collision",
   "setObjMoveProgress": "ai",
   "setObjRotation": "ai",
+  "setObjVelocity": "ai",
   "setSightTarget": "collision",
   "setSubtitle": "gfx",
   "shellSort": "math",
@@ -32051,6 +32130,7 @@
   "spawnTask": "ai",
   "splitTextLines": "gfx",
   "sqrt": "ai",
+  "stageLoadBanks": "ai",
   "startActorPairCam": "camera",
   "startCamPathSegment": "camera",
   "startCameraPath": "camera",
@@ -32064,6 +32144,7 @@
   "stepFirstPairSetting": "audio",
   "stepPairSetting": "audio",
   "strCompare": "menu",
+  "strcpy": "os",
   "submitGfxTask": "gfx",
   "sweepHitBodyCylinder": "collision",
   "sweepHitBoxFace": "collision",

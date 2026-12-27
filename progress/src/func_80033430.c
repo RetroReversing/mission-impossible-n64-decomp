@@ -3,7 +3,7 @@ s32 taskAlloc(s32, s32, s32);
 extern void *D_80093CD0;
 extern void *roomVisibilityMasks;
 extern s32 nodeAreaLists;
-extern s32 D_80093CDC;
+extern s32 nodeLeafTotal;
 extern s32 D_80093CE0;
 extern s32 areaCount;
 extern s32 roomVisible;
@@ -26,7 +26,7 @@ void func_80033430(s32 arg0) {
     nodeAreaLists = 0;
     roomVisibilityMasks = (void *)(temp_v1 + (s32)temp_v0);
     areaCount = temp_a0;
-    D_80093CDC = temp_a1;
+    nodeLeafTotal = temp_a1;
     D_80093CE0 = temp_a2;
     roomVisible = taskAlloc(temp_a0, temp_a1, temp_a2);
 }

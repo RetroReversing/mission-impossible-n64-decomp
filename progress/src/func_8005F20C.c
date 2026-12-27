@@ -16,13 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK collideNodeCollectAreas(void *);                      /* extern */
+s32 getActor(void *); /* matched callee */
+int getInteractorList(char *); /* matched callee */
+M2C_UNK objSetSoundId(s32, s32);                    /* extern */
+void *findInteractor(s32, s16);                      /* extern */
+s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_800343A0(void *arg0) {
-    if (M2C_FIELD(arg0, s16 *, 8) == 3) {
-        collideNodeCollectAreas(M2C_FIELD(arg0, M2C_UNK **, 0));
-        return;
-    }
-    func_800343A0(M2C_FIELD(arg0, M2C_UNK **, 0));
-    func_800343A0(M2C_FIELD(arg0, M2C_UNK **, 4));
+void func_8005F20C(void *arg0, M2C_UNK arg1) {
+    s32 temp_s0;
+    s32 temp_s0_2;
+
+    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
+    temp_s0_2 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
+    objSetSoundId(temp_s0_2, scriptStackTop(arg1, 3) & 0xFFFF);
 }

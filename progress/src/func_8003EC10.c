@@ -44,7 +44,7 @@ u8 objHasFlags(void *, s32);
 void objClearFlagBits(void *, s32);
 u8 objHasFlagBits(void *, s32);
 u16 playSoundAt(u16, void *, u16);
-void func_8000D2B0(void *, u16);
+void objSetSoundId(void *, u16);
 u16 getButtonsPressed(void);
 u16 func_8000E2EC(void);
 f32 func_8000EAD8(void);
@@ -192,7 +192,7 @@ static inline u16 idle(u16 id, u16 cur, u32 dt, u8 *flags) {
 
     if (D_80093D54 >= 3) {
         if (shooterObj->sound == 0) {
-            func_8000D2B0(shooterObj, 0x17);
+            objSetSoundId(shooterObj, 0x17);
         }
         return 0xC7;
     }
@@ -388,7 +388,7 @@ void func_8003EC10(s16 arg0) {
         D_80093D54 = 0;
         D_80093D50 = 0;
         if (shooterObj->sound == 0x17) {
-            func_8000D2B0(shooterObj, 0);
+            objSetSoundId(shooterObj, 0);
         }
     }
     if (turn < 3) {

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8003A91C();
-M2C_UNK func_8003A990(s32);
+M2C_UNK drawRadarBlips(s32);
 s32 func_8003AA58(s32);
 s32 func_8003AAD0();
 s32 runSelectMenuTitle(s32);
@@ -58,7 +58,7 @@ s32 updateMenuScreen(s32 ctx) {
             menuFlags &= 0xFE;
         }
     } else if (menuFlags & 2) {
-        func_8003A990(ctx);
+        drawRadarBlips(ctx);
     }
     if (D_80093D31 != 0) {
         menuFlags |= 1;

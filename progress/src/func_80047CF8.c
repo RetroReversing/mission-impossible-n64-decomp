@@ -57,7 +57,7 @@ void updateFade(Cmd **);
 void func_80033430(s32);
 void func_800334A8(void);
 void updateRoomVisibility(s32, s32);
-void func_800343F0(s32);
+void buildNodeAreaLists(s32);
 void func_80035E04(void);
 void func_80036070(void);
 s32 func_8003A60C(void);
@@ -94,7 +94,7 @@ void func_80055BA0(void);
 void func_80055BD0(void);
 void func_8005A330(void);
 void func_8005A35C(void);
-void func_8005A384(s32);
+void stageLoadBanks(s32);
 void func_8005A44C(void);
 void func_80063300(void);
 void func_80063324(void);
@@ -229,13 +229,13 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     if (sceneBase != NULL) {
         sceneRelocateSplitTree();
         if (sceneSplitTree != 0) {
-            func_800343F0(sceneSplitTree);
+            buildNodeAreaLists(sceneSplitTree);
         }
     }
     initItemBounds();
     func_8003A618(0);
     func_80026980();
-    func_8005A384(D_800A9654);
+    stageLoadBanks(D_800A9654);
     func_80055BA0();
     func_80003638(250);
     func_8000C694(0);

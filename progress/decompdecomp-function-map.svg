@@ -173,7 +173,7 @@
 <g><title>objSetMoveTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003F98: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80004060: {&#x27;matched&#x27;: 1}</title>
@@ -431,7 +431,7 @@
 <g><title>stopSoundSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000D2B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetSoundId: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000D37C: {&#x27;matched&#x27;: 1}</title>
@@ -1400,13 +1400,13 @@
 <g><title>collideNodeCollectAreas: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003433C: {&#x27;matched&#x27;: 1}</title>
+<g><title>numberTreeLeaves: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800343A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>collectTreeLeafAreas: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800343F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>buildNodeAreaLists: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>areaRectVisible: {&#x27;matched&#x27;: 1}</title>
@@ -1541,7 +1541,7 @@
 <g><title>func_8003A91C: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A990: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawRadarBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003AA58: {&#x27;matched&#x27;: 1}</title>
@@ -2264,7 +2264,7 @@
 <g><title>func_8005227C: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005233C: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawTextCentered: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawMenuDescription: {&#x27;matched&#x27;: 1}</title>
@@ -2930,7 +2930,7 @@
 <g><title>func_8005A35C: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A384: {&#x27;matched&#x27;: 1}</title>
+<g><title>stageLoadBanks: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005A44C: {&#x27;matched&#x27;: 1}</title>
@@ -3236,7 +3236,7 @@
 <g><title>func_8005F680: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F6C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorBounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005F78C: {&#x27;matched&#x27;: 1}</title>

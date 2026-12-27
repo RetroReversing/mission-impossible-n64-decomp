@@ -16,40 +16,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003433C(void *); /* matched callee */
-void func_800343A0(void *); /* matched callee */
+void numberTreeLeaves(void *);  /* matched callee */
+void collectTreeLeafAreas(void *);  /* matched callee */
 M2C_UNK collideNodeCollectAreas(void *);                      /* extern */
 s32 taskAlloc(s32);                             /* extern */
 M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
 extern s32 nodeAreaLists;
-extern s32 D_80093CDC;
-extern u16 D_80093CE4;
+extern s32 nodeLeafTotal;
+extern u16 nodeLeafCount;
 
-typedef struct {
-    void *m0;
-    void *m4;
-    s16 m8;
-} Rec_func_800343F0_arg0;
-
-void func_800343F0(void *arg0) {
+/* Numbers the leaves of the split tree rooted at root, allocates 16 area-list slots per leaf
+ * and fills each slot with the areas that overlap that leaf. */
+void buildNodeAreaLists(SplitNode *root) {
     s32 temp_v0;
 
-    D_80093CE4 = 0;
-    if ((((Rec_func_800343F0_arg0 *) arg0)->m8) == 3) {
-        D_80093CE4 = 1;
-        M2C_FIELD((((Rec_func_800343F0_arg0 *) arg0)->m0), s16 *, 0x12) = 0;
+    nodeLeafCount = 0;
+    if ((root->kind) == 3) {
+        nodeLeafCount = 1;
+        M2C_FIELD(root->left, s16 *, 0x12) = 0;
     } else {
-        func_8003433C((((Rec_func_800343F0_arg0 *) arg0)->m0));
-        func_8003433C((((Rec_func_800343F0_arg0 *) arg0)->m4));
+        numberTreeLeaves(root->left);
+        numberTreeLeaves(root->right);
     }
-    D_80093CDC = (s32) D_80093CE4;
-    temp_v0 = taskAlloc(D_80093CE4 * 0x10);
+    nodeLeafTotal = (s32) nodeLeafCount;
+    temp_v0 = taskAlloc(nodeLeafCount * 0x10);
     nodeAreaLists = temp_v0;
-    memset(temp_v0, 0xFF, D_80093CDC * 0x10);
-    if ((((Rec_func_800343F0_arg0 *) arg0)->m8) == 3) {
-        collideNodeCollectAreas((((Rec_func_800343F0_arg0 *) arg0)->m0));
+    memset(temp_v0, 0xFF, nodeLeafTotal * 0x10);
+    if ((root->kind) == 3) {
+        collideNodeCollectAreas(root->left);
         return;
     }
-    func_800343A0((((Rec_func_800343F0_arg0 *) arg0)->m0));
-    func_800343A0((((Rec_func_800343F0_arg0 *) arg0)->m4));
+    collectTreeLeafAreas(root->left);
+    collectTreeLeafAreas(root->right);
 }

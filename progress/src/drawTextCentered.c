@@ -19,6 +19,7 @@ extern f32 m2c_fbits;
 s32 textWidth(s32);                             /* extern */
 M2C_UNK drawText(s32, s16, s16, s32, s32);     /* extern */
 
-void func_8005233C(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5) {
-    drawText(arg0, (s16) (arg1 + ((s32) (arg3 - (textWidth(arg5) & 0xFFFF)) / 2)), (s16) (arg2 + ((s32) ((s16) arg4 + 7) / 2) + 1), arg5, 0);
+/* Draws text centred in a box at (boxX, boxY) of size boxWidth by boxHeight. The x offset centres the text's width and the y offset centres its line height. */
+void drawTextCentered(s32 ctx, s32 boxX, s32 boxY, s16 boxWidth, s32 boxHeight, s32 text) {
+    drawText(ctx, (s16) (boxX + ((s32) (boxWidth - (textWidth(text) & 0xFFFF)) / 2)), (s16) (boxY + ((s32) ((s16) boxHeight + 7) / 2) + 1), text, 0);
 }
