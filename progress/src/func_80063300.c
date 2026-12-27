@@ -2,7 +2,7 @@
 /* identical to func_800B589C in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800483B0 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802054B8 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800596B8 in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to getScriptMenuFlags in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005809C in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071CD8 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8027B51C in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */

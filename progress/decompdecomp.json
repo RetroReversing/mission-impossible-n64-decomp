@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798355964.2295659,
- "revision": 2595,
+ "saved_at": 1798356054.7727082,
+ "revision": 2597,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -4327,11 +4327,10 @@
    "readable": false,
    "build": "src/main/func_80053A8C.c"
   },
-  "func_80053A94": {
+  "pickObjStateValue": {
    "vram": 2147826324,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80053A94.c"
+   "readable": true
   },
   "func_80053AC8": {
    "vram": 2147826376,
@@ -4399,7 +4398,7 @@
   "setActorTargetPos": {
    "vram": 2147826620,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_80053BF0": {
    "vram": 2147826672,
@@ -4659,11 +4658,10 @@
    "readable": false,
    "build": "src/main/func_80055384.c"
   },
-  "func_80055398": {
+  "getMenuEntryFlags": {
    "vram": 2147832728,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80055398.c"
+   "readable": false
   },
   "checkMenuEntries": {
    "vram": 2147832760,
@@ -5149,11 +5147,10 @@
    "matched_by": "manual-ecdc40e91a4b4772",
    "readable": true
   },
-  "func_800596B8": {
+  "getScriptMenuFlags": {
    "vram": 2147849912,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800596B8.c"
+   "readable": true
   },
   "scriptGetObjFloorHeight": {
    "vram": 2147849964,
@@ -5165,10 +5162,10 @@
    "matched_by": "manual-a713365c9d074a00",
    "readable": true
   },
-  "func_800598D8": {
+  "scriptIsSlotActive": {
    "vram": 2147850456,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptActorInRect": {
    "vram": 2147850508,
@@ -5269,11 +5266,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80059EEC": {
+  "getScriptSpotValue": {
    "vram": 2147852012,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80059EEC.c"
+   "readable": true
   },
   "scriptIsInteractorActorBit13": {
    "vram": 2147852064,
@@ -13433,7 +13429,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053A94",
+   "name": "pickObjStateValue",
    "vram": 2147826324,
    "size": 52,
    "status": "open"
@@ -13811,7 +13807,7 @@
    "status": "open"
   },
   {
-   "name": "func_80055398",
+   "name": "getMenuEntryFlags",
    "vram": 2147832728,
    "size": 32,
    "status": "open"
@@ -14369,7 +14365,7 @@
    "status": "open"
   },
   {
-   "name": "func_800596B8",
+   "name": "getScriptMenuFlags",
    "vram": 2147849912,
    "size": 52,
    "status": "open"
@@ -14387,7 +14383,7 @@
    "status": "open"
   },
   {
-   "name": "func_800598D8",
+   "name": "scriptIsSlotActive",
    "vram": 2147850456,
    "size": 52,
    "status": "open"
@@ -14507,7 +14503,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059EEC",
+   "name": "getScriptSpotValue",
    "vram": 2147852012,
    "size": 52,
    "status": "open"
@@ -22387,6 +22383,12 @@
    "kind": "func"
   },
   {
+   "name": "pickObjStateValue",
+   "address": 2147826324,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "setLinkedSlotByte",
    "address": 2147826444,
    "size": 8,
@@ -22552,6 +22554,12 @@
    "name": "menuSetEntryBits",
    "address": 2147832456,
    "size": 208,
+   "kind": "func"
+  },
+  {
+   "name": "getMenuEntryFlags",
+   "address": 2147832728,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -22957,6 +22965,12 @@
    "kind": "func"
   },
   {
+   "name": "getScriptMenuFlags",
+   "address": 2147849912,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "scriptGetObjFloorHeight",
    "address": 2147849964,
    "size": 132,
@@ -22966,6 +22980,12 @@
    "name": "scriptAddEffect",
    "address": 2147850096,
    "size": 360,
+   "kind": "func"
+  },
+  {
+   "name": "scriptIsSlotActive",
+   "address": 2147850456,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -23044,6 +23064,12 @@
    "name": "scriptGetInteractorWeapon",
    "address": 2147851916,
    "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "getScriptSpotValue",
+   "address": 2147852012,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -35271,6 +35297,7 @@
   "getPathNode": "ai/path",
   "getRefDistance": "ai",
   "getRumbleChannel": "disk",
+  "getScriptSpotValue": "ai/script",
   "getSideSector": "gfx",
   "getSlotAnimPercent": "ai",
   "getSlotFont": "hud",
@@ -35459,6 +35486,7 @@
   "pathNeighborhoodHasFlags": "ai",
   "pauseSoundSlots": "audio",
   "piRawStartDma": "disk",
+  "pickObjStateValue": "ai",
   "pickVoiceAndStart": "audio",
   "pickVoiceSlot": "audio",
   "placeTwoShotCamera": "camera",
@@ -35476,6 +35504,7 @@
   "pollMenuDirections": "menu",
   "pollPadButtons": "menu",
   "probeObjFloor": "collision",
+  "proutSprintf": "os",
   "pushOutOfNearbyActors": "collision",
   "queueRumble": "os",
   "queueTimedEvent": "menu",
@@ -35624,6 +35653,7 @@
   "scriptIsInteractorActorFlagSet": "ai/script",
   "scriptIsInteractorInRect": "ai/script",
   "scriptIsInteractorLinkUnset": "ai/script",
+  "scriptIsSlotActive": "ai/script",
   "scriptKeepInteractorsAtRange": "ai",
   "scriptLatchStackValue": "ai/script",
   "scriptLoadInteractorBank": "ai/script",
@@ -35740,6 +35770,7 @@
   "setActiveArchive": "hud",
   "setActorPairValue": "ai",
   "setActorSpeed": "ai",
+  "setActorTargetPos": "ai",
   "setAudioLevels": "audio",
   "setBoxFromPos": "gfx",
   "setCamFollowGoal": "camera",

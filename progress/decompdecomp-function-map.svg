@@ -2333,7 +2333,7 @@
 <g><title>func_80053A8C: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053A94: {&#x27;matched&#x27;: 1}</title>
+<g><title>pickObjStateValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80053AC8: {&#x27;matched&#x27;: 1}</title>
@@ -2522,7 +2522,7 @@
 <g><title>func_80055384: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055398: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMenuEntryFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checkMenuEntries: {&#x27;matched&#x27;: 1}</title>
@@ -2801,7 +2801,7 @@
 <g><title>scriptAddCollisionSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800596B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getScriptMenuFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptGetObjFloorHeight: {&#x27;matched&#x27;: 1}</title>
@@ -2810,7 +2810,7 @@
 <g><title>scriptAddEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800598D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptIsSlotActive: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptActorInRect: {&#x27;matched&#x27;: 1}</title>
