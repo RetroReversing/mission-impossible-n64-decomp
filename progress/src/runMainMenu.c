@@ -5,7 +5,7 @@ u16 playSoundAt(u16, void *, u16);
 s32 saveCurrentSlot(void);
 void drawMenuScreen(u16);
 u8 runSettingsMenu(void);
-u8 func_8004FB54(void);
+u8 updateSlotAspectRatio(void);
 u8 syncSlotSettings(void);
 u8 syncSlotSoundAndButtons(void);
 s8 getMenuDirection(s32);
@@ -32,7 +32,7 @@ static inline u8 changedSettings(void) {
     u8 changed;
 
     changed = syncSlotSoundAndButtons();
-    changed |= func_8004FB54();
+    changed |= updateSlotAspectRatio();
     changed |= syncSlotSettings();
     return changed;
 }
@@ -111,7 +111,7 @@ u8 runMainMenu(void) {
     waitGfxTaskAcks();
     hideMenuBlips(&mainMenuState);
     changed = syncSlotSoundAndButtons();
-    changed |= func_8004FB54();
+    changed |= updateSlotAspectRatio();
     changed |= syncSlotSettings();
     if (changed) {
         saveCurrentSlot();

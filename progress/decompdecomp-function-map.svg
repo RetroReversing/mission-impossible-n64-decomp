@@ -569,7 +569,7 @@
 <g><title>setAspectRatio: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EAC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getAspectRatioIdx: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getViewDist: {&#x27;matched&#x27;: 1}</title>
@@ -1031,7 +1031,7 @@
 <g><title>getElapsedTimerTicks: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80026A24: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMessageExpireFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawHudMeter: {&#x27;matched&#x27;: 1}</title>
@@ -2000,7 +2000,7 @@
 <g><title>func_80046B24: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046B30: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSplitParams: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046B44: {&#x27;matched&#x27;: 1}</title>
@@ -2198,7 +2198,7 @@
 <g><title>saveMenuCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004FB54: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSlotAspectRatio: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>syncSlotSettings: {&#x27;matched&#x27;: 1}</title>
@@ -2507,7 +2507,7 @@
 <g><title>getMenuMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055240: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMenuModeBit: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>menuSetEntryBits: {&#x27;matched&#x27;: 1}</title>
@@ -3422,7 +3422,7 @@
 <g><title>func_80060EF0: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060F18: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetSplitParams: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetDrawColor: {&#x27;matched&#x27;: 1}</title>

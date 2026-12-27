@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 s32 countVoicesMatching(s32); /* matched callee */
 M2C_UNK setVoiceFade(M2C_UNK, M2C_UNK);            /* extern */
-extern s32 D_800938E8;
+extern s32 musicOwner;
 extern s32 soundHandle;
 
-/* Fades out all idle audio voices and waits until none are left, then clears the sound handle and the D_800938E8 value. */ void silenceIdleVoices(void) {
+/* Fades out all idle audio voices and waits until none are left, then clears the sound handle and the musicOwner value. */ void silenceIdleVoices(void) {
     if (countVoicesMatching(2) & 0xFFFF) {
         setVoiceFade(2, 0);
         do {
 
         } while (countVoicesMatching(2) & 0xFFFF);
     }
-    D_800938E8 = 0;
+    musicOwner = 0;
     soundHandle = 0;
 }

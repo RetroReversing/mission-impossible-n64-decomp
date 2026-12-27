@@ -66,8 +66,8 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80072FFC` | [alAudioFrame](../src/main/alAudioFrame.c "[[alAudioFrame]]") | naudio | Builds the audio command list for one frame of output samples; the game calls it every audio frame and passes the list to the RSP. | Its name |
 | `0x800731F0` | [\_collectPVoices](../src/main/_collectPVoices.c "[[_collectPVoices]]") | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
 | `0x80073244` | [\_freePVoice](../src/main/_freePVoice.c "[[_freePVoice]]") | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
-| `0x80073284` | [\_timeToSamplesNoRound](../src/main/_timeToSamplesNoRound.c "[[_timeToSamplesNoRound]]") | naudio | Helper: converts microseconds to an output sample count without rounding. | Its name |
-| `0x800732CC` | [\_timeToSamples](../src/main/_timeToSamples.c "[[_timeToSamples]]") | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
+| `0x80073284` | `_timeToSamplesNoRound` | naudio | Helper: converts microseconds to an output sample count without rounding. | Its name |
+| `0x800732CC` | `_timeToSamples` | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
 | `0x800733D0` | [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]") | libultra | Adds a client player (sequence or sound player) to the synthesizer's list of players called each audio frame. | Its name |
 | `0x80073420` | [alSynAllocVoice](../src/main/alSynAllocVoice.c "[[alSynAllocVoice]]") | libultra | Allocates a physical voice for a player, stealing a lower-priority one if needed; returns true on success. | Its name |
 | `0x80073548` | [\_allocatePVoice](../src/main/_allocatePVoice.c "[[_allocatePVoice]]") | naudio | Synthesizer helper: takes a physical voice from the free list (or steals a lower-priority one); returns success. | Its name |

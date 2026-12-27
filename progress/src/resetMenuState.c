@@ -12,7 +12,7 @@ u8 func_8000E00C(void);
 void func_80055228(s8);
 u8 getMenuMode(void);
 void setAspectRatio(u8);
-u8 func_8000EAC0(void);
+u8 getAspectRatioIdx(void);
 void func_8000E304(u8);
 s8 getSoundSetting(void);
 void toggleMirrorFlag(s32);
@@ -44,7 +44,7 @@ extern B4 D_80092124;
     menuState[7] = 0;
     menuState[0xA] = getMenuMode();
     setAspectRatio(0);
-    menuState[0xE] = func_8000EAC0();
+    menuState[0xE] = getAspectRatioIdx();
     if (menuState[0x11]) {
         func_8000E304(0);
     }

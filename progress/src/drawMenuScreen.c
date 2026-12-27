@@ -20,7 +20,7 @@ u16 textWidth(s32);
 void drawText(s32 *, s16, s16, s32, s32);
 u8 func_8000E000(void);
 u8 func_8000E00C(void);
-u8 func_8000EAC0(void);
+u8 getAspectRatioIdx(void);
 u8 func_8000DA5C(void);
 
 /* Draws the menu screen: the fixed header and two option lists, then one row per menu item with the selected row highlighted (arg0 is the selected index). */
@@ -64,7 +64,7 @@ void drawMenuScreen(u16 selected) {
         }
         switch (D_8008A0B4[i].id) {
         case 0x1AE:
-            if (func_8000EAC0() == 1) { label = getString(0x1BB); } else { label = getString(0x1C0); } drawText(&dl, (0x99 - textWidth(label)) / 2 + 0x80, D_80089C50[i].c + 9, label, 0);
+            if (getAspectRatioIdx() == 1) { label = getString(0x1BB); } else { label = getString(0x1C0); } drawText(&dl, (0x99 - textWidth(label)) / 2 + 0x80, D_80089C50[i].c + 9, label, 0);
             break;
         case 0x197:
             if (func_8000DA5C() == 0) { label = getString(0x1A7); } else { label = getString(0x1A2); } drawText(&dl, (0x99 - textWidth(label)) / 2 + 0x80, D_80089C50[i].c + 9, label, 0);

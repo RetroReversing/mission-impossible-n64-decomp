@@ -1857,7 +1857,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f00625a8ef5ca5664da600b9a91343a395cc52f5314cc6f64dec3f056d86ed02"
  },
  {
-  "function": "func_80055240",
+  "function": "getMenuModeBit",
   "text": "sequential ifs on u8 x: x==1 ->2, x==0 ->1, x==2 ->4, else 0 (score 1510, best); nested variant with s32 v (1800), u8 x with (s32)x<2 nesting (2000) both worse\n1510 candidate: beq v1,v0 and bnez/beqz orientation still differ; compiler emits bne/bnez where target has beq/beqz and no slti; the target's slti $v0,$v1,2 + beql pattern is the x<2 test and only appears when the nested if is written with a signed compare on the first branch",
   "by": "claude-haiku-79",
   "created_at": 1797185294.769372,

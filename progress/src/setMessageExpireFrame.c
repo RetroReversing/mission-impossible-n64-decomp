@@ -1,0 +1,15 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+s32 getFrameCount(void); /* matched callee */
+extern s32 osTvType;
+extern s32 D_800A9278;
+
+void setMessageExpireFrame(void) {
+    s32 var_v0;
+
+    if (osTvType != 0) {
+        var_v0 = getFrameCount() + 0x12C;
+    } else {
+        var_v0 = getFrameCount() + 0xFA;
+    }
+    D_800A9278 = var_v0;
+}

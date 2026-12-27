@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 isActorTargetSet(void *arg0) {
-    s32 var_a0;
-    void *temp_a1;
+/* Returns 1 when the actor has a target that is set and not cleared, unless the actor's flag at 0x12 is 1; otherwise 0. */ s32 isActorTargetSet(void *actor) {
+    s32 isSet;
+    void *target;
 
-    temp_a1 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    if ((temp_a1 == NULL) || (M2C_FIELD(arg0, u8 *, 0x12) == 1)) {
+    target = M2C_FIELD(actor, M2C_UNK **, 8);
+    if ((target == NULL) || (M2C_FIELD(actor, u8 *, 0x12) == 1)) {
         return 0;
     }
-    var_a0 = 0;
-    if (M2C_FIELD(temp_a1, s32 *, 0x24) != -1) {
-        var_a0 = M2C_FIELD(temp_a1, u16 *, 0x12) != 0xFFFF;
+    isSet = 0;
+    if (M2C_FIELD(target, s32 *, 0x24) != -1) {
+        isSet = M2C_FIELD(target, u16 *, 0x12) != 0xFFFF;
     }
-    return var_a0;
+    return isSet;
 }

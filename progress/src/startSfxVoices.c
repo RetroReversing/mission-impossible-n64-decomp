@@ -34,7 +34,7 @@ extern void *D_800938D4;
 extern void *sfxBank;
 extern s32 sfxWorkBuffer;
 extern s32 D_800938E4;
-extern s32 D_800938E8;
+extern s32 musicOwner;
 extern s32 D_800938EC;
 extern s32 soundHandle;
 extern s32 soundSourceObj;
@@ -54,19 +54,19 @@ void startSfxVoices(u16 arg0, s32 arg1, u16 arg2) {
 
         } while (countVoicesMatching(2) & 0xFFFF);
     }
-    D_800938E8 = 0;
+    musicOwner = 0;
     soundHandle = 0;
     (*(u8 *)&defaultSoundVol) = 0x80;
     if (defaultSoundId != arg0) {
         defaultSoundId = arg0;
         D_800938E4 = sfxWorkBuffer;
-        if ((archiveReadEntry(sfxBank, arg0, sfxWorkBuffer) & 0xFF) == 0) { D_800938E8 = 0; defaultSoundId = 0xFFFF; D_800938E4 = 0; soundHandle = 0; defaultSoundParam = 0xFFFF; D_800938EC = 0; return; }
+        if ((archiveReadEntry(sfxBank, arg0, sfxWorkBuffer) & 0xFF) == 0) { musicOwner = 0; defaultSoundId = 0xFFFF; D_800938E4 = 0; soundHandle = 0; defaultSoundParam = 0xFFFF; D_800938EC = 0; return; }
     }
     if (defaultSoundParam != arg2) {
         defaultSoundParam = arg2;
         temp_a2 = sfxWorkBuffer + ((*(s32 *)getBankInfo(sfxBank, arg0) + 0x10) & ~0xF);
         D_800938EC = temp_a2;
-        if ((archiveReadEntry(sfxBank, arg2, temp_a2) & 0xFF) == 0) { D_800938E8 = 0; defaultSoundId = 0xFFFF; D_800938E4 = 0; soundHandle = 0; defaultSoundParam = 0xFFFF; D_800938EC = 0; return; }
+        if ((archiveReadEntry(sfxBank, arg2, temp_a2) & 0xFF) == 0) { musicOwner = 0; defaultSoundId = 0xFFFF; D_800938E4 = 0; soundHandle = 0; defaultSoundParam = 0xFFFF; D_800938EC = 0; return; }
     }
     soundSourceObj = arg1;
     if (arg1 != 0) {
@@ -75,14 +75,14 @@ void startSfxVoices(u16 arg0, s32 arg1, u16 arg2) {
         pan = 0x80;
         vol = D_80086235;
     }
-    D_800938E8 = MusBankStartSong(D_800938D4, D_800938E4);
+    musicOwner = MusBankStartSong(D_800938D4, D_800938E4);
     temp_v0 = MusBankStartSong(D_800938D4, D_800938EC);
     soundHandle = temp_v0;
     setChannelValueByOwner(temp_v0, vol);
-    setVoiceChannelsByOwner(D_800938E8, 0x80U);
+    setVoiceChannelsByOwner(musicOwner, 0x80U);
     setVoiceChannelsByOwner(soundHandle, pan);
     if (animSpeedDouble != 0) {
-        setSoundVolume(D_800938E8, 0xC0);
+        setSoundVolume(musicOwner, 0xC0);
         setSoundVolume(soundHandle, 0xC0);
     }
 }

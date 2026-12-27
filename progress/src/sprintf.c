@@ -36,7 +36,7 @@
 /* identical to sprintf in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000EAC0 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
+/* identical to getAspectRatioIdx in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80086870 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800ACFB0 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */

@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK setVoiceChannelsByOwner(s32, M2C_UNK);                /* extern */
 extern u8 D_80086236;
-extern s32 D_800938E8;
+extern s32 musicOwner;
 
 void func_8000DA68(void) {
     D_80086236 ^= 1;
-    setVoiceChannelsByOwner(D_800938E8, 0x80);
+    setVoiceChannelsByOwner(musicOwner, 0x80);
 }

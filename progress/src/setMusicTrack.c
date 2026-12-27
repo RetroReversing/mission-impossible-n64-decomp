@@ -30,7 +30,7 @@ extern void *D_800938D4;
 extern s32 sfxBank;
 extern s32 sfxWorkBuffer;
 extern s32 D_800938E4;
-extern s32 D_800938E8;
+extern s32 musicOwner;
 extern s32 D_800938EC;
 extern s32 soundHandle;
 
@@ -45,7 +45,7 @@ extern s32 soundHandle;
 
             } while (countVoicesMatching(2) & 0xFFFF);
         }
-        D_800938E8 = 0;
+        musicOwner = 0;
         soundHandle = 0;
         defaultSoundParam = 0xFFFF;
         D_800938EC = 0;
@@ -57,12 +57,12 @@ extern s32 soundHandle;
 
             } while (countVoicesMatching(2) & 0xFFFF);
         }
-        D_800938E8 = 0;
+        musicOwner = 0;
         soundHandle = 0;
         defaultSoundId = trackId;
         D_800938E4 = sfxWorkBuffer;
         if (!(archiveReadEntry(sfxBank, trackId & 0xFFFF, sfxWorkBuffer) & 0xFF)) {
-            D_800938E8 = 0;
+            musicOwner = 0;
             defaultSoundId = 0xFFFF;
             D_800938E4 = 0;
             return;
@@ -70,12 +70,12 @@ extern s32 soundHandle;
         goto block_11;
     }
 block_11:
-    if (D_800938E8 == 0) {
+    if (musicOwner == 0) {
         songHandle = MusBankStartSong(D_800938D4, D_800938E4);
-        D_800938E8 = songHandle;
+        musicOwner = songHandle;
         setVoiceChannelsByOwner(songHandle, 0x80);
         if (animSpeedDouble != 0) {
-            setSoundVolume(D_800938E8, 0xC0);
+            setSoundVolume(musicOwner, 0xC0);
         }
     }
 }

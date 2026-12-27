@@ -156,7 +156,7 @@ M2C_UNK scriptSetInteractorParam(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorRadarCenter(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSnapActorToFloor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060EF0(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80060F18(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetSplitParams(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetDrawColor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptOtherActorSetInteractorFlag(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptOtherActorSelectInteractor(s32, s32, M2C_UNK);           /* extern */
@@ -584,7 +584,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_80060EF0(arg0, arg1, arg2);
         return;
     case 0xED:
-        func_80060F18(arg0, arg1, arg2);
+        scriptSetSplitParams(arg0, arg1, arg2);
         return;
     case 0xEE:
         scriptSetDrawColor(arg0, arg1, arg2);
