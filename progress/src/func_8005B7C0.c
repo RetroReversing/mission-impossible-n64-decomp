@@ -72,7 +72,7 @@ M2C_UNK func_8005E848(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E91C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E9B8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EA54(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005EAF0(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptAttachActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EC8C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005ED38(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EDCC(s32, s32, M2C_UNK);           /* extern */
@@ -293,7 +293,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005EA54(arg0, arg1, arg2);
         return;
     case 0x8B:
-        func_8005EAF0(arg0, arg1, arg2);
+        scriptAttachActor(arg0, arg1, arg2);
         return;
     case 0x8C:
         func_8005EC8C(arg0, arg1, arg2);

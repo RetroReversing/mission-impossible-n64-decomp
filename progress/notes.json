@@ -3267,7 +3267,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7adf0d5cd2fa33e1fe9676475cfebc446dafeca86716015527a87e6d88b502ec"
  },
  {
-  "function": "func_8005EAF0",
+  "function": "scriptAttachActor",
   "text": "Best 1450 (85.9%) at revision 6a3735437828a0229cc8. Flow: s0=func_80062734(arg0->0xAC); v=func_800629E0(arg1,2); r=func_8005A820(s0,v) (func_8005A820 apparently returns s32, its v0 feeds func_80062718 in the target); s1=func_80062718(r); mode=s1->u8 0x12; mode 1: s4=s1->4 ... ; mode 0: f32 subtractions at 0x24/0x28/0x2C from 0x18/0x1C/0x20 and store t at 0x60. Remaining: the target computes func_80062734 then places its move-to-s0 in the delay slot of the func_800629E0 call (scheduling, my C stores it before the call); s4 is not loaded on the mode-0 path (sw s0,0xAC(s4) uses an uninitialised s4 register), which needs a C shape that keeps a register live without a load. Next step: write the first call as func_8005A820(func_80062734(...), func_800629E0(arg1,2)) and check the arg evaluation order, then fix the mode-0 s4 use.",
   "by": "claude-haiku-79",
   "created_at": 1797199830.4372978,
@@ -3750,7 +3750,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:57651f095bf9081b26a6521e2d6b78694ce8fa92d56482d7ccf941ac9693eb69"
  },
  {
-  "function": "func_80013AD8",
+  "function": "updateCameraRegion",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session and released without any compile. Next step: start from the machine draft; the draft has a 4-field loop over D_800BAB98 entries with 0x10/8-byte strides and a float range test on D_800BAB7C+0x18/+0x20.",
   "by": "claude-haiku-78",
   "created_at": 1797207179.7907321,
@@ -3758,7 +3758,7 @@
   "score_after": 2135
  },
  {
-  "function": "func_80033F54",
+  "function": "updateRoomVisibilityBit",
   "text": "Best 60 (99.4%). Only register allocation differs: target keeps the (a<22.5) flag in $v1 and the result in $v0; ours uses $a0 for the flag and $v1 for the 0x20/0x10 chain. Tried, no gain: declaration order of v0/v1/r, v1 flag written as ternary, !(v0|v1) form (same 60), a single s8 vs s32 r (fixed the 0x80 literal: s32 r required). Tried and worse: swapping the flag evaluation order (270). Next step: try swapping which flag is tested first in the (v0|v1) (e.g. compute the 22.5 flag before the 337.5 flag and use int-to-bool via !!), or wrap the 0x20 result in a temp so the allocator reuses $v0.\n(The best attempt is now C that does what the game does, score 60: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797207376.622813,
@@ -5895,7 +5895,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ef7d8db41b87c4ca67275a0a7aa1a6446104f6bfe41b65224bda8b6ae9102753"
  },
  {
-  "function": "func_80013AD8",
+  "function": "updateCameraRegion",
   "text": "Read the D_800BAB7C pointer through the flag address (obj = *(Obj**)((u8*)flag - 0x18)) once, to match the target's lw a0,-0x18(s3).\nWorse: 1940 (81%). The compiler then loads the pointer early and adds s4 and extra saves. Reverted to the 960 candidate.",
   "by": "claude-haiku-79",
   "created_at": 1797230112.431442,

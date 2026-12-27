@@ -78,7 +78,7 @@ void clearCameraMode(u16);
 void beginCameraTransition(void);
 s32 func_8001259C(void);
 s32 snapCameraToRail(void);
-void func_80013AD8(void);
+void updateCameraRegion(void);
 void updateFollowCam(void);
 void func_80015048(void);
 void snapCameraToTarget(void);
@@ -153,7 +153,7 @@ void func_800178D0(void) {
     void *box;
 
     if (!(C.mode & 0x4000) && C.b86 == 0 && C.b87 != 0) {
-        func_80013AD8();
+        updateCameraRegion();
     }
     C.b85 = 1;
     if (!((C.mode & 0x20) && C.mode < 0x40) && !(C.mode & 0x8000) && !((C.mode & 0x40) && C.mode < 0x80)) {

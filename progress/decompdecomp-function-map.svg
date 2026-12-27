@@ -770,7 +770,7 @@
 <g><title>camFaceNearestTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80013AD8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCameraRegion: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateCameraMode: {&#x27;matched&#x27;: 1}</title>
@@ -1385,7 +1385,7 @@
 <g><title>func_80033E20: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033F54: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRoomVisibilityBit: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800340F0: {&#x27;matched&#x27;: 1}</title>
@@ -3170,7 +3170,7 @@
 <g><title>func_8005EA54: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005EAF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptAttachActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005EC8C: {&#x27;matched&#x27;: 1}</title>
@@ -4511,7 +4511,7 @@
 <g><title>osCreateThread: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80076CF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>osGetThreadPri: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osGetTime: {&#x27;aside&#x27;: 1}</title>
@@ -4994,7 +4994,7 @@
 <g><title>__osSpRawStartDma: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800818B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>viGetCurrentContext: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800818C0: {&#x27;matched&#x27;: 1}</title>

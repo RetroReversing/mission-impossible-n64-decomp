@@ -9,7 +9,7 @@ s32 updateCameraView();
 s32 updateCameraMatrices();
 s32 func_8002BE60();
 s32 updateRoomVisibility();
-s32 func_80033F54();
+s32 updateRoomVisibilityBit();
 s32 func_800360B8();
 s32 drawEntryBoxes();
 s32 drawEntryBoxGroup();
@@ -48,7 +48,7 @@ void drawWorldScene(Gfx **dl) {
         cursor = (s32 *) (modelMtxBuf + 0x3200);
     }
     modelMtxCursor = cursor;
-    func_80033F54();
+    updateRoomVisibilityBit();
     updateRoomVisibility((s16) (s32) viewX, (s16) (s32) viewZ);
     func_80056A24();
     func_80002750();
