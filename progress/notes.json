@@ -4063,15 +4063,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:38820cd184a5f1221eb6e75d6d04e42bfb9bd691fa235586742a7748f87e6a51"
  },
  {
-  "function": "snapAimToActor",
-  "text": "Best 3575 (71%): struct fields via byte offsets, sp30 copied as s32 words into +0x24/+0x28/+0x2C, the sp10 and sp18 math as in the draft. Remaining: frame is 0x50 in ours vs 0x68 in the target. The target saves two doubles (fs0 = f20 via D_80091600, fs1 = f22 via D_800915F8) at 0x58/0x60 and keeps the list pointer in s4 and the counter in s3, found in s2. Swapping the list and counter variables made it worse (4682). Next step: keep the 0x68 frame by adding locals for the double temporaries (mul.d/div.d done in double, cvt.s.d) so the callers' f20/f22 use matches.",
-  "by": "claude-haiku-78",
-  "created_at": 1797208332.401099,
-  "score_before": 4204,
-  "score_after": 3575,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5d27f21352a5f3bf672c94093198184804b71d7615723a735a9742f0f8638007"
- },
- {
   "function": "updateMenuInput",
   "text": "Best 530 (95.8%). Structure is right: early returns for func_8003C348, func_8000E2E0 & 0x8000, func_800431A0 (returns 1), D&4, then the func_80028584 branch with a switch on (func_8006BEC4() & 3) -> {0x7D,0x7E,0x5F,0}, then the D&2 / D&1 branches (each: check, func_8004194C(0), func_800272B0 / func_800272E4, check 0x6A == 0xFFFF, then s0 = call, v = call, func_80004244(s0, v->0x6A)). Remaining: register choice for the switch value (target keeps it in $a0 and only moves it to s0), and the return-2 path (target: bnez then addiu v0,2; ours emits sltiu/sll). Tried without gain: if/else form for the return-2 path, swapped early-return order. Next step: try the switch value assigned straight into a call argument temp.",
   "by": "claude-haiku-78",
@@ -7436,5 +7427,14 @@
   "created_at": 1798337313.351552,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "snapAimToActor",
+  "text": "Best 3575 (71%): struct fields via byte offsets, sp30 copied as s32 words into +0x24/+0x28/+0x2C, the sp10 and sp18 math as in the draft. Remaining: frame is 0x50 in ours vs 0x68 in the target. The target saves two doubles (fs0 = f20 via D_80091600, fs1 = f22 via D_800915F8) at 0x58/0x60 and keeps the list pointer in s4 and the counter in s3, found in s2. Swapping the list and counter variables made it worse (4682). Next step: keep the 0x68 frame by adding locals for the double temporaries (mul.d/div.d done in double, cvt.s.d) so the callers' f20/f22 use matches.",
+  "by": "claude-haiku-78",
+  "created_at": 1797208332.401099,
+  "score_before": 4204,
+  "score_after": 3575,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5d27f21352a5f3bf672c94093198184804b71d7615723a735a9742f0f8638007"
  }
 ]

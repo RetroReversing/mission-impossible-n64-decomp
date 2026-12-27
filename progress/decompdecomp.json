@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337442.413244,
- "revision": 2083,
+ "saved_at": 1798337472.1238852,
+ "revision": 2084,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "152308:2147632884": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "snapAimToActor",
+   "vram": 2147632884
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main": "common_main.h"
  },
  "functions": {
   "func_80000450": {
@@ -24602,6 +24616,12 @@
    "kind": "bss"
   },
   {
+   "name": "camPathTime",
+   "address": 2148248768,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "camFollowObj",
    "address": 2148248820,
    "size": 8,
@@ -29615,6 +29635,7 @@
   "advanceAnimTracks": "audio",
   "alAdpcmPull": "audio",
   "alEnvmixerPull": "audio",
+  "alFxParamHdl": "audio",
   "alFxPull": "audio",
   "alRaw16Pull": "audio",
   "alSynNew": "audio",
@@ -29766,6 +29787,7 @@
   "updateCameraOcclusion": "camera",
   "updateCameraView": "camera",
   "updateEntityPath": "ai",
+  "updateMenuInput": "menu",
   "updateMenuScreen": "menu",
   "updateObjBounds": "collision",
   "updateObjMove": "gfx",
