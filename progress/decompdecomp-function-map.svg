@@ -1004,7 +1004,7 @@
 <g><title>makeShotRay: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002575C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initSegment: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>moveBlocked: {&#x27;matched&#x27;: 1}</title>
@@ -1283,7 +1283,7 @@
 <g><title>func_80029B20: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80029B64: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnPuff: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002A8A0: {&#x27;matched&#x27;: 1}</title>
@@ -1313,7 +1313,7 @@
 <g><title>func_8002CC74: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002CDF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnBoxPuffs: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002CF7C: {&#x27;matched&#x27;: 1}</title>

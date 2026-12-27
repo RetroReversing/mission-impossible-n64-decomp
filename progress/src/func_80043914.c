@@ -11,7 +11,7 @@ typedef struct { Hit e[50]; s16 n; s16 next; } Decals;
 typedef struct { Hit e[7]; s16 n; s16 next; } Flashes;
 extern Decals D_80095BC0;
 extern Flashes boxEntries;
-void func_80029B64(void *, f32, f32, s16, s16, s32);
+void spawnPuff(void *, f32, f32, s16, s16, s32);
 void spawnObjEffect(Obj *, s32, s16, s16, s16);
 void *spawnParticle(s16, s16, S3 *, Trio *, s16, f32, s16, s16, s8);
 s16 func_80039CC0(Src *, s16, s16, s16, s16, s16);
@@ -218,11 +218,11 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
                 pos.z = -h->x * rot.x + h->z * rot.z + h->obj->pos.z;
                 pos.y = h->y + h->obj->pos.y;
                 for (i = 0; i < n; i++) {
-                    func_80029B64(&pos, ang, 4.0f, 5, 0, 0);
+                    spawnPuff(&pos, ang, 4.0f, 5, 0, 0);
                 }
             } else {
                 for (i = 0; i < n; i++) {
-                    func_80029B64(h, ang, 4.0f, 5, 0, 0);
+                    spawnPuff(h, ang, 4.0f, 5, 0, 0);
                 }
             }
         }

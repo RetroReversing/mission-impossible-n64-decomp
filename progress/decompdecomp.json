@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798339095.056267,
- "revision": 2148,
+ "saved_at": 1798339188.880955,
+ "revision": 2152,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2140,11 +2140,10 @@
    "matched_by": "manual-6b946a1f3fd943de",
    "readable": true
   },
-  "func_8002575C": {
+  "initSegment": {
    "vram": 2147637084,
    "matched_by": "manual-61e8314da5584e9b",
-   "readable": false,
-   "build": "src/main/func_8002575C.c"
+   "readable": true
   },
   "moveBlocked": {
    "vram": 2147637476,
@@ -2658,11 +2657,10 @@
    "readable": false,
    "build": "src/main/func_80029B20.c"
   },
-  "func_80029B64": {
+  "spawnPuff": {
    "vram": 2147654500,
    "matched_by": "manual-c05021fb30004648",
-   "readable": false,
-   "build": "src/main/func_80029B64.c"
+   "readable": false
   },
   "func_8002A8A0": {
    "vram": 2147657888,
@@ -2709,20 +2707,17 @@
   "func_8002CC74": {
    "vram": 2147667060,
    "matched_by": "manual-c259eb1c89cc48b3",
-   "readable": false,
-   "build": "src/main/func_8002CC74.c"
+   "readable": false
   },
-  "func_8002CDF8": {
+  "spawnBoxPuffs": {
    "vram": 2147667448,
    "matched_by": "manual-c259eb1c89cc48b3",
-   "readable": false,
-   "build": "src/main/func_8002CDF8.c"
+   "readable": true
   },
   "func_8002CF7C": {
    "vram": 2147667836,
    "matched_by": "manual-c259eb1c89cc48b3",
-   "readable": false,
-   "build": "src/main/func_8002CF7C.c"
+   "readable": false
   },
   "func_8002D100": {
    "vram": 2147668224,
@@ -3042,8 +3037,7 @@
   "func_80039CC0": {
    "vram": 2147720384,
    "matched_by": "manual-968aac0129244f11",
-   "readable": false,
-   "build": "src/main/func_80039CC0.c"
+   "readable": false
   },
   "func_8003A358": {
    "vram": 2147722072,
@@ -11482,7 +11476,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002575C",
+   "name": "initSegment",
    "vram": 2147637084,
    "size": 392,
    "status": "open"
@@ -12040,7 +12034,7 @@
    "status": "open"
   },
   {
-   "name": "func_80029B64",
+   "name": "spawnPuff",
    "vram": 2147654500,
    "size": 3388,
    "status": "open"
@@ -12100,7 +12094,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002CDF8",
+   "name": "spawnBoxPuffs",
    "vram": 2147667448,
    "size": 388,
    "status": "open"
@@ -20424,6 +20418,12 @@
    "kind": "func"
   },
   {
+   "name": "initSegment",
+   "address": 2147637084,
+   "size": 392,
+   "kind": "func"
+  },
+  {
    "name": "moveBlocked",
    "address": 2147637476,
    "size": 752,
@@ -20538,6 +20538,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnPuff",
+   "address": 2147654500,
+   "size": 3388,
+   "kind": "func"
+  },
+  {
    "name": "guLookAtHiliteF",
    "address": 2147657988,
    "size": 1424,
@@ -20559,6 +20565,18 @@
    "name": "drawParticle",
    "address": 2147662540,
    "size": 916,
+   "kind": "func"
+  },
+  {
+   "name": "spawnBoxPuffs",
+   "address": 2147667448,
+   "size": 388,
+   "kind": "func"
+  },
+  {
+   "name": "spawnBoxPuffGrid",
+   "address": 2147667836,
+   "size": 388,
    "kind": "func"
   },
   {
@@ -30451,6 +30469,7 @@
   "initControllers": "disk",
   "initEntityPath": "ai",
   "initObjShape": "ai",
+  "initSegment": "collision",
   "isCellBlockedAtAngle": "ai",
   "isInCone": "camera",
   "isWithinAimCone": "collision",
@@ -30535,6 +30554,7 @@
   "snapAimToActor": "collision",
   "snapCameraToRail": "camera",
   "snapCameraToTarget": "camera",
+  "spawnBoxPuffs": "gfx",
   "spawnParticle": "gfx",
   "spawnTask": "ai",
   "sqrt": "ai",

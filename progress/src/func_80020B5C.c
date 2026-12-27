@@ -17,7 +17,7 @@ s32 func_8003C348(s32);
 s32 getPlayer(void);
 void updateAxisReversal(f32 *, f32 *);
 V3 func_800224A8(Actor *, Ray *, s32);
-void func_8002575C(Ray *, f32 *, f32 *);
+void initSegment(Ray *, f32 *, f32 *);
 f32 cosRad(f32);
 f32 sinRad(f32);
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
@@ -126,7 +126,7 @@ u8 func_80020B5C(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
         arg1->half.z = hz;
         next.y = arg0->pos.y;
         cur.y = arg0->pos.y;
-        func_8002575C(&ray, &cur.x, &next.x);
+        initSegment(&ray, &cur.x, &next.x);
         ray.hit = func_800224A8(arg1->owner, &ray, 0);
         arg1->half.x -= size.x;
         arg1->half.z -= size.z;

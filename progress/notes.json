@@ -3696,7 +3696,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:858331b54f828aa11e206866f94de18ece145c72b86e7f99136a40788cd0acee"
  },
  {
-  "function": "func_8002CDF8",
+  "function": "spawnBoxPuffs",
   "text": "Sibling of func_8002CC74 (same shape, 0xA steps, s1 += 0x14, float args 0x41200000, 0xA, 0x400). Best 4514 (53%). Same blocker: target frame 0x88 with ra and s0-s5 saved; ours 0x50 with s6 and fewer saves. Logic and arithmetic match. Target guards loops with plain blez (not blezl). Next step: determine why gcc allocates the 0x88 frame (likely a larger local or extra temporaries) before tuning registers.",
   "by": "claude-haiku-78",
   "created_at": 1797206842.7272289,
@@ -3714,7 +3714,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3a0a951acf4e3699c21a2dc6950282df92f9db03e23517831e7873769d041d46"
  },
  {
-  "function": "func_8002575C",
+  "function": "initSegment",
   "text": "Best 1302 (86.7%). Header/struct: out is f32 array (byte offsets /4). Remaining diffs: (1) target frame 0x20 saves only ra,s0,s1; ours 0x28 with extra sdc1 $f20 (sum kept live in an FP callee-saved reg); (2) target loads b[2] into $f0 first (register order of the subtraction); (3) target does sqrt.s on the sum held in $f12 and the NaN fallback reuses it; (4) out[27] reload after the abs (target reloads 0x6c from memory into $f6, ours copies with mov.s). Note: declaring `f32 sqrtf(f32)` explicitly causes a link error (\"sqrtf is not a known symbol\"); keep it implicit (builtin sqrt.s). Next step: drop the sum local (recompute in-place), or keep sum but assign len via out[35] directly to shorten its live range.\n(The best attempt is now C that does what the game does, score 1302: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797206998.998142,
@@ -5708,7 +5708,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:69c842fb060dd38a41fac60e13484023921919755620daaffb9b07425c616f8f"
  },
  {
-  "function": "func_80029B64",
+  "function": "spawnPuff",
   "text": "Best 19443 (from 22119 m2c draft) at revision 51c5f348faa5231f7b4a. Hand-written structured C: Rec struct (mAC[8] s16 array at 0xAC, 0xC8 bytes), packed U32u for the unaligned arg0 word (stored via *(U32u*)&rec->m80 to get swl/swr), whole-record struct copy `*nrec = *(Rec*)src` in the arg5&2 block (big win over a word-copy loop), early-return tail for the 0x20 path (inlined the index increment). Remaining: frame is 0x68 vs target 0x60 with different callee-saved layout (target uses s1/s7 spills, we use fp/s6); target's lh of arg0+4 is issued before the func_8006C364 call while ours loads lhu later; the mBF/mBE tail ordering differs. Tried without gain: float-literal divisors (v0/45.0f) worse, loop-to-goto for do-while worse. Next step: change the `s1` loop variable and the 0x20 branch to reuse a single scalar so the frame shrinks to 0x60, then reorder the arg0 loads (h = ((Arg0*)arg0)->h before the func_8006C364 call).",
   "by": "claude-haiku-79",
   "created_at": 1797228633.167962,

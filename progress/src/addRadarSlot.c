@@ -8,7 +8,7 @@ void rebuildSlotRings(void);
 /* Adds amount to the value of the radar slot for id, or claims a new slot for
    it (at most 50). A new slot gets its blip icon, obj, param and flags, and the
    icon is parked off the radar. Values are capped at 99. */
-void addRadarSlot(u16 id, s32 *obj, s16 amount, u16 param, u16 flags) {
+/* Adds amount to the value of the radar slot for id, or claims a new slot for it (at most 50). A new slot gets its blip icon, obj, param and flags. Values are capped at 99. */ /* Adds amount to the value of the radar slot for id, or claims a new slot for it (at most 50). A new slot gets its blip icon, obj, param and flags. Values are capped at 99. */ void addRadarSlot(u16 id, s32 *obj, s16 amount, u16 param, u16 flags) {
     u16 i;
 
     if (slotCount == 50) return;

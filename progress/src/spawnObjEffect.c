@@ -6,9 +6,9 @@ typedef struct { s32 pad0; Box3s *box; u8 pad8[0xA]; u8 type; u8 pad13[5]; V3 po
 
 void getViewOrigin(f32 *, f32 *, f32 *);
 void func_800294C0(Box3s *, u16);
-void func_80029B64(Pt3s *, f32, f32, s16, s16, s32);
+void spawnPuff(Pt3s *, f32, f32, s16, s16, s32);
 void func_8002CC74(Obj *, s16, s16);
-void func_8002CDF8(Obj *, s16, s16);
+void spawnBoxPuffs(Obj *, s16, s16);
 void func_8002CF7C(Obj *, s16, s16);
 void func_8002D100(Pt3s *, s16, s32);
 void blastNearbyActors(Obj *, s16);
@@ -59,7 +59,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         func_8002CF7C(arg0, arg2, arg3);
         return;
     } else if (arg0->type == 1 && (arg1 == -4)) {
-        func_8002CDF8(arg0, arg2, arg3);
+        spawnBoxPuffs(arg0, arg2, arg3);
         return;
     }
     if (arg4 == 8) {
@@ -68,7 +68,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             n = D_80093AF8;
         }
         for (i = 0; i < n; i++) {
-            func_80029B64(&pos, -1.0f, (s16) (arg2 / 50), arg2 / 10, 10, 0x80);
+            spawnPuff(&pos, -1.0f, (s16) (arg2 / 50), arg2 / 10, 10, 0x80);
         }
         arg2 = 100;
         rnd = guRandom() % 15;
@@ -109,7 +109,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             n = D_80093AF8;
         }
         for (i = 0; i < n; i++) {
-            func_80029B64(&pos, -1.0f, (s16) (arg2 / 80), arg2 / 10, 0, 0x200);
+            spawnPuff(&pos, -1.0f, (s16) (arg2 / 80), arg2 / 10, 0, 0x200);
         }
         return;
     }
@@ -146,7 +146,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
                 p2.x = pos.x + guRandom() % 50;
                 p2.y = pos.y;
                 p2.z = pos.z + guRandom() % 50;
-                func_80029B64(&p2, -1.0f, (s16) (arg2 / 20), arg2 / 10, 0, 0x100);
+                spawnPuff(&p2, -1.0f, (s16) (arg2 / 20), arg2 / 10, 0, 0x100);
             }
         } else if (arg4 == 10) {
             func_8002D100(&pos, arg2, 0);
@@ -214,7 +214,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             pos.x = pos.x + v.x * 50.0f;
             pos.y = pos.y + v.y * 50.0f;
             pos.z = pos.z + v.z * 50.0f;
-            func_80029B64(&pos, 2.0f, 0.5f, 0x74, 0, 0x20);
+            spawnPuff(&pos, 2.0f, 0.5f, 0x74, 0, 0x20);
         }
         if (arg4 != 10) {
             if (arg4 == 3) {
@@ -257,15 +257,15 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         for (i = 0; i < n; i++) {
             if (guRandom() % 10 > 8) {
                 if (arg0->type == 1) {
-                    func_80029B64(&pos, -1.0f, (s16) (arg2 / 40), arg2 / 10, 10, 2);
+                    spawnPuff(&pos, -1.0f, (s16) (arg2 / 40), arg2 / 10, 10, 2);
                 } else {
-                    func_80029B64(&pos, -1.0f, 5.0f, arg2 / 4, 10, 2);
+                    spawnPuff(&pos, -1.0f, 5.0f, arg2 / 4, 10, 2);
                 }
             } else {
                 if (arg0->type == 1) {
-                    func_80029B64(&pos, -1.0f, (s16) (arg2 / 40), arg2 / 10, 10, 1);
+                    spawnPuff(&pos, -1.0f, (s16) (arg2 / 40), arg2 / 10, 10, 1);
                 } else {
-                    func_80029B64(&pos, -1.0f, 10.0f, arg2, 10, 1);
+                    spawnPuff(&pos, -1.0f, 10.0f, arg2, 10, 1);
                 }
             }
         }
