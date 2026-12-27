@@ -63,25 +63,25 @@ static inline u16 play(u16 slot, u16 snd, void *pos, u16 delay, u8 vol, u8 pan) 
     return 0xFFFF;
 }
 
-u16 func_8000D014(u16 arg0, void *arg1, u16 arg2) {
+/* Plays a sound from a source position (NULL for no position), using the volume and pan from that position; reuses a slot already playing the same sound, else the oldest one. Returns the slot, or 0xFFFF if it is silent or no slot is free. */ u16 playSoundAt(u16 soundId, void *srcPos, u16 startDelay) {
     u8 vol;
     u8 pan;
     u16 slot;
 
-    if (arg1 != NULL) {
-        getSoundVolumeAndPan(arg1, &vol, &pan);
+    if (srcPos != NULL) {
+        getSoundVolumeAndPan(srcPos, &vol, &pan);
     } else {
         vol = 0x80;
         pan = 0x80;
     }
     if (vol != 0) {
-        slot = find_slot(arg0);
+        slot = find_slot(soundId);
 
         if (slot != 0xFFFF) {
-            D_80093900[slot].sound = arg0;
-            D_80093900[slot].pos = arg1;
-            D_80093900[slot].delay = arg2;
-            slot = play(slot, arg0, arg1, arg2, vol, pan);
+            D_80093900[slot].sound = soundId;
+            D_80093900[slot].pos = srcPos;
+            D_80093900[slot].delay = startDelay;
+            slot = play(slot, soundId, srcPos, startDelay, vol, pan);
         }
     } else {
         slot = 0xFFFF;

@@ -8,7 +8,7 @@ s32 func_80035E34();
 void setTextColor();
 void setTextAlpha();
 void func_8006C9C8();
-s32 func_8000D014();
+s32 playSoundAt();
 s32 timerStart();
 s32 func_80047CF8();
 s32 runSlideInText();
@@ -78,7 +78,7 @@ block_5:
         alpha += 1;
     }
     if (func_8006E530() & 0x9000) {
-        func_8000D014(7, 0, 0);
+        playSoundAt(7, 0, 0);
         func_8006C2F0();
         func_800526AC(D_80089C98);
         menuButtonLatch = 1;

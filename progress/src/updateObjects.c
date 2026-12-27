@@ -12,7 +12,7 @@ u8 func_800025F0(void *, s32);
 void objClearFlags(void *, s32);
 void taskSetFlag(s32, s32, s32);
 u8 func_8000CCD0(Obj *);
-void func_8000D014(u16, Obj *, u16);
+void playSoundAt(u16, Obj *, u16);
 void func_80003B8C(void *, f32);
 void func_800004F0(Obj *);
 void func_800007BC(Obj *);
@@ -59,7 +59,7 @@ void updateObjects(void *arg0) {
             continue;
         }
         if (o->unk7A != 0 && !func_8000CCD0(o)) {
-            func_8000D014(o->unk7A, o, 0xFFFF);
+            playSoundAt(o->unk7A, o, 0xFFFF);
         }
         if (o->type == 4) {
             continue;

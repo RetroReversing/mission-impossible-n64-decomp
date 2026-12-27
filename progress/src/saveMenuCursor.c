@@ -22,7 +22,7 @@ static inline s16 findOpen(Sub *entries) {
 
 /* Saves the current menu item and sub-item cursor for the active player, and the
  * top-level cursor when the active player is not 0. Returns 1 if anything changed. */
-u8 saveMenuCursor(void) {
+/* Saves the menu cursor (first open item and sub-item) for the active player, and the top-level cursor when the active player is not 0; runs the menu hook and returns 1 if anything changed. */ u8 saveMenuCursor(void) {
     Save *save;
     s16 itemIdx;
     s16 subIdx;

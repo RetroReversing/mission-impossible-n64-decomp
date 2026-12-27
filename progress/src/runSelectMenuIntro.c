@@ -1,7 +1,7 @@
 extern s8 selectMenuState;
 extern u8 selectMenuSlide;
 u8 timerExpired(s32);
-u16 func_8000D014(u16, void *, u16);
+u16 playSoundAt(u16, void *, u16);
 void timerStart(s16, s16);
 u8 runSelectMenuTitle(void *);
 void drawFillRect(void *, s16, s16, s16, s16, u8, u8, u8, u8);
@@ -37,7 +37,7 @@ s32 runSelectMenuIntro(void *dl) {
         drawBlip(dl, D_80089F50, 0xFF);
         if (timerExpired(0)) {
             drawBlip(dl, D_80089F38, 0xFF);
-            func_8000D014(0x49, 0, 0);
+            playSoundAt(0x49, 0, 0);
             timerStart(0, 0xA);
             selectMenuState++;
         }

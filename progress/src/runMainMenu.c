@@ -1,7 +1,7 @@
 typedef struct { s32 (*fn)(s8); u16 f; u16 pad; } Ent8;
 u16 getButtonsPressed(void);
 u32 getFrameCount(void);
-u16 func_8000D014(u16, void *, u16);
+u16 playSoundAt(u16, void *, u16);
 s32 func_800462B8(void);
 void drawMenuScreen(u16);
 u8 runSettingsMenu(void);
@@ -64,7 +64,7 @@ u8 runMainMenu(void) {
         stickDir = func_800508B8(1);
         itemFn = mainMenuItems[selected].fn;
         if ((itemFn != 0 && stickDir != 0) && (!repeatLatch && selected != 4)) {
-            func_8000D014(0x53, 0, 0);
+            playSoundAt(0x53, 0, 0);
             menuButtonLatch = 1;
             itemFn(stickDir);
             nextRepeatFrame = getFrameCount() + 0x14;

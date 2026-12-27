@@ -5,7 +5,7 @@ u16 func_8000E310(void);
 u8 timerExpired(s16);
 void timerStart(s16, s16);
 u32 getFrameCount(void);
-u16 func_8000D014(u16, void *, u16);
+u16 playSoundAt(u16, void *, u16);
 void func_8004CA54(s16, u8 *, s16 *, s16 *, s16 *, u8);
 s32 func_80052618(void *);
 s32 func_800526AC(void *);
@@ -107,7 +107,7 @@ u8 runSettingsMenu(void) {
         }
         fn = settingsItems[sel].fn;
         if (fn != 0 && dx != 0 && dy == 0) {
-            func_8000D014(0x53, 0, 0);
+            playSoundAt(0x53, 0, 0);
             fn(dx);
             if (sel == 0 && func_8000E310()) {
                 held = 1;

@@ -21,7 +21,7 @@ extern u8 D_800BAD1A;
 void func_800040A0(Act *, s32);
 void func_8001066C(void);
 void func_80012520(s32, s16, f32 *, f32 *, f32 *);
-void func_80012AE4(void);
+void resetCameraView(void);
 void func_800166C4(void);
 void func_8003A670(s32);
 void func_8003A688(void);
@@ -89,7 +89,7 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1
         }
         { u16 *modeRef = &camMode; if (*modeRef < 4 || pred_a() || pred_b()) {
             if (!(camFlags & 1)) {
-                func_80012AE4();
+                resetCameraView();
             }
         }
         }func_800166C4();

@@ -17,7 +17,7 @@ extern s8 D_8008AC34;
 extern s16 D_8008AC36;
 extern s16 D_8008AC38;
 char *getString(s32);
-u16 func_8000D014(u16, void *, u16);
+u16 playSoundAt(u16, void *, u16);
 void func_80027870(char *);
 void drawMenuItems(Cmd **, Msg *, u8, s16);
 s16 func_8004F17C(Msg *);
@@ -58,7 +58,7 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
         D_8008AC34 = 0;
         D_8008AC36 = 0;
         D_8008AC38 = 0;
-        func_8000D014(0x50, 0, 0);
+        playSoundAt(0x50, 0, 0);
     }
     drawBlip(&g, menuHeaderIcon[5].id, 0xFF);
     drawBlip(&g, menuHeaderIcon[6].id, 0xFF);
@@ -76,7 +76,7 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
                     D_8008AC36++;
                     D_8008AC30 = getFrameCount() + 10;
                 } else if (D_8008AC2C == 0) {
-                    func_8000D014(0x50, 0, 0);
+                    playSoundAt(0x50, 0, 0);
                 }
             }
             if (D_8008AC36 < 2) {

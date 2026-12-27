@@ -13,7 +13,7 @@ s8 func_800508B8(u8);
 u16 func_8006E530(void);
 u16 getButtonsPressed(void);
 void func_8006C2F0(void);
-void func_8000D014(s32, s32, s32);
+void playSoundAt(s32, s32, s32);
 void refreshMenuUnlocks(void);
 void drawTwoChoiceMenu(u16);
 
@@ -54,7 +54,7 @@ void func_800490AC(void) {
         if (released()) {
             if (getButtonsPressed() & 0x9000) {
                 func_80055228(cur);
-                func_8000D014(7, 0, 0);
+                playSoundAt(7, 0, 0);
                 func_8006C2F0();
                 fn = D_8008A060[cur].fn;
                 func_800526AC(menuBlips);

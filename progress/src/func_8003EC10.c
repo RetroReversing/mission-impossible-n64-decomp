@@ -43,7 +43,7 @@ typedef struct { f32 x; f32 y; f32 z; } Vec;
 u8 func_800025F0(void *, s32);
 void func_80002610(void *, s32);
 u8 func_80002624(void *, s32);
-u16 func_8000D014(u16, void *, u16);
+u16 playSoundAt(u16, void *, u16);
 void func_8000D2B0(void *, u16);
 u16 getButtonsPressed(void);
 u16 func_8000E2EC(void);
@@ -203,7 +203,7 @@ static inline u16 idle(u16 id, u16 cur, u32 dt, u8 *flags) {
             D_80093D50 = 0;
         } else {
             if (cur != 0x9A && D_80093D5C->t[1].id != 0x9A) {
-                func_8000D014(0x5A, shooterObj, 0);
+                playSoundAt(0x5A, shooterObj, 0);
             }
             *flags &= ~1;
             return 0x9A;
@@ -456,9 +456,9 @@ void func_8003EC10(s16 arg0) {
                 snd = 0x5D;
                 break;
             }
-            func_8000D014(snd, shooterObj, 0);
+            playSoundAt(snd, shooterObj, 0);
         } else {
-            func_8000D014(0x4E, shooterObj, 0);
+            playSoundAt(0x4E, shooterObj, 0);
         }
         func_8006EB64(0);
         if (!test(0x80000)) {
@@ -486,7 +486,7 @@ void func_8003EC10(s16 arg0) {
             id = (id0 == 0xAE || id0 == 0xAF) ? 0xB1 : 0xE0;
             func_800536B0(D_80093D5C, id, 0);
             func_8006EB64(0);
-            func_8000D014(0x2D, shooterObj, 0);
+            playSoundAt(0x2D, shooterObj, 0);
             return;
         }
         if (id0 == 0xE0 || id0 == 0xB1) {

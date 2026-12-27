@@ -11,7 +11,7 @@ extern Obj80 *D_800BAB80;
 s32 findAreaHeight(s32, s32, s32, s32);
 void func_80013478(s32, f32, f32, f32);
 void updateObjCam(s16, f32, f32, f32);
-void func_80012AE4(void) {
+/* Resets the camera: in mode 0 it places the camera above the target (clear of the terrain height in the auto-follow case) and snaps to the default view; otherwise it restores the saved view. */ void resetCameraView(void) {
     D_800BAB60 = 55.0f;
     D_800BAB70 = 1.0f;
     if (camMode == 0) {

@@ -24,7 +24,7 @@ void updateFade(s32 *);
 void func_8006C0D8(s32);
 u8 timerExpired(s32);
 s32 getButtonsPressed(void);
-void func_8000D014(s32, s32, s32);
+void playSoundAt(s32, s32, s32);
 void startFadeOut(s32);
 u8 isFadeActive(void);
 void func_8006C2F0(void);
@@ -86,7 +86,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         func_8006C0D8(dl);
     } while (!timerExpired(0) && !(getButtonsPressed() & 0x1000));
     timerStart(0, 0x14);
-    func_8000D014(0x4B, 0, 0);
+    playSoundAt(0x4B, 0, 0);
     do {
         func_8000E100();
         dl = beginFrameDl();

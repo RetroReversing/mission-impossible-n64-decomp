@@ -42,7 +42,7 @@ u8 runSelectMenuIntro(Cmd **);
 void func_8006C0D8(Cmd *);
 s32 func_8006E530(void);
 u16 getButtonsPressed(void);
-void func_8000D014(u16, void *, u16);
+void playSoundAt(u16, void *, u16);
 void func_8006C2F0(void);
 void func_8001D9B0(Disp *);
 void func_800286B8(s32);
@@ -144,7 +144,7 @@ s32 runSelectMenu(s16 arg0) {
             if (ready()) {
                 pressed = getButtonsPressed();
                 if ((getButtonsPressed() & 0x1000) || finished) {
-                    func_8000D014(7, 0, 0);
+                    playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
                     func_8006C2F0();
                     func_8001D9B0(dispObj);
@@ -154,7 +154,7 @@ s32 runSelectMenu(s16 arg0) {
                     return 1;
                 }
                 if (getButtonsPressed() & 0xC000) {
-                    func_8000D014(7, 0, 0);
+                    playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
                     func_8006C2F0();
                     func_8001D9B0(dispObj);

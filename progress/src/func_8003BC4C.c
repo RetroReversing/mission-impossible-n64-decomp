@@ -8,10 +8,10 @@ s32 drawText();
 s32 func_8006E35C();
 s32 memset();
 s32 sprintf();
-extern s16 D_80089352;
-extern s16 D_80093D40;
-extern s16 D_80093D42;
-extern s16 D_80093D44;
+extern s16 timerMode;
+extern s16 timerMinutes;
+extern s16 timerSeconds;
+extern s16 timerSubTicks;
 
 void func_8003BC4C(s32 arg0) {
     char sp18[16];
@@ -21,21 +21,21 @@ void func_8003BC4C(s32 arg0) {
     func_8006E35C(func_80035D64());
     setTextAlpha(0x80);
     memset(sp18, 0, 0xA);
-    if (D_80093D40 != 0) {
-        if (((D_80089352 == 1) && (func_8002779C() & 0xFF)) || ((func_80027790() & 0xFF) && (D_80089352 == 0)) || ((func_80027778() & 0xFF) && (D_80089352 == 2))) {
-            sprintf(sp18, "%02d:%02d", D_80093D40, D_80093D42);
+    if (timerMinutes != 0) {
+        if (((timerMode == 1) && (func_8002779C() & 0xFF)) || ((func_80027790() & 0xFF) && (timerMode == 0)) || ((func_80027778() & 0xFF) && (timerMode == 2))) {
+            sprintf(sp18, "%02d:%02d", timerMinutes, timerSeconds);
         } else {
-            sprintf(sp18, "%02d %02d", D_80093D40, D_80093D42);
+            sprintf(sp18, "%02d %02d", timerMinutes, timerSeconds);
         }
         var_a0 = 0;
         var_a1_2 = 0xC8;
     } else {
-        if (((D_80089352 == 1) && (func_8002779C() & 0xFF)) || ((func_80027790() & 0xFF) && (D_80089352 == 0)) || ((func_80027778() & 0xFF) && (D_80089352 == 2))) {
-            sprintf(sp18, "%02d:%02d", D_80093D42, D_80093D44);
+        if (((timerMode == 1) && (func_8002779C() & 0xFF)) || ((func_80027790() & 0xFF) && (timerMode == 0)) || ((func_80027778() & 0xFF) && (timerMode == 2))) {
+            sprintf(sp18, "%02d:%02d", timerSeconds, timerSubTicks);
         } else {
-            sprintf(sp18, "%02d %02d", D_80093D42, D_80093D44);
+            sprintf(sp18, "%02d %02d", timerSeconds, timerSubTicks);
         }
-        if (D_80093D42 >= 0x1F) { var_a0 = 0xFF; var_a1_2 = 0x80; } else { var_a0 = 0xFF; var_a1_2 = 0; }
+        if (timerSeconds >= 0x1F) { var_a0 = 0xFF; var_a1_2 = 0x80; } else { var_a0 = 0xFF; var_a1_2 = 0; }
     }
     setTextColor(var_a0, var_a1_2, 0);
     drawText(arg0, 0x1D, 0x28, sp18, 0);

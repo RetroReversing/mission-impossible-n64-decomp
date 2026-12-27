@@ -4223,7 +4223,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:701a5ec1d62bdb58b84e4d5ed6cf41f1e0e3937bb3f251ada8989d393d648a13"
  },
  {
-  "function": "func_8004C3FC",
+  "function": "drawEntryMenu",
   "text": "Best revision 300c7a08bd18c9fd5578, score 450 (96.9%, from 5497 draft). Gains: sp18 as struct { s32 handle; s32 pad[2]; } gives frame 0x50; D_8008ABA0 read as u16 (lhu); the loop-counter/while condition are close. Remaining: one instruction short in the loop: target does `i = (s16)(i+1)` then `sra v1,v1,16`, and the target loads D_80089BC8 into a0 (lui/lh) before the sll/sra of arg1 (not reproduced). Tried and worse: s32 temp_v1 for the loop counter (1115); pad[5] struct (frame 0x58); signed-char prototype for func_8006C9A0 (800); branch-orientation swap of the arg1 test (930).\nloop counter via temp_v1 (s16) and i = temp_v1; struct pad sizes 5 and 2\nscore 450 kept; s32 temp_v1 regressed to 1115",
   "by": "claude-haiku-79",
   "created_at": 1797210978.380288,
@@ -4232,7 +4232,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:00d62555ede623571ec2eb444d2ffed74b50ef4a995a5cc7dbc23e303dcba1fc"
  },
  {
-  "function": "func_80056C24",
+  "function": "drawObjShadow",
   "text": "Best 2940 (80.0%), saved revision 096875b4976cbb4b2539 (equivalently bad19bbb976ba48c4d7a). Structure is right: sum loop, cx/cz scaling, call to func_80033864 under (ft2-(f32)h)>85.0f, y=h+3, Gfx_mi DL writes, osWritebackDCache(D_800B9954,0x40). Remaining diff is register allocation (target keeps arg1 in s2 via 5 'move $s2,$a1'; ours in s4) plus the 0x5D store placement in the jal delay slot. Tried without gain: local xl/xh/zl/zh (6470); u32* DL writes (3830); lbu hoisted before the call (3120); u8* local for arg1 (2940, same); storing 0x5D in branch bodies (2940, same). Next step: try declaring arg1 as a Vtx-array base and taking the DL pointer from a separate variable, or swap the order of the two sums (sy before sx).",
   "by": "claude-haiku-78",
   "created_at": 1797211199.0085912,
@@ -4530,7 +4530,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:03cd75ff6224f70c92d25acb618ab715a15660b4d6e4697af5941c12be78f91e"
  },
  {
-  "function": "func_8000D014",
+  "function": "playSoundAt",
   "text": "Best is 3778 at revision c0cf320e851ea3af148f (73.7%), down from the draft's 5218. The draft was rewritten as compilable C with D_80093900 as a stride-12 `Slot {s32 a; s32 b; u16 c; u16 d;}` array (field c = the arg0 match at +8, d = the arg2 count at +0xA), keeping the loop and goto structure. Still differs: the target frame is 0x40 and saves s0-s5 plus ra. Our build saves only s0-s3, so the target keeps more values live across the calls (it holds arg0 in $s3, arg1 in $s2 and arg2 in $s5, and uses $s4 for something, probably the u32 var_a2). Our allocation puts arg1 in $s1, arg0 in $s2 and arg2 in $s3. Changing the parameters to u16 gave the same 3778. Next step, untested: keep arg2 live as its own variable (`u16 var_arg2 = arg2;`) and use an s32 `var_a2` that stays live over the loop, so the allocator needs $s4 and $s5.",
   "by": "claude-haiku-79",
   "created_at": 1797214696.53069,
@@ -4539,7 +4539,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9eb0bfb0330e4efa9cb987e2b3aee8951084f4f9215c00134f52921e5aefb4ba"
  },
  {
-  "function": "func_80009200",
+  "function": "smoothPathRoute",
   "text": "Best is 1952 at revision fd11670b6a40c68b8cf7 (86.5%), down from the draft's 3779. The draft was rewritten as compilable C: `Ctx` with `u16 *m0C` at 0xC, u16 at 0x10, s32 at 0x18; loops converted to do/while with `continue`; the 6-argument call func_80009444 declared. Saved registers now match the target (s0-s7, fp, ra). Still differs: (1) frame size: the target is 0x48 and ours 0x40, so the target has 8 more bytes of locals/outgoing arg space, probably a 16-byte outgoing-argument area for the 6-argument call that ours folds away. Check how func_80009444 is declared (stack args 5 and 6) and whether a second local `s32` is live across the call. (2) Branch sense at the `(temp_v0 - 1) > 1` test: the target uses `blez $v0` where ours uses `beqz`. (3) Register roles: the target's `move $s2,$a0` is arg0 kept in $s2, ours is different. Next step, untested: declare the `Ctx` argument as `void *` and move `temp_v0` into a s32 so the `(temp_v0 - 1) > 1` compare is signed.",
   "by": "claude-haiku-79",
   "created_at": 1797214973.2099671,
@@ -4548,7 +4548,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b0c4fd4ac18b32ba7f8f357e67c468714dea98968420c08ba31af075da999a74"
  },
  {
-  "function": "func_800033D0",
+  "function": "collectVisibleActors",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked yet. Released at the end of this session with no compile. The machine draft does not compile as given: func.c:61 assigns an integer to a pointer, and lines 94 and 109 dereference a non-pointer (`M2C_FIELD(temp_s0, ...)` with `temp_s0` as void *, and `*(s32 *)` on an integer expression). Fix those casts first, then start from the loop structure (`loop_4` with `var_s3` over func_8000362C()). Callees func_80003618, func_80003620, func_8000362C are matched.",
   "by": "claude-haiku-79",
   "created_at": 1797215008.487634,
@@ -4565,7 +4565,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5ad9c25ae2944a40015a8a16194d36a3a6fa2d6b9537b2ae5a8747a02b347adb"
  },
  {
-  "function": "func_80012AE4",
+  "function": "resetCameraView",
   "text": "Best is 1877 at revision 6b3ffb737293c808a324 (87.1%), down from the draft's 2177. The win came from reading the s16 fields in the first branch through D_800BAB7C (not D_800BAB80). Still differs: (1) the target frame is 0x18 with no callee-saved float. Ours spills $f20 (sdc1/ldc1 at 0x18($sp), frame 0x20) because the `(f32)(s16)` values are kept live across the last call's argument setup. (2) The target loads `lui/lw D_800BAB7C` after a `mfc1 $a1,$f6`, ours computes the `(f32)` conversions with `mtc1/cvt.s.w` through $f20. Tried with no gain: reordering the three call-argument temporaries in the else path (same 1877). Next step, untested: compute the `(f32)(s16)` values with an `s32` temp first (`s32 t = *(s16 *)...; var_a1 = (f32) t;`) so the conversion does not need a callee-saved float.",
   "by": "claude-haiku-79",
   "created_at": 1797215128.1165571,
@@ -4590,7 +4590,7 @@
   "score_after": 4550
  },
  {
-  "function": "func_8003BF9C",
+  "function": "updateStageTimer",
   "text": "func_8003BF9C not matched; best 3860 at revision 4ce15fad04a76c9ca622. Target: flag (D40==0 && D42==0) is held in v0 and tested with andi/bnez; D40 is addressed through one $a0 = &D_80093D40 base for both its load and its store, so the draft's per-access lui/%lo is wrong. Logic of all three branches matches the target. Next: try a single local s16* pointer to D_80093D40 to get the $a0 form.\nBest 3860 draft (flag var_v0 nested ifs). Rewrites: if(D40==0&&D42==0) reset form 4675; temp for D40-1 4320 (flag form kept). Neither beat 3860.\nRemaining diff: flag computed into s1/v1 instead of v0, and D40 addressed via $a0 pointer (addiu a0,%lo) in target.",
   "by": "claude-haiku-78",
   "created_at": 1797215363.830648,
@@ -6160,7 +6160,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8fa19f3d49a7301ace0dc13a96072ff07508890c17a0dd6c7cbc5f0b255a2a74"
  },
  {
-  "function": "func_800033D0",
+  "function": "collectVisibleActors",
   "text": "Clean rewrite compiles (revision bd339d9867645f1decba, score 3225, 77.9%). Struct offsets are verified: 0x10-0x17 is u8 f10[2], u8 type12 at 0x12, and x/y/z at 0x18/0x1C/0x20. Field 0x58 is signed s32 (cvt.d.w plus 2^32 when negative). func_80067AB0 takes 6 args: 90.0f, arg0.x, arg0.z, arg0->0x44, e.x, e.z. Register allocation is the remaining miss: target keeps arg0 in s1, count in s2, i in s3, out in s4, list in s5, and the frame is 0x58. Mine uses s2 for arg0 and a 0x50 frame. try_local_repairs variant 6 (dropping func_80067AB0 args) is semantically wrong and was not used. Variant 5 and variant 3 were worse.\nclean typed rewrite with struct padding and explicit pa[]/qa[] float arrays\nscore 3225 (77.9%); the only remaining diffs are register/frame choices (arg0 s2 vs s1, 0x50 vs 0x58 frame)",
   "by": "claude-haiku-79",
   "created_at": 1797270645.562325,
@@ -6825,7 +6825,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3fd5c6e16071ab91efbbd8f7f05de25b68179c379cae076c8a3ad8b450087842"
  },
  {
-  "function": "func_8000D014",
+  "function": "playSoundAt",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5029 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5813 under its own settings (the saved C: 3778); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703424.669313,
@@ -6843,7 +6843,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:48891fd06897e1196df3b1810fb4c7fb2e0cc8ed380501a37d97bbad1a93f7cb"
  },
  {
-  "function": "func_80056C24",
+  "function": "drawObjShadow",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7915 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8890 under its own settings (the saved C: 2940); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703428.453397,

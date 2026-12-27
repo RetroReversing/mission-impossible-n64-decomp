@@ -1,0 +1,70 @@
+typedef struct { u8 pad0[0xC]; u16 type; } Info;
+typedef struct { s32 id; Info *info; u8 pad8[0xA]; u8 kind; } Actor;
+typedef struct { char *name; u8 pad4[0x60]; Actor *target; u16 sound; u8 pad6A[0x12]; s16 count; u8 flags; } Item;
+void objSetFlags(Actor *, s32);
+s32 getPlayer(void);
+s32 findInteractor(s32, s32);
+s16 taskIdOf(char *);
+Actor *getActor(s32);
+s32 getInteractorList(char *);
+s32 func_80004244(Item *, u16);
+s32 playSoundAt(s32, Actor *, s32);
+Item *spawnShot(Actor *, s16);
+s16 scriptStackTop(s32, s32);
+
+s16 func_80058C5C(void *arg0, s32 arg1) {
+    Actor *p;
+    Item *q;
+    s32 snd;
+
+    p = getActor(findInteractor(getInteractorList(*(char **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
+    objSetFlags(p, 0x200);
+    if (p->kind == 0) {
+        switch (p->info->type) {
+        case 0x18:
+        case 0x19:
+            snd = 0x16;
+            break;
+        default:
+            snd = 0xD;
+            break;
+        case 0x41:
+        case 0x57:
+        case 0x65:
+        case 0x9D:
+            snd = 0x18;
+            break;
+        case 0x4E:
+        case 0x9E:
+            snd = 0x39;
+            break;
+        case 0x14:
+            snd = 4;
+            break;
+        }
+        playSoundAt(snd, p, 0);
+    }
+    q = spawnShot(p, scriptStackTop(arg1, 3));
+    if (q == NULL) {
+        return -1;
+    }
+    if (q == (Item *)getPlayer()) {
+        q->count = scriptStackTop(arg1, 4);
+        if (q->sound != 0xFFFF) {
+            func_80004244(q, q->sound);
+        }
+    } else {
+        q->target = p;
+        if (q->flags & 1) {
+            q->count = scriptStackTop(arg1, 4) * 5;
+        } else if (q->flags & 4) {
+            q->count = scriptStackTop(arg1, 4) / 2 + 1;
+        } else {
+            q->count = scriptStackTop(arg1, 4);
+        }
+        if (q->sound != 0xFFFF) {
+            func_80004244(q, q->sound);
+        }
+    }
+    return taskIdOf(q->name);
+}

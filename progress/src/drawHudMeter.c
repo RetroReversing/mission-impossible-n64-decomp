@@ -6,7 +6,7 @@ u8 func_8003D0F4(void);
 void *getPlayer(void);
 void setBlipPos(s16, s16, s16);
 u32 getFrameCount(void);
-void func_8000D014(s32, s32, s32);
+void playSoundAt(s32, s32, s32);
 void drawFillRect(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80063480(s16);
 void drawBlip(void *, s16, s32);
@@ -45,7 +45,7 @@ void drawHudMeter(void *arg0) {
             if (func_80027778()) {
                 icon = 0x3D;
                 if (getFrameCount() >= D_800A9278) {
-                    func_8000D014(5, 0, 2);
+                    playSoundAt(5, 0, 2);
                     if (osTvType != 0) {
                         D_800A9278 = getFrameCount() + 300;
                     } else {

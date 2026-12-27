@@ -10,7 +10,7 @@ u8 func_80041940(void);
 void func_8004194C(s8);
 s32 func_800431A0(void);
 void func_80004244(s32, u16);
-void func_8000D014(s32, s32, s32);
+void playSoundAt(s32, s32, s32);
 void func_80028528(void);
 s32 func_800285A0(void);
 s32 func_8006BEC4(void);
@@ -59,7 +59,7 @@ s32 func_80027080(void) {
         if (v == 0) {
             return 0;
         }
-        func_8000D014(v, getPlayer(), 0);
+        playSoundAt(v, getPlayer(), 0);
         return 0;
     }
     if (D_800862B0 & 2) {

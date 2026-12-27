@@ -1,6 +1,6 @@
 typedef struct { s8 keys[0xA]; s16 len; void (*fn)(s16, s16); s16 a; s16 b; } Cheat;
 s32 getButtonsPressed(void);
-void func_8000D014(s32, s32, s32);
+void playSoundAt(s32, s32, s32);
 extern s8 cheatInputBuf[];
 extern s16 menuResult;
 extern Cheat cheatCodes[];
@@ -51,7 +51,7 @@ void checkCheatInput(void) {
         } else if (menuResult >= 5) {
             menuResult = 0;
             if (cheatCodes[i].fn != 0) {
-                func_8000D014(0x6F, 0, 0);
+                playSoundAt(0x6F, 0, 0);
                 cheatCodes[i].fn(cheatCodes[i].a, cheatCodes[i].b);
             }
         }

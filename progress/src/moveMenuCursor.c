@@ -9,7 +9,7 @@ extern u8 lastMenuSel;
 void func_8000E100(void);
 void func_8000E1D4(void);
 u16 getButtonsPressed(void);
-u16 func_8000D014(u16, void *, u16);
+u16 playSoundAt(u16, void *, u16);
 
 static inline Info2 *findA(s16 id) {
     s16 i;
@@ -44,10 +44,10 @@ s32 moveMenuCursor(s16 *index, Info2 **outItem, u8 reset, u8 useTableA) {
         func_8000E1D4();
         buttons = getButtonsPressed();
         if (buttons & 0x200) {
-            func_8000D014(0x53, 0, 0);
+            playSoundAt(0x53, 0, 0);
             step = -1;
         } else if (buttons & 0x100) {
-            func_8000D014(0x53, 0, 0);
+            playSoundAt(0x53, 0, 0);
             step = 1;
         } else {
             step = 0;

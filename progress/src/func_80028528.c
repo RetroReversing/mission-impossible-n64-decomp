@@ -1,0 +1,22 @@
+void func_8002727C(s32);
+s32 getFrameCount(void);
+void playSoundAt(s32, s32, s32);
+extern s32 osTvType;
+extern s32 D_800A964C;
+extern s32 D_800A9660;
+extern s32 D_800A9688;
+
+void func_80028528(void) {
+    s32 temp_v0;
+
+    func_8002727C(0);
+    D_800A9660 = D_800A9688;
+    temp_v0 = getFrameCount();
+    if (osTvType != 0) {
+        temp_v0 += 0x258;
+    } else {
+        temp_v0 += 0x1F4;
+    }
+    D_800A964C = temp_v0;
+    playSoundAt(0x15, 0, 0);
+}

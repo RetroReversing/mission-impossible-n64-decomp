@@ -18,7 +18,7 @@ void func_8006C2F0(void);
 s32 func_8006E530(void);
 u16 getButtonsPressed(void);
 s8 func_800508B8(s32);
-void func_8004C3FC(void *, s16, s32, s16, s32);
+void drawEntryMenu(void *, s16, s32, s16, s32);
 
 static inline u8 ready(void) {
     if (menuButtonLatch != 0) {
@@ -104,6 +104,6 @@ static inline u8 ready(void) {
                 }
             }
         }
-        func_8004C3FC(entryMenuItems, selIndex, inSubmenu, subChoice, textId);
+        drawEntryMenu(entryMenuItems, selIndex, inSubmenu, subChoice, textId);
     }
 }

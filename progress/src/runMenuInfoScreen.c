@@ -39,7 +39,7 @@ void func_80051ED8(Cmd **, s32, s16 *, u16, u16, u16, s16);
 void func_8006C0D8(Cmd *);
 u16 func_8006E530(void);
 u16 getButtonsPressed(void);
-void func_8000D014(u16, void *, u16);
+void playSoundAt(u16, void *, u16);
 void func_8006C2F0(void);
 void func_800286B8(s32);
 void func_800526AC(Icon *);
@@ -122,7 +122,7 @@ s32 runMenuInfoScreen(s16 index) {
             func_8006C0D8(g);
             if (ready()) {
                 if (getButtonsPressed() & 0x1000) {
-                    func_8000D014(7, 0, 0);
+                    playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
                     func_8006C2F0();
                     func_800286B8(textTable);
@@ -132,7 +132,7 @@ s32 runMenuInfoScreen(s16 index) {
                     return 1;
                 }
                 if (getButtonsPressed() & 0x8000) {
-                    func_8000D014(7, 0, 0);
+                    playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
                     func_8006C2F0();
                     func_800286B8(textTable);
@@ -142,7 +142,7 @@ s32 runMenuInfoScreen(s16 index) {
                     return 0;
                 }
                 if (getButtonsPressed() & 0x4000) {
-                    func_8000D014(7, 0, 0);
+                    playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
                     func_8006C2F0();
                     func_800286B8(textTable);

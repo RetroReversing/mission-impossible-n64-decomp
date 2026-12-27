@@ -101,7 +101,7 @@
 <g><title>updateObjVisibility: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800033D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>collectVisibleActors: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80003618: {&#x27;matched&#x27;: 1}</title>
@@ -320,7 +320,7 @@
 <g><title>nudgeRoutePoints: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80009200: {&#x27;matched&#x27;: 1}</title>
+<g><title>smoothPathRoute: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>traceGridLine: {&#x27;matched&#x27;: 1}</title>
@@ -425,7 +425,7 @@
 <g><title>func_8000CDEC: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000D014: {&#x27;matched&#x27;: 1}</title>
+<g><title>playSoundAt: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000D254: {&#x27;matched&#x27;: 1}</title>
@@ -458,7 +458,7 @@
 <g><title>func_8000D784: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000D798: {&#x27;matched&#x27;: 1}</title>
+<g><title>startSfxVoices: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000D9D4: {&#x27;matched&#x27;: 1}</title>
@@ -734,7 +734,7 @@
 <g><title>snapCameraToRail: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012AE4: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetCameraView: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80012D2C: {&#x27;matched&#x27;: 1}</title>
@@ -1595,7 +1595,7 @@
 <g><title>func_8003BF74: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003BF9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateStageTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C1F0: {&#x27;matched&#x27;: 1}</title>
@@ -2153,7 +2153,7 @@
 <g><title>func_8004C1E0: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004C3FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawEntryMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawMenuScreen: {&#x27;matched&#x27;: 1}</title>
@@ -2618,7 +2618,7 @@
 <g><title>func_80056BC0: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056C24: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawObjShadow: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80056E70: {&#x27;matched&#x27;: 1}</title>
