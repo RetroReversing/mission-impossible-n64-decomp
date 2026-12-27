@@ -1,0 +1,109 @@
+typedef struct { s16 id; s16 x; s16 y; } Icon;
+typedef struct { u8 keys[10]; u16 title; s32 on; s32 pad; } Page;
+extern Icon keyPageIcons[];
+extern Page cheatCodes[];
+extern u8 menuButtonLatch;
+void func_8000E100(void);
+u16 getButtonsPressed(void);
+char *getString(s32);
+void func_80027870(char *);
+s32 func_80051ED8(s32 *, char *, s16 *, u16, u16, u16, s16);
+void func_80052618(Icon *);
+void func_800526AC(Icon *);
+void drawTitleText(s32 *, s32);
+void drawFillRect(s32 *, s16, s16, s16, s16, u8, u8, u8, u8);
+void setBlipPos(s16, s16, s16);
+void drawBlip(s32 *, s16, u8);
+s32 beginFrameDl(void);
+void func_8006C0D8(s32);
+void func_8006C2F0(void);
+void func_8006C3A4(s32 *);
+u16 textWidth(char *);
+u16 func_8006E530(void);
+char *func_80083560(char *, const char *);
+char *strcpy(char *, const char *);
+
+static inline u8 buttonReleased(void) {
+    if (menuButtonLatch != 0) {
+        if (!(func_8006E530() & 0xD000)) {
+            menuButtonLatch = 0;
+            return 1;
+        }
+        return 0;
+    }
+    return 1;
+}
+
+/* Shows a key-prompt page: a centered title line and a row of button icons for
+ * the page's key sequence, with the sequence's keys lit up as they are reached.
+ * Waits until A or B is pressed. */
+void runKeyPromptPage(s16 page) {
+    char titleLine[256];
+    s32 dl;
+    s16 scrollPos;
+    u16 i;
+    u16 pad;
+
+    if (cheatCodes[page].on == 0) {
+        return;
+    }
+    func_80052618(keyPageIcons);
+    scrollPos = 0;
+    strcpy(titleLine, getString(0x8BE));
+    pad = (0xDA - textWidth(getString(cheatCodes[page].title))) / 2;
+    pad /= 7;
+    while (pad != 0) {
+        func_80083560(titleLine, " ");
+        pad--;
+    }
+    func_80083560(titleLine, getString(cheatCodes[page].title));
+    func_80083560(titleLine, getString(0x941));
+    func_80027870(titleLine);
+    while (1) {
+        func_8000E100();
+        if (buttonReleased() && (getButtonsPressed() & 0x9000)) {
+            break;
+        }
+        i = 0;
+        dl = beginFrameDl();
+        func_8006C3A4(&dl);
+        drawBlip(&dl, keyPageIcons[0].id, 0xFF);
+        drawBlip(&dl, keyPageIcons[1].id, 0xFF);
+        drawBlip(&dl, keyPageIcons[2].id, 0xFF);
+        drawFillRect(&dl, 0x32, 0x64, 0x10C, 0xB6, 0, 0, 0, 0xAA);
+        for (; i < 5; i++) {
+            switch ((s8) (cheatCodes[page].keys[i] - 'B')) {
+            case 'D' - 'B':
+                setBlipPos(keyPageIcons[3].id, keyPageIcons[3].x + i * 30, keyPageIcons[3].y);
+                drawBlip(&dl, keyPageIcons[3].id, 0xFF);
+                break;
+            case 'G' - 'B':
+                setBlipPos(keyPageIcons[4].id, keyPageIcons[4].x + i * 30, keyPageIcons[4].y);
+                drawBlip(&dl, keyPageIcons[4].id, 0xFF);
+                break;
+            case 'H' - 'B':
+                setBlipPos(keyPageIcons[5].id, keyPageIcons[5].x + i * 30, keyPageIcons[5].y);
+                drawBlip(&dl, keyPageIcons[5].id, 0xFF);
+                break;
+            case 0:
+                setBlipPos(keyPageIcons[6].id, keyPageIcons[6].x + i * 30, keyPageIcons[6].y);
+                drawBlip(&dl, keyPageIcons[6].id, 0xFF);
+                break;
+            case 'R' - 'B':
+                setBlipPos(keyPageIcons[7].id, keyPageIcons[8].x + i * 30, keyPageIcons[7].y);
+                drawBlip(&dl, keyPageIcons[7].id, 0xFF);
+                break;
+            case 'L' - 'B':
+                setBlipPos(keyPageIcons[8].id, keyPageIcons[8].x + i * 30, keyPageIcons[8].y);
+                drawBlip(&dl, keyPageIcons[8].id, 0xFF);
+                break;
+            }
+        }
+        drawTitleText(&dl, 0x8B0);
+        func_80051ED8(&dl, titleLine, &scrollPos, 0x32, 0x64, 0xDA, 0x52);
+        func_8006C0D8(dl);
+    }
+    menuButtonLatch = 1;
+    func_8006C2F0();
+    func_800526AC(keyPageIcons);
+}

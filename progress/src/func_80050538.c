@@ -17,12 +17,12 @@ typedef struct {
 extern u8 D_8008AC48[];
 extern u8 D_8008ACC0[];
 void advanceAnimTracks(Disp *);
-void func_80053CDC(Disp *);
+void resolveDispBanks(Disp *);
 s32 getFrameCount(void);
 s32 func_80006D10(Disp *, s32);
 void func_80005FCC(Disp *, Vec *);
 u8 func_80003B2C(Body *);
-void func_800060E8(Disp *, s32, Vec *);
+void updateBoneTree(Disp *, s32, Vec *);
 void osWritebackDCache(void *, s32);
 u8 func_80053AFC(Disp *);
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (b); }
@@ -33,13 +33,13 @@ void func_80050538(Cmd **arg0, Disp *disp) {
     u8 *base;
 
     advanceAnimTracks(disp);
-    func_80053CDC(disp);
+    resolveDispBanks(disp);
     func_80006D10(disp, getFrameCount());
     func_80005FCC(disp, &v);
     v.x = v.z = disp->body->pos.x = disp->body->pos.z = 0.0f;
     disp->body->pos.y = v.y;
     if (func_80003B2C(disp->body)) {
-        func_800060E8(disp, 0, &v);
+        updateBoneTree(disp, 0, &v);
         base = disp->mtx[0];
         osWritebackDCache(!disp->idx ? base : disp->mtx[1], 0x580);
         PKT(0xED0A8164, 0x1C02E8);

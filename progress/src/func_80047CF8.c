@@ -24,7 +24,7 @@ void func_8000CDEC(void);
 void func_8000D37C(void);
 void func_8000E100(void);
 void func_8000E13C(void);
-u16 func_8000E2E0(void);
+u16 getButtonsPressed(void);
 void func_8000EAF0(s16);
 u16 func_8000EB20(void);
 void func_8000EDDC(void);
@@ -116,8 +116,8 @@ void func_8006C384(void);
 void func_8006C3A4(Cmd **);
 void func_8006C494(Cmd **);
 s32 func_8006C840(void);
-void func_8006C9A0(u8, u8, u8);
-void func_8006C9BC(u8);
+void setTextColor(u8, u8, u8);
+void setTextAlpha(u8);
 void drawText(Cmd **, s16, s16, char *, s32);
 void func_8006E35C(s32);
 void func_8006EB64(s8);
@@ -184,8 +184,8 @@ static inline void drawFps(Cmd **gfx, s32 frames) {
 
     fps = 60 / frames;
     func_8006E35C(D_800A950C);
-    func_8006C9A0(0xFF, 0xFF, 0xFF);
-    func_8006C9BC(0xFF);
+    setTextColor(0xFF, 0xFF, 0xFF);
+    setTextAlpha(0xFF);
     a = func_8006BD28();
     b = func_8006BDEC();
     func_800768C0(buf, D_80092010, a, b, fps, func_8006C840());
@@ -212,7 +212,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_800438F0();
     func_80041E28(D_80089929);
     func_80027420(1);
-    func_8006C9A0(0xFF, 0xFF, 0xFF);
+    setTextColor(0xFF, 0xFF, 0xFF);
     D_800A9654 = func_80068820(arg0->rom, arg0->size);
     func_800551E0(D_800A9654);
     if (arg2 & 2) {
@@ -332,7 +332,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         if (!func_8003D0F4() && func_80027394()) {
             func_8003EC10(func_8000EB20());
         }
-        if (func_80027EFC() && (func_8000E2E0() & 0x8000)) {
+        if (func_80027EFC() && (getButtonsPressed() & 0x8000)) {
             func_80027EE8();
         }
         func_80047B04(&gfx);
@@ -367,7 +367,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         if (!func_80048C68()) {
             continue;
         }
-        if ((D_800898F2 != 0 ? arg2 == 0 : 1) && (func_8000E2E0() & 0x1000)
+        if ((D_800898F2 != 0 ? arg2 == 0 : 1) && (getButtonsPressed() & 0x1000)
             && ((func_8000EB20() & 0x4000) == 0 | arg2 == 0)) {
             func_8006EC70(0);
             func_8006C2F0();

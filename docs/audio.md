@@ -93,7 +93,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8007BC50` | `alAuxBusPull` | libultra C library | Auxiliary bus pull: mixes the output of its sources into the bus buffer. | Exact bytes |
 | `0x8007BD60` | [alEnvmixerPull](../src/audio/alEnvmixerPull.c "[[alEnvmixerPull]]") | naudio | Envelope mixer pull: emits commands to apply a voice's volume ramp and pan and mix it into the output. | Its name |
 | `0x8007C2AC` | [alEnvmixerParam](../src/main/alEnvmixerParam.c "[[alEnvmixerParam]]") | naudio | Sets a parameter on an envelope mixer, such as volume, pan or its source. | Its name |
-| `0x8007C784` | [\_getRate](../src/main/_getRate.c "[[_getRate]]") | naudio | Envelope mixer helper: computes the per-sample rate to ramp volume between two levels over a time. | Its name |
+| `0x8007C784` | `_getRate` | naudio | Envelope mixer helper: computes the per-sample rate to ramp volume between two levels over a time. | Its name |
 | `0x8007CA04` | [\_getVol](../src/main/_getVol.c "[[_getVol]]") | naudio | Envelope mixer helper: computes the volume reached after ramping for a number of samples. | Its name |
 | `0x8007CAB0` | `alMainBusPull` | libultra C library | Main bus pull: mixes its sources into the main output buffer. | Exact bytes |
 | `0x8007CC20` | [alResamplePull](../src/main/alResamplePull.c "[[alResamplePull]]") | naudio | Resampler pull: emits commands to resample a voice to its pitch. | Its name |

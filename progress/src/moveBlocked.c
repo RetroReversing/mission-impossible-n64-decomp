@@ -7,7 +7,7 @@ typedef struct { u8 p0[0x1D]; u8 flags; } Info;
 typedef struct { s32 p0; Info *info; u8 p8[0xA]; u8 kind; } Obj;
 Obj **getActorList(void);
 s16 getActorCount(void);
-u8 func_80022230(Obj *, R *, f32 *, s32);
+u8 isWithinAimCone(Obj *, R *, f32 *, s32);
 V func_800224A8(Obj *, R *, s32);
 u8 findSweepHit(s32, R *, s32, s32);
 #define ABS(x) (((x) < 0.0f) ? -(x) : (x))
@@ -50,7 +50,7 @@ s32 moveBlocked(f32 *from, f32 *to, u8 checkActors) {
         actorPtr = getActorList();
         for (i = 0; i < getActorCount(); i++) {
             actor = *actorPtr;
-            if (actor->kind == 1 && (actor->info->flags & 2) && func_80022230(actor, &ray, &ray.ang, 0)) {
+            if (actor->kind == 1 && (actor->info->flags & 2) && isWithinAimCone(actor, &ray, &ray.ang, 0)) {
                 ray.p24 = func_800224A8(actor, &ray, 1);
                 if (ray.p24.x != -1.0f && ray.p24.x <= ray.ab.x && ray.p24.z <= ray.ab.z) {
                     return 1;

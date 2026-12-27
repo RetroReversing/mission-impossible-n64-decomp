@@ -1,63 +1,63 @@
 typedef struct { u16 id; s16 y; } Ent;
 extern Ent saveMenuItems[];
 void func_8000E1D4(void);
-u16 func_8000E2E0(void);
-u8 func_80027828(s32);
-void *func_8002882C(u16);
+u16 getButtonsPressed(void);
+u8 timerExpired(s32);
+void *getString(u16);
 void func_80063520(s32);
-void func_800638FC(s16, s16, s16);
-void func_8006C9A0(s32, s32, s32);
-void func_8006C9BC(s32);
-void func_800277B4(s16, s16);
+void setBlipPos(s16, s16, s16);
+void setTextColor(s32, s32, s32);
+void setTextAlpha(s32);
+void timerStart(s16, s16);
 void func_80063480(s32);
-void func_80063A10(s32 *, s32, s32);
+void drawBlip(s32 *, s32, s32);
 s32 beginFrameDl(void);
 void func_8006C0D8(s32);
 void func_8006C2F0(void);
 void func_8006C3A4(s32 *);
-u16 func_8006CA34(void *);
+u16 textWidth(void *);
 void drawText(s32 *, s16, s16, void *, s32);
 u16 func_8006E530(void);
 
-void runSaveMenu(s16 arg0, u8 arg1, s16 arg2) {
-    s32 gfx;
+/* Shows the save-slot list with a title line, waits for A/B or a timeout, then clears the menu. */ void runSaveMenu(s16 itemCount, u8 showBackground, s16 timeoutSec) {
+    s32 dl;
     s16 i;
-    s16 half;
+    s16 midIndex;
 
-    func_8006C9BC(0xFF);
-    func_8006C9A0(0xFF, 0xFF, 0xFF);
-    half = arg0 / 2;
-    for (i = 0; i < arg0; i++) {
-        saveMenuItems[i].y = (i - half) * 14 + 0x78;
+    setTextAlpha(0xFF);
+    setTextColor(0xFF, 0xFF, 0xFF);
+    midIndex = itemCount / 2;
+    for (i = 0; i < itemCount; i++) {
+        saveMenuItems[i].y = (i - midIndex) * 14 + 0x78;
     }
-    if (arg2 != 0) {
-        func_800277B4(0, arg2);
+    if (timeoutSec != 0) {
+        timerStart(0, timeoutSec);
     }
-    if (arg1) {
+    if (showBackground) {
         func_80063480(0xED);
-        func_800638FC(0xED, 0, 0);
+        setBlipPos(0xED, 0, 0);
     }
     for (;;) {
         func_8000E1D4();
-        gfx = beginFrameDl();
-        func_8006C3A4(&gfx);
-        if (arg1) {
-            func_80063A10(&gfx, 0xED, 0xFF);
+        dl = beginFrameDl();
+        func_8006C3A4(&dl);
+        if (showBackground) {
+            drawBlip(&dl, 0xED, 0xFF);
         }
-        for (i = 0; i < arg0; i++) {
-            drawText(&gfx, (0x140 - func_8006CA34(func_8002882C(saveMenuItems[i].id))) / 2, saveMenuItems[i].y, func_8002882C(saveMenuItems[i].id), 0);
+        for (i = 0; i < itemCount; i++) {
+            drawText(&dl, (0x140 - textWidth(getString(saveMenuItems[i].id))) / 2, saveMenuItems[i].y, getString(saveMenuItems[i].id), 0);
         }
-        drawText(&gfx, (0x140 - func_8006CA34(func_8002882C(0x29B))) / 2, 0xB4, func_8002882C(0x29B), 0);
-        if ((func_8000E2E0() & 0x1000) || (func_80027828(0) && arg2 != 0)) {
-            func_8006C0D8(gfx);
+        drawText(&dl, (0x140 - textWidth(getString(0x29B))) / 2, 0xB4, getString(0x29B), 0);
+        if ((getButtonsPressed() & 0x1000) || (timerExpired(0) && timeoutSec != 0)) {
+            func_8006C0D8(dl);
             break;
         }
-        func_8006C0D8(gfx);
+        func_8006C0D8(dl);
     }
     while (func_8006E530() & 0xD000) {
     }
     func_8006C2F0();
-    if (arg1) {
+    if (showBackground) {
         func_80063520(0xED);
     }
 }

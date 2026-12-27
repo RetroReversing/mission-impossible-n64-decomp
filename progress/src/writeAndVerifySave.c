@@ -19,7 +19,7 @@ extern s32 writeSaveSlot(s32 arg0);
 extern void clearSaveSlot(s16);
 extern void runSaveMenu(s32, s32, s32);
 
-static inline void wait_ms(s32 ms) {
+static inline void waitMs(s32 ms) {
     u64 start = func_80083BD0(osGetTime() * 1000000ULL, osClockRate);
 
     ms *= 1000;
@@ -34,34 +34,36 @@ static inline u8 valid(Save *s) {
     return 0;
 }
 
-s32 writeAndVerifySave(s32 arg0, Save *arg1) {
-    Save buf;
+/* Writes a save to EEPROM slot `slot`, reads it back and compares it. If the read fails or
+   the copy does not match, shows the save-error menu and clears the slot. */
+s32 writeAndVerifySave(s32 slot, Save *save) {
+    Save readBack;
     s16 n;
-    s32 ret;
+    s32 result;
 
     n = 0;
-    arg1->ver = 0xAA;
-    arg1->crc = saveCrc(arg1, 0x20);
+    save->ver = 0xAA;
+    save->crc = saveCrc(save, 0x20);
     func_8006E6C8();
-    eepromWriteBlocks(getEepromMq(), arg0 * 4, arg1, 0x20);
+    eepromWriteBlocks(getEepromMq(), slot * 4, save, 0x20);
     func_8006E6FC();
-    wait_ms(15);
+    waitMs(15);
     func_8006E6C8();
-    ret = eepromReadBlocks(getEepromMq(), arg0 * 4, &buf, 0x20);
+    result = eepromReadBlocks(getEepromMq(), slot * 4, &readBack, 0x20);
     func_8006E6FC();
-    handleEepromResult(ret);
-    if (ret == 0) {
-        if (!valid(&buf) || memCompare(&buf, arg1, 0x20)) {
+    handleEepromResult(result);
+    if (result == 0) {
+        if (!valid(&readBack) || memCompare(&readBack, save, 0x20)) {
             saveMenuItems[n++].id = 0x3E0;
             saveMenuItems[n++].id = 0x3FE;
             saveMenuItems[n++].id = 0x418;
             saveMenuItems[n++].id = 0x3A4;
             saveMenuItems[n++].id = 0x3C0;
             runSaveMenu(n, 0, 0);
-            clearSaveSlot(arg0);
+            clearSaveSlot(slot);
         }
     } else {
-        clearSaveSlot(arg0);
+        clearSaveSlot(slot);
     }
-    return ret;
+    return result;
 }

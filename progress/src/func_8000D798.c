@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 getBankInfo(void *, u32); /* matched callee */
 s32 func_8006F924(s32); /* matched callee */
 s32 MusBankStartSong(void *, s32); /* matched callee */
-M2C_UNK func_8000CA04(s32, u8 *, u8 *);             /* extern */
+M2C_UNK getSoundVolumeAndPan(s32, u8 *, u8 *);             /* extern */
 s32 func_80068BB4(void *, s32, s32);                /* extern */
 M2C_UNK func_8006F8A4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8006FA68(s32, u8);                     /* extern */
@@ -69,7 +69,7 @@ void func_8000D798(u16 arg0, s32 arg1, u16 arg2) {
     }
     D_800938F4 = arg1;
     if (arg1 != 0) {
-        func_8000CA04(arg1, &sp10, &sp11);
+        getSoundVolumeAndPan(arg1, &sp10, &sp11);
     } else {
         sp11 = 0x80;
         sp10 = D_80086235;

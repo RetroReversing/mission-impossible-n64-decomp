@@ -30,7 +30,7 @@ f32 getObjX(void *);
 f32 getObjZ(void *);
 void turnToAngle(void *, s16, s16);
 s32 nudgePathTarget(Path *);
-s32 func_80008598(u16, f32, s32);
+s32 getPathNeighbor(u16, f32, s32);
 s32 func_80008834(u16, f32, s32);
 s32 findPathRoute(Path *);
 s32 func_80008BE0(V3f *, u16);
@@ -120,7 +120,7 @@ void func_8000A238(Ent *e) {
     if (blockedMask & 0x20) {
         dir = -1;
     } else {
-        dir = func_80008598(cell, e->angle, 2);
+        dir = getPathNeighbor(cell, e->angle, 2);
     }
     if (!(u8)func_8003DE34()) {
         d = distSqXZ((void *)(getPlayer() + 0x18), &a);
@@ -132,7 +132,7 @@ void func_8000A238(Ent *e) {
         || !(d < aiSightRange)) && dir == -1)) {
         if (p->f24 != -1) {
             if (!(blockedMask & 0x20)) {
-                if (func_80008598(cell, e->angle, 8) != -1) {
+                if (getPathNeighbor(cell, e->angle, 8) != -1) {
                     return;
                 }
             }
@@ -141,7 +141,7 @@ void func_8000A238(Ent *e) {
             }
             p->f24 = -1;
         }
-        v = func_80008598(cell, e->angle, 4);
+        v = getPathNeighbor(cell, e->angle, 4);
         if (v != -1 && v != p->route[p->cur] && v != p->route[p->n - 1]) {
             if (!(pathCellFlagGrid[v] & 0x1E)) {
                 insert(p, v);

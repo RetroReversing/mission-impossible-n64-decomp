@@ -40,7 +40,7 @@ typedef struct { u32 w0; u32 w1; } Acmd;
 
 extern s32 osVirtualToPhysical(void *);
 extern void func_800778B0(void *, void *, s32);
-extern s16 _getRate(f64, f64, s32, u16 *);
+extern s16 computeRampRate(f64, f64, s32, u16 *);
 extern s16 D_8008F290[];
 extern u8 D_80093320[];
 extern u8 D_80093324[];
@@ -75,9 +75,9 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
     if (envMix->first) {
         envMix->first = 0;
         envMix->ltgt = (envMix->volume * D_8008F290[envMix->pan]) >> 15;
-        envMix->lratm = _getRate((f64)envMix->cvolL, (f64)envMix->ltgt, envMix->segEnd, &envMix->lratl);
+        envMix->lratm = computeRampRate((f64)envMix->cvolL, (f64)envMix->ltgt, envMix->segEnd, &envMix->lratl);
         envMix->rtgt = (envMix->volume * D_8008F290[128 - envMix->pan - 1]) >> 15;
-        envMix->rratm = _getRate((f64)envMix->cvolR, (f64)envMix->rtgt, envMix->segEnd, &envMix->rratl);
+        envMix->rratm = computeRampRate((f64)envMix->cvolR, (f64)envMix->rtgt, envMix->segEnd, &envMix->rratl);
         {
             Acmd *c = cmd++;
             c->w0 = 0x09060000 | (u16)envMix->cvolL;

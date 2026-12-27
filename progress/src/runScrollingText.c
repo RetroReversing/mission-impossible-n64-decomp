@@ -1,0 +1,71 @@
+typedef struct { s32 unk0; u8 unk4; u8 unk5; } Font_;
+u8 *func_800287E0(void);
+void func_80028804(u8 *);
+Font_ *func_80035DCC(void);
+void setTextColor(u8, u8, u8);
+void setTextAlpha(u8);
+void func_8006CA10(s16, s16, s16, s16);
+u8 **func_800286D4(u8 *, u16 *);
+void func_8003B590(s16, s16, s16);
+void taskPoolFree(u8 **);
+void func_8006BF10(s32);
+s32 beginFrameDl(void);
+void func_8006C0D8(s32);
+void func_8006C2F0(void);
+void func_8006C31C(void);
+void func_8006C3A4(s32 *);
+u16 textWidth(u8 *);
+void func_8006CFA8(s32 *, s32, s32, u8 *);
+void drawText(s32 *, s16, s16, u8 *, s32);
+void func_8006E35C(Font_ *);
+u32 strlen(u8 *);
+extern s8 menuButtonLatch;
+extern u8 D_80092138[];
+
+/* Shows the text block from func_800287E0 as a scrolling list: it rises from the bottom of
+ * the screen one pixel per frame until the last line leaves the top. Lines ending in ':'
+ * are drawn in grey. */
+void runScrollingText(void) {
+    u16 lineCount;
+    s32 dlPtr;
+    u8 *textBuf;
+    u8 **lines;
+    u16 lineHeight;
+    s16 scrollY;
+    u16 i;
+
+    textBuf = func_800287E0();
+    lines = func_800286D4(textBuf, &lineCount);
+    lineHeight = func_80035DCC()->unk4 + func_80035DCC()->unk5 + 1;
+    scrollY = lineHeight * 2 + 0xCD;
+    func_8006E35C(func_80035DCC());
+    setTextAlpha(0xFF);
+    func_8006CA10(0x14, 0x23, 0x118, 0xAA);
+    func_8006BF10(1);
+    do {
+        dlPtr = beginFrameDl();
+        func_8006C3A4(&dlPtr);
+        func_8006CFA8(&dlPtr, 0, 0, D_80092138);
+        for (i = 0; i < lineCount; i++) {
+            u8 *s = lines[i];
+            u16 halfWidth = textWidth(s) / 2;
+            s32 lineY = scrollY + i * lineHeight;
+            if (lineY >= lineHeight && lineY <= 0xF0 - lineHeight) {
+                if (*s != 0 && s[strlen(s) - 1] == ':') {
+                    setTextColor(0x80, 0x80, 0x80);
+                } else {
+                    setTextColor(0xFF, 0xFF, 0xFF);
+                }
+                drawText(&dlPtr, 0xA0 - halfWidth, scrollY + i * lineHeight, s, 0);
+            }
+        }
+        func_8006C0D8(dlPtr);
+        func_8006C2F0();
+        func_8006C31C();
+        scrollY--;
+    } while (scrollY >= 0x23 - (lineCount + 1) * lineHeight);
+    taskPoolFree(lines);
+    func_80028804(textBuf);
+    func_8003B590(0x113, 0x1E, 0x46);
+    menuButtonLatch = 1;
+}

@@ -31,14 +31,14 @@ void func_8006C84C(s32, s32); /* matched callee */
 void func_8006C860(s32); /* matched callee */
 void osViSetSpecialFeatures(u32); /* matched callee */
 M2C_UNK audioSystemInit();                            /* extern */
-M2C_UNK func_8004E47C();                            /* extern */
+M2C_UNK runPromptScreen();                            /* extern */
 M2C_UNK func_80054680();                            /* extern */
 M2C_UNK func_80056BC0();                            /* extern */
 M2C_UNK func_8006BE58(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8006BF4C(s32, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_8006C58C();                            /* extern */
 M2C_UNK func_8006E85C(M2C_UNK);                     /* extern */
-M2C_UNK func_8006ED4C();                            /* extern */
+M2C_UNK initControllerPaks();                            /* extern */
 extern s32 osTvType;
 extern M2C_UNK D_80083F30;
 extern M2C_UNK D_80089930;
@@ -53,7 +53,7 @@ void func_80048988(void) {
     func_8006BF4C((-(osTvType == 2) & 0x1E) | 2, 1, &D_80089930, 0x1194);
     func_8006C58C();
     func_8006E85C(1);
-    func_8006ED4C();
+    initControllerPaks();
     audioSystemInit();
     func_8006C860((s32) &func_80048AB4);
     func_80046BF8();
@@ -69,6 +69,6 @@ void func_80048988(void) {
     func_800632B8();
     osViSetSpecialFeatures(0x55U);
 loop_1:
-    func_8004E47C();
+    runPromptScreen();
     goto loop_1;
 }

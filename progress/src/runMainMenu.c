@@ -1,5 +1,5 @@
 typedef struct { s32 (*fn)(s8); u16 f; u16 pad; } Ent8;
-u16 func_8000E2E0(void);
+u16 getButtonsPressed(void);
 u32 getFrameCount(void);
 u16 func_8000D014(u16, void *, u16);
 s32 func_800462B8(void);
@@ -69,12 +69,12 @@ u8 runMainMenu(void) {
             itemFn(stickDir);
             nextRepeatFrame = getFrameCount() + 0x14;
         } else if (nextRepeatFrame < getFrameCount()) {
-            if ((func_8000E2E0() & 0x400) && prevDir == 0) {
+            if ((getButtonsPressed() & 0x400) && prevDir == 0) {
                 repeatLatch = 1;
                 if (++selected >= itemCount) {
                     selected = 0;
                 }
-            } else if ((func_8000E2E0() & 0x800) && prevDir == 0) {
+            } else if ((getButtonsPressed() & 0x800) && prevDir == 0) {
                 if (--selected < 0) {
                     selected = itemCount - 1;
                 }
@@ -85,22 +85,22 @@ u8 runMainMenu(void) {
         }
         prevDir = stickDir;
         if (released()) {
-            if (func_8000E2E0() & 0x1000) {
+            if (getButtonsPressed() & 0x1000) {
                 result = 1;
                 break;
             }
-            if ((func_8000E2E0() & 0x8000) && selected == 4) {
+            if ((getButtonsPressed() & 0x8000) && selected == 4) {
                 menuButtonLatch = 1;
                 result = runSettingsMenu();
                 if (result) {
                     break;
                 }
             }
-            if ((func_8000E2E0() & 0x8000) && selected != 4) {
+            if ((getButtonsPressed() & 0x8000) && selected != 4) {
                 result = 0;
                 break;
             }
-            if (func_8000E2E0() & 0x4000) {
+            if (getButtonsPressed() & 0x4000) {
                 result = 0;
                 break;
             }

@@ -58,11 +58,11 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8002BACC` | `func_8002BACC` |  | Calls guMtxF2L, guScaleF | Matched C |
 | `0x8002BE60` | [func\_8002BE60](../src/main/func_8002BE60.c "[[func_8002BE60]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |
 | `0x8002E4F8` | [func\_8002E4F8](../src/main/func_8002E4F8.c "[[func_8002E4F8]]") |  | Calls guNormalize | Matched C |
-| `0x800306A4` | [func\_800306A4](../src/main/func_800306A4.c "[[func_800306A4]]") |  | Calls guLookAtF, guMtxCatF, guMtxIdentF | Matched C |
+| `0x800306A4` | `func_800306A4` |  | Calls guLookAtF, guMtxCatF, guMtxIdentF | Matched C |
 | `0x80030978` | [func\_80030978](../src/main/func_80030978.c "[[func_80030978]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF | Matched C |
 | `0x80031B48` | [func\_80031B48](../src/main/func_80031B48.c "[[func_80031B48]]") |  | Calls guMtxF2L | Matched C |
 | `0x800360B8` | [func\_800360B8](../src/main/func_800360B8.c "[[func_800360B8]]") |  | Calls guNormalize | Not matched yet |
-| `0x800474A4` | [func\_800474A4](../src/main/func_800474A4.c "[[func_800474A4]]") |  | Calls guMtxF2L | Matched C |
+| `0x800474A4` | `func_800474A4` |  | Calls guMtxF2L | Matched C |
 | `0x80048988` | [func\_80048988](../src/main/func_80048988.c "[[func_80048988]]") |  | Calls osViSetSpecialFeatures | Matched C |
 | `0x80048AB4` | [func\_80048AB4](../src/main/func_80048AB4.c "[[func_80048AB4]]") |  | Calls osViBlack | Matched C |
 | `0x8005010C` | `func_8005010C` |  | Calls guLookAtF, guMtxF2L, guPerspective | Matched C |

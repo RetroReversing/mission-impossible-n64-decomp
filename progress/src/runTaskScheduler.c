@@ -1,0 +1,65 @@
+s32 listGet(void *, s32);
+s8 func_800625DC(void *, s32);
+void func_800625F8(void *, u16);
+int func_80062604(char *);
+int func_8006260C(char *);
+int taskIdOf(char *);
+u16 func_80062854(void *);
+unsigned int func_80062880(unsigned int);
+unsigned int func_80062888(unsigned int);
+unsigned int func_80062898(unsigned int);
+void func_80062A40(void *);
+void func_80057138(char *);
+s32 func_80061314(s32, u32);
+void taskSetFlag(s32, s32, s32);
+void func_80062864(s32);
+int sprintf(char *, const char *, ...);
+
+/* One scheduler pass over the task list: runs tasks that are ready, waits out locked tasks (forcing an unlock after too long), then gives each unlocked task its time budget. */ void runTaskScheduler(void *sched) {
+    s32 i;
+    s32 spinCount;
+    s32 task;
+    u32 cost;
+    char msg[0xC8];
+    void *taskList;
+
+    taskList = (u8 *)sched + 0x24;
+    for (i = 0; i < *(s32 *)((u8 *)sched + 4); i++) {
+        task = listGet(taskList, i);
+        if (task != 0 && (func_800625DC((void *)task, 1) << 0x18) == 0 && func_8006260C((char *)task) != 0) {
+            func_800625F8((void *)task, func_80062604((char *)task) & 0xFFFF);
+            func_80062864(task);
+            func_80062A40((void *)func_80062898(task));
+            taskSetFlag(task, 2, 0);
+        }
+    }
+    for (i = 0; i < *(s32 *)((u8 *)sched + 4); i++) {
+        task = listGet(taskList, i);
+        if (task != 0 && (func_800625DC((void *)task, 1) << 0x18) == 0 && (func_800625DC((void *)task, 2) << 0x18) == 0) {
+            u32 cost_a1;
+            cost_a1 = func_80062880(task);
+            taskSetFlag(task, 8, 1);
+            spinCount = 0;
+            while ((func_800625DC((void *)task, 2) << 0x18) == 0 &&
+                   (((func_800625DC((void *)task, 8) << 0x18) != 0 && spinCount < 0x32) || (func_800625DC((void *)task, 4) << 0x18) != 0)) {
+                func_80061314(task, cost_a1);
+                if (spinCount > 0x1E8480) {
+                    sprintf(msg, "SOOL Engine: Dynamic Warning : After a while, the task #%d is still locked. The scheduler decided to force unlocking.", taskIdOf((char *)task));
+                    func_80057138(msg);
+                    taskSetFlag(task, 4, 0);
+                }
+                spinCount++;
+            }
+        }
+    }
+    for (i = 0; i < *(s32 *)((u8 *)sched + 4); i++) {
+        task = listGet(taskList, i);
+        if (task != 0 && (func_800625DC((void *)task, 1) << 0x18) == 0) {
+            if (func_80062854((void *)task) != 0xFFFF) {
+                cost = func_80062888(task);
+                while (func_80061314(task, cost) != 0) {
+                }
+            }
+        }
+    }
+}

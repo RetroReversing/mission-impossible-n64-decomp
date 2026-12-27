@@ -1,7 +1,7 @@
 typedef struct { s16 id; s16 y; } Item;
 void clearSaveSlot(s16);
 void runSaveMenu(s32, s32, s32);
-void func_800277B4(s32, s32);
+void timerStart(s32, s32);
 extern s16 D_80095FE6;
 extern Item saveMenuItems[];
 

@@ -17,19 +17,19 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8000E100(void); /* matched callee */
-u16 func_8000E2E0(void); /* matched callee */
-s32 func_80027828(s32); /* matched callee */
+u16 getButtonsPressed(void); /* matched callee */
+s32 timerExpired(s32); /* matched callee */
 void startFadeIn(s32); /* matched callee */
 void startFadeOut(s32); /* matched callee */
 s32 isFadeActive(void); /* matched callee */
 void setMenuButtonLatch(s8); /* matched callee */
 s32 func_80048C68(void); /* matched callee */
 void func_80063520(s16); /* matched callee */
-void func_800638FC(s16, s16, s16); /* matched callee */
-M2C_UNK func_800277B4(M2C_UNK, s16);                /* extern */
+void setBlipPos(s16, s16, s16); /* matched callee */
+M2C_UNK timerStart(M2C_UNK, s16);                /* extern */
 M2C_UNK updateFade(s32 *);                       /* extern */
 M2C_UNK func_80063480(s16);                         /* extern */
-M2C_UNK func_80063A10(s32 *, s16, M2C_UNK);         /* extern */
+M2C_UNK drawBlip(s32 *, s16, M2C_UNK);         /* extern */
 s32 beginFrameDl();                                /* extern */
 M2C_UNK func_8006C0D8(s32);                         /* extern */
 M2C_UNK func_8006C2F0();                            /* extern */
@@ -39,20 +39,20 @@ void func_8003B590(s16 arg0, s16 arg1, s16 arg2) {
     s32 sp10;
 
     func_80063480(arg0);
-    func_800638FC(arg0, 0, 0);
-    func_800277B4(0, arg1);
+    setBlipPos(arg0, 0, 0);
+    timerStart(0, arg1);
     startFadeIn(0xF);
     setMenuButtonLatch(1);
-    func_800277B4(2, arg2);
+    timerStart(2, arg2);
     for (;;) {
         func_8000E100();
         sp10 = beginFrameDl();
         func_8006C3A4(&sp10);
-        func_80063A10(&sp10, arg0, 0xFF);
+        drawBlip(&sp10, arg0, 0xFF);
         updateFade(&sp10);
         func_8006C0D8(sp10);
-        if (!(func_80027828(2) & 0xFF)) {
-            if (!(func_80048C68() & 0xFF) || !(func_80027828(0) & 0xFF) || !(func_8000E2E0() & 0x1000)) {
+        if (!(timerExpired(2) & 0xFF)) {
+            if (!(func_80048C68() & 0xFF) || !(timerExpired(0) & 0xFF) || !(getButtonsPressed() & 0x1000)) {
                 continue;
             }
         }
@@ -62,7 +62,7 @@ void func_8003B590(s16 arg0, s16 arg1, s16 arg2) {
     while (isFadeActive() & 0xFF) {
         sp10 = beginFrameDl();
         func_8006C3A4(&sp10);
-        func_80063A10(&sp10, arg0, 0xFF);
+        drawBlip(&sp10, arg0, 0xFF);
         updateFade(&sp10);
         func_8006C0D8(sp10);
     }

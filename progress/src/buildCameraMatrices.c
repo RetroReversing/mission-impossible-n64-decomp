@@ -32,6 +32,9 @@ extern FMtx tiltMtx;
 extern FMtx camViewMtx;
 extern s16 D_800B994C;
 
+/* Builds the camera view: a look-at matrix from the camera direction, a pitch (tilt) matrix,
+   and their product loaded into the display list. Then ticks the timers on the active
+   effect entries, dropping any that have run out. */
 void buildCameraMatrices(Packet **arg0) {
     Packet *gfx = *arg0;
     FV3 dir;

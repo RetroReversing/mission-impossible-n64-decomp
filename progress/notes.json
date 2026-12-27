@@ -108,7 +108,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d16ab1be8d6669c5317d824f09e1c293c1df46363c46294b7611b3a5db10e574"
  },
  {
-  "function": "func_80046700",
+  "function": "rectListCount",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875383.49122,
@@ -1299,7 +1299,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ddc6f237bcf64d0a8fee399b8f2e130c47f8729f7881e99ccf7a5a6f547d3726"
  },
  {
-  "function": "_getRate",
+  "function": "computeRampRate",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 640-byte function fingerprint 4be132750f63d0214d5dfcf436e2d8ea2f851afe; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795875431.4389482,
@@ -1848,7 +1848,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dfc1c164a9a6c6c4f40584abaeb9fb64593a34c830f59a379cd050d1277f8408"
  },
  {
-  "function": "func_80053CDC",
+  "function": "resolveDispBanks",
   "text": "Profile probe: this saved C scores 210 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797184788.206791,
@@ -1866,7 +1866,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f9889d1dd493d3081e8a143cb4021eed5039c98bcac8534c3032507eaabfa5bf"
  },
  {
-  "function": "func_800467E0",
+  "function": "pointInRect",
   "text": "Target: s16 args arg0,arg1 and s16* arg2 (fields [1],[3],[4],[6] = offsets 2,6,8,0xC). Logic is 'arg0>=p[1] && p[4]>=arg0 && arg1>=p[3] ? p[6]>=arg1 : 0'. Best 270 (&& form, saved_best). Remaining diff: target sign-extends arg1 into $a0 after first check and reuses it; compiler picks a3/v1 temps and adds move $a3,$zero. Tried: early-return chain (750), t=arg1 nesting (275), single && with t (1640), all worse.\n&& single-if version with s16 params and arg2[1]/[4]/[3]/[6] indexing (score 270, best)\nregister allocation and a stray move $a3,$zero; target keeps result in v0 with no temp",
   "by": "claude-haiku-79",
   "created_at": 1797185559.008776,
@@ -1974,7 +1974,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:46c787c0a8d79cf9e3c7f3d5428a5a70ab5ce62fd5f7cbb55ae289b513f514f4"
  },
  {
-  "function": "func_8006CA34",
+  "function": "textWidth",
   "text": "Best 55 (revision 1e778e766645130cd847). Struct: {u8 lo; u8 hi; u8 pad[6]; u8 *entries;} at D_800A2774; bonus is u16 D_8008E708. Remaining diff is register-only: target keeps table ptr in $v1 and string ptr in $a0 (p = str+1 computed before the if, in the beqz delay slot); mine puts table ptr in $a1 and the lut copy in $a3. Tried: moving str++ into the if (60, worse); reloading D_800A2774 into lut (55, no change).\nstatement/declaration reordering of tbl/lut/p (all judged 55-60)\n55 unchanged, 11 register rows",
   "by": "claude-haiku-79",
   "created_at": 1797187803.4761379,
@@ -2163,7 +2163,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ecafd69c01a7da9f75cba81b8cf74ff9e3486c171a07ec58f9a3eb978fda642e"
  },
  {
-  "function": "func_80052728",
+  "function": "drawTitleText",
   "text": "Best candidate revision d79c46198191d11c520d (score 60). Constants are right: func_8006C9BC(0xC8) and func_8006C9A0(0x37,0x58,0xF9) with s32 prototypes (s8 prototypes gave -0x38/-7, score 360). Only remaining diff: the andi $v0,$v0,0xffff (the &0xFFFF on func_8006CA34's return) is scheduled right after the jal, while target places it after the a0=s1 and a1=0x109 loads. Tried, still 60: u16/s16/s32 return prototype for func_8006CA34, separate temporary for the masked value, (u16) cast inside the expression. Next step: try a different grouping of the 0x109 - x expression, or reorder the func_8006DB84 argument expressions.",
   "by": "claude-haiku-78",
   "created_at": 1797190769.163668,
@@ -2379,7 +2379,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7101c3d5e288cb12512bf8b7996c77f9093ca6a23611968209b46bee3cb87bda"
  },
  {
-  "function": "func_80053CDC",
+  "function": "resolveDispBanks",
   "text": "Best 240 (95.5%), revision eec34e727469d6345494. Remaining diff is in the first block: target keeps 0xFFFF in $v0 for the first compare and uses $s1 later; candidate hoists the constant into $s1 and places lhu before jal instead of in the delay slot. Tried: u16 temps (270), (u16) cast on the call (240), retyped 0xFFFF compare (240). Next step: try a shared u16 temp across all three blocks, or a separate expression for the first compare so the allocator reloads 0xFFFF into $v0.",
   "by": "claude-haiku-78",
   "created_at": 1797192887.882806,
@@ -2685,7 +2685,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5f9b875f2c2726f9766cb3f60dec7f515cb5ac3e82d2f8a2227bf9858d2d2705"
  },
  {
-  "function": "func_800277B4",
+  "function": "timerStart",
   "text": "Best 60 (97.9%) at revision 3d712c9e239331718293: params s16 arg0, s16 arg1; `s32 *temp_s1 = &D_80093A98[arg0]` (extern s32 D_80093A98[]) hoisted before the call; temp_s0 = arg1 after it; `if (D_80000300 != 0)` branch with *6 / *5; `*temp_s1 = var_v0 + temp_a0`. Only remaining diff: target computes `sll a0,16` then lui/addiu of D_80093A98 then `sra a0,14`; candidate emits sra immediately after sll. Tried: `D_80093A98 + arg0` (same 60), reordering temp_s0 before temp_s1 (595), unsigned/u8 array (1205+). Next step: try a separate statement that forces the lui/addiu between the shift and the sra, e.g. take the index as a local `s32 idx = (s16)arg0 * 4` after the base address is taken, or compile_patch on 3d712c9e with a swap of the first two statements' order.",
   "by": "claude-haiku-78",
   "created_at": 1797195519.290286,
@@ -3366,7 +3366,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c015074cacdfa13d13865ad60b4929f8f0d9b595e7f1f8ec52cd024b602b3cfe"
  },
  {
-  "function": "func_80056300",
+  "function": "drawFillRect",
   "text": "Best 6965 (39.9%) from the hand rewrite at revision 745a0abf040344bb78d0. It is a Gfx display-list builder: dl=*arg0, then a fixed sequence of 8-byte entries, with 0xFF-conditional extra entries. Stores match the target's entry order and words. Remaining diff is structural: target keeps arg0 in $t6 (move x4) and loads *arg0 before the clamps; gcc places the clamps and constant loads first. The 0xFF color branch lands at beq 0x88 in the target vs 0x80 here. Tried without change: s16 cast in clamp, ternary vs if/else for color, moving dl= before clamps.\nReordering dl=*arg0 before clamps; ternary vs if/else on the 0x504340/0x504240 color; (s16) cast in clamp. All scored 6965.\nNo change in score; instruction diff unchanged.",
   "by": "claude-haiku-78",
   "created_at": 1797204485.389175,
@@ -3402,7 +3402,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ae1497266944d7fe924df2f2960aee88aa42842f4acadb5b10d785893d2e49d8"
  },
  {
-  "function": "func_8006A4BC",
+  "function": "inflateFixed",
   "text": "Best 1210 (90.1%) from a clean rewrite with three fill loops (0x90 downward writes of 8 to &D_8009E3BC, 9s from 0x90 to 0xFF on &D_8009E3C0, 7s and 8s on &D_8009E180), then func_80069274, then a 0x1E loop of 5s, then a tail calling func_80069954. Remaining diff: gcc emits the 0x1E loop as a pointer loop counting up from the func_80069274 return value (a1 = v0, beqz), and the first loop's constant load and address order differ. Changing the 0x1E loop to start at r gave no change. Next step: rewrite the first loop with a pointer walking down from &D_8009E3BC and a 0x90 count, and fix the register/order of the addiu $v1,8 load.",
   "by": "claude-haiku-78",
   "created_at": 1797204605.1933389,
@@ -4268,7 +4268,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5671c38b3537aa84ebc82e598b6392be86fc1a45eb65bc3d0b8b755584ec0c60"
  },
  {
-  "function": "func_8006FF6C",
+  "function": "updateAudioVoices",
   "text": "Not matched. Best legit candidate is revision f0b5f547dab2ad8196d0 (score 4908). It uses a struct `Voice` (stride 0x130, base s1) with v->fa2 for the 0xA2 store and v->f3c for the 0x66 offset. Remaining diffs: the target frame is 0x38 (ra at 0x2c, s0..s4 at 0x18..0x24, sdc1 f20 at 0x30), the candidate frame is 0x30. Target loads D_800A3158 before the frame is set up, which the candidate doesn't do. A try_local_repairs variant reached 4760 by adding a fake `__repair_literal` global-like local; that is not plausible original code and was not kept. The fake-local variant is not a valid match.\nstruct Voice base with v-> field access; fixed f66->f3c; try_local_repairs families (sum_shape, call_arity, constant_local, branch_orientation, signedness, declaration_order) \u2014 only constant_local hack improved, rejected\n5689 -> 4908 after f3c fix; local repairs none legit",
   "by": "claude-haiku-79",
   "created_at": 1797211658.41631,
@@ -4277,7 +4277,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f0ae8d8277ee9a5c8ce55b1833a3679ec727faaee7b9e694577603754f0f9e1d"
  },
  {
-  "function": "func_8004B334",
+  "function": "drawTwoChoiceMenu",
   "text": "Not matched. Best 8154 at revision e4015b7a4cf470bbe770 (m2c draft). Tried: capturing `s32 flag = arg0 & 0xFFFF` at entry (revision 4067e4fdf4d3755513a7): no score change, and the unused local was not kept. Remaining diff: target frame 0x30 with sw $s1 and move $s0,$a0 before the first call; candidate frame 0x28 with beqz after the call. The D_8008A064 accesses in the target go through a s0 pointer (lhu $a0,($s0) x4, addiu $s0,$s0,%lo(D_8008A064)), so it is likely a u16* local pointing at D_8008A064 rather than direct globals. Next step: declare `u16 *p = &D_8008A064;` and use *p for the three func_8002882C/func_8006CA34 reads, then check the frame size.",
   "by": "claude-haiku-79",
   "created_at": 1797211707.142845,
@@ -4286,7 +4286,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fdbacc437c2a893c4ee53c99dcfb5423a86de69bdfae8bb94a55282f0c5f020d"
  },
  {
-  "function": "func_80045434",
+  "function": "drawEntryBoxGroup",
   "text": "Not matched. Best 7062 at revision 193064e9136a6d9e3684 (m2c draft rewritten with plain casts, no M2C macros). The target frame is 0x58 with s0-s4 and ra saved; the candidate frame is 0x50 with s0-s5. So the target holds one extra live value across the loop (it keeps `*arg0` in s4 and saves s0..s4). Next step: add one more local (e.g. a second s16 or u16 temp used across func_800449A8) so the frame grows by 8, then check that `move $s4,$a0` lines up with `lw $a0,($s4)`.",
   "by": "claude-haiku-79",
   "created_at": 1797211735.333262,
@@ -4295,7 +4295,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:576be5416b8da3b34bdddeaea19caa40ee177ddea110e8fee173fcd9975507cf"
  },
  {
-  "function": "func_8005200C",
+  "function": "runScrollingText",
   "text": "Best 1677 (89.2%), revision 1c344e66dab16996c5d8. Structure matches: func_800287E0 result stored to sp24 and passed to func_800286D4(sp24,&sp18) and func_80028804(sp24); two func_80035DCC calls (first to temp_s0, second's [5] byte added to temp_s0[4]); outer do-while with inner loop; strlen check on temp_s1; func_8006DB84 call. Remaining: frame is 0x68 in ours vs 0x60 in target (one extra 8-byte slot; not fixed by u8/s32 temp_v0 or by temp_v1 type). Target loads [4] before [5] (lbu v1,4(s0) first); ours loads [5] first. Arg a0-a2 for func_8006C9A0 are u8 in target (0xff/0x80 immediates); ours use s8 in the prototype. Tried without gain: var_s5 as s32 (1937), temp_v1 s32 (1937), temp_v0 s32 (1702). Next step: reproduce the target's load order by splitting temp_s7 into two statements after the second call, and look for the spill that adds the 8 bytes (try removing sp34 local or making sp18 part of a struct).",
   "by": "claude-haiku-78",
   "created_at": 1797211749.881802,
@@ -4312,7 +4312,7 @@
   "score_after": 2410
  },
  {
-  "function": "func_80054C8C",
+  "function": "loadCachedBank",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released to end the session. The m2c draft (revision b613c24d09834ad78c79) does not compile: func.c:48/53 assign an integer to a pointer, and lines 63/79/101 use unary * on a non-pointer (the `*(s32 *)func_800689E0(...)` casts). Fix these first by typing func_800689E0 and func_80068CF0 as returning pointers, and make the osWritebackDCache argument an s32 cast. The `M2C_FIELD(D_8009C760, s32 *, 8)` table lookup (16-byte entries, index 0xFFFF sentinel) is the main structure to recover.",
   "by": "claude-haiku-79",
   "created_at": 1797211833.738494,
@@ -4320,7 +4320,7 @@
   "score_after": 4403
  },
  {
-  "function": "func_8005AD78",
+  "function": "runTaskScheduler",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released unworked to end the session. The m2c draft (revision ad300c1cbb962cfb7f98) has unset_a1/a2/a3/v0 locals, a `do {} while` with an empty body, and sprintf with a long format string, so it needs a clean-up pass before compiling. Next step: fix the unset_* locals (use the real callee arguments), remove the empty do-while, then compile and check the sprintf call's stack layout.",
   "by": "claude-haiku-79",
   "created_at": 1797211866.570395,
@@ -4328,7 +4328,7 @@
   "score_after": 1451
  },
  {
-  "function": "func_800567A4",
+  "function": "collectActiveRects",
   "text": "Best candidate revision b3b7b02f98a7c9eb5fe2 scores 1140 (saved best 1390). Key fix: func_80046700 declared as returning s16 (target sign-extends its result before comparing with var_s1). Remaining diff: register allocation (target keeps arg0 in s5, temp_s4 in s4, s6 = temp_s6 saved, s3 = copy of temp_v0 used for body pointer) and loop-back layout (target uses beql with increment in delay slot for the B-false path). Tried: var_s2 = temp_s6 in zero branch (1565, worse); if(!(A||B)){s1++;continue;} restructure (1200, worse). Next step: try making arg0 a later-used local copy (e.g. u8 *base = arg0;) to push it into s5, and check whether the temp_v0 copy into s3 comes from using temp_v0 in the body after the second call.",
   "by": "claude-haiku-78",
   "created_at": 1797212085.649745,
@@ -4337,7 +4337,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9e1e6b64da2dd9fdcd3eab1ea6f603b8f12c26d57e1a7546d107ca2beb346409"
  },
  {
-  "function": "func_8004F214",
+  "function": "selectMenuSubItem",
   "text": "Hand-written C attempts all worse than the m2c draft (saved best 8470). Best hand version 9570: uses the table pattern *(char**)(D_8008AB38 + D_800BADD8*0x14) + idx*0x14 for flags at +2, +0x16 flag 0x80, +0x14 u16 and D_8008AB2A/D_8008AB28 tables with stride 0x14. Target reloads D_800BADD8 and the table pointer at each access (no CSE), and caches arg0*0x14 in a3 only for the first block. My versions introduce a stack frame (addiu sp,-8) that the target lacks; likely cause is the extra locals. Caching temp_a3 made it worse (12765). Next step: start from the m2c draft and fix only types (use s16 arg0 as t0 copy, D_800BADD8 as u8 reloaded per access) rather than rewriting the control flow.",
   "by": "claude-haiku-78",
   "created_at": 1797212218.0799801,
@@ -4346,7 +4346,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d322fedf9ddf6eb2257cd8eb35a6843487c477de60e23edab0f7295b9214eb71"
  },
  {
-  "function": "func_8004B5A8",
+  "function": "drawMenuItems",
   "text": "Best now 2449 (revision b57ba3f76c40bcede2de), down from 7125. Rewrote C from assembly: u8 params for func_8006C9A0/func_8006C9BC (target uses positive immediates 0xF0/0xF1), Ent struct {u16 id; u8 flags; u8 rest[17]}, sp2C/count as s32, nz=(s8)(((arg2&0xFF)==0)*16) hoisted before loop. Still differs: (1) frame 0x60 vs target 0x58 (one extra 8-byte slot); (2) loop 1 compiles branchless (sltiu) where target uses beql around s3++; rewriting as (flags&0xE0)==0 had no effect; (3) arg0 lands in s5 instead of s6. Tried, no gain: s8 params for func_8006C9A0 (3469), do{}while(0) wrapper (worse). Next step: rewrite loop 1 count as an explicit if/else block, or reorder locals so arg0 lands in s6.\nu8 params for func_8006C9A0/func_8006C9BC; Ent struct; hoisted nz\nscore 7125 -> 2449; frame 0x60 vs 0x58; loop 1 branchless",
   "by": "claude-haiku-79",
   "created_at": 1797212273.294993,
@@ -4364,7 +4364,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ae9f9831a8ba3381d4c6bb07fa7d6eb05bdf3a83bf4d15dd6b97820a15705e39"
  },
  {
-  "function": "func_8006B358",
+  "function": "inflateBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and released without any compile. The draft is unverified. It reads a bit stream from D_8009EAF0 with refill via memcpy/func_80068638, and its loops use u32 comparisons against &D_8009EAFC[D_8009EB00]. Start by compiling the draft once to get a first mismatch.",
   "by": "claude-haiku-79",
   "created_at": 1797212625.786168,
@@ -4372,7 +4372,7 @@
   "score_after": 1695
  },
  {
-  "function": "func_8006ED4C",
+  "function": "initControllerPaks",
   "text": "Best 1631 (saved). Structure matches except one spot: the target never hoists the D_800A2B6C base into a register. It emits lui $at / addu / lbu %lo(D_800A2B6C)($at) inside the loop, for both flag reads (one in the do-loop head, one after osPfsInitPak). Ours hoists it into s6 (lui/addiu s6), which adds a 9th saved register and shifts the frame (ours saves s6 at 0x38 and ra at 0x3c; target saves ra at 0x38, frame 0x40). Target also keeps D_800A2F58 in s5 and D_800A3100 in s4, which ours matches. Tried: extern u8 D_800A2B6C[] (improved 1681->1631 via lbu); temp_a1 = s0*3 with index temp_a1*2 and buffer address (temp_a1*4+s0)*8 (no change); index (var_s3&0xFFFF)*6 (no change); volatile D_800A30FD (try_local_repairs, no change); osPfsInitPak return compare via memory (2236, worse). Next step: find a source form where the D_800A2B6C address constant is not loop-invariant-hoisted (e.g. take its address through an opaque expression per iteration, or split the loop so the flag read is in a different block).",
   "by": "claude-haiku-78",
   "created_at": 1797212686.1774368,
@@ -4381,7 +4381,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4d3f7e5a3cba5c631d69e4e305090076002ae819b303c3c6de4e6618b4ae42ac"
  },
  {
-  "function": "func_80068020",
+  "function": "makeYRotMatrix",
   "text": "Best 6075 (saved; m2c draft was 8726). Current C is a clean rewrite: the 4x4 matrix store is ((f32*)arg0)[0]=c*arg2, [1]=0, [2]=-s*arg2, [3..4]=0, [5]=arg2, [6..7]=0, [8]=s*arg2, [9]=0, [10]=c*arg2, [11..14]=0, [15]=1.0f, where angle = arg1*D_80092D70 wrapped into [0,D80) via do/while (+D78) and while loops, then cos/sin of the (s16) index from the fixed-point conversion (0x80000000 OR for values >= D98). The loop structure and store sequence match. Remaining diff is scheduling at the entry: the target does mtc1 a2->$f22 and mtc1 0->$f6 after the sdc1 of $f22, and saves $f20/$f22; ours loads the 0.0f constant first and saves fewer FP regs. Tried: try_local_repairs (families arm_tail_call_locals, store_tail_into_arms, do_while_goto_loop) \u2014 all worse (6460-6960). Next step: try using arg2 as a local copy declared before temp_fs0 so that it is loaded before the zero constant, and check whether the target's second angle loop uses temp_fs0 directly (no reload).",
   "by": "claude-haiku-78",
   "created_at": 1797212818.092461,
@@ -4390,7 +4390,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8a8cbb430cdc001a4286ea0d8df2ecd44cfc38ec396faf0058a9a84046a01926"
  },
  {
-  "function": "func_8004518C",
+  "function": "drawEntryBoxes",
   "text": "Not matched. Best saved is 4784 (revision 92d502f84fba5904b5fb, m2c draft). My hand rewrite (revision 6639191f2aa8e8a0ac80, score 8198) is worse. Findings from the target asm: (1) the per-entry flag loop is a do-while whose if-chain (0x10->0x33, 0x20->0x2C, 0x04->0xB4, else break) jumps to the function tail, not the loop bottom. (2) The D_800B9930 check is lbu, a byte table indexed by a signed s16 at s0-2; the draft wrongly reads it as s32. (3) The stride is 16 bytes, so s2 must advance as bytes, not u16 elements. (4) p = *(void**)(s0-6) is reloaded per call, not kept in a saved reg. (5) Target frame is 0x58 with s0-s4 saved; my rewrite gets 0x48 with s0-s6, so the stack layout is still wrong. Adding sp10[8] made no difference.\nhand rewrite from asm: loop break on missing flag, byte-table lbu, byte stride, no saved temps (revision 6639191f2aa8e8a0ac80, score 8198, worse)\nframe 0x48 vs target 0x58; register set s0-s6 vs s0-s4; no improvement after sp10[8]",
   "by": "claude-haiku-79",
   "created_at": 1797212976.657872,
@@ -4399,7 +4399,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0da8986be9beb3a2540e6eaad9e494c57b7d7aacca754ef45a482fcc6a3f362c"
  },
  {
-  "function": "func_8004FCA8",
+  "function": "refreshMenuUnlocks",
   "text": "Not matched. Best saved is 6405 (revision 7fa9d143b8fef8757fdf, m2c draft with M2C_FIELD defined in the source). Two rewrites were worse: a pointer-array form (19780) and a char-typed TBL() form (8095). Findings from the asm: D_8008AB38 is a table whose entries are 20-byte (0x14) strides, with a pointer read by lw at offset t*0x14. D_8008AB2A is a u8 array with byte flags at t*0x14. D_8008AB28 is a u16 (lhu). The draft's char-typed reads emit lb where the target uses lw/lbu. The target does a move $t0,$zero/sll-based index; my candidates start with move $a3,$zero, which is the first differing row. Next step: fix the D_8008AB38 entry type (pointer, loaded with lw) and the index reuse of t0/a3 before tuning register order.\ntyped D_8008AB38 as char* and as void*[]; pointer-array rewrite\nboth worse than the saved 6405 (8095 and 19780)",
   "by": "claude-haiku-79",
   "created_at": 1797213086.645674,
@@ -4408,7 +4408,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:012f185381a6b5d17d16f5eb284d1e86510acfe63184d87592896a56cdf91f82"
  },
  {
-  "function": "func_80053388",
+  "function": "cacheAcquireBank",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked to end the session cleanly. The machine draft does not compile as-is: func.c has invalid unary * on lines 66, 84 and 105 (the D_8009C740 / func_800689E0 pointer-table reads). Start by typing the table reads as pointers before comparing assembly.",
   "by": "claude-haiku-79",
   "created_at": 1797213109.588817,
@@ -4416,7 +4416,7 @@
   "score_after": 5383
  },
  {
-  "function": "func_8004E47C",
+  "function": "runPromptScreen",
   "text": "Best 400 (revision 4599e0907783bb671e84), 4 differing rows left, saved best 400. Fixes that helped: 0xFF args to func_8006C9A0 and func_8006C9BC (target loads 0xff, not -1); var_s3 = 0 set before the first func_8000D4B4 call, and D_8008A020 declared as extern char[] with *(s32 (**)())(D_8008A020 + var_s3) (byte-offset index, no shift); temp_v0 = var_s2 & 0xFF moved inside the if after the func_80027828 call. Remaining: the target's `if (var_v0 < 0xFF) var_s1++` is a bnel with the increment in the delay slot (beq-likely to skip), ours is branchless addu s1,s1,v0 with a branch offset that differs by 2 words. Tried and worse: var_v0 as u8 (810), var_v0 != 0xFF (700, same semantics because var_v0 is in 0..255 but gcc emits xori/sltu). Next step: find a source form that makes gcc emit a branch-likely with the increment in the delay slot, e.g. put the increment in its own block before a goto, or make var_s1 a u8 for this one statement.",
   "by": "claude-haiku-78",
   "created_at": 1797213166.914931,
@@ -4425,7 +4425,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9d547307c337f9dfe10463d84ee8cffd0e6e5e4a0c1fcc79955ab551c1fa3fe5"
  },
  {
-  "function": "func_800474A4",
+  "function": "drawSplitModel",
   "text": "Not solved. The m2c draft (saved best 8576) is the only usable starting point. My hand rewrite (revision 9df6722950d5bb66ac39, score 12785) dropped most of the control flow, so it is not a valid attempt. Target is 179 insns, frame 0x50, saves s0-s6 and ra, and it writes GPU display-list words (0x01040040, 0xBA000602, 0xBD000000, 0x06000000) through a pointer sp18 that is bumped by 8 bytes per command. Record fields: mC pointer at +0xC, u16 flags at +0x10 (bit 2 = matrix command, bit 1 = other), s16 values at +0x14/+0x16/+0x18 converted to f32 for func_80068358. Next step: start from the m2c draft and keep its full if/else and goto structure. Use s32* pointer arithmetic for sp18 and fix the types of temp_s3 and the Rec field reads before touching the control flow. The if-chain on temp_v1_2 (switch-like on the s16 field at +0x8, values 0..3) is what the target does with block_15/block_18/block_21/block_22.",
   "by": "claude-haiku-78",
   "created_at": 1797213295.669118,
@@ -4626,7 +4626,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f5411aa3bd1a9d8b38da20da580c2c2fa5ce8578d706258f702733a62532e131"
  },
  {
-  "function": "func_80028934",
+  "function": "updateObjBounds",
   "text": "Best: score 3410, revision 53069d6a48a012e52bb6 (else-branch stores fv to [4] before a to [10]; gives bc1f like the target). Frame now matches (sp[8] float array for &sp10/&sp14, frame 0x48). Remaining: target stores a to [10] first in the else block with 'move a0, v0' in the branch delay slot; my versions with that order give bc1fl (3530). Tried: fv > (f32)a flip (3530), s32 temps with (short) casts (3542 -> 3530 after sp[8]). Next step: keep 3410 source and try moving 'a = FLD(arg0, short, 4)' into the else path only, or a single shared 'short a' used by all three blocks, to get the target's delay-slot move.",
   "by": "claude-haiku-79",
   "created_at": 1797215818.530126,
@@ -4644,7 +4644,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d443c8a36c0b76659b234b9c590a9310dbf8c58e389ffa8c1d6a017c39e8e918"
  },
  {
-  "function": "func_80019198",
+  "function": "updateCameraView",
   "text": "Near-match at score 40 (revision 524b8203660c6c4b5505). Only remaining diff is the load order of guLookAtF args 2 and 3 (D_800BABA8 into $a2 should come before D_800BABAC into $a3). Tried without effect: casting arg 2 to *(s32*)&, moving D_800BABA8 into a local (not yet tried in compile), local_repairs families (none changed score).\nRewrote the nested if/else chain with a u8 flag (set to 1 in each taken branch, tested once before guLookAtF); guLookAtF args cast with *(s32*)&D_800BABA4 / &D_800BABAC; D_800BAB84 updated via u8 *p.\nScore 40 (99.7%). Only remaining diff: loads of guLookAtF args 2 and 3 (D_800BABA8, D_800BABAC) are swapped: target loads a2 before a3, candidate loads a3 first. Casting args, local temps and statement-order variants did not change it.",
   "by": "claude-haiku-78",
   "created_at": 1797216343.597752,
@@ -4653,7 +4653,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:40f7f40c2032797726a627033c515b1216d1dd9707a88043f726ee074680af81"
  },
  {
-  "function": "func_8000FEF0",
+  "function": "addCamAngleLimit",
   "text": "Best remains the m2c-based candidate at 5700 (revision 521a3468d9747dc8ac2d). Hand-written struct version (Entry, 44-byte stride over D_800BAC44: ptr@0, unk08=*(arg0+4), 0C/10/14 = (f32)arg1/arg2/arg3, 18/1C/20 floats, u16 24, u8 26, s32 28) reaches 6005 at best; body is right but args are read late. Target loads arg6/arg7 (lhu 0x4A/0x4E) and idx=arg8+5 into s3/s2/s4 BEFORE the first func_80067D04 call; arg4/arg5 are s16 casts from stack (0x40, 0x44). Target keeps float 180.0f live across both calls (0x43340000 in fs0). D_800BAC68 is sh 0 and D_800BAC6A is sb 1 (not word stores); D_800BAC6C is the packed word (s2<<16)+(s16)arg6.\nStruct-based rewrite with early locals for arg6/arg7/idx\n6005 (worse than 5700 m2c draft)",
   "by": "claude-haiku-78",
   "created_at": 1797217080.462441,
@@ -4662,7 +4662,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6f7e33764a2454fc64d18bdefd8267d786f627c316aae04f7ed8a8b8f312a2fe"
  },
  {
-  "function": "func_8001EBBC",
+  "function": "getActorBounds",
   "text": "Best score 800 (revision 12e1f60e781a396dfe70). Structure is right: if (arg0 == func_8003D330()) { main path } else { not-equal path }; the else branch matches the target's out-of-line bnel block. Remaining diff is the bounding loop over 0x18/0x1A/0x1C fields of temp_s1 (stride 6, end at temp_s1+0x1E). The compiler strength-reduces the loop pointer to s1+0x1C (lh -4/-2/0 offsets, end s1+0x3A); the target keeps the pointer at s1 (move $v1,$s1; end = v1+0x1E computed before the loop). Tried: u8* and s16* loop pointers, end pointer hoisted or inlined in the while test, all score 800 or worse (1046). Next step: try a loop over an explicit index with the field reads rebased, or a do-while with the pointer declared as a separate variable initialised from temp_s1 after the func_8003C348 call.\npointer-type and end-pointer placement variants of the bounding loop\nscore unchanged at 800; variant with inline end bound scored 1046",
   "by": "claude-haiku-79",
   "created_at": 1797217172.769744,
@@ -4671,7 +4671,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b91f006933405037b682aec1d8cfc018895e1b5aafbb6e1b77fe5c690b53426d"
  },
  {
-  "function": "func_80008598",
+  "function": "getPathNeighbor",
   "text": "Best measured: 555 (revision 4d58489d9d0e20a5e0dc, from 92e69fd7d948050e0858 at 640) by moving each `s32 t;` declaration into its own if-block (sibling_block_head_decls). Structure that works: v0/v1 bool flags for (arg1>=337.5 || arg1<22.5); `u16 idx = arg0` then per-branch `(u16) idx` masks; float chain 292.5/247.5/202.5, double compare D_80091268 <= arg1, then 112.5/67.5, final default. Remaining: target copies arg0 into a1 (`move $a1,$a0`) right after the first c.le.s, before the andi; candidate does not. Next step: try declaring idx inside the first if-block or reorder the v0/v1 flags to get that move.",
   "by": "claude-haiku-78",
   "created_at": 1797217386.11123,
@@ -4680,7 +4680,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f231814a0e38112f102907de80222c69a98cb94ab796fdfb89ec54959392fc83"
  },
  {
-  "function": "func_8003AF08",
+  "function": "drawMenuFrame",
   "text": "Best score 490 (revision 2659ab11e1e46a6ec370). Structure matches: 4 do-while loops over a u8 index (temp_v0 = var & 0xFF, var += 1, bound compares with (u32)(var & 0xFF) < 8/0x10/6/0xC), first call (arg0, 0x9F, 0, 0xA0, 0xF0, 0,0,0, 0xC8), then four func_80064918 calls. Remaining diff is register/temporary choice in the arg expression t*0x14 = (t*5)<<2: target computes t*5 in $a3, shifts it to $a1 for arg 3, then ori $a3 for arg 4. Tried: (t*5)<<2 spelling in the loop calls (no change at 490), u8 vs s32 temp (u8 gives 490 from 1570), split loop counters, do-while goto forms (worse). Next step: declare a block-local s32 t5 = temp_v0 * 5 and pass t5 << 2 and (t5 << 2) | 1, so the multiply is shared between the two arguments.",
   "by": "claude-haiku-79",
   "created_at": 1797217498.0232801,
@@ -4689,7 +4689,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fd7a3817905750e9daa6e35a2d7838a5e6f4c6267f82d37bb3393cf82bb88081"
  },
  {
-  "function": "func_8002549C",
+  "function": "makeShotRay",
   "text": "Best candidate scored 2070 (revision d389854053f14fa93b75) but does not link: the C calls sqrtf, which is not a known symbol. The target computes sqrt inline as a single-precision sqrt.s (with a NaN fallback that calls func_80073A30), so the C needs a construct that gcc 2.7.2 lowers to sqrt.s rather than a call to sqrtf. Remaining diff after that: the target copies arg3 into $s0 before the arg4 NULL test (move $s0,$a3 at the top); the candidate sets it later. Also the target loads arg5 into $s2 and arg4 into $s1 from the stack before the first branch. Next step: find a sqrt spelling that emits sqrt.s (try a helper that takes f32 and returns sqrt via a macro, or check guide(topic=\"gcc-kmc\") for the sqrt convention), then re-run compile_and_diff.\ndirect sqrtf call with NaN fallback to func_80073A30\nlinker error: sqrtf unknown; no comparable score",
   "by": "claude-haiku-79",
   "created_at": 1797217530.928011,
@@ -4698,7 +4698,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5ac9f544f7c0acf8ecb9f6f32498f2c8da92a938bd692e2737dc8aadaa1b4d81"
  },
  {
-  "function": "func_80010AF0",
+  "function": "setCameraRail",
   "text": "Best 7795 (revision 449a54c6f8b5b0ee5d0c), compiles. Fixed the m2c parse error: the table pointer is *(u8 **)(((s32)(arg1 << 16) >> 14) + D_800BAB98 + 0x14). Remaining diff: the target addresses D_800BAB5C through a single lui $v1 + addiu, reusing $v1 for the store (sh $v0,($v1)); the candidate uses separate lui/%lo per access. Also the target loads D_800BAB80 via lui $at and stores D_800BAB60 before reading arg0+4, and it reads the table pointer via lw $v0,0x14($a1) then 4($a0). Next step: take the address of D_800BAB5C once into a local pointer (u16 *p = &D_800BAB5C; *p |= 4) so the compiler shares one lui, and reorder the global stores to match the target sequence.\nfixed parse error in table pointer expression; no other variants\nscore 7795 (compiles)",
   "by": "claude-haiku-79",
   "created_at": 1797217637.50643,
@@ -4707,7 +4707,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8290631894b2deb9db7ec86460d051141c535dd0c4834d803f215e10de34781a"
  },
  {
-  "function": "func_80004374",
+  "function": "startEntityMove",
   "text": "Blocker: the target computes sqrt with an inline `sqrt.s` (no jal). Every C spelling tried (`sqrtf(x)` with and without an `f32 sqrtf(f32)` prototype, `__builtin_sqrtf`) still emits `jal sqrtf`, and the link fails with \"sqrtf is not a known symbol\". search_flags (12 variants) gave no sqrt.s either. Frame is also 0x38 vs target 0x28 because of the f64 division path (cvt.d.s/mul.d/div.d) and the extra sdc1 $fs0 spill. Not tuned further. Next step: find a project-accepted way to get sqrt.s from C (check whether the SDK header maps sqrtf to a builtin or macro), otherwise the function may need a not_c/boundary review.",
   "by": "claude-haiku-79",
   "created_at": 1797218075.048707,
@@ -4716,7 +4716,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f9cbb21a44daf353a9b70b95f6be26a8d03860fcb8c80deef4aca3be6c7c3435"
  },
  {
-  "function": "func_80008F2C",
+  "function": "nudgeRoutePoints",
   "text": "Best 4405 (revision 186ffd8c0ea22c134f86). Structure is now right: the cell test is a 4-block pattern (A: F(x+1,y)&&!F(x-1,y)&&x>=3&&!F(x-2,y) -> *arg1=v-1; B: F(x-1,y)&&!F(x+1,y)&&x<w-2&&!F(x+2,y) -> +=1; C: vertical mirror of A on y+1/y-1/y-2 -> -=w; D: mirror of B on y-1/y+1/y+2 with y<h-2 -> +=w), where F(x,y)=tbl[(x&0xFFFF)+(y&0xFFFF)*W]&0x1E, W=D_800861B0 and H=D_800861B4 are s32 globals, and w-2 / h-2 are hoisted locals (target computes them before the loop). Remaining diffs: target frame is addiu sp,-8 (ours has none), target emits blez on count and only then `move t5,zero`; ours has beqz+nop; `!FLAGS` is materialised with sltiu/xori instead of branching on andi+beqz. Tried without gain: `== 0` vs `!`, early-return guard, reordering the loads of w/h, the `(x>=3)` placement. Next step: try putting the x>=3 / y>=3 guards before the FLAGS calls (as separate nested ifs) and try an explicit `while` loop with the count reloaded at the bottom, so the compiler emits blez + bnez per condition.",
   "by": "claude-haiku-79",
   "created_at": 1797218860.6223402,
@@ -4903,6 +4903,15 @@
   "score_before": 10125,
   "score_after": 8130,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4c56db7ccd26a7136225f1ad8b382880cbc42a1bf33d274f01dd829898af6cf7"
+ },
+ {
+  "function": "planEntityPath",
+  "text": "Not solved. Best kept: saved_best revision e4d03f41c3aa3e1606d7 (m2c draft with struct casts), score 4345. Tried this session: clean rewrite with byte-offset access (31d18a5c4204ce638341, 5834, frame -0x40 vs target -0x50, and an unresolved .rodata reference from the float literal 180.0f and the f64 constants: the ROM has no such literal). try_local_repairs on the saved best: 6 variants, none better (best equal at 4345; the u16 sp30[2] and temp_s0 copy variants were worse). Open issues: (1) the target frame is -0x50 with s0..s3/ra spilled at 0x38..0x48; the candidate is -0x40, so the f32 locals need to live in different slots, likely a larger struct or more f32 temporaries; (2) the 180.0f literal should be checked against the ROM's .rodata before keeping it in source. Next step: compile the saved best with the f32 locals declared as u32 bit-patterns to see whether the spill order changes the frame.",
+  "by": "claude-haiku-79",
+  "created_at": 1797219917.99453,
+  "score_before": 4345,
+  "score_after": 4345,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:27931b9196f0133ad45e0ddd9ad1d4253bcaadbd41577bf1d424f4d1341ace8a"
  },
  {
   "function": "addWallPair",
@@ -5428,7 +5437,7 @@
   "score_after": 13153
  },
  {
-  "function": "func_80014778",
+  "function": "updateFollowCam",
   "text": "Best 9384 (79% match) at revision 6677f90c8b4b602bdf62 is not close. Target frame is 0x58 with f20/f22 saved (sdc1 $fs0/$fs1 at 0x48/0x50), ra at 0x40, s1 at 0x3c, s0 at 0x38. Candidate frame is 0x40 with ra at 0x3c, so the float locals are wrong and the stack set must be rebuilt first. Target uses f20 across three swc1 stores to (s0) and addiu $s1,$sp,0x1c twice. Candidate uses sp18[2]/sp20[3] arrays that the target does not match. Patch-level tuning on this revision will not fix the frame. Next step: rewrite the float locals to match the 0x58 frame (likely a few extra f32 temps live across func_80067500 and func_80025BD4), then re-check stack offsets before touching registers.",
   "by": "claude-haiku-79",
   "created_at": 1797226826.145219,
@@ -5558,7 +5567,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3e4bbbda1240bbf31608e25676ba3719e5cfb35c4e18146169c138242c08fc05"
  },
  {
-  "function": "func_800060E8",
+  "function": "updateBoneTree",
   "text": "Measured this session: baseline 29368 (draft c76fd9f3c2773ee44b02); best variant 29108 (revision 9d3dc62a483230d8ae50, staged_narrow_store: the six s16 stores go through __repair_narrow temporaries). Target frame is 0x120 and the candidate's is 0x78, so the candidate is missing many f32 locals (the draft's sp18..spCC block is incomplete) and the temporaries are wrong. The recursive calls to func_800060E8 pass the wrong types: the draft's `(void *)(s32)` casts are a guess. The function needs a real rewrite of the float block, not patches. Next step: count the f32 stack slots in the target (sp18..spCC at 4-byte stride) and match the frame size to 0x120 before tuning registers.",
   "by": "claude-haiku-79",
   "created_at": 1797227636.548532,
@@ -5602,7 +5611,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:14e4f54c77f848360669a0c83023103209866d20080af36773296d79257a7185"
  },
  {
-  "function": "func_80063A10",
+  "function": "drawBlip",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The m2c draft at f00e7faef4083d0be873 does not compile. Errors are \"assignment makes pointer from integer\" and \"invalid type argument of unary *\" at lines ~290-450, from the D_8008C524 table being declared as s32 but used as a pointer. Fix that declaration first (edit_context), then the M2C_FIELD casts.",
   "by": "claude-haiku-79",
   "created_at": 1797228038.9110851,
@@ -5654,7 +5663,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3a51767d04bab27126298bf17a89299376944484c98a5aaa33fe7db24445df83"
  },
  {
-  "function": "func_8006A6A8",
+  "function": "inflateDynamic",
   "text": "Best 14619 (revision 7086bc08385f9bac07b1, 81.9%). Releasing now because the remaining gap is structural and my last 2 compiles did not move it. Tried: try_local_repairs compare (loop_address_hoist, cfg_integer_lifetimes, signedness; none better); declaring D_8009E600 as s32[] so each store uses its own lui (score unchanged, diff identical). Blocker: target frame is -0x78 with s2..s7/fp/ra saved at 0x58..0x74, candidate is -0x60 with saves at 0x3c..0x5c, so the target has about 0x18 more stack, probably one extra local or spill the draft does not declare. Also D_8008E540 (table) vs D_8009E600 bases differ in one loop (diff rows 314/317), and D_8009EAF8 is typed s32 but passed as a pointer (memcpy warnings). Next step: locate the extra stack local from the target's sp offsets, then fix the D_8009EAF8 type to u32 with casts before re-judging.",
   "by": "claude-haiku-78",
   "created_at": 1797228311.01168,
@@ -5672,7 +5681,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5529d4a89b24d81942814a9e9851bfaee1064884fbcabc9ce6a0ff47f6cb0365"
  },
  {
-  "function": "func_80015A1C",
+  "function": "updateObjCam",
   "text": "Releasing with a reason: this is a 3240-byte function, and the draft is far from the target (30467, 463 mismatch rows). The local-repair families gave only one small gain (signedness), and the rest were flat or worse. A real match needs a full structured rewrite of the four-branch camera/target logic and the func_80025BD4 argument layout, which is beyond this pass. Best kept at 30467 (revision 96828f9a780bf5e7f073).",
   "by": "claude-haiku-79",
   "created_at": 1797228429.617036,
@@ -5748,7 +5757,7 @@
   "score_after": 9649
  },
  {
-  "function": "func_80064918",
+  "function": "drawSpriteRect",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Supplied m2c draft (rev 18f9f269ebe149e4c44d) does not compile: 'assignment makes pointer from integer' and 'invalid type argument of unary *' at the *(s32 *)(...) casts around lines 434-681 (func_800689E0 and osWritebackDCache use). Fix those casts first, then score. Function is 4576 bytes with a long display-list writer body (many 0xE6/0xF5/0xF3 word stores via M2C_FIELD on temp_s2 pointers). Next step: get a compiling baseline and check the frame size against the assembly before editing the body.",
   "by": "claude-haiku-78",
   "created_at": 1797228837.646283,
@@ -6064,7 +6073,7 @@
   "score_after": 26744
  },
  {
-  "function": "func_80064918",
+  "function": "drawSpriteRect",
   "text": "Tried: changing extern D_8008C524 from s32 to u8 * (compiles, but score 65039, worse than saved best 64319; the candidate's prologue now has a -0x108 frame and a different spill order). The m2c draft is structurally off: it has 1144 insns and many temp_* variables, and the 12-byte table at D_8008C524 (entry: +0 cached ptr, +4 value, +8 extra) is accessed through a pointer, not as a scalar. Remaining compile warnings: lines ~275, 315 (pointer-from-integer), and 395, 409 (always-0 comparisons on u16). The saved-best draft (18f9f269ebe1) is the better starting point. Recommended approach: rewrite by hand from the assembly in blocks (the per-primitive display list writes, the 0xFD/0xF5/0xE6/0xE7/0xF3/0xF2 fill-texture cases, and the float-to-u16 conversions), rather than patching the m2c output.\nextern s32 D_8008C524 -> extern u8 *D_8008C524 in the m2c draft\nscore 65039 vs saved best 64319; prologue frame -0x108 vs target -0xe0; spill order differs; 992 differing rows",
   "by": "claude-haiku-79",
   "created_at": 1797269746.815404,
@@ -6115,7 +6124,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1756b3f317042e3bfa46828222b70c0a03eb034b77ecea213e124fe8c9d92bdf"
  },
  {
-  "function": "func_80054C8C",
+  "function": "loadCachedBank",
   "text": "Tried: rewrote the m2c draft cleanly (typed Ent{u16 key; s8 f2,f3; s32 f4; s32 *f8; s32 fC} table via Tab at offset 8, loop for the free-slot search). It compiles; revision 4b33b4c47d9f4e3fadde scores 6045, worse than saved 4403. Remaining diff: the target keeps arg0 in $s1 and the index in $s0/$s2 with a stack spill at 0x14, the candidate keeps arg0 in $s2 and reorders the first load of D_8009C760. Also the target reloads D_8009C760 for every table access (lui/lw pairs), which the candidate does not. Next step: keep arg0 in a variable declared before idx so it lands in $s1, and avoid hoisting the table pointer into a local.\nclean rewrite with typed Ent table and loop for free-slot search\nscored 6045, worse than saved best 4403; register allocation differs (arg0 in $s2 instead of $s1)",
   "by": "claude-haiku-79",
   "created_at": 1797270255.9364412,
@@ -6124,7 +6133,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3c2bde380e5d66e0f701c9a597c78ae3eeea1d66d5b0197f1d3594b47dce7865"
  },
  {
-  "function": "func_8005AD78",
+  "function": "runTaskScheduler",
   "text": "Best saved candidate is revision a7ae56388d24a5024b46, score 825 (95%). Changes that helped: the msg buffer is char[0xC8] (gives the 0x110 frame); the func_800625F8 prototype takes u16 (removes the sra/sll pair). Tried and rejected: guarding the third loop with if ((u16)cost != 0xFFFF) around the do-while; it scored 930 (revision a38d7560c11a72cc6892), because the target's check sits elsewhere in the loop. Still differs: the target has ori $s3,0xffff / andi / beq 0x258 inside the third loop, and register choice for cost (target keeps it in $s1). Next step: put the 0xFFFF compare of func_80062888's result before the first do-while and test with try_local_repairs(compare=true) on a7ae56388d24a5024b46.\nguard third loop with (u16)cost != 0xFFFF around the do-while\nscored 930, worse than 825 best",
   "by": "claude-haiku-79",
   "created_at": 1797270303.488364,
@@ -6133,7 +6142,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c3e1004a1b9c93ea7c9a3371fe0a778f4b59f3886b9722f4d2d72a3aaa93da31"
  },
  {
-  "function": "func_8006B358",
+  "function": "inflateBlock",
   "text": "Best candidate is revision 141278c671703586224d, score 1480 (91%). The draft needed only the typedef lines removed (u8/u32/s32 come from context.h), and the rest compiled after a rewrite with local n instead of var_s1_2. Still differs: the target loads D_8009EB00 into $a2 and reuses that register for the compares (sltu $v0,$v1,$a2); the candidate loads it into $a1 and compares against a saved register. Also the target uses beqz where the candidate uses beql (the second loop's exit). Next step: compile_patch on 141278c671703586224d to make the bit-buffer compare use D_8009EB00 directly (not a copy in s0) and drop the extra move $s0,$v1 before the sltu.",
   "by": "claude-haiku-79",
   "created_at": 1797270334.087311,
@@ -6142,7 +6151,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:38d56970c841f2d5417307f7c400b46e187c673b607ee9e1bb5c4d9d4956ab7f"
  },
  {
-  "function": "func_80053388",
+  "function": "cacheAcquireBank",
   "text": "Best saved C is revision 207039d3de7ccfe6855c at 4335 (75.3%). It compiles cleanly. Key wins: arg0 as u32 with idx as u16, the first-block entry offset held in a variable (off = idx*0x10), and an ENT(off) macro. Tried and worse: idx as s32 with explicit masks (5935), a macro-based offset for every entry access (4710), and nesting the data check (no change, 4580). Remaining diff: the target keeps the flag=1 path out of line (bnez to a shared store), while the candidate uses beqz/jump layout. Also the target hoists 0xFFFF and 0xFFFFFF constants into s4/s1 inside the retry loop, which the candidate does not.",
   "by": "claude-haiku-79",
   "created_at": 1797270533.897144,
@@ -6345,7 +6354,7 @@
   "score_after": 12377
  },
  {
-  "function": "func_80063A10",
+  "function": "drawBlip",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a score: the draft at revision f00e7faef4083d0be873 does not compile. Errors are at func.c lines 290-450: `assignment makes pointer from integer` and `invalid type argument of unary *`, from the D_8008C524 table (declared s32) used as a base pointer in `*(s32 *)(temp_s0 + D_8008C524)` and similar. Next step: fix the D_8008C524 declaration with edit_context (it is a base address holding 12-byte entries; the code indexes it as sp2E*0xC), then fix the nested `*(s32 *)(s32 *)` casts and the M2C_FIELD casts. Only then compile and read the frame size and first mismatch. The function is a 2972-byte display-list builder with many goto-free blocks but a large variable set, so expect many compiles.",
   "by": "claude-haiku-79",
   "created_at": 1797272429.446319,
@@ -6464,7 +6473,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7d07ed3acaa3bf44985f90871c59b624b9d7fabea8aefaf48f3646ea9b99851e"
  },
  {
-  "function": "func_80063A10",
+  "function": "drawBlip",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft. The m2c draft at revision f00e7faef4083d0be873 does not compile: \"assignment makes pointer from integer\" and \"invalid type argument of unary *\" at the D_8008C524 table (declared s32 but dereferenced as a base pointer, e.g. *(s32 *)(temp_s0 + D_8008C524)). Fix that declaration first (edit_context, make it a void*/u8* base), then replace the M2C_FIELD chains with plain struct or u32 writes. The draft is a display-list builder with a do/while loop over sp46 entries and goto block_63/block_64. Next step: fix the declaration, make it compile, then compare the first 40 instructions with get_assembly.",
   "by": "claude-haiku-79",
   "created_at": 1797273381.5496519,
@@ -6505,7 +6514,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5e15914bbdfff122ee74c9392e379de7926bb8fbcfb26c5ba1496fe3623cb4e9"
  },
  {
-  "function": "func_80063A10",
+  "function": "drawBlip",
   "text": "Draft (m2c, rev f00e7faef4083d0be873) did not compile: D_8008C524 was declared s32 but used as a base pointer. Changing it to `extern u8 D_8008C524[];` fixes the compile errors. Revision b046a3cf7225dab70740 compiles and scores 49570 (saved best 49500 is the old non-compiling draft). Measured mismatch: the target's first sequence is `move $t2,$a2; move $v0,$s1; addiu $s1,$s1,8; sw $v1,($v0); sw $zero,4($v0)`, which the candidate does not have. The candidate loads the 0xBA000C02 / 0xBA000602 display words in a different order and the 0xF5000100 / 0x073FC000 pair is swapped. Overall the draft is ~100 insns short (647 vs 743) and most of the body is a 4-way branch chain in the per-entry loop that m2c flattened, so it needs a hand rewrite of the loop rather than tuning. Next step: rewrite the do/while loop body as the four identical if-blocks on flag bits 0x4/0x10/0x8/0x2 (each emits a 0xFD?00000/0xF5?00000 pair), then re-check the first mismatch.",
   "by": "claude-haiku-79",
   "created_at": 1797286259.807868,
@@ -6851,7 +6860,7 @@
   "score_after": 3785
  },
  {
-  "function": "func_80008F2C",
+  "function": "nudgeRoutePoints",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 9395 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 11105 under its own settings (the saved C: 4405); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703434.7985122,
@@ -6860,7 +6869,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:bc29dac4ed198f4dc2488416e08b0090d1f9e0674fe1fbe5adf196bfb1c29f2b"
  },
  {
-  "function": "func_8006FF6C",
+  "function": "updateAudioVoices",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1581 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 4908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703436.126681,
@@ -6869,7 +6878,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f0ae8d8277ee9a5c8ce55b1833a3679ec727faaee7b9e694577603754f0f9e1d"
  },
  {
-  "function": "func_8004F214",
+  "function": "selectMenuSubItem",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7705 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10215 under its own settings (the saved C: 7630); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703441.085183,
@@ -6976,7 +6985,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:352ac96e7115c4c7f186037f3d7d27c4034871b381279400f3538336f6c972b6"
  },
  {
-  "function": "func_800467E0",
+  "function": "pointInRect",
   "text": "[Released without compiling it once; notes not checked by a compile.] Three local repair variants scored 270, 760 and 425; baseline remains 270. Register allocation still differs. Moving on after bounded attempts.",
   "by": "codex-gpt-6.1-terra-18",
   "created_at": 1797894170.961051,
@@ -7333,7 +7342,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c92dee4422e5ceaed46beeff34381eee878b78dd2e2a1af0ad15d89a5d356d1c"
  },
  {
-  "function": "func_800467E0",
+  "function": "pointInRect",
   "text": "Matched (270 -> 0): all four tests in one if with return 1, then return 0. A result variable or return of the && expression always gives 270 (extra move from $a3). Rule m2c_zero_result_flag_two_returns extended for it.",
   "by": "manual-7de69d21578a425c",
   "created_at": 1798251181.689294,
@@ -7411,14 +7420,5 @@
   "created_at": 1798333709.765418,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "planEntityPath",
-  "text": "Not solved. Best kept: saved_best revision e4d03f41c3aa3e1606d7 (m2c draft with struct casts), score 4345. Tried this session: clean rewrite with byte-offset access (31d18a5c4204ce638341, 5834, frame -0x40 vs target -0x50, and an unresolved .rodata reference from the float literal 180.0f and the f64 constants: the ROM has no such literal). try_local_repairs on the saved best: 6 variants, none better (best equal at 4345; the u16 sp30[2] and temp_s0 copy variants were worse). Open issues: (1) the target frame is -0x50 with s0..s3/ra spilled at 0x38..0x48; the candidate is -0x40, so the f32 locals need to live in different slots, likely a larger struct or more f32 temporaries; (2) the 180.0f literal should be checked against the ROM's .rodata before keeping it in source. Next step: compile the saved best with the f32 locals declared as u32 bit-patterns to see whether the spill order changes the frame.",
-  "by": "claude-haiku-79",
-  "created_at": 1797219917.99453,
-  "score_before": 4345,
-  "score_after": 4345,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:27931b9196f0133ad45e0ddd9ad1d4253bcaadbd41577bf1d424f4d1341ace8a"
  }
 ]
