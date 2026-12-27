@@ -1,9 +1,9 @@
 void func_800166C4(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
 extern u16 camMode;
-extern u8 D_800BAD1A;
+extern u8 camUseOverride;
 static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
-static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1A == 0) { return 1; } return 0; }
+static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOverride == 0) { return 1; } return 0; }
 void func_80055B60(s16, s16, s32); void setMenuFlags(s32);
 extern s16 camTrackIdx;
 typedef struct { u8 pad[8]; f32 value; } CamFrac;

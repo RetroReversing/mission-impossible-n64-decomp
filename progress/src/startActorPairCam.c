@@ -1,9 +1,9 @@
 void func_800166C4(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
 extern u16 camMode;
-extern u8 D_800BAD1A;
+extern u8 camUseOverride;
 static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
-static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1A == 0) { return 1; } return 0; }
+static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOverride == 0) { return 1; } return 0; }
 typedef struct { s32 m0; s32 m4; char p8[0x10]; f32 x, y, z; char p24[0x20]; f32 m44; } Act;
 void func_80002600(void *, s32); void setObjHeading(void *, f32); s16 func_80003BE8(void *); void func_800040A0(void *, s32);
 void objSetPosition(void *, void *); void func_80013650(f32, f32 *, f32 *, s32, f32); void playAnim(s32, s32, s32, s32);

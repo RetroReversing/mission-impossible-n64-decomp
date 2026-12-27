@@ -32,7 +32,7 @@ extern f32 D_800BACE8;
 extern s16 D_800BACEC;
 extern s8 D_800BACEE;
 extern s32 D_800BACF0;
-extern u8 D_800BAD1A;
+extern u8 camUseOverride;
 
 static inline u8 lookPredA(void) {
     if (camMode >= 0x20 && camMode < 0x22) {
@@ -41,7 +41,7 @@ static inline u8 lookPredA(void) {
     return 0;
 }
 static inline u8 lookPredB(void) {
-    if ((camMode & 8) && camMode < 0x10 && D_800BAD1A == 0) {
+    if ((camMode & 8) && camMode < 0x10 && camUseOverride == 0) {
         return 1;
     }
     return 0;

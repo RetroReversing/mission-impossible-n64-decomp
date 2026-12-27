@@ -34,7 +34,7 @@ typedef struct {
 } Cam;
 extern Cam camState;
 extern u16 D_800BAB0A;
-extern u8 D_800BAD1A;
+extern u8 camUseOverride;
 #define C camState
 void func_800040A0(void *, s32);
 u16 func_8000E2EC(void);
@@ -80,7 +80,7 @@ void updateFollowCam(void) {
     C.b85 = 0;
     C.kind = 0;
     C.h94 = -1;
-    if ((C.mode & 8) && D_800BAD1A == 0) {
+    if ((C.mode & 8) && camUseOverride == 0) {
         clearCameraMode(8);
     }
     if ((C.mode & 4) && C.b86 == 0) {

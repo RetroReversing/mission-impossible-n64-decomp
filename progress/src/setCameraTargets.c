@@ -1,9 +1,9 @@
 void func_800166C4(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
 extern u16 camMode;
-extern u8 D_800BAD1A;
+extern u8 camUseOverride;
 static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
-static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1A == 0) { return 1; } return 0; }
+static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOverride == 0) { return 1; } return 0; }
 typedef struct { s32 m0; s32 m4; } Act;
 void func_800040A0(void *, s32); void func_8003A6A0(void); void clearCameraMode(s32);
 typedef struct { Act *a, *b; s32 c; } R70; extern R70 camTargets; extern s32 camTransMode; extern s8 camNeedsUpdate;

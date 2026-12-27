@@ -5,7 +5,7 @@ u16 playSoundAt(u16, void *, u16);
 void timerStart(s16, s16);
 u8 runSelectMenuTitle(void *);
 void drawFillRect(void *, s16, s16, s16, s16, u8, u8, u8, u8);
-void func_800564D0(void *, s16, s16, s16, s16, u8, u8, u8, u8);
+void drawMenuBox(void *, s16, s16, s16, s16, u8, u8, u8, u8);
 void drawBlip(void *, s16, u8);
 extern s16 D_80089F38;
 extern s16 D_80089F3E;
@@ -18,7 +18,7 @@ extern s16 D_80089F50;
 s32 runSelectMenuIntro(void *dl) {
     switch (selectMenuState) {
     case 1:
-        func_800564D0(dl, 0, 0, 0x140, 0xF0, 0, 0, MAX(0xC8 - selectMenuSlide, 0), selectMenuSlide);
+        drawMenuBox(dl, 0, 0, 0x140, 0xF0, 0, 0, MAX(0xC8 - selectMenuSlide, 0), selectMenuSlide);
         selectMenuSlide += 0xA;
         drawBlip(dl, D_80089F3E, 0xFF);
         drawBlip(dl, D_80089F44, 0xFF);

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337142.5687318,
- "revision": 2073,
+ "saved_at": 1798337264.873705,
+ "revision": 2078,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1433,8 +1433,7 @@
   "func_8000EB40": {
    "vram": 2147543872,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/main/func_8000EB40.c"
+   "readable": false
   },
   "func_8000EB74": {
    "vram": 2147543924,
@@ -1545,10 +1544,10 @@
    "matched_by": "manual-aa0394a9a5624018",
    "readable": false
   },
-  "func_8000F598": {
+  "camSetPathPoint": {
    "vram": 2147546520,
    "matched_by": "manual-ae9450643a7a4629",
-   "readable": false
+   "readable": true
   },
   "func_8000F7A0": {
    "vram": 2147547040,
@@ -3245,10 +3244,10 @@
    "matched_by": "manual-6b46067b5bc94ffe",
    "readable": false
   },
-  "func_8003B390": {
+  "runOptionMenu": {
    "vram": 2147726224,
    "matched_by": "manual-d0ed06889fc44324",
-   "readable": false
+   "readable": true
   },
   "func_8003B590": {
    "vram": 2147726736,
@@ -3260,20 +3259,20 @@
    "matched_by": "",
    "readable": true
   },
-  "func_8003BA38": {
+  "runMenuDescription": {
    "vram": 2147727928,
    "matched_by": "manual-adc36495b2174bb3",
-   "readable": false
+   "readable": true
   },
   "func_8003BC40": {
    "vram": 2147728448,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8003BC4C": {
+  "drawTimerHud": {
    "vram": 2147728460,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "func_8003BE4C": {
    "vram": 2147728972,
@@ -5152,11 +5151,10 @@
    "matched_by": "manual-cbff6ade6a474d5f",
    "readable": false
   },
-  "func_800564D0": {
+  "drawMenuBox": {
    "vram": 2147837136,
    "matched_by": "manual-6b46067b5bc94ffe",
-   "readable": false,
-   "build": "src/main/func_800564D0.c"
+   "readable": false
   },
   "func_800566B0": {
    "vram": 2147837616,
@@ -6163,8 +6161,7 @@
   "func_8005DBC8": {
    "vram": 2147867592,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8005DBC8.c"
+   "readable": false
   },
   "func_8005DC64": {
    "vram": 2147867748,
@@ -10970,7 +10967,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000F598",
+   "name": "camSetPathPoint",
    "vram": 2147546520,
    "size": 520,
    "status": "open"
@@ -12770,7 +12767,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003B390",
+   "name": "runOptionMenu",
    "vram": 2147726224,
    "size": 512,
    "status": "open"
@@ -12788,7 +12785,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003BA38",
+   "name": "runMenuDescription",
    "vram": 2147727928,
    "size": 512,
    "status": "open"
@@ -12800,7 +12797,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003BC4C",
+   "name": "drawTimerHud",
    "vram": 2147728460,
    "size": 512,
    "status": "open"
@@ -14810,7 +14807,7 @@
    "status": "open"
   },
   {
-   "name": "func_800564D0",
+   "name": "drawMenuBox",
    "vram": 2147837136,
    "size": 468,
    "status": "open"
@@ -20242,6 +20239,12 @@
    "kind": "func"
   },
   {
+   "name": "camSetPathPoint",
+   "address": 2147546520,
+   "size": 520,
+   "kind": "func"
+  },
+  {
    "name": "addCamAngleLimit",
    "address": 2147548912,
    "size": 648,
@@ -20638,9 +20641,27 @@
    "kind": "func"
   },
   {
+   "name": "runOptionMenu",
+   "address": 2147726224,
+   "size": 512,
+   "kind": "func"
+  },
+  {
    "name": "showImageScreen",
    "address": 2147727160,
    "size": 768,
+   "kind": "func"
+  },
+  {
+   "name": "runMenuDescription",
+   "address": 2147727928,
+   "size": 512,
+   "kind": "func"
+  },
+  {
+   "name": "drawTimerHud",
+   "address": 2147728460,
+   "size": 512,
    "kind": "func"
   },
   {
@@ -21034,6 +21055,12 @@
    "kind": "func"
   },
   {
+   "name": "drawMenuBox",
+   "address": 2147837136,
+   "size": 468,
+   "kind": "func"
+  },
+  {
    "name": "collectActiveRects",
    "address": 2147837860,
    "size": 640,
@@ -21343,6 +21370,18 @@
    "name": "getFrameCount",
    "address": 2147926884,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "gfxInit",
+   "address": 2147927436,
+   "size": 508,
+   "kind": "func"
+  },
+  {
+   "name": "gfxThreadMain",
+   "address": 2147928172,
+   "size": 288,
    "kind": "func"
   },
   {
@@ -22966,6 +23005,30 @@
    "kind": "data"
   },
   {
+   "name": "optionBlips",
+   "address": 2148045544,
+   "size": 44,
+   "kind": "data"
+  },
+  {
+   "name": "menuBlipX0",
+   "address": 2148045588,
+   "size": 6,
+   "kind": "data"
+  },
+  {
+   "name": "menuBlipX1",
+   "address": 2148045594,
+   "size": 6,
+   "kind": "data"
+  },
+  {
+   "name": "menuBlipX2",
+   "address": 2148045600,
+   "size": 12,
+   "kind": "data"
+  },
+  {
    "name": "timerEnabled",
    "address": 2148045648,
    "size": 2,
@@ -23209,6 +23272,30 @@
    "name": "arccosTable",
    "address": 2148058416,
    "size": 8192,
+   "kind": "data"
+  },
+  {
+   "name": "gfxWidth",
+   "address": 2148067026,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gfxHeight",
+   "address": 2148067028,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gfxPixelMode",
+   "address": 2148067030,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gfxInitDone",
+   "address": 2148067060,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -23830,9 +23917,63 @@
    "kind": "bss"
   },
   {
+   "name": "gfxFb0",
+   "address": 2148146968,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxFb1",
+   "address": 2148146972,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxZBuf",
+   "address": 2148146976,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxDlBuf",
+   "address": 2148146980,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxDlBufB",
+   "address": 2148146984,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
    "name": "gfxTaskIdx",
    "address": 2148147000,
    "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxThread",
+   "address": 2148147024,
+   "size": 944,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxThreadStack",
+   "address": 2148147968,
+   "size": 1024,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxMsgBuf",
+   "address": 2148149000,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxMsgQueue",
+   "address": 2148149008,
+   "size": 24,
    "kind": "bss"
   },
   {
@@ -24358,6 +24499,12 @@
    "kind": "bss"
   },
   {
+   "name": "camFollowObj",
+   "address": 2148248820,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
    "name": "camTargetAux",
    "address": 2148248828,
    "size": 4,
@@ -24391,6 +24538,12 @@
    "name": "camUseOverride",
    "address": 2148248858,
    "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "camSnapFlag",
+   "address": 2148248860,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -28988,7 +29141,7 @@
   },
   {
    "address": 2148248472,
-   "type": "BankRef",
+   "type": "CamPathTable *",
    "source": "match"
   },
   {
@@ -29119,6 +29272,11 @@
   {
    "address": 2148248820,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148248856,
+   "type": "s16",
    "source": "match"
   },
   {
@@ -29366,6 +29524,7 @@
   "buildCameraMatrices": "gfx",
   "buildModelDl": "gfx",
   "cacheAcquireBank": "audio",
+  "camSetPathPoint": "camera",
   "checkActorSight": "ai",
   "checkAttackHit": "collision",
   "checkCheatInput": "menu",
@@ -29397,6 +29556,7 @@
   "drawShooterSight": "gfx",
   "drawSplitModel": "gfx",
   "drawTimedHudMessages": "hud",
+  "drawTimerHud": "menu",
   "drawTwoChoiceMenu": "menu",
   "eepromWriteBlocks": "save",
   "emitCameraMatrices": "camera",
@@ -29446,10 +29606,12 @@
   "runEntryMenu": "menu",
   "runKeyPromptPage": "menu",
   "runMainMenu": "menu",
+  "runMenuDescription": "menu",
   "runMenuInfoScreen": "menu",
   "runMenuLoop": "menu",
   "runMenuPage": "menu",
   "runMenuTitleScreen": "menu",
+  "runOptionMenu": "menu",
   "runPromptScreen": "menu",
   "runSaveMenu": "save",
   "runScrollingText": "menu",

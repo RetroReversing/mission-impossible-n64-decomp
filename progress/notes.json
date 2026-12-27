@@ -3375,7 +3375,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d9b3074425853134e12524988ecd85206e6836fd91525ddb9211429aecc263fa"
  },
  {
-  "function": "func_800564D0",
+  "function": "drawMenuBox",
   "text": "Best revision 7f15a8fbe337371a9769 (score 1836, 113 vs 117 insns). Display-list writer: gDPSetCombine/gRawWords packets, gfx pointer loaded from *arg0, eight 8-byte words. Changing arg1/arg2 from s16 to s32 helped (2236 -> 1836). Remaining diff: target has sll/sra 16 pairs on the arg1/arg2 clamp terms (suggests the original applies (s16) casts there) and a different register allocation for the gfx cursor (target loads it into t0 and copies to v0/v1/t1/t3/...; ours keeps it in v1). Next step: write the clamp terms with explicit (s16) casts, e.g. ((s16)arg1 & ((s16)~(s16)arg1 >> 15)) style, and check the t0 cursor by declaring gfx after the first gRawWords.",
   "by": "claude-haiku-79",
   "created_at": 1797204505.979863,
@@ -4090,7 +4090,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:affd43c2ce5b446f90408a0c54047344ddf367ebe847927a841e5381ac112e05"
  },
  {
-  "function": "func_8003B390",
+  "function": "runOptionMenu",
   "text": "Best 1773 (revision 66582ddb11bbc51937b3, from 2653). Tried: s32 var_s1 = arg0 copy in calls (1773, best); s16 var_s1 (2703); no-op sign-extension cast (no effect); single raw arg0 with s32 var_s4 copy for end test (3233). Remaining diff: frame 0x38 vs target 0x30; compiler keeps extra live copies (s5/s6), target uses only s0..s4; target s2 = tab base via lui/addiu; target s4 = raw arg0 copy used by the end test. Next step: keep only s0..s4 live (sign-extended arg0 copy only at the func_800277B4 call, drop separate var_s3) to bring frame to 0x30.\nvar_s1 = arg0 copy in calls, u8 prototype for func_8006C9BC with 0xDC; several copy variants\nscore 1773 best (from 2653); frame still 0x38 vs 0x30",
   "by": "claude-haiku-79",
   "created_at": 1797209373.688982,
@@ -4099,7 +4099,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:176a0d92da5827883c1e77a6095349877e968f67507147890995eb5bd1c42d05"
  },
  {
-  "function": "func_8003BA38",
+  "function": "runMenuDescription",
   "text": "Best 3675 (revision f4c1d5d0ff582d8df973): ONE case (temp==1) tested first with else-nesting for the rest. Target layout: beq to ONE block placed far after (0xdc), 'move $s4,$a3' in the first delay slot, ZERO case falls straight after the return-0 jump, FIVE case placed late. Tried: goto-based reordering with ONE block at the end (3900, worse); original m2c nesting (4510). Remaining diffs are block placement/order of the 0 and 5 cases plus s4 copy timing. Next step: try putting the 5-case in a separate block after the ZERO block with the ONE case between them, and try a 'u8 temp' copy of *arg4 for the 0x80 test.",
   "by": "claude-haiku-79",
   "created_at": 1797209479.4795892,
@@ -4108,7 +4108,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:265dd48a16aa8a34f828b1dbb39348157fd3f00010ac31977cf82eb12905971c"
  },
  {
-  "function": "func_8003BC4C",
+  "function": "drawTimerHud",
   "text": "Best 915 (92.8%, revision 8be007cbe04c2b9f5571): each sprintf call is written in full inside both D_80093D40 branches (4 calls, if/else format selection), char sp18[16], var_a0/var_a1_2 as u8 passed to func_8006C9A0(var_a0, var_a1_2, 0). Remaining diff: the final a1 selection (D_80093D42 vs 0x1F) and the 0xC8 constant: target emits a branch with addiu a1,0x80 / move a1,0 in delay slots and loads 0xC8 straight into a1; mine computes via xori/sll/andi and goes through v0. Tried: if (D42 < 0x1F) reordering (no change), moving var_a0=0xFF earlier (no change). Next step: assign var_a1_2 directly in each leaf of the final branch (0x80 in the >=0x1F arm, 0 otherwise) with no intermediate u8 variable, so gcc emits the two-way branch the target has.",
   "by": "claude-haiku-79",
   "created_at": 1797209554.362273,
@@ -4460,7 +4460,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0b0bf5c9d3658cd09c50d75fa3da116d689cc7cba5a992ab9abab60b09c7f4f3"
  },
  {
-  "function": "func_8000F598",
+  "function": "camSetPathPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without compiling. Not attempted. Starting point: the m2c draft (revision 0e17dac475afe66845bf). It uses M2C_FIELD on D_800BAB98 and arg0; that needs a typed struct for the 0x12 field and the 0xC/0x2/0x4/0x6 offsets before compiling.",
   "by": "claude-haiku-78",
   "created_at": 1797213645.125854,
@@ -5957,7 +5957,7 @@
   "score_after": 145694
  },
  {
-  "function": "func_8000F598",
+  "function": "camSetPathPoint",
   "text": "Best is 3286 (revision 84e986953446dbf0eb17, nested if-chain form). A flat || condition scored worse (3556). The void *func_8003D330 compare fix had no effect. Local repairs (sum_shape, constant_local, signedness) gave no gain. Target keeps arg0 in $t0, saves s0 (address of D_800BACF4, reused after the func_8003D330 call) and stores ra at 0x14. Candidates store ra at 0x10 and never use s0, so the prologue and register use are the first mismatch. Next step: make &D_800BACF4 live across the func_8003D330 call so gcc keeps it in s0.",
   "by": "claude-haiku-79",
   "created_at": 1797268439.070475,
@@ -6780,7 +6780,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:73459fbf40f5c68d3082b678a0e8dc9a4d30182ec799f971e771005fb6f9449e"
  },
  {
-  "function": "func_800564D0",
+  "function": "drawMenuBox",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 12700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 15382 under its own settings (the saved C: 1836); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703417.433265,

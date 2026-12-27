@@ -17,7 +17,7 @@ extern f32 viewOrigin, viewOriginY, viewOriginZ;
 extern Act *camLimitRecs;
 extern Act *camTargets;
 extern Act *D_800BAC74;
-extern u8 D_800BAD1A;
+extern u8 camUseOverride;
 void func_800040A0(Act *, s32);
 void func_8001066C(void);
 void func_80012520(s32, s16, f32 *, f32 *, f32 *);
@@ -29,7 +29,7 @@ f32 atan2Rad(f32, f32);
 f32 wrapAngleDeg(f32);
 void taskPoolFree(CamPath *);
 static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
-static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1A == 0) { return 1; } return 0; }
+static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOverride == 0) { return 1; } return 0; }
 
 /* Clears camera mode bit(s) arg0 and runs each mode's exit work: for the path-camera bit, snaps the eye and look points to the path's ends and frees the path; stops the related camera tasks; and chains to clearing the 0x800 bit when 0x400 is cleared with it unset. */ /* Clears camera mode bit(s) arg0 and runs each mode's exit work: restores the path camera's start and end points, stops the path's camera tasks, and recomputes the view when the last mode is cleared. */ void clearCameraMode(u16 arg0) {
     u16 *modePtr = &camMode;

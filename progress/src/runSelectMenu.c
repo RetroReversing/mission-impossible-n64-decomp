@@ -29,7 +29,7 @@ void emitCameraMatrices(Cmd **, s32, s32, f32 *, s32, s32, f32);
 void drawBlip(Cmd **, s16, u8);
 void func_80051DD8(Cmd **, s16, s16, s16, s16);
 void buildModelDl(Cmd **, Disp *);
-void func_800564D0(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
+void drawMenuBox(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 s32 func_80028820(s32, u16);
 void func_80027870(s32);
 void drawTitleText(Cmd **, s32);
@@ -119,7 +119,7 @@ s32 runSelectMenu(s16 arg0) {
             buildModelDl(&dl, dispObj);
             if (fade >= 0xA) {
                 fade -= 0xA;
-                func_800564D0(&dl, 0x2A, 0x59, 0x70, 0xBA, 0x1E, 0x1E, 0xFF, fade / 2);
+                drawMenuBox(&dl, 0x2A, 0x59, 0x70, 0xBA, 0x1E, 0x1E, 0xFF, fade / 2);
             }
             func_80027870(func_80028820(textHandle, item->m10));
             PKT(dl, 0xED000000, 0x5003C0);

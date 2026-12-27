@@ -1,0 +1,77 @@
+void func_8000E100(void);
+u16 getButtonsPressed(void);
+u8 timerExpired(s16);
+s32 func_80035DCC(void);
+void func_80035E04(void);
+void setMenuButtonLatch(s8);
+u8 func_80048C68(void);
+u8 func_80055524(void);
+void setTextAlpha(u8);
+void timerStart(s16, s16);
+s32 func_80052618(s16 *);
+s32 func_800526AC(s16 *);
+s32 drawOptionMenu(s32 *, s8, s8);
+s8 func_80055904(void);
+s32 drawBlip(s32 *, s16, s32);
+s32 beginFrameDl(void);
+s32 submitGfxTask(s32);
+s32 func_8006C2F0(void);
+s32 func_8006C3A4(s32 *);
+s32 func_8006E35C(s32);
+extern s16 optionBlips[];
+
+/* Runs an option menu until the player confirms or cancels. For timed menus (timed != 0) it also advances the highlight each timer tick and finishes when every option has been shown. Returns 1 on confirm or timeout, 0 on cancel. */
+s32 runOptionMenu(s16 timed) {
+    s32 frameDl;
+    s32 result;
+    s8 current;
+    s8 optionCount;
+
+    if (func_80055524()) {
+        if (timed != 0) {
+            func_80035E04();
+        }
+        setMenuButtonLatch(1);
+        return 0;
+    }
+    func_80052618(optionBlips);
+    func_8006E35C(func_80035DCC());
+    setTextAlpha(0xDC);
+    optionCount = func_80055904();
+    current = (timed != 0) ? 0 : -1;
+    timerStart(0, timed);
+    while (1) {
+        func_8000E100();
+        frameDl = beginFrameDl();
+        func_8006C3A4(&frameDl);
+        drawBlip(&frameDl, optionBlips[0], 0xFF);
+        drawBlip(&frameDl, optionBlips[3], 0xFF);
+        drawBlip(&frameDl, optionBlips[6], 0xFF);
+        drawOptionMenu(&frameDl, optionCount, current);
+        submitGfxTask(frameDl);
+        if (timed != 0 && timerExpired(0)) {
+            timerStart(0, timed);
+            if (++current > optionCount) {
+                result = 1;
+                break;
+            }
+        }
+        if (func_80048C68()) {
+            if ((getButtonsPressed() & 0x8000) || (getButtonsPressed() & 0x4000)) {
+                result = 0;
+                break;
+            }
+            if (getButtonsPressed() & 0x1000) {
+                result = 1;
+                break;
+            }
+        }
+    }
+    func_8006C2F0();
+    func_800526AC(optionBlips);
+    if (timed != 0) {
+        func_80035E04();
+    }
+    setMenuButtonLatch(1);
+    return result;
+}

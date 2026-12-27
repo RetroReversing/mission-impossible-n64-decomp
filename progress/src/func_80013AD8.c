@@ -1,6 +1,6 @@
 s32 getPlayer(void);
 void clearCameraMode(s32);
-void func_8000F598(s32, s16, s32, s32);
+void camSetPathPoint(s32, s16, s32, s32);
 void setCameraRail(void *, s16);
 typedef struct Row { s16 type; s16 v2; s16 v4; s16 v6; s16 v8; s16 vA; s16 vC; s16 vE; } Row;
 typedef struct Cfg { s32 count; Row *list; } Cfg;
@@ -19,7 +19,7 @@ void func_80013AD8(void) {
             if (camTarget.cur != i) {
                 if (row->type == 1) {
                     camTarget.cur = i;
-                    func_8000F598(getPlayer(), row->v2, -1, 0);
+                    camSetPathPoint(getPlayer(), row->v2, -1, 0);
                     i = camPathTable->count;
                 }
                 if (row->type == 2) {

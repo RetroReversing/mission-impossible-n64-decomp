@@ -25,7 +25,7 @@ void func_800562E4(s8); /* matched callee */
 u8 func_800562F0(void); /* matched callee */
 M2C_UNK drawHudMeter(s32);                         /* extern */
 M2C_UNK func_80027610();                            /* extern */
-M2C_UNK func_8003BC4C(s32);                         /* extern */
+M2C_UNK drawTimerHud(s32);                         /* extern */
 M2C_UNK updateStageTimer();                            /* extern */
 M2C_UNK func_800421BC(s32);                         /* extern */
 M2C_UNK drawRadar(s32);                         /* extern */
@@ -47,7 +47,7 @@ void func_80027540(s32 arg0) {
         func_800421BC(arg0);
     }
     if (func_8003BE4C() & 0xFF) {
-        func_8003BC4C(arg0);
+        drawTimerHud(arg0);
     }
     if (func_800562F0() & 0xFF) {
         drawRadar(arg0);

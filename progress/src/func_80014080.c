@@ -39,7 +39,7 @@ extern u16 camFlags;
 extern s16 D_800862A2;
 extern s16 D_800862A4;
 extern s16 D_800862A6;
-extern s32 D_800BAD1C;
+extern s32 camSnapFlag;
 #define C camState
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 u16 getButtonsPressed(void);
@@ -88,7 +88,7 @@ void func_80014080(void) {
         if (C.b88 != 1 && (getButtonsPressed() & 0x20)) {
             if (C.b89 == 1) {
                 C.b89 = 0;
-                if ((C.mode & 8) && D_800BAD1C != 0) {
+                if ((C.mode & 8) && camSnapFlag != 0) {
                     func_800166C4();
                 }
             } else {

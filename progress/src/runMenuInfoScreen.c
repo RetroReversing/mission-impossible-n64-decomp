@@ -26,7 +26,7 @@ void emitCameraMatrices(Cmd **, s32, s32, f32 *, s32, s32, f32);
 void drawBlip(Cmd **, s16, u8);
 void func_80051DD8(Cmd **, s16, s16, s16, s16);
 void func_80001F70(Cmd **, Obj *);
-void func_800564D0(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
+void drawMenuBox(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 s32 func_80028820(s32, u16);
 s32 getString(u16);
 void func_80027870(s32);
@@ -109,7 +109,7 @@ s32 runMenuInfoScreen(s16 index) {
             func_80001F70(&g, &obj);
             if (alpha >= 0xA) {
                 alpha -= 0xA;
-                func_800564D0(&g, 0x2A, 0x59, 0x70, 0xBA, 0x1E, 0x1E, 0xFF, alpha / 2);
+                drawMenuBox(&g, 0x2A, 0x59, 0x70, 0xBA, 0x1E, 0x1E, 0xFF, alpha / 2);
             }
             PKT(0xED000000, 0x5003C0);
             func_80027870(func_80028820(textTable, entry->m10));

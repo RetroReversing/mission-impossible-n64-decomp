@@ -1,9 +1,9 @@
 void func_800166C4(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
 extern u16 camMode;
-extern u8 D_800BAD1A;
+extern u8 camUseOverride;
 static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
-static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1A == 0) { return 1; } return 0; }
+static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOverride == 0) { return 1; } return 0; }
 extern f32 D_800BACA8, D_800BACAC, D_800BACB0, D_800BACB4, D_800BACB8, D_800BACBC; extern s16 D_800BACC0; extern s8 D_800BACC2;
 typedef struct { s16 id, x, y, z; } Pt; typedef struct { s32 pad[3]; Pt *pts; } Map; extern Map *camPathTable; void func_8003A6A0(void);
 void func_8000F974(s16 arg0, s16 arg1, s16 arg2) {

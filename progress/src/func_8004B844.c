@@ -26,7 +26,7 @@ void func_800527D4(Cmd **, char *);
 void func_80052874(s32, Cmd **);
 u8 func_80055234(void);
 void drawFillRect(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
-void func_800564D0(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
+void drawMenuBox(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void drawBlip(Cmd **, s16, u8);
 Cmd *beginFrameDl(void);
 void submitGfxTask(Cmd *);
@@ -84,14 +84,14 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
             } else if (D_8008AC36 == 2) {
                 OPENING(0xCC, 0x4A, 0x10C, 0xA8);
                 drawBlip(&g, menuHeaderIcon[8].id, 0xFF);
-                func_800564D0(&g, 0xCC, 0x4A, 0x10C, 0xA8, 0x1E, 0x1E, 0xFF, 0xF);
+                drawMenuBox(&g, 0xCC, 0x4A, 0x10C, 0xA8, 0x1E, 0x1E, 0xFF, 0xF);
                 PKT(0xED000000, 0x5003C0);
                 if (D_8008AC38++ >= 3) {
                     D_8008AC36++;
                 }
             } else if (D_8008AC36 > 2) {
                 drawBlip(&g, menuHeaderIcon[8].id, 0xFF);
-                func_800564D0(&g, 0xCC, 0x4A, 0x10C, 0xA8, 0x1E, 0x1E, 0xFF, 0xF);
+                drawMenuBox(&g, 0xCC, 0x4A, 0x10C, 0xA8, 0x1E, 0x1E, 0xFF, 0xF);
                 D_8008AC36 = 50;
             }
         } else {

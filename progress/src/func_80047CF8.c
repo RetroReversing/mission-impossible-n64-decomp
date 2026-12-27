@@ -66,7 +66,7 @@ void func_8003A630(s16);
 s16 func_8003A6DC(void);
 void updateMenuScreen(Cmd **);
 void func_8003A91C(void);
-s32 func_8003B390(s16);
+s32 runOptionMenu(s16);
 void showImageScreen(s16, s16, u8, s16, s32);
 void func_8003BE94(void);
 u8 func_8003C348(s32);
@@ -216,7 +216,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     D_800A9654 = func_80068820(arg0->rom, arg0->size);
     func_800551E0(D_800A9654);
     if (arg2 & 2) {
-        func_8003B390(20);
+        runOptionMenu(20);
     } else {
         func_80035E04();
     }

@@ -7,7 +7,7 @@ s32 func_80035DCC(void);
 void setMenuButtonLatch(s8);
 u8 func_80048C68(void);
 void timerStart(s16, s16);
-s32 func_8003BA38(s32 *, s32, s16 *, s16 *, u8 *);
+s32 runMenuDescription(s32 *, s32, s16 *, s16 *, u8 *);
 s32 func_80052618(s32 *);
 s32 func_800526AC(s32 *);
 s32 beginFrameDl(void);
@@ -15,7 +15,7 @@ s32 submitGfxTask(s32);
 s32 func_8006C2F0(void);
 s32 func_8006C3A4(s32 *);
 s32 func_8006E35C(s32);
-extern s32 D_80089314;
+extern s32 menuBlipX0;
 
 s8 func_8003B1A8(s16 arg0) {
     s32 sp18;
@@ -30,14 +30,14 @@ s8 func_8003B1A8(s16 arg0) {
     sp1C = 0;
     sp1E = 0;
     sp20 = 0;
-    func_80052618(&D_80089314);
+    func_80052618(&menuBlipX0);
     func_8006E35C(func_80035DCC());
     timerStart(2, 500);
     while (1) {
         sp18 = beginFrameDl();
         func_8006C3A4(&sp18);
         old = sp1E;
-        func_8003BA38(&sp18, h, &sp1C, &sp1E, &sp20);
+        runMenuDescription(&sp18, h, &sp1C, &sp1E, &sp20);
         submitGfxTask(sp18);
         func_8000E100();
         if (func_80048C68()) {
@@ -56,12 +56,12 @@ s8 func_8003B1A8(s16 arg0) {
     while (sp20 >= 0x33) {
         sp18 = beginFrameDl();
         func_8006C3A4(&sp18);
-        func_8003BA38(&sp18, h, &sp1C, &sp1E, &sp20);
+        runMenuDescription(&sp18, h, &sp1C, &sp1E, &sp20);
         submitGfxTask(sp18);
     }
     func_8006C2F0();
     setMenuButtonLatch(1);
-    func_800526AC(&D_80089314);
+    func_800526AC(&menuBlipX0);
     func_800286B8(h);
     return ret;
 }

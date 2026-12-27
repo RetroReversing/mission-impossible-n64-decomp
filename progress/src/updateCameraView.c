@@ -27,7 +27,7 @@ extern u8 D_800BAB8B;
 extern f32 viewOrigin;
 extern s32 viewOriginY;
 extern f32 viewOriginZ;
-extern s32 D_800BACF4;
+extern s32 camFollowObj;
 
 /* Runs the camera mode update picked by camMode, then, if the camera moved, rebuilds the view matrix into the other half of camMtxBuf and flips camMtxSide. */ void updateCameraView(void) {
     u8 moved = 0;
@@ -52,7 +52,7 @@ block_7:
             func_80015834();
             moved = 1;
         } else if ((camMode & 0x20) && ((u16) camMode < 0x40U)) {
-            if (!(camMode & 8) || (D_800BACF4 == getPlayer())) {
+            if (!(camMode & 8) || (camFollowObj == getPlayer())) {
                 updateFollowCam();
                 moved = 1;
             }

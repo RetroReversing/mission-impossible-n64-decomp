@@ -659,7 +659,7 @@
 <g><title>func_8000F4A0: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F598: {&#x27;matched&#x27;: 1}</title>
+<g><title>camSetPathPoint: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000F7A0: {&#x27;matched&#x27;: 1}</title>
@@ -1559,7 +1559,7 @@
 <g><title>func_8003B1A8: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003B390: {&#x27;matched&#x27;: 1}</title>
+<g><title>runOptionMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003B590: {&#x27;matched&#x27;: 1}</title>
@@ -1568,13 +1568,13 @@
 <g><title>showImageScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003BA38: {&#x27;matched&#x27;: 1}</title>
+<g><title>runMenuDescription: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003BC40: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003BC4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawTimerHud: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003BE4C: {&#x27;matched&#x27;: 1}</title>
@@ -2579,7 +2579,7 @@
 <g><title>drawFillRect: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800564D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawMenuBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800566B0: {&#x27;matched&#x27;: 1}</title>
