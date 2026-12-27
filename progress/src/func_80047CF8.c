@@ -82,7 +82,7 @@ void func_80046DF4(void);
 void func_80047B04(Cmd **);
 void func_80048C1C(s8);
 u8 func_80048C68(void);
-u8 func_8004E738(void);
+u8 runEntryMenu(void);
 void func_80053364(void);
 void func_80054A88(void);
 void func_80054BD8(void);
@@ -135,7 +135,7 @@ extern char D_80092010[];
 extern Scene *D_80096000;
 extern s32 D_80096004;
 extern u8 D_80096008;
-extern s16 D_8009600A;
+extern s16 splitTolerance;
 extern s16 D_8009600C;
 extern u16 D_8009600E;
 extern u16 D_80096010;
@@ -200,7 +200,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
 
     D_800BAF80 = 1;
     D_8009600C = 10;
-    D_8009600A = 5000;
+    splitTolerance = 5000;
     func_800331E0(0xFF);
     func_8006C2F0();
     func_800633E4();
@@ -392,7 +392,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             func_8000C764();
             func_8000C948();
             func_80048C1C(1);
-            if (func_8004E738()) {
+            if (runEntryMenu()) {
                 break;
             }
             func_8000E100();

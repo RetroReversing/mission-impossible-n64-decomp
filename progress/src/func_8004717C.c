@@ -1,6 +1,6 @@
 f32 wrapAngleDeg(f32);
-extern s8 D_80096015;
-extern s8 D_80096016;
+extern s8 zClipMode;
+extern s8 xClipMode;
 static inline s8 side1(f64 a) {
     f64 t;
     t = a;
@@ -43,6 +43,6 @@ void func_8004717C(f64 arg0) {
     f64 t;
 
     t = wrapAngleDeg(arg0);
-    D_80096015 = side1(t);
-    D_80096016 = side2(t);
+    zClipMode = side1(t);
+    xClipMode = side2(t);
 }

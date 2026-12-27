@@ -25,7 +25,7 @@ M2C_UNK osInvalDCache(s32, s32);                    /* extern */
 extern u32 D_8008E530;
 extern M2C_UNK D_8009DCC0;
 
-void func_80068638(s32 arg0, s32 arg1, u32 arg2) {
+void romDmaRead(s32 arg0, s32 arg1, u32 arg2) {
     char sp20[0x18];
     s32 temp_v0;
     s32 var_a1;

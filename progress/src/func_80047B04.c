@@ -16,7 +16,7 @@ s32 func_800360B8();
 s32 func_8004518C();
 s32 func_80045434();
 s32 func_8004717C(f64);                         /* extern */
-s32 func_80047770();
+s32 walkSplitTree();
 s32 makeRotYMtxF(f32 *, f32);                  /* extern */
 extern char D_800898F0[];
 extern s32 D_80096004;
@@ -54,7 +54,7 @@ void func_80047B04(s32 arg0) {
     func_80062AC0();
     func_80063038();
     if (D_80096004 != 0) {
-        func_80047770(arg0, D_80096004, (s16) (s32) sp18, (s16) (s32) sp1C, (s32) (s16) (s32) sp20);
+        walkSplitTree(arg0, D_80096004, (s16) (s32) sp18, (s16) (s32) sp1C, (s32) (s16) (s32) sp20);
     }
     func_8004518C(arg0);
     func_80045434(arg0);

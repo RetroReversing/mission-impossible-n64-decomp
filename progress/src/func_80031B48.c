@@ -34,7 +34,7 @@ void func_80063928(s16, s16 *, s16 *);
 u16 func_8006395C(s16);
 void func_800638C8(s16, Tex **);
 void func_80063858(s16, s32, Tex **);
-void func_80068358(FMtx *, f32, f32, f32);
+void mtxSetTranslate(FMtx *, f32, f32, f32);
 void guMtxF2L(FMtx *, MtxL *);
 void osWritebackDCache(void *, s32);
 extern u8 D_80093AE6;
@@ -129,7 +129,7 @@ void func_80031B48(Packet **arg0, Rec *p) {
     }
     i = 0;
     makeRotYMtxF(&m, func_8000EC98() - 180.0f);
-    func_80068358(&m, p->x, p->y, p->z);
+    mtxSetTranslate(&m, p->x, p->y, p->z);
     guMtxF2L(&m, &p->mtx[D_80093AE6]);
     PKT(0x01040040, (u32) &p->mtx[D_80093AE6] - 0x80000000);
     osWritebackDCache(&p->mtx[D_80093AE6], 0x40);

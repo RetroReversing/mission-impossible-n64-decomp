@@ -1304,7 +1304,7 @@
 <g><title>updateAndDrawPart: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002BACC: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawParticle: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002BE60: {&#x27;matched&#x27;: 1}</title>
@@ -2069,7 +2069,7 @@
 <g><title>func_800474A4: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047770: {&#x27;matched&#x27;: 1}</title>
+<g><title>walkSplitTree: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80047B04: {&#x27;matched&#x27;: 1}</title>
@@ -2174,7 +2174,7 @@
 <g><title>func_8004E47C: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004E738: {&#x27;matched&#x27;: 1}</title>
+<g><title>runEntryMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004EAD0: {&#x27;matched&#x27;: 1}</title>
@@ -3698,7 +3698,7 @@
 <g><title>offsetObjectPosition: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068358: {&#x27;matched&#x27;: 1}</title>
+<g><title>mtxSetTranslate: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068368: {&#x27;matched&#x27;: 1}</title>
@@ -3728,7 +3728,7 @@
 <g><title>func_80068614: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068638: {&#x27;matched&#x27;: 1}</title>
+<g><title>romDmaRead: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068820: {&#x27;matched&#x27;: 1}</title>
@@ -3782,7 +3782,7 @@
 <g><title>func_80069954: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006A118: {&#x27;matched&#x27;: 1}</title>
+<g><title>inflateStored: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006A4BC: {&#x27;matched&#x27;: 1}</title>

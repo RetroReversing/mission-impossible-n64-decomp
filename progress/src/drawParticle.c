@@ -27,15 +27,16 @@ typedef struct {
     u16 flags;
 } Part;
 typedef struct { u16 w; u16 h; u32 pad4; u8 data[1]; } Tex;
+
 s32 *func_80066BEC(u32);
 void func_80066C80(void);
 void guScaleF(void *, f32, f32, f32);
-void func_80068358(void *, f32, f32, f32);
+void mtxSetTranslate(void *, f32, f32, f32);
 u16 func_800635E0(s16);
 void func_80063858(s16, s32, Tex **);
 void guMtxF2L(void *, void *);
 void osWritebackDCache(void *, s32);
-extern u32 D_80087D58[];
+extern u32 partSetupDl[];
 extern s8 partDlState;
 extern u8 partMtxSlot;
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -45,17 +46,20 @@ extern u8 partMtxSlot;
 #define CALC_DXT(w, b) (((1 << 11) + TXL2WORDS(w, b) - 1) / TXL2WORDS(w, b))
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (u32) (b); }
 
-void func_8002BACC(Cmd **arg0, Part *arg1) {
+/* Emits the display list commands that draw one particle: fades it out over
+   its last frames, scales and places its billboard matrix, uploads the matrix
+   and texture, and draws it. Advances the caller's command pointer. */
+void drawParticle(Cmd **cmdPtr, Part *part) {
     f32 m[4][4];
-    Cmd *g = *arg0;
+    Cmd *g = *cmdPtr;
     Tex *tex = NULL;
     s32 *model;
     s32 dl;
 
-    if (arg1->life < 50) {
-        arg1->x0 -= 20;
-        if (arg1->x0 < 0) {
-            arg1->alive = 0;
+    if (part->life < 50) {
+        part->x0 -= 20;
+        if (part->x0 < 0) {
+            part->alive = 0;
             func_80066C80();
             return;
         }
@@ -63,17 +67,17 @@ void func_8002BACC(Cmd **arg0, Part *arg1) {
     model = func_80066BEC(0x83);
     dl = *(s32 *) *model;
     PKT(0xBC003406, (u32) model - 0x80000000);
-    guScaleF(m, arg1->size, arg1->size, arg1->size);
-    arg1->size += arg1->rx;
-    func_80068358(m, arg1->x, arg1->y, arg1->z);
-    guMtxF2L(m, &arg1->mtx[partMtxSlot]);
-    osWritebackDCache(&arg1->mtx[partMtxSlot], 0x40);
-    PKT(0x01040040, (u32) &arg1->mtx[partMtxSlot] - 0x80000000);
+    guScaleF(m, part->size, part->size, part->size);
+    part->size += part->rx;
+    mtxSetTranslate(m, part->x, part->y, part->z);
+    guMtxF2L(m, &part->mtx[partMtxSlot]);
+    osWritebackDCache(&part->mtx[partMtxSlot], 0x40);
+    PKT(0x01040040, (u32) &part->mtx[partMtxSlot] - 0x80000000);
     PKT(0xB6000000, 0x3000);
-    func_800635E0(arg1->tex);
-    func_80063858(arg1->tex, 0, &tex);
+    func_800635E0(part->tex);
+    func_80063858(part->tex, 0, &tex);
     if (partDlState != 2) {
-        PKT(0x06000000, D_80087D58);
+        PKT(0x06000000, partSetupDl);
         partDlState = 2;
     }
     PKT(0xFD180000, tex->data);
@@ -86,5 +90,5 @@ void func_8002BACC(Cmd **arg0, Part *arg1) {
     PKT(0x06000000, dl);
     PKT(0xBD000000, 0);
     PKT(0xB6000000, 0x60000);
-    *arg0 = g;
+    *cmdPtr = g;
 }

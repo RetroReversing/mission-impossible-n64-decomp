@@ -1,43 +1,43 @@
-void func_80068638(s32, s32, u32);
+void romDmaRead(s32, s32, u32);
 s32 func_8006B358(s32 *);
 void memcpy(s32, s32, u32);
 extern s32 infInptr;
-extern s32 D_8009EAF4;
-extern s32 D_8009EAF8;
-extern s32 D_8009EAFC;
-extern u32 D_8009EB00;
-extern u32 D_8009EB04;
-extern s32 D_8009EB08;
-extern s32 D_8009EB0C;
+extern s32 infOutptr;
+extern s32 infSrcAddr;
+extern s32 infInbuf;
+extern u32 infInbufSize;
+extern u32 infSrcLeft;
+extern s32 infBitBuf;
+extern s32 infBitCount;
 
 s32 func_8006B5FC(s32 arg0, s32 arg1, u32 arg2, s32 arg3, u32 arg4) {
     s32 sp10;
     s32 var_v0;
     u32 var_s0;
 
-    D_8009EAF8 = arg0;
-    D_8009EAFC = arg3;
-    D_8009EB04 = arg2;
-    D_8009EB00 = arg4;
+    infSrcAddr = arg0;
+    infInbuf = arg3;
+    infSrcLeft = arg2;
+    infInbufSize = arg4;
     if (arg2 != 0) {
         if (arg2 < arg4) {
             var_s0 = arg2;
-            D_8009EB04 = 0;
+            infSrcLeft = 0;
         } else {
             var_s0 = arg4;
-            D_8009EB04 = arg2 - var_s0;
+            infSrcLeft = arg2 - var_s0;
         }
-        if ((D_8009EAF8 & 0xF0000000) == 0x80000000) {
-            memcpy(D_8009EAFC, D_8009EAF8, var_s0);
+        if ((infSrcAddr & 0xF0000000) == 0x80000000) {
+            memcpy(infInbuf, infSrcAddr, var_s0);
         } else {
-            func_80068638(D_8009EAF8, D_8009EAFC, var_s0);
+            romDmaRead(infSrcAddr, infInbuf, var_s0);
         }
-        D_8009EAF8 += var_s0;
+        infSrcAddr += var_s0;
     }
-    D_8009EAF4 = arg1;
-    D_8009EB0C = 0;
-    D_8009EB08 = 0;
-    infInptr = D_8009EAFC;
+    infOutptr = arg1;
+    infBitCount = 0;
+    infBitBuf = 0;
+    infInptr = infInbuf;
 loop_9:
     var_v0 = func_8006B358(&sp10);
     if (var_v0 != 0) {

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 func_8002AF68();
 s32 updateAndDrawPart();
-s32 func_8002BACC();
+s32 drawParticle();
 
 void func_8002A8A8(s32 arg0, void *arg1) {
     u16 temp_v1;
@@ -29,7 +29,7 @@ void func_8002A8A8(s32 arg0, void *arg1) {
         return;
     }
     if (temp_v1 & 0x20) {
-        func_8002BACC();
+        drawParticle();
         return;
     }
     if (temp_v1 & 0x40) {

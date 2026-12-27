@@ -1,4 +1,4 @@
-s32 func_80068638(s32, s32, s32);
+s32 romDmaRead(s32, s32, s32);
 s32 func_8006B5FC(s32, s32, u32, s32, u32);
 s32 taskAlloc(u32);
 s32 taskPoolFree(s32);
@@ -54,7 +54,7 @@ static inline u8 load(PakTable *t, u32 i, s32 dst) {
         if (f == NULL) {
             return 0;
         }
-        func_80068638(f->data, dst, f->size);
+        romDmaRead(f->data, dst, f->size);
         return 1;
     }
     room = func_8006BD28();

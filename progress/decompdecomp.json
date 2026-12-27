@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798333443.228178,
- "revision": 1929,
+ "saved_at": 1798333634.678646,
+ "revision": 1935,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2655,10 +2655,10 @@
    "matched_by": "manual-86301aa2b5f84ae7",
    "readable": true
   },
-  "func_8002BACC": {
+  "drawParticle": {
    "vram": 2147662540,
    "matched_by": "manual-86301aa2b5f84ae7",
-   "readable": false
+   "readable": true
   },
   "func_8002BE60": {
    "vram": 2147663456,
@@ -3956,14 +3956,12 @@
   "func_80046B30": {
    "vram": 2147773232,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046B30.c"
+   "readable": false
   },
   "func_80046B44": {
    "vram": 2147773252,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046B44.c"
+   "readable": false
   },
   "func_80046B50": {
    "vram": 2147773264,
@@ -4086,14 +4084,12 @@
   "func_800474A4": {
    "vram": 2147775652,
    "matched_by": "manual-93f4019658c44254",
-   "readable": false,
-   "build": "src/main/func_800474A4.c"
+   "readable": false
   },
-  "func_80047770": {
+  "walkSplitTree": {
    "vram": 2147776368,
    "matched_by": "manual-d75b74805e324391",
-   "readable": false,
-   "build": "src/main/func_80047770.c"
+   "readable": true
   },
   "func_80047B04": {
    "vram": 2147777284,
@@ -4272,10 +4268,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_8004E738": {
+  "runEntryMenu": {
    "vram": 2147804984,
    "matched_by": "manual-1a8d4e8f05c74a9f",
-   "readable": false
+   "readable": true
   },
   "func_8004EAD0": {
    "vram": 2147805904,
@@ -7072,11 +7068,10 @@
    "readable": false,
    "build": "src/main/offsetObjectPosition.c"
   },
-  "func_80068358": {
+  "mtxSetTranslate": {
    "vram": 2147910488,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80068358.c"
+   "readable": false
   },
   "func_80068368": {
    "vram": 2147910504,
@@ -7130,7 +7125,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80068638": {
+  "romDmaRead": {
    "vram": 2147911224,
    "matched_by": "",
    "readable": false
@@ -7178,8 +7173,7 @@
   "func_80068B58": {
    "vram": 2147912536,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80068B58.c"
+   "readable": false
   },
   "func_80068BB4": {
    "vram": 2147912628,
@@ -7194,8 +7188,7 @@
   "func_80068E98": {
    "vram": 2147913368,
    "matched_by": "manual-571636785e91480d",
-   "readable": false,
-   "build": "src/main/func_80068E98.c"
+   "readable": false
   },
   "func_80068FA0": {
    "vram": 2147913632,
@@ -7229,10 +7222,10 @@
    "matched_by": "manual-6ec72f8f5c0e44d9",
    "readable": false
   },
-  "func_8006A118": {
+  "inflateStored": {
    "vram": 2147918104,
    "matched_by": "manual-0912395f86274d93",
-   "readable": false
+   "readable": true
   },
   "func_8006A4BC": {
    "vram": 2147919036,
@@ -8875,8 +8868,7 @@
   "alRaw16Pull": {
    "vram": 2147988868,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alRaw16Pull.c"
+   "readable": true
   },
   "alLoadParam": {
    "vram": 2147989792,
@@ -12014,7 +12006,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002BACC",
+   "name": "drawParticle",
    "vram": 2147662540,
    "size": 916,
    "status": "open"
@@ -13544,7 +13536,7 @@
    "status": "open"
   },
   {
-   "name": "func_80047770",
+   "name": "walkSplitTree",
    "vram": 2147776368,
    "size": 916,
    "status": "open"
@@ -13754,7 +13746,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004E738",
+   "name": "runEntryMenu",
    "vram": 2147804984,
    "size": 920,
    "status": "open"
@@ -16802,7 +16794,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068358",
+   "name": "mtxSetTranslate",
    "vram": 2147910488,
    "size": 16,
    "status": "open"
@@ -16862,7 +16854,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068638",
+   "name": "romDmaRead",
    "vram": 2147911224,
    "size": 480,
    "status": "open"
@@ -16970,7 +16962,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006A118",
+   "name": "inflateStored",
    "vram": 2147918104,
    "size": 932,
    "status": "open"
@@ -19888,6 +19880,12 @@
    "kind": "func"
   },
   {
+   "name": "drawParticle",
+   "address": 2147662540,
+   "size": 916,
+   "kind": "func"
+  },
+  {
    "name": "floorHeightAt",
    "address": 2147694692,
    "size": 432,
@@ -19966,6 +19964,12 @@
    "kind": "func"
   },
   {
+   "name": "walkSplitTree",
+   "address": 2147776368,
+   "size": 916,
+   "kind": "func"
+  },
+  {
    "name": "runMenuLoop",
    "address": 2147783284,
    "size": 1532,
@@ -19993,6 +19997,12 @@
    "name": "runKeyPromptPage",
    "address": 2147803136,
    "size": 1148,
+   "kind": "func"
+  },
+  {
+   "name": "runEntryMenu",
+   "address": 2147804984,
+   "size": 920,
    "kind": "func"
   },
   {
@@ -20164,9 +20174,27 @@
    "kind": "func"
   },
   {
+   "name": "mtxSetTranslate",
+   "address": 2147910488,
+   "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "romDmaRead",
+   "address": 2147911224,
+   "size": 480,
+   "kind": "func"
+  },
+  {
    "name": "huft_free",
    "address": 2147916056,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "inflateStored",
+   "address": 2147918104,
+   "size": 932,
    "kind": "func"
   },
   {
@@ -21634,6 +21662,12 @@
    "kind": "data"
   },
   {
+   "name": "partSetupDl",
+   "address": 2148040024,
+   "size": 4176,
+   "kind": "data"
+  },
+  {
    "name": "titleAnimStep",
    "address": 2148045536,
    "size": 2,
@@ -21697,6 +21731,12 @@
    "name": "keyPageIcons",
    "address": 2148048868,
    "size": 6,
+   "kind": "data"
+  },
+  {
+   "name": "entryMenuItems",
+   "address": 2148049016,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -21928,6 +21968,24 @@
    "kind": "bss"
   },
   {
+   "name": "splitTolerance",
+   "address": 2148098058,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "zClipMode",
+   "address": 2148098069,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "xClipMode",
+   "address": 2148098070,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "cameras",
    "address": 2148123760,
    "size": 4,
@@ -21948,6 +22006,48 @@
   {
    "name": "infInptr",
    "address": 2148133616,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "infOutptr",
+   "address": 2148133620,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "infSrcAddr",
+   "address": 2148133624,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "infInbuf",
+   "address": 2148133628,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "infInbufSize",
+   "address": 2148133632,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "infSrcLeft",
+   "address": 2148133636,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "infBitBuf",
+   "address": 2148133640,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "infBitCount",
+   "address": 2148133644,
    "size": 4,
    "kind": "bss"
   },
@@ -25319,7 +25419,7 @@
   },
   {
    "address": 2148098058,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -26974,7 +27074,7 @@
   },
   {
    "address": 2148249472,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -27132,6 +27232,7 @@
   "alAdpcmPull": "audio",
   "alEnvmixerPull": "audio",
   "alFxPull": "audio",
+  "alRaw16Pull": "audio",
   "amInit": "audio",
   "applyWeaponSettings": "collision",
   "boxInViewCone": "collision",
@@ -27142,6 +27243,7 @@
   "drawHudMeter": "hud",
   "drawMenuScreen": "menu",
   "drawOptionMenu": "menu",
+  "drawParticle": "gfx",
   "drawRadar": "hud",
   "drawTimedHudMessages": "hud",
   "eepromWriteBlocks": "save",
@@ -27152,6 +27254,7 @@
   "fireWeapon": "collision",
   "getRefDistance": "ai",
   "guLookAtHiliteF": "gfx",
+  "inflateStored": "disk",
   "initEntityPath": "ai",
   "moveCameraAlongPath": "camera",
   "moveMenuCursor": "menu",
@@ -27160,6 +27263,7 @@
   "placeTwoShotCamera": "camera",
   "resolveSweepPosition": "collision",
   "rotateVec2Deg": "camera",
+  "runEntryMenu": "menu",
   "runKeyPromptPage": "menu",
   "runMenuInfoScreen": "menu",
   "runMenuLoop": "menu",
@@ -27180,7 +27284,8 @@
   "updateObjVisibility": "camera",
   "updateObjects": "ai",
   "updatePathFollower": "ai",
-  "updateSeqChannel": "audio"
+  "updateSeqChannel": "audio",
+  "walkSplitTree": "collision"
  },
  "set_aside": [
   {

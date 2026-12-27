@@ -1,4 +1,4 @@
-s32 func_80068638(s32, s32, s32);
+s32 romDmaRead(s32, s32, s32);
 s32 func_8006B5FC(s32, s32, u32, s32, u32);
 s32 taskAlloc(s32);
 s32 taskPoolFree(s32);
@@ -33,7 +33,7 @@ s32 func_80068BB4(void *arg0, u32 arg1, s32 arg2)
       }
       if (var_v1 != NULL)
       {
-        func_80068638(*((s32 *) (((char *) var_v1) + 0xC)), arg2, *((s32 *) (((char *) var_v1) + 4)));
+        romDmaRead(*((s32 *) (((char *) var_v1) + 0xC)), arg2, *((s32 *) (((char *) var_v1) + 4)));
         return 1;
       }
       return 0;
