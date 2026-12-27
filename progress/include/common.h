@@ -165,3 +165,10 @@ typedef struct DepthEntry {
     s32 unk0;
     f32 z;
 } DepthEntry;
+
+/* Table of 0x14-byte entries; the field at +8 of the table is a handle that must be nonzero. */
+typedef struct EntryTable {
+    u32 count;
+    void *entries;
+    s32 handle;
+} EntryTable;

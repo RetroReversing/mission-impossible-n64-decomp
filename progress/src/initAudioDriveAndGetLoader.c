@@ -25,14 +25,14 @@ extern s32 D_800A5198;
 extern s32 amDmaBufs;
 extern M2C_UNK amDmaGetPhysAddr;
 
-M2C_UNK *initAudioDriveAndGetLoader(u8 **arg0) {
-    u8 *__base_D_8013D7E0;
-    __base_D_8013D7E0 = &amDma;
-    if ((*__base_D_8013D7E0) == 0) {
+/* Starts the audio DMA state on first use (resetting its counters), stores its address in outState, and returns the physical-address callback. */ M2C_UNK *initAudioDriveAndGetLoader(u8 **outState) {
+    u8 *dmaState;
+    dmaState = &amDma;
+    if ((*dmaState) == 0) {
         D_800A5194 = 0;
-        (*__base_D_8013D7E0) = 1;
+        (*dmaState) = 1;
         D_800A5198 = amDmaBufs;
     }
-    *arg0 = __base_D_8013D7E0;
+    *outState = dmaState;
     return &amDmaGetPhysAddr;
 }

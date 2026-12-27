@@ -16,19 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 compareSortDepth(void *arg0, void *arg1) {
-    f32 temp_fv0;
-    f32 temp_fv1;
-    s32 var_v0;
+/* Sort comparator: orders two entries by their depth field at offset 4, ascending (returns -1, 0 or 1). */ s32 compareSortDepth(void *entryA, void *entryB) {
+    f32 depthB;
+    f32 depthA;
+    s32 order;
 
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 4);
-    temp_fv0 = M2C_FIELD(arg1, f32 *, 4);
-    if (temp_fv0 < temp_fv1) {
+    depthA = M2C_FIELD(entryA, f32 *, 4);
+    depthB = M2C_FIELD(entryB, f32 *, 4);
+    if (depthB < depthA) {
         return 1;
     }
-    var_v0 = -1;
-    if (!(temp_fv1 < temp_fv0)) {
-        var_v0 = 0;
+    order = -1;
+    if (!(depthA < depthB)) {
+        order = 0;
     }
-    return var_v0;
+    return order;
 }

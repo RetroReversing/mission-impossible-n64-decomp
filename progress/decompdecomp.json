@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798354523.963497,
- "revision": 2558,
+ "saved_at": 1798354671.261209,
+ "revision": 2561,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -6541,7 +6541,7 @@
   "compareSortDepth": {
    "vram": 2147889396,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "drawSortedObjs": {
    "vram": 2147889460,
@@ -6807,11 +6807,10 @@
    "readable": false,
    "build": "src/main/getBankInfo.c"
   },
-  "func_80068A10": {
+  "getEntryHandle": {
    "vram": 2147912208,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80068A10.c"
+   "readable": true
   },
   "findNamedEntry": {
    "vram": 2147912272,
@@ -7530,8 +7529,7 @@
   "decodeVarLenAndStore": {
    "vram": 2147949508,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/decodeVarLenAndStore.c"
+   "readable": true
   },
   "func_80071C04": {
    "vram": 2147949572,
@@ -7717,8 +7715,7 @@
   "handleAudioUnderrun": {
    "vram": 2147952808,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/handleAudioUnderrun.c"
+   "readable": true
   },
   "amDmaGetPhysAddr": {
    "vram": 2147952872,
@@ -7728,7 +7725,7 @@
   "initAudioDriveAndGetLoader": {
    "vram": 2147953328,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "clearAudioDmaQueue": {
    "vram": 2147953392,
@@ -7783,8 +7780,7 @@
   "_freePVoice": {
    "vram": 2147955268,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/_freePVoice.c"
+   "readable": true
   },
   "timeToSamplesNoRound": {
    "vram": 2147955332,
@@ -7934,11 +7930,10 @@
    "readable": false,
    "build": "src/main/guRandom.c"
   },
-  "func_80074EF0": {
+  "readAiLength": {
    "vram": 2147962608,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80074EF0.c"
+   "readable": false
   },
   "osAiSetFrequency": {
    "vram": 2147962624,
@@ -8068,8 +8063,7 @@
   "__osSetGlobalIntMask": {
    "vram": 2147971568,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osSetGlobalIntMask.c"
+   "readable": true
   },
   "osSetThreadPri": {
    "vram": 2147971632,
@@ -16295,7 +16289,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068A10",
+   "name": "getEntryHandle",
    "vram": 2147912208,
    "size": 64,
    "status": "open"
@@ -17639,7 +17633,7 @@
    "status": "open"
   },
   {
-   "name": "func_80074EF0",
+   "name": "readAiLength",
    "vram": 2147962608,
    "size": 16,
    "status": "open"
@@ -23425,6 +23419,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptLatchStackValue",
+   "address": 2147874432,
+   "size": 64,
+   "kind": "func"
+  },
+  {
    "name": "scriptSetInteractorBounds",
    "address": 2147874496,
    "size": 204,
@@ -24094,6 +24094,12 @@
    "name": "getBankInfo",
    "address": 2147912160,
    "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "getEntryHandle",
+   "address": 2147912208,
+   "size": 64,
    "kind": "func"
   },
   {
@@ -25114,6 +25120,12 @@
    "name": "guRandom",
    "address": 2147962560,
    "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "readAiLength",
+   "address": 2147962608,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -27196,6 +27208,12 @@
    "name": "amLastInfo",
    "address": 2148067312,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "audioUnderrunPending",
+   "address": 2148067316,
+   "size": 12,
    "kind": "data"
   },
   {
@@ -33385,12 +33403,12 @@
   },
   {
    "address": 2148159888,
-   "type": "AMDMAState_",
+   "type": "u8",
    "source": "match"
   },
   {
    "address": 2148159892,
-   "type": "char[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -33415,7 +33433,7 @@
   },
   {
    "address": 2148159948,
-   "type": "AMDMABuffer_ *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -34633,6 +34651,7 @@
   "__osPfsRequestOneChannel": "os",
   "__osPfsSelectBank": "disk",
   "__osResetGlobalIntMask": "os",
+  "__osSetGlobalIntMask": "os",
   "__osSetTimerIntr": "os",
   "__osSiCreateAccessQueue": "os",
   "__osSiGetAccess": "os",
@@ -34651,6 +34670,7 @@
   "_allocatePVoice": "audio",
   "_collectPVoices": "audio",
   "_filterBuffer": "audio",
+  "_freePVoice": "audio",
   "_frexpf": "math",
   "_loadBuffer": "audio",
   "_loadOutputBuffer": "audio",
@@ -34801,6 +34821,7 @@
   "collideNodeCollectAreas": "collision",
   "collisionSlotsInit": "collision",
   "compareDepthZ": "camera",
+  "compareSortDepth": "camera",
   "computeAnimAverage": "audio",
   "computeRampRate": "audio",
   "computeSweepBounds": "collision",
@@ -34823,6 +34844,7 @@
   "decodeChunk": "audio",
   "decodeDeltaSample": "audio",
   "decodePosStream": "audio",
+  "decodeVarLenAndStore": "audio",
   "divideByFrameDelta": "math",
   "dmaReadNamedEntry": "disk",
   "drawAnimatedObj": "gfx",
@@ -34922,6 +34944,7 @@
   "getChannelIdByKey": "audio",
   "getControllerStick": "menu",
   "getElapsedTimerTicks": "os",
+  "getEntryHandle": "disk",
   "getFacingSector": "math",
   "getFirstPadButtons": "os",
   "getFlaggedPathNeighbor": "ai",
@@ -34962,6 +34985,7 @@
   "guTranslate": "math",
   "guTranslateF": "math",
   "haltGame": "os",
+  "handleAudioUnderrun": "audio",
   "handleEepromResult": "save",
   "hasActiveSpecialSlot": "menu",
   "heapFreeBytes": "disk",
@@ -34973,6 +34997,7 @@
   "inflateFromSource": "disk",
   "inflateStored": "disk",
   "initAnimBanks": "audio",
+  "initAudioDriveAndGetLoader": "audio",
   "initBankArchive": "disk",
   "initBankSystem": "disk",
   "initControllerPaks": "disk",

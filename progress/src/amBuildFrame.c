@@ -12,7 +12,7 @@ extern void *amSched;
 extern u64 D_80083E60[], D_80083F30[], D_80085360[], D_80090DE0[];
 Acmd_ *alAudioFrame();
 void clearAudioDmaQueue();
-u32 func_80074EF0();
+u32 readAiLength();
 void *schedGetCmdQueue();
 s32 osVirtualToPhysical();
 s32 osSendMesg();
@@ -33,7 +33,7 @@ s32 amBuildFrame(AudioInfo_ *info, AudioInfo_ *last) {
     if (last) {
         amStartDma(last->data, last->frameSamples << 2);
     }
-    samplesLeft = func_80074EF0() >> 2;
+    samplesLeft = readAiLength() >> 2;
     info->frameSamples = (16 + (D_800A51A0 - samplesLeft + D_800A51DC)) & ~0xF;
     if (info->frameSamples < amMinFrameSamples) {
         info->frameSamples = amMinFrameSamples;
