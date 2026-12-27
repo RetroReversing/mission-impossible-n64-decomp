@@ -160,7 +160,7 @@ M2C_UNK func_80060F18(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060F60(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060FD0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80061028(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80061080(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptStopInteractorActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80061110(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8006113C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80061168(s32, s32, M2C_UNK);           /* extern */
@@ -599,7 +599,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_80061028(arg0, arg1, arg2);
         return;
     case 0xF2:
-        func_80061080(arg0, arg1, arg2);
+        scriptStopInteractorActor(arg0, arg1, arg2);
         return;
     case 0xF3:
         func_800609D4(arg0, arg1, arg2);

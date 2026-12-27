@@ -437,7 +437,7 @@
 <g><title>func_8000D37C: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000D400: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSoundSlotParams: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000D494: {&#x27;matched&#x27;: 1}</title>
@@ -2948,7 +2948,7 @@
 <g><title>func_8005A71C: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A78C: {&#x27;matched&#x27;: 1}</title>
+<g><title>findTaskListIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>findInteractor: {&#x27;matched&#x27;: 1}</title>
@@ -3434,7 +3434,7 @@
 <g><title>func_80061028: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80061080: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStopInteractorActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80061110: {&#x27;matched&#x27;: 1}</title>
@@ -4037,7 +4037,7 @@
 <g><title>setChannelValueByOwner: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006FAC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setVoiceChannelsByOwner: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006FB38: {&#x27;matched&#x27;: 1}</title>

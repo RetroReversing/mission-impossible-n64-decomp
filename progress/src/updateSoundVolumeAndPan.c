@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 objHasFlags(void *, s32); /* matched callee */
 M2C_UNK getSoundVolumeAndPan(void *, u8 *, u8 *);          /* extern */
-M2C_UNK func_8006FA68(s32, u8);                     /* extern */
-M2C_UNK func_8006FAC8(s32, u8);                     /* extern */
+M2C_UNK setChannelValueByOwner(s32, u8);                     /* extern */
+M2C_UNK setVoiceChannelsByOwner(s32, u8);                     /* extern */
 extern u16 D_80086232;
 extern u8 D_80086235;
 extern s32 soundHandle;
@@ -36,7 +36,7 @@ extern void *soundSourceObj;
             pan = 0x80;
             volume = D_80086235;
         }
-        func_8006FA68(soundHandle, volume);
-        func_8006FAC8(soundHandle, pan);
+        setChannelValueByOwner(soundHandle, volume);
+        setVoiceChannelsByOwner(soundHandle, pan);
     }
 }

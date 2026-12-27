@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798347307.0074959,
- "revision": 2374,
+ "saved_at": 1798347423.412576,
+ "revision": 2377,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1069,10 +1069,10 @@
    "matched_by": "manual-69565bf1bc23432d",
    "readable": false
   },
-  "func_8000D400": {
+  "setSoundSlotParams": {
    "vram": 2147537920,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_8000D494": {
    "vram": 2147538068,
@@ -1135,8 +1135,7 @@
   "func_8000DA68": {
    "vram": 2147539560,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000DA68.c"
+   "readable": false
   },
   "audioSystemInit": {
    "vram": 2147539616,
@@ -1253,8 +1252,7 @@
   "cacheFreeSlot": {
    "vram": 2147542712,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/main/cacheFreeSlot.c"
+   "readable": true
   },
   "cacheClearEntries": {
    "vram": 2147542860,
@@ -5565,11 +5563,10 @@
    "readable": false,
    "build": "src/main/func_8005A71C.c"
   },
-  "func_8005A78C": {
+  "findTaskListIndex": {
    "vram": 2147854220,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_8005A78C.c"
+   "readable": true
   },
   "findInteractor": {
    "vram": 2147854368,
@@ -6444,10 +6441,10 @@
    "readable": false,
    "build": "src/main/func_80061028.c"
   },
-  "func_80061080": {
+  "scriptStopInteractorActor": {
    "vram": 2147881088,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80061110": {
    "vram": 2147881232,
@@ -7501,17 +7498,15 @@
    "readable": false,
    "build": "src/main/func_8006FA10.c"
   },
-  "func_8006FA68": {
+  "setChannelValueByOwner": {
    "vram": 2147940968,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8006FA68.c"
+   "readable": false
   },
-  "func_8006FAC8": {
+  "setVoiceChannelsByOwner": {
    "vram": 2147941064,
    "matched_by": "codex-gpt-6.1-terra-18",
-   "readable": false,
-   "build": "src/main/func_8006FAC8.c"
+   "readable": false
   },
   "func_8006FB38": {
    "vram": 2147941176,
@@ -8064,8 +8059,7 @@
   "alSynSetPan": {
    "vram": 2147956992,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alSynSetPan.c"
+   "readable": true
   },
   "alSynAllocFX": {
    "vram": 2147957136,
@@ -9932,7 +9926,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000D400",
+   "name": "setSoundSlotParams",
    "vram": 2147537920,
    "size": 148,
    "status": "open"
@@ -14954,7 +14948,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A78C",
+   "name": "findTaskListIndex",
    "vram": 2147854220,
    "size": 148,
    "status": "open"
@@ -15926,7 +15920,7 @@
    "status": "open"
   },
   {
-   "name": "func_80061080",
+   "name": "scriptStopInteractorActor",
    "vram": 2147881088,
    "size": 144,
    "status": "open"
@@ -17126,13 +17120,13 @@
    "status": "open"
   },
   {
-   "name": "func_8006FA68",
+   "name": "setChannelValueByOwner",
    "vram": 2147940968,
    "size": 96,
    "status": "open"
   },
   {
-   "name": "func_8006FAC8",
+   "name": "setVoiceChannelsByOwner",
    "vram": 2147941064,
    "size": 112,
    "status": "open"
@@ -19792,6 +19786,12 @@
    "kind": "func"
   },
   {
+   "name": "setSoundSlotParams",
+   "address": 2147537920,
+   "size": 148,
+   "kind": "func"
+  },
+  {
    "name": "resetSoundState",
    "address": 2147538188,
    "size": 164,
@@ -22024,6 +22024,12 @@
    "kind": "func"
   },
   {
+   "name": "findTaskListIndex",
+   "address": 2147854220,
+   "size": 148,
+   "kind": "func"
+  },
+  {
    "name": "findInteractor",
    "address": 2147854368,
    "size": 164,
@@ -22375,6 +22381,12 @@
    "name": "scriptSnapActorToFloor",
    "address": 2147880492,
    "size": 196,
+   "kind": "func"
+  },
+  {
+   "name": "scriptStopInteractorActor",
+   "address": 2147881088,
+   "size": 144,
    "kind": "func"
   },
   {
@@ -23059,6 +23071,18 @@
    "name": "countVoicesMatching",
    "address": 2147940644,
    "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "setChannelValueByOwner",
+   "address": 2147940968,
+   "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "setVoiceChannelsByOwner",
+   "address": 2147941064,
+   "size": 112,
    "kind": "func"
   },
   {
@@ -29889,7 +29913,7 @@
   },
   {
    "address": 2148088064,
-   "type": "Ent[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32652,6 +32676,7 @@
   "cacheEvictOldest": "disk",
   "cacheEvictStale": "disk",
   "cacheFindSlot": "disk",
+  "cacheFreeSlot": "disk",
   "cacheTableFree": "disk",
   "calcObjShapeRadius": "collision",
   "camAddMode": "camera",
@@ -32762,6 +32787,7 @@
   "findPathAStar": "ai",
   "findPathRoute": "ai",
   "findSweepHit": "collision",
+  "findTaskListIndex": "ai",
   "findTaskVirtualValue": "ai",
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
@@ -33020,6 +33046,7 @@
   "scriptStartCameraPath": "camera",
   "scriptStartInteractorMove": "ai",
   "scriptStartMoveToSpot": "ai",
+  "scriptStopInteractorActor": "ai/script",
   "scriptStorePoint": "ai",
   "scriptStorePoint2": "ai",
   "scriptTurnActorToPoint": "ai",
@@ -33053,6 +33080,7 @@
   "setPlayerState": "ai",
   "setSightAndAimObjs": "ai",
   "setSightTarget": "collision",
+  "setSoundSlotParams": "audio",
   "setSoundSource": "audio",
   "setSubtitle": "gfx",
   "sfxAllocWorkBuffer": "audio",

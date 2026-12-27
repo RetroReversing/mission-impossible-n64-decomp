@@ -6,8 +6,8 @@ void stopSoundSlot(u16);
 s32 pickVoiceAndStart(s32, s32, s32, s32, s32);
 s32 func_8006FA10(s32);
 void getSoundVolumeAndPan(void *, u8 *, u8 *);
-void func_8006FA68(s32, u8);
-void func_8006FAC8(s32, u8);
+void setChannelValueByOwner(s32, u8);
+void setVoiceChannelsByOwner(s32, u8);
 void setVoiceReverb(s32, u8);
 
 /* Per frame, updates the 8 sound slots: restarts a slot's sound after its delay while its object is audible, stops sounds that are silent or flagged 0x20, and applies volume, pan and reverb to playing voices. */ /* Per frame, updates the 8 sound slots: restarts a slot's sound while its object is still audible, stops it when the object is silent or out of range, and applies volume, pan and reverb to the playing voice. */ void updateSoundSlots(void) {
@@ -24,8 +24,8 @@ void setVoiceReverb(s32, u8);
                     } else {
                         getSoundVolumeAndPan(soundSlots[slot].pos, &volume, &pan);
                         if (volume != 0) {
-func_8006FA68(soundSlots[slot].id, volume);
-                        func_8006FAC8(soundSlots[slot].id, pan);
+setChannelValueByOwner(soundSlots[slot].id, volume);
+                        setVoiceChannelsByOwner(soundSlots[slot].id, pan);
                         if (soundReverb != 0) {
                             setVoiceReverb(soundSlots[slot].id, soundReverb);
                         }

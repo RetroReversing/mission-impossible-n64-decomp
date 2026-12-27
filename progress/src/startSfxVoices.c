@@ -22,8 +22,8 @@ s32 MusBankStartSong(void *, s32);
 M2C_UNK getSoundVolumeAndPan(s32, u8 *, u8 *);
 s32 archiveReadEntry(void *, s32, s32);
 M2C_UNK setVoiceFade(M2C_UNK, M2C_UNK);
-M2C_UNK func_8006FA68(s32, u8);
-M2C_UNK func_8006FAC8(s32, u8);
+M2C_UNK setChannelValueByOwner(s32, u8);
+M2C_UNK setVoiceChannelsByOwner(s32, u8);
 M2C_UNK func_8006FBA8(s32, M2C_UNK);
 extern u16 D_80086230;
 extern u16 D_80086232;
@@ -78,9 +78,9 @@ void startSfxVoices(u16 arg0, s32 arg1, u16 arg2) {
     D_800938E8 = MusBankStartSong(D_800938D4, D_800938E4);
     temp_v0 = MusBankStartSong(D_800938D4, D_800938EC);
     soundHandle = temp_v0;
-    func_8006FA68(temp_v0, vol);
-    func_8006FAC8(D_800938E8, 0x80U);
-    func_8006FAC8(soundHandle, pan);
+    setChannelValueByOwner(temp_v0, vol);
+    setVoiceChannelsByOwner(D_800938E8, 0x80U);
+    setVoiceChannelsByOwner(soundHandle, pan);
     if (D_800899C8 != 0) {
         func_8006FBA8(D_800938E8, 0xC0);
         func_8006FBA8(soundHandle, 0xC0);

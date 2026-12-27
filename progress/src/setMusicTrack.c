@@ -20,7 +20,7 @@ s32 countVoicesMatching(s32); /* matched callee */
 s32 MusBankStartSong(void *, s32); /* matched callee */
 s32 archiveReadEntry(s32, s32, s32);                   /* extern */
 M2C_UNK setVoiceFade(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8006FAC8(s32, M2C_UNK);                /* extern */
+M2C_UNK setVoiceChannelsByOwner(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8006FBA8(s32, M2C_UNK);                /* extern */
 extern u16 D_80086230;
 extern u16 D_80086232;
@@ -73,7 +73,7 @@ block_11:
     if (D_800938E8 == 0) {
         songHandle = MusBankStartSong(D_800938D4, D_800938E4);
         D_800938E8 = songHandle;
-        func_8006FAC8(songHandle, 0x80);
+        setVoiceChannelsByOwner(songHandle, 0x80);
         if (D_800899C8 != 0) {
             func_8006FBA8(D_800938E8, 0xC0);
         }

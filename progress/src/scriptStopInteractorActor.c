@@ -23,18 +23,18 @@ M2C_UNK objClearFlags(void *, M2C_UNK);             /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_80061080(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
-    void *temp_v0;
+/* Script command: finds the interactor numbered by the top stack value. If its actor has flag 8, clears flags 8 and 0x1000 and zeroes the actor's 0x34, 0x38, 0x3C and 0x30 fields. */ void scriptStopInteractorActor(void *owner, M2C_UNK scriptCtx) {
+    s32 interactorList;
+    void *actor;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_v0 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
-    if (objHasFlags(temp_v0, 8) & 0xFF) {
-        objClearFlags(temp_v0, 8);
-        objClearFlags(temp_v0, 0x1000);
-        M2C_FIELD(temp_v0, s32 *, 0x34) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x38) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x3C) = 0;
-        M2C_FIELD(temp_v0, s16 *, 0x30) = 0;
+    interactorList = getInteractorList(M2C_FIELD(owner, s8 **, 0xAC));
+    actor = getActor(findInteractor(interactorList, scriptStackTop(scriptCtx, 2)));
+    if (objHasFlags(actor, 8) & 0xFF) {
+        objClearFlags(actor, 8);
+        objClearFlags(actor, 0x1000);
+        M2C_FIELD(actor, s32 *, 0x34) = 0;
+        M2C_FIELD(actor, s32 *, 0x38) = 0;
+        M2C_FIELD(actor, s32 *, 0x3C) = 0;
+        M2C_FIELD(actor, s16 *, 0x30) = 0;
     }
 }

@@ -1695,7 +1695,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b78a19ca8187047e46e73f228eeffbcb3b894e0df57a804bd8966f56fb386529"
  },
  {
-  "function": "func_8006FAC8",
+  "function": "setVoiceChannelsByOwner",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1715 under its own settings (the saved C: 300); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797183899.823958,
@@ -1965,7 +1965,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b78a19ca8187047e46e73f228eeffbcb3b894e0df57a804bd8966f56fb386529"
  },
  {
-  "function": "func_8006FAC8",
+  "function": "setVoiceChannelsByOwner",
   "text": "Best 530 (revision 1b267bd6b02ed94f1385): a struct Chan8006FAC8 with owner at +0x40, value (s16) at +0xA8, dirty (u8) at +0xB6, stride 0x130, pointer c = D_800A3160, loop with do/while on D_800A3158. Remaining: (1) target has an 8-byte frame (addiu sp,-8 at entry, addiu sp,8 at end) that the candidate lacks, same as func_80046778 and func_8006F9A0, so it is probably a shared gcc 2.7.2 pattern for this early-return shape; (2) the counter and hit registers are swapped (target: i in a3, count in a2). Tried: guard inversion (930), declaration order (530 base). Next step: find which local produces the frame, or try the early-return via a flag.\nstruct channel pointer, do/while, early return\n530 best; guard inversion 930",
   "by": "claude-haiku-78",
   "created_at": 1797187667.2427342,
@@ -2055,7 +2055,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5661e75c176d043f023d70455394bf51bc80342d56acad6e13f05e357f80c827"
  },
  {
-  "function": "func_8005A78C",
+  "function": "findTaskListIndex",
   "text": "Best 310 (revision 70ca01016f40642d8aad). Remaining diff is only the tail: target does beq s0,v0 to a return path with v=0 set in the delay slot, then addiu v1,s0,1; compiled code uses bne and computes into v0. Tried: explicit ret=0 with early return, ternary, if(==count) return 0, return var+1 (all 310 or worse: 810, 2259 when count is hoisted out of the loop). Next step: try_local_repairs(compare=true) on revision 70ca01016f40642d8aad with branch_orientation, or a goto-based done label.",
   "by": "claude-haiku-79",
   "created_at": 1797189702.8122408,
