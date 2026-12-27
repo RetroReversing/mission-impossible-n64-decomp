@@ -1,7 +1,7 @@
 #define SET_ALPHA(a) do { setTextAlpha(a); } while (0)
 typedef struct { u16 id; u8 flags; u8 pad[0x11]; } Ent;
 s32 getString(s32);
-s32 func_8004F17C(Ent *);
+s32 menuFindNextItem(Ent *);
 void drawFillRect(s32, s16, s16, s16, s16, s32, s32, s32, s32);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
@@ -33,7 +33,7 @@ void drawText(s32, s16, s16, s32, s32);
             }
             SET_ALPHA(0xEC);
             setTextColor(0x8A, 0x80, 0xE4);
-        } else if ((s16) func_8004F17C(items) >= i) {
+        } else if ((s16) menuFindNextItem(items) >= i) {
             SET_ALPHA(dimmed ? 0xD9 : 0xF1);
             setTextColor(0x3E, 0x3E, 0xF1);
         } else {

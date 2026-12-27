@@ -2064,7 +2064,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:01f1db26259d8c46d611a11f04d04cafb84e14b51ba8fc8ce0916a1cbe94f13e"
  },
  {
-  "function": "func_800418A8",
+  "function": "menuHasElapsed",
   "text": "Stalls at score 480. Target: call func_8006C364 (s0=arg0 saved), then D_80000300 test; branch 1 divides (temp-D_800A9854) by 60 with a 0x88888889 magic, sign from the same subtraction (sra 31); branch 2 uses 0x51EB851F magic (/50). Both branches reload D_800A9854 separately. Return is (quotient - sign) >= arg0 as slt+xori with arg0 sign-extended (sll/sra 16). Tried: s32 temps (480), swapped order in branch 1 (480), per-branch d variable (580), local repairs pure_value_chain_inline (480). Remaining: we emit 40 insns vs 38, an extra sra/nop after mult in branch 1, and register choice (v0/v1 swapped). Next step: try writing the sign-correction as a separate expression (q - (d>>31)) in a single return, or compute the quotient through a long long/mult-style expression to get the mfhi+add+sra sequence.",
   "by": "claude-haiku-78",
   "created_at": 1797189749.2020879,
@@ -2073,7 +2073,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2dc607ff4aed92d9d10b1af93c8aa760b320d404b1c18b20175b8bbdb6b52517"
  },
  {
-  "function": "func_8004F17C",
+  "function": "menuFindNextItem",
   "text": "Best 210 (revision 00108121151e15a9c628): struct Ent {u16 a; u8 flags; u8 pad3; u8 rest[0x10];} (stride 0x14), i as s16, idx s32, do-while with flags&1 / flags&0x80 branches, return idx else return i. Remaining diff is register-only: target copies arg0 into a3 (move a3,a0) for the pointer, and keeps i in a0. Tried: base copy variable (same 210), NULL check/i=0 reorder (605, worse). Next step: try a 4th-argument-style or swap which of the pointer/index is declared first so the compiler puts the pointer in a3.",
   "by": "claude-haiku-79",
   "created_at": 1797189763.524239,
@@ -2082,7 +2082,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4c95bca160fa4f0334ed4c0e2c58194774d62d955632e8aa810b68bfc3473d36"
  },
  {
-  "function": "func_8005CEE0",
+  "function": "scriptTurnToAngle",
   "text": "Best 410 (revision da58ce31270ada3a1c84): func_80062734(*(char **)((u8*)arg0+0xAC)); temp_s0 = that; temp_s2 = func_80062718(func_8005A820(temp_s0, (s16)func_800629E0(arg1,2))); temp_s0_2 (s16) = func_800629E0(arg1,3); func_80003C28(temp_s2, temp_s0_2, (s16)func_800629E0(arg1,4)). Remaining diff: target converts the call-3 result to s16 (sll/sra into s0) before calling func_800629E0(arg1,4); candidate defers the sign-extension to after the 4th call (sll/sra on s0 after move). Tried: (s16) casts into separate local r4 variable (same 410). Next step: try a plain s32 temp for the call-3 result and a cast only at the final call, or move the cast into a helper-free expression.",
   "by": "claude-haiku-79",
   "created_at": 1797189888.795896,

@@ -1,22 +1,20 @@
-/* identical to cosh in Monaco Grand Prix (matched), with its names changed by decompdecomp */
-/* identical to mathCos in NBA LIVE 2000 (matched), with its names changed by decompdecomp */
-/* identical to mathCos in NHL 99 (matched), with its names changed by decompdecomp */
-/* identical to cosF64 in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
 void cordicSinCos(f64, f64 *, f64 *);
 
+/* Cosine of x in radians. Rounds x to the nearest multiple of pi, takes cos of the remainder with
+ * cordicSinCos, and flips the sign when that multiple is odd. */
 f64 mathCos(f64 x) {
-    f64 s;
-    f64 c;
-    f64 r;
-    f64 q;
-    s32 n;
+    f64 sinPart;
+    f64 cosPart;
+    f64 result;
+    f64 quotient;
+    s32 halfTurns;
 
-    q = x / 3.14159265358979323846;
-    n = (s32) (q + (x >= 0.0 ? 0.5 : -0.5));
-    cordicSinCos(x - (f64) n * 3.14159265358979323846, &s, &c);
-    r = c;
-    if (n & 1) {
-        r = -r;
+    quotient = x / 3.14159265358979323846;
+    halfTurns = (s32) (quotient + (x >= 0.0 ? 0.5 : -0.5));
+    cordicSinCos(x - (f64) halfTurns * 3.14159265358979323846, &sinPart, &cosPart);
+    result = cosPart;
+    if (halfTurns & 1) {
+        result = -result;
     }
-    return r;
+    return result;
 }

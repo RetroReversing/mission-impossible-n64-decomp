@@ -23,7 +23,7 @@ void updateSoundVolumeAndPan(void);
 void updateSoundSlots(void);
 void func_8000D37C(void);
 void func_8000E100(void);
-void func_8000E13C(void);
+void pollMenuButtons(void);
 u16 getButtonsPressed(void);
 void func_8000EAF0(s16);
 u16 func_8000EB20(void);
@@ -271,7 +271,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         D_80096013 = g;
         D_80096014 = b;
     }
-    func_8000E13C();
+    pollMenuButtons();
     func_8003A630(0);
     func_8003BE94();
     func_8002794C();
@@ -292,7 +292,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     last = getFrameCount() - 1;
     func_80055B7C(getPlayer());
     while (1) {
-        func_8000E13C();
+        pollMenuButtons();
         updateSoundSlots();
         updateSoundVolumeAndPan();
         expireRadarBlips();
@@ -361,7 +361,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             initRumblePak(0);
             showImageScreen(D_800BB064, D_800A7A52, 1, D_800BADC8, D_800B9948);
             D_800A98C8 = 0;
-            func_8000E13C();
+            pollMenuButtons();
             func_8006C384();
         }
         if (!menuInputReady()) {

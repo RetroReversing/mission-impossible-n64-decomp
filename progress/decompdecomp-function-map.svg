@@ -503,7 +503,7 @@
 <g><title>func_8000E100: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E13C: {&#x27;matched&#x27;: 1}</title>
+<g><title>pollMenuButtons: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pollMenuDirections: {&#x27;matched&#x27;: 1}</title>
@@ -1787,7 +1787,7 @@
 <g><title>func_80041884: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800418A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuHasElapsed: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getMenuState: {&#x27;matched&#x27;: 1}</title>
@@ -2180,7 +2180,7 @@
 <g><title>func_8004EAD0: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004F17C: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuFindNextItem: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>selectMenuSubItem: {&#x27;matched&#x27;: 1}</title>
@@ -3038,7 +3038,7 @@
 <g><title>scriptResetInteractorActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005CEE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptTurnToAngle: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptEntityPath: {&#x27;matched&#x27;: 1}</title>
@@ -4418,7 +4418,7 @@
 <g><title>osAiSetFrequency: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>piStartDma: {&#x27;matched&#x27;: 1}</title>
+<g><title>amStartDma: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osViSetSpecialFeatures: {&#x27;matched&#x27;: 1}</title>
@@ -4811,7 +4811,7 @@
 <g><title>alCopy: {&#x27;aside&#x27;: 1}</title>
 <rect x="790.000" y="350" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_8007DC20: {&#x27;matched&#x27;: 1}</title>
+<g><title>amDmaFull: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osDpSetNextBuffer: {&#x27;aside&#x27;: 1}</title>

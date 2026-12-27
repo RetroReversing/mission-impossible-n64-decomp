@@ -31,7 +31,7 @@ M2C_UNK func_8005CC50(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartActorTask(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CDB8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptResetInteractorActor(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005CEE0(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptTurnToAngle(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptEntityPath(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D118(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D170(s32, s32, M2C_UNK);           /* extern */
@@ -203,7 +203,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptResetInteractorActor(arg0, arg1, arg2);
         return;
     case 0x6D:
-        func_8005CEE0(arg0, arg1, arg2);
+        scriptTurnToAngle(arg0, arg1, arg2);
         return;
     case 0x78:
         scriptEntityPath(arg0, arg1, arg2);

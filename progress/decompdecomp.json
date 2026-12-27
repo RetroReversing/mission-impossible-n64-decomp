@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798347046.6143239,
- "revision": 2368,
+ "saved_at": 1798347166.230474,
+ "revision": 2370,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1184,10 +1184,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8000E13C": {
+  "pollMenuButtons": {
    "vram": 2147541308,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "pollMenuDirections": {
    "vram": 2147541460,
@@ -1207,26 +1207,22 @@
   "func_8000E2F8": {
    "vram": 2147541752,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000E2F8.c"
+   "readable": false
   },
   "func_8000E304": {
    "vram": 2147541764,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000E304.c"
+   "readable": false
   },
   "func_8000E310": {
    "vram": 2147541776,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000E310.c"
+   "readable": false
   },
   "func_8000E31C": {
    "vram": 2147541788,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000E31C.c"
+   "readable": false
   },
   "func_8000E380": {
    "vram": 2147541888,
@@ -3478,10 +3474,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800418A8": {
+  "menuHasElapsed": {
    "vram": 2147752104,
    "matched_by": "manual-22c736a6790944a8",
-   "readable": false
+   "readable": true
   },
   "getMenuState": {
    "vram": 2147752256,
@@ -3822,8 +3818,7 @@
   "func_80046910": {
    "vram": 2147772688,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046910.c"
+   "readable": false
   },
   "func_8004694C": {
    "vram": 2147772748,
@@ -4182,11 +4177,10 @@
    "matched_by": "manual-24226066eb014922",
    "readable": false
   },
-  "func_8004F17C": {
+  "menuFindNextItem": {
    "vram": 2147807612,
    "matched_by": "manual-69dbba78c3204995",
-   "readable": false,
-   "build": "src/main/func_8004F17C.c"
+   "readable": true
   },
   "selectMenuSubItem": {
    "vram": 2147807764,
@@ -5736,11 +5730,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8005CEE0": {
+  "scriptTurnToAngle": {
    "vram": 2147864288,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_8005CEE0.c"
+   "readable": true
   },
   "scriptEntityPath": {
    "vram": 2147864440,
@@ -8188,11 +8181,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "piStartDma": {
+  "amStartDma": {
    "vram": 2147962928,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/piStartDma.c"
+   "readable": true
   },
   "osViSetSpecialFeatures": {
    "vram": 2147963088,
@@ -8728,11 +8720,10 @@
    "readable": false,
    "build": "src/main/alSaveParam.c"
   },
-  "func_8007DC20": {
+  "amDmaFull": {
    "vram": 2147998752,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007DC20.c"
+   "readable": false
   },
   "osSpTaskLoad": {
    "vram": 2147998944,
@@ -9064,7 +9055,7 @@
   "mathCos": {
    "vram": 2148020688,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "mathTan": {
    "vram": 2148020840,
@@ -10089,7 +10080,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000E13C",
+   "name": "pollMenuButtons",
    "vram": 2147541308,
    "size": 152,
    "status": "open"
@@ -12657,7 +12648,7 @@
    "status": "open"
   },
   {
-   "name": "func_800418A8",
+   "name": "menuHasElapsed",
    "vram": 2147752104,
    "size": 152,
    "status": "open"
@@ -13443,7 +13434,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004F17C",
+   "name": "menuFindNextItem",
    "vram": 2147807612,
    "size": 152,
    "status": "open"
@@ -15159,7 +15150,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005CEE0",
+   "name": "scriptTurnToAngle",
    "vram": 2147864288,
    "size": 152,
    "status": "open"
@@ -17919,7 +17910,7 @@
    "status": "open"
   },
   {
-   "name": "piStartDma",
+   "name": "amStartDma",
    "vram": 2147962928,
    "size": 152,
    "status": "open"
@@ -18705,7 +18696,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8007DC20",
+   "name": "amDmaFull",
    "vram": 2147998752,
    "size": 20,
    "status": "open"
@@ -19868,6 +19859,12 @@
    "name": "main",
    "address": 2147541136,
    "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "pollMenuButtons",
+   "address": 2147541308,
+   "size": 152,
    "kind": "func"
   },
   {
@@ -21113,6 +21110,12 @@
    "kind": "func"
   },
   {
+   "name": "menuHasElapsed",
+   "address": 2147752104,
+   "size": 152,
+   "kind": "func"
+  },
+  {
    "name": "getMenuState",
    "address": 2147752256,
    "size": 12,
@@ -21494,6 +21497,12 @@
    "name": "runEntryMenu",
    "address": 2147804984,
    "size": 920,
+   "kind": "func"
+  },
+  {
+   "name": "menuFindNextItem",
+   "address": 2147807612,
+   "size": 152,
    "kind": "func"
   },
   {
@@ -23555,7 +23564,7 @@
    "kind": "func"
   },
   {
-   "name": "piStartDma",
+   "name": "amStartDma",
    "address": 2147962928,
    "size": 152,
    "kind": "func"
@@ -24275,6 +24284,12 @@
    "kind": "func"
   },
   {
+   "name": "amDmaFull",
+   "address": 2147998752,
+   "size": 20,
+   "kind": "func"
+  },
+  {
    "name": "osDpSetNextBuffer",
    "address": 2147998784,
    "size": 152,
@@ -24818,6 +24833,12 @@
    "name": "soundReverb",
    "address": 2148033079,
    "size": 9,
+   "kind": "data"
+  },
+  {
+   "name": "menuButtonMaps",
+   "address": 2148033088,
+   "size": 64,
    "kind": "data"
   },
   {
@@ -25433,6 +25454,12 @@
    "kind": "data"
   },
   {
+   "name": "amDmaBankFlag",
+   "address": 2148069408,
+   "size": 16,
+   "kind": "data"
+  },
+  {
    "name": "__osPiDevMgr",
    "address": 2148069424,
    "size": 4,
@@ -25778,6 +25805,12 @@
    "name": "menuRepeatFrame",
    "address": 2148088276,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "menuButtonMapIndex",
+   "address": 2148088280,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -32540,6 +32573,7 @@
   "amBuildFrame": "audio",
   "amDmaGetPhysAddr": "audio",
   "amInit": "audio",
+  "amStartDma": "audio",
   "angleToDirFlags": "collision",
   "appendObjDisplayList": "gfx",
   "applyRootMotion": "ai",
@@ -32758,6 +32792,8 @@
   "memCompare": "save",
   "memset": "save",
   "menuCountItems": "menu",
+  "menuFindNextItem": "menu",
+  "menuHasElapsed": "menu",
   "menuResetSlots": "menu",
   "menuRunScreen": "menu",
   "menuSetEntryBits": "menu",
@@ -32819,6 +32855,7 @@
   "pointDistance": "math",
   "pointInBox": "collision",
   "pointInVisibleArea": "collision",
+  "pollMenuButtons": "menu",
   "pollMenuDirections": "menu",
   "probeObjFloor": "collision",
   "pushOutOfNearbyActors": "collision",
@@ -32933,6 +32970,7 @@
   "scriptStorePoint2": "ai",
   "scriptTurnActorToPoint": "ai",
   "scriptTurnActorToSpot": "ai",
+  "scriptTurnToAngle": "ai",
   "scrollTextBox": "menu",
   "selectMenuSubItem": "menu",
   "seqLoadEnvelope": "audio",

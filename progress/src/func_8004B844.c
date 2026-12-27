@@ -20,7 +20,7 @@ char *getString(s32);
 u16 playSoundAt(u16, void *, u16);
 void encodeFontText(char *);
 void drawMenuItems(Cmd **, Msg *, u8, s16);
-s16 func_8004F17C(Msg *);
+s16 menuFindNextItem(Msg *);
 void drawTextInBox(Cmd **, s16, s16, s16, s16, char *);
 void drawMenuHeading(Cmd **, char *);
 void setMenuItemTextStyle(s32, Cmd **);
@@ -65,7 +65,7 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
     drawBlip(&g, menuHeaderIcon[7].id, 0xFF);
     switch (D_8008AC34) {
     case 0:
-        if (D_8008AC36 < 2 || arg1 > func_8004F17C(list)) {
+        if (D_8008AC36 < 2 || arg1 > menuFindNextItem(list)) {
             if (D_8008AC2C != -1) {
                 drawBlip(&g, menuItemIcons[arg1][D_8008AC2C].id, 0xFF);
             }
@@ -124,7 +124,7 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
     } else {
         drawMenuHeading(&g, getString(list[n].key));
     }
-    if (D_8008AC34 >= 2 && n <= func_8004F17C(list) && list[n].subs != 0) {
+    if (D_8008AC34 >= 2 && n <= menuFindNextItem(list) && list[n].subs != 0) {
         drawMenuItems(&g, list[n].subs, arg3, arg2);
     }
     setMenuItemTextStyle(0x20, &g);

@@ -16,7 +16,7 @@ u32 func_80074EF0();
 void *func_80077AF0();
 s32 osVirtualToPhysical();
 s32 osSendMesg();
-s32 piStartDma();
+s32 amStartDma();
 
 /* Builds the audio command list for the next frame into the ACMD buffer for the
  * current frame index, then queues it to the audio scheduler. The previous frame's
@@ -31,7 +31,7 @@ s32 amBuildFrame(AudioInfo_ *info, AudioInfo_ *last) {
     clearAudioDmaQueue();
     audioPtr = (s16 *) osVirtualToPhysical(info->data);
     if (last) {
-        piStartDma(last->data, last->frameSamples << 2);
+        amStartDma(last->data, last->frameSamples << 2);
     }
     samplesLeft = func_80074EF0() >> 2;
     info->frameSamples = (16 + (D_800A51A0 - samplesLeft + D_800A51DC)) & ~0xF;

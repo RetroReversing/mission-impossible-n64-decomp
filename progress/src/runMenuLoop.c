@@ -24,7 +24,7 @@ void func_80035E6C(void);
 u8 runMenuPage(u8, u8, s16 *);
 void func_8004B844(Msg *, s16, s16, u8, s8 *);
 void runKeyPromptPage(s16);
-s16 func_8004F17C(Msg *);
+s16 menuFindNextItem(Msg *);
 s8 getMenuDirection(u8);
 void showMenuBlips(Icon *);
 void hideMenuBlips(Icon *);
@@ -62,11 +62,11 @@ void runMenuLoop(void) {
     count = 0;
     menuResult = 0;
     redraw = 1;
-    sel = func_8004F17C(menuItems);
+    sel = menuFindNextItem(menuItems);
     if (sel == 5) {
         sel = 4;
     }
-    part = (menuItems[sel].flags & 1) ? 0 : func_8004F17C(menuItems[sel].subs);
+    part = (menuItems[sel].flags & 1) ? 0 : menuFindNextItem(menuItems[sel].subs);
     for (;;) {
         level = 0;
         n = 0;
@@ -84,7 +84,7 @@ void runMenuLoop(void) {
             checkCheatInput();
             if (released()) {
                 if (getFirstPadButtons() & 0x1000) {
-                    if (sel > func_8004F17C(menuItems)) {
+                    if (sel > menuFindNextItem(menuItems)) {
                         playSoundAt(0x52, 0, 0);
                         menuButtonLatch = 1;
                     } else {
@@ -92,7 +92,7 @@ void runMenuLoop(void) {
                         done = 1;
                     }
                 } else if (getFirstPadButtons() & 0x8000) {
-                    if (sel > func_8004F17C(menuItems)) {
+                    if (sel > menuFindNextItem(menuItems)) {
                         playSoundAt(0x52, 0, 0);
                         menuButtonLatch = 1;
                     } else if (level) {
@@ -131,7 +131,7 @@ void runMenuLoop(void) {
                             sel = t < n ? t : 0;
                         }
                         if (menuItems[sel].subs != NULL) {
-                            part = (menuItems[sel].flags & 1) ? 0 : func_8004F17C(menuItems[sel].subs);
+                            part = (menuItems[sel].flags & 1) ? 0 : menuFindNextItem(menuItems[sel].subs);
                         }
                         playSoundAt(0x51, 0, 0);
                     }
@@ -145,7 +145,7 @@ void runMenuLoop(void) {
                             } else {
                                 part = t < count ? t : 0;
                             }
-                        } while ((menuItems[sel].subs[part].flags & 0xE0) || func_8004F17C(menuItems[sel].subs) < part);
+                        } while ((menuItems[sel].subs[part].flags & 0xE0) || menuFindNextItem(menuItems[sel].subs) < part);
                     }
                 }
             }

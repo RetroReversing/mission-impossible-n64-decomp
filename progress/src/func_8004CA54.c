@@ -18,7 +18,7 @@ extern Msg menuItems[];
 extern u8 lastMenuPart;
 extern u8 lastMenuSel;
 void func_8000E100(void);
-void func_8000E13C(void);
+void pollMenuButtons(void);
 u16 func_8000E2EC(void);
 u16 func_8000E310(void);
 void timerStart(s16, s16);
@@ -131,7 +131,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
     if (*iconB != -1) {
         drawBlip(&g, *iconB, 0xFF);
     }
-    func_8000E13C();
+    pollMenuButtons();
     if (func_8000E2EC() && !(func_8000E2EC() & 0x1000)) {
         msg = 0x566;
         switch (KEY) {
