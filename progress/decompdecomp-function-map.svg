@@ -245,7 +245,7 @@
 <g><title>pathCellFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006E64: {&#x27;matched&#x27;: 1}</title>
+<g><title>setPathCellFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearPathCellFlags: {&#x27;matched&#x27;: 1}</title>
@@ -473,7 +473,7 @@
 <g><title>func_8000DA5C: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000DA68: {&#x27;matched&#x27;: 1}</title>
+<g><title>toggleMusicChannels: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioSystemInit: {&#x27;matched&#x27;: 1}</title>
@@ -872,7 +872,7 @@
 <g><title>checkAttackHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001DE74: {&#x27;matched&#x27;: 1}</title>
+<g><title>getActorCellFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>playHitSound: {&#x27;matched&#x27;: 1}</title>
@@ -1256,7 +1256,7 @@
 <g><title>func_80029614: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80029638: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseItemBoundsSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>requestItemBank: {&#x27;matched&#x27;: 1}</title>
@@ -1430,7 +1430,7 @@
 <g><title>loadRadarBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035CFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMenuFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getHudFont: {&#x27;matched&#x27;: 1}</title>
@@ -1451,7 +1451,7 @@
 <g><title>func_80035E6C: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035E9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getSlotFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80035ED4: {&#x27;matched&#x27;: 1}</title>
@@ -2078,10 +2078,10 @@
 <g><title>loadBankParams: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047CF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>runStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048950: {&#x27;matched&#x27;: 1}</title>
+<g><title>toggleAnimSpeedDouble: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>gameMain: {&#x27;matched&#x27;: 1}</title>
@@ -2120,7 +2120,7 @@
 <g><title>runSlideInText: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049074: {&#x27;matched&#x27;: 1}</title>
+<g><title>runMenuStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runItemMenu: {&#x27;matched&#x27;: 1}</title>
@@ -2555,7 +2555,7 @@
 <g><title>func_80055BA0: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055BD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearRadarBodies: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>radarAddBody: {&#x27;matched&#x27;: 1}</title>

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 loadFont(M2C_UNK);                         /* extern */
 extern s32 D_80088DBC;
 
-s32 getTitleFont(void) {
+/* Returns the title font (font 3), loading it on first use and caching the handle. */ s32 getTitleFont(void) {
     if (D_80088DBC == 0) {
         D_80088DBC = loadFont(3);
     }

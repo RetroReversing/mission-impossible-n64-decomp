@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK pathBoxSetBlocked(void *, M2C_UNK);             /* extern */
 
-void actorClearPathBlock(void *arg0) {
-    void *temp_s0;
+/* Unblocks the path grid cells of the actor's path box (flag 0x02) and clears that flag. */ void actorClearPathBlock(void *actor) {
+    void *pathBox;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    pathBoxSetBlocked(temp_s0, 0);
-    M2C_FIELD(temp_s0, u8 *, 0x1D) = (u8) (M2C_FIELD(temp_s0, u8 *, 0x1D) & 0xFD);
+    pathBox = M2C_FIELD(actor, M2C_UNK **, 4);
+    pathBoxSetBlocked(pathBox, 0);
+    M2C_FIELD(pathBox, u8 *, 0x1D) = (u8) (M2C_FIELD(pathBox, u8 *, 0x1D) & 0xFD);
 }

@@ -20,6 +20,6 @@ M2C_UNK markBankSlotById(s32, s32);                    /* extern */
 extern s32 itemBoundsIdx;
 extern s32 bankCache;
 
-void func_80029638(s32 arg0) {
-    markBankSlotById(bankCache, *(s32 *)(((arg0 & 0xFFFF) * 4) + itemBoundsIdx));
+/* Releases the bank slot used by item bounds entry itemIndex (low 16 bits of the argument). */ void releaseItemBoundsSlot(s32 itemIndex) {
+    markBankSlotById(bankCache, *(s32 *)(((itemIndex & 0xFFFF) * 4) + itemBoundsIdx));
 }

@@ -5645,7 +5645,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9b87e6b672aeed22d41bca6a5ebb540000ffd3123a971161f90068a9c16f0c24"
  },
  {
-  "function": "func_80047CF8",
+  "function": "runStage",
   "text": "u8 spBuf array of 0x400 and 0x408 after sp42C; recompiled\nframe reached 0x450/0x458 but score worsened: 17573 then 17558 (saved best 17266 unchanged)",
   "by": "claude-haiku-79",
   "created_at": 1797228191.009391,

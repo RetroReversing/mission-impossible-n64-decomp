@@ -91,7 +91,7 @@ void func_80055204(void);
 s8 checkMenuEntries(void);
 void radarSetCenterBody(Obj *);
 void func_80055BA0(void);
-void func_80055BD0(void);
+void clearRadarBodies(void);
 void func_8005A330(void);
 void func_8005A35C(void);
 void stageLoadBanks(s32);
@@ -192,7 +192,7 @@ static inline void drawFps(Cmd **gfx, s32 frames) {
     drawText(gfx, 0x20, 0x10, buf, 0);
 }
 
-s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
+s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     s32 last;
     s32 frame;
     s16 ret;
@@ -418,7 +418,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     stopSoundSlots();
     func_8000C694(0);
     clearRadarBlips();
-    func_80055BD0();
+    clearRadarBodies();
     freeTaskPools();
     freeStageLists();
     taskPoolFree(sceneBase);

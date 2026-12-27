@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 loadFont(M2C_UNK);                         /* extern */
 extern s32 D_80088DB4;
 
-s32 getHudFont(void) {
+/* Returns the HUD font (font 2), loading it on first use and caching the handle. */ s32 getHudFont(void) {
     if (D_80088DB4 == 0) {
         D_80088DB4 = loadFont(2);
     }

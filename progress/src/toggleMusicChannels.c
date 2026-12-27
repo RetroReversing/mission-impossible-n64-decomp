@@ -16,10 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK playSoundAt(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-extern u8 animSpeedDouble;
+M2C_UNK setVoiceChannelsByOwner(s32, M2C_UNK);                /* extern */
+extern u8 musicToggle;
+extern s32 musicOwner;
 
-void func_80048950(void) {
-    animSpeedDouble ^= 1;
-    playSoundAt(0x1A, 0, 0);
+/* Flips musicToggle and sets the music owner's voice channels to 0x80. */ void toggleMusicChannels(void) {
+    musicToggle ^= 1;
+    setVoiceChannelsByOwner(musicOwner, 0x80);
 }

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,12 +15,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 loadFont(M2C_UNK);                         /* extern */
-extern s32 D_80088DB0;
+s32 pathCellFlags(u16, u16, M2C_UNK);               /* extern */
+M2C_UNK worldToCell();                            /* extern */
 
-s32 func_80035CFC(void) {
-    if (D_80088DB0 == 0) {
-        D_80088DB0 = loadFont(1);
-    }
-    return D_80088DB0;
+/* Converts the actor's X/Z position (u16 fields at +0 and +4) to a path cell and returns that cell's low byte of flags. */
+s32 getActorCellFlags(void *actor) {
+    worldToCell();
+    return pathCellFlags(M2C_FIELD(actor, u16 *, 0), M2C_FIELD(actor, u16 *, 4), 0xA) & 0xFF;
 }

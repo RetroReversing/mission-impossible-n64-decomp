@@ -16,11 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setVoiceChannelsByOwner(s32, M2C_UNK);                /* extern */
-extern u8 D_80086236;
-extern s32 musicOwner;
+M2C_UNK playSoundAt(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+extern u8 animSpeedDouble;
 
-void func_8000DA68(void) {
-    D_80086236 ^= 1;
-    setVoiceChannelsByOwner(musicOwner, 0x80);
+/* Toggles the double animation speed flag and plays sound 0x1A to confirm. */ void toggleAnimSpeedDouble(void) {
+    animSpeedDouble ^= 1;
+    playSoundAt(0x1A, 0, 0);
 }

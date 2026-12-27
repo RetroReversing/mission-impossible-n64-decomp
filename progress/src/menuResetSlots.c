@@ -1,4 +1,4 @@
-s32 func_80035E9C(void);
+s32 getSlotFont(void);
 s32 getFrameCount(void);
 void addRadarSlot(u16, s32, s32, u16, s32);
 s32 isLastMenuItemSpecial(void);
@@ -35,7 +35,7 @@ void menuResetSlots(s32 fullReset) {
     liveSlotRingPos = 0;
     menuState = 0;
     menuRestartReq = 0;
-    func_80035E9C();
+    getSlotFont();
     memset(&liveSlotRing, 0, 0x14);
     if (!(fullReset & 0xFF)) {
         slot = *(u16 *)((s8 *)&emptySlotRing + (emptySlotRingPos * 2));

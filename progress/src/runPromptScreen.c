@@ -10,7 +10,7 @@ void setTextAlpha();
 void func_8006C9C8();
 s32 playSoundAt();
 s32 timerStart();
-s32 func_80047CF8();
+s32 runStage();
 s32 runSlideInText();
 s32 showMenuBlips();
 s32 hideMenuBlips();
@@ -25,7 +25,7 @@ s32 setCurFont();
 s32 getFirstPadButtons();
 extern char D_80089C98[];
 extern char D_8008A020[];
-extern char D_8008A880[];
+extern char menuStageRef[];
 extern s8 menuButtonLatch;
 
 /* Runs a blinking prompt until the timer ends or a button is pressed, then calls the matching entry of the callback table. */
@@ -47,7 +47,7 @@ void runPromptScreen(void) {
     choice = 0;
     silenceIdleVoices();
     resetMessageState();
-    func_80047CF8(D_8008A880, 1, 0);
+    runStage(menuStageRef, 1, 0);
     freeMessageFonts();
     silenceIdleVoices();
     setTextAlpha(0xFF);
@@ -107,7 +107,7 @@ block_5:
     }
     alpha = 0x50;
     resetMessageState();
-    func_80047CF8(D_8008A880, 1, 0);
+    runStage(menuStageRef, 1, 0);
     textVisible = 1;
     freeMessageFonts();
     silenceIdleVoices();

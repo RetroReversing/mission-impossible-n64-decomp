@@ -23,7 +23,7 @@ void setMenuCursor(s16);
 s8 runMenuChoice(s32);
 void setMenuActive(u8);
 void func_80046A34(s8);
-s8 func_80047CF8(Msg *, u8, s32);
+s8 runStage(Msg *, u8, s32);
 u8 runMenuSequence(void);
 s8 selectMenuSubItem(s16);
 u8 saveMenuCursor(void);
@@ -42,7 +42,7 @@ u8 runMenuPage(s32 unused, u8 inputMode, s16 *stepCount) {
 
     func_80046A34(1);
     if (menuItems[item].unk4 != 0 && sub == 0) {
-        func_80047CF8(&menuItems[item], 1, 0);
+        runStage(&menuItems[item], 1, 0);
         func_80046A34(1);
     }
     if (!runMenuSequence()) {
@@ -52,18 +52,18 @@ u8 runMenuPage(s32 unused, u8 inputMode, s16 *stepCount) {
 loop:
     if (menuItems[item].u.subs[sub].unk4 != 0 && menuItems[item].u.subs[sub].unk8 != 0) {
         if (menuItems[item].u.subs[sub].flags & 0x80) {
-            func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 0);
+            runStage(&menuItems[item].u.subs[sub], inputMode, 0);
             selectMenuSubItem(sub);
         } else {
             setMenuActive(menuItems[item].u.subs[sub].u.b[3]);
             if (menuItems[item].u.subs[sub].flags & 0x60) {
-                result = func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 1);
+                result = runStage(&menuItems[item].u.subs[sub], inputMode, 1);
             } else {
                 if (sfxPlayed) {
                     runMenuChoice(2);
                 }
                 sfxPlayed = 1;
-                result = func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 3);
+                result = runStage(&menuItems[item].u.subs[sub], inputMode, 3);
             }
             if (result == 0) {
                 runMenuTitleScreen(0, item);
@@ -75,13 +75,13 @@ loop:
                 if (getMenuCursor()) {
                     switch (D_8008AC28) { case 0: pairIdx = item*2; break; case 1: pairIdx = item*2+1; break; case -1: default: pairIdx = -1; break; }
                     if (pairIdx != -1 && D_8008A4E8[pairIdx].unk4 != 0 && D_8008A4E8[pairIdx].unk8 != 0) {
-                        func_80047CF8(&D_8008A4E8[pairIdx], 1, 0);
+                        runStage(&D_8008A4E8[pairIdx], 1, 0);
                     }
                     runMenuTitleScreen(1, item);
                 } else {
                     pairIdx = item * 2 + 1;
                     if (D_8008AC28 == 2 && D_8008A4E8[pairIdx].unk4 != 0 && D_8008A4E8[pairIdx].unk8 != 0) {
-                        func_80047CF8(&D_8008A4E8[pairIdx], 1, 0);
+                        runStage(&D_8008A4E8[pairIdx], 1, 0);
                     }
                     runMenuBlipSelect();
                 }
@@ -96,14 +96,14 @@ loop:
                     sub++;
                     (*stepCount)++;
                     func_80046A34(0);
-                    func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 0);
+                    runStage(&menuItems[item].u.subs[sub], inputMode, 0);
                 }
                 if (result & 4) {
                     menuButtonLatch = 1;
                     func_80046A34(1);
                     runScrollingText();
                     menuButtonLatch = 1;
-                    func_80047CF8(&D_8008A894, 1, 1);
+                    runStage(&D_8008A894, 1, 1);
                     menuButtonLatch = 1;
                     func_80046A34(1);
                     return 0;

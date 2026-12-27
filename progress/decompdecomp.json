@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798355161.1026728,
- "revision": 2574,
+ "saved_at": 1798355371.488405,
+ "revision": 2579,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -719,11 +719,10 @@
    "readable": false,
    "build": "src/main/pathCellFlags.c"
   },
-  "func_80006E64": {
+  "setPathCellFlags": {
    "vram": 2147511908,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80006E64.c"
+   "readable": true
   },
   "clearPathCellFlags": {
    "vram": 2147511964,
@@ -1102,19 +1101,17 @@
   "func_8000DA50": {
    "vram": 2147539536,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000DA50.c"
+   "readable": false
   },
   "func_8000DA5C": {
    "vram": 2147539548,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000DA5C.c"
+   "readable": false
   },
-  "func_8000DA68": {
+  "toggleMusicChannels": {
    "vram": 2147539560,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "audioSystemInit": {
    "vram": 2147539616,
@@ -1802,11 +1799,10 @@
    "matched_by": "manual-689fa6d4168a43e9",
    "readable": true
   },
-  "func_8001DE74": {
+  "getActorCellFlags": {
    "vram": 2147606132,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8001DE74.c"
+   "readable": true
   },
   "playHitSound": {
    "vram": 2147606188,
@@ -1892,7 +1888,7 @@
   "actorClearPathBlock": {
    "vram": 2147616616,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "blockActorPathBox": {
    "vram": 2147616672,
@@ -2469,10 +2465,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80029638": {
+  "releaseItemBoundsSlot": {
    "vram": 2147653176,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "requestItemBank": {
    "vram": 2147653232,
@@ -2761,15 +2757,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80035CFC": {
+  "getMenuFont": {
    "vram": 2147704060,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getHudFont": {
    "vram": 2147704164,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80035D9C": {
    "vram": 2147704220,
@@ -2780,7 +2776,7 @@
   "getDefaultFont": {
    "vram": 2147704268,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80035E04": {
    "vram": 2147704324,
@@ -2791,7 +2787,7 @@
   "getTitleFont": {
    "vram": 2147704372,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80035E6C": {
    "vram": 2147704428,
@@ -2799,16 +2795,15 @@
    "readable": false,
    "build": "src/main/func_80035E6C.c"
   },
-  "func_80035E9C": {
+  "getSlotFont": {
    "vram": 2147704476,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80035ED4": {
    "vram": 2147704532,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80035ED4.c"
+   "readable": false
   },
   "func_80035F10": {
    "vram": 2147704592,
@@ -3903,15 +3898,15 @@
    "matched_by": "",
    "readable": true
   },
-  "func_80047CF8": {
+  "runStage": {
    "vram": 2147777784,
    "matched_by": "manual-c367ee5b7c55457d",
    "readable": false
   },
-  "func_80048950": {
+  "toggleAnimSpeedDouble": {
    "vram": 2147780944,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "gameMain": {
    "vram": 2147781000,
@@ -3977,10 +3972,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_80049074": {
+  "runMenuStage": {
    "vram": 2147782772,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "runItemMenu": {
    "vram": 2147782828,
@@ -4729,11 +4724,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80055BD0": {
+  "clearRadarBodies": {
    "vram": 2147834832,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80055BD0.c"
+   "readable": true
   },
   "radarAddBody": {
    "vram": 2147834888,
@@ -6952,7 +6946,7 @@
   "setGfxClearColor": {
    "vram": 2147925776,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "gfxSetMode": {
    "vram": 2147925836,
@@ -9280,7 +9274,7 @@
    "status": "open"
   },
   {
-   "name": "func_80006E64",
+   "name": "setPathCellFlags",
    "vram": 2147511908,
    "size": 56,
    "status": "open"
@@ -9736,7 +9730,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000DA68",
+   "name": "toggleMusicChannels",
    "vram": 2147539560,
    "size": 56,
    "status": "open"
@@ -10534,7 +10528,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001DE74",
+   "name": "getActorCellFlags",
    "vram": 2147606132,
    "size": 56,
    "status": "open"
@@ -11302,7 +11296,7 @@
    "status": "open"
   },
   {
-   "name": "func_80029638",
+   "name": "releaseItemBoundsSlot",
    "vram": 2147653176,
    "size": 56,
    "status": "open"
@@ -11650,7 +11644,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035CFC",
+   "name": "getMenuFont",
    "vram": 2147704060,
    "size": 56,
    "status": "open"
@@ -11692,7 +11686,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035E9C",
+   "name": "getSlotFont",
    "vram": 2147704476,
    "size": 56,
    "status": "open"
@@ -12946,13 +12940,13 @@
    "status": "open"
   },
   {
-   "name": "func_80047CF8",
+   "name": "runStage",
    "vram": 2147777784,
    "size": 3152,
    "status": "open"
   },
   {
-   "name": "func_80048950",
+   "name": "toggleAnimSpeedDouble",
    "vram": 2147780944,
    "size": 56,
    "status": "open"
@@ -13030,7 +13024,7 @@
    "status": "open"
   },
   {
-   "name": "func_80049074",
+   "name": "runMenuStage",
    "vram": 2147782772,
    "size": 56,
    "status": "open"
@@ -13900,7 +13894,7 @@
    "status": "open"
   },
   {
-   "name": "func_80055BD0",
+   "name": "clearRadarBodies",
    "vram": 2147834832,
    "size": 56,
    "status": "open"
@@ -19398,6 +19392,12 @@
    "kind": "func"
   },
   {
+   "name": "setPathCellFlags",
+   "address": 2147511908,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "clearPathCellFlags",
    "address": 2147511964,
    "size": 60,
@@ -19773,6 +19773,12 @@
    "name": "setAudioLevels",
    "address": 2147539424,
    "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "toggleMusicChannels",
+   "address": 2147539560,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -20340,6 +20346,12 @@
    "kind": "func"
   },
   {
+   "name": "getActorCellFlags",
+   "address": 2147606132,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "playHitSound",
    "address": 2147606188,
    "size": 180,
@@ -20838,6 +20850,12 @@
    "kind": "func"
   },
   {
+   "name": "releaseItemBoundsSlot",
+   "address": 2147653176,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "requestItemBank",
    "address": 2147653232,
    "size": 48,
@@ -21144,6 +21162,12 @@
    "kind": "func"
   },
   {
+   "name": "getMenuFont",
+   "address": 2147704060,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "getHudFont",
    "address": 2147704164,
    "size": 56,
@@ -21158,6 +21182,12 @@
   {
    "name": "getTitleFont",
    "address": 2147704372,
+   "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "getSlotFont",
+   "address": 2147704476,
    "size": 56,
    "kind": "func"
   },
@@ -21894,6 +21924,18 @@
    "kind": "func"
   },
   {
+   "name": "runStage",
+   "address": 2147777784,
+   "size": 3152,
+   "kind": "func"
+  },
+  {
+   "name": "toggleAnimSpeedDouble",
+   "address": 2147780944,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "gameMain",
    "address": 2147781000,
    "size": 300,
@@ -21939,6 +21981,12 @@
    "name": "runSlideInText",
    "address": 2147781868,
    "size": 904,
+   "kind": "func"
+  },
+  {
+   "name": "runMenuStage",
+   "address": 2147782772,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -22485,6 +22533,12 @@
    "name": "radarSetCenterBody",
    "address": 2147834748,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "clearRadarBodies",
+   "address": 2147834832,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -26580,6 +26634,12 @@
    "kind": "data"
   },
   {
+   "name": "musicToggle",
+   "address": 2148033078,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "soundReverb",
    "address": 2148033079,
    "size": 9,
@@ -26673,6 +26733,18 @@
    "name": "particleNext",
    "address": 2148044200,
    "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "menuFontCache",
+   "address": 2148044208,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "slotFontCache",
+   "address": 2148044224,
+   "size": 16,
    "kind": "data"
   },
   {
@@ -26979,6 +27051,12 @@
    "name": "spawnTable",
    "address": 2148049540,
    "size": 612,
+   "kind": "data"
+  },
+  {
+   "name": "menuStageRef",
+   "address": 2148051072,
+   "size": 20,
    "kind": "data"
   },
   {
@@ -30827,7 +30905,7 @@
   },
   {
    "address": 2148052784,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30987,7 +31065,7 @@
   },
   {
    "address": 2148067030,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -32207,7 +32285,7 @@
   },
   {
    "address": 2148088524,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -34798,6 +34876,7 @@
   "acquireAnimBank": "audio",
   "acquireBankData": "disk",
   "acquirePiAccess": "os",
+  "actorClearPathBlock": "ai/path",
   "actorDisablePathBox": "ai/path",
   "actorInBox": "ai/script",
   "actorInRect": "ai",
@@ -34929,6 +35008,7 @@
   "clearPathCellFlags": "ai/path",
   "clearPathGrid": "ai/path",
   "clearRadarBlips": "menu",
+  "clearRadarBodies": "hud",
   "clearSaveSlot": "save",
   "clearTaskList": "ai",
   "clearTimedEvents": "menu",
@@ -35060,6 +35140,7 @@
   "freeTaskPools": "ai",
   "freeTaskSlot": "ai",
   "getActorBounds": "collision",
+  "getActorCellFlags": "collision",
   "getActorRectFlags": "collision",
   "getActorTaskEntry": "ai",
   "getActorTaskSlot": "ai",
@@ -35071,15 +35152,18 @@
   "getCamTrackDirection": "camera",
   "getChannelIdByKey": "audio",
   "getControllerStick": "menu",
+  "getDefaultFont": "hud",
   "getElapsedTimerTicks": "os",
   "getEntryHandle": "disk",
   "getFacingSector": "math",
   "getFirstPadButtons": "os",
   "getFlaggedPathNeighbor": "ai",
+  "getHudFont": "hud",
   "getInteractorPathFlags": "ai",
   "getInteractorTaskId": "ai/script",
   "getInteractorVar": "ai",
   "getMenuDirection": "menu",
+  "getMenuFont": "hud",
   "getMenuModeBit": "menu",
   "getNodeVisibility": "collision",
   "getObjAgeSeconds": "ai",
@@ -35095,8 +35179,10 @@
   "getRumbleChannel": "disk",
   "getSideSector": "gfx",
   "getSlotAnimPercent": "ai",
+  "getSlotFont": "hud",
   "getSoundVolumeAndPan": "audio",
   "getTaskEntry": "ai",
+  "getTitleFont": "hud",
   "getWallSlotEndpoints": "collision",
   "gfxClearColorBuffer": "gfx",
   "gfxClearZBuffer": "gfx",
@@ -35316,6 +35402,7 @@
   "refreshMenuUnlocks": "menu",
   "releaseActorResource": "ai",
   "releaseCollisionSlot": "collision",
+  "releaseItemBoundsSlot": "gfx",
   "releaseRadarBlips": "hud",
   "relocateSceneTree": "disk",
   "relocateSoundBank": "audio",
@@ -35356,6 +35443,7 @@
   "runMenuLoop": "menu",
   "runMenuPage": "menu",
   "runMenuSequence": "menu",
+  "runMenuStage": "menu",
   "runMenuTitleScreen": "menu",
   "runModulator": "audio",
   "runOptionMenu": "menu",
@@ -35563,6 +35651,7 @@
   "setCurFont": "gfx",
   "setEntryBounds": "collision",
   "setGadgetActive": "ai",
+  "setGfxClearColor": "gfx",
   "setInfoPosB": "ai",
   "setInteractorField": "ai",
   "setMenuActive": "menu",
@@ -35582,6 +35671,8 @@
   "setObjRotation": "ai",
   "setObjVelocity": "ai",
   "setOwnerChannelValue": "audio",
+  "setPathCellFlags": "ai/path",
+  "setPlayerFlagBit22": "ai/script",
   "setPlayerState": "ai",
   "setScriptRgb": "ai/script",
   "setSightAndAimObjs": "ai",
@@ -35676,6 +35767,8 @@
   "timeUsToSamples": "audio",
   "timerExpired": "hud",
   "timerStart": "os",
+  "toggleAnimSpeedDouble": "os",
+  "toggleMusicChannels": "audio",
   "traceGridLine": "ai",
   "trailDropOldest": "camera",
   "turnToAngle": "ai",

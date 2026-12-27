@@ -17,7 +17,7 @@ void resumeActiveInteractor(void *, u16);
 void applyRootMotion(void *, V3 *);
 s32 updateObjAnims(void *, s32);
 u16 pathCellIndexAt(V3 *);
-u8 func_8001DE74(SV3 *);
+u8 getActorCellFlags(SV3 *);
 s8 func_8001DF60(void *, V3 *);
 void getActorBounds(void *, V3 *, f32 *, f32);
 s16 collectNearbyObjs(void *);
@@ -238,7 +238,7 @@ void func_800007BC(Actor *a) {
                 setActorFlags(a, 0x80);
                 ((SV3 *) &p)->x = a->pos.x + v.x;
                 ((SV3 *) &p)->z = a->pos.z + v.z;
-                if (func_8001DE74((SV3 *) &p)) {
+                if (getActorCellFlags((SV3 *) &p)) {
                     v.x = v.z = 0.0f;
                 }
             }

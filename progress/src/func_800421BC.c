@@ -1,6 +1,6 @@
 typedef struct { u8 pad0[0x6A]; u16 id; } Obj;
 typedef struct { Obj *obj; u16 kind; s16 count; s32 w8; u16 hC; s16 icon; } Slot;
-s32 func_80035E9C(void);
+s32 getSlotFont(void);
 void setCurFont(s32);
 void setTextAlpha(u8);
 void radarLoadBlip(s16);
@@ -90,7 +90,7 @@ void func_800421BC(s32 arg0) {
     s16 pos;
     u16 kind;
 
-    setCurFont(func_80035E9C());
+    setCurFont(getSlotFont());
     setTextAlpha(0xFF);
     radarLoadBlip(0x67);
     radarLoadBlip(2);

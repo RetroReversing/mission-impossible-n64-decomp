@@ -1,4 +1,4 @@
-extern u8 D_80086236;
+extern u8 musicToggle;
 extern f32 D_800939C4;
 void getViewOrigin(f32 *, f32 *, f32 *);
 f32 getCamYaw(void);
@@ -33,7 +33,7 @@ void getSoundVolumeAndPan(PosObj *src, u8 *volume, u8 *pan)
         *volume = (u32) (((D_800939C4 - (f32) distSq) * 128.0) / D_800939C4);
     }
     if (*volume != 0) {
-        if ((D_80086236 == 0) && ((x != 0.0f) || (z != 0.0f))) {
+        if ((musicToggle == 0) && ((x != 0.0f) || (z != 0.0f))) {
             rotateVec2Deg(-wrapAngleDeg(getCamYaw() - 180.0f), &x, &z);
             angle = (atan2Rad(x, z) * 180.0f) / 3.141592653589793;
             angle = wrapAngleDeg(angle - 90.0f);

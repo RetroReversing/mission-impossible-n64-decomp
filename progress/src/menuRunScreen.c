@@ -3,9 +3,9 @@ void func_80035E04(void);
 void func_80035E6C(void);
 void func_80048CBC(s8);
 void func_80048CD4(s8);
-void func_80049074(void);
+void runMenuStage(void);
 s32 resetMenuCursor(void);
-s32 func_80047CF8(s32, s32, s32);
+s32 runStage(s32, s32, s32);
 s32 hideMenuBlips(s32);
 s32 waitGfxTaskAcks(void);
 extern s32 menuHeaderIcon;
@@ -33,8 +33,8 @@ void menuRunScreen(s16 menuIndex, s16 itemIndex) {
     off1 = itemIndex * 0x14;
 loop_3:
     silenceIdleVoices();
-    func_80049074();
+    runMenuStage();
     resetMenuCursor();
-    func_80047CF8(*(s32 *)((s8 *)&menuDefs + off0) + off1, 1, 1);
+    runStage(*(s32 *)((s8 *)&menuDefs + off0) + off1, 1, 1);
     goto loop_3;
 }

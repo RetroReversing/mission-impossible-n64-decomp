@@ -16,12 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 loadFont(M2C_UNK);                         /* extern */
-extern s32 D_80088DC0;
+void freeMessageFonts(void); /* matched callee */
+M2C_UNK resetMessageState();                            /* extern */
+M2C_UNK runStage(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+extern M2C_UNK menuStageRef;
 
-s32 func_80035E9C(void) {
-    if (D_80088DC0 == 0) {
-        D_80088DC0 = loadFont(4);
-    }
-    return D_80088DC0;
+/* Resets the message state, runs the menu stage described by menuStageRef, then frees the message fonts. */ void runMenuStage(void) {
+    resetMessageState();
+    runStage(&menuStageRef, 1, 0);
+    freeMessageFonts();
 }

@@ -16,13 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void freeMessageFonts(void); /* matched callee */
-M2C_UNK resetMessageState();                            /* extern */
-M2C_UNK func_80047CF8(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_8008A880;
+s32 loadFont(M2C_UNK);                         /* extern */
+extern s32 slotFontCache;
 
-void func_80049074(void) {
-    resetMessageState();
-    func_80047CF8(&D_8008A880, 1, 0);
-    freeMessageFonts();
+/* Returns font bank 4 (used by the save slot menu), loading it on first use and caching the result. */ s32 getSlotFont(void) {
+    if (slotFontCache == 0) {
+        slotFontCache = loadFont(4);
+    }
+    return slotFontCache;
 }
