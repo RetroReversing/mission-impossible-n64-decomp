@@ -1,9 +1,32 @@
-typedef struct { u8 p0[0xC]; s32 fC; u8 p10[8]; s32 f18; u8 p1C[0x24]; s32 handle; u8 p44[0x130-0x44]; } ChanS;
+typedef struct SoundChan {
+    u8 pad0[0xC];
+    s32 rate;
+    u8 pad10[8];
+    s32 rateStep;
+    u8 pad1C[0x24];
+    s32 handle;
+    u8 pad44[0x130 - 0x44];
+} SoundChan;
 extern s32 audioVoiceCount;
-extern ChanS *audioChans;
+extern SoundChan *audioChans;
+
+/* Sets the playback speed of every audio channel playing this sound handle.
+ * Returns how many channels matched. */
 s32 setSoundHandleSpeed(s32 handle, s32 speed) {
- ChanS *cp; s32 i, count; s32 t;
- if (!handle) return 0;
- t = speed; if (t == 0) t = 1;
- for (i = 0, cp = audioChans, count = 0; i < audioVoiceCount; ++i, ++cp) { if (cp->handle == handle) { count++; cp->fC = speed; cp->f18 = t; } }
- return count; }
+    SoundChan *chan;
+    s32 i;
+    s32 count;
+    s32 rateStep;
+
+    if (!handle) return 0;
+    rateStep = speed;
+    if (rateStep == 0) rateStep = 1;
+    for (i = 0, chan = audioChans, count = 0; i < audioVoiceCount; ++i, ++chan) {
+        if (chan->handle == handle) {
+            count++;
+            chan->rate = speed;
+            chan->rateStep = rateStep;
+        }
+    }
+    return count;
+}

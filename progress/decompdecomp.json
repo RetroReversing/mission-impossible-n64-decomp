@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798350292.9042401,
- "revision": 2450,
+ "saved_at": 1798350353.501451,
+ "revision": 2452,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -316,6 +316,19 @@
    "timeout": 20,
    "function": "getTaskEntry",
    "vram": 2147839896
+  },
+  "460192:2147940768": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "setSoundHandleSpeed",
+   "vram": 2147940768
   }
  },
  "instructions": "",
@@ -7427,7 +7440,7 @@
   "setSoundHandleSpeed": {
    "vram": 2147940768,
    "matched_by": "manual-b10fc60add344366",
-   "readable": false
+   "readable": true
   },
   "func_8006FA10": {
    "vram": 2147940880,
@@ -33823,6 +33836,7 @@
   "radarBlipFlags": "hud",
   "radarCenterBlip": "hud",
   "radarComputeBounds": "hud",
+  "radarGetBlipEntry": "hud",
   "radarLoadBlip": "hud",
   "radarRemoveBody": "hud",
   "radarTouchBlip": "hud",
@@ -34020,6 +34034,7 @@
   "setStageTimer": "menu",
   "setSubtitle": "gfx",
   "setTaskEntry": "ai",
+  "setVoiceChannelsByOwner": "audio",
   "setVoiceFade": "audio",
   "setVoiceReverb": "audio",
   "sfxAllocWorkBuffer": "audio",
@@ -34053,6 +34068,7 @@
   "startCameraPath": "camera",
   "startCameraPathTo": "camera",
   "startEntityMove": "camera",
+  "startFadeIn": "collision",
   "startGameThread": "os",
   "startPathSearch": "ai",
   "startSfxVoices": "audio",
