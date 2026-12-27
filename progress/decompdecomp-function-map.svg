@@ -3047,10 +3047,10 @@
 <g><title>func_8005D118: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D170: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorByte: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D1DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorByte13: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005D248: {&#x27;matched&#x27;: 1}</title>
@@ -3149,7 +3149,7 @@
 <g><title>scriptAddCamAngleLimit: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E690: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorActorValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetActorWait: {&#x27;matched&#x27;: 1}</title>
@@ -3206,7 +3206,7 @@
 <g><title>scriptRestartObjAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F1A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptClearInteractorLink: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetObjSound: {&#x27;matched&#x27;: 1}</title>

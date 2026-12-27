@@ -1,7 +1,3 @@
-/* adapted from similar verified C in func_80087850 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
-/* identical to func_8007D5B0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80096010 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in setVoiceChannelsByOwner in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct E8D790 {
     u8 pad0[0x48];
     s32 f44;

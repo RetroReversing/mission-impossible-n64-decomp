@@ -65,7 +65,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8006E35C_arg0` | 8 | 16 bytes | 0 | 5: `func_8006CA34`, `func_8006CCB8`, `func_8006CFA8`, `func_8006DB84`, `func_8006E35C` |
 | `S_func_8001EFC0_arg1` | 7 | 14 bytes | 0 | 5: [func\_8001DF60](../src/main/func_8001DF60.c "[[func_8001DF60]]"), `func_8001EFC0`, `func_8001F050`, `func_800240BC`, `func_800249EC` |
 | `S_func_80028914_ret` | 6 | 12 bytes | 0 | 5: `func_80028840`, `func_80028934`, `func_80028B98`, `func_80029284`, `func_800294F4` |
-| `S_D_800A9658` | 2 | 8 bytes | 0 | 5: [func\_80056F1C](../src/main/func_80056F1C.c "[[func_80056F1C]]"), [func\_80056F28](../src/main/func_80056F28.c "[[func_80056F28]]"), [func\_80056F60](../src/main/func_80056F60.c "[[func_80056F60]]"), [func\_80056FAC](../src/main/func_80056FAC.c "[[func_80056FAC]]"), [func\_80056FC0](../src/main/func_80056FC0.c "[[func_80056FC0]]") |
+| `S_D_800A9658` | 2 | 8 bytes | 0 | 5: [func\_80056F1C](../src/main/func_80056F1C.c "[[func_80056F1C]]"), [func\_80056F28](../src/main/func_80056F28.c "[[func_80056F28]]"), [func\_80056F60](../src/main/func_80056F60.c "[[func_80056F60]]"), `func_80056FAC`, [func\_80056FC0](../src/main/func_80056FC0.c "[[func_80056FC0]]") |
 | `S__Putfld_arg0` | 15 | 53 bytes | 1 | 4: `_Putfld`, `_Litob`, `_Ldtob`, `_Genld` |
 | `S_osViModeTable` | 13 | 60 bytes | 0 | 4: [osViSetSpecialFeatures](../src/main/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]"), [\_\_osViInit](../src/main/__osViInit.c "[[__osViInit]]"), [osViSetMode](../src/main/osViSetMode.c "[[osViSetMode]]"), `__osViSwapContext` |
 | `S_func_80020B5C_arg1` | 11 | 172 bytes | 0 | 4: `func_8001F738`, `func_8001F91C`, [func\_80020B5C](../src/main/func_80020B5C.c "[[func_80020B5C]]"), [func\_80021504](../src/main/func_80021504.c "[[func_80021504]]") |
@@ -89,7 +89,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_osEPiRawStartDma_arg0` | 18 | 96 bytes | 0 | 3: [osEPiRawStartDma](../src/main/osEPiRawStartDma.c "[[osEPiRawStartDma]]"), [\_\_osLeoInterrupt](../src/disk/__osLeoInterrupt.c "[[__osLeoInterrupt]]"), [\_\_osLeoAbnormalResume](../src/main/__osLeoAbnormalResume.c "[[__osLeoAbnormalResume]]") |
 | `S__loadOutputBuffer_arg1` | 11 | 40 bytes | 0 | 3: [alFxPull](../src/audio/alFxPull.c "[[alFxPull]]"), [\_loadOutputBuffer](../src/main/_loadOutputBuffer.c "[[_loadOutputBuffer]]"), `_doModFunc` |
 | `S_func_80072180_arg1` | 7 | 36 bytes | 0 | 3: `func_80072180`, [alSynNew](../src/main/alSynNew.c "[[alSynNew]]"), `alFxNew` |
-| `S_func_8006B720_ret` | 6 | 28 bytes | 0 | 3: [func\_8006B720](../src/main/func_8006B720.c "[[func_8006B720]]"), `func_8006B790`, `func_8006BD28` |
+| `S_func_8006B720_ret` | 6 | 28 bytes | 0 | 3: `func_8006B720`, `func_8006B790`, `func_8006BD28` |
 | `S_func_800467E0_arg2` | 5 | 14 bytes | 0 | 3: `func_800467E0`, `func_800567A4`, `func_80056AE0` |
 | `S_func_8006F594_arg0` | 5 | 20 bytes | 0 | 3: `func_8006F594`, `func_800701D4`, `func_8007148C` |
 | `S_D_800A51CC_0` | 5 | 20 bytes | 0 | 3: `func_80072180`, `func_800728E8`, `__clearAudioDMA` |
@@ -285,8 +285,8 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_800A1F24_0` | 4 | 16 bytes | 0 | 1: `func_8006C058` |
 | `S_func_8006C0D8_arg0` | 4 | 16 bytes | 0 | 1: `func_8006C0D8` |
 | `S_func_800719B4_arg0` | 4 | 160 bytes | 0 | 1: `func_800719B4` |
-| `S_func_80071AD0_arg0` | 4 | 216 bytes | 0 | 1: [func\_80071AD0](../src/main/func_80071AD0.c "[[func_80071AD0]]") |
-| `S_func_80071B40_arg0` | 4 | 216 bytes | 0 | 1: [func\_80071B40](../src/main/func_80071B40.c "[[func_80071B40]]") |
+| `S_func_80071AD0_arg0` | 4 | 216 bytes | 0 | 1: `func_80071AD0` |
+| `S_func_80071B40_arg0` | 4 | 216 bytes | 0 | 1: `func_80071B40` |
 | `S_type4767` | 4 | 20 bytes | 0 | 1: [alSynAllocVoice](../src/main/alSynAllocVoice.c "[[alSynAllocVoice]]") |
 | `S_type4793` | 4 | 16 bytes | 0 | 1: [alSynSetPitch](../src/main/alSynSetPitch.c "[[alSynSetPitch]]") |
 | `S_type4805` | 4 | 16 bytes | 0 | 1: [alSynSetFXMix](../src/main/alSynSetFXMix.c "[[alSynSetFXMix]]") |
@@ -382,8 +382,8 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80068FA0_arg0` | 3 | 12 bytes | 0 | 1: `func_80068FA0` |
 | `S_func_80069170_arg0` | 3 | 12 bytes | 0 | 1: `func_80069170` |
 | `S_func_80071840_arg0` | 3 | 177 bytes | 0 | 1: [func\_80071840](../src/main/func_80071840.c "[[func_80071840]]") |
-| `S_func_80071AD0_arg1` | 3 | 3 bytes | 0 | 1: [func\_80071AD0](../src/main/func_80071AD0.c "[[func_80071AD0]]") |
-| `S_func_80071B40_arg1` | 3 | 3 bytes | 0 | 1: [func\_80071B40](../src/main/func_80071B40.c "[[func_80071B40]]") |
+| `S_func_80071AD0_arg1` | 3 | 3 bytes | 0 | 1: `func_80071AD0` |
+| `S_func_80071B40_arg1` | 3 | 3 bytes | 0 | 1: `func_80071B40` |
 | `S_Fwobble_arg1` | 3 | 3 bytes | 0 | 1: [Fwobble](../src/main/Fwobble.c "[[Fwobble]]") |
 | `S_Fwobble_arg0` | 3 | 209 bytes | 0 | 1: [Fwobble](../src/main/Fwobble.c "[[Fwobble]]") |
 | `S_Fbendrange_arg0` | 3 | 112 bytes | 0 | 1: [Fbendrange](../src/main/Fbendrange.c "[[Fbendrange]]") |

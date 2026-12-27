@@ -34,8 +34,8 @@ M2C_UNK scriptResetInteractorActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptTurnToAngle(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptEntityPath(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D118(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005D170(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005D1DC(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractorByte(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractorByte13(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptDeactivateActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAimActorAtActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptTurnActorToSpot(s32, s32, M2C_UNK);           /* extern */
@@ -65,7 +65,7 @@ M2C_UNK func_8005E360(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartActorPairCam(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E50C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAddCamAngleLimit(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005E690(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractorActorValue(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorWait(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E7DC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorPos(s32, s32, M2C_UNK);           /* extern */
@@ -212,10 +212,10 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005D118(arg0, arg1, arg2);
         return;
     case 0x70:
-        func_8005D170(arg0, arg1, arg2);
+        scriptSetInteractorByte(arg0, arg1, arg2);
         return;
     case 0x71:
-        func_8005D1DC(arg0, arg1, arg2);
+        scriptSetInteractorByte13(arg0, arg1, arg2);
         return;
     case 0x72:
         func_8005D248(arg0, arg1, arg2);
@@ -272,7 +272,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetCameraTargets(arg0, arg1, arg2);
         return;
     case 0x83:
-        func_8005E690(arg0, arg1, arg2);
+        scriptSetInteractorActorValue(arg0, arg1, arg2);
         return;
     case 0x85:
         func_8005D28C(arg0, arg1, arg2);

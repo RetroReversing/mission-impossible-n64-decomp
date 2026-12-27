@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798350353.501451,
- "revision": 2452,
+ "saved_at": 1798350449.674651,
+ "revision": 2454,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,58 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "359320:2147839896": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "getTaskEntry",
-   "vram": 2147839896
-  },
-  "460192:2147940768": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "setSoundHandleSpeed",
-   "vram": 2147940768
-  },
-  "443168:2147923744": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "initHeap",
-   "vram": 2147923744
-  },
-  "410712:2147891288": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "radarGetBlipEntry",
-   "vram": 2147891288
   }
  },
  "instructions": "",
@@ -371,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -897,7 +844,7 @@
   "clearPathGrid": {
    "vram": 2147520068,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getPathNode": {
    "vram": 2147520176,
@@ -2711,7 +2658,7 @@
   "startFadeIn": {
    "vram": 2147693060,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "startFadeOut": {
    "vram": 2147693168,
@@ -5732,17 +5679,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005D170": {
+  "scriptSetInteractorByte": {
    "vram": 2147864944,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005D170.c"
+   "readable": true
   },
-  "func_8005D1DC": {
+  "scriptSetInteractorByte13": {
    "vram": 2147865052,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005D1DC.c"
+   "readable": true
   },
   "func_8005D248": {
    "vram": 2147865160,
@@ -5909,11 +5854,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8005E690": {
+  "scriptSetInteractorActorValue": {
    "vram": 2147870352,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005E690.c"
+   "readable": true
   },
   "scriptSetActorWait": {
    "vram": 2147870460,
@@ -7482,7 +7426,7 @@
   "setVoiceChannelsByOwner": {
    "vram": 2147941064,
    "matched_by": "codex-gpt-6.1-terra-18",
-   "readable": false
+   "readable": true
   },
   "setOwnerChannelValue": {
    "vram": 2147941176,
@@ -15104,13 +15048,13 @@
    "status": "open"
   },
   {
-   "name": "func_8005D170",
+   "name": "scriptSetInteractorByte",
    "vram": 2147864944,
    "size": 108,
    "status": "open"
   },
   {
-   "name": "func_8005D1DC",
+   "name": "scriptSetInteractorByte13",
    "vram": 2147865052,
    "size": 108,
    "status": "open"
@@ -15308,7 +15252,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005E690",
+   "name": "scriptSetInteractorActorValue",
    "vram": 2147870352,
    "size": 108,
    "status": "open"
@@ -22594,6 +22538,18 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetInteractorByte",
+   "address": 2147864944,
+   "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetInteractorByte13",
+   "address": 2147865052,
+   "size": 108,
+   "kind": "func"
+  },
+  {
    "name": "scriptDeactivateActor",
    "address": 2147865328,
    "size": 208,
@@ -22714,6 +22670,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetInteractorActorValue",
+   "address": 2147870352,
+   "size": 108,
+   "kind": "func"
+  },
+  {
    "name": "scriptSetActorWait",
    "address": 2147870460,
    "size": 224,
@@ -22789,6 +22751,12 @@
    "name": "scriptRestartObjAnim",
    "address": 2147873048,
    "size": 136,
+   "kind": "func"
+  },
+  {
+   "name": "scriptClearInteractorLink",
+   "address": 2147873184,
+   "size": 108,
    "kind": "func"
   },
   {
@@ -28548,7 +28516,7 @@
   },
   {
    "address": 2147484440,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29593,7 +29561,7 @@
   },
   {
    "address": 2148058404,
-   "type": "u8 *",
+   "type": "RadarBlipSlot *",
    "source": "match"
   },
   {
@@ -29658,7 +29626,7 @@
   },
   {
    "address": 2148066992,
-   "type": "Node *",
+   "type": "Blk *",
    "source": "match"
   },
   {
@@ -32158,7 +32126,7 @@
   },
   {
    "address": 2148151648,
-   "type": "Chan *",
+   "type": "E8D790 *",
    "source": "match"
   },
   {
@@ -33338,7 +33306,7 @@
   },
   {
    "address": 2148250183,
-   "type": "u8",
+   "type": "u8[]",
    "source": "match"
   }
  ],
@@ -33590,6 +33558,7 @@
   "clearCameraMode": "camera",
   "clearMenuItemStates": "menu",
   "clearMessageState": "gfx",
+  "clearPathGrid": "ai/path",
   "clearRadarBlips": "menu",
   "clearTaskList": "ai",
   "cmdStreamStep": "audio",
@@ -33982,8 +33951,11 @@
   "scriptSetCameraTargets": "camera",
   "scriptSetDrawColor": "ai/script",
   "scriptSetInteractor": "ai",
+  "scriptSetInteractorActorValue": "ai/script",
   "scriptSetInteractorBounds": "ai",
   "scriptSetInteractorBoundsType": "ai/script",
+  "scriptSetInteractorByte": "ai/script",
+  "scriptSetInteractorByte13": "ai/script",
   "scriptSetInteractorFlags": "ai/script",
   "scriptSetInteractorParam": "ai/script",
   "scriptSetInteractorPos": "ai",

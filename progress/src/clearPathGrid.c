@@ -23,11 +23,11 @@ extern s32 pathNodes;
 extern s32 pathNodeIndex;
 extern s32 pathNextNodeId;
 
-void clearPathGrid(s32 arg0) {
-    s32 temp_s0;
+/* Clears the path node pool and the per-cell node index, and restarts node numbering from zero. */ void clearPathGrid(s32 nodeCount) {
+    s32 cellCount;
 
-    temp_s0 = pathGridWidth * pathGridHeight;
-    memset(pathNodes, 0, arg0 * 0x18);
-    memset(pathNodeIndex, 0, temp_s0 * 2);
+    cellCount = pathGridWidth * pathGridHeight;
+    memset(pathNodes, 0, nodeCount * 0x18);
+    memset(pathNodeIndex, 0, cellCount * 2);
     pathNextNodeId = 0;
 }
