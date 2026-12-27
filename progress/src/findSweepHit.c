@@ -4,7 +4,7 @@ typedef struct { V start; V target; V nearest; V hitDist; u8 p30[0x1C]; V stop; 
 static inline f32 fabs_(f32 x) { if (x < 0.0f) { return -x; } return x; }
 extern Box *collisionBoxes;
 extern s16 **areaBoxLists;
-void buildSweepBounds(Sweep *sweep);
+void computeSweepBounds(Sweep *sweep);
 V sweepHitBoxFace(Box *box, Sweep *sweep);
 V sweepHitBoxTop(Box *box, Sweep *sweep);
 u16 collectAreaBoxes(Sweep *sweep, u16 *out, u8 all);
@@ -19,7 +19,7 @@ u8 findSweepHit(u8 anyHit, Sweep *sweep, u8 wideSearch, u8 checkSlopes) {
     f32 d;
 
     hit = 0;
-    buildSweepBounds(sweep);
+    computeSweepBounds(sweep);
     if (wideSearch || checkSlopes) {
         numAreas = collectAreaBoxes(sweep, areas, 1);
     } else {

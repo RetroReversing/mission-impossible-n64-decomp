@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798342046.107073,
- "revision": 2228,
+ "saved_at": 1798342189.223496,
+ "revision": 2232,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "382152:2147862728": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "scriptPlaceActorOnSpot",
-   "vram": 2147862728
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "func_80000450": {
@@ -2094,11 +2080,10 @@
    "matched_by": "manual-6b946a1f3fd943de",
    "readable": true
   },
-  "buildSweepBounds": {
+  "computeSweepBounds": {
    "vram": 2147633384,
    "matched_by": "manual-30212e1a0a8a49e4",
-   "readable": false,
-   "build": "src/main/buildSweepBounds.c"
+   "readable": true
   },
   "sweepHitBoxFace": {
    "vram": 2147633644,
@@ -2244,10 +2229,10 @@
    "readable": false,
    "build": "src/main/func_8002742C.c"
   },
-  "func_8002743C": {
+  "drawCurrentAreaBlip": {
    "vram": 2147644476,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_80027540": {
    "vram": 2147644736,
@@ -8598,14 +8583,12 @@
   "__scMain": {
    "vram": 2147973880,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__scMain.c"
+   "readable": true
   },
   "__scHandleRetrace": {
    "vram": 2147974140,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__scHandleRetrace.c"
+   "readable": true
   },
   "__scHandleRSP": {
    "vram": 2147974396,
@@ -8977,8 +8960,7 @@
   "__osViInit": {
    "vram": 2147999632,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osViInit.c"
+   "readable": true
   },
   "readViCurrCounter": {
    "vram": 2147999904,
@@ -9003,8 +8985,7 @@
   "osViSetEvent": {
    "vram": 2148000848,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osViSetEvent.c"
+   "readable": false
   },
   "osViSetMode": {
    "vram": 2148000944,
@@ -9015,8 +8996,7 @@
   "osViSwapBuffer": {
    "vram": 2148001024,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osViSwapBuffer.c"
+   "readable": false
   },
   "__osViSwapContext": {
    "vram": 2148001104,
@@ -9317,7 +9297,7 @@
   "strCompare": {
    "vram": 2148021776,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "strcpy": {
    "vram": 2148022048,
@@ -11295,7 +11275,7 @@
    "status": "open"
   },
   {
-   "name": "buildSweepBounds",
+   "name": "computeSweepBounds",
    "vram": 2147633384,
    "size": 260,
    "status": "open"
@@ -11457,7 +11437,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002743C",
+   "name": "drawCurrentAreaBlip",
    "vram": 2147644476,
    "size": 260,
    "status": "open"
@@ -20399,7 +20379,7 @@
    "kind": "func"
   },
   {
-   "name": "buildSweepBounds",
+   "name": "computeSweepBounds",
    "address": 2147633384,
    "size": 260,
    "kind": "func"
@@ -22349,7 +22329,7 @@
    "kind": "func"
   },
   {
-   "name": "__clearAudioDMA",
+   "name": "clearAudioDmaQueue",
    "address": 2147953392,
    "size": 256,
    "kind": "func"
@@ -27720,12 +27700,12 @@
   },
   {
    "address": 2148070416,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
    "address": 2148070420,
-   "type": "__OSViContext *",
+   "type": "V *",
    "source": "match"
   },
   {
@@ -31168,6 +31148,7 @@
   "__osTimerInterrupt": "gfx",
   "__osViInit": "os",
   "__scHandleRSP": "gfx",
+  "__scHandleRetrace": "gfx",
   "__scMain": "gfx",
   "__scSchedule": "gfx",
   "_loadBuffer": "audio",
@@ -31245,6 +31226,7 @@
   "collectNearbyObjs": "collision",
   "collectVisibleActors": "ai",
   "computeRampRate": "audio",
+  "computeSweepBounds": "collision",
   "cordicAtanVectoring": "math",
   "cordicSinCos": "audio",
   "cosf": "math",
@@ -31255,6 +31237,7 @@
   "drawAnimatedObj": "gfx",
   "drawBoxQuad": "gfx",
   "drawChoiceMenu": "menu",
+  "drawCurrentAreaBlip": "hud",
   "drawDepthSorted": "camera",
   "drawEntryBoxGroup": "gfx",
   "drawEntryBoxes": "gfx",
@@ -31472,6 +31455,7 @@
   "stepAnim": "ai",
   "stepFirstPairSetting": "audio",
   "stepPairSetting": "audio",
+  "strCompare": "menu",
   "submitGfxTask": "gfx",
   "sweepHitBodyCylinder": "collision",
   "sweepHitBoxFace": "collision",

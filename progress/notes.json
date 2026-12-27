@@ -2945,6 +2945,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1f0a4ca9281a8437238d572a66fc060b1cd7e49fadfc13737d6b6f7f46662740"
  },
  {
+  "function": "scriptPlaceActorOnSpot",
+  "text": "Best 655 (90%), revision 47ebfe3f868fcf060034. Source: temp_a0 loaded after the func_80046710 call; guard (temp_a0 == 0) || ((u32)(temp_a0-1) < 2U) with the sp10 block as then-branch. Remaining diff: target keeps temp_a0 in $a0 and copies the call result into $v1 after the lbu, so the candidate swaps those registers. Target branch order is (a-1<2u) first, then a!=0; writing it that way gives the sltiu/or value form (755). Tried: || operand order, u8 vs s32 temp_a0, temp for the call result, try_local_repairs (no gain). Next step: find a source form that gives branch-first order without the value form, then fix the $a0/$v1 swap.",
+  "by": "claude-haiku-78",
+  "created_at": 1797198199.231099,
+  "score_before": 1421,
+  "score_after": 655,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:986f2484fe67a9353b1c8321730f1cc16f9e5ff7d9dc3f93839fef412032a03c"
+ },
+ {
   "function": "showActiveSlotSubtitle",
   "text": "explicit v0 copy of flag and v0 default 0 with v=1 inside chain\n505 (worse), saved best 305 unchanged",
   "by": "claude-haiku-79",
@@ -3411,7 +3420,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:eaeee6c91a604d0c1345383ba637757b64089985d0ebec643bacd4ad327432ce"
  },
  {
-  "function": "buildSweepBounds",
+  "function": "computeSweepBounds",
   "text": "Best score 20 (revision 25df56f57054dc3b9bae, m2c-style draft with temp_fa0/temp_ft2_2 and __repair_var_fv0_1). All branches and stores match; only 4 register rows remain in the last block: target loads 0x64 into f0 and 0x6C into f2 then div.s f0=f0/f2 and stores f0 to 0x78; ours loads 0x64 into f2, 0x6C into f0 and div.s f14. Tried: 0.0f < x comparison form and var/num/den temporaries (score 180, worse), try_local_repairs families (no better). Next step: try moving the 0x64 load ahead of the 0x6C load by declaring a local f32 num = M2C_FIELD(arg0, f32 *, 0x64) at the top of the function (before the temp_ft2 products), then divide by M2C_FIELD(0x6C) in the else branch.\nm2c-style source with comparisons as x > 0.0f; try_local_repairs families prelude_pointer_inline, block_head_fence, call_result_local_product; var/num/den temporaries in the else branch (180 when using 0.0f < x form)\nscore 20, 4 register rows in last div block",
   "by": "claude-haiku-79",
   "created_at": 1797204998.2970529,
@@ -7445,12 +7454,11 @@
   "score_after": 0
  },
  {
-  "function": "scriptPlaceActorOnSpot",
-  "text": "Best 655 (90%), revision 47ebfe3f868fcf060034. Source: temp_a0 loaded after the func_80046710 call; guard (temp_a0 == 0) || ((u32)(temp_a0-1) < 2U) with the sp10 block as then-branch. Remaining diff: target keeps temp_a0 in $a0 and copies the call result into $v1 after the lbu, so the candidate swaps those registers. Target branch order is (a-1<2u) first, then a!=0; writing it that way gives the sltiu/or value form (755). Tried: || operand order, u8 vs s32 temp_a0, temp for the call result, try_local_repairs (no gain). Next step: find a source form that gives branch-first order without the value form, then fix the $a0/$v1 swap.",
-  "by": "claude-haiku-78",
-  "created_at": 1797198199.231099,
-  "score_before": 1421,
-  "score_after": 655,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:986f2484fe67a9353b1c8321730f1cc16f9e5ff7d9dc3f93839fef412032a03c"
+  "function": "computeSweepBounds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Needs a sweep struct in context.h: arg0 fields 0x30-0x44 (start and end xyz), 0x48 (s16 flag), 0x64/0x6C (speeds), 0x68/0x74, 0x70/0x78 (fractions), 0x8C (time scale). Offsets not yet confirmed against callers (findSweepHit). Then make_readable.",
+  "by": "claude-haiku-262",
+  "created_at": 1798342089.1842828,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

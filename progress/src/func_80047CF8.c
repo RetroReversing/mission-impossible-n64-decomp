@@ -39,7 +39,7 @@ void func_80026980(void);
 u16 func_80027394(void);
 void func_80027420(s8);
 void func_8002742C(void);
-void func_8002743C(Cmd **);
+void drawCurrentAreaBlip(Cmd **);
 void func_80027540(Cmd **);
 void func_8002794C(void);
 void func_800279C4(void);
@@ -340,7 +340,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         if (!(func_8003A6DC() & 1)) {
             if ((((func_8003C348(4) && func_8003C348(2)) || func_8003C348(0x80000)) && !func_8003D0F4())
                 || ((func_8000EB20() & 0x40) && func_8000EB20() < 0x80)) {
-                func_8002743C(&gfx);
+                drawCurrentAreaBlip(&gfx);
             }
         }
         updateMenuScreen(&gfx);

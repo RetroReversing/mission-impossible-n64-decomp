@@ -92,7 +92,7 @@ typedef struct {
     __OSViScale y;
 } __OSViContext;
 
-extern __OSViContext *D_8008F414;
+extern __OSViContext *__osViNext;
 u32 __osDisableInt(void);
 void __osRestoreInt(u32);
 
@@ -105,40 +105,40 @@ void __osRestoreInt(u32);
     savedInt = __osDisableInt();
 
     if ((features & 0x0001) != 0) {
-        D_8008F414->control |= 0x00008;
+        __osViNext->control |= 0x00008;
     }
 
     if ((features & 0x0002) != 0) {
-        D_8008F414->control &= ~0x00008;
+        __osViNext->control &= ~0x00008;
     }
 
     if ((features & 0x0004) != 0) {
-        D_8008F414->control |= 0x00004;
+        __osViNext->control |= 0x00004;
     }
 
     if ((features & 0x0008) != 0) {
-        D_8008F414->control &= ~0x00004;
+        __osViNext->control &= ~0x00004;
     }
 
     if ((features & 0x0010) != 0) {
-        D_8008F414->control |= 0x00010;
+        __osViNext->control |= 0x00010;
     }
 
     if ((features & 0x0020) != 0) {
-        D_8008F414->control &= ~0x00010;
+        __osViNext->control &= ~0x00010;
     }
 
     if ((features & 0x0040) != 0) {
-        D_8008F414->control |= 0x10000;
-        D_8008F414->control &= ~0x00300;
+        __osViNext->control |= 0x10000;
+        __osViNext->control &= ~0x00300;
     }
 
     if ((features & 0x0080) != 0) {
-        D_8008F414->control &= ~0x10000;
-        D_8008F414->control |= D_8008F414->modep->comRegs.ctrl & 0x00300;
+        __osViNext->control &= ~0x10000;
+        __osViNext->control |= __osViNext->modep->comRegs.ctrl & 0x00300;
     }
 
-    D_8008F414->state |= 0x08;
+    __osViNext->state |= 0x08;
 
     __osRestoreInt(savedInt);
 }

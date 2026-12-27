@@ -989,7 +989,7 @@
 <g><title>snapAimToActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>buildSweepBounds: {&#x27;matched&#x27;: 1}</title>
+<g><title>computeSweepBounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sweepHitBoxFace: {&#x27;matched&#x27;: 1}</title>
@@ -1070,7 +1070,7 @@
 <g><title>func_8002742C: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002743C: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawCurrentAreaBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80027540: {&#x27;matched&#x27;: 1}</title>
