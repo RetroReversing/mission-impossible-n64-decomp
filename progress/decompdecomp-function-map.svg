@@ -119,7 +119,7 @@
 <g><title>func_800036B4: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000375C: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeObjData: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnTask: {&#x27;matched&#x27;: 1}</title>
@@ -752,7 +752,7 @@
 <g><title>camEaseToTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80013580: {&#x27;matched&#x27;: 1}</title>
+<g><title>cameraRotateXZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80013650: {&#x27;matched&#x27;: 1}</title>
@@ -1073,7 +1073,7 @@
 <g><title>drawCurrentAreaBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027540: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawHud: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateBlinkTimers: {&#x27;matched&#x27;: 1}</title>
@@ -4055,7 +4055,7 @@
 <g><title>MusBankStartSong: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006FD1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>allocAudioVoice: {&#x27;matched&#x27;: 1}</title>
@@ -4916,7 +4916,7 @@
 <g><title>osPiRawReadIo: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007FDE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>piRawStartDma: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osPiGetCmdQueue: {&#x27;matched&#x27;: 1}</title>
@@ -5057,7 +5057,7 @@
 <g><title>func_800831D0: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80083268: {&#x27;matched&#x27;: 1}</title>
+<g><title>mathTan: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sqrt: {&#x27;matched&#x27;: 1}</title>

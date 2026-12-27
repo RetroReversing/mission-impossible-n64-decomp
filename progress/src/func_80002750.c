@@ -13,7 +13,7 @@ s16 *func_80056A50(void);
 void setMenuFlagA(s32);
 void setMenuFlagB(s32);
 void taskSetFlag(void *, s32, s32);
-void func_8000375C(Ent *);
+void freeObjData(Ent *);
 u16 func_80003A04(Ent *);
 s16 getPrevRectCount(void);
 s16 *func_80056744(s16);
@@ -75,7 +75,7 @@ void func_80002750(void) {
                 o->flags |= 0x10;
                 if (!flag2(o, 2)) {
                     o->flags2 |= 2;
-                    func_8000375C(o);
+                    freeObjData(o);
                 }
             }
             continue;

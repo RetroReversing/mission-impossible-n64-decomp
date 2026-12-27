@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798343860.592192,
- "revision": 2277,
+ "saved_at": 1798343972.9584808,
+ "revision": 2280,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -267,7 +267,7 @@
    ]
   },
   "540264:2148020840": {
-   "function": "func_80083268",
+   "function": "mathTan",
    "vram": 2148020840,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -499,11 +499,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8000375C": {
+  "freeObjData": {
    "vram": 2147497820,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8000375C.c"
+   "readable": true
   },
   "spawnTask": {
    "vram": 2147498028,
@@ -1645,10 +1644,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_80013580": {
+  "cameraRotateXZ": {
    "vram": 2147562880,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "func_80013650": {
    "vram": 2147563088,
@@ -2223,10 +2222,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_80027540": {
+  "drawHud": {
    "vram": 2147644736,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateBlinkTimers": {
    "vram": 2147644944,
@@ -7155,7 +7154,7 @@
   "loadBankByName": {
    "vram": 2147914096,
    "matched_by": "manual-c854956e36c74aee",
-   "readable": false
+   "readable": true
   },
   "func_80069250": {
    "vram": 2147914320,
@@ -7656,10 +7655,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8006FD1C": {
+  "allocVoice": {
    "vram": 2147941660,
    "matched_by": "manual-305f0a1dd6d540a3",
-   "readable": false
+   "readable": true
   },
   "allocAudioVoice": {
    "vram": 2147941872,
@@ -8386,7 +8385,7 @@
   "osCreateThread": {
    "vram": 2147970080,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osGetThreadPri": {
    "vram": 2147970288,
@@ -9016,11 +9015,10 @@
    "readable": false,
    "build": "src/main/osPiRawReadIo.c"
   },
-  "func_8007FDE0": {
+  "piRawStartDma": {
    "vram": 2148007392,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007FDE0.c"
+   "readable": true
   },
   "osPiGetCmdQueue": {
    "vram": 2148007600,
@@ -9203,10 +9201,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80083268": {
+  "mathTan": {
    "vram": 2148020840,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sqrt": {
    "vram": 2148021056,
@@ -9460,7 +9458,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000375C",
+   "name": "freeObjData",
    "vram": 2147497820,
    "size": 208,
    "status": "open"
@@ -10726,7 +10724,7 @@
    "status": "open"
   },
   {
-   "name": "func_80013580",
+   "name": "cameraRotateXZ",
    "vram": 2147562880,
    "size": 208,
    "status": "open"
@@ -11368,7 +11366,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027540",
+   "name": "drawHud",
    "vram": 2147644736,
    "size": 208,
    "status": "open"
@@ -17332,7 +17330,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006FD1C",
+   "name": "allocVoice",
    "vram": 2147941660,
    "size": 212,
    "status": "open"
@@ -19054,7 +19052,7 @@
    "status": "open"
   },
   {
-   "name": "func_8007FDE0",
+   "name": "piRawStartDma",
    "vram": 2148007392,
    "size": 208,
    "status": "open"
@@ -19336,7 +19334,7 @@
    "status": "open"
   },
   {
-   "name": "func_80083268",
+   "name": "mathTan",
    "vram": 2148020840,
    "size": 212,
    "status": "open"
@@ -19533,6 +19531,12 @@
    "name": "getActorCount",
    "address": 2147497516,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "freeObjData",
+   "address": 2147497820,
+   "size": 208,
    "kind": "func"
   },
   {
@@ -20166,6 +20170,12 @@
    "kind": "func"
   },
   {
+   "name": "cameraRotateXZ",
+   "address": 2147562880,
+   "size": 208,
+   "kind": "func"
+  },
+  {
    "name": "divideByFrameDelta",
    "address": 2147563476,
    "size": 280,
@@ -20469,6 +20479,12 @@
    "name": "drawCurrentAreaBlip",
    "address": 2147644476,
    "size": 260,
+   "kind": "func"
+  },
+  {
+   "name": "drawHud",
+   "address": 2147644736,
+   "size": 208,
    "kind": "func"
   },
   {
@@ -22428,6 +22444,12 @@
    "kind": "func"
   },
   {
+   "name": "allocVoice",
+   "address": 2147941660,
+   "size": 212,
+   "kind": "func"
+  },
+  {
    "name": "allocAudioVoice",
    "address": 2147941872,
    "size": 288,
@@ -23790,6 +23812,12 @@
    "kind": "func"
   },
   {
+   "name": "piRawStartDma",
+   "address": 2148007392,
+   "size": 208,
+   "kind": "func"
+  },
+  {
    "name": "osPiGetCmdQueue",
    "address": 2148007600,
    "size": 32,
@@ -23991,6 +24019,12 @@
    "name": "mathSin",
    "address": 2148020464,
    "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "mathTan",
+   "address": 2148020840,
+   "size": 212,
    "kind": "func"
   },
   {
@@ -30307,7 +30341,7 @@
   },
   {
    "address": 2148151648,
-   "type": "AudioParamVoice *",
+   "type": "V *",
    "source": "match"
   },
   {
@@ -30352,12 +30386,12 @@
   },
   {
    "address": 2148151680,
-   "type": "AudioVoice *",
+   "type": "V *",
    "source": "match"
   },
   {
    "address": 2148151684,
-   "type": "AudioVoice *",
+   "type": "V *",
    "source": "match"
   },
   {
@@ -31629,6 +31663,7 @@
   "alSynAllocVoice": "audio",
   "alSynNew": "audio",
   "allocAudioVoice": "audio",
+  "allocVoice": "audio",
   "amBuildFrame": "audio",
   "amDmaGetPhysAddr": "audio",
   "amInit": "audio",
@@ -31660,6 +31695,7 @@
   "cacheAcquireBank": "audio",
   "cacheFindSlot": "disk",
   "cacheTableFree": "disk",
+  "calcObjShapeRadius": "collision",
   "camAddMode": "camera",
   "camApplyTrackDeltas": "camera",
   "camComputeTrackStep": "camera",
@@ -31669,6 +31705,7 @@
   "camSetPathPoint": "camera",
   "camStepTracks": "camera",
   "cameraReset": "camera",
+  "cameraRotateXZ": "camera",
   "cameraSetOffset": "camera",
   "cameraUpdateView": "camera",
   "cellDistSq": "ai",
@@ -31709,6 +31746,7 @@
   "drawEntryBoxes": "gfx",
   "drawEntryMenu": "menu",
   "drawFillRect": "gfx",
+  "drawHud": "hud",
   "drawHudMeter": "hud",
   "drawMenuBox": "gfx",
   "drawMenuDescription": "menu",
@@ -31748,6 +31786,7 @@
   "findSweepHit": "collision",
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
+  "freeObjData": "ai",
   "getActorBounds": "collision",
   "getActorRectFlags": "collision",
   "getAnimRootMotion": "ai",
@@ -31790,6 +31829,7 @@
   "lerpObjMovePos": "ai",
   "loadArchive": "disk",
   "loadBank": "disk",
+  "loadBankByName": "disk",
   "loadCachedBank": "disk",
   "loadCollisionArea": "collision",
   "loadPakEntryByName": "disk",
@@ -31800,6 +31840,7 @@
   "makeYRotMatrix": "gfx",
   "markVisibleRooms": "camera",
   "mathSin": "math",
+  "mathTan": "math",
   "memCompare": "save",
   "menuResetSlots": "menu",
   "menuRunScreen": "menu",
@@ -31816,6 +31857,7 @@
   "objSetPosition": "ai",
   "osAiSetFrequency": "audio",
   "osCreateScheduler": "gfx",
+  "osCreateThread": "os",
   "osCreateViManager": "gfx",
   "osEPiRawStartDma": "disk",
   "osEepromRead": "save",
@@ -31836,6 +31878,7 @@
   "pathCellsBlocked": "ai",
   "pathInsertCell": "ai",
   "pauseSoundSlots": "audio",
+  "piRawStartDma": "disk",
   "pickVoiceAndStart": "audio",
   "pickVoiceSlot": "audio",
   "placeTwoShotCamera": "camera",

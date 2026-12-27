@@ -18,9 +18,10 @@ static inline s32 find(void *arg0, M2C_UNK arg1) {
     if (i < M2C_FIELD(arg0, u32 *, 0)) return i;
     return -1;
 }
-s32 loadBankByName(void *arg0, M2C_UNK arg1) {
-    s32 r = 0;
-    s32 i = find(arg0, arg1);
-    if (i != -1) r = loadBank(arg0, i);
-    return r;
+/* Finds the archive entry with the given name and loads its bank. Returns the bank, or 0 if no entry has that name. */
+s32 loadBankByName(void *archive, M2C_UNK name) {
+    s32 bank = 0;
+    s32 index = find(archive, name);
+    if (index != -1) bank = loadBank(archive, index);
+    return bank;
 }

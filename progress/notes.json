@@ -1578,7 +1578,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:57df4d71ae92897c0b263ea54c8a0ab7a5580356df0a1770c233d874e5790b50"
  },
  {
-  "function": "func_80083268",
+  "function": "mathTan",
   "text": "Best saved 475 (m2c draft). Close attempt scored 725: q = arg0 / D_800937F0 first, then the offset term var = (arg0 >= 0.0) ? D_800937F8 : D_80093800, then (s32) round, *D_80093808, subtract, two range checks against D_80093810 / D_80093818, and func_80082ED0(temp,&sp10,&sp18) with sp10/sp18 on the failing path. Remaining diff is the constant select: target loads D_800937F8 on the fallthrough and D_80093800 on the else arm (c.le.d $f0=0.0, $f12), which is the reverse of the 725 source (that one swaps the two). Next step: take the 725 source and swap the two constant assignments, and check the mtc1 zero pair placement.",
   "by": "claude-haiku-78",
   "created_at": 1797182895.387548,
@@ -1839,7 +1839,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b758d4ea3203ce3dda42e9bbcf1d71e478737d7b7ebdef53d0a95d17ce8100b2"
  },
  {
-  "function": "func_80083268",
+  "function": "mathTan",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 1015 under its own settings (the saved C: 475); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797184776.2901251,
@@ -2352,7 +2352,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:92f90b637c723f4e810b7dabd6713c0c606ec93d7256c5a4d73a7f7c03bdcfc8"
  },
  {
-  "function": "func_8006FD1C",
+  "function": "allocVoice",
   "text": "Best score 688 (revision f003953123209aef6630). Key fact: func_80071670 takes 5 args: (ptr, arg1, 0x80, 0x80, temp_t0); the 5th is stored at 0x10($sp) before each call. Remaining: target frame is 0x28 with ra at 0x20 (mine 0x20, ra at 0x18), so 8 extra bytes of stack are needed; no local-repair family applied. Register/order diffs remain in the loop (t0/a2/a3 roles swapped). Next step: find what occupies 0x18..0x1f (try an extra local in the loop or a second pointer temp), then reorder the loop's count/min variables to match the target's register roles.",
   "by": "claude-haiku-79",
   "created_at": 1797192765.5827358,
@@ -6681,7 +6681,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dacaba54c658f72581e952be2fe0da976b44f490da5e292a35cef54577094f96"
  },
  {
-  "function": "func_80083268",
+  "function": "mathTan",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (9 of its 12 nearest matched neighbours were built with it), 1015 under its own settings (the saved C: 475); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703397.522045,
@@ -7189,7 +7189,7 @@
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:352ac96e7115c4c7f186037f3d7d27c4034871b381279400f3538336f6c972b6"
  },
  {
-  "function": "func_80083268",
+  "function": "mathTan",
   "text": "Matched with tanh in Monaco Grand Prix's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1798107204.391256,

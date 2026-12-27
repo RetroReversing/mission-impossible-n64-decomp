@@ -32,7 +32,7 @@ M2C_UNK drawRadar(s32);                         /* extern */
 extern u8 D_800862C5;
 extern u8 D_80093A90;
 
-void func_80027540(s32 arg0) {
+/* Draws the HUD for one view: runs the one-time reset when its pending flag is set, updates the blink and stage timers, then draws the meter, the message, the timer and the radar. */ void drawHud(s32 view) {
     if (D_800862C5 != 0) {
         D_800862C5 = 0;
         func_8002727C(0);
@@ -42,14 +42,14 @@ void func_80027540(s32 arg0) {
     }
     updateBlinkTimers();
     updateStageTimer();
-    drawHudMeter(arg0);
+    drawHudMeter(view);
     if ((D_80093A90 != 0) && !(hasMessage() & 0xFF)) {
-        func_800421BC(arg0);
+        func_800421BC(view);
     }
     if (func_8003BE4C() & 0xFF) {
-        drawTimerHud(arg0);
+        drawTimerHud(view);
     }
     if (func_800562F0() & 0xFF) {
-        drawRadar(arg0);
+        drawRadar(view);
     }
 }

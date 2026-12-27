@@ -40,7 +40,7 @@ u16 func_80027394(void);
 void func_80027420(s8);
 void func_8002742C(void);
 void drawCurrentAreaBlip(Cmd **);
-void func_80027540(Cmd **);
+void drawHud(Cmd **);
 void func_8002794C(void);
 void func_800279C4(void);
 void func_80027EE8(void);
@@ -345,7 +345,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         }
         updateMenuScreen(&gfx);
         if (arg2 & 1) {
-            func_80027540(&gfx);
+            drawHud(&gfx);
         }
         drawTimedHudMessages(&gfx);
         updateFade(&gfx);

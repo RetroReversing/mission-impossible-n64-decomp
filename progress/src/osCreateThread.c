@@ -72,9 +72,9 @@ void __osRestoreInt(u32);
  * and stack pointer, sets the initial CPU context (status, RCP and FPU control
  * words), marks it ready (state 1), and links it at the head of the active thread queue
  * with interrupts disabled. */
-void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, void *sp, s32 priority)
+/* Sets up a thread's saved context to start entry(arg) on the given stack, then adds the thread to the active queue with interrupts off. */ void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, void *sp, s32 priority)
 {
-  u32 mask;
+  u32 savedInt;
   thread->id = id;
   thread->priority = priority;
   thread->next = 0;
@@ -89,8 +89,8 @@ void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, v
   thread->fp = 0;
   thread->state = 1;
   thread->flags = 0;
-  mask = __osDisableInt();
+  savedInt = __osDisableInt();
   thread->tlnext = __osActiveQueue;
   __osActiveQueue = thread;
-  __osRestoreInt(mask);
+  __osRestoreInt(savedInt);
 }

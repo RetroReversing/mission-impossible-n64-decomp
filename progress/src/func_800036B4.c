@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000375C(s32);                         /* extern */
+M2C_UNK freeObjData(s32);                         /* extern */
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 taskPool;
 extern s32 actorList;
@@ -30,7 +30,7 @@ void func_800036B4(void) {
         var_s0 = 0;
         if (taskCount > 0) {
             do {
-                func_8000375C(taskPool + ((s32) (var_s0 << 0x10) >> 9));
+                freeObjData(taskPool + ((s32) (var_s0 << 0x10) >> 9));
                 temp_v0 = var_s0 + 1;
                 var_s0 = temp_v0;
             } while (temp_v0 < taskCount);
