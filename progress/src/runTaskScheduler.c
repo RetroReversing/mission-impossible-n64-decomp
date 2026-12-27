@@ -5,9 +5,9 @@ int getTaskRequest(char *);
 int getTaskFieldA8(char *);
 int taskIdOf(char *);
 u16 updateTaskCounter(void *);
-unsigned int func_80062880(unsigned int);
-unsigned int func_80062888(unsigned int);
-unsigned int func_80062898(unsigned int);
+unsigned int getInteractorPc(unsigned int);
+unsigned int getTaskFieldB2Addr(unsigned int);
+unsigned int getTaskField08Addr(unsigned int);
 void clearObjField98(void *);
 void debugPrint(char *);
 s32 stepInteractorOpcode(s32, u32);
@@ -29,7 +29,7 @@ int sprintf(char *, const char *, ...);
         if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0 && getTaskFieldA8((char *)task) != 0) {
             latchTaskRequest((void *)task, getTaskRequest((char *)task) & 0xFFFF);
             loadTaskTableEntry(task);
-            clearObjField98((void *)func_80062898(task));
+            clearObjField98((void *)getTaskField08Addr(task));
             taskSetFlag(task, 2, 0);
         }
     }
@@ -37,7 +37,7 @@ int sprintf(char *, const char *, ...);
         task = listGet(taskList, i);
         if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0 && (actorTestState((void *)task, 2) << 0x18) == 0) {
             u32 cost_a1;
-            cost_a1 = func_80062880(task);
+            cost_a1 = getInteractorPc(task);
             taskSetFlag(task, 8, 1);
             spinCount = 0;
             while ((actorTestState((void *)task, 2) << 0x18) == 0 &&
@@ -56,7 +56,7 @@ int sprintf(char *, const char *, ...);
         task = listGet(taskList, i);
         if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0) {
             if (updateTaskCounter((void *)task) != 0xFFFF) {
-                cost = func_80062888(task);
+                cost = getTaskFieldB2Addr(task);
                 while (stepInteractorOpcode(task, cost) != 0) {
                 }
             }

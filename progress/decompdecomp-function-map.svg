@@ -3356,7 +3356,7 @@
 <g><title>scriptSetSightAndAim: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800606C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptHaltForever: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptApplyMenuFlags: {&#x27;matched&#x27;: 1}</title>
@@ -3524,16 +3524,16 @@
 <g><title>loadTaskTableEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062880: {&#x27;matched&#x27;: 1}</title>
+<g><title>getInteractorPc: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062888: {&#x27;matched&#x27;: 1}</title>
+<g><title>getTaskFieldB2Addr: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062890: {&#x27;matched&#x27;: 1}</title>
+<g><title>getInteractorCode: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062898: {&#x27;matched&#x27;: 1}</title>
+<g><title>getTaskField08Addr: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearObjField98b: {&#x27;matched&#x27;: 1}</title>
@@ -4211,7 +4211,7 @@
 <g><title>readSeqHalfParam: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80071E9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceOffsetBy2: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>seqSetDrumKit: {&#x27;matched&#x27;: 1}</title>
@@ -4220,7 +4220,7 @@
 <g><title>clearSpinEffectWord7C: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80071ED8: {&#x27;matched&#x27;: 1}</title>
+<g><title>returnNextIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>decodePosStream: {&#x27;matched&#x27;: 1}</title>

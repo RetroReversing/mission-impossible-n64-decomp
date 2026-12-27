@@ -19,7 +19,7 @@ s32 getInteractorList(Interactor *);
 Interactor *findInteractor(s32, s32);
 u16 findTaskVirtualValue(s32, u16, u16);
 void taskSetFlag(Interactor *, s32, s32);
-ScriptStack *func_80062898(Interactor *);
+ScriptStack *getTaskField08Addr(Interactor *);
 s16 scriptPopValue(ScriptStack *);
 s32 scriptStackPush(ScriptStack *, s16);
 s16 scriptStackTop(ScriptStack *, s32);
@@ -37,7 +37,7 @@ extern void (*D_8008C514)(Interactor *, ScriptStack *, s32 *);
 
 #define CODE (arg0->target->code + *arg1)
 #define CODE16(n) (CODE[n] | (CODE[(n) + 1] << 8))
-#define STACK func_80062898(arg0)
+#define STACK getTaskField08Addr(arg0)
 #define POP() scriptPopValue(stack)
 #define PUSH(x) scriptStackPush(stack, x)
 #define OTHER(id) findInteractor(getInteractorList(arg0), id)

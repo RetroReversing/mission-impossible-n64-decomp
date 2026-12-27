@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798374274.070661,
- "revision": 2882,
+ "saved_at": 1798374505.765283,
+ "revision": 2887,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -5905,11 +5905,10 @@
    "matched_by": "codex-gpt-6.1-terra-17",
    "readable": true
   },
-  "func_800606C4": {
+  "scriptHaltForever": {
    "vram": 2147878596,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_800606C4.c"
+   "readable": true
   },
   "scriptApplyMenuFlags": {
    "vram": 2147878604,
@@ -6186,29 +6185,25 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_80062880": {
+  "getInteractorPc": {
    "vram": 2147887232,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80062880.c"
+   "readable": true
   },
-  "func_80062888": {
+  "getTaskFieldB2Addr": {
    "vram": 2147887240,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80062888.c"
+   "readable": true
   },
-  "func_80062890": {
+  "getInteractorCode": {
    "vram": 2147887248,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80062890.c"
+   "readable": true
   },
-  "func_80062898": {
+  "getTaskField08Addr": {
    "vram": 2147887256,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80062898.c"
+   "readable": true
   },
   "clearObjField98b": {
    "vram": 2147887264,
@@ -6568,7 +6563,7 @@
   "getBankEntryCount": {
    "vram": 2147912528,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "archiveDmaEntry": {
    "vram": 2147912536,
@@ -7336,11 +7331,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80071E9C": {
+  "advanceOffsetBy2": {
    "vram": 2147950236,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071E9C.c"
+   "readable": true
   },
   "seqSetDrumKit": {
    "vram": 2147950244,
@@ -7352,11 +7346,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80071ED8": {
+  "returnNextIndex": {
    "vram": 2147950296,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071ED8.c"
+   "readable": true
   },
   "decodePosStream": {
    "vram": 2147950304,
@@ -7663,8 +7656,7 @@
   "eepromReadBlocks": {
    "vram": 2147964144,
    "matched_by": "manual-a11267a5507342b0",
-   "readable": false,
-   "build": "src/main/eepromReadBlocks.c"
+   "readable": true
   },
   "osPfsInitPak": {
    "vram": 2147964544,
@@ -7814,7 +7806,7 @@
   "debugAssertFail": {
    "vram": 2147973296,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osCreateScheduler": {
    "vram": 2147973312,
@@ -7834,7 +7826,7 @@
   "schedGetCmdQueue": {
    "vram": 2147973872,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__scMain": {
    "vram": 2147973880,
@@ -8511,7 +8503,7 @@
   "mathErrorHook": {
    "vram": 2148023888,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   }
  },
  "function_headers": {
@@ -15201,7 +15193,7 @@
    "status": "open"
   },
   {
-   "name": "func_800606C4",
+   "name": "scriptHaltForever",
    "vram": 2147878596,
    "size": 8,
    "status": "open"
@@ -15537,25 +15529,25 @@
    "status": "open"
   },
   {
-   "name": "func_80062880",
+   "name": "getInteractorPc",
    "vram": 2147887232,
    "size": 8,
    "status": "open"
   },
   {
-   "name": "func_80062888",
+   "name": "getTaskFieldB2Addr",
    "vram": 2147887240,
    "size": 8,
    "status": "open"
   },
   {
-   "name": "func_80062890",
+   "name": "getInteractorCode",
    "vram": 2147887248,
    "size": 8,
    "status": "open"
   },
   {
-   "name": "func_80062898",
+   "name": "getTaskField08Addr",
    "vram": 2147887256,
    "size": 8,
    "status": "open"
@@ -16911,7 +16903,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071E9C",
+   "name": "advanceOffsetBy2",
    "vram": 2147950236,
    "size": 8,
    "status": "open"
@@ -16929,7 +16921,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071ED8",
+   "name": "returnNextIndex",
    "vram": 2147950296,
    "size": 8,
    "status": "open"
@@ -25439,6 +25431,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptHaltForever",
+   "address": 2147878596,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "scriptApplyMenuFlags",
    "address": 2147878604,
    "size": 100,
@@ -25766,6 +25764,30 @@
    "name": "loadTaskTableEntry",
    "address": 2147887204,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "getInteractorPc",
+   "address": 2147887232,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "getTaskFieldB2Addr",
+   "address": 2147887240,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "getInteractorCode",
+   "address": 2147887248,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "getTaskField08Addr",
+   "address": 2147887256,
+   "size": 8,
    "kind": "func"
   },
   {
@@ -27119,6 +27141,12 @@
    "kind": "func"
   },
   {
+   "name": "advanceOffsetBy2",
+   "address": 2147950236,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "seqSetDrumKit",
    "address": 2147950244,
    "size": 40,
@@ -27128,6 +27156,12 @@
    "name": "clearSpinEffectWord7C",
    "address": 2147950284,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "returnNextIndex",
+   "address": 2147950296,
+   "size": 8,
    "kind": "func"
   },
   {
@@ -37775,6 +37809,7 @@
   "addWallTrailPoints": "camera",
   "adjustSlotValue": "camera",
   "advanceAnimTracks": "audio",
+  "advanceOffsetBy2": "audio",
   "advanceStreamEntry": "audio",
   "ageAnimCacheEntries": "ai/anim",
   "ageBankCache": "disk",
@@ -38038,6 +38073,7 @@
   "drawWeaponMenu": "menu",
   "drawWorldScene": "gfx",
   "drawWrappedText": "gfx",
+  "eepromReadBlocks": "save",
   "eepromWriteBlocks": "save",
   "emitBoxVertices": "collision",
   "emitCameraMatrices": "camera",
@@ -38146,6 +38182,7 @@
   "getAspectRatioIdx": "menu",
   "getBadPakMask": "os",
   "getBankArchiveBase": "disk",
+  "getBankEntryCount": "disk",
   "getBankInfo": "disk",
   "getBoneEuler": "ai",
   "getButtonMapIndex": "menu",
@@ -38180,9 +38217,11 @@
   "getGfxMode": "gfx",
   "getGfxZBuf": "gfx",
   "getHudFont": "hud",
+  "getInteractorCode": "ai/script",
   "getInteractorId": "ai/script",
   "getInteractorList": "ai/script",
   "getInteractorPathFlags": "ai",
+  "getInteractorPc": "ai/script",
   "getInteractorTaskId": "ai/script",
   "getInteractorVar": "ai",
   "getItemBoundsSlot": "gfx",
@@ -38289,7 +38328,9 @@
   "getTableFloat": "ai",
   "getTaskCount": "ai",
   "getTaskEntry": "ai",
+  "getTaskField08Addr": "ai/script",
   "getTaskFieldA8": "ai/script",
+  "getTaskFieldB2Addr": "ai/script",
   "getTaskPool": "ai",
   "getTaskRequest": "ai/script",
   "getTaskSlotCount": "ai/anim",
@@ -38453,6 +38494,7 @@
   "markVisibleRooms": "camera",
   "matchAnyTaskSlot": "ai",
   "mathCos": "math",
+  "mathErrorHook": "math",
   "mathLibError": "math",
   "mathSin": "math",
   "mathTan": "math",
@@ -38665,6 +38707,7 @@
   "restoreFrameCount": "gfx",
   "resumeActiveInteractor": "ai",
   "resumeSoundSlots": "audio",
+  "returnNextIndex": "audio",
   "romDmaRead": "disk",
   "rotateVec2Deg": "camera",
   "rotateVecXZ": "math",
@@ -38708,6 +38751,7 @@
   "scYieldGfxTask": "os",
   "sceneFixupNode": "gfx",
   "sceneRelocateSplitTree": "gfx",
+  "schedGetCmdQueue": "os",
   "screenToRay": "camera",
   "scriptActorHasFlags": "ai/script",
   "scriptActorInBox": "ai/script",
@@ -38766,6 +38810,7 @@
   "scriptGetStageTimerSeconds": "ai/script",
   "scriptGetSubtitleShown": "ai/script",
   "scriptGetSupportTaskId": "ai",
+  "scriptHaltForever": "ai/script",
   "scriptInitObjTask": "ai",
   "scriptInteractorHasFlag": "ai/script",
   "scriptInteractorHasFlag4": "ai/script",

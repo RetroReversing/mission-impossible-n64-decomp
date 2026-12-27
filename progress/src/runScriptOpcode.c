@@ -134,7 +134,7 @@ M2C_UNK scriptSetSightSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaceAtSpawn(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStorePendingParams(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetSightAndAim(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_800606C4(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptHaltForever(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptApplyMenuFlags(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetRecordByte(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptDisableInteractorPathBox(s32, s32, M2C_UNK);           /* extern */
@@ -509,7 +509,7 @@ s32 scriptStackTop(s32, M2C_UNK);                    /* extern */
         scriptSetSightAndAim(ctx, script, args);
         return;
     case 0xD3:
-        func_800606C4(ctx, script, args);
+        scriptHaltForever(ctx, script, args);
         return;
     case 0xD4:
         scriptStartCameraPath(ctx, script, args);
