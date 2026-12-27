@@ -58,12 +58,12 @@ extern u8 D_8008E700;
 extern u8 D_8008E701;
 extern u8 D_8008E702;
 extern u8 D_8008E703;
-extern u16 D_8008E708;
-extern u16 D_8008E70A;
-extern u16 D_8008E70C;
+extern u16 textSpacing;
+extern u16 textPadLeft;
+extern u16 textPadRight;
 extern u16 D_8008E70E;
 extern u16 D_8008E710;
-extern Font *D_800A2774;
+extern Font *curFont;
 
 void func_8006CAA8(Gfx **arg0, s16 x0, s16 y0, s16 x1, s16 y1);
 
@@ -77,14 +77,14 @@ static inline s32 textWidth(u8 *str) {
     u16 bonus;
     u8 *p;
 
-    tbl = D_800A2774;
+    tbl = curFont;
     c = *str;
     entries = tbl->glyphs;
     p = str + 1;
     if (c != 0) {
         lut = tbl;
         lo = lut->lo;
-        bonus = D_8008E708;
+        bonus = textSpacing;
         do {
             u32 ch = c & 0xFF;
             if (ch >= lo && ch <= lut->hi) {
@@ -118,11 +118,11 @@ void drawText(Gfx **arg0, s16 x, s16 y, u8 *str, u8 boxed) {
     FontTex *t;
 
     if (boxed) {
-        func_8006CAA8(&gfx, x - D_8008E70A, y - D_8008E70E - D_800A2774->ascent, D_8008E70C + (x + w), D_800A2774->descent + (y + D_8008E710));
+        func_8006CAA8(&gfx, x - textPadLeft, y - D_8008E70E - curFont->ascent, textPadRight + (x + w), curFont->descent + (y + D_8008E710));
     } else {
         PKT(gfx++, 0xBA001402, 0);
     }
-    drawBox(&gfx, x - 1, y - D_800A2774->ascent - 1, x + w + 1, y + D_800A2774->descent + 1);
+    drawBox(&gfx, x - 1, y - curFont->ascent - 1, x + w + 1, y + curFont->descent + 1);
     PKT(gfx++, 0xB900031D, 0x00504240);
     PKT(gfx++, 0xFC119623, 0xFF2FFFFF);
     PKT(gfx++, 0xB9000002, 0);
@@ -130,19 +130,19 @@ void drawText(Gfx **arg0, s16 x, s16 y, u8 *str, u8 boxed) {
     PKT(gfx++, 0xBA001301, 0);
     PKT(gfx++, 0xBA000C02, 0);
     while ((c = *str++) != 0) {
-        if (c >= D_800A2774->lo && c <= D_800A2774->hi) {
-            g = D_800A2774->glyphs + c - D_800A2774->lo;
+        if (c >= curFont->lo && c <= curFont->hi) {
+            g = curFont->glyphs + c - curFont->lo;
             if (g->tex != 0xFF) {
                 if (g->tex != cur) {
                     u32 addr;
-                    t = &D_800A2774->tex[g->tex];
+                    t = &curFont->tex[g->tex];
                     addr = t->addr;
                     cur = g->tex;
-                    gDPLoadTextureBlock_4b(gfx++, addr, 3, t->w, D_800A2774->texH);
+                    gDPLoadTextureBlock_4b(gfx++, addr, 3, t->w, curFont->texH);
                 }
                 gSPScisTextureRectangle(gfx++, (x - g->xoff) << 2, (y - g->yoff) << 2, (x - g->xoff + g->w) << 2, (y - g->yoff + g->h) << 2, 0, g->s << 5, 0, 0x400, 0x400);
             }
-            x += g->width + D_8008E708;
+            x += g->width + textSpacing;
         }
     }
     *arg0 = gfx;

@@ -2,20 +2,20 @@ typedef struct { u8 b[4]; } Str4;
 typedef struct { u8 pad[0x12]; Str4 id; u8 ver; u8 p2[5]; u32 crc; } Save;
 typedef struct { s16 id; s16 y; } Item;
 extern Str4 saveGameId;
-extern Item D_800A9870[];
+extern Item saveMenuItems[];
 extern u64 osClockRate;
 extern u64 osGetTime(void);
 extern u64 func_80083BD0(u64 n, u64 d);
-extern u32 func_80046694(void *p, s32 n);
+extern u32 saveCrc(void *p, s32 n);
 extern void func_8006E6C8(void);
-extern void *func_8006F010(void);
-extern s32 func_800754F0(void *a, u8 b, void *c, s32 d);
+extern void *getEepromMq(void);
+extern s32 eepromReadBlocks(void *a, u8 b, void *c, s32 d);
 extern void func_8006E6FC(void);
-extern void func_800458C8(s32 a);
-extern s32 func_80083610(void *, void *);
-extern s32 func_80045F34(s32 arg0);
-extern void func_8004630C(s16);
-extern void func_800463CC(s32, s32, s32);
+extern void handleEepromResult(s32 a);
+extern s32 strCompare(void *, void *);
+extern s32 writeSaveSlot(s32 arg0);
+extern void clearSaveSlot(s16);
+extern void runSaveMenu(s32, s32, s32);
 
 static inline void wait_ms(s32 ms) {
     u64 start = func_80083BD0(osGetTime() * 1000000ULL, osClockRate);
@@ -26,46 +26,49 @@ static inline void wait_ms(s32 ms) {
 }
 
 static inline u8 valid(Save *s) {
-    if (func_80046694(s, 0x20) == s->crc) {
+    if (saveCrc(s, 0x20) == s->crc) {
         return 1;
     }
     return 0;
 }
 
-s32 loadSaveSlot(s32 arg0, Save *arg1) {
+/* Reads save slot `slot` from EEPROM into `dest`. A header with a bad CRC is rewritten
+ * if it carries the "IMF" id, otherwise the menu runs and the slot is reset. Returns 0
+ * on success, 1 if there is no usable save, or the EEPROM error code. */
+s32 loadSaveSlot(s32 slot, Save *dest) {
     Save buf;
-    s16 n;
-    s32 ret;
-    Save *p;
+    s16 itemCount;
+    s32 result;
+    Save *save;
 
-    n = 0;
-    p = &buf;
+    itemCount = 0;
+    save = &buf;
     func_8006E6C8();
-    ret = func_800754F0(func_8006F010(), arg0 * 4, p, 0x20);
+    result = eepromReadBlocks(getEepromMq(), slot * 4, save, 0x20);
     func_8006E6FC();
     wait_ms(15);
-    func_800458C8(ret);
-    if (ret == 0) {
-        if (!valid(p)) {
-            if (func_80083610(&p->id, &saveGameId)) {
-                func_80045F34(arg0);
+    handleEepromResult(result);
+    if (result == 0) {
+        if (!valid(save)) {
+            if (strCompare(&save->id, &saveGameId)) {
+                writeSaveSlot(slot);
             } else {
-                D_800A9870[n++].id = 0x355;
-                D_800A9870[n++].id = 0x373;
-                D_800A9870[n++].id = 0x38C;
-                D_800A9870[n++].id = 0x3A4;
-                D_800A9870[n++].id = 0x3C0;
-                func_800463CC(n, 0, 0);
-                func_8004630C(arg0);
+                saveMenuItems[itemCount++].id = 0x355;
+                saveMenuItems[itemCount++].id = 0x373;
+                saveMenuItems[itemCount++].id = 0x38C;
+                saveMenuItems[itemCount++].id = 0x3A4;
+                saveMenuItems[itemCount++].id = 0x3C0;
+                runSaveMenu(itemCount, 0, 0);
+                clearSaveSlot(slot);
             }
-            ret = 1;
-        } else if (p->ver == 0xAA) {
-            *arg1 = buf;
+            result = 1;
+        } else if (save->ver == 0xAA) {
+            *dest = buf;
         } else {
-            ret = 1;
+            result = 1;
         }
     } else {
-        func_8004630C(arg0);
+        clearSaveSlot(slot);
     }
-    return ret;
+    return result;
 }

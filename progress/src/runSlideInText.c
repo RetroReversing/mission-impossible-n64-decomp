@@ -10,7 +10,7 @@ u8 func_8006EFEC(void);
 u8 func_8006EFF8(void);
 void func_800277B4(s32, s32);
 void func_8003B590(s32, s32, s32);
-void func_800463CC(s32, s32, s32);
+void runSaveMenu(s32, s32, s32);
 void func_80063480(s32);
 void func_8006ED4C(void);
 s32 func_8006F060(s32);
@@ -22,7 +22,7 @@ s32 func_8006CA34(s32);
 void func_80063A10(s32 *, s32, s32);
 void drawText(s32 *, s32, s32, s32, s32);
 extern s8 menuButtonLatch;
-extern s16 D_800A9870;
+extern s16 saveMenuItems;
 extern s16 D_800A9874;
 extern s16 D_800A9878;
 extern s16 D_800A987C;
@@ -71,11 +71,11 @@ loop_5:
             }
             goto block_13;
         }
-        D_800A9870 = 0x2BB;
+        saveMenuItems = 0x2BB;
         D_800A9874 = 0x2D1;
         D_800A9878 = 0x2E6;
         D_800A987C = 0x2FE;
-        func_800463CC(4, 1, 0x64);
+        runSaveMenu(4, 1, 0x64);
         func_8006ED4C();
         if (func_8006F060(0) != 2) {
             return;

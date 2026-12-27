@@ -68,7 +68,7 @@ None recognised.
 | `0x80073990` | [alSynAllocFX](../src/main/alSynAllocFX.c "[[alSynAllocFX]]") | `alSynAllocFX` | libultra | Allocates an effects (reverb) bus on the synthesizer with the given configuration. | Its name |
 | `0x80073A30` | `func_80073A30` | `sqrtf` | libultra handwritten assembly |  | Exact bytes |
 | `0x80073B90` | [coss](../src/main/coss.c "[[coss]]") | `coss` | libultra | Returns the cosine of a 16-bit binary angle as a signed 16-bit fixed-point value. | Its name |
-| `0x80073BC0` | [guLookAtF](../src/main/guLookAtF.c "[[guLookAtF]]") | `guLookAtF` | libultra | Builds a floating-point viewing matrix from an eye position, look-at point and up vector. | Its name |
+| `0x80073BC0` | [guLookAtF](../src/camera/guLookAtF.c "[[guLookAtF]]") | `guLookAtF` | libultra | Builds a floating-point viewing matrix from an eye position, look-at point and up vector. | Its name |
 | `0x80073F40` | `guLookAt` | `guLookAt` | libultra | Builds a fixed-point viewing matrix from an eye position, look-at point and up vector. | Its name |
 | `0x800742D0` | `guMtxF2L` | `guMtxF2L` | libultra C library | Converts a floating-point matrix to the RSP's fixed-point Mtx format. | Exact bytes |
 | `0x80074368` | `guMtxL2F` | `guMtxL2F` | libultra C library | Converts a fixed-point Mtx to a floating-point matrix. | Exact bytes |
@@ -96,7 +96,7 @@ None recognised.
 | `0x80075B50` | `osMotorInit` | `osMotorInit` | libultra | Initialises the Rumble Pak on a controller port and fills in its handle; returns an error if absent. | Its name |
 | `0x80075F70` | `osCreatePiManager` | `osCreatePiManager` | libultra | Creates and starts the PI manager thread that serialises cartridge DMA and I/O requests sent to its command queue. | Its name |
 | `0x80076100` | [osEPiRawStartDma](../src/main/osEPiRawStartDma.c "[[osEPiRawStartDma]]") | `osEPiRawStartDma` | libultra | Starts a PI DMA through the given handle directly, setting its domain timings, without the PI manager. | Its name |
-| `0x800762D0` | [\_\_osDevMgrMain](../src/main/__osDevMgrMain.c "[[__osDevMgrMain]]") | `__osDevMgrMain` | libultra | The PI/EPI device manager thread: takes I/O requests from its queue and performs the DMA or reads. | Its name |
+| `0x800762D0` | [\_\_osDevMgrMain](../src/disk/__osDevMgrMain.c "[[__osDevMgrMain]]") | `__osDevMgrMain` | libultra | The PI/EPI device manager thread: takes I/O requests from its queue and performs the DMA or reads. | Its name |
 | `0x80076780` | [osPiStartDma](../src/main/osPiStartDma.c "[[osPiStartDma]]") | `osPiStartDma` | libultra | Queues a cartridge ROM DMA request with the PI manager; completion is reported to the request's message queue. | Its name |
 | `0x80076830` | `strchr` | `strchr` | libc | Returns a pointer to the first occurrence of a character in a string, or NULL. | Its name |
 | `0x80076870` | `strlen` | `strlen` | libultra C library | Returns the length of a NUL-terminated string. | Exact bytes |
@@ -173,12 +173,12 @@ None recognised.
 | `0x8007B040` | [alAuxBusNew](../src/main/alAuxBusNew.c "[[alAuxBusNew]]") | `alAuxBusNew` | naudio | Initialises an auxiliary bus that sums voices before the effects. | Its name |
 | `0x8007B09C` | [alMainBusNew](../src/main/alMainBusNew.c "[[alMainBusNew]]") | `alMainBusNew` | naudio | Initialises the main bus, which mixes dry voices and effect returns. | Its name |
 | `0x8007B0F8` | [alSaveNew](../src/main/alSaveNew.c "[[alSaveNew]]") | `alSaveNew` | naudio | Initialises the save stage, which writes the final mix to the output buffer. | Its name |
-| `0x8007B140` | [alAdpcmPull](../src/main/alAdpcmPull.c "[[alAdpcmPull]]") | `alAdpcmPull` | naudio | ADPCM resampler-chain pull: emits commands to load and decode the compressed samples a voice needs this frame. | Its name |
-| `0x8007B584` | [alRaw16Pull](../src/main/alRaw16Pull.c "[[alRaw16Pull]]") | `alRaw16Pull` | naudio | Raw 16-bit sample loader pull: emits commands to load uncompressed samples a voice needs this frame. | Its name |
+| `0x8007B140` | [alAdpcmPull](../src/audio/alAdpcmPull.c "[[alAdpcmPull]]") | `alAdpcmPull` | naudio | ADPCM resampler-chain pull: emits commands to load and decode the compressed samples a voice needs this frame. | Its name |
+| `0x8007B584` | [alRaw16Pull](../src/audio/alRaw16Pull.c "[[alRaw16Pull]]") | `alRaw16Pull` | naudio | Raw 16-bit sample loader pull: emits commands to load uncompressed samples a voice needs this frame. | Its name |
 | `0x8007B920` | [alLoadParam](../src/main/alLoadParam.c "[[alLoadParam]]") | `alLoadParam` | naudio | Sets a parameter on a sample loader, such as the wavetable or its loop. | Its name |
 | `0x8007BACC` | [\_decodeChunk](../src/main/_decodeChunk.c "[[_decodeChunk]]") | `_decodeChunk` | naudio | ADPCM decoder helper: emits the audio commands that DMA and decode one chunk of compressed samples. | Its name |
 | `0x8007BC50` | `alAuxBusPull` | `alAuxBusPull` | libultra C library | Auxiliary bus pull: mixes the output of its sources into the bus buffer. | Exact bytes |
-| `0x8007BD60` | [alEnvmixerPull](../src/main/alEnvmixerPull.c "[[alEnvmixerPull]]") | `alEnvmixerPull` | naudio | Envelope mixer pull: emits commands to apply a voice's volume ramp and pan and mix it into the output. | Its name |
+| `0x8007BD60` | [alEnvmixerPull](../src/audio/alEnvmixerPull.c "[[alEnvmixerPull]]") | `alEnvmixerPull` | naudio | Envelope mixer pull: emits commands to apply a voice's volume ramp and pan and mix it into the output. | Its name |
 | `0x8007C2AC` | [alEnvmixerParam](../src/main/alEnvmixerParam.c "[[alEnvmixerParam]]") | `alEnvmixerParam` | naudio | Sets a parameter on an envelope mixer, such as volume, pan or its source. | Its name |
 | `0x8007C680` | [\_frexpf](../src/main/_frexpf.c "[[_frexpf]]") | `_frexpf` | libc | Splits a float into a normalised fraction and a power-of-two exponent (frexp for float). | Its name |
 | `0x8007C760` | `_ldexpf` | `_ldexpf` | libultra C library | Multiplies a float by a power of two (ldexp for float). | Exact bytes |
@@ -187,7 +187,7 @@ None recognised.
 | `0x8007CAB0` | `alMainBusPull` | `alMainBusPull` | libultra C library | Main bus pull: mixes its sources into the main output buffer. | Exact bytes |
 | `0x8007CC20` | [alResamplePull](../src/main/alResamplePull.c "[[alResamplePull]]") | `alResamplePull` | naudio | Resampler pull: emits commands to resample a voice to its pitch. | Its name |
 | `0x8007CE0C` | [alResampleParam](../src/main/alResampleParam.c "[[alResampleParam]]") | `alResampleParam` | naudio | Sets a parameter on a resampler, such as its pitch ratio. | Its name |
-| `0x8007CED0` | [alFxPull](../src/main/alFxPull.c "[[alFxPull]]") | `alFxPull` | naudio | Effects unit pull: emits commands to run the delay lines and filters and produce the wet output. | Its name |
+| `0x8007CED0` | [alFxPull](../src/audio/alFxPull.c "[[alFxPull]]") | `alFxPull` | naudio | Effects unit pull: emits commands to run the delay lines and filters and produce the wet output. | Its name |
 | `0x8007D294` | [alFxParamHdl](../src/main/alFxParamHdl.c "[[alFxParamHdl]]") | `alFxParamHdl` | naudio | Sets a parameter of one section of an effects unit, such as a delay or gain. | Its name |
 | `0x8007D484` | [\_loadOutputBuffer](../src/main/_loadOutputBuffer.c "[[_loadOutputBuffer]]") | `_loadOutputBuffer` | naudio | Effect helper: emits commands that load a delay tap into DMEM, resampling it when the tap is modulated. | Its name |
 | `0x8007D69C` | [\_loadBuffer](../src/main/_loadBuffer.c "[[_loadBuffer]]") | `_loadBuffer` | naudio | Effect helper: emits commands that load a section of a delay line from RDRAM into DMEM, handling wraparound. | Its name |
@@ -222,7 +222,7 @@ None recognised.
 | `0x8007FD40` | [osPiRawReadIo](../src/main/osPiRawReadIo.c "[[osPiRawReadIo]]") | `osPiRawReadIo` | libultra | Reads a 32-bit word from the cartridge bus directly, without the PI manager. | Its name |
 | `0x8007FEB0` | [osPiGetCmdQueue](../src/main/osPiGetCmdQueue.c "[[osPiGetCmdQueue]]") | `osPiGetCmdQueue` | libultra | Returns the PI manager's command queue, or NULL if the manager has not been created. | Its name |
 | `0x8007FF70` | [osEPiRawWriteIo](../src/main/osEPiRawWriteIo.c "[[osEPiRawWriteIo]]") | `osEPiRawWriteIo` | libultra | Writes a 32-bit word to a PI device through the given handle directly, without the PI manager. | Its name |
-| `0x8007FFC0` | [\_\_osLeoInterrupt](../src/main/__osLeoInterrupt.c "[[__osLeoInterrupt]]") | `__osLeoInterrupt` | libultra | Handles a 64DD interrupt, moving sector data and signalling the driver. | Its name |
+| `0x8007FFC0` | [\_\_osLeoInterrupt](../src/disk/__osLeoInterrupt.c "[[__osLeoInterrupt]]") | `__osLeoInterrupt` | libultra | Handles a 64DD interrupt, moving sector data and signalling the driver. | Its name |
 | `0x800804CC` | [\_\_osLeoAbnormalResume](../src/main/__osLeoAbnormalResume.c "[[__osLeoAbnormalResume]]") | `__osLeoAbnormalResume` | libultra | Recovers the 64DD drive after an abnormal interrupt. | Its name |
 | `0x8008059C` | `__osLeoResume` | `__osLeoResume` | libultra | Resumes 64DD transfers after an interrupt. | Its name |
 | `0x80080650` | `bcopy` | `bcopy` | libultra handwritten assembly | Copies a block of bytes from source to destination, handling overlapping buffers. | Exact bytes |

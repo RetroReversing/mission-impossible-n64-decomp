@@ -1,7 +1,0 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_8000EAF0();
-s16 scriptStackTop();
-
-void func_8005E014(s32 arg0, s32 arg1) {
-    func_8000EAF0(scriptStackTop(arg1, 2));
-}

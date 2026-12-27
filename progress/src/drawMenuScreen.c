@@ -1,6 +1,6 @@
 typedef struct { s16 a, b, c; } Tri;
 typedef struct { u16 id; u8 flags; u8 pad[5]; } Item;
-extern Tri D_80089C74[];
+extern Tri mainMenuState[];
 extern Tri D_80089BE0[];
 extern Tri D_80089C18[];
 extern Tri D_80089C50[];
@@ -32,9 +32,9 @@ void drawMenuScreen(u16 selected) {
     dl = beginFrameDl();
     func_8006C494(&dl);
     func_8006C3A4(&dl);
-    func_80063A10(&dl, D_80089C74[0].a, 0xFF);
-    func_80063A10(&dl, D_80089C74[1].a, 0xFF);
-    func_80063A10(&dl, D_80089C74[2].a, 0xFF);
+    func_80063A10(&dl, mainMenuState[0].a, 0xFF);
+    func_80063A10(&dl, mainMenuState[1].a, 0xFF);
+    func_80063A10(&dl, mainMenuState[2].a, 0xFF);
     func_80052728(&dl, 0x12B);
     for (i = 1; i <= func_8000E000(); i++) {
         func_800638FC(D_80089BE0[i].a, D_80089BE0[i].b, D_80089BE0[i].c);

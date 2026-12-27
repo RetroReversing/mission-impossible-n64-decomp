@@ -302,7 +302,7 @@
 <g><title>func_80008834: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80008A88: {&#x27;matched&#x27;: 1}</title>
+<g><title>findPathRoute: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80008BE0: {&#x27;matched&#x27;: 1}</title>
@@ -311,7 +311,7 @@
 <g><title>func_80008D5C: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80008E44: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearPathGrid: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80008EB0: {&#x27;matched&#x27;: 1}</title>
@@ -326,10 +326,10 @@
 <g><title>traceGridLine: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80009780: {&#x27;matched&#x27;: 1}</title>
+<g><title>planEntityPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80009A88: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEntityPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80009D78: {&#x27;matched&#x27;: 1}</title>
@@ -362,7 +362,7 @@
 <g><title>initEntityPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C00C: {&#x27;matched&#x27;: 1}</title>
+<g><title>stopPathing: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000C090: {&#x27;matched&#x27;: 1}</title>
@@ -371,16 +371,16 @@
 <g><title>func_8000C1D8: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C314: {&#x27;matched&#x27;: 1}</title>
+<g><title>worldToCellX: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C3A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>worldToCellZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C434: {&#x27;matched&#x27;: 1}</title>
+<g><title>pathCellIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C488: {&#x27;matched&#x27;: 1}</title>
+<g><title>pathCellToXY: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>distSqXZ: {&#x27;matched&#x27;: 1}</title>
@@ -476,7 +476,7 @@
 <g><title>func_8000DA68: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000DAA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioSystemInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000DD90: {&#x27;matched&#x27;: 1}</title>
@@ -869,7 +869,7 @@
 <g><title>func_8001DB98: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001DBA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkAttackHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001DE74: {&#x27;matched&#x27;: 1}</title>
@@ -1337,7 +1337,7 @@
 <g><title>func_80030490: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800306A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>buildCameraMatrices: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80030978: {&#x27;matched&#x27;: 1}</title>
@@ -1349,16 +1349,16 @@
 <g><title>func_800331E0: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033204: {&#x27;matched&#x27;: 1}</title>
+<g><title>startFadeIn: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033270: {&#x27;matched&#x27;: 1}</title>
+<g><title>startFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800332D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800333FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>isFadeActive: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80033430: {&#x27;matched&#x27;: 1}</title>
@@ -1565,7 +1565,7 @@
 <g><title>func_8003B590: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003B738: {&#x27;matched&#x27;: 1}</title>
+<g><title>showImageScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003BA38: {&#x27;matched&#x27;: 1}</title>
@@ -1892,19 +1892,19 @@
 <g><title>func_80045868: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800458C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>handleEepromResult: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80045924: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80045958: {&#x27;matched&#x27;: 1}</title>
+<g><title>writeAndVerifySave: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadSaveSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80045F34: {&#x27;matched&#x27;: 1}</title>
+<g><title>writeSaveSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046140: {&#x27;matched&#x27;: 1}</title>
@@ -1922,7 +1922,7 @@
 <g><title>func_800462B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004630C: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearSaveSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004634C: {&#x27;matched&#x27;: 1}</title>
@@ -1937,10 +1937,10 @@
 <g><title>func_800463AC: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800463CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>runSaveMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046694: {&#x27;matched&#x27;: 1}</title>
+<g><title>saveCrc: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800466F0: {&#x27;matched&#x27;: 1}</title>
@@ -2093,7 +2093,7 @@
 <g><title>func_80048B00: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048C1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMenuButtonLatch: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80048C28: {&#x27;matched&#x27;: 1}</title>
@@ -2165,7 +2165,7 @@
 <g><title>runSettingsMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004DD18: {&#x27;matched&#x27;: 1}</title>
+<g><title>runMainMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runKeyPromptPage: {&#x27;matched&#x27;: 1}</title>
@@ -2381,7 +2381,7 @@
 <g><title>func_80053CDC: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053DB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceAnimTracks: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800540A8: {&#x27;matched&#x27;: 1}</title>
@@ -3659,7 +3659,7 @@
 <g><title>func_80066E28: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066FAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>atan2Rad: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>cosRad: {&#x27;matched&#x27;: 1}</title>
@@ -3920,7 +3920,7 @@
 <g><title>func_8006CAA8: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006CCB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>wrappedTextHeight: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006CFA8: {&#x27;matched&#x27;: 1}</title>
@@ -3995,7 +3995,7 @@
 <g><title>func_8006F004: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006F010: {&#x27;matched&#x27;: 1}</title>
+<g><title>getEepromMq: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006F01C: {&#x27;matched&#x27;: 1}</title>
@@ -4436,7 +4436,7 @@
 <g><title>eepromWriteBlocks: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800754F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>eepromReadBlocks: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osPfsInitPak: {&#x27;aside&#x27;: 1}</title>
@@ -5033,10 +5033,10 @@
 <g><title>func_80082BDC: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80082C80: {&#x27;matched&#x27;: 1}</title>
+<g><title>memCompare: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80082DC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>memset: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80082E60: {&#x27;matched&#x27;: 1}</title>
@@ -5066,7 +5066,7 @@
 <g><title>func_80083560: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80083610: {&#x27;matched&#x27;: 1}</title>
+<g><title>strCompare: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>strcpy: {&#x27;matched&#x27;: 1}</title>

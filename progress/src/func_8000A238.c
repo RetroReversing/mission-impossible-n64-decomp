@@ -16,10 +16,10 @@ typedef struct {
 typedef struct { u8 pad0[0x62]; u16 f62; u8 pad64[8]; u16 f6C; u8 pad6E[0x1E]; u16 f8C; } Anim;
 typedef struct { s32 f0; Anim *anim; Path *path; s32 fC; s16 f10; u8 f12; u8 pad13[5]; V3f pos; u8 pad24[0x20]; f32 angle; } Ent;
 extern s32 aiSightRange;
-extern s32 D_800B9928;
+extern s32 pathMaxNodes;
 extern s32 pathGridWidth;
 extern s32 pathSearchGen;
-extern s32 D_800A98C0;
+extern s32 pathMaxLen;
 extern u8 blockedMask;
 extern u8 *pathCellFlagGrid;
 extern f32 pathGrid;
@@ -32,21 +32,21 @@ void turnToAngle(void *, s16, s16);
 s32 nudgePathTarget(Path *);
 s32 func_80008598(u16, f32, s32);
 s32 func_80008834(u16, f32, s32);
-s32 func_80008A88(Path *);
+s32 findPathRoute(Path *);
 s32 func_80008BE0(V3f *, u16);
-void func_80008E44(s32);
-void func_8000C00C(void *, void *);
+void clearPathGrid(s32);
+void stopPathing(void *, void *);
 s32 func_8000C090(void *);
-s32 func_8000C314(f32);
-s32 func_8000C3A4(f32);
-s32 func_8000C434(u16, u16);
-void func_8000C488(s32, u16 *, u16 *);
+s32 worldToCellX(f32);
+s32 worldToCellZ(f32);
+s32 pathCellIndex(u16, u16);
+void pathCellToXY(s32, u16 *, u16 *);
 f32 distSqXZ(void *, void *);
 s32 getPlayer(void);
 s32 func_8003DE34(void);
 void playAnim(void *, s32, u8, u16);
 f32 func_80054560(s32);
-f32 func_80066FAC(f32, f32);
+f32 atan2Rad(f32, f32);
 f32 wrapAngleDeg(f32);
 u8 isInCone(f32, s16, s16, f32, s16, s16);
 void func_80076894(void *, void *, s32);
@@ -55,7 +55,7 @@ static inline void insert(Path *p, s16 v) {
     s16 buf[0x100];
     u16 i;
 
-    if (p->n < D_800A98C0 - 2) {
+    if (p->n < pathMaxLen - 2) {
         for (i = 0; i < p->cur; i++) {
             buf[i] = p->route[i];
         }
@@ -92,28 +92,28 @@ void func_8000A238(Ent *e) {
             return;
         }
     }
-    p->x0 = func_8000C314(a.x);
-    p->y0 = func_8000C3A4(a.z);
+    p->x0 = worldToCellX(a.x);
+    p->y0 = worldToCellZ(a.z);
     if (p->n != 0) {
         if (func_80008BE0(&a, p->last)) {
-            func_80008E44(D_800B9928);
+            clearPathGrid(pathMaxNodes);
             p->n = 0;
             p->x1 = p->cell % pathGridWidth;
             p->y1 = p->cell / pathGridWidth;
             if (nudgePathTarget(p)) {
-                p->cell = func_8000C434(p->x1, p->y1);
+                p->cell = pathCellIndex(p->x1, p->y1);
                 pathSearchGen = 0;
-                if ((u8)func_80008A88(p)) {
+                if ((u8)findPathRoute(p)) {
                     p->cur = 1;
                 }
             }
             if (p->n == 0) {
-                func_8000C00C(e, p);
+                stopPathing(e, p);
                 return;
             }
         }
     } else {
-        func_8000C00C(e, p);
+        stopPathing(e, p);
         return;
     }
     cell = func_8000C090(&e->pos);
@@ -162,7 +162,7 @@ void func_8000A238(Ent *e) {
         {
             u16 x, y;
 
-            func_8000C488(p->route[p->cur], &x, &y);
+            pathCellToXY(p->route[p->cur], &x, &y);
             if (p->f1C == 0 || p->f1C == cell) {
                 b.x = x * (f32)D_800A9230 + pathGrid + (f32)D_800A9230 / 2.0f;
                 b.z = y * (f32)D_800A9230 + D_800A9218 + (f32)D_800A9230 / 2.0f;
@@ -193,7 +193,7 @@ void func_8000A238(Ent *e) {
                 sp = 20;
             }
             if (!(u8)func_800025F0(e, 4)) {
-                turnToAngle(e, -(func_80066FAC(b.z - a.z, b.x - a.x) * 180.0f / 3.14159265358979323846) + 90.0, sp);
+                turnToAngle(e, -(atan2Rad(b.z - a.z, b.x - a.x) * 180.0f / 3.14159265358979323846) + 90.0, sp);
             }
         }
     } else {

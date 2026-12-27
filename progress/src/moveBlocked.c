@@ -1,5 +1,5 @@
 f32 wrapAngleDeg(f32);
-f32 func_80066FAC(f32, f32);
+f32 atan2Rad(f32, f32);
 f32 sqrtf(f32);
 typedef struct { f32 x, y, z; } V;
 typedef struct { V a; V b; V ab; V p24; V p30; V p3C; V p48; V p54; f32 p60; V d; f32 p70[6]; f32 ang; f32 len; } R;
@@ -12,49 +12,51 @@ V func_800224A8(Obj *, R *, s32);
 u8 findSweepHit(s32, R *, s32, s32);
 #define ABS(x) (((x) < 0.0f) ? -(x) : (x))
 
-static inline void setRay(R *o, f32 *a, f32 *b) {
+static inline void setRay(R *ray, f32 *from, f32 *to) {
     f32 inv;
 
-    o->a.x = a[0]; o->a.y = a[1]; o->a.z = a[2];
-    o->b.x = b[0]; o->b.y = b[1]; o->b.z = b[2];
-    o->d.x = b[0] - a[0];
-    o->d.y = b[1] - a[1];
-    o->d.z = b[2] - a[2];
-    o->ab.x = ABS(o->d.x);
-    o->ab.z = ABS(o->d.z);
-    o->len = sqrtf(o->d.x * o->d.x + o->d.z * o->d.z);
-    inv = 1.0f / o->len;
-    o->d.x *= inv;
-    o->d.y *= inv;
-    o->d.z *= inv;
-    o->p30.x = a[0]; o->p30.y = a[1]; o->p30.z = a[2];
-    o->ang = wrapAngleDeg(func_80066FAC(o->d.x, o->d.z) * 180.0f / 3.14159265358979323846);
+    ray->a.x = from[0]; ray->a.y = from[1]; ray->a.z = from[2];
+    ray->b.x = to[0]; ray->b.y = to[1]; ray->b.z = to[2];
+    ray->d.x = to[0] - from[0];
+    ray->d.y = to[1] - from[1];
+    ray->d.z = to[2] - from[2];
+    ray->ab.x = ABS(ray->d.x);
+    ray->ab.z = ABS(ray->d.z);
+    ray->len = sqrtf(ray->d.x * ray->d.x + ray->d.z * ray->d.z);
+    inv = 1.0f / ray->len;
+    ray->d.x *= inv;
+    ray->d.y *= inv;
+    ray->d.z *= inv;
+    ray->p30.x = from[0]; ray->p30.y = from[1]; ray->p30.z = from[2];
+    ray->ang = wrapAngleDeg(atan2Rad(ray->d.x, ray->d.z) * 180.0f / 3.14159265358979323846);
 }
 
-s32 moveBlocked(f32 *a, f32 *b, u8 flag) {
-    R r;
-    Obj **list;
-    Obj *o;
+/* Returns 1 if the horizontal segment from..to is blocked, by the sweep against the
+   collision mesh or, when checkActors is set, by a solid actor (flag 2) crossing the ray. */
+s32 moveBlocked(f32 *from, f32 *to, u8 checkActors) {
+    R ray;
+    Obj **actorPtr;
+    Obj *actor;
     s16 i;
 
-    if (a[0] == b[0] && a[2] == b[2]) {
+    if (from[0] == to[0] && from[2] == to[2]) {
         return 0;
     }
-    setRay(&r, a, b);
-    if (findSweepHit(1, &r, 1, 1)) {
+    setRay(&ray, from, to);
+    if (findSweepHit(1, &ray, 1, 1)) {
         return 1;
     }
-    if (flag) {
-        list = getActorList();
+    if (checkActors) {
+        actorPtr = getActorList();
         for (i = 0; i < getActorCount(); i++) {
-            o = *list;
-            if (o->kind == 1 && (o->info->flags & 2) && func_80022230(o, &r, &r.ang, 0)) {
-                r.p24 = func_800224A8(o, &r, 1);
-                if (r.p24.x != -1.0f && r.p24.x <= r.ab.x && r.p24.z <= r.ab.z) {
+            actor = *actorPtr;
+            if (actor->kind == 1 && (actor->info->flags & 2) && func_80022230(actor, &ray, &ray.ang, 0)) {
+                ray.p24 = func_800224A8(actor, &ray, 1);
+                if (ray.p24.x != -1.0f && ray.p24.x <= ray.ab.x && ray.p24.z <= ray.ab.z) {
                     return 1;
                 }
             }
-            list++;
+            actorPtr++;
         }
     }
     return 0;

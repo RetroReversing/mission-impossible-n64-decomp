@@ -9,7 +9,7 @@ s16 getActorCount(void);
 s32 func_80003B2C(void *);
 void func_80004244(void *, u16);
 u16 func_8000D014(u16, void *, u16);
-s16 func_8001DBA0(Actor *, Actor *, V3 *, s16);
+s16 checkAttackHit(Actor *, Actor *, V3 *, s16);
 void func_800200B0(Actor *, Actor *, V3 *);
 s32 func_8003C348(s32);
 Actor *getPlayer(void);
@@ -46,7 +46,7 @@ void updateActorProximity(Actor *arg0, V3 *arg1) {
                 obj->dist = (pos.x - obj->pos.x) * (pos.x - obj->pos.x) + (pos.z - obj->pos.z) * (pos.z - obj->pos.z);
             }
             if ((u8) func_8003C348(8) && (u8) func_80003B2C(obj) && obj->type != 1 && obj->active) {
-                if (func_8001DBA0(arg0, obj, arg1, D_800A984A)) {
+                if (checkAttackHit(arg0, obj, arg1, D_800A984A)) {
                     arg0->hit = obj;
                 }
             }

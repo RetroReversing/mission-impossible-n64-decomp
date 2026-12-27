@@ -42,7 +42,7 @@ Actor *getPlayer(void);
 Level *func_8003DE04(void);
 void func_8003DE10(V3 *);
 void func_8003E738(void);
-void func_80053DB4(void *);
+void advanceAnimTracks(void *);
 void func_80054268(void *, V3 *);
 void rotateVec2Deg(f32, f32 *, f32 *);
 extern s32 osTvType;
@@ -66,7 +66,7 @@ void func_800007BC(Actor *a) {
     if (a->active != 0) {
         pathCellFlagGrid.cells[func_8000C090(&a->pos)] &= 0xFB;
     }
-    func_80053DB4(body);
+    advanceAnimTracks(body);
     func_80006D10(body, objFrameTime);
     if (a == getPlayer() && func_8003C348(0x800000)) {
         func_8003C86C();

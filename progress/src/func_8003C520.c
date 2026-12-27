@@ -1,2 +1,0 @@
-extern s32 playerFlags;
-s32 func_8003C520(void){ s32 t = playerFlags & 0x80; if (t) { t = 1; return t; } t = 0; return t; }

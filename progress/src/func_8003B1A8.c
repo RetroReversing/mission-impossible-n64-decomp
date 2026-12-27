@@ -4,7 +4,7 @@ u8 func_80027828(s16);
 s32 func_80028694(void);
 void func_800286B8(s32);
 s32 func_80035DCC(void);
-void func_80048C1C(s8);
+void setMenuButtonLatch(s8);
 u8 func_80048C68(void);
 void func_800277B4(s16, s16);
 s32 func_8003BA38(s32 *, s32, s16 *, s16 *, u8 *);
@@ -60,7 +60,7 @@ s8 func_8003B1A8(s16 arg0) {
         func_8006C0D8(sp18);
     }
     func_8006C2F0();
-    func_80048C1C(1);
+    setMenuButtonLatch(1);
     func_800526AC(&D_80089314);
     func_800286B8(h);
     return ret;

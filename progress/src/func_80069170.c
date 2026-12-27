@@ -1,7 +1,7 @@
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 loadBank(void *, u32);
-s32 func_80083610(M2C_UNK, s32);
+s32 strCompare(M2C_UNK, s32);
 static inline s32 get(void *arg0, u32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 8) != 0) {
         if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0)) {
@@ -14,7 +14,7 @@ static inline s32 get(void *arg0, u32 arg1) {
 static inline s32 find(void *arg0, M2C_UNK arg1) {
     u32 i;
     i = 0;
-    while (i < M2C_FIELD(arg0, u32 *, 0) && func_80083610(arg1, get(arg0, i)) != 0) i++;
+    while (i < M2C_FIELD(arg0, u32 *, 0) && strCompare(arg1, get(arg0, i)) != 0) i++;
     if (i < M2C_FIELD(arg0, u32 *, 0)) return i;
     return -1;
 }

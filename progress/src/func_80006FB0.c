@@ -10,15 +10,15 @@ extern void *D_800861C0;
 extern s32 aiSightRange;
 extern s8 blockedMask;
 extern Grid pathGrid;
-extern s32 D_800B9928;
+extern s32 pathMaxNodes;
 extern s32 D_800B992C;
 void func_80006FB0(s32 a0) {
     Grid *base;
     base = loadBank(a0, 5);
     pathGrid = *base;
-    D_800B9928 = pathGrid.count;
+    pathMaxNodes = pathGrid.count;
     pathGrid.cells = taskAlloc(pathGrid.w * pathGrid.h);
-    D_800861BC = taskAlloc(D_800B9928 * 0x18);
+    D_800861BC = taskAlloc(pathMaxNodes * 0x18);
     D_800861C0 = taskAlloc(pathGrid.w * (pathGrid.h << 1));
     memcpy(pathGrid.cells, (u8 *)base + 0x28, pathGrid.w * pathGrid.h);
     pathGridWidth = pathGrid.w;

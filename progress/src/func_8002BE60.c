@@ -42,7 +42,7 @@ void guMtxIdentF(void *);
 void osWritebackDCache(void *, s32);
 void addDepthSortEntry(void *, u16);
 void *func_80030490(s16, s16, SV3 *, Trio *, s16, f32, u16, u16, s8);
-void func_800306A4(Cmd **);
+void buildCameraMatrices(Cmd **);
 s8 func_8003A560(void);
 void func_8003A56C(s32, SV3 *, SV3 *);
 void func_8003A4D8(void *, s16);
@@ -250,5 +250,5 @@ void func_8002BE60(Cmd **arg0) {
     osWritebackDCache(vertBuf, D_80093AF8 * 4 * sizeof(Vert));
     partMtxSlot ^= 1;
     *arg0 = g;
-    func_800306A4(arg0);
+    buildCameraMatrices(arg0);
 }

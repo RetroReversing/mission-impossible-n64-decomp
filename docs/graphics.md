@@ -8,7 +8,7 @@ Code for graphics that came with the console's SDK or another library.
 
 | Library | Version | Functions | Code | Recognised by |
 | --- | --- | --- | --- | --- |
-| libultra |  | 18: `guLookAtHilite`, [guLookAtF](../src/main/guLookAtF.c "[[guLookAtF]]"), `guLookAt`, [guNormalize](../src/main/guNormalize.c "[[guNormalize]]"), [guPerspectiveF](../src/main/guPerspectiveF.c "[[guPerspectiveF]]"), … | 5,320 bytes | Its functions |
+| libultra |  | 18: `guLookAtHilite`, [guLookAtF](../src/camera/guLookAtF.c "[[guLookAtF]]"), `guLookAt`, [guNormalize](../src/main/guNormalize.c "[[guNormalize]]"), [guPerspectiveF](../src/main/guPerspectiveF.c "[[guPerspectiveF]]"), … | 5,320 bytes | Its functions |
 | libultra C library | libultra 2.0J | 3: `guMtxF2L`, `guMtxIdentF`, `guMtxIdent` | 472 bytes | Its functions |
 | libultra handwritten assembly | libultra 2.0J | 2: `guMtxCatF`, `guMtxXFMF` | 392 bytes | Its functions |
 | libultra C library | libultra 2.0H | 1: `guMtxL2F` | 168 bytes | Its functions |
@@ -47,7 +47,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80001F70` | [func\_80001F70](../src/main/func_80001F70.c "[[func_80001F70]]") |  | Calls guMtxF2L | Matched C |
 | `0x800060E8` | [func\_800060E8](../src/main/func_800060E8.c "[[func_800060E8]]") |  | Calls guMtxF2L | Matched C |
 | `0x80019198` | [func\_80019198](../src/main/func_80019198.c "[[func_80019198]]") |  | Calls guLookAtF, guMtxF2L | Matched C |
-| `0x8001941C` | [func\_8001941C](../src/main/func_8001941C.c "[[func_8001941C]]") |  | Calls guLookAtF, guMtxF2L, guPerspectiveF | Matched C |
+| `0x8001941C` | `func_8001941C` |  | Calls guLookAtF, guMtxF2L, guPerspectiveF | Matched C |
 | `0x800296A0` | [func\_800296A0](../src/main/func_800296A0.c "[[func_800296A0]]") |  | Calls guMtxIdentF | Matched C |
 | `0x80029794` | [func\_80029794](../src/main/func_80029794.c "[[func_80029794]]") |  | Calls guMtxIdentF | Matched C |
 | `0x80029834` | [func\_80029834](../src/main/func_80029834.c "[[func_80029834]]") |  | Calls guMtxIdentF | Matched C |
@@ -61,7 +61,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x800306A4` | [func\_800306A4](../src/main/func_800306A4.c "[[func_800306A4]]") |  | Calls guLookAtF, guMtxCatF, guMtxIdentF | Matched C |
 | `0x80030978` | [func\_80030978](../src/main/func_80030978.c "[[func_80030978]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF | Matched C |
 | `0x80031B48` | [func\_80031B48](../src/main/func_80031B48.c "[[func_80031B48]]") |  | Calls guMtxF2L | Matched C |
-| `0x800360B8` | [func\_800360B8](../progress/src/func_800360B8.c "[[func_800360B8]]") |  | Calls guNormalize | Not matched yet |
+| `0x800360B8` | [func\_800360B8](../src/main/func_800360B8.c "[[func_800360B8]]") |  | Calls guNormalize | Not matched yet |
 | `0x800474A4` | [func\_800474A4](../src/main/func_800474A4.c "[[func_800474A4]]") |  | Calls guMtxF2L | Matched C |
 | `0x80048988` | [func\_80048988](../src/main/func_80048988.c "[[func_80048988]]") |  | Calls osViSetSpecialFeatures | Matched C |
 | `0x80048AB4` | [func\_80048AB4](../src/main/func_80048AB4.c "[[func_80048AB4]]") |  | Calls osViBlack | Matched C |
@@ -72,7 +72,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | Address | Function | Library | What it does | Recognised by |
 | --- | --- | --- | --- | --- |
 | `0x8002AE94` | `guLookAtHilite` | libultra | Builds a fixed-point viewing matrix and the LookAt and Hilite structures for specular highlights. | Its name |
-| `0x80073BC0` | [guLookAtF](../src/main/guLookAtF.c "[[guLookAtF]]") | libultra | Builds a floating-point viewing matrix from an eye position, look-at point and up vector. | Its name |
+| `0x80073BC0` | [guLookAtF](../src/camera/guLookAtF.c "[[guLookAtF]]") | libultra | Builds a floating-point viewing matrix from an eye position, look-at point and up vector. | Its name |
 | `0x80073F40` | `guLookAt` | libultra | Builds a fixed-point viewing matrix from an eye position, look-at point and up vector. | Its name |
 | `0x800742D0` | `guMtxF2L` | libultra C library | Converts a floating-point matrix to the RSP's fixed-point Mtx format. | Exact bytes |
 | `0x80074368` | `guMtxL2F` | libultra C library | Converts a fixed-point Mtx to a floating-point matrix. | Exact bytes |
