@@ -20,13 +20,14 @@ f32 wrapAngleDeg(f32); /* matched callee */
 M2C_UNK rotateVec2Deg(f32, f32 *, f32 *);           /* extern */
 extern struct { f32 value; } camYaw;
 
-void func_80013650(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4) {
-    f32 temp_fa0;
+/* Rotates the local offset (localX, localZ) by the heading plus 180 degrees, so it points behind the heading. */
+void offsetBehindHeading(f32 heading, f32 *outX, f32 *outZ, f32 localX, f32 localZ) {
+    f32 yaw;
 
-    temp_fa0 = arg0 + 180.0f;
-    camYaw.value = temp_fa0;
-    camYaw.value = wrapAngleDeg(temp_fa0);
-    *arg1 = arg3;
-    *arg2 = arg4;
-    rotateVec2Deg(camYaw.value, arg1, arg2);
+    yaw = heading + 180.0f;
+    camYaw.value = yaw;
+    camYaw.value = wrapAngleDeg(yaw);
+    *outX = localX;
+    *outZ = localZ;
+    rotateVec2Deg(camYaw.value, outX, outZ);
 }

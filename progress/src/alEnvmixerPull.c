@@ -27,7 +27,7 @@ typedef struct PosStreamObj {
 #define F(p,t,o) (*(t *)((u8 *)(p)+(o)))
 extern s16 D_8008F290[];extern u8 D_80093320[],D_80093324[];extern void *D_8008E800;
 extern void debugAssertFail(void *,void *,s32);extern void func_800731D8(void *);extern void _freePVoice(void *,void *);
-extern void *_pullSubFrame(VRALEnv *,s16 *,s16 *,s32,s32,void *);extern f32 _getVol(f32,s32,s16,u16);
+extern void *_pullSubFrame(VRALEnv *,s16 *,s16 *,s32,s32,void *);extern f32 rampVolume(f32,s32,s16,u16);
 
 /* Mixes one audio frame of envelope state for `env`. Walks the env's control
  * queue (VRALParam list) up to `time`: each event either starts a new voice
@@ -86,8 +86,8 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd) {
                 env->cvolL = env->targetL;
                 env->cvolR = env->targetR;
             } else {
-                env->cvolL = _getVol(env->cvolL, env->delta, env->ratemL, env->rateL);
-                env->cvolR = _getVol(env->cvolR, env->delta, env->ratemR, env->rateR);
+                env->cvolL = rampVolume(env->cvolL, env->delta, env->ratemL, env->rateL);
+                env->cvolR = rampVolume(env->cvolR, env->delta, env->ratemR, env->rateR);
             }
             if (env->cvolL == 0) env->cvolL = 1;
             if (env->cvolR == 0) env->cvolR = 1;

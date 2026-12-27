@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798348228.2518022,
- "revision": 2398,
+ "saved_at": 1798348358.546541,
+ "revision": 2401,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -942,8 +942,7 @@
   "stopPathing": {
    "vram": 2147532812,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/stopPathing.c"
+   "readable": true
   },
   "pathCellIndexAt": {
    "vram": 2147532944,
@@ -1213,7 +1212,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8000E310": {
+  "getButtonMapIndex": {
    "vram": 2147541776,
    "matched_by": "autopilot",
    "readable": false
@@ -1625,10 +1624,10 @@
    "matched_by": "permuter",
    "readable": true
   },
-  "func_80013650": {
+  "offsetBehindHeading": {
    "vram": 2147563088,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "loadCamPathBank": {
    "vram": 2147563220,
@@ -3151,11 +3150,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8003C2E4": {
+  "getSoundSetting": {
    "vram": 2147730148,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003C2E4.c"
+   "readable": false
   },
   "toggleMirrorFlag": {
    "vram": 2147730160,
@@ -4206,7 +4204,7 @@
    "matched_by": "",
    "readable": true
   },
-  "func_8004FC24": {
+  "syncSlotSoundAndButtons": {
    "vram": 2147810340,
    "matched_by": "claude-haiku-79",
    "readable": false
@@ -6258,10 +6256,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80060450": {
+  "scriptSetSightSpot": {
    "vram": 2147877968,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "scriptPlaceAtSpawn": {
    "vram": 2147878100,
@@ -8592,11 +8590,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "_getVol": {
+  "rampVolume": {
    "vram": 2147994116,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/_getVol.c"
+   "readable": true
   },
   "func_8007CA90": {
    "vram": 2147994256,
@@ -10067,7 +10064,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000E310",
+   "name": "getButtonMapIndex",
    "vram": 2147541776,
    "size": 12,
    "status": "open"
@@ -10535,7 +10532,7 @@
    "status": "open"
   },
   {
-   "name": "func_80013650",
+   "name": "offsetBehindHeading",
    "vram": 2147563088,
    "size": 132,
    "status": "open"
@@ -12263,7 +12260,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C2E4",
+   "name": "getSoundSetting",
    "vram": 2147730148,
    "size": 12,
    "status": "open"
@@ -13433,7 +13430,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004FC24",
+   "name": "syncSlotSoundAndButtons",
    "vram": 2147810340,
    "size": 132,
    "status": "open"
@@ -15713,7 +15710,7 @@
    "status": "open"
   },
   {
-   "name": "func_80060450",
+   "name": "scriptSetSightSpot",
    "vram": 2147877968,
    "size": 132,
    "status": "open"
@@ -18545,7 +18542,7 @@
    "status": "open"
   },
   {
-   "name": "_getVol",
+   "name": "rampVolume",
    "vram": 2147994116,
    "size": 132,
    "status": "open"
@@ -19837,6 +19834,12 @@
    "kind": "func"
   },
   {
+   "name": "getButtonMapIndex",
+   "address": 2147541776,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "ageCacheEntries",
    "address": 2147541896,
    "size": 272,
@@ -20140,6 +20143,12 @@
    "name": "cameraRotateXZ",
    "address": 2147562880,
    "size": 208,
+   "kind": "func"
+  },
+  {
+   "name": "offsetBehindHeading",
+   "address": 2147563088,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -20995,6 +21004,12 @@
    "kind": "func"
   },
   {
+   "name": "getSoundSetting",
+   "address": 2147730148,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "toggleMirrorFlag",
    "address": 2147730160,
    "size": 36,
@@ -21550,6 +21565,12 @@
    "name": "syncSlotSettings",
    "address": 2147810204,
    "size": 136,
+   "kind": "func"
+  },
+  {
+   "name": "syncSlotSoundAndButtons",
+   "address": 2147810340,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -22432,6 +22453,12 @@
    "name": "scriptPlaceOnSurface",
    "address": 2147877660,
    "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetSightSpot",
+   "address": 2147877968,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -24361,7 +24388,7 @@
    "kind": "func"
   },
   {
-   "name": "_getVol",
+   "name": "rampVolume",
    "address": 2147994116,
    "size": 132,
    "kind": "func"
@@ -25131,6 +25158,12 @@
   {
    "name": "camPathActive",
    "address": 2148045680,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "soundSetting",
+   "address": 2148045682,
    "size": 1,
    "kind": "data"
   },
@@ -33084,6 +33117,7 @@
   "objSetMoveTarget": "ai",
   "objSetPosition": "ai",
   "objSetSoundId": "audio",
+  "offsetBehindHeading": "camera",
   "osAiSetFrequency": "audio",
   "osContGetReadData": "os",
   "osContStartReadData": "os",
@@ -33143,6 +33177,7 @@
   "radarRemoveBody": "hud",
   "radarTouchBlip": "hud",
   "radarUpdateBlip": "gfx",
+  "rampVolume": "audio",
   "randomUpTo": "math",
   "readSoolHeader": "disk",
   "rebuildSlotRings": "menu",
@@ -33243,6 +33278,7 @@
   "scriptSetInteractorX": "ai",
   "scriptSetInteractorZ": "ai",
   "scriptSetSightAndAim": "ai",
+  "scriptSetSightSpot": "ai",
   "scriptSetSoundSource": "audio",
   "scriptSetViewOrigin": "ai",
   "scriptSnapActorHeight": "ai",
@@ -33335,6 +33371,7 @@
   "stepAnim": "ai",
   "stepFirstPairSetting": "audio",
   "stepPairSetting": "audio",
+  "stopPathing": "ai",
   "strCompare": "menu",
   "strToInt": "save",
   "strcat": "menu",

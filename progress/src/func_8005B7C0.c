@@ -130,7 +130,7 @@ M2C_UNK scriptSnapActorHeight(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaceOnSurface(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8006040C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060428(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80060450(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetSightSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaceAtSpawn(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStorePendingParams(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetSightAndAim(s32, s32, M2C_UNK);           /* extern */
@@ -494,7 +494,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_80060428(arg0, arg1, arg2);
         return;
     case 0xCE:
-        func_80060450(arg0, arg1, arg2);
+        scriptSetSightSpot(arg0, arg1, arg2);
         return;
     case 0xCF:
         scriptAddCamAngleLimit(arg0, arg1, arg2);

@@ -1,7 +1,7 @@
 typedef struct { s32 (*fn)(s8); u16 flags; u16 pad; } SettingsItem;
 void func_8000E100(void);
 u16 func_8000E2EC(void);
-u16 func_8000E310(void);
+u16 getButtonMapIndex(void);
 u8 timerExpired(s16);
 void timerStart(s16, s16);
 u32 getFrameCount(void);
@@ -109,7 +109,7 @@ u8 runSettingsMenu(void) {
         if (fn != 0 && dx != 0 && dy == 0) {
             playSoundAt(0x53, 0, 0);
             fn(dx);
-            if (sel == 0 && func_8000E310()) {
+            if (sel == 0 && getButtonMapIndex()) {
                 held = 1;
                 timerStart(1, 50);
             }
@@ -138,7 +138,7 @@ u8 runSettingsMenu(void) {
         }
         func_8004CA54(sel, &a, &b, &c, &d, held);
     }
-    if (func_8000E310()) {
+    if (getButtonMapIndex()) {
         timerStart(1, 50);
         func_8000E100();
         while (!timerExpired(1)) {

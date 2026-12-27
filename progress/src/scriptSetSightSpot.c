@@ -21,19 +21,20 @@ M2C_UNK setSightTarget(u16 *);                       /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 extern void *spotList;
 
-void func_80060450(s32 arg0, M2C_UNK arg1) {
-    u16 sp10[3];
-    u16 *var_a0;
-    void *temp_v0;
+/* Sets the sight target to the spot whose index is on top of the script stack, or clears the target when the index is -1. */
+void scriptSetSightSpot(s32 unused, M2C_UNK stack) {
+    u16 spotPos[3];
+    u16 *target;
+    void *spot;
 
-    if (arg0, scriptStackTop(arg1, 2) == -1) {
-        var_a0 = NULL;
+    if (unused, scriptStackTop(stack, 2) == -1) {
+        target = NULL;
     } else {
-        temp_v0 = getSpot(spotList, scriptStackTop(arg1, 2) & 0xFFFF);
-        sp10[0] = M2C_FIELD(temp_v0, u16 *, 2);
-        sp10[1] = M2C_FIELD(temp_v0, u16 *, 4);
-        var_a0 = sp10;
-        sp10[2] = M2C_FIELD(temp_v0, u16 *, 6);
+        spot = getSpot(spotList, scriptStackTop(stack, 2) & 0xFFFF);
+        spotPos[0] = M2C_FIELD(spot, u16 *, 2);
+        spotPos[1] = M2C_FIELD(spot, u16 *, 4);
+        target = spotPos;
+        spotPos[2] = M2C_FIELD(spot, u16 *, 6);
     }
-    setSightTarget(var_a0);
+    setSightTarget(target);
 }

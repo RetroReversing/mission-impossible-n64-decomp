@@ -521,7 +521,7 @@
 <g><title>func_8000E304: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E310: {&#x27;matched&#x27;: 1}</title>
+<g><title>getButtonMapIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000E31C: {&#x27;matched&#x27;: 1}</title>
@@ -755,7 +755,7 @@
 <g><title>cameraRotateXZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80013650: {&#x27;matched&#x27;: 1}</title>
+<g><title>offsetBehindHeading: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadCamPathBank: {&#x27;matched&#x27;: 1}</title>
@@ -1619,7 +1619,7 @@
 <g><title>probeObjFloor: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C2E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>getSoundSetting: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>toggleMirrorFlag: {&#x27;matched&#x27;: 1}</title>
@@ -2204,7 +2204,7 @@
 <g><title>syncSlotSettings: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004FC24: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncSlotSoundAndButtons: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>refreshMenuUnlocks: {&#x27;matched&#x27;: 1}</title>
@@ -3344,7 +3344,7 @@
 <g><title>func_80060428: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060450: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetSightSpot: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptPlaceAtSpawn: {&#x27;matched&#x27;: 1}</title>

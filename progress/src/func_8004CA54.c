@@ -20,11 +20,11 @@ extern u8 lastMenuSel;
 void func_8000E100(void);
 void pollMenuButtons(void);
 u16 func_8000E2EC(void);
-u16 func_8000E310(void);
+u16 getButtonMapIndex(void);
 void timerStart(s16, s16);
 u8 timerExpired(s16);
 char *getString(u16);
-s8 func_8003C2E4(void);
+s8 getSoundSetting(void);
 void drawTextInBox(Cmd **, s16, s16, s16, s16, char *);
 void drawTitleText(Cmd **, s32);
 void drawFillRect(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
@@ -107,7 +107,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
         *iconB = -1;
     }
     if (KEY != 0xC1 && KEY != 0xF9 && KEY != 0xB9) {
-        if (func_8000E310() == 0) {
+        if (getButtonMapIndex() == 0) {
             if ((keys & 0x10) && (keys & 8)) {
                 *iconB = 0xC8;
             } else if ((keys & 0x10) && (keys & 1)) {
@@ -279,14 +279,14 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
         }
         switch (settingsItems[i].f) {
         case 0x1CF:
-            if (func_8003C2E4() == 1) {
+            if (getSoundSetting() == 1) {
                 str = getString(0x1E3);
             } else {
                 str = getString(0x1DB);
             }
             break;
         case 0x51D:
-            if (func_8000E310() == 0) {
+            if (getButtonMapIndex() == 0) {
                 str = getString(0x4F9);
             } else {
                 str = getString(0x506);

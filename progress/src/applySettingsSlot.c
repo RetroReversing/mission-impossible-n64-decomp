@@ -8,7 +8,7 @@ void setAudioLevels(u8, u8);
 void func_8000DA50(u8);
 void func_80055228(s8);
 void func_8000E304(u8);
-s8 func_8003C2E4(void);
+s8 getSoundSetting(void);
 void toggleMirrorFlag(s32);
 void setAspectRatio(u8);
 
@@ -23,7 +23,7 @@ void applySettingsSlot(void) {
     func_8000DA50(settings[0xB]);
     func_80055228(*(s8 *)(settings + 0xA));
     func_8000E304(settings[0x11]);
-    if (settings[0x10] != func_8003C2E4()) {
+    if (settings[0x10] != getSoundSetting()) {
         toggleMirrorFlag(0);
     }
     setAspectRatio(settings[0xE]);

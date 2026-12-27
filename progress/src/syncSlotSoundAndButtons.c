@@ -4,11 +4,11 @@ typedef struct {
     u8 f11;
 } Obj;
 
-u16 func_8000E310(void);
+u16 getButtonMapIndex(void);
 void *getCurrentSlot(void);
-s8 func_8003C2E4();
+s8 getSoundSetting();
 
-s32 func_8004FC24(void) {
+s32 syncSlotSoundAndButtons(void) {
     Obj *obj;
     u8 cur;
     s32 changed;
@@ -16,12 +16,12 @@ s32 func_8004FC24(void) {
     obj = getCurrentSlot();
     cur = obj->f10;
     changed = 0;
-    if (cur != func_8003C2E4()) {
+    if (cur != getSoundSetting()) {
         changed = 1;
-        obj->f10 = func_8003C2E4();
+        obj->f10 = getSoundSetting();
     }
-    if ((func_8000E310() & 0xFFFF) != obj->f11) {
-        obj->f11 = func_8000E310();
+    if ((getButtonMapIndex() & 0xFFFF) != obj->f11) {
+        obj->f11 = getButtonMapIndex();
         changed = 1;
     }
     return changed;

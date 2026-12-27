@@ -82,7 +82,7 @@ void startRumble(s8);
 
 extern s32 osTvType;
 extern f32 D_80089360[];
-extern s8 D_80089372;
+extern s8 soundSetting;
 extern f32 D_80089394[];
 extern s8 D_800893C0[];
 extern f32 D_800893CC[];
@@ -262,7 +262,7 @@ void func_8003EC10(s16 arg0) {
     spd = dt;
     if (test(0x80000) || (test(4) && test(2))) {
         D_80093D88 = 0.0f;
-        D_80093EE2.y += D_800893C0[D_80089372 * sy / 10];
+        D_80093EE2.y += D_800893C0[soundSetting * sy / 10];
         if (!test(0x80000)) {
             if (D_80093EE2.y > 200) {
                 D_80093EE2.y = 200;

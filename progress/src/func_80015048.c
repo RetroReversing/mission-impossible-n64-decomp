@@ -2,7 +2,7 @@ typedef struct { f32 m0C; f32 m10; f32 m14; u8 p18[48]; f32 m48; u8 p4C[20]; f32
 typedef struct { f32 x, y, z; f32 lo; f32 type; f32 hi; s32 pad18; s32 w; u8 p20[0xC]; } T;
 u16 getButtonsPressed(void);
 u16 func_8000E2EC(void);
-s8 func_8003C2E4(void);
+s8 getSoundSetting(void);
 void func_8003C4EC(s32);
 void fireWeapon(s32);
 f32 atan2Rad(f32, f32);
@@ -73,7 +73,7 @@ void func_80015048(void) {
             rotateVec2Deg(yaw, &camState.m0C, &camState.m14);
         }
     }
-    if (func_8003C2E4() == 1) {
+    if (getSoundSetting() == 1) {
         sign = 1.0f;
     } else {
         sign = -1.0f;
