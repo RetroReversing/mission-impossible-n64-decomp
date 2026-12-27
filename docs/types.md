@@ -20,7 +20,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_800BABA4` | 8 | 158 bytes | 0 | 42: `func_8000EB74`, `func_8000EC2C`, `func_8000EC48`, `func_8000ECB0`, `func_8000ED7C`, … |
 | `S_D_800BAB5C` | 2 | 43 bytes | 0 | 33: `func_8000EB20`, `func_8000EB2C`, `func_8000EB40`, `func_8000EB74`, `func_8000EE64`, … |
 | `S_func_800701D4_arg0` | 89 | 216 bytes | 0 | 32: `func_8006F218`, `func_8006F594`, `func_8006F6F0`, `func_8006F79C`, `func_8006F8A4`, … |
-| `S_D_800BAB60` | 4 | 80 bytes | 0 | 23: [func\_8000EAD8](../src/main/func_8000EAD8.c "[[func_8000EAD8]]"), `func_8000EE64`, `func_8000EF90`, `func_8000F598`, `func_8000F7A0`, … |
+| `S_D_800BAB60` | 4 | 80 bytes | 0 | 23: `func_8000EAD8`, `func_8000EE64`, `func_8000EF90`, `func_8000F598`, `func_8000F7A0`, … |
 | `S_D_800A94B8` | 19 | 76 bytes | 0 | 20: [alSynNew](../src/main/alSynNew.c "[[alSynNew]]"), [alAudioFrame](../src/main/alAudioFrame.c "[[alAudioFrame]]"), `__allocParam`, `func_800731D8`, [\_collectPVoices](../src/main/_collectPVoices.c "[[_collectPVoices]]"), … |
 | `S_D_000BAA88` | 108 | 236 bytes | 13 | 18: `func_8000189C`, `func_80001DD0`, `func_80001F70`, `func_8000375C`, `func_800060E8`, … |
 | `S_D_800A9238_0` | 2 | 2 bytes | 0 | 18: `func_800007BC`, `func_80003A48`, `func_80004640`, `func_80006E30`, `func_80006E64`, … |
@@ -352,7 +352,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80052618_arg0` | 3 | 6 bytes | 0 | 1: `func_80052618` |
 | `S_D_80089EF4` | 3 | 6 bytes | 0 | 1: `func_80052D28` |
 | `S_func_80053AD0_arg0` | 3 | 176 bytes | 0 | 1: `func_80053AD0` |
-| `S_func_80053BAC_arg0` | 3 | 134 bytes | 0 | 1: [func\_80053BAC](../src/main/func_80053BAC.c "[[func_80053BAC]]") |
+| `S_func_80053BAC_arg0` | 3 | 134 bytes | 0 | 1: `func_80053BAC` |
 | `S_func_80055C08_arg0` | 3 | 36 bytes | 0 | 1: `func_80055E40` |
 | `S_type3048` | 3 | 176 bytes | 0 | 1: `func_80057DB8` |
 | `S_type3053` | 3 | 176 bytes | 0 | 1: `func_80057DB8` |
