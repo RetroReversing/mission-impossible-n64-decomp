@@ -3741,7 +3741,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7f06f93fb6e53166d73008d044f4cd423c03282a087d9b439427fa3d083d06f5"
  },
  {
-  "function": "func_80029284",
+  "function": "initObjShape",
   "text": "Best 1482 (85.4%). Logic matches: arg0 field 0x13 byte index; s1 = entry of *(func_80046C6C()+4) array with 0x2C stride; s2 = func_8006B790(0xB0) zeroed with func_80082DC0; copies from s1 at 0x14/0x18/0x1C/0x24 into arg0; table entry from D_80093AD0 with 12-byte stride gives the half-extent vector stored at s2+0x10 and s2+0x18; sqrt with NaN fallback into s2+0x14. Remaining diffs: (1) target keeps the raw byte in a register before the call and does andi $s3 after it (delay slot); ours reads it after; (2) the sqrt/NaN path leaves a double spill ($f20/$f22 sdc1) that the target lacks; (3) the 'sqrtf' declaration: an explicit prototype links to a missing symbol, keep it implicit. Next step: check whether the f32 temporaries should be typed as s16 converted via (f32) directly into the subtraction to avoid the extra fp registers.\n(The best attempt is now C that does what the game does, score 1482: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797207169.5780742,
@@ -6735,7 +6735,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2ef2151d6a9dc6355260a27b53d62f8819817ed8d819979a8333aa82370e2fdc"
  },
  {
-  "function": "func_8001F594",
+  "function": "updateActorPathCell",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6840 under its own settings (the saved C: 3820); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703411.2465951,
@@ -7270,7 +7270,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dacaba54c658f72581e952be2fe0da976b44f490da5e292a35cef54577094f96"
  },
  {
-  "function": "func_8001F594",
+  "function": "updateActorPathCell",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6840 under its own settings (the saved C: 3650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798107556.097263,

@@ -2,7 +2,7 @@ void func_80003B3C(void *, s32);
 void func_8001D9F0(void *);
 void func_8005509C(void *);
 void taskDeinit(void *);
-s32 func_80029284(void *, s32);
+s32 initObjShape(void *, s32);
 s32 resetPlayerShooter(void *);
 s32 taskSetFlag(void *, s32, s32);
 s32 memset(void *, s32, s32);
@@ -58,7 +58,7 @@ extern s16 taskCount;
             *(s32 *)(task + 0x60) = 0;
             return;
         case 1:
-            func_80029284(task, taskFlags);
+            initObjShape(task, taskFlags);
             func_80003B3C(task, 1);
             return;
         case 2:

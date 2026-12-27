@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 extern f32 pathGridOriginX;
 extern f32 pathGridOriginZ;
-extern s32 D_800A9228;
-extern s32 D_800A922C;
+extern s32 pathGridCols;
+extern s32 pathGridRows;
 extern s32 pathCellSize;
 
 void worldToCell(void *arg0) {
@@ -36,13 +36,13 @@ void worldToCell(void *arg0) {
     }
     temp_lo = (s16) M2C_FIELD(arg0, s16 *, 0) / (s32) pathCellSize;
     M2C_FIELD(arg0, s16 *, 0) = (s16) temp_lo;
-    if ((s16) temp_lo >= D_800A9228) {
-        M2C_FIELD(arg0, s16 *, 0) = (s16) (D_800A9228 - 1);
+    if ((s16) temp_lo >= pathGridCols) {
+        M2C_FIELD(arg0, s16 *, 0) = (s16) (pathGridCols - 1);
     }
     temp_lo_2 = (s16) M2C_FIELD(arg0, s16 *, 4) / (s32) pathCellSize;
     M2C_FIELD(arg0, s16 *, 4) = (s16) temp_lo_2;
-    if ((s16) temp_lo_2 >= D_800A922C) {
-        M2C_FIELD(arg0, s16 *, 4) = (s16) (D_800A922C - 1);
+    if ((s16) temp_lo_2 >= pathGridRows) {
+        M2C_FIELD(arg0, s16 *, 4) = (s16) (pathGridRows - 1);
     }
-    M2C_FIELD(arg0, s16 *, 2) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0) + (M2C_FIELD(arg0, s16 *, 4) * D_800A9228));
+    M2C_FIELD(arg0, s16 *, 2) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0) + (M2C_FIELD(arg0, s16 *, 4) * pathGridCols));
 }

@@ -6,7 +6,7 @@ s32 loadBank(s8 *, s32);
 s32 taskAlloc(s32);
 extern s8 *bankArchive;
 extern u16 D_80093AC4;
-extern s32 D_80093AC8;
+extern s32 itemBoundsIdx;
 extern s32 bankCache;
 extern s32 objBoundsTable;
 struct __rows_D_80093AC8_4
@@ -39,14 +39,14 @@ void func_8002913C(void)
     bankCache = func_8000E8F4(D_80093AC4, 0);
     var_s1 = 0;
     objBoundsTable = loadBank(bankArchive, func_80068B50(bankArchive) - 1);
-    D_80093AC8 = taskAlloc(D_80093AC4 * 4);
+    itemBoundsIdx = taskAlloc(D_80093AC4 * 4);
     if (D_80093AC4 != 0)
     {
       do
       {
         temp_s0 = var_s1 & 0xFFFF;
         ;
-        (&((struct __rows_D_80093AC8_4 *) D_80093AC8)->e[temp_s0])->m0 = func_80068A50(bankArchive, temp_s2 + (temp_s0 * 0x2C));
+        (&((struct __rows_D_80093AC8_4 *) itemBoundsIdx)->e[temp_s0])->m0 = func_80068A50(bankArchive, temp_s2 + (temp_s0 * 0x2C));
         var_s1 += 1;
       }
       while (((u32) (var_s1 & 0xFFFF)) < ((u16) D_80093AC4));

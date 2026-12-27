@@ -1,0 +1,5 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+void relocateSoundBank(s32, s32); /* matched callee */
+void func_8006FCBC(s32 arg0, s32 arg1) {
+    relocateSoundBank(arg0, arg1);
+}

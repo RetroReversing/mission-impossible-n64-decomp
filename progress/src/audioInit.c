@@ -13,7 +13,7 @@ void alHeapInit(void *, void *, s32);
 void alSynAddPlayer(void *, void *);
 s32 alSynAllocVoice(void *, void *, void *);
 void func_8006F568(s32, s16);
-void func_8007112C(void *, void *);
+void relocateSoundBank(void *, void *);
 void func_80071358(Chan *);
 void func_8007160C(void *, s32, s32);
 void *alHeapDBAlloc(u8 *, s32, Heap *, s32, s32);
@@ -60,7 +60,7 @@ s32 audioInit(Config *config) {
     func_8007160C(audioVoices, 0, audioVoiceCount * sizeof(Voice));
     func_8007160C(audioChans, 0, audioVoiceCount * sizeof(Chan));
     if (config->ptr != 0) {
-        func_8007112C(config->ptr, config->wbk);
+        relocateSoundBank(config->ptr, config->wbk);
         D_800A3184 = D_800A3180 = config->ptr;
     } else {
         D_800A3184 = 0;

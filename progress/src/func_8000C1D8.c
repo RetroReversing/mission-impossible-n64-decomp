@@ -3,7 +3,7 @@ extern s32 pathGridWidth;
 extern s32 pathGridHeight;
 extern f32 pathGridOriginX;
 extern f32 pathGridOriginZ;
-extern s32 D_800A9228;
+extern s32 pathGridCols;
 extern s32 pathCellSize;
 
 s32 func_8000C1D8(f32 arg0, f32 arg1) {
@@ -22,7 +22,7 @@ s32 func_8000C1D8(f32 arg0, f32 arg1) {
         if (((var_v1 & 0xFFFF) >= pathGridWidth) || (temp_v1 >= pathGridHeight)) {
             return 0;
         }
-        var_v0 = (u16)(var_v1 + (temp_v1 * D_800A9228));
+        var_v0 = (u16)(var_v1 + (temp_v1 * pathGridCols));
         return var_v0;
     }
     return var_v0;

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798338829.833917,
- "revision": 2140,
+ "saved_at": 1798338917.6189692,
+ "revision": 2144,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -986,14 +986,12 @@
   "pathCellIndex": {
    "vram": 2147533876,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/pathCellIndex.c"
+   "readable": false
   },
   "pathCellToXY": {
    "vram": 2147533960,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/pathCellToXY.c"
+   "readable": false
   },
   "distSqXZ": {
    "vram": 2147534132,
@@ -1952,18 +1950,17 @@
   "func_8001F3E8": {
    "vram": 2147611624,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8001F3E8.c"
+   "readable": false
   },
   "worldToCell": {
    "vram": 2147611708,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001F594": {
+  "updateActorPathCell": {
    "vram": 2147612052,
    "matched_by": "manual-2f6059715cf24463",
-   "readable": false
+   "readable": true
   },
   "func_8001F72C": {
    "vram": 2147612460,
@@ -2564,10 +2561,10 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "func_80029284": {
+  "initObjShape": {
    "vram": 2147652228,
    "matched_by": "manual-a24fe910c30340d4",
-   "readable": false
+   "readable": true
   },
   "func_8002941C": {
    "vram": 2147652636,
@@ -2595,8 +2592,7 @@
   "func_800294C0": {
    "vram": 2147652800,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800294C0.c"
+   "readable": false
   },
   "func_800294F4": {
    "vram": 2147652852,
@@ -2618,14 +2614,12 @@
   "func_80029638": {
    "vram": 2147653176,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80029638.c"
+   "readable": false
   },
   "func_80029670": {
    "vram": 2147653232,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80029670.c"
+   "readable": false
   },
   "func_800296A0": {
    "vram": 2147653280,
@@ -7794,8 +7788,7 @@
   "func_8006F594": {
    "vram": 2147939732,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8006F594.c"
+   "readable": false
   },
   "func_8006F6F0": {
    "vram": 2147940080,
@@ -7865,8 +7858,7 @@
   "func_8006FCBC": {
    "vram": 2147941564,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006FCBC.c"
+   "readable": false
   },
   "MusBankStartSong": {
    "vram": 2147941592,
@@ -7918,8 +7910,7 @@
   "func_800708C8": {
    "vram": 2147944648,
    "matched_by": "manual-1c99b08e98794748",
-   "readable": false,
-   "build": "src/main/func_800708C8.c"
+   "readable": false
   },
   "chanUpdateLimit": {
    "vram": 2147944924,
@@ -7968,17 +7959,15 @@
    "readable": false,
    "build": "src/main/Envelope_Step.c"
   },
-  "func_80070F98": {
+  "approxSpecialFunc": {
    "vram": 2147946392,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80070F98.c"
+   "readable": true
   },
-  "func_8007112C": {
+  "relocateSoundBank": {
    "vram": 2147946796,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007112C.c"
+   "readable": true
   },
   "func_800712C4": {
    "vram": 2147947204,
@@ -8004,11 +7993,10 @@
    "readable": false,
    "build": "src/main/func_8007160C.c"
   },
-  "func_80071638": {
+  "relocateOffsetTable": {
    "vram": 2147948088,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071638.c"
+   "readable": false
   },
   "func_80071670": {
    "vram": 2147948144,
@@ -11301,7 +11289,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001F594",
+   "name": "updateActorPathCell",
    "vram": 2147612052,
    "size": 408,
    "status": "open"
@@ -11955,7 +11943,7 @@
    "status": "open"
   },
   {
-   "name": "func_80029284",
+   "name": "initObjShape",
    "vram": 2147652228,
    "size": 408,
    "status": "open"
@@ -17703,13 +17691,13 @@
    "status": "open"
   },
   {
-   "name": "func_80070F98",
+   "name": "approxSpecialFunc",
    "vram": 2147946392,
    "size": 404,
    "status": "open"
   },
   {
-   "name": "func_8007112C",
+   "name": "relocateSoundBank",
    "vram": 2147946796,
    "size": 408,
    "status": "open"
@@ -17739,7 +17727,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071638",
+   "name": "relocateOffsetTable",
    "vram": 2147948088,
    "size": 56,
    "status": "open"
@@ -20345,6 +20333,12 @@
    "kind": "func"
   },
   {
+   "name": "updateActorPathCell",
+   "address": 2147612052,
+   "size": 408,
+   "kind": "func"
+  },
+  {
    "name": "collectNearbyObjs",
    "address": 2147612472,
    "size": 484,
@@ -20534,6 +20528,12 @@
    "name": "requestBank",
    "address": 2147650948,
    "size": 840,
+   "kind": "func"
+  },
+  {
+   "name": "initObjShape",
+   "address": 2147652228,
+   "size": 408,
    "kind": "func"
   },
   {
@@ -21770,6 +21770,24 @@
    "name": "Envelope_Step",
    "address": 2147946116,
    "size": 276,
+   "kind": "func"
+  },
+  {
+   "name": "approxSpecialFunc",
+   "address": 2147946392,
+   "size": 404,
+   "kind": "func"
+  },
+  {
+   "name": "relocateSoundBank",
+   "address": 2147946796,
+   "size": 408,
+   "kind": "func"
+  },
+  {
+   "name": "relocateOffsetTable",
+   "address": 2147948088,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -23879,6 +23897,12 @@
    "kind": "data"
   },
   {
+   "name": "musDetuneScale",
+   "address": 2148085752,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "cordicFixedOne",
    "address": 2148087600,
    "size": 8,
@@ -23965,6 +23989,12 @@
   {
    "name": "bankArchive",
    "address": 2148088512,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "itemBoundsIdx",
+   "address": 2148088520,
    "size": 4,
    "kind": "bss"
   },
@@ -24716,6 +24746,18 @@
    "name": "pathGridOriginZ",
    "address": 2148176408,
    "size": 16,
+   "kind": "bss"
+  },
+  {
+   "name": "pathGridCols",
+   "address": 2148176424,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "pathGridRows",
+   "address": 2148176428,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -29230,7 +29272,7 @@
   },
   {
    "address": 2148176400,
-   "type": "f32",
+   "type": "V3",
    "source": "match"
   },
   {
@@ -29255,7 +29297,7 @@
   },
   {
    "address": 2148176440,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -30287,6 +30329,7 @@
   "amDmaGetPhysAddr": "audio",
   "amInit": "audio",
   "applyWeaponSettings": "collision",
+  "approxSpecialFunc": "audio",
   "atan2Rad": "ai",
   "audioInit": "audio",
   "audioSystemInit": "audio",
@@ -30368,6 +30411,7 @@
   "initControllerPaks": "disk",
   "initControllers": "disk",
   "initEntityPath": "ai",
+  "initObjShape": "ai",
   "isCellBlockedAtAngle": "ai",
   "isInCone": "camera",
   "isWithinAimCone": "collision",
@@ -30385,6 +30429,7 @@
   "nudgePathTarget": "ai",
   "nudgeRoutePoints": "ai",
   "objHitsArea": "collision",
+  "osCreateViManager": "gfx",
   "osEPiRawStartDma": "disk",
   "osSpTaskLoad": "gfx",
   "pathCellCost": "ai",
@@ -30394,6 +30439,7 @@
   "playAnim": "ai",
   "playSoundAt": "audio",
   "refreshMenuUnlocks": "menu",
+  "relocateSoundBank": "audio",
   "removeSlotOfKind": "camera",
   "requestBank": "disk",
   "resetCameraView": "camera",
@@ -30467,6 +30513,7 @@
   "traceGridLine": "ai",
   "turnToAngle": "ai",
   "updateActorMotion": "ai",
+  "updateActorPathCell": "ai",
   "updateActorProximity": "collision",
   "updateAndDrawPart": "gfx",
   "updateArcProjectile": "collision",
@@ -30495,6 +30542,7 @@
   "updateShooterAim": "ai",
   "updateSoundSlots": "audio",
   "updateStageTimer": "menu",
+  "viMgrMain": "gfx",
   "waitMilliseconds": "save",
   "walkSplitTree": "collision",
   "wrappedTextHeight": "gfx",
