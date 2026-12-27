@@ -4905,15 +4905,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4c56db7ccd26a7136225f1ad8b382880cbc42a1bf33d274f01dd829898af6cf7"
  },
  {
-  "function": "planEntityPath",
-  "text": "Not solved. Best kept: saved_best revision e4d03f41c3aa3e1606d7 (m2c draft with struct casts), score 4345. Tried this session: clean rewrite with byte-offset access (31d18a5c4204ce638341, 5834, frame -0x40 vs target -0x50, and an unresolved .rodata reference from the float literal 180.0f and the f64 constants: the ROM has no such literal). try_local_repairs on the saved best: 6 variants, none better (best equal at 4345; the u16 sp30[2] and temp_s0 copy variants were worse). Open issues: (1) the target frame is -0x50 with s0..s3/ra spilled at 0x38..0x48; the candidate is -0x40, so the f32 locals need to live in different slots, likely a larger struct or more f32 temporaries; (2) the 180.0f literal should be checked against the ROM's .rodata before keeping it in source. Next step: compile the saved best with the f32 locals declared as u32 bit-patterns to see whether the spill order changes the frame.",
-  "by": "claude-haiku-79",
-  "created_at": 1797219917.99453,
-  "score_before": 4345,
-  "score_after": 4345,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:27931b9196f0133ad45e0ddd9ad1d4253bcaadbd41577bf1d424f4d1341ace8a"
- },
- {
   "function": "addWallPair",
   "text": "Releasing for a deeper pass: cannot get closer with current guesses. Best saved score 10651 (machine draft); my structured versions reached only 12764 at best and the variants with a kept arg1 local (13180) or different locals were worse. Why stuck: the target frame is 0x50 with s0..s7 plus ra, and it has a 16-byte local area beyond the sp10/sp12 slots that my versions do not reproduce; the struct copies between s1 and s2 use lwl/lwr/swl/swr (4-byte unaligned chunks at offsets 0 and 6, halfwords at 4 and 0xA), which plain *(u32*) copies do not generate. Facts to reuse: two linear searches over D_80093D04 (stride 0x2C, count D_80093D00) that stop when byte +0x29 == 0 or byte +0x1D == 0x28; element address is base+44*i; s1[0x29]=1 is written before the second search; -1 return paths; D_800BA974 post-increment and store of -(s1-base)/44 to D_80093D0C + ((old<<24)>>22); 5th arg is lhu at 0x62(sp), 6th at 0x66(sp). Next step: find the 16-byte local (possibly a struct temp holding the 12-byte record) and test a local struct copy of the record from arg0 into it before the initialisation.",
   "by": "claude-haiku-78",
@@ -7420,5 +7411,14 @@
   "created_at": 1798333709.765418,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "planEntityPath",
+  "text": "Not solved. Best kept: saved_best revision e4d03f41c3aa3e1606d7 (m2c draft with struct casts), score 4345. Tried this session: clean rewrite with byte-offset access (31d18a5c4204ce638341, 5834, frame -0x40 vs target -0x50, and an unresolved .rodata reference from the float literal 180.0f and the f64 constants: the ROM has no such literal). try_local_repairs on the saved best: 6 variants, none better (best equal at 4345; the u16 sp30[2] and temp_s0 copy variants were worse). Open issues: (1) the target frame is -0x50 with s0..s3/ra spilled at 0x38..0x48; the candidate is -0x40, so the f32 locals need to live in different slots, likely a larger struct or more f32 temporaries; (2) the 180.0f literal should be checked against the ROM's .rodata before keeping it in source. Next step: compile the saved best with the f32 locals declared as u32 bit-patterns to see whether the spill order changes the frame.",
+  "by": "claude-haiku-79",
+  "created_at": 1797219917.99453,
+  "score_before": 4345,
+  "score_after": 4345,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:27931b9196f0133ad45e0ddd9ad1d4253bcaadbd41577bf1d424f4d1341ace8a"
  }
 ]
