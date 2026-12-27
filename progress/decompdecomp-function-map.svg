@@ -482,7 +482,7 @@
 <g><title>func_8000DD90: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000DDB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepPairSetting: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000DEE0: {&#x27;matched&#x27;: 1}</title>
@@ -644,7 +644,7 @@
 <g><title>func_8000EE24: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EE64: {&#x27;matched&#x27;: 1}</title>
+<g><title>cameraReset: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000EF90: {&#x27;matched&#x27;: 1}</title>
@@ -914,7 +914,7 @@
 <g><title>checkActorBoxHits: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001FAEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>pushOutOfNearbyActors: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateActorProximity: {&#x27;matched&#x27;: 1}</title>
@@ -2084,7 +2084,7 @@
 <g><title>func_80048950: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048988: {&#x27;matched&#x27;: 1}</title>
+<g><title>gameMain: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80048AB4: {&#x27;matched&#x27;: 1}</title>
@@ -3065,10 +3065,10 @@
 <g><title>scriptAimActorAtActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D504: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptTurnActorToSpot: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D62C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptTurnActorToPoint: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005D75C: {&#x27;matched&#x27;: 1}</title>

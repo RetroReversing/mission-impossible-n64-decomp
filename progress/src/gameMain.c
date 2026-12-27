@@ -45,7 +45,7 @@ extern M2C_UNK D_80089930;
 extern M2C_UNK D_800905E0;
 extern M2C_UNK func_80048AB4;
 
-void func_80048988(void) {
+/* Game entry point: brings up the video, graphics, controllers, audio and animation systems in order, then runs the prompt screen loop forever. */ void gameMain(void) {
     func_8006C84C((s32) &D_80083F30, (s32) &D_800905E0);
     func_8006858C(0x4000);
     func_800685A4(0xC8);

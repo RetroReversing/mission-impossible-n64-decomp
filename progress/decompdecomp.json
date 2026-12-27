@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798340891.366691,
- "revision": 2199,
+ "saved_at": 1798341049.371694,
+ "revision": 2205,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1164,35 +1164,30 @@
    "readable": false,
    "build": "src/main/func_8000DD90.c"
   },
-  "func_8000DDB8": {
+  "stepPairSetting": {
    "vram": 2147540408,
    "matched_by": "manual-5f8ae2b05add4175",
-   "readable": false,
-   "build": "src/main/func_8000DDB8.c"
+   "readable": true
   },
   "func_8000DEE0": {
    "vram": 2147540704,
    "matched_by": "manual-5f8ae2b05add4175",
-   "readable": false,
-   "build": "src/main/func_8000DEE0.c"
+   "readable": false
   },
   "func_8000E000": {
    "vram": 2147540992,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000E000.c"
+   "readable": false
   },
   "func_8000E00C": {
    "vram": 2147541004,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000E00C.c"
+   "readable": false
   },
   "func_8000E020": {
    "vram": 2147541024,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000E020.c"
+   "readable": false
   },
   "main": {
    "vram": 2147541136,
@@ -1476,10 +1471,10 @@
    "readable": false,
    "build": "src/main/func_8000EE24.c"
   },
-  "func_8000EE64": {
+  "cameraReset": {
    "vram": 2147544676,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_8000EF90": {
    "vram": 2147544976,
@@ -1957,11 +1952,10 @@
    "matched_by": "manual-2f6059715cf24463",
    "readable": true
   },
-  "func_8001FAEC": {
+  "pushOutOfNearbyActors": {
    "vram": 2147613420,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8001FAEC.c"
+   "readable": true
   },
   "updateActorProximity": {
    "vram": 2147613720,
@@ -2759,7 +2753,7 @@
   "updateFade": {
    "vram": 2147693268,
    "matched_by": "manual-571636785e91480d",
-   "readable": false
+   "readable": true
   },
   "isFadeActive": {
    "vram": 2147693564,
@@ -4102,10 +4096,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80048988": {
+  "gameMain": {
    "vram": 2147781000,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80048AB4": {
    "vram": 2147781300,
@@ -5920,17 +5914,15 @@
    "matched_by": "manual-b5f83fefd553480a",
    "readable": true
   },
-  "func_8005D504": {
+  "scriptTurnActorToSpot": {
    "vram": 2147865860,
    "matched_by": "manual-61e8314da5584e9b",
-   "readable": false,
-   "build": "src/main/func_8005D504.c"
+   "readable": true
   },
-  "func_8005D62C": {
+  "scriptTurnActorToPoint": {
    "vram": 2147866156,
    "matched_by": "manual-22c736a6790944a8",
-   "readable": false,
-   "build": "src/main/func_8005D62C.c"
+   "readable": true
   },
   "func_8005D75C": {
    "vram": 2147866460,
@@ -8272,8 +8264,7 @@
   "alSynAllocVoice": {
    "vram": 2147955744,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alSynAllocVoice.c"
+   "readable": true
   },
   "_allocatePVoice": {
    "vram": 2147956040,
@@ -8416,8 +8407,7 @@
   "osAiSetFrequency": {
    "vram": 2147962624,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osAiSetFrequency.c"
+   "readable": true
   },
   "piStartDma": {
    "vram": 2147962928,
@@ -8530,7 +8520,7 @@
   "osRecvMesg": {
    "vram": 2147970784,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osResetGlobalIntMask": {
    "vram": 2147971088,
@@ -10326,7 +10316,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000DDB8",
+   "name": "stepPairSetting",
    "vram": 2147540408,
    "size": 296,
    "status": "open"
@@ -10650,7 +10640,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000EE64",
+   "name": "cameraReset",
    "vram": 2147544676,
    "size": 300,
    "status": "open"
@@ -11190,7 +11180,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001FAEC",
+   "name": "pushOutOfNearbyActors",
    "vram": 2147613420,
    "size": 300,
    "status": "open"
@@ -13530,7 +13520,7 @@
    "status": "open"
   },
   {
-   "name": "func_80048988",
+   "name": "gameMain",
    "vram": 2147781000,
    "size": 300,
    "status": "open"
@@ -15492,13 +15482,13 @@
    "status": "open"
   },
   {
-   "name": "func_8005D504",
+   "name": "scriptTurnActorToSpot",
    "vram": 2147865860,
    "size": 296,
    "status": "open"
   },
   {
-   "name": "func_8005D62C",
+   "name": "scriptTurnActorToPoint",
    "vram": 2147866156,
    "size": 304,
    "status": "open"
@@ -20000,6 +19990,12 @@
    "kind": "func"
   },
   {
+   "name": "stepPairSetting",
+   "address": 2147540408,
+   "size": 296,
+   "kind": "func"
+  },
+  {
    "name": "main",
    "address": 2147541136,
    "size": 104,
@@ -20063,6 +20059,12 @@
    "name": "getCamLookVec",
    "address": 2147544444,
    "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "cameraReset",
+   "address": 2147544676,
+   "size": 300,
    "kind": "func"
   },
   {
@@ -20315,6 +20317,12 @@
    "name": "checkActorBoxHits",
    "address": 2147612956,
    "size": 464,
+   "kind": "func"
+  },
+  {
+   "name": "pushOutOfNearbyActors",
+   "address": 2147613420,
+   "size": 300,
    "kind": "func"
   },
   {
@@ -21056,6 +21064,12 @@
    "kind": "func"
   },
   {
+   "name": "gameMain",
+   "address": 2147781000,
+   "size": 300,
+   "kind": "func"
+  },
+  {
    "name": "setMenuButtonLatch",
    "address": 2147781660,
    "size": 12,
@@ -21485,6 +21499,18 @@
    "name": "scriptAimActorAtActor",
    "address": 2147865536,
    "size": 324,
+   "kind": "func"
+  },
+  {
+   "name": "scriptTurnActorToSpot",
+   "address": 2147865860,
+   "size": 296,
+   "kind": "func"
+  },
+  {
+   "name": "scriptTurnActorToPoint",
+   "address": 2147866156,
+   "size": 304,
    "kind": "func"
   },
   {
@@ -24398,6 +24424,18 @@
    "kind": "bss"
   },
   {
+   "name": "pairFirstSetting",
+   "address": 2148088257,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "pairSecondSetting",
+   "address": 2148088258,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "camRail",
    "address": 2148088288,
    "size": 4,
@@ -26040,7 +26078,7 @@
   },
   {
    "address": 2148033152,
-   "type": "Cam *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30350,7 +30388,7 @@
   },
   {
    "address": 2148248412,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -30400,7 +30438,7 @@
   },
   {
    "address": 2148248452,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -30420,27 +30458,27 @@
   },
   {
    "address": 2148248456,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
    "address": 2148248457,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
    "address": 2148248458,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
    "address": 2148248459,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
    "address": 2148248460,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -30842,6 +30880,7 @@
   "alLoadParam": "audio",
   "alRaw16Pull": "audio",
   "alResamplePull": "audio",
+  "alSynAllocVoice": "audio",
   "alSynNew": "audio",
   "amBuildFrame": "audio",
   "amDmaGetPhysAddr": "audio",
@@ -30870,6 +30909,7 @@
   "camFaceNearestTarget": "camera",
   "camSetPathPoint": "camera",
   "camStepTracks": "camera",
+  "cameraReset": "camera",
   "cameraUpdateView": "camera",
   "cellDistSq": "ai",
   "checkActorBoxHits": "collision",
@@ -30976,11 +31016,14 @@
   "nudgeRoutePoints": "ai",
   "objHitsArea": "collision",
   "objSetMoveTarget": "ai",
+  "osAiSetFrequency": "audio",
   "osCreateScheduler": "gfx",
   "osCreateViManager": "gfx",
   "osEPiRawStartDma": "disk",
   "osEepromRead": "save",
   "osJamMesg": "disk",
+  "osRecvMesg": "disk",
+  "osSendMesg": "os",
   "osSpTaskLoad": "gfx",
   "osViSetSpecialFeatures": "gfx",
   "pakStatusThread": "disk",
@@ -30995,6 +31038,7 @@
   "planEntityPath": "ai",
   "playAnim": "ai",
   "playSoundAt": "audio",
+  "pushOutOfNearbyActors": "collision",
   "refreshMenuUnlocks": "menu",
   "releaseCollisionSlot": "collision",
   "relocateSoundBank": "audio",
@@ -31042,6 +31086,8 @@
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
   "scriptStartActorPairCam": "camera",
+  "scriptTurnActorToPoint": "ai",
+  "scriptTurnActorToSpot": "ai",
   "scrollTextBox": "menu",
   "selectMenuSubItem": "menu",
   "seqLoadEnvelope": "audio",
@@ -31086,6 +31132,7 @@
   "startSongVoices": "audio",
   "startVoice": "audio",
   "stepAnim": "ai",
+  "stepPairSetting": "audio",
   "submitGfxTask": "gfx",
   "sweepHitBodyCylinder": "collision",
   "sweepHitBoxFace": "collision",
@@ -31112,6 +31159,7 @@
   "updateCameraView": "camera",
   "updateClipModes": "camera",
   "updateEntityPath": "ai",
+  "updateFade": "collision",
   "updateMenuInput": "menu",
   "updateMenuScreen": "menu",
   "updateObjBounds": "collision",

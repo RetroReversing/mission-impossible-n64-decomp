@@ -30,21 +30,21 @@ extern s32 D_800938D4;
 extern s32 D_800938D8;
 extern void *sfxBank;
 extern s32 D_800938E0;
-extern u8 D_800939C1;
-extern u8 D_800939C2;
+extern u8 pairFirstSetting;
+extern u8 pairSecondSetting;
 extern f32 D_800939C4;
 
 /* Sets the two channel levels (0..7) and sends them to the mixer as 12-bit and 11-bit masks. */
 static inline void setPairLevels(s32 levelA, s32 levelB) {
     u16 v;
     v = levelA;
-    D_800939C1 = levelA;
+    pairFirstSetting = levelA;
     if (v != 0) {
         v = ((v & 7) << 0xC) | 0xFFF;
     }
     func_8006F568(1, v);
     v = levelB;
-    D_800939C2 = levelB;
+    pairSecondSetting = levelB;
     if (v != 0) {
         v = ((v & 7) << 0xB) | 0x7FF;
     }

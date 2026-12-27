@@ -3017,7 +3017,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:084670ba14aadf648557c3f6650ffcb0e4fbba351275f205fe997bc0502b14bb"
  },
  {
-  "function": "func_8005D504",
+  "function": "scriptTurnActorToSpot",
   "text": "Best 1302 (82%), revision d262c97a5dc1e6154e16. Target frame is 0x38 with ra at 0x28, s1 at 0x24, s0 at 0x20, f20 spill at 0x30, and a 0x10 area holding two f32 stores (swc1 $f2,0x10 and a second at 0x14 or similar). The candidate frame is 0x28. This points to a local f32 array (f32 sp10[3] or [4]) written before a call that takes its address, as in func_8005C8C8, plus an extra spill. Target loads lh 2($v0) for x and lh 6($v0) for y from the func_80046710 result. Next step: add f32 sp10[4] with sp10[0] and sp10[1] written from the (s16) fields and pass &sp10 to the call that receives the record (check func_80003C28's real arguments in a matched neighbour), then compare the frame size.",
   "by": "claude-haiku-78",
   "created_at": 1797198559.17394,
@@ -3035,7 +3035,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1b11612985deb7e1859cdfff19bad61ba30c7a926ae8f023020d61f63febb662"
  },
  {
-  "function": "func_8005D62C",
+  "function": "scriptTurnActorToPoint",
   "text": "Best 352 (95.3%, revision 99dbb1eee64e3c160a08). Key facts: func_80062734 arg is *(char **)(arg0+0xAC) (a loaded pointer, not an address); sp10/sp18 must be volatile f32 to force the stack stores; a dummy 'volatile s32 pad_v' gives the 0x38 frame. The 62718 argument is an uninitialised local (unset_v0) that the target gets from a leftover v0. Remaining diff: ours saves an extra $s2 (temp_s0_2 gets its own register); target reuses $s0 for the 62718 result and saves ra at 0x28, s1 at 0x24, s0 at 0x20. Merging temp_s0 and temp_s0_2 into one variable scored 1047 (worse), so the merge needs the arg1 copy into $s1 kept.\nmerge temp_s0 and temp_s0_2 into one variable (full rewrite)\nscore 1047, worse than 352; the arg1 copy moved from $s1 to $s0",
   "by": "claude-haiku-79",
   "created_at": 1797198651.359852,
@@ -3526,7 +3526,7 @@
   "score_after": 1629
  },
  {
-  "function": "func_8000DDB8",
+  "function": "stepPairSetting",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and not started. Machine draft unchanged (revision 5d48c44b378440c92eae). It is nearly identical to func_8000DEE0 (same callees, `D_800939C1`/`D_800939C2` roles swapped), so start from one and adapt.",
   "by": "claude-haiku-78",
   "created_at": 1797205596.5151758,
@@ -5886,7 +5886,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ae580ff1e7ca2b4e9db1cb76dcbd98e3015e2850e6afb62e628b37cb65456821"
  },
  {
-  "function": "func_8000DDB8",
+  "function": "stepPairSetting",
   "text": "Moved the temp copy before/after the C1 if, copy before the C2 store, and local-repair families (type widths, prototype, declaration order). Sequence: 460 best; 560, 750, 1260 worse.\nBest 460 (93.7%) unchanged by the last 4 compiles. The remaining diff is register choice for the copy (s0 vs v0 at the first store) and the second-block store.",
   "by": "claude-haiku-79",
   "created_at": 1797230002.4945228,

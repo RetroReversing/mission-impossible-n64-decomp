@@ -22,7 +22,7 @@ s8 func_8001DF60(void *, V3 *);
 void getActorBounds(void *, V3 *, f32 *, f32);
 s16 collectNearbyObjs(void *);
 u8 checkActorBoxHits(void *, V3 *, V3 *, f32, s16, u8);
-void func_8001FAEC(void *, V3 *);
+void pushOutOfNearbyActors(void *, V3 *);
 u8 func_800200B0(void *, void *, V3 *);
 void updateArcProjectile(void *, f32);
 s32 floorHeightAt(s32, s32, s32);
@@ -231,7 +231,7 @@ void func_800007BC(Actor *a) {
         return;
     } else {
         if (func_80003B2C(a)) {
-            func_8001FAEC(a, &v);
+            pushOutOfNearbyActors(a, &v);
         }
         if (a->dist < 40000.0f) {
             if (func_800200B0(a, getPlayer(), &v)) {

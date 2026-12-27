@@ -96,13 +96,13 @@ extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
 /* Receives the next message from a queue. If the queue is empty, flag 0 returns -1 at once; otherwise the thread blocks until a message arrives. Copies the message to *msg if msg is non-null, then wakes the first blocked sender. */
-/* Receives the next message from a queue, blocking when flags is nonzero and the queue is empty. */ s32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
+/* Receives the next message from a queue, blocking (blockIfEmpty != 0) or failing (-1) when the queue is empty, and wakes the first waiting sender. */ /* Receives the next message from a queue, blocking when flags is nonzero and the queue is empty. */ s32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 blockIfEmpty) {
     register u32 savedInt;
 
     savedInt = __osDisableInt();
 
     while (mq->validCount == 0) {
-        if (flags == 0) {
+        if (blockIfEmpty == 0) {
             __osRestoreInt(savedInt);
             return -1;
         } else {

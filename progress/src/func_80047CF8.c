@@ -28,7 +28,7 @@ u16 getButtonsPressed(void);
 void func_8000EAF0(s16);
 u16 func_8000EB20(void);
 void func_8000EDDC(void);
-void func_8000EE64(void);
+void cameraReset(void);
 void func_80010FF0(Obj *, f32, f32, f32);
 void func_800136D4(s32);
 void func_80014080(void);
@@ -278,7 +278,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_8002742C();
     func_8005A330();
     func_800279C4();
-    func_8000EE64();
+    cameraReset();
     func_8005A35C();
     updateRoomVisibility((s32) getPlayer()->x, (s32) getPlayer()->z);
     func_8000EAF0(5);

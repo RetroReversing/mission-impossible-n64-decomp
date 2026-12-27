@@ -25,8 +25,8 @@ extern f32 viewOriginZ;
 extern f32 camSnapX;
 extern f32 camRailParam;
 extern f32 camSnapZ;
-
-void func_8000EE64(void) {
+/* Resets the camera to its default mode, view origin and field of view, and clears the track state. */
+void cameraReset(void) {
     f32 zero = 0.0f;
 
     D_800BAB87 = 1;

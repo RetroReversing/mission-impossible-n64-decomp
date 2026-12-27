@@ -1,6 +1,7 @@
 extern f32 fadeAlpha; extern f32 fadeStep;
 void drawFillRect(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void updateFade(s32 arg0) {
+/* Advances the full-screen fade by fadeStep per frame, clamping alpha to 0..255, and draws the fade overlay while it is visible. */
+void updateFade(s32 gfxPtr) {
     if (fadeStep != 0.0f) {
         fadeAlpha += fadeStep;
         if (fadeAlpha < 0.0) {
@@ -12,6 +13,6 @@ void updateFade(s32 arg0) {
         }
     }
     if (fadeAlpha != 0.0f) {
-        drawFillRect(arg0, 0, 0, 0x13F, 0xEF, 0, 0, 0, (u8)(u32) fadeAlpha);
+        drawFillRect(gfxPtr, 0, 0, 0x13F, 0xEF, 0, 0, 0, (u8) (u32) fadeAlpha);
     }
 }
