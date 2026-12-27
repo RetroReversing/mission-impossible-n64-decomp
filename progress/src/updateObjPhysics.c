@@ -39,7 +39,7 @@ void updateShooterHeight(void);
 void applyDriftStep(V3 *, s32);
 u8 getGameLockFlag(void);
 Actor *getPlayer(void);
-Level *func_8003DE04(void);
+Level *getSightAnchor(void);
 void getSavedMoveVec(V3 *);
 void startPlayerRecover(void);
 void advanceAnimTracks(void *);
@@ -217,8 +217,8 @@ extern Slot *animInfos;
             y = a->pos.y + v.y;
             if (y < animInfos->f4->y + h) {
                 v.y = animInfos->f4->y + h;
-            } else if (y > func_8003DE04()->y - 0xC8) {
-                v.y = func_8003DE04()->y - 0xC8;
+            } else if (y > getSightAnchor()->y - 0xC8) {
+                v.y = getSightAnchor()->y - 0xC8;
             } else {
                 v.y += a->pos.y;
             }

@@ -43,6 +43,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK sightAnchor;
 
-M2C_UNK *func_8003DE04(void) {
+/* Returns the address of the sight anchor global, used by updateObjPhysics. */ M2C_UNK *getSightAnchor(void) {
     return &sightAnchor;
 }

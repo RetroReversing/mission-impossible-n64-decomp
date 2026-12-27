@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798372982.142604,
- "revision": 2852,
+ "saved_at": 1798373383.7797408,
+ "revision": 2861,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -3198,7 +3198,7 @@
   "getGameLockFlag": {
    "vram": 2147733748,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "resetPlayerShooter": {
    "vram": 2147733760,
@@ -3236,10 +3236,10 @@
    "readable": true,
    "build": "src/gfx/drawShooterSight.c"
   },
-  "func_8003DE04": {
+  "getSightAnchor": {
    "vram": 2147737092,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getSavedMoveVec": {
    "vram": 2147737104,
@@ -6310,10 +6310,10 @@
    "matched_by": "manual-fe3a218a71c445da",
    "readable": true
   },
-  "func_80063038": {
+  "resetDepthEntries": {
    "vram": 2147889208,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "addNearDepthEntry": {
    "vram": 2147889220,
@@ -6545,10 +6545,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80068580": {
+  "getRomDmaMaxChunk": {
    "vram": 2147911040,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setRomDmaMaxChunk": {
    "vram": 2147911052,
@@ -6716,15 +6716,15 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "gfxSchedulerClient": {
+  "getScheduler": {
    "vram": 2147925568,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_8006BE4C": {
+  "getSchedCmdQueue": {
    "vram": 2147925580,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initScheduler": {
    "vram": 2147925592,
@@ -6751,10 +6751,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_8006C04C": {
+  "getGfxMode": {
    "vram": 2147926092,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "beginFrameDl": {
    "vram": 2147926104,
@@ -6781,15 +6781,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8006C358": {
+  "getGfxZBuf": {
    "vram": 2147926872,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getFrameCount": {
    "vram": 2147926884,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "saveFrameCount": {
    "vram": 2147926896,
@@ -6801,10 +6801,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8006C398": {
+  "setGfxFrameCount": {
    "vram": 2147926936,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "gfxClearColorBuffer": {
    "vram": 2147926948,
@@ -6826,20 +6826,20 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8006C840": {
+  "getGfxMaxDlWords": {
    "vram": 2147928128,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setGfxBufferPtrs": {
    "vram": 2147928140,
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8006C860": {
+  "setGfxDoneCallback": {
    "vram": 2147928160,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "gfxThreadMain": {
    "vram": 2147928172,
@@ -6859,7 +6859,7 @@
   "setTextAlpha": {
    "vram": 2147928508,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setTextColorRgba": {
    "vram": 2147928520,
@@ -6956,10 +6956,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8006E850": {
+  "getControllerCount": {
    "vram": 2147936336,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initControllers": {
    "vram": 2147936348,
@@ -6996,25 +6996,25 @@
    "matched_by": "manual-bf9adbf044bb4eee",
    "readable": true
   },
-  "func_8006EFEC": {
+  "getConnectedPadMask": {
    "vram": 2147938284,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_8006EFF8": {
+  "getRumblePakMask": {
    "vram": 2147938296,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_8006F004": {
+  "getBadPakMask": {
    "vram": 2147938308,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getEepromMq": {
    "vram": 2147938320,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getPadSlot": {
    "vram": 2147938332,
@@ -7246,11 +7246,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80071860": {
+  "clearObjFlagB0": {
    "vram": 2147948640,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071860.c"
+   "readable": true
   },
   "seqReadEnvelope": {
    "vram": 2147948652,
@@ -7317,22 +7316,20 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80071C9C": {
+  "clearSpinEffectByte": {
    "vram": 2147949724,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071C9C.c"
+   "readable": true
   },
   "setObjFlagCFPassThrough": {
    "vram": 2147949736,
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80071CB8": {
+  "clearObjFlagCF": {
    "vram": 2147949752,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071CB8.c"
+   "readable": true
   },
   "seqPushCallFrame": {
    "vram": 2147949764,
@@ -7349,22 +7346,20 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80071E4C": {
+  "clearSpinEffectByteC6": {
    "vram": 2147950156,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071E4C.c"
+   "readable": true
   },
   "setVoiceFlagCA": {
    "vram": 2147950168,
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80071E68": {
+  "clearObjFlagCA": {
    "vram": 2147950184,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071E68.c"
+   "readable": true
   },
   "readSeqByteField": {
    "vram": 2147950196,
@@ -7387,11 +7382,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80071ECC": {
+  "clearSpinEffectWord7C": {
    "vram": 2147950284,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071ECC.c"
+   "readable": true
   },
   "func_80071ED8": {
    "vram": 2147950296,
@@ -8428,7 +8422,7 @@
   "viGetCurrentContext": {
    "vram": 2148014256,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "siIsBusy": {
    "vram": 2148014272,
@@ -8495,10 +8489,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80082EC4": {
+  "randomSetSeed": {
    "vram": 2148019908,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "cordicSinCos": {
    "vram": 2148019920,
@@ -12039,7 +12033,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003DE04",
+   "name": "getSightAnchor",
    "vram": 2147737092,
    "size": 12,
    "status": "open"
@@ -15681,7 +15675,7 @@
    "status": "open"
   },
   {
-   "name": "func_80063038",
+   "name": "resetDepthEntries",
    "vram": 2147889208,
    "size": 12,
    "status": "open"
@@ -15963,7 +15957,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068580",
+   "name": "getRomDmaMaxChunk",
    "vram": 2147911040,
    "size": 12,
    "status": "open"
@@ -16167,13 +16161,13 @@
    "status": "open"
   },
   {
-   "name": "gfxSchedulerClient",
+   "name": "getScheduler",
    "vram": 2147925568,
    "size": 12,
    "status": "open"
   },
   {
-   "name": "func_8006BE4C",
+   "name": "getSchedCmdQueue",
    "vram": 2147925580,
    "size": 12,
    "status": "open"
@@ -16209,7 +16203,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C04C",
+   "name": "getGfxMode",
    "vram": 2147926092,
    "size": 12,
    "status": "open"
@@ -16245,7 +16239,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C358",
+   "name": "getGfxZBuf",
    "vram": 2147926872,
    "size": 12,
    "status": "open"
@@ -16269,7 +16263,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C398",
+   "name": "setGfxFrameCount",
    "vram": 2147926936,
    "size": 12,
    "status": "open"
@@ -16299,7 +16293,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C840",
+   "name": "getGfxMaxDlWords",
    "vram": 2147928128,
    "size": 12,
    "status": "open"
@@ -16311,7 +16305,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C860",
+   "name": "setGfxDoneCallback",
    "vram": 2147928160,
    "size": 12,
    "status": "open"
@@ -16455,7 +16449,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006E850",
+   "name": "getControllerCount",
    "vram": 2147936336,
    "size": 12,
    "status": "open"
@@ -16503,19 +16497,19 @@
    "status": "open"
   },
   {
-   "name": "func_8006EFEC",
+   "name": "getConnectedPadMask",
    "vram": 2147938284,
    "size": 12,
    "status": "open"
   },
   {
-   "name": "func_8006EFF8",
+   "name": "getRumblePakMask",
    "vram": 2147938296,
    "size": 12,
    "status": "open"
   },
   {
-   "name": "func_8006F004",
+   "name": "getBadPakMask",
    "vram": 2147938308,
    "size": 12,
    "status": "open"
@@ -16803,7 +16797,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071860",
+   "name": "clearObjFlagB0",
    "vram": 2147948640,
    "size": 12,
    "status": "open"
@@ -16887,7 +16881,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071C9C",
+   "name": "clearSpinEffectByte",
    "vram": 2147949724,
    "size": 12,
    "status": "open"
@@ -16899,7 +16893,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071CB8",
+   "name": "clearObjFlagCF",
    "vram": 2147949752,
    "size": 12,
    "status": "open"
@@ -16923,7 +16917,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071E4C",
+   "name": "clearSpinEffectByteC6",
    "vram": 2147950156,
    "size": 12,
    "status": "open"
@@ -16935,7 +16929,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071E68",
+   "name": "clearObjFlagCA",
    "vram": 2147950184,
    "size": 12,
    "status": "open"
@@ -16965,7 +16959,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071ECC",
+   "name": "clearSpinEffectWord7C",
    "vram": 2147950284,
    "size": 12,
    "status": "open"
@@ -18621,7 +18615,7 @@
    "status": "open"
   },
   {
-   "name": "func_80082EC4",
+   "name": "randomSetSeed",
    "vram": 2148019908,
    "size": 12,
    "status": "open"
@@ -22238,6 +22232,12 @@
    "name": "drawShooterSight",
    "address": 2147736224,
    "size": 868,
+   "kind": "func"
+  },
+  {
+   "name": "getSightAnchor",
+   "address": 2147737092,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -25961,6 +25961,12 @@
    "kind": "func"
   },
   {
+   "name": "getRomDmaMaxChunk",
+   "address": 2147911040,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "setRomDmaMaxChunk",
    "address": 2147911052,
    "size": 24,
@@ -26159,8 +26165,14 @@
    "kind": "func"
   },
   {
-   "name": "gfxSchedulerClient",
+   "name": "getScheduler",
    "address": 2147925568,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "getSchedCmdQueue",
+   "address": 2147925580,
    "size": 12,
    "kind": "func"
   },
@@ -26195,6 +26207,12 @@
    "kind": "func"
   },
   {
+   "name": "getGfxMode",
+   "address": 2147926092,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "beginFrameDl",
    "address": 2147926104,
    "size": 128,
@@ -26225,6 +26243,12 @@
    "kind": "func"
   },
   {
+   "name": "getGfxZBuf",
+   "address": 2147926872,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "getFrameCount",
    "address": 2147926884,
    "size": 12,
@@ -26240,6 +26264,12 @@
    "name": "restoreFrameCount",
    "address": 2147926916,
    "size": 20,
+   "kind": "func"
+  },
+  {
+   "name": "setGfxFrameCount",
+   "address": 2147926936,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -26267,9 +26297,21 @@
    "kind": "func"
   },
   {
+   "name": "getGfxMaxDlWords",
+   "address": 2147928128,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "setGfxBufferPtrs",
    "address": 2147928140,
    "size": 20,
+   "kind": "func"
+  },
+  {
+   "name": "setGfxDoneCallback",
+   "address": 2147928160,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -26411,6 +26453,12 @@
    "kind": "func"
   },
   {
+   "name": "getControllerCount",
+   "address": 2147936336,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "initControllers",
    "address": 2147936348,
    "size": 424,
@@ -26450,6 +26498,24 @@
    "name": "initControllerPaks",
    "address": 2147937612,
    "size": 672,
+   "kind": "func"
+  },
+  {
+   "name": "getConnectedPadMask",
+   "address": 2147938284,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "getRumblePakMask",
+   "address": 2147938296,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "getBadPakMask",
+   "address": 2147938308,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -26735,6 +26801,12 @@
    "kind": "func"
   },
   {
+   "name": "clearObjFlagB0",
+   "address": 2147948640,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "seqReadEnvelope",
    "address": 2147948652,
    "size": 328,
@@ -26813,9 +26885,21 @@
    "kind": "func"
   },
   {
+   "name": "clearSpinEffectByte",
+   "address": 2147949724,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "setObjFlagCFPassThrough",
    "address": 2147949736,
    "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "clearObjFlagCF",
+   "address": 2147949752,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -26837,9 +26921,21 @@
    "kind": "func"
   },
   {
+   "name": "clearSpinEffectByteC6",
+   "address": 2147950156,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "setVoiceFlagCA",
    "address": 2147950168,
    "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "clearObjFlagCA",
+   "address": 2147950184,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -26858,6 +26954,12 @@
    "name": "seqSetDrumKit",
    "address": 2147950244,
    "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "clearSpinEffectWord7C",
+   "address": 2147950284,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -28478,6 +28580,12 @@
    "name": "randomNext",
    "address": 2148019856,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "randomSetSeed",
+   "address": 2148019908,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -33688,7 +33796,7 @@
   },
   {
    "address": 2148067064,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -33713,7 +33821,7 @@
   },
   {
    "address": 2148067075,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -33958,7 +34066,7 @@
   },
   {
    "address": 2148070416,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -35738,7 +35846,7 @@
   },
   {
    "address": 2148129952,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -35848,12 +35956,12 @@
   },
   {
    "address": 2148138552,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2148146752,
-   "type": "u8[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -35878,7 +35986,7 @@
   },
   {
    "address": 2148146976,
-   "type": "s32[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -37621,6 +37729,9 @@
   "clearMenuItemStates": "menu",
   "clearMessageState": "gfx",
   "clearMessageTextPtr": "gfx",
+  "clearObjFlagB0": "ai",
+  "clearObjFlagCA": "ai",
+  "clearObjFlagCF": "ai",
   "clearPathCellFlags": "ai/path",
   "clearPathGrid": "ai/path",
   "clearPathGridDone": "ai/path",
@@ -37629,6 +37740,9 @@
   "clearRadarBodies": "hud",
   "clearSaveSlot": "save",
   "clearScriptFlag": "ai/script",
+  "clearSpinEffectByte": "audio",
+  "clearSpinEffectByteC6": "audio",
+  "clearSpinEffectWord7C": "audio",
   "clearStageHeader": "ai",
   "clearStageState": "ai/script",
   "clearSubtitle": "gfx",
@@ -37834,6 +37948,7 @@
   "getAnimRootMotion": "ai",
   "getAnimSpeed": "audio",
   "getAspectRatioIdx": "menu",
+  "getBadPakMask": "os",
   "getBankArchiveBase": "disk",
   "getBankInfo": "disk",
   "getBoneEuler": "ai",
@@ -37847,6 +37962,8 @@
   "getCamWallSide": "camera",
   "getCamYaw": "camera",
   "getChannelIdByKey": "audio",
+  "getConnectedPadMask": "os",
+  "getControllerCount": "os",
   "getControllerStick": "menu",
   "getCountScale": "camera",
   "getCurWeaponId": "hud",
@@ -37854,12 +37971,18 @@
   "getCurrentSlot": "save",
   "getDefaultFont": "hud",
   "getDefaultSoundId": "audio",
+  "getEepromMq": "disk",
   "getElapsedTimerTicks": "os",
   "getEntryHandle": "disk",
   "getEntryInitials": "menu",
   "getFacingSector": "math",
   "getFirstPadButtons": "os",
   "getFlaggedPathNeighbor": "ai",
+  "getFrameCount": "gfx",
+  "getGameLockFlag": "ai",
+  "getGfxMaxDlWords": "gfx",
+  "getGfxMode": "gfx",
+  "getGfxZBuf": "gfx",
   "getHudFont": "hud",
   "getInteractorPathFlags": "ai",
   "getInteractorTaskId": "ai/script",
@@ -37914,11 +38037,15 @@
   "getRectCount": "collision",
   "getRectListEntry": "collision",
   "getRefDistance": "ai",
+  "getRomDmaMaxChunk": "disk",
   "getRumbleChannel": "disk",
   "getRumbleInitResult": "os",
+  "getRumblePakMask": "os",
   "getSavedMoveVec": "ai",
   "getSavedShooterY": "ai",
   "getSavedVec3": "camera",
+  "getSchedCmdQueue": "os",
+  "getScheduler": "os",
   "getScriptMenuFlags": "ai/script",
   "getScriptSpotValue": "ai/script",
   "getScriptValueFloat": "camera",
@@ -37927,6 +38054,7 @@
   "getShooterPitch": "ai",
   "getShooterVelocity": "ai",
   "getSideSector": "gfx",
+  "getSightAnchor": "ai",
   "getSlideMargin": "collision",
   "getSlotAnimPercent": "ai",
   "getSlotFont": "hud",
@@ -38235,6 +38363,7 @@
   "radarUpdateBlip": "gfx",
   "rampVolume": "audio",
   "randomNext": "math",
+  "randomSetSeed": "math",
   "randomU16": "math",
   "randomUpTo": "math",
   "readAiLength": "os",
@@ -38281,6 +38410,7 @@
   "resetAnimTrack": "ai/anim",
   "resetBoxEntries": "gfx",
   "resetCameraView": "camera",
+  "resetDepthEntries": "camera",
   "resetDepthSort": "camera",
   "resetIdleActors": "ai",
   "resetMenuButtonMapIndex": "menu",
@@ -38622,6 +38752,8 @@
   "setGadgetActive": "ai",
   "setGfxBufferPtrs": "gfx",
   "setGfxClearColor": "gfx",
+  "setGfxDoneCallback": "gfx",
+  "setGfxFrameCount": "gfx",
   "setHudFlag": "hud",
   "setInfoPosB": "ai",
   "setInteractorField": "ai",
@@ -38712,6 +38844,7 @@
   "setTableFloat2": "ai",
   "setTableFloat3": "ai",
   "setTaskEntry": "ai",
+  "setTextAlpha": "gfx",
   "setTextBoxRect": "gfx",
   "setTextColor": "gfx",
   "setTextColorRgba": "gfx",
@@ -38898,6 +39031,7 @@
   "vec3Length": "math",
   "vec3LengthSq": "math",
   "verifySaveSlotCrc": "save",
+  "viGetCurrentContext": "os",
   "viMgrMain": "gfx",
   "voiceVolumeRampStep": "audio",
   "waitForNextFrame": "gfx",

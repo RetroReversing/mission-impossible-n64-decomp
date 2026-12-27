@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gfxModeId;
+extern M2C_UNK scheduler;
 
-M2C_UNK *func_8006C04C(void) {
-    return &gfxModeId;
+/* Returns the global scheduler state shared by the audio, graphics and pad threads. */ M2C_UNK *getScheduler(void) {
+    return &scheduler;
 }

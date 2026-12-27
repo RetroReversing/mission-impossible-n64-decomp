@@ -115,7 +115,7 @@ void saveFrameCount(void);
 void restoreFrameCount(void);
 void gfxClearColorBuffer(Cmd **);
 void gfxClearZBuffer(Cmd **);
-s32 func_8006C840(void);
+s32 getGfxMaxDlWords(void);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 void drawText(Cmd **, s16, s16, char *, s32);
@@ -188,7 +188,7 @@ static inline void drawFps(Cmd **gfx, s32 frames) {
     setTextAlpha(0xFF);
     a = heapLargestFree();
     b = heapFreeBytes();
-    func_800768C0(buf, D_80092010, a, b, fps, func_8006C840());
+    func_800768C0(buf, D_80092010, a, b, fps, getGfxMaxDlWords());
     drawText(gfx, 0x20, 0x10, buf, 0);
 }
 

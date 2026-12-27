@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 gfxMaxDlWords;
 
-s32 func_8006C840(void) {
+/* Returns the maximum number of words allowed in the graphics display list. */ s32 getGfxMaxDlWords(void) {
     return gfxMaxDlWords;
 }

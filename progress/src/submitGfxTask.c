@@ -22,7 +22,7 @@ typedef struct {
     Gfx_ *gfx[2];
 } GfxState_;
 typedef struct { s16 type; u8 pad[0x1E]; } ScMsg_;
-void *func_8006BE4C(void);
+void *getSchedCmdQueue(void);
 s32 osSendMesg(void *, void *, s32);
 void osWritebackDCache(void *, s32);
 extern u8 D_80083E60[];
@@ -77,7 +77,7 @@ void submitGfxTask(Gfx_ *dl) {
     osWritebackDCache(gfxState.gfx[gfxTaskIdx], dlWords);
     if (gfxFrameDone == 0) {
         gfxTaskAck0[gfxTaskIdx] = 1;
-        osSendMesg(func_8006BE4C(), task, 1);
+        osSendMesg(getSchedCmdQueue(), task, 1);
     }
     gfxTaskIdx ^= 1;
 }

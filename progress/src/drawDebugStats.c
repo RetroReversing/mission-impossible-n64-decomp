@@ -1,4 +1,4 @@
-s32 func_8006C840(void);
+s32 getGfxMaxDlWords(void);
 void setTextColor(s32, s32, s32);
 void setTextAlpha(s32);
 s32 heapLargestFree(void);
@@ -21,7 +21,7 @@ extern s32 debugFont;
     largestFree = heapLargestFree();
     statS = heapFreeBytes();
     fps = frameRate & 0xFFFF;
-    frameCount = func_8006C840();
+    frameCount = getGfxMaxDlWords();
     sprintf(text, "A=%d S=%d - %02d f/s - %04d", largestFree, statS, fps, frameCount);
     drawText(x, 0x20, 0x10, text, 0);
 }

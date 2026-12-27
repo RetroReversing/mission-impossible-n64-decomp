@@ -16,8 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK scheduler;
-
-M2C_UNK *gfxSchedulerClient(void) {
-    return &scheduler;
+/* Clears the byte at +0xB0 of the object and returns value unchanged. */ s32 clearObjFlagB0(void *obj, s32 value) {
+    M2C_FIELD(obj, s8 *, 0xB0) = 0;
+    return value;
 }

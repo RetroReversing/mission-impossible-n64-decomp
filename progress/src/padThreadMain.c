@@ -1,4 +1,4 @@
-void *gfxSchedulerClient(void);
+void *getScheduler(void);
 void osContGetReadData(void *);
 s32 osContStartReadData(s32);
 void osCreateMesgQueue(void *, s32, s32);
@@ -20,7 +20,7 @@ void padThreadMain(void) {
 
     frameMsgs[1] = 0;
     osCreateMesgQueue(frameQueue, (s32) &frameMsgs[0], 1);
-    osScAddClient(gfxSchedulerClient(), &padSchedClient, (s32) frameQueue);
+    osScAddClient(getScheduler(), &padSchedClient, (s32) frameQueue);
     for (;;) {
         osRecvMesg(frameQueue, &frameMsgs[1], 1);
         if (padSyncEnabled != 0) {

@@ -1,4 +1,4 @@
-void *gfxSchedulerClient(void);
+void *getScheduler(void);
 s32 osRecvMesg(void *, void *, s32);
 void osScAddClient(void *, void *, s32);
 extern void (*gfxDoneCallback)();
@@ -13,7 +13,7 @@ extern s32 gfxMsgQueue;
  * messages forever (frame count, task acknowledgements and the done callback). */
 void gfxThreadMain(void) {
     s16 *msg = NULL;
-    osScAddClient(gfxSchedulerClient(), &gfxScClient, (s32) &gfxMsgQueue);
+    osScAddClient(getScheduler(), &gfxScClient, (s32) &gfxMsgQueue);
     for (;;) {
         osRecvMesg(&gfxMsgQueue, &msg, 1);
         switch (*msg) {

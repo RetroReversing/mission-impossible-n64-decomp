@@ -24,7 +24,7 @@ extern f32 D_80096038;
 extern char modelMtxBuf[];
 extern s32 *modelMtxCursor;
 void snapshotPrevRects();
-void func_80063038();
+void resetDepthEntries();
 
 /* Draws one frame of the 3D scene: updates the camera and room visibility from the view origin,
  * then queues the level tree, entry boxes, particles and objects into the display list. */
@@ -53,7 +53,7 @@ void drawWorldScene(Gfx **dl) {
     snapshotPrevRects();
     refreshActorVisibility();
     resetDepthSort();
-    func_80063038();
+    resetDepthEntries();
     if (sceneSplitTree != 0) {
         walkSplitTree(dl, sceneSplitTree, (s16) (s32) viewX, (s16) (s32) viewY, (s32) (s16) (s32) viewZ);
     }

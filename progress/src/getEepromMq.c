@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK padMsgQueue;
 
-M2C_UNK *getEepromMq(void) {
+/* Returns the message queue object (padMsgQueue) used for EEPROM save access. */ M2C_UNK *getEepromMq(void) {
     return &padMsgQueue;
 }

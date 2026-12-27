@@ -28,7 +28,7 @@ void loadRadarBlipArchive(void); /* matched callee */
 void setRomDmaMaxChunk(s32); /* matched callee */
 s32 initRomDma(s32); /* matched callee */
 void setGfxBufferPtrs(s32, s32); /* matched callee */
-void func_8006C860(s32); /* matched callee */
+void setGfxDoneCallback(s32); /* matched callee */
 void osViSetSpecialFeatures(u32); /* matched callee */
 M2C_UNK audioSystemInit();                            /* extern */
 M2C_UNK runPromptScreen();                            /* extern */
@@ -55,7 +55,7 @@ extern M2C_UNK haltGame;
     initControllers(1);
     initControllerPaks();
     audioSystemInit();
-    func_8006C860((s32) &haltGame);
+    setGfxDoneCallback((s32) &haltGame);
     loadSceneArchive();
     loadRadarBlips();
     loadBankArchive();

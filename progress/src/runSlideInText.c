@@ -6,8 +6,8 @@ void freeRadarBlip(s16);
 void setBlipPos(s16, s16, s16);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
-u8 func_8006EFEC(void);
-u8 func_8006EFF8(void);
+u8 getConnectedPadMask(void);
+u8 getRumblePakMask(void);
 void timerStart(s32, s32);
 void runBlipScreen(s32, s32, s32);
 void runSaveMenu(s32, s32, s32);
@@ -28,7 +28,7 @@ extern s16 D_800A9878;
 extern s16 D_800A987C;
 
 /* Slides intro text in from the right edge of the 320-pixel screen. With the
-   flag from func_8006EFEC set, it runs the slide-in until a button press, then
+   flag from getConnectedPadMask set, it runs the slide-in until a button press, then
    sets menuButtonLatch. Otherwise it loops forever, drawing two lines that
    slide in. */
 void runSlideInText(void) {
@@ -44,10 +44,10 @@ void runSlideInText(void) {
     s32 offsetX;
     s32 offsetX2;
 
-    if (func_8006EFEC() & 1) {
+    if (getConnectedPadMask() & 1) {
         s32 t_a1;
         runBlipScreen(0, 0x1E, 0x46);
-        if (func_8006EFF8() & 1) {
+        if (getRumblePakMask() & 1) {
             timerStart(0, 0xA);
             radarLoadBlip(0xED);
             setBlipPos(0xED, 0, 0);
@@ -81,7 +81,7 @@ loop_5:
             return;
         }
         initControllerPaks();
-        if (!(func_8006EFF8() & 1)) {
+        if (!(getRumblePakMask() & 1)) {
             return;
         }
         timerStart(0, 0xA);
