@@ -3035,15 +3035,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1b11612985deb7e1859cdfff19bad61ba30c7a926ae8f023020d61f63febb662"
  },
  {
-  "function": "scriptTurnActorToPoint",
-  "text": "Best 352 (95.3%, revision 99dbb1eee64e3c160a08). Key facts: func_80062734 arg is *(char **)(arg0+0xAC) (a loaded pointer, not an address); sp10/sp18 must be volatile f32 to force the stack stores; a dummy 'volatile s32 pad_v' gives the 0x38 frame. The 62718 argument is an uninitialised local (unset_v0) that the target gets from a leftover v0. Remaining diff: ours saves an extra $s2 (temp_s0_2 gets its own register); target reuses $s0 for the 62718 result and saves ra at 0x28, s1 at 0x24, s0 at 0x20. Merging temp_s0 and temp_s0_2 into one variable scored 1047 (worse), so the merge needs the arg1 copy into $s1 kept.\nmerge temp_s0 and temp_s0_2 into one variable (full rewrite)\nscore 1047, worse than 352; the arg1 copy moved from $s1 to $s0",
-  "by": "claude-haiku-79",
-  "created_at": 1797198651.359852,
-  "score_before": 837,
-  "score_after": 352,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce7bc94245bf9db101800912854180ec78d6f8de0366fa616f7a17f23a731707"
- },
- {
   "function": "scrollTextBox",
   "text": "Best 1375 (82%). Fixed so far: func_8006CA10 args passed raw (no (s16) cast) with prototype left unspecified; sp10 as s8 (call &sp10,&sp11 at 0x10/0x11); bltz-style test `(s16) temp_v0_2 < 0` instead of `& 0x8000`. Remaining diff is register allocation and schedule: target saves s1 at 0x1c and loads lhu s1 from 0x4a, s2 from 0x4e; candidate's extra `slti v0,a0,9` and `lhu v0` reorder in the sp11>=9 block; and a 'move $v1,$zero' extra. try_local_repairs families (stack_reread, sign/unsigned cast, prototype u16 x4, sp decl order) all equal or worse. Next step: restructure the second `if (sp11 >= 9)` block so the lhu/decrement is emitted after the slti, and try declaring arg4/arg5 as s16 params to shift the regalloc.",
   "by": "claude-haiku-78",
@@ -7444,5 +7435,14 @@
   "created_at": 1798339439.147927,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "scriptTurnActorToPoint",
+  "text": "Best 352 (95.3%, revision 99dbb1eee64e3c160a08). Key facts: func_80062734 arg is *(char **)(arg0+0xAC) (a loaded pointer, not an address); sp10/sp18 must be volatile f32 to force the stack stores; a dummy 'volatile s32 pad_v' gives the 0x38 frame. The 62718 argument is an uninitialised local (unset_v0) that the target gets from a leftover v0. Remaining diff: ours saves an extra $s2 (temp_s0_2 gets its own register); target reuses $s0 for the 62718 result and saves ra at 0x28, s1 at 0x24, s0 at 0x20. Merging temp_s0 and temp_s0_2 into one variable scored 1047 (worse), so the merge needs the arg1 copy into $s1 kept.\nmerge temp_s0 and temp_s0_2 into one variable (full rewrite)\nscore 1047, worse than 352; the arg1 copy moved from $s1 to $s0",
+  "by": "claude-haiku-79",
+  "created_at": 1797198651.359852,
+  "score_before": 837,
+  "score_after": 352,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce7bc94245bf9db101800912854180ec78d6f8de0366fa616f7a17f23a731707"
  }
 ]
