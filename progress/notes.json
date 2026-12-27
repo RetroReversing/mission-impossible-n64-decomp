@@ -4142,7 +4142,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e465847bce03e604043f573344a44c8630e1992791455cffb1b210046a681744"
  },
  {
-  "function": "func_8006CAA8",
+  "function": "addTextBoxGfx",
   "text": "Still far from a match (best saved 9865 from the m2c draft; my hand versions 10005 and 10380). Why it can't get closer yet: the target first loads *arg0 into $t8 and bumps it 7 times up front, then loads all the constants, then stores; my versions interleave the bumps with the stores, and the scheduling and register assignment differ everywhere (about 170 differing rows). Clamp expressions are correct per the asm (x & (~(s16)x >> 31)). Next step: start from the m2c draft, not the hand versions, and rewrite only the store block so that all seven dl pointers are computed before any store (p0 = dl; dl++ ...), then check the t9 branch (the `a1 < 0` path is written as var = (-(a1*8)) << 16).",
   "by": "claude-haiku-78",
   "created_at": 1797209965.005404,
@@ -4185,6 +4185,15 @@
   "score_before": 7060,
   "score_after": 7060,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b3f80adb7ebf9e403220a59767b3bcb91621aacd83bc3e30c44f041086f595d4"
+ },
+ {
+  "function": "scriptSpawnShot",
+  "text": "Stopping here: best 3715 (72%). Why it can't get closer with the current edits: the shift temp still lands in $s0 (the sh-expression change and the case-table rewrites all compile to the same instructions), and the switch compiles to xori/sltu chains where the target uses beq chains with shared `j` tails. Both are codegen-shape issues, not missing semantics. Next step: test the switch with the default case written first (if (t != 0x4E) { ...nested... } else var=0x39) and recheck the shift by moving the func_8005A820 call after the func_80062718 call, which the asm does not order that way, so only if the diff confirms it.",
+  "by": "claude-haiku-78",
+  "created_at": 1797210410.0594828,
+  "score_before": 5465,
+  "score_after": 3715,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f3634b0d3e11adaa62f4d2bea569b2dd179b98b85fee77eeaf428873d023b4ff"
  },
  {
   "function": "drawChoiceMenu",
@@ -4459,7 +4468,7 @@
   "score_after": 3286
  },
  {
-  "function": "func_80030490",
+  "function": "spawnParticle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without compiling. Starting point: m2c draft (revision 7cd0b9cbdbaa1f2403f4). The draft uses M2C_UNALIGNED32 and MULT_HI, which need definitions in the source before it compiles. The record struct is inferred (size 0xB8 per slot, fields at 0x00..0xB7).",
   "by": "claude-haiku-78",
   "created_at": 1797213658.368883,
@@ -5957,7 +5966,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a047484d76b30ebcac0d15da6565cf792e4a2f31c3c3a763a56cd287cabc595f"
  },
  {
-  "function": "func_80030490",
+  "function": "spawnParticle",
   "text": "Best is 3035 (revision d4f39365d15b55704e54). It copies the 6-byte header from arg2 as one packed struct {s32 v; s16 w;} __attribute__((packed)), which gives the lwl/lwr + swl/swr pattern for the first 4 bytes. Splitting the copy (4-byte packed + separate s16 read) scored 4865, and a plain member copy scored worse. Still differing: the packed copy's trailing s16 is compiled as lb/sb pairs instead of lh/sh; arg3 bytes read via move $t1,$a3 (ours uses another register); the arg8 range test and the prologue scheduling (lwc1/lhu arg loads before addiu sp). local repairs (call_result_join_copy_deref, identical_arm_guard_chain, range_test_equality_pair) gave no gain. Next step: find a way to make the s16 member copy use lh/sh (e.g. a separate struct for the tail, or a copy of the tail through a s16 local) without breaking the swl/swr head.",
   "by": "claude-haiku-79",
   "created_at": 1797268581.893625,
@@ -7419,14 +7428,5 @@
   "created_at": 1798336861.916666,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "scriptSpawnShot",
-  "text": "Stopping here: best 3715 (72%). Why it can't get closer with the current edits: the shift temp still lands in $s0 (the sh-expression change and the case-table rewrites all compile to the same instructions), and the switch compiles to xori/sltu chains where the target uses beq chains with shared `j` tails. Both are codegen-shape issues, not missing semantics. Next step: test the switch with the default case written first (if (t != 0x4E) { ...nested... } else var=0x39) and recheck the shift by moving the func_8005A820 call after the func_80062718 call, which the asm does not order that way, so only if the diff confirms it.",
-  "by": "claude-haiku-78",
-  "created_at": 1797210410.0594828,
-  "score_before": 5465,
-  "score_after": 3715,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f3634b0d3e11adaa62f4d2bea569b2dd179b98b85fee77eeaf428873d023b4ff"
  }
 ]

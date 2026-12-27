@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798336944.452784,
- "revision": 2064,
+ "saved_at": 1798337037.760888,
+ "revision": 2070,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "366684:2147847260": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "scriptSpawnShot",
-   "vram": 2147847260
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "func_80000450": {
@@ -2832,20 +2818,17 @@
   "func_800303AC": {
    "vram": 2147681196,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800303AC.c"
+   "readable": false
   },
   "func_80030454": {
    "vram": 2147681364,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80030454.c"
+   "readable": false
   },
-  "func_80030490": {
+  "spawnParticle": {
    "vram": 2147681424,
    "matched_by": "manual-689fa6d4168a43e9",
-   "readable": false,
-   "build": "src/main/func_80030490.c"
+   "readable": true
   },
   "buildCameraMatrices": {
    "vram": 2147681956,
@@ -3155,8 +3138,7 @@
   "func_8003A4D8": {
    "vram": 2147722456,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8003A4D8.c"
+   "readable": false
   },
   "func_8003A560": {
    "vram": 2147722592,
@@ -3923,8 +3905,7 @@
   "writeSaveSlot": {
    "vram": 2147770164,
    "matched_by": "manual-f81325a9520a48cf",
-   "readable": false,
-   "build": "src/main/writeSaveSlot.c"
+   "readable": true
   },
   "func_80046140": {
    "vram": 2147770688,
@@ -7787,11 +7768,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_8006CAA8": {
+  "addTextBoxGfx": {
    "vram": 2147928744,
    "matched_by": "manual-e52d28c840174be2",
-   "readable": false,
-   "build": "src/main/func_8006CAA8.c"
+   "readable": true
   },
   "wrappedTextHeight": {
    "vram": 2147929272,
@@ -8968,8 +8948,7 @@
   "__scTaskReady": {
    "vram": 2147974892,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__scTaskReady.c"
+   "readable": false
   },
   "__scTaskComplete": {
    "vram": 2147974976,
@@ -8997,8 +8976,7 @@
   "__scSchedule": {
    "vram": 2147975688,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__scSchedule.c"
+   "readable": true
   },
   "osEepromRead": {
    "vram": 2147976224,
@@ -9314,8 +9292,7 @@
   "osSpTaskLoad": {
    "vram": 2147998944,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osSpTaskLoad.c"
+   "readable": true
   },
   "osSpTaskStartGo": {
    "vram": 2147999468,
@@ -9341,17 +9318,15 @@
    "readable": false,
    "build": "src/main/__osViInit.c"
   },
-  "func_8007E0A0": {
+  "readViCurrCounter": {
    "vram": 2147999904,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007E0A0.c"
+   "readable": false
   },
-  "func_8007E0E0": {
+  "readViNextCounter": {
    "vram": 2147999968,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007E0E0.c"
+   "readable": false
   },
   "osCreateViManager": {
    "vram": 2148000032,
@@ -12359,7 +12334,7 @@
    "status": "open"
   },
   {
-   "name": "func_80030490",
+   "name": "spawnParticle",
    "vram": 2147681424,
    "size": 532,
    "status": "open"
@@ -17525,7 +17500,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006CAA8",
+   "name": "addTextBoxGfx",
    "vram": 2147928744,
    "size": 528,
    "status": "open"
@@ -19355,13 +19330,13 @@
    "status": "open"
   },
   {
-   "name": "func_8007E0A0",
+   "name": "readViCurrCounter",
    "vram": 2147999904,
    "size": 56,
    "status": "open"
   },
   {
-   "name": "func_8007E0E0",
+   "name": "readViNextCounter",
    "vram": 2147999968,
    "size": 56,
    "status": "open"
@@ -20557,6 +20532,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnParticle",
+   "address": 2147681424,
+   "size": 532,
+   "kind": "func"
+  },
+  {
    "name": "buildCameraMatrices",
    "address": 2147681956,
    "size": 724,
@@ -21382,6 +21363,12 @@
    "name": "textWidth",
    "address": 2147928628,
    "size": 116,
+   "kind": "func"
+  },
+  {
+   "name": "addTextBoxGfx",
+   "address": 2147928744,
+   "size": 528,
    "kind": "func"
   },
   {
@@ -22543,6 +22530,18 @@
    "kind": "func"
   },
   {
+   "name": "readViCurrCounter",
+   "address": 2147999904,
+   "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "readViNextCounter",
+   "address": 2147999968,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "osCreateViManager",
    "address": 2148000032,
    "size": 408,
@@ -23218,6 +23217,30 @@
    "name": "gfxMaxDlWords",
    "address": 2148067064,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "textColorR",
+   "address": 2148067076,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "textColorG",
+   "address": 2148067077,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "textColorB",
+   "address": 2148067078,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "textColorA",
+   "address": 2148067079,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -29249,11 +29272,13 @@
  "source_folders": {
   "__osDevMgrMain": "disk",
   "__osLeoInterrupt": "disk",
+  "__scSchedule": "gfx",
   "_loadOutputBuffer": "audio",
   "_pullSubFrame": "audio",
   "addCamAngleLimit": "camera",
   "addCollisionSlots": "collision",
   "addDepthSortEntry": "camera",
+  "addTextBoxGfx": "gfx",
   "addWallPair": "collision",
   "advanceAnimTracks": "audio",
   "alAdpcmPull": "audio",
@@ -29335,6 +29360,7 @@
   "nudgePathTarget": "ai",
   "nudgeRoutePoints": "ai",
   "objHitsArea": "collision",
+  "osSpTaskLoad": "gfx",
   "pathCellCost": "ai",
   "placeTwoShotCamera": "camera",
   "planEntityPath": "ai",
@@ -29375,6 +29401,7 @@
   "showImageScreen": "menu",
   "smoothPathRoute": "ai",
   "snapCameraToRail": "camera",
+  "spawnParticle": "gfx",
   "sqrt": "ai",
   "startActorPairCam": "camera",
   "startCameraPath": "camera",
@@ -29411,7 +29438,8 @@
   "updateStageTimer": "menu",
   "walkSplitTree": "collision",
   "wrappedTextHeight": "gfx",
-  "writeAndVerifySave": "save"
+  "writeAndVerifySave": "save",
+  "writeSaveSlot": "save"
  },
  "set_aside": [
   {

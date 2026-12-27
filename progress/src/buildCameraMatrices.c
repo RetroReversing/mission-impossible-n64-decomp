@@ -20,12 +20,12 @@ f32 sinRad(f32);
 void guLookAtF(FMtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void guMtxCatF(FMtx *, FMtx *, FMtx *);
 void guMtxIdentF(FMtx *);
-extern s32 D_80093AE0;
+extern s32 particleCount;
 extern u8 D_80093AE6;
 extern s32 D_80093BE0;
 extern s32 D_80093BE4;
 extern s32 D_80093BE8;
-extern Rec *D_80093BEC;
+extern Rec *particlePool;
 extern s32 D_80093BF0;
 extern FMtx lookAtMtx;
 extern FMtx tiltMtx;
@@ -71,9 +71,9 @@ void buildCameraMatrices(Packet **arg0) {
     tiltMtx.m[0][1] = 0.0f;
     tiltMtx.m[2][1] = -s;
     guMtxCatF(&tiltMtx, &lookAtMtx, &camViewMtx);
-    p = D_80093BEC;
+    p = particlePool;
     D_800B994C = -1;
-    for (i = 0; i < D_80093AE0; p++, i++) {
+    for (i = 0; i < particleCount; p++, i++) {
         if (p->mB6 == 1) {
             if (p->mB4 > 0) {
                 u32 now = getFrameCount();

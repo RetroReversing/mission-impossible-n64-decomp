@@ -13,7 +13,7 @@ extern Decals D_80095BC0;
 extern Flashes boxEntries;
 void func_80029B64(void *, f32, f32, s16, s16, s32);
 void spawnObjEffect(Obj *, s32, s16, s16, s16);
-void *func_80030490(s16, s16, S3 *, Trio *, s16, f32, s16, s16, s8);
+void *spawnParticle(s16, s16, S3 *, Trio *, s16, f32, s16, s16, s8);
 s16 func_80039CC0(Src *, s16, s16, s16, s16, s16);
 void func_8003A4D8(S3 *, s16);
 Obj *getPlayer(void);
@@ -129,13 +129,13 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
             pos.x = r->dir.x * 200.0f + r->a.x + 30.0f;
             z = pos.z;
             for (i = 0; i < 2; i++) {
-                func_80030490(0x22, 0x22, &pos, &col, 100, 1.1f, TICKS(i), TICKS(50), 4);
+                spawnParticle(0x22, 0x22, &pos, &col, 100, 1.1f, TICKS(i), TICKS(50), 4);
                 pos.z += 25;
             }
             pos.x = r->dir.x * 200.0f + r->a.x - 30.0f;
             pos.z = z;
             for (i = 0; i < 2; i++) {
-                func_80030490(0x22, 0x22, &pos, &col, 100, 1.1f, TICKS(i), TICKS(50), 4);
+                spawnParticle(0x22, 0x22, &pos, &col, 100, 1.1f, TICKS(i), TICKS(50), 4);
                 pos.z += 25;
             }
         } else if (id != 0x20 && id != 0x15) {

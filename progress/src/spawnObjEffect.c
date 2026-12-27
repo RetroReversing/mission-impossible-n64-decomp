@@ -12,7 +12,7 @@ void func_8002CDF8(Obj *, s16, s16);
 void func_8002CF7C(Obj *, s16, s16);
 void func_8002D100(Pt3s *, s16, s32);
 void func_800301C0(Obj *, s16);
-void func_80030490(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
+void spawnParticle(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
 s32 areaHeightAt(s16, s16);
 void func_80054214(void);
 void func_80054BFC(void);
@@ -73,33 +73,33 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         arg2 = 100;
         rnd = guRandom() % 15;
         if (rnd < 5) {
-            func_80030490(0xBD, 0xBD, &pos, NULL, 0xFF, 200.0f, 15, TV(15, 12), 15);
+            spawnParticle(0xBD, 0xBD, &pos, NULL, 0xFF, 200.0f, 15, TV(15, 12), 15);
         } else if (rnd > 10) {
-            func_80030490(0xC0, 0xC0, &pos, NULL, 0xFF, 200.0f, 15, TV(15, 12), 15);
+            spawnParticle(0xC0, 0xC0, &pos, NULL, 0xFF, 200.0f, 15, TV(15, 12), 15);
         } else {
-            func_80030490(0x6A, 0x6A, &pos, NULL, 0xFF, 200.0f, 10, TV(15, 12), 15);
+            spawnParticle(0x6A, 0x6A, &pos, NULL, 0xFF, 200.0f, 10, TV(15, 12), 15);
         }
         p2.x = pos.x + guRandom() % 20;
         p2.y = pos.y + guRandom() % 20;
         p2.z = pos.z + guRandom() % 20;
         rnd = guRandom() % 15;
         if (rnd < 5) {
-            func_80030490(0xBE, 0xBE, &p2, NULL, 0xFF, arg2, TV(22, 21), TV(60, 50), 15);
+            spawnParticle(0xBE, 0xBE, &p2, NULL, 0xFF, arg2, TV(22, 21), TV(60, 50), 15);
         } else if (rnd > 10) {
-            func_80030490(0xC1, 0xC1, &p2, NULL, 0xFF, arg2, TV(22, 21), TV(60, 50), 15);
+            spawnParticle(0xC1, 0xC1, &p2, NULL, 0xFF, arg2, TV(22, 21), TV(60, 50), 15);
         } else {
-            func_80030490(0x6B, 0x6B, &p2, NULL, 0xFF, arg2, TV(22, 21), TV(60, 50), 15);
+            spawnParticle(0x6B, 0x6B, &p2, NULL, 0xFF, arg2, TV(22, 21), TV(60, 50), 15);
         }
         p2.x = pos.x + guRandom() % 20;
         p2.y = pos.y + guRandom() % 20;
         p2.z = pos.z + guRandom() % 20;
         rnd = guRandom() % 15;
         if (rnd < 5) {
-            func_80030490(0xBF, 0xBF, &p2, NULL, 0xFF, arg2, TV(29, 27), TV(120, 100), 15);
+            spawnParticle(0xBF, 0xBF, &p2, NULL, 0xFF, arg2, TV(29, 27), TV(120, 100), 15);
         } else if (rnd > 10) {
-            func_80030490(0xC2, 0xC2, &p2, NULL, 0xFF, arg2, TV(29, 27), TV(120, 100), 15);
+            spawnParticle(0xC2, 0xC2, &p2, NULL, 0xFF, arg2, TV(29, 27), TV(120, 100), 15);
         } else {
-            func_80030490(0x6C, 0x6C, &p2, NULL, 0xFF, arg2, TV(29, 27), TV(120, 100), 15);
+            spawnParticle(0x6C, 0x6C, &p2, NULL, 0xFF, arg2, TV(29, 27), TV(120, 100), 15);
         }
         return;
     }
@@ -117,11 +117,11 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     if (arg0->type == 2) {
         func_8002D100(&pos, arg2, 0);
         col.r = col.g = col.b = 200;
-        func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-        func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
         col.r = col.g = col.b = 100;
         for (i = 0; i < 6; i++) {
-            func_80030490(0x23, 0x23, &pos, &col, 200, arg2 / 2, TV(i * 30, i * 25), TV(600, 500), 5);
+            spawnParticle(0x23, 0x23, &pos, &col, 200, arg2 / 2, TV(i * 30, i * 25), TV(600, 500), 5);
         }
         func_800301C0(arg0, arg3);
         return;
@@ -134,8 +134,8 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         if (arg4 == 1) {
             func_8002D100(&pos, arg2, 0);
             col.r = col.g = col.b = 200;
-            func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
         } else if (arg4 == 12) {
             func_8002D100(&pos, arg2, 2);
             n = func_80082E90() % 10 + 3;
@@ -162,8 +162,8 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             pos.y = areaHeightAt(pos.x, pos.z);
             func_8002D100(&pos, arg2, 0);
             col.r = col.g = col.b = 200;
-            func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
             pos.y = areaHeightAt(pos.x, pos.z);
         } else if (arg4 == 4) {
             getViewOrigin(&v.x, &v.y, &v.z);
@@ -178,8 +178,8 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             pos.y = areaHeightAt(pos.x, pos.z);
             func_8002D100(&pos, arg2, 0);
             col.r = col.g = col.b = 200;
-            func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
             pos.y = areaHeightAt(pos.x, pos.z);
         } else if (arg4 == 5) {
             getViewOrigin(&v.x, &v.y, &v.z);
@@ -195,15 +195,15 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             pos.z = pos.z + v.z * d;
             func_8002D100(&pos, arg2, 0);
             col.r = col.g = col.b = 200;
-            func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
         } else if (arg4 == 3) {
             func_8002D100(&pos, arg2, 1);
             col.r = 200;
             col.g = 255;
             col.b = 0;
-            func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
             pos.y = arg0->box->a.y;
         } else if (arg4 == 6) {
             getViewOrigin(&v.x, &v.y, &v.z);
@@ -225,14 +225,14 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
                 col.r = col.g = col.b = 100;
             }
             for (i = 0; i < 4; i++) {
-                func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(i * 30, i * 25), TV(600, 500), 5);
+                spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(i * 30, i * 25), TV(600, 500), 5);
             }
         }
     } else if (arg4 == 10) {
         func_8002D100(&pos, arg2, 0);
         col.r = col.g = col.b = 200;
-        func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-        func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
     } else {
         if (arg4 == 1) {
             func_8002D100(&pos, arg2, 0);
@@ -242,11 +242,11 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             func_8002D100(&pos, arg2, 3);
         }
         col.r = col.g = col.b = 200;
-        func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-        func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
         col.r = col.g = col.b = 100;
         for (i = 0; i < 4; i++) {
-            func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(i * 30, i * 25), TV(600, 500), 5);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(i * 30, i * 25), TV(600, 500), 5);
         }
     }
     if (arg2 > 500) {

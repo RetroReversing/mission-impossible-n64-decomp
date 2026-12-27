@@ -1334,7 +1334,7 @@
 <g><title>func_80030454: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80030490: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnParticle: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>buildCameraMatrices: {&#x27;matched&#x27;: 1}</title>
@@ -3917,7 +3917,7 @@
 <g><title>textWidth: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006CAA8: {&#x27;matched&#x27;: 1}</title>
+<g><title>addTextBoxGfx: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>wrappedTextHeight: {&#x27;matched&#x27;: 1}</title>
@@ -4832,10 +4832,10 @@
 <g><title>__osViInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007E0A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>readViCurrCounter: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007E0E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>readViNextCounter: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osCreateViManager: {&#x27;matched&#x27;: 1}</title>
