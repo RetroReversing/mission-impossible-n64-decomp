@@ -1,3 +1,4 @@
+/* Converts text in place to the game's font codes. Text between ~ markers has letters mapped to glyph codes, the markers become -1, and $ becomes a newline. */
 void encodeFontText(s8 *text) {
     s32 inQuote;
     s8 *cursor;

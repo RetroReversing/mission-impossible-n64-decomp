@@ -212,7 +212,7 @@
 <g><title>func_80004640: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004D64: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStartMove: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getBoneEuler: {&#x27;matched&#x27;: 1}</title>
@@ -1868,7 +1868,7 @@
 <g><title>drawBoxQuad: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044CC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>radarUpdateBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setEntryBounds: {&#x27;matched&#x27;: 1}</title>
@@ -2057,7 +2057,7 @@
 <g><title>getFacingSector: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800470A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>getSideSector: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateClipModes: {&#x27;matched&#x27;: 1}</title>
@@ -2414,7 +2414,7 @@
 <g><title>syncObjBoxToBody: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054480: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjBoxFromBody: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80054560: {&#x27;matched&#x27;: 1}</title>
@@ -3158,7 +3158,7 @@
 <g><title>func_8005E7DC: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E848: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005E91C: {&#x27;matched&#x27;: 1}</title>
@@ -3629,7 +3629,7 @@
 <g><title>setBlipPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80063928: {&#x27;matched&#x27;: 1}</title>
+<g><title>radarGetBlipPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006395C: {&#x27;matched&#x27;: 1}</title>

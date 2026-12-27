@@ -1,45 +1,45 @@
 s32 cacheAcquireBank(u16);
 extern void *bankSlotTable;
 
-void resolveDispBanks(void *arg0) {
-    s32 temp_a0;
-    s32 var_v0;
-    u16 temp_a0_2;
-    s32 temp_a0_3;
-    s32 var_v0_2;
-    u16 temp_a0_4;
-    s32 var_v0_3;
+/* Resolves the bank ids at obj+4, +0xC and +0x14 into bank pointers at obj+0, +8 and +0x10. A bank that can't be loaded becomes NULL; the last two are skipped when their id is 0xFFFF. */ void resolveDispBanks(void *obj) {
+    s32 slot0;
+    s32 bank0;
+    u16 id1;
+    s32 slot;
+    s32 bank1;
+    u16 id2;
+    s32 bank2;
 
-    temp_a0 = cacheAcquireBank(*(u16 *)((u8 *)arg0 + 4)) & 0xFFFF;
-    if (temp_a0 == 0xFFFF)
+    slot0 = cacheAcquireBank(*(u16 *)((u8 *)obj + 4)) & 0xFFFF;
+    if (slot0 == 0xFFFF)
     {
-      var_v0 = 0;
+      bank0 = 0;
     }
     else
     {
-        var_v0 = *(s32 *)((temp_a0 * 0x10) + *(s32 *)((u8 *)bankSlotTable + 8) + 8);
+        bank0 = *(s32 *)((slot0 * 0x10) + *(s32 *)((u8 *)bankSlotTable + 8) + 8);
     }
-    *(s32 *)arg0 = var_v0;
-    temp_a0_2 = *(u16 *)((u8 *)arg0 + 0xC);
-    if (temp_a0_2 != 0xFFFF)
+    *(s32 *)obj = bank0;
+    id1 = *(u16 *)((u8 *)obj + 0xC);
+    if (id1 != 0xFFFF)
     {
-        temp_a0_3 = cacheAcquireBank(temp_a0_2) & 0xFFFF;
-        var_v0_2 = 0;
-        if (temp_a0_3 != 0xFFFF)
+        slot = cacheAcquireBank(id1) & 0xFFFF;
+        bank1 = 0;
+        if (slot != 0xFFFF)
         {
-            var_v0_2 = *(s32 *)((temp_a0_3 * 0x10) + *(s32 *)((u8 *)bankSlotTable + 8) + 8);
+            bank1 = *(s32 *)((slot * 0x10) + *(s32 *)((u8 *)bankSlotTable + 8) + 8);
         }
-        *(s32 *)((u8 *)arg0 + 8) = var_v0_2;
+        *(s32 *)((u8 *)obj + 8) = bank1;
     }
-    temp_a0_4 = *(u16 *)((u8 *)arg0 + 0x14);
-    if (temp_a0_4 != 0xFFFF)
+    id2 = *(u16 *)((u8 *)obj + 0x14);
+    if (id2 != 0xFFFF)
     {
-        temp_a0_3 = cacheAcquireBank(temp_a0_4) & 0xFFFF;
-        var_v0_3 = 0;
-        if (temp_a0_3 != 0xFFFF)
+        slot = cacheAcquireBank(id2) & 0xFFFF;
+        bank2 = 0;
+        if (slot != 0xFFFF)
         {
-            var_v0_3 = *(s32 *)((temp_a0_3 * 0x10) + *(s32 *)((u8 *)bankSlotTable + 8) + 8);
+            bank2 = *(s32 *)((slot * 0x10) + *(s32 *)((u8 *)bankSlotTable + 8) + 8);
         }
-        *(s32 *)((u8 *)arg0 + 0x10) = var_v0_3;
+        *(s32 *)((u8 *)obj + 0x10) = bank2;
     }
 }

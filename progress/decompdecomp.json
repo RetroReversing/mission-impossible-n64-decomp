@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798343670.944531,
- "revision": 2270,
+ "saved_at": 1798343759.979915,
+ "revision": 2274,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "500480:2147981056": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "__osPfsGetStatus",
-   "vram": 2147981056
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "func_80000450": {
@@ -691,11 +677,10 @@
    "matched_by": "manual-e9e6e7d04ef54e87",
    "readable": false
   },
-  "func_80004D64": {
+  "actorStartMove": {
    "vram": 2147503460,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80004D64.c"
+   "readable": true
   },
   "getBoneEuler": {
    "vram": 2147503680,
@@ -1834,8 +1819,7 @@
   "func_8001D9F0": {
    "vram": 2147604976,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8001D9F0.c"
+   "readable": false
   },
   "func_8001DA30": {
    "vram": 2147605040,
@@ -3668,7 +3652,7 @@
    "readable": true,
    "build": "src/gfx/drawBoxQuad.c"
   },
-  "func_80044CC4": {
+  "radarUpdateBlip": {
    "vram": 2147765444,
    "matched_by": "",
    "readable": false
@@ -4021,11 +4005,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800470A4": {
+  "getSideSector": {
    "vram": 2147774628,
    "matched_by": "manual-51ac48c8e79247ea",
-   "readable": false,
-   "build": "src/main/func_800470A4.c"
+   "readable": true
   },
   "updateClipModes": {
    "vram": 2147774844,
@@ -4595,7 +4578,7 @@
   "resolveDispBanks": {
    "vram": 2147826908,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "advanceAnimTracks": {
    "vram": 2147827124,
@@ -4655,11 +4638,10 @@
    "matched_by": "manual-a0bfa2612039464b",
    "readable": true
   },
-  "func_80054480": {
+  "setObjBoxFromBody": {
    "vram": 2147828864,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80054480.c"
+   "readable": true
   },
   "func_80054560": {
    "vram": 2147829088,
@@ -6033,11 +6015,10 @@
    "readable": false,
    "build": "src/main/func_8005E7DC.c"
   },
-  "func_8005E848": {
+  "scriptSetInteractorPos": {
    "vram": 2147870792,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8005E848.c"
+   "readable": true
   },
   "func_8005E91C": {
    "vram": 2147871004,
@@ -6360,8 +6341,7 @@
   "func_80060098": {
    "vram": 2147877016,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80060098.c"
+   "readable": false
   },
   "func_80060148": {
    "vram": 2147877192,
@@ -6926,11 +6906,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80063928": {
+  "radarGetBlipPos": {
    "vram": 2147891496,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80063928.c"
+   "readable": false
   },
   "func_8006395C": {
    "vram": 2147891548,
@@ -8780,8 +8759,7 @@
   "alEnvmixerParam": {
    "vram": 2147992236,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alEnvmixerParam.c"
+   "readable": true
   },
   "_pullSubFrame": {
    "vram": 2147992448,
@@ -9674,7 +9652,7 @@
    "status": "open"
   },
   {
-   "name": "func_80004D64",
+   "name": "actorStartMove",
    "vram": 2147503460,
    "size": 216,
    "status": "open"
@@ -12986,7 +12964,7 @@
    "status": "open"
   },
   {
-   "name": "func_80044CC4",
+   "name": "radarUpdateBlip",
    "vram": 2147765444,
    "size": 212,
    "status": "open"
@@ -13364,7 +13342,7 @@
    "status": "open"
   },
   {
-   "name": "func_800470A4",
+   "name": "getSideSector",
    "vram": 2147774628,
    "size": 216,
    "status": "open"
@@ -14078,7 +14056,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054480",
+   "name": "setObjBoxFromBody",
    "vram": 2147828864,
    "size": 212,
    "status": "open"
@@ -15566,7 +15544,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005E848",
+   "name": "scriptSetInteractorPos",
    "vram": 2147870792,
    "size": 212,
    "status": "open"
@@ -16508,7 +16486,7 @@
    "status": "open"
   },
   {
-   "name": "func_80063928",
+   "name": "radarGetBlipPos",
    "vram": 2147891496,
    "size": 52,
    "status": "open"
@@ -19618,6 +19596,12 @@
    "kind": "func"
   },
   {
+   "name": "actorStartMove",
+   "address": 2147503460,
+   "size": 216,
+   "kind": "func"
+  },
+  {
    "name": "getBoneEuler",
    "address": 2147503680,
    "size": 396,
@@ -21070,6 +21054,12 @@
    "kind": "func"
   },
   {
+   "name": "radarUpdateBlip",
+   "address": 2147765444,
+   "size": 212,
+   "kind": "func"
+  },
+  {
    "name": "setEntryBounds",
    "address": 2147765656,
    "size": 848,
@@ -21193,6 +21183,12 @@
    "name": "getFacingSector",
    "address": 2147774404,
    "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "getSideSector",
+   "address": 2147774628,
+   "size": 216,
    "kind": "func"
   },
   {
@@ -21514,6 +21510,12 @@
    "kind": "func"
   },
   {
+   "name": "setObjBoxFromBody",
+   "address": 2147828864,
+   "size": 212,
+   "kind": "func"
+  },
+  {
    "name": "initAnimBanks",
    "address": 2147829376,
    "size": 384,
@@ -21826,6 +21828,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetInteractorPos",
+   "address": 2147870792,
+   "size": 212,
+   "kind": "func"
+  },
+  {
    "name": "scriptAttachActor",
    "address": 2147871472,
    "size": 412,
@@ -21955,6 +21963,12 @@
    "name": "setBlipPos",
    "address": 2147891452,
    "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "radarGetBlipPos",
+   "address": 2147891496,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -31569,6 +31583,7 @@
   "_pullSubFrame": "audio",
   "_saveBuffer": "audio",
   "acquireAnimBank": "audio",
+  "actorStartMove": "ai",
   "addCamAngleLimit": "camera",
   "addCollisionSlots": "collision",
   "addDepthSortEntry": "camera",
@@ -31580,6 +31595,7 @@
   "ageCacheEntries": "disk",
   "alAdpcmPull": "audio",
   "alAudioFrame": "audio",
+  "alEnvmixerParam": "audio",
   "alEnvmixerPull": "audio",
   "alFxParamHdl": "audio",
   "alFxPull": "audio",
@@ -31693,6 +31709,7 @@
   "eepromWriteBlocks": "save",
   "emitBoxVertices": "collision",
   "emitCameraMatrices": "camera",
+  "encodeFontText": "gfx",
   "engineTaskOp": "ai",
   "envStepRamp": "audio",
   "envelopeStep": "audio",
@@ -31717,6 +31734,7 @@
   "getPadStick": "menu",
   "getPathNeighbor": "ai",
   "getRefDistance": "ai",
+  "getSideSector": "gfx",
   "getSoundVolumeAndPan": "audio",
   "gfxClearColorBuffer": "gfx",
   "gfxClearZBuffer": "gfx",
@@ -31864,6 +31882,7 @@
   "scriptPlaceOnSurface": "ai",
   "scriptPlayObjAnim": "ai",
   "scriptSetActorWait": "ai",
+  "scriptSetInteractorPos": "ai",
   "scriptSnapActorHeight": "ai",
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
@@ -31890,6 +31909,7 @@
   "setMusicTrack": "audio",
   "setObjBoundsBox": "gfx",
   "setObjBoundsType": "collision",
+  "setObjBoxFromBody": "collision",
   "setObjMoveProgress": "ai",
   "setObjRotation": "ai",
   "setSightTarget": "collision",

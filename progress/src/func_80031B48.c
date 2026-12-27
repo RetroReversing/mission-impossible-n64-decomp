@@ -30,7 +30,7 @@ f32 getCamYaw(void);
 void makeRotYMtxF(FMtx *, f32);
 u16 func_800635E0(s16);
 void radarCenterBlip(s16);
-void func_80063928(s16, s16 *, s16 *);
+void radarGetBlipPos(s16, s16 *, s16 *);
 u16 func_8006395C(s16);
 void func_800638C8(s16, Tex **);
 void func_80063858(s16, s32, Tex **);
@@ -86,7 +86,7 @@ void func_80031B48(Packet **arg0, Rec *p) {
     gfx = *arg0;
     n = func_800635E0(p->id);
     radarCenterBlip(p->id);
-    func_80063928(p->id, &cx, &cy);
+    radarGetBlipPos(p->id, &cx, &cy);
     PKT(0xBC003806, D_80093BE8);
     PKT(0xBA001402, 0);
     PKT(0xBA001301, 0x80000);
@@ -153,7 +153,7 @@ void func_80031B48(Packet **arg0, Rec *p) {
     p->id++;
     func_800635E0(p->id);
     radarCenterBlip(p->id);
-    func_80063928(p->id, &cx, &cy);
+    radarGetBlipPos(p->id, &cx, &cy);
     func_80063858(p->id, 0, &tex);
     a.z = (cy - tex->oy) * p->max;
     b.z = a.z - tex->h * p->max;

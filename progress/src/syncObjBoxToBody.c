@@ -4,11 +4,11 @@ typedef struct { u8 pad0[0x18]; Vec3 pos; } Body;
 typedef struct {
     u8 pad0[0x18]; SVec points[5]; SVec boxMin; SVec boxMax; s16 floorY; Vec3 pendingMove; Vec3 remainder; u8 pad5C[2]; u8 flags5E; u8 pad5F[0xB69]; Body *body;
 } Obj;
-void func_80054480(Obj *);
+void setObjBoxFromBody(Obj *);
 
 /* Moves the object's box and its five points by how far the body has moved since the last
  * call, carrying the sub-unit remainder forward. The box floor is clamped to floorY unless it
- * is 0x7FFF. A pending move (with flags5E clear) is handled by func_80054480 instead. */
+ * is 0x7FFF. A pending move (with flags5E clear) is handled by setObjBoxFromBody instead. */
 void syncObjBoxToBody(Obj *obj, Vec3 *pos) {
     Vec3 move;
     SVec step;
@@ -16,7 +16,7 @@ void syncObjBoxToBody(Obj *obj, Vec3 *pos) {
     u16 i;
 
     if (obj->flags5E == 0 && (obj->pendingMove.x != 0.0f || obj->pendingMove.y != 0.0f || obj->pendingMove.z != 0.0f)) {
-        func_80054480(obj);
+        setObjBoxFromBody(obj);
         return;
     }
     b = obj->body;

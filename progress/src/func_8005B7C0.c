@@ -68,7 +68,7 @@ M2C_UNK scriptAddCamAngleLimit(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E690(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorWait(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E7DC(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005E848(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractorPos(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E91C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E9B8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EA54(s32, s32, M2C_UNK);           /* extern */
@@ -446,7 +446,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005FE08(arg0, arg1, arg2);
         return;
     case 0xBE:
-        func_8005E848(arg0, arg1, arg2);
+        scriptSetInteractorPos(arg0, arg1, arg2);
         return;
     case 0xBF:
         func_8005E360(arg0, arg1, arg2);

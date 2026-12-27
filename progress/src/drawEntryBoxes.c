@@ -19,7 +19,7 @@ extern Entry D_80095BC0[];
 extern u8 *roomVisible;
 void func_80063480(s32);
 void radarCenterBlip(s32);
-void func_80063928(s32, s16 *, s16 *);
+void radarGetBlipPos(s32, s16 *, s16 *);
 void func_80063858(s32, s32, Size **);
 u8 objHasFlags(void *, s32);
 u8 func_80003B2C(void *);
@@ -70,7 +70,7 @@ void drawEntryBoxes(Gfx **dl) {
         b = &box;
         func_80063480(box.id);
         radarCenterBlip(box.id);
-        func_80063928(box.id, &box.ox, &box.oy);
+        radarGetBlipPos(box.id, &box.ox, &box.oy);
         func_80063858(box.id, 0, &box.size);
         box.cx = box.ox;
         box.w = box.size->w - box.cx;

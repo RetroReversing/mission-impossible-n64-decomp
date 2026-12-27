@@ -1,16 +1,16 @@
-void func_80063928(s16, u16 *, u16 *);
+void radarGetBlipPos(s16, u16 *, u16 *);
 s32 func_80063480(s16);
 s32 radarCenterBlip(s16);
 s32 func_80063858(s16, s32, void *);
 
-void func_80044CC4(void *arg0, s32 arg1) {
+void radarUpdateBlip(void *arg0, s32 arg1) {
     u16 sp10;
     u16 sp12;
     s32 t14;
 
     func_80063480(*(s16 *)((s8 *)arg0 + 0));
     radarCenterBlip(*(s16 *)((s8 *)arg0 + 0));
-    func_80063928(*(s16 *)((s8 *)arg0 + 0), &sp10, &sp12);
+    radarGetBlipPos(*(s16 *)((s8 *)arg0 + 0), &sp10, &sp12);
     func_80063858(*(s16 *)((s8 *)arg0 + 0), 0, (s8 *)arg0 + 0x10);
     *(u16 *)((s8 *)arg0 + 0x1A) = sp10;
     t14 = (u16) (**(u16 **)((s8 *)arg0 + 0x10) - sp10);

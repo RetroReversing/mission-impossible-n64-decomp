@@ -1137,6 +1137,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:501bbd0750667a556303d3a160a050624877ed1f355b3a275000ebf5a74384c8"
  },
  {
+  "function": "__osPfsGetStatus",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 224-byte function fingerprint b74a811f88dc42e76f4ae915d0d7f9b0b9843d56; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795875429.178924,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce69703e69697eeb250ebd58b9c15f2359037cec3140f95c7406c995c9111147"
+ },
+ {
   "function": "__osPfsRequestOneChannel",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 144-byte function fingerprint 4f496956d911c9fa69dc40eef06f563d24bbc8d2; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -2334,7 +2343,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a5a88afa80eaeffc519bf5e946b5235baa7a0f912177459c6916fcc9e73d2dd5"
  },
  {
-  "function": "func_80044CC4",
+  "function": "radarUpdateBlip",
   "text": "Best C scores 40 (99.2%): only register allocation differs. Target keeps sp10 in $a0, reloaded ptr in $v1, sp12 in $a1; mine puts ptr in $a1 and sp12 in $a0. Tried: reordering sp10/sp12 declarations (no change); try_local_repairs families (no change). Best revision 68e3eb6c314cc247f554 (score 40). Next step: stage the sp12 load before the 0x14 store, or use a separate pointer temp declared after sp12.\nstatement reorder of 0x14/0x1C stores and declaration swap\nscore 40, register-only differences",
   "by": "claude-haiku-79",
   "created_at": 1797192709.713056,
@@ -2361,7 +2370,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f2dfd680e79774b90b0da45d4be61ecb68f18b89e8f9de5a48d5a19bb3558cdf"
  },
  {
-  "function": "func_800470A4",
+  "function": "getSideSector",
   "text": "Best 400 (92.5%). Target keeps a copy of arg0 in $f4 (mov.d $f4,$f12 before the add) and computes the first sum into $f12; my C never produces that mov (gcc CSEs the copy away with temp_ft0 = arg0 variants, both still 400). Also register roles differ for the c.le.d flags (target uses $f8/$f9 zero, $f6 for D_80092060 limit). Tried: temp copy of arg0 for first/second branch (no change). Next step: try forming the copy in the second branch only (keep arg0 live across the first if-block), or write the flags as separate int vars assigned in the other order.",
   "by": "claude-haiku-79",
   "created_at": 1797192820.481322,
@@ -7118,7 +7127,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f2dfd680e79774b90b0da45d4be61ecb68f18b89e8f9de5a48d5a19bb3558cdf"
  },
  {
-  "function": "func_800470A4",
+  "function": "getSideSector",
   "text": "Cannot continue compiling: compile_patch returned tool execution errors twice for the next experiment. Best verified score 145, missing floating-point move and register differences. Register declarations and preserving arg0 did not improve it.\nRegister declarations, operand reversal, and explicit preservation of arg0.\nNo improvement over 145; operand reversal changed only source register order.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798039121.6366668,
@@ -7451,14 +7460,5 @@
   "created_at": 1798342089.1842828,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "__osPfsGetStatus",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 224-byte function fingerprint b74a811f88dc42e76f4ae915d0d7f9b0b9843d56; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795875429.178924,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce69703e69697eeb250ebd58b9c15f2359037cec3140f95c7406c995c9111147"
  }
 ]
