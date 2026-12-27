@@ -4941,15 +4941,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8ce0340ce5dc73398959aebaf421ae7c10addbca3bafb4321bbc3eb708d303bc"
  },
  {
-  "function": "isCellBlockedAtAngle",
-  "text": "Released after one compile. My candidate was a stub (80 of 200 instructions; it returned constants on the angle branches), so it is not evidence about the function. What the asm shows: the early exit is a bit test (base[0] & arg2 nonzero returns 0); the angle tests use c.le.s / c.lt.s against 337.5f, 22.5f, 292.5f, 247.5f, 202.5f, 112.5f, 67.5f and a double compare against D_80091260 (ldc1 + c.le.d, around 202.5f). Each angle range picks an offset (idx +/- D_800861B0) and then a sequence of byte bit-tests on the table D_800A9238 at offsets -1, 0, 1 with arg2, returning 0 or 1 from the last test. Next step: rebuild the full control flow from get_assembly pages 200..215 and the branch targets (.L8000858C, .L80008590, .L80008300, .L8000832C, .L80008540) before tuning registers.",
-  "by": "claude-haiku-78",
-  "created_at": 1797220276.63306,
-  "score_before": 10945,
-  "score_after": 10945,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a4307dfe0192653f04ef4e3a6192c986e2b348805869a935944389e422f862bb"
- },
- {
   "function": "screenToRay",
   "text": "Best kept at score 13074 (revision 7262cd571aeced566826), down from the m2c draft's 19927. Target is a 208-insn -O2 function: calls func_8000ED64 (ptr), func_8000EACC (float), func_8000ED7C(vec of 3 floats at sp40/44/48), inline sqrt.s with a NaN fallback to func_80073A30 (three sites), atan2 (func_80082A50) scaled by D_80091608/D_80091610, func_80067D04, and func_8006794C(fa0, &sp50, &sp58). Frame is 0x80 with s0-s3, ra, fs0 saved. My rewrites reach 221 insns with a 0x70 frame and extra sdc1 f20-f30 saves: the sqrt is still emitted as jal sqrtf (linker: 'sqrtf is not a known symbol'). Tried: implicit sqrtf (13074), __builtin_sqrtf (no change), explicit extern f32 sqrtf(f32) (no change). Next step: find a matched same-game function that inlines sqrt.s and copy its sqrt spelling before changing anything else; the frame/spill difference is downstream of that call.\nexplicit extern f32 sqrtf(f32) plus NaN fallback to func_80073A30 at three sites\nscore unchanged at 13074; still emits jal sqrtf, so float temporaries spill into a 0x70 frame with extra fp saves",
   "by": "claude-haiku-79",
@@ -7420,5 +7411,14 @@
   "created_at": 1798333709.765418,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "isCellBlockedAtAngle",
+  "text": "Released after one compile. My candidate was a stub (80 of 200 instructions; it returned constants on the angle branches), so it is not evidence about the function. What the asm shows: the early exit is a bit test (base[0] & arg2 nonzero returns 0); the angle tests use c.le.s / c.lt.s against 337.5f, 22.5f, 292.5f, 247.5f, 202.5f, 112.5f, 67.5f and a double compare against D_80091260 (ldc1 + c.le.d, around 202.5f). Each angle range picks an offset (idx +/- D_800861B0) and then a sequence of byte bit-tests on the table D_800A9238 at offsets -1, 0, 1 with arg2, returning 0 or 1 from the last test. Next step: rebuild the full control flow from get_assembly pages 200..215 and the branch targets (.L8000858C, .L80008590, .L80008300, .L8000832C, .L80008540) before tuning registers.",
+  "by": "claude-haiku-78",
+  "created_at": 1797220276.63306,
+  "score_before": 10945,
+  "score_after": 10945,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a4307dfe0192653f04ef4e3a6192c986e2b348805869a935944389e422f862bb"
  }
 ]
