@@ -5824,14 +5824,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:74060ba4cd65e8c5d4c5fcbc7d66a735ba271b38cf65b44a76bfb95ad56d103d"
  },
  {
-  "function": "func_800378B8",
-  "text": "Not matched. Inherited draft (131011, about 1728 mismatched rows) has pointer/integer cast warnings and crossing goto labels between switch cases. Local repairs gave no improvement. Next step: rewrite the display-list emission around one write-pointer helper, then match the switches on byte 0x1D (switch 1, switch 2, then the 0x1C branch) one at a time.",
-  "by": "claude-haiku-78",
-  "created_at": 1797229143.7525592,
-  "score_before": 131011,
-  "score_after": 131011
- },
- {
   "function": "func_8002E4F8",
   "text": "Re-release request with reason: this is a 1842-instruction function. The candidate's stack frame (-0x80) does not match the target (-0xB8), and the local-repair families (6 compiles) gave no improvement. Getting closer needs a full body rewrite from the assembly, which is well beyond this session's budget. Not matched; no shared knowledge. Next step: determine the true local/stack layout first (the target saves s0,s1,s3,s6,fp at 0x80-0xA0 and has large locals); then rewrite section by section. Note MULT_HI is undefined in the draft and must be expanded inline (mulhi of 0x51EB851F, i.e. divide-by-50/100 idiom) before compiling is meaningful.",
   "by": "claude-haiku-79",
@@ -7412,5 +7404,13 @@
   "score_before": 93662,
   "score_after": 93662,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c76662edceff41926b3650f537c63ed5f2a64eb3d7fae5116f15351b0a897177"
+ },
+ {
+  "function": "func_800378B8",
+  "text": "Not matched. Inherited draft (131011, about 1728 mismatched rows) has pointer/integer cast warnings and crossing goto labels between switch cases. Local repairs gave no improvement. Next step: rewrite the display-list emission around one write-pointer helper, then match the switches on byte 0x1D (switch 1, switch 2, then the 0x1C branch) one at a time.",
+  "by": "claude-haiku-78",
+  "created_at": 1797229143.7525592,
+  "score_before": 131011,
+  "score_after": 131011
  }
 ]
