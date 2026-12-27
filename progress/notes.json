@@ -3330,15 +3330,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:961c268f219efd8ac3610e553efa0b50457b3026caee0bad68fcaee26b30e1e7"
  },
  {
-  "function": "removeSlotOfKind",
-  "text": "Hand rewrites of the m2c draft: u16 i/key with do-while lookups, for(;;) variant, early-return variant, memcpy with 16-byte stride, arg0 as s32 vs u16. Scores 4315, 5550, 4970, 4960, 5360 - all worse than the draft (3126).\nEvery rewrite loses the target's stack/register layout (target saves s0 at 0x10 before ra) and reorders the count check and lookup loop; the draft is still the best start.",
-  "by": "claude-haiku-78",
-  "created_at": 1797203886.138884,
-  "score_before": 3126,
-  "score_after": 3126,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce21601e21a6f150102ea376afbee7abb70a264198a07990472f8d762537481f"
- },
- {
   "function": "runItemMenu",
   "text": "Clean rewrite of the m2c draft as a for(;;) loop with flag/fn locals, a do-while style table scan from s2=1 over D_8008A064 (stride 4 u16), func_8006C9BC(0xFF), s32 prototype for func_8000D014, and an early return on the 0x4000 path. Scores 6771, 6621 - both worse than the draft (5407).\nTarget frame is 0x28 saving s0-s3 and ra; each rewrite allocates s4 and puts ra at 0x24, so register pressure from the extra locals is the blocker, not the call logic. Why stopping here: the remaining differences need a structural restart from the draft, which is out of scope for this claim's budget.",
   "by": "claude-haiku-78",
@@ -7436,5 +7427,14 @@
   "created_at": 1798337313.351552,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "removeSlotOfKind",
+  "text": "Hand rewrites of the m2c draft: u16 i/key with do-while lookups, for(;;) variant, early-return variant, memcpy with 16-byte stride, arg0 as s32 vs u16. Scores 4315, 5550, 4970, 4960, 5360 - all worse than the draft (3126).\nEvery rewrite loses the target's stack/register layout (target saves s0 at 0x10 before ra) and reorders the count check and lookup loop; the draft is still the best start.",
+  "by": "claude-haiku-78",
+  "created_at": 1797203886.138884,
+  "score_before": 3126,
+  "score_after": 3126,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce21601e21a6f150102ea376afbee7abb70a264198a07990472f8d762537481f"
  }
 ]

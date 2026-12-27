@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798338278.3447838,
- "revision": 2121,
+ "saved_at": 1798338312.00894,
+ "revision": 2122,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "272124:2147752700": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "removeSlotOfKind",
+   "vram": 2147752700
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main": "common_main.h"
  },
  "functions": {
   "func_80000450": {
@@ -30078,6 +30092,7 @@
   "drawAnimatedObj": "gfx",
   "drawBoxQuad": "gfx",
   "drawChoiceMenu": "menu",
+  "drawDepthSorted": "camera",
   "drawEntryBoxGroup": "gfx",
   "drawEntryBoxes": "gfx",
   "drawEntryMenu": "menu",
