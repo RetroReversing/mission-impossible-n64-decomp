@@ -21,7 +21,7 @@ void func_8000C948(void);
 void func_8000C994(void);
 void updateSoundVolumeAndPan(void);
 void updateSoundSlots(void);
-void func_8000D37C(void);
+void stopSoundSlots(void);
 void func_8000E100(void);
 void pollMenuButtons(void);
 u16 getButtonsPressed(void);
@@ -415,7 +415,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     clearBankSlotsCache();
     flushBankCache();
     clearBankSlotTableCache();
-    func_8000D37C();
+    stopSoundSlots();
     func_8000C694(0);
     func_8003A91C();
     func_80055BD0();

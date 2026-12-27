@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void setPairChannels(s32, s16); /* matched callee */
 void osViBlack(s32); /* matched callee */
-M2C_UNK func_8000D37C();                            /* extern */
+M2C_UNK stopSoundSlots();                            /* extern */
 M2C_UNK func_8000D4B4();                            /* extern */
 M2C_UNK initRumblePak(M2C_UNK);                     /* extern */
 
@@ -26,7 +26,7 @@ void func_80048AB4(void) {
     osViBlack(1);
     setPairChannels(0, 3);
     func_8000D4B4();
-    func_8000D37C();
+    stopSoundSlots();
     initRumblePak(0);
 loop_1:
     goto loop_1;

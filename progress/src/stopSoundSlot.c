@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006F9A0(s32, M2C_UNK);                /* extern */
+M2C_UNK setSoundHandleSpeed(s32, M2C_UNK);                /* extern */
 extern M2C_UNK soundSlots;
 
 void stopSoundSlot(s32 arg0) {
@@ -29,7 +29,7 @@ void stopSoundSlot(s32 arg0) {
         temp_s0 = temp_a0 * 0xC;
         temp_a0_2 = *((M2C_UNK *)((s8 *)&soundSlots + temp_s0));
         if (temp_a0_2 != 0) {
-            func_8006F9A0(temp_a0_2, 0);
+            setSoundHandleSpeed(temp_a0_2, 0);
             *((M2C_UNK *)((s8 *)&soundSlots + temp_s0)) = 0;
         }
     }

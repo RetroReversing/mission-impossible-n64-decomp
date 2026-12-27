@@ -130,3 +130,6 @@ typedef struct CacheEntry { u16 id; u8 busy; u8 b3; u32 time; s32 ptr; s32 c; } 
 
 /* Disk cache table: n slots starting at entries. */
 typedef struct CacheTable { u16 n; s32 w4; CacheEntry *entries; } CacheTable;
+
+/* One 32-byte save slot. The current one is returned by getCurrentSlot. soundMode and buttonMap hold the live settings copied in by syncSlotSoundAndButtons. */
+typedef struct SaveSlot { u8 pad0[0x10]; u8 soundMode; u8 buttonMap; u8 pad12[0x20 - 0x12]; } SaveSlot;

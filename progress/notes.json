@@ -1686,7 +1686,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:61e2a2a8793eea06cc90acd2eff0da6bd310ed54d974e93b05aec528c3be8c10"
  },
  {
-  "function": "func_8006F9A0",
+  "function": "setSoundHandleSpeed",
   "text": "Profile probe: this saved C scores 955 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797183896.901859,
@@ -1956,7 +1956,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e0aaf106fd58a530cd9971de33165b0681594b43d13ac6d631cf7c28ea1343b"
  },
  {
-  "function": "func_8006F9A0",
+  "function": "setSoundHandleSpeed",
   "text": "Not matched. The best saved is 1520 (the draft's C, reportedly 955 at -O1 under gcc-2.7.2-kmc). My hand rewrites scored 2025 and 2130 and were worse. Target facts: the count is loaded from D_800A3158 first (into a register kept until the loop), then the base pointer from D_800A3160, p = base + 0x18, the loop counter is a3 and hits is a2, and the frame is 8 bytes. Next step: take the saved draft with the -O1 probe and try_compiler before more source spellings.\nhand loop rewrites with count loaded first and p = (u8*)D_800A3160 + 0x18\n2025 and 2130 (worse than saved draft 1520)",
   "by": "claude-haiku-78",
   "created_at": 1797187561.816053,
@@ -2711,7 +2711,7 @@
   "score_after": 465
  },
  {
-  "function": "func_80004144",
+  "function": "getObjAgeSeconds",
   "text": "Best 560 (83%) at revision 99d2f936be0b8703288e: `int`-style s16 return; temp_v1 = func_8006C364(); temp_v1 = temp_v1 - *(s32*)(arg0+0x70); if (D_80000300 == 0) { var_v1 = temp_v1>>31; var_v0 = temp_v1/50; } else { var_v0 = temp_v1/60; var_v1 = temp_v1>>31; } return (s16)(var_v0 - var_v1). Both /50 and /60 use magic multiply. Remaining diff: target keeps the sign in v1 after the mult (sra v1,v1,31 reuses the temp register, mfhi into a1); candidate puts sign in a0 and the subtraction in a0. Tried: branch-order swap (990), temp split into two lines (560 same), sign computed after division (660), try_local_repairs families (no gain). Next step: try a single shared sign expression after the if/else, or a `s32 sign` local declared before temp, to move the sign into v1.",
   "by": "claude-haiku-78",
   "created_at": 1797195842.047339,
@@ -2720,7 +2720,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e21744e14163afa31d14fd0c554085b91a0c8c358d910d9e65e06c301c5b11ac"
  },
  {
-  "function": "func_8000D37C",
+  "function": "stopSoundSlots",
   "text": "Best saved 415 is the machine-draft form (var_s1 / var_v1 loop with `(s32)&D_80093900 + temp_s0` pointer math, temp_s0 = var_v1*12). Rewrites tried and worse: u16 do-while with pointer math (1064), `D_80093900[i*3]` array indexing (1064, frame 0x28 vs target 0x20 because the compiler spends an extra saved reg s3), temp variable for the loaded word (2130 with a mis-shaped loop). Remaining diff: stack frame size and saved-reg allocation (target 0x20 frame with s0,s1,s2,ra; candidate needs 0x28 with s3). Next step: keep the draft's loop shape and drop the separate temp, or try the 0xFFFF sentinel compared against a non-u16 counter.",
   "by": "claude-haiku-78",
   "created_at": 1797195906.492604,
@@ -7216,7 +7216,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e0aaf106fd58a530cd9971de33165b0681594b43d13ac6d631cf7c28ea1343b"
  },
  {
-  "function": "func_8006F9A0",
+  "function": "setSoundHandleSpeed",
   "text": "Profile probe: the attempt kept under another profile scores 590 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798107527.593416,

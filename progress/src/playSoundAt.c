@@ -4,7 +4,7 @@ extern u8 soundReverb;
 void *getPlayer(void);
 s32 pickVoiceAndStart(s32, s32, s32, s32, s16);
 void getSoundVolumeAndPan(void *, u8 *, u8 *);
-void func_8006F9A0(s32, s32);
+void setSoundHandleSpeed(s32, s32);
 void setVoiceReverb(s32, u8);
 
 static inline u16 find_slot(u16 sound) {
@@ -36,7 +36,7 @@ static inline u16 find_slot(u16 sound) {
             r = same;
         }
         if (r != 0xFFFF) {
-            func_8006F9A0(soundSlots[r].id, 0);
+            setSoundHandleSpeed(soundSlots[r].id, 0);
         }
     }
     return r;

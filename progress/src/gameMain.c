@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800279F8(void); /* matched callee */
+void initMessageState(void); /* matched callee */
 void func_80028604(void); /* matched callee */
 void func_80028CB8(void); /* matched callee */
 void func_80035CC0(void); /* matched callee */
@@ -63,7 +63,7 @@ extern M2C_UNK func_80048AB4;
     func_80053310();
     func_80054B70();
     func_80056BC0();
-    func_800279F8();
+    initMessageState();
     func_80028604();
     func_80046140();
     func_800632B8();

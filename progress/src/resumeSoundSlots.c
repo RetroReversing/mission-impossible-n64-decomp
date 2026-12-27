@@ -1,6 +1,6 @@
 typedef struct { s32 a; s32 b; s32 c; } Ent;
 s32 pickVoiceAndStart(s32, s32, s32, s32, s32);
-void func_8000D37C(void);
+void stopSoundSlots(void);
 extern u8 soundReverb;
 extern char soundSlots[];
 extern char savedSoundSlots[];
@@ -12,7 +12,7 @@ void resumeSoundSlots(void) {
     u16 i;
     u32 off;
 
-    func_8000D37C();
+    stopSoundSlots();
     i = 0;
     do {
         off = (u32)(i * 12);

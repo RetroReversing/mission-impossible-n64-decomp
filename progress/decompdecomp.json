@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798348358.546541,
- "revision": 2401,
+ "saved_at": 1798348499.812351,
+ "revision": 2405,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -634,11 +634,10 @@
    "readable": false,
    "build": "src/main/func_8000411C.c"
   },
-  "func_80004144": {
+  "getObjAgeSeconds": {
    "vram": 2147500356,
    "matched_by": "manual-b7257a8351594eba",
-   "readable": false,
-   "build": "src/main/func_80004144.c"
+   "readable": true
   },
   "func_800041C8": {
    "vram": 2147500488,
@@ -1063,10 +1062,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8000D37C": {
+  "stopSoundSlots": {
    "vram": 2147537788,
    "matched_by": "manual-69565bf1bc23432d",
-   "readable": false
+   "readable": true
   },
   "setSoundSlotParams": {
    "vram": 2147537920,
@@ -1494,11 +1493,10 @@
    "matched_by": "manual-d2c207aabaec4285",
    "readable": true
   },
-  "func_80010394": {
+  "isCamSnapBlocked": {
    "vram": 2147550100,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/main/func_80010394.c"
+   "readable": true
   },
   "updateCameraOcclusion": {
    "vram": 2147550232,
@@ -2260,10 +2258,10 @@
    "matched_by": "claude-haiku-78",
    "readable": false
   },
-  "func_800279F8": {
+  "initMessageState": {
    "vram": 2147645944,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "resetMessageState": {
    "vram": 2147646072,
@@ -4207,7 +4205,7 @@
   "syncSlotSoundAndButtons": {
    "vram": 2147810340,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "refreshMenuUnlocks": {
    "vram": 2147810472,
@@ -5225,8 +5223,7 @@
   "func_80059138": {
    "vram": 2147848504,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80059138.c"
+   "readable": false
   },
   "func_80059198": {
    "vram": 2147848600,
@@ -7466,11 +7463,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8006F9A0": {
+  "setSoundHandleSpeed": {
    "vram": 2147940768,
    "matched_by": "manual-b10fc60add344366",
-   "readable": false,
-   "build": "src/main/func_8006F9A0.c"
+   "readable": false
   },
   "func_8006FA10": {
    "vram": 2147940880,
@@ -9404,7 +9400,7 @@
    "status": "open"
   },
   {
-   "name": "func_80004144",
+   "name": "getObjAgeSeconds",
    "vram": 2147500356,
    "size": 132,
    "status": "open"
@@ -9890,7 +9886,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000D37C",
+   "name": "stopSoundSlots",
    "vram": 2147537788,
    "size": 132,
    "status": "open"
@@ -10382,7 +10378,7 @@
    "status": "open"
   },
   {
-   "name": "func_80010394",
+   "name": "isCamSnapBlocked",
    "vram": 2147550100,
    "size": 132,
    "status": "open"
@@ -11240,7 +11236,7 @@
    "status": "open"
   },
   {
-   "name": "func_800279F8",
+   "name": "initMessageState",
    "vram": 2147645944,
    "size": 128,
    "status": "open"
@@ -17078,7 +17074,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006F9A0",
+   "name": "setSoundHandleSpeed",
    "vram": 2147940768,
    "size": 112,
    "status": "open"
@@ -19426,6 +19422,12 @@
    "kind": "func"
   },
   {
+   "name": "getObjAgeSeconds",
+   "address": 2147500356,
+   "size": 132,
+   "kind": "func"
+  },
+  {
    "name": "startEntityMove",
    "address": 2147500916,
    "size": 716,
@@ -19756,6 +19758,12 @@
    "kind": "func"
   },
   {
+   "name": "stopSoundSlots",
+   "address": 2147537788,
+   "size": 132,
+   "kind": "func"
+  },
+  {
    "name": "setSoundSlotParams",
    "address": 2147537920,
    "size": 148,
@@ -20017,6 +20025,12 @@
    "name": "setCameraTrack",
    "address": 2147549560,
    "size": 540,
+   "kind": "func"
+  },
+  {
+   "name": "isCamSnapBlocked",
+   "address": 2147550100,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -20509,6 +20523,12 @@
    "name": "encodeFontText",
    "address": 2147645552,
    "size": 220,
+   "kind": "func"
+  },
+  {
+   "name": "initMessageState",
+   "address": 2147645944,
+   "size": 128,
    "kind": "func"
   },
   {
@@ -23209,6 +23229,12 @@
    "name": "countVoicesMatching",
    "address": 2147940644,
    "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "setSoundHandleSpeed",
+   "address": 2147940768,
+   "size": 112,
    "kind": "func"
   },
   {
@@ -30129,7 +30155,7 @@
   },
   {
    "address": 2148088064,
-   "type": "s32",
+   "type": "Slot[]",
    "source": "match"
   },
   {
@@ -32454,7 +32480,7 @@
   },
   {
    "address": 2148248496,
-   "type": "f32",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -32499,12 +32525,12 @@
   },
   {
    "address": 2148248688,
-   "type": "Act *",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2148248692,
-   "type": "Act *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -33032,6 +33058,7 @@
   "getInteractorPathFlags": "ai",
   "getInteractorVar": "ai",
   "getMenuDirection": "menu",
+  "getObjAgeSeconds": "ai",
   "getPadStick": "menu",
   "getParticleModel": "gfx",
   "getPathNeighbor": "ai",
@@ -33062,11 +33089,13 @@
   "initEntityPath": "ai",
   "initInodeCache": "save",
   "initItemBounds": "gfx",
+  "initMessageState": "gfx",
   "initObjShape": "ai",
   "initParticles": "gfx",
   "initRumblePak": "disk",
   "initSegment": "collision",
   "initStageTask": "ai",
+  "isCamSnapBlocked": "camera",
   "isCellBlockedAtAngle": "ai",
   "isInCone": "camera",
   "isObjInFrontOfPlayer": "camera",
@@ -33372,6 +33401,7 @@
   "stepFirstPairSetting": "audio",
   "stepPairSetting": "audio",
   "stopPathing": "ai",
+  "stopSoundSlots": "audio",
   "strCompare": "menu",
   "strToInt": "save",
   "strcat": "menu",
@@ -33384,6 +33414,7 @@
   "syncObjBoxToBody": "collision",
   "syncObjBoxToPos": "collision",
   "syncSlotSettings": "menu",
+  "syncSlotSoundAndButtons": "save",
   "tanRadians": "math",
   "taskAlloc": "disk",
   "taskListSpawn": "ai",

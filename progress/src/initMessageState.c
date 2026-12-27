@@ -30,12 +30,13 @@ extern s32 subtitleExpireFrame;
 extern s32 timedMessageExpire;
 extern s32 subtitleText;
 
-void func_800279F8(void) {
-    s32 temp_v0;
+/* Clears the message and subtitle state, and loads font 0 as the debug font. */
+void initMessageState(void) {
+    s32 font;
 
-    temp_v0 = loadFont(0);
-    debugFont = temp_v0;
-    setCurFont(temp_v0);
+    font = loadFont(0);
+    debugFont = font;
+    setCurFont(font);
     messageSrc = 0;
     subtitleText = 0;
     subtitleNext = 0;
