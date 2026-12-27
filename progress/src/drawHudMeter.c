@@ -12,7 +12,7 @@ void func_80063480(s16);
 void drawBlip(void *, s16, s32);
 void func_80065AF8(void *, s32, s32, s32, s32, s32, s32);
 extern s32 osTvType;
-extern u8 D_800862B0;
+extern u8 menuPendingFlags;
 extern u8 D_800862B1;
 extern u8 D_800862B4;
 extern s16 D_800862B6;
@@ -23,7 +23,7 @@ extern s16 D_80093A84;
 extern u32 D_800A9278;
 extern u32 D_800BB238;
 
-/* Draws the HUD meter and its icon. The icon follows the held powerup bits in D_800862B0; the meter
+/* Draws the HUD meter and its icon. The icon follows the held powerup bits in menuPendingFlags; the meter
  * bar advances one step every 5 (or 6) ticks while the frame counter is below 4. */
 void drawHudMeter(void *arg0) {
     s16 icon;
@@ -41,7 +41,7 @@ void drawHudMeter(void *arg0) {
     func_80063480(0x50);
     setBlipPos(0x50, 0x1D, 0xAE);
     if (!func_8003D0F4() && func_8003C348(0x80)) {
-        if (D_800862B0 & 4) {
+        if (menuPendingFlags & 4) {
             if (func_80027778()) {
                 icon = 0x3D;
                 if (getFrameCount() >= D_800A9278) {
@@ -55,13 +55,13 @@ void drawHudMeter(void *arg0) {
             } else {
                 icon = 0x28;
             }
-        } else if (D_800862B0 & 2) {
+        } else if (menuPendingFlags & 2) {
             if (func_80027778()) {
                 icon = 5;
             } else {
                 icon = 0x28;
             }
-        } else if (D_800862B0 & 1) {
+        } else if (menuPendingFlags & 1) {
             if (func_80027778()) {
                 icon = 0x50;
             } else {

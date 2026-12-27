@@ -15,7 +15,7 @@ s32 getFrameCount(void);
 u8 func_8003D0F4(void);
 u8 func_80048C68(void);
 u8 func_8003C348(s32);
-s8 func_80027080(void);
+s8 updateMenuInput(void);
 void objClearFlags(Obj *, s32);
 void func_80002610(Obj *, s32);
 void func_80004244(Obj *, u16);
@@ -31,7 +31,7 @@ char *strcpy(char *, const char *);
 extern s32 osTvType;
 extern u16 selectedSlot;
 extern u16 slotCount;
-extern u8 D_80089414;
+extern u8 menuState;
 extern s16 emptySlotRingPos;
 extern s16 liveSlotRingPos;
 extern u16 lastActiveSlot;
@@ -43,7 +43,7 @@ extern s16 D_80089424;
 extern u16 activeSlot;
 extern u16 D_80093F12[3];
 extern u16 D_80093F18[3];
-extern u8 D_80093F1E;
+extern u8 menuRestartReq;
 extern u16 emptySlotRingLen;
 extern Slot slotTable[];
 extern u16 emptySlotRing[];
@@ -124,11 +124,11 @@ void func_800421BC(s32 arg0) {
                 D_80089422 = 0;
             }
         }
-    } else if (D_80089414 != 0) {
+    } else if (menuState != 0) {
         if (getButtonsPressed() & 2) {
             D_800A9854 = getFrameCount();
             D_8008941E = 0xFF;
-            D_80089414 = 0;
+            menuState = 0;
             liveSlotRingPos = 0;
             D_80089420 = 1;
         }
@@ -157,7 +157,7 @@ void func_800421BC(s32 arg0) {
                 selectedSlot = liveSlotRing[liveSlotRingPos];
             }
             if (getButtonsPressed() & 0x8000) {
-                if (func_80027080() == 1) {
+                if (updateMenuInput() == 1) {
                     if (slotTable[selectedSlot].obj != NULL && slotTable[selectedSlot].obj->id != 0xFFFF && slotTable[selectedSlot].count > 0) {
                         objClearFlags(slotTable[selectedSlot].obj, 0x10);
                         objClearFlags(slotTable[selectedSlot].obj, 0x20);
@@ -166,7 +166,7 @@ void func_800421BC(s32 arg0) {
                         liveSlotRingPos = 0;
                         D_800A9854 = getFrameCount();
                         D_8008941E = 0xFF;
-                        D_80089414 = 0;
+                        menuState = 0;
                         D_80089420 = 1;
                     } else {
                         liveSlotRingPos = 0;
@@ -174,7 +174,7 @@ void func_800421BC(s32 arg0) {
                         D_800A9854 = getFrameCount();
                         D_8008941E = 0xFF;
                         D_80089420 = 1;
-                        D_80089414 = 0;
+                        menuState = 0;
                         if (slotTable[lastActiveSlot].kind == 0x19) {
                             func_80023670(0);
                             func_80023684(16000.0f);
@@ -201,7 +201,7 @@ void func_800421BC(s32 arg0) {
                 } else {
                     D_800A9854 = getFrameCount();
                     D_8008941E = 0xFF;
-                    D_80089414 = 0;
+                    menuState = 0;
                     liveSlotRingPos = 0;
                     D_80089420 = 1;
                 }
@@ -287,17 +287,17 @@ void func_800421BC(s32 arg0) {
             }
         }
     } else {
-        if (D_80093F1E != 0) {
+        if (menuRestartReq != 0) {
             D_800A9854 = getFrameCount();
             D_8008941E = 0xFF;
-            D_80089414 = 0;
+            menuState = 0;
             liveSlotRingPos = 0;
             D_80089420 = 1;
-            D_80093F1E = 0;
+            menuRestartReq = 0;
         }
         selectedSlot = activeSlot;
         if (func_80048C68() && (getButtonsPressed() & 0x4000) && !func_8003D0F4() && slotCount > 1) {
-            D_80089414 = 1;
+            menuState = 1;
         }
         if (!func_8003C348(0x80000)) {
             if (D_8008941E > 0x4B) {

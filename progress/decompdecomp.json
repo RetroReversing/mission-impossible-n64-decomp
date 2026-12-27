@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337347.60388,
- "revision": 2081,
+ "saved_at": 1798337442.413244,
+ "revision": 2083,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -384,26 +384,22 @@
   "func_8000259C": {
    "vram": 2147493276,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000259C.c"
+   "readable": false
   },
-  "func_800025A8": {
+  "getMenuObjA": {
    "vram": 2147493288,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800025A8.c"
+   "readable": false
   },
   "func_800025B4": {
    "vram": 2147493300,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800025B4.c"
+   "readable": false
   },
-  "func_800025C0": {
+  "getMenuObjB": {
    "vram": 2147493312,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800025C0.c"
+   "readable": false
   },
   "objSetFlags": {
    "vram": 2147493324,
@@ -2157,10 +2153,10 @@
    "readable": true,
    "build": "src/collision/findSweepHit.c"
   },
-  "func_800246F4": {
+  "snapAimToActor": {
    "vram": 2147632884,
    "matched_by": "manual-6b946a1f3fd943de",
-   "readable": false
+   "readable": true
   },
   "buildSweepBounds": {
    "vram": 2147633384,
@@ -2205,8 +2201,7 @@
   "resolveSweepPosition": {
    "vram": 2147638228,
    "matched_by": "manual-1b258ec10de94faa",
-   "readable": true,
-   "build": "src/collision/resolveSweepPosition.c"
+   "readable": true
   },
   "func_80026180": {
    "vram": 2147639680,
@@ -2255,28 +2250,25 @@
    "matched_by": "manual-1b258ec10de94faa",
    "readable": true
   },
-  "func_80027080": {
+  "updateMenuInput": {
    "vram": 2147643520,
    "matched_by": "manual-4057a474d8c84993",
-   "readable": false
+   "readable": true
   },
   "func_8002727C": {
    "vram": 2147644028,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8002727C.c"
+   "readable": false
   },
-  "func_800272B0": {
+  "setMenuFlagA": {
    "vram": 2147644080,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800272B0.c"
+   "readable": false
   },
-  "func_800272E4": {
+  "setMenuFlagB": {
    "vram": 2147644132,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800272E4.c"
+   "readable": false
   },
   "func_80027318": {
    "vram": 2147644184,
@@ -2385,8 +2377,7 @@
   "func_8002794C": {
    "vram": 2147645772,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8002794C.c"
+   "readable": false
   },
   "func_800279C4": {
    "vram": 2147645892,
@@ -2396,14 +2387,12 @@
   "func_800279F8": {
    "vram": 2147645944,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800279F8.c"
+   "readable": false
   },
   "func_80027A78": {
    "vram": 2147646072,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80027A78.c"
+   "readable": false
   },
   "func_80027B0C": {
    "vram": 2147646220,
@@ -2450,8 +2439,7 @@
   "func_80027F08": {
    "vram": 2147647240,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80027F08.c"
+   "readable": false
   },
   "drawTimedHudMessages": {
    "vram": 2147647256,
@@ -2474,28 +2462,25 @@
    "matched_by": "manual-b10fc60add344366",
    "readable": false
   },
-  "func_80028528": {
+  "showMessage": {
    "vram": 2147648808,
    "matched_by": "claude-haiku-79",
    "readable": false
   },
-  "func_80028584": {
+  "hasMessage": {
    "vram": 2147648900,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80028584.c"
+   "readable": false
   },
   "func_80028594": {
    "vram": 2147648916,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80028594.c"
+   "readable": false
   },
-  "func_800285A0": {
+  "closeMessage": {
    "vram": 2147648928,
    "matched_by": "manual-f1a19b78d3cd40d3",
-   "readable": false,
-   "build": "src/main/func_800285A0.c"
+   "readable": false
   },
   "func_80028604": {
    "vram": 2147649028,
@@ -3562,11 +3547,10 @@
    "readable": false,
    "build": "src/main/func_8003CE08.c"
   },
-  "func_8003CF00": {
+  "setCameraPathActive": {
    "vram": 2147733248,
    "matched_by": "manual-6b5749ca41dd4588",
-   "readable": false,
-   "build": "src/main/func_8003CF00.c"
+   "readable": true
   },
   "func_8003D0F4": {
    "vram": 2147733748,
@@ -3582,8 +3566,7 @@
   "getPlayer": {
    "vram": 2147734320,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/getPlayer.c"
+   "readable": false
   },
   "func_8003D33C": {
    "vram": 2147734332,
@@ -3680,17 +3663,15 @@
    "readable": false,
    "build": "src/main/func_800418A8.c"
   },
-  "func_80041940": {
+  "getMenuState": {
    "vram": 2147752256,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80041940.c"
+   "readable": false
   },
-  "func_8004194C": {
+  "setMenuState": {
    "vram": 2147752268,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8004194C.c"
+   "readable": false
   },
   "func_80041970": {
    "vram": 2147752304,
@@ -3712,8 +3693,7 @@
   "func_80041E28": {
    "vram": 2147753512,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80041E28.c"
+   "readable": false
   },
   "func_80041FD8": {
    "vram": 2147753944,
@@ -3762,11 +3742,10 @@
    "readable": false,
    "build": "src/main/func_80043184.c"
   },
-  "func_800431A0": {
+  "hasSlotChanged": {
    "vram": 2147758496,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800431A0.c"
+   "readable": false
   },
   "func_800431BC": {
    "vram": 2147758524,
@@ -4157,8 +4136,7 @@
   "func_80046C6C": {
    "vram": 2147773548,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046C6C.c"
+   "readable": false
   },
   "func_80046C78": {
    "vram": 2147773560,
@@ -6323,8 +6301,7 @@
   "func_8005EEF8": {
    "vram": 2147872504,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005EEF8.c"
+   "readable": false
   },
   "func_8005EF24": {
    "vram": 2147872548,
@@ -6854,8 +6831,7 @@
   "func_80061264": {
    "vram": 2147881572,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80061264.c"
+   "readable": false
   },
   "taskInit": {
    "vram": 2147881600,
@@ -9212,8 +9188,7 @@
   "alFxParamHdl": {
    "vram": 2147996308,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alFxParamHdl.c"
+   "readable": true
   },
   "_loadOutputBuffer": {
    "vram": 2147996804,
@@ -9745,7 +9720,7 @@
    "status": "open"
   },
   {
-   "name": "func_800025A8",
+   "name": "getMenuObjA",
    "vram": 2147493288,
    "size": 12,
    "status": "open"
@@ -9757,7 +9732,7 @@
    "status": "open"
   },
   {
-   "name": "func_800025C0",
+   "name": "getMenuObjB",
    "vram": 2147493312,
    "size": 12,
    "status": "open"
@@ -11611,7 +11586,7 @@
    "status": "open"
   },
   {
-   "name": "func_800246F4",
+   "name": "snapAimToActor",
    "vram": 2147632884,
    "size": 500,
    "status": "open"
@@ -11713,7 +11688,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027080",
+   "name": "updateMenuInput",
    "vram": 2147643520,
    "size": 508,
    "status": "open"
@@ -11725,13 +11700,13 @@
    "status": "open"
   },
   {
-   "name": "func_800272B0",
+   "name": "setMenuFlagA",
    "vram": 2147644080,
    "size": 52,
    "status": "open"
   },
   {
-   "name": "func_800272E4",
+   "name": "setMenuFlagB",
    "vram": 2147644132,
    "size": 52,
    "status": "open"
@@ -11941,13 +11916,13 @@
    "status": "open"
   },
   {
-   "name": "func_80028528",
+   "name": "showMessage",
    "vram": 2147648808,
    "size": 92,
    "status": "open"
   },
   {
-   "name": "func_80028584",
+   "name": "hasMessage",
    "vram": 2147648900,
    "size": 16,
    "status": "open"
@@ -11959,7 +11934,7 @@
    "status": "open"
   },
   {
-   "name": "func_800285A0",
+   "name": "closeMessage",
    "vram": 2147648928,
    "size": 100,
    "status": "open"
@@ -13093,7 +13068,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003CF00",
+   "name": "setCameraPathActive",
    "vram": 2147733248,
    "size": 500,
    "status": "open"
@@ -13219,13 +13194,13 @@
    "status": "open"
   },
   {
-   "name": "func_80041940",
+   "name": "getMenuState",
    "vram": 2147752256,
    "size": 12,
    "status": "open"
   },
   {
-   "name": "func_8004194C",
+   "name": "setMenuState",
    "vram": 2147752268,
    "size": 36,
    "status": "open"
@@ -13303,7 +13278,7 @@
    "status": "open"
   },
   {
-   "name": "func_800431A0",
+   "name": "hasSlotChanged",
    "vram": 2147758496,
    "size": 28,
    "status": "open"
@@ -19875,6 +19850,18 @@
    "kind": "func"
   },
   {
+   "name": "getMenuObjA",
+   "address": 2147493288,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "getMenuObjB",
+   "address": 2147493312,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "objSetFlags",
    "address": 2147493324,
    "size": 16,
@@ -20403,6 +20390,12 @@
    "kind": "func"
   },
   {
+   "name": "snapAimToActor",
+   "address": 2147632884,
+   "size": 500,
+   "kind": "func"
+  },
+  {
    "name": "buildSweepBounds",
    "address": 2147633384,
    "size": 260,
@@ -20451,6 +20444,24 @@
    "kind": "func"
   },
   {
+   "name": "updateMenuInput",
+   "address": 2147643520,
+   "size": 508,
+   "kind": "func"
+  },
+  {
+   "name": "setMenuFlagA",
+   "address": 2147644080,
+   "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "setMenuFlagB",
+   "address": 2147644132,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "timerStart",
    "address": 2147645364,
    "size": 116,
@@ -20466,6 +20477,24 @@
    "name": "drawTimedHudMessages",
    "address": 2147647256,
    "size": 984,
+   "kind": "func"
+  },
+  {
+   "name": "showMessage",
+   "address": 2147648808,
+   "size": 92,
+   "kind": "func"
+  },
+  {
+   "name": "hasMessage",
+   "address": 2147648900,
+   "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "closeMessage",
+   "address": 2147648928,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -20667,6 +20696,12 @@
    "kind": "func"
   },
   {
+   "name": "setCameraPathActive",
+   "address": 2147733248,
+   "size": 500,
+   "kind": "func"
+  },
+  {
    "name": "resetPlayerShooter",
    "address": 2147733760,
    "size": 560,
@@ -20700,6 +20735,24 @@
    "name": "fireWeapon",
    "address": 2147739528,
    "size": 1160,
+   "kind": "func"
+  },
+  {
+   "name": "getMenuState",
+   "address": 2147752256,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "setMenuState",
+   "address": 2147752268,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "hasSlotChanged",
+   "address": 2147758496,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -22923,6 +22976,18 @@
    "kind": "data"
   },
   {
+   "name": "menuObjA",
+   "address": 2148032920,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "menuObjB",
+   "address": 2148032924,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "pathGridWidth",
    "address": 2148032944,
    "size": 4,
@@ -22973,6 +23038,12 @@
   {
    "name": "aspectRatioIdx",
    "address": 2148033184,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "menuPendingFlags",
+   "address": 2148033200,
    "size": 1,
    "kind": "data"
   },
@@ -23037,6 +23108,12 @@
    "kind": "data"
   },
   {
+   "name": "camPathActive",
+   "address": 2148045680,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "selectedSlot",
    "address": 2148045840,
    "size": 2,
@@ -23045,6 +23122,12 @@
   {
    "name": "slotCount",
    "address": 2148045842,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "menuState",
+   "address": 2148045844,
    "size": 2,
    "kind": "data"
   },
@@ -23661,6 +23744,12 @@
    "kind": "bss"
   },
   {
+   "name": "camPathStartFrame",
+   "address": 2148089192,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "sightX",
    "address": 2148089248,
    "size": 2,
@@ -23741,6 +23830,12 @@
   {
    "name": "activeSlot",
    "address": 2148089616,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "menuRestartReq",
+   "address": 2148089630,
    "size": 2,
    "kind": "bss"
   },
@@ -24171,6 +24266,18 @@
    "kind": "bss"
   },
   {
+   "name": "messageDeadline",
+   "address": 2148177484,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "messageText",
+   "address": 2148177504,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "areaCount",
    "address": 2148177508,
    "size": 4,
@@ -24186,6 +24293,12 @@
    "name": "leoDiskBuffer",
    "address": 2148177532,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "messageSrc",
+   "address": 2148177544,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -27251,7 +27364,7 @@
   },
   {
    "address": 2148089224,
-   "type": "f32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29618,6 +29731,7 @@
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
   "selectMenuSubItem": "menu",
+  "setCameraPathActive": "camera",
   "setCameraRail": "camera",
   "setCameraTargets": "camera",
   "setCameraTrack": "camera",
@@ -29626,6 +29740,7 @@
   "setSightTarget": "collision",
   "showImageScreen": "menu",
   "smoothPathRoute": "ai",
+  "snapAimToActor": "collision",
   "snapCameraToRail": "camera",
   "spawnParticle": "gfx",
   "sqrt": "ai",

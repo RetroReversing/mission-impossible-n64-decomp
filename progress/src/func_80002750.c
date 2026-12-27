@@ -10,8 +10,8 @@ void getViewOrigin(f32 *, f32 *, f32 *);
 void func_80012D2C(Dir *);
 Ent **getActorList(void);
 s16 *func_80056A50(void);
-void func_800272B0(s32);
-void func_800272E4(s32);
+void setMenuFlagA(s32);
+void setMenuFlagB(s32);
 void taskSetFlag(void *, s32, s32);
 void func_8000375C(Ent *);
 u16 func_80003A04(Ent *);
@@ -26,8 +26,8 @@ Ent *getPlayer(void);
 u8 func_80026874(Ent *);
 u8 boxInViewCone(s32, V3 *, V3 *, Dir *);
 extern Ent *D_80086190;
-extern Ent *D_80086198;
-extern Ent *D_8008619C;
+extern Ent *menuObjA;
+extern Ent *menuObjB;
 extern s16 D_80093840;
 extern u16 D_80093844;
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -60,10 +60,10 @@ void func_80002750(void) {
     out = getActorList();
     ids = func_80056A50();
     D_80093844 = 0;
-    func_800272B0(0);
-    func_800272E4(0);
-    D_80086198 = NULL;
-    D_8008619C = NULL;
+    setMenuFlagA(0);
+    setMenuFlagB(0);
+    menuObjA = NULL;
+    menuObjB = NULL;
     for (i = 0; i < count(); i++) {
         o = &base[i];
         if (o->id == NULL) {
@@ -155,16 +155,16 @@ void func_80002750(void) {
                     if (flag2(o, 0x100)) {
                         if ((o->type == 1 || o->type == 4) && o->dist < o->near) {
                             if (ABS(getPlayer()->pos.y - o->pos.y) < 150.0f && func_80026874(o)) {
-                                func_800272B0(1);
-                                if (D_80086198 == NULL || o->dist < D_80086198->dist) {
-                                    D_80086198 = o;
+                                setMenuFlagA(1);
+                                if (menuObjA == NULL || o->dist < menuObjA->dist) {
+                                    menuObjA = o;
                                 }
                             }
                         }
                         if (o->type == 0 && !flag2(o, 0x200) && o->dist < o->near && func_80026874(o)) {
-                            func_800272E4(1);
-                            if (D_8008619C == NULL || o->dist < D_8008619C->dist) {
-                                D_8008619C = o;
+                            setMenuFlagB(1);
+                            if (menuObjB == NULL || o->dist < menuObjB->dist) {
+                                menuObjB = o;
                             }
                         }
                     }

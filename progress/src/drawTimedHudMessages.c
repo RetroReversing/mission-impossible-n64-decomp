@@ -23,9 +23,9 @@ extern M2C_UNK *D_800A91B0;
 extern M2C_UNK D_800A9240;
 extern s32 D_800A950C;
 extern u16 D_800A9648;
-extern u32 D_800A964C;
+extern u32 messageDeadline;
 extern u16 D_800A9650;
-extern M2C_UNK *D_800A9660;
+extern M2C_UNK *messageText;
 extern u8 D_800A9848;
 extern s32 D_800A9858;
 extern u32 D_800B9940;
@@ -67,9 +67,9 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
                 (*(Gfx **) dlPtr) = gfx; }
         }
     }
-    if (D_800A9660 != NULL) {
-        if ((u32) D_800A964C < getFrameCount()) {
-            D_800A9660 = NULL;
+    if (messageText != NULL) {
+        if ((u32) messageDeadline < getFrameCount()) {
+            messageText = NULL;
             D_800862E0 = D_800A9648;
         } else {
             func_8006E35C(D_800A950C);
@@ -77,7 +77,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             setTextAlpha(0xFF);
             func_8006CA10(0x3C, 0xA5, 0xEA, 0x2E);
             func_8006C9C8(5, 5, 5, 0x80);
-            func_8006CFA8(dlPtr, 0, 0, D_800A9660);
+            func_8006CFA8(dlPtr, 0, 0, messageText);
             { gfx = (*(Gfx **) dlPtr);
                 gRawWords(gfx++, 0xED000000, 0x5003C0);
                 (*(Gfx **) dlPtr) = gfx; }

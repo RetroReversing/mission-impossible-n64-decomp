@@ -7,7 +7,7 @@ typedef struct {
     s32 m4;
 } Rec_func_8003D100_arg0;
 
-extern s16 D_80089370;
+extern s16 camPathActive;
 extern s32 D_80093D50;
 extern s16 D_80093D54;
 extern Rec_func_8003D100_arg0 *shooterObj;
@@ -15,7 +15,7 @@ extern s32 D_80093D5C;
 extern u16 D_80093D60;
 extern u16 curWeaponId;
 extern s16 weaponPower;
-extern s32 D_80093D68;
+extern s32 camPathStartFrame;
 extern s32 D_80093D70;
 extern s32 D_80093D74;
 extern s32 D_80093D78;
@@ -72,7 +72,7 @@ void resetPlayerShooter(Rec_func_8003D100_arg0 *shooter) {
     D_80093D60 = 0xFFFF;
     curWeaponId = 0xFFFF;
     playerFlags |= 0x1000;
-    D_80093D68 = getFrameCount();
+    camPathStartFrame = getFrameCount();
     D_80093EE2 = 0xA0;
     D_80093EE8 = 0;
     screenShakeOn = 0;
@@ -100,5 +100,5 @@ void resetPlayerShooter(Rec_func_8003D100_arg0 *shooter) {
     var_a1 = 0x11;
     if (D_80093EF2 != 0) { if (D_80093EF2 == 1) { var_a1 = 0x12; } }
     func_80053B7C(D_80093D5C, var_a1);
-    D_80089370 = 1;
+    camPathActive = 1;
 }

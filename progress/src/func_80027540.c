@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8002727C(s32); /* matched callee */
-void func_800272B0(s32); /* matched callee */
-void func_800272E4(s32); /* matched callee */
-s32 func_80028584(void); /* matched callee */
+void setMenuFlagA(s32); /* matched callee */
+void setMenuFlagB(s32); /* matched callee */
+s32 hasMessage(void); /* matched callee */
 u8 func_8003BE4C(void); /* matched callee */
 void func_800562E4(s8); /* matched callee */
 u8 func_800562F0(void); /* matched callee */
@@ -36,14 +36,14 @@ void func_80027540(s32 arg0) {
     if (D_800862C5 != 0) {
         D_800862C5 = 0;
         func_8002727C(0);
-        func_800272B0(0);
-        func_800272E4(0);
+        setMenuFlagA(0);
+        setMenuFlagB(0);
         func_800562E4(1);
     }
     func_80027610();
     updateStageTimer();
     drawHudMeter(arg0);
-    if ((D_80093A90 != 0) && !(func_80028584() & 0xFF)) {
+    if ((D_80093A90 != 0) && !(hasMessage() & 0xFF)) {
         func_800421BC(arg0);
     }
     if (func_8003BE4C() & 0xFF) {

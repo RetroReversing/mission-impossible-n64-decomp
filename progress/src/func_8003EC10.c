@@ -52,14 +52,14 @@ u8 func_8000EAE4(void);
 f32 func_8000EC98(void);
 void func_8000EE24(f32);
 void func_80023690(s32);
-s8 func_80027080(void);
+s8 updateMenuInput(void);
 s32 findAreaHeight(s32, s32, s32, s32);
 s32 floorHeightAt(s32, s32, s32);
 void applyWeaponSettings(void);
 u8 func_8003D33C(u16);
 void func_8003DEE4(s8, s8, u32);
 void fireWeapon(u16);
-u8 func_80041940(void);
+u8 getMenuState(void);
 Item *func_80043184(void);
 void func_800536B0(Model *, s16, s8);
 void playAnim(Model *, s32, u8, u16);
@@ -93,7 +93,7 @@ extern Actor *shooterObj;
 extern Model *D_80093D5C;
 extern u16 D_80093D60;
 extern u16 curWeaponId;
-extern u32 D_80093D68;
+extern u32 camPathStartFrame;
 extern f32 D_80093D6C;
 extern Vec D_80093D70;
 extern f32 D_80093D7C;
@@ -240,11 +240,11 @@ void func_8003EC10(s16 arg0) {
 
     func_8006BEC4();
     D_80093D5C = shooterObj->model;
-    dt = getFrameCount() - D_80093D68;
+    dt = getFrameCount() - camPathStartFrame;
     if (dt == 0) {
         dt++;
     }
-    D_80093D68 = getFrameCount();
+    camPathStartFrame = getFrameCount();
     if (test(0x80) && !test(0x800)) {
         func_8006E5CC(&sx, &sy);
         held = getButtonsPressed();
@@ -309,12 +309,12 @@ void func_8003EC10(s16 arg0) {
                     D_80093D94 = 0.0f;
                 }
             }
-            if ((func_8000E2EC() & 2) && !func_80041940()) {
+            if ((func_8000E2EC() & 2) && !getMenuState()) {
                 D_80093F00 = 4.0f;
                 D_80093F04 = 0.0f;
                 playerFlags |= 0x2000;
                 rotateVec2Deg(shooterObj->angle, &D_80093F00, &D_80093F04);
-            } else if ((func_8000E2EC() & 1) && !func_80041940()) {
+            } else if ((func_8000E2EC() & 1) && !getMenuState()) {
                 D_80093F00 = -4.0f;
                 D_80093F04 = 0.0f;
                 playerFlags |= 0x2000;
@@ -579,7 +579,7 @@ void func_8003EC10(s16 arg0) {
     }
     D_80093D60 = item;
     D_80093D80 = 0xFFFF;
-    if (test(0x80) && func_80027080() == 2 && test(0x200) && id0 != 0xDF && !(test(4) && test(2))) {
+    if (test(0x80) && updateMenuInput() == 2 && test(0x200) && id0 != 0xDF && !(test(4) && test(2))) {
         playerFlags &= ~0x40000;
         D_80093D7C = shooterObj->angle;
         lv = level();
@@ -663,7 +663,7 @@ void func_8003EC10(s16 arg0) {
         return;
     }
     flags = 1;
-    if ((held & 4) && !func_80041940()) {
+    if ((held & 4) && !getMenuState()) {
         playerFlags &= ~0x40000;
         playerFlags &= ~0x4000;
         if (!test(1)) {

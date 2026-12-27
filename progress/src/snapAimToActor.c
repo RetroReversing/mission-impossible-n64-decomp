@@ -1,18 +1,20 @@
-typedef struct { f32 x, y, z; } V;
-typedef struct { u8 p0[0x12]; u8 kind; u8 p13[5]; V pos; u8 p24[0x20]; f32 ang; } Obj;
-typedef struct { V a; V b; V best; V cur; V p30; u8 p3C[0x10]; V out; V hit; u8 p64[0x24]; f32 ang; } R;
-Obj **getActorList(void);
+typedef struct { f32 x, y, z; } Vec3;
+typedef struct { u8 pad0[0x12]; u8 kind; u8 pad13[5]; Vec3 pos; u8 pad24[0x20]; f32 ang; } ActorObj;
+typedef struct { Vec3 a; Vec3 b; Vec3 best; Vec3 cur; Vec3 p30; u8 p3C[0x10]; Vec3 out; Vec3 hit; u8 p64[0x24]; f32 ang; } AimState;
+ActorObj **getActorList(void);
 s16 getActorCount(void);
-u8 isWithinAimCone(Obj *, R *, f32 *, s32);
-V func_800224A8(Obj *, R *, s32);
+u8 isWithinAimCone(ActorObj *, AimState *, f32 *, s32);
+Vec3 func_800224A8(ActorObj *, AimState *, s32);
 f32 cosRad(f32);
 f32 sinRad(f32);
 
-s32 func_800246F4(R *r) {
-    V dir;
-    V d;
-    Obj **list;
-    Obj *o;
+/* Looks for a kind-1 actor inside the aim cone whose hit point beats the best so far, and
+ * moves the aim output to that actor's position. Returns 1 if the aim was updated. */
+s32 snapAimToActor(AimState *r) {
+    Vec3 dir;
+    Vec3 d;
+    ActorObj **list;
+    ActorObj *o;
     u16 i;
     s32 found;
 

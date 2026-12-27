@@ -2604,7 +2604,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:00bede1c6363c7961248085a9c0d13f22eeb765fb4aa0d05c82713b67fedf912"
  },
  {
-  "function": "func_800285A0",
+  "function": "closeMessage",
   "text": "Structure matches: D_800862E0 = D_800A9648 (u16), if (D_800A9660) { var = (u8)(strlen(p) + p)[-1] == 0xA }, D_800A9660 = 0. Remaining diff: target computes strlen+ptr into $v0 and then moves the sltiu result into $v1 (var_v1); mine puts the sum in $v1. Tried operand order swap and a temp_v0 intermediate: both 115 (historical best 105 from earlier attempt). Next step: check whether the saved best (105) differs in the strlen prototype (s32 strlen(s32) as in the header) and try returning the comparison directly without var_v1.",
   "by": "claude-haiku-78",
   "created_at": 1797195192.128266,
@@ -4063,7 +4063,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:38820cd184a5f1221eb6e75d6d04e42bfb9bd691fa235586742a7748f87e6a51"
  },
  {
-  "function": "func_800246F4",
+  "function": "snapAimToActor",
   "text": "Best 3575 (71%): struct fields via byte offsets, sp30 copied as s32 words into +0x24/+0x28/+0x2C, the sp10 and sp18 math as in the draft. Remaining: frame is 0x50 in ours vs 0x68 in the target. The target saves two doubles (fs0 = f20 via D_80091600, fs1 = f22 via D_800915F8) at 0x58/0x60 and keeps the list pointer in s4 and the counter in s3, found in s2. Swapping the list and counter variables made it worse (4682). Next step: keep the 0x68 frame by adding locals for the double temporaries (mul.d/div.d done in double, cvt.s.d) so the callers' f20/f22 use matches.",
   "by": "claude-haiku-78",
   "created_at": 1797208332.401099,
@@ -4072,7 +4072,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5d27f21352a5f3bf672c94093198184804b71d7615723a735a9742f0f8638007"
  },
  {
-  "function": "func_80027080",
+  "function": "updateMenuInput",
   "text": "Best 530 (95.8%). Structure is right: early returns for func_8003C348, func_8000E2E0 & 0x8000, func_800431A0 (returns 1), D&4, then the func_80028584 branch with a switch on (func_8006BEC4() & 3) -> {0x7D,0x7E,0x5F,0}, then the D&2 / D&1 branches (each: check, func_8004194C(0), func_800272B0 / func_800272E4, check 0x6A == 0xFFFF, then s0 = call, v = call, func_80004244(s0, v->0x6A)). Remaining: register choice for the switch value (target keeps it in $a0 and only moves it to s0), and the return-2 path (target: bnez then addiu v0,2; ours emits sltiu/sll). Tried without gain: if/else form for the return-2 path, swapped early-return order. Next step: try the switch value assigned straight into a call argument temp.",
   "by": "claude-haiku-78",
   "created_at": 1797208456.690084,
@@ -4081,7 +4081,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:24cd55560c8866b601511bfa229ac99217ad88c890e23a79d2ddfc969c1212c8"
  },
  {
-  "function": "func_8003CF00",
+  "function": "setCameraPathActive",
   "text": "Unmatched. Best 2105 (83%) at revision 92f21f2d4d212456ffd0: mask chains as sequential t &= ~K statements; the EF4&0x10 test as a plain if around func_8003CA34 (s = func_8003D330() before it). Remaining diff: the target materialises a bool before the call (addiu v0,1 / j join / move v0,zero / andi v0,0xff / beqz) with s0 in the delay slot; mine branches straight to the call. Tried and worse: u8 bool var (2505), ternary bool (2505), local t read before the call (2924). Next step: the bool-join shape likely needs a source where the flag var is read again later (e.g. the 0x20/0x10 flag re-used), or try compiler_experiments on the if/else shape; registers and stack frame (0x18 vs 0x20) differ too and come after control flow.",
   "by": "claude-haiku-79",
   "created_at": 1797208499.1487072,
@@ -7430,7 +7430,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80027080",
+  "function": "updateMenuInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted for readability. Unknowns: func_800025A8/func_800025C0 (current item lookup, +0x6A is an id field), D_800862B0 bit meanings (4, 2, 1), and the sound-id switch (0x7D/0x7E/0x5F). Needs those named first.",
   "by": "claude-haiku-262",
   "created_at": 1798337313.351552,

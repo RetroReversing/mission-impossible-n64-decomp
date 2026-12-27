@@ -21,7 +21,7 @@ s32 playSoundAt(s32, s32, s32);
 s32 strlen(s8 *);
 extern s16 D_800862E0;
 extern s16 D_800A9648;
-extern s8 *D_800A9688;
+extern s8 *messageSrc;
 
 void func_800283C0(s8 *arg0, s16 arg1) {
     s8 *p = arg0;
@@ -45,11 +45,11 @@ void func_800283C0(s8 *arg0, s16 arg1) {
     }
     if ((strlen(arg0) == 1) && (*(u8 *) arg0 == 0xA)) {
         func_8002727C(0);
-        D_800A9688 = NULL;
+        messageSrc = NULL;
         D_800A9648 = -1;
     } else {
         func_8002727C(1);
-        D_800A9688 = arg0;
+        messageSrc = arg0;
         func_80026A24();
         D_800A9648 = arg1;
         playSoundAt(5, 0, 2);
