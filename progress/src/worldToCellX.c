@@ -3,18 +3,18 @@ extern s32 pathGridWidth;
 extern f32 pathGridOriginX;
 extern s32 pathCellSize;
 
-s32 worldToCellX(f32 arg0) {
-    f32 temp_fv1;
-    s32 temp_v1;
-    s32 var_v0;
-    s32 var_v1;
+/* Converts a world X coordinate to a path grid column; returns 0 when it is left of the grid or past its width. */ s32 worldToCellX(f32 worldX) {
+    f32 cellF;
+    s32 cellIndex16;
+    s32 column;
+    s32 cellIndex;
 
-    var_v0 = 0;
-    if (!(arg0 < pathGridOriginX)) {
-        temp_fv1 = (arg0 - pathGridOriginX) / (f32) pathCellSize;
-        var_v1 = (u32)temp_fv1;
-        temp_v1 = var_v1 & 0xFFFF;
-        var_v0 = temp_v1 & -(temp_v1 < pathGridWidth);
+    column = 0;
+    if (!(worldX < pathGridOriginX)) {
+        cellF = (worldX - pathGridOriginX) / (f32) pathCellSize;
+        cellIndex = (u32)cellF;
+        cellIndex16 = cellIndex & 0xFFFF;
+        column = cellIndex16 & -(cellIndex16 < pathGridWidth);
     }
-    return var_v0;
+    return column;
 }

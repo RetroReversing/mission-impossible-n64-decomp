@@ -36,7 +36,7 @@ typedef struct Voice {
 } Voice;
 
 void alSynStopVoice(void *, void *);
-void voice_slot_restart(Voice *, s32);
+void restartVoiceSlot(Voice *, s32);
 void envStepRamp(Voice *);
 void voiceVolumeRampStep(Voice *);
 f32 blinkTick(Voice *);
@@ -66,7 +66,7 @@ s32 updateAudioVoices(void) {
             continue;
         }
         if (voice->f04 != 0) {
-            voice_slot_restart(voice, voiceIdx);
+            restartVoiceSlot(voice, voiceIdx);
         }
         voice->time += voice->f94;
         if (voice->f92 != 0x7FFF) {

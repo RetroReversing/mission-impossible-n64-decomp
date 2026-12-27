@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798347603.772842,
- "revision": 2382,
+ "saved_at": 1798347868.2662559,
+ "revision": 2389,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -958,7 +958,7 @@
   "worldToCellX": {
    "vram": 2147533588,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "worldToCellZ": {
    "vram": 2147533732,
@@ -1860,11 +1860,10 @@
    "matched_by": "manual-2f6059715cf24463",
    "readable": true
   },
-  "func_8001EFC0": {
+  "boxOverlapsXZ": {
    "vram": 2147610560,
    "matched_by": "manual-4057a474d8c84993",
-   "readable": false,
-   "build": "src/main/func_8001EFC0.c"
+   "readable": true
   },
   "boxOverlapsSlope": {
    "vram": 2147610704,
@@ -4246,17 +4245,15 @@
    "matched_by": "manual-16f2e98282d146ed",
    "readable": true
   },
-  "func_80050798": {
+  "findSpawnRecord": {
    "vram": 2147813272,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_80050798.c"
+   "readable": true
   },
-  "func_80050828": {
+  "findRecordById": {
    "vram": 2147813416,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_80050828.c"
+   "readable": true
   },
   "getMenuDirection": {
    "vram": 2147813560,
@@ -5497,10 +5494,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005A1D8": {
+  "loadStageBanks": {
    "vram": 2147852760,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_8005A268": {
    "vram": 2147852904,
@@ -7559,11 +7556,10 @@
    "readable": true,
    "build": "src/audio/updateSeqChannel.c"
   },
-  "voice_slot_restart": {
+  "restartVoiceSlot": {
    "vram": 2147944152,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/voice_slot_restart.c"
+   "readable": true
   },
   "seqUpdateVolPan": {
    "vram": 2147944292,
@@ -8539,8 +8535,7 @@
   "alResampleNew": {
    "vram": 2147987380,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alResampleNew.c"
+   "readable": true
   },
   "alAuxBusNew": {
    "vram": 2147987520,
@@ -10818,7 +10813,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001EFC0",
+   "name": "boxOverlapsXZ",
    "vram": 2147610560,
    "size": 144,
    "status": "open"
@@ -13494,13 +13489,13 @@
    "status": "open"
   },
   {
-   "name": "func_80050798",
+   "name": "findSpawnRecord",
    "vram": 2147813272,
    "size": 144,
    "status": "open"
   },
   {
-   "name": "func_80050828",
+   "name": "findRecordById",
    "vram": 2147813416,
    "size": 144,
    "status": "open"
@@ -14868,7 +14863,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A1D8",
+   "name": "loadStageBanks",
    "vram": 2147852760,
    "size": 144,
    "status": "open"
@@ -17184,7 +17179,7 @@
    "status": "open"
   },
   {
-   "name": "voice_slot_restart",
+   "name": "restartVoiceSlot",
    "vram": 2147944152,
    "size": 140,
    "status": "open"
@@ -20294,6 +20289,12 @@
    "kind": "func"
   },
   {
+   "name": "boxOverlapsXZ",
+   "address": 2147610560,
+   "size": 144,
+   "kind": "func"
+  },
+  {
    "name": "boxOverlapsSlope",
    "address": 2147610704,
    "size": 380,
@@ -21566,6 +21567,12 @@
    "kind": "func"
   },
   {
+   "name": "findRecordById",
+   "address": 2147813416,
+   "size": 144,
+   "kind": "func"
+  },
+  {
    "name": "getMenuDirection",
    "address": 2147813560,
    "size": 152,
@@ -21872,6 +21879,12 @@
    "kind": "func"
   },
   {
+   "name": "getPrevRectIds",
+   "address": 2147838544,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "getPrevRectCount",
    "address": 2147838556,
    "size": 12,
@@ -22013,6 +22026,18 @@
    "name": "getInteractorPathFlags",
    "address": 2147852160,
    "size": 160,
+   "kind": "func"
+  },
+  {
+   "name": "loadStageBanks",
+   "address": 2147852760,
+   "size": 144,
+   "kind": "func"
+  },
+  {
+   "name": "isPrevRectId",
+   "address": 2147852964,
+   "size": 140,
    "kind": "func"
   },
   {
@@ -23144,7 +23169,7 @@
    "kind": "func"
   },
   {
-   "name": "voice_slot_restart",
+   "name": "restartVoiceSlot",
    "address": 2147944152,
    "size": 140,
    "kind": "func"
@@ -25208,6 +25233,12 @@
    "kind": "data"
   },
   {
+   "name": "recordTable",
+   "address": 2148049144,
+   "size": 16,
+   "kind": "data"
+  },
+  {
    "name": "spawnTable",
    "address": 2148049540,
    "size": 612,
@@ -27074,6 +27105,12 @@
    "kind": "bss"
   },
   {
+   "name": "prevRectIds",
+   "address": 2148178080,
+   "size": 32,
+   "kind": "bss"
+  },
+  {
    "name": "pathMaxLen",
    "address": 2148178112,
    "size": 4,
@@ -28569,7 +28606,7 @@
   },
   {
    "address": 2148049144,
-   "type": "Info2[]",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -28579,7 +28616,7 @@
   },
   {
    "address": 2148049540,
-   "type": "Info2[]",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -32677,6 +32714,7 @@
   "alLoadParam": "audio",
   "alLowPassSetCutoff": "audio",
   "alRaw16Pull": "audio",
+  "alResampleNew": "audio",
   "alResampleParam": "audio",
   "alResamplePull": "audio",
   "alSynAllocFX": "audio",
@@ -32717,6 +32755,7 @@
   "boxInViewCone": "collision",
   "boxOverlapsSlope": "collision",
   "boxOverlapsSlopeZ": "collision",
+  "boxOverlapsXZ": "collision",
   "buildCameraMatrices": "gfx",
   "buildModelDl": "gfx",
   "buildNodeAreaLists": "collision",
@@ -32836,6 +32875,8 @@
   "findNamedEntry": "disk",
   "findPathAStar": "ai",
   "findPathRoute": "ai",
+  "findRecordById": "ai",
+  "findSpawnRecord": "ai",
   "findSweepHit": "collision",
   "findTaskListIndex": "ai",
   "findTaskVirtualValue": "ai",
@@ -32908,6 +32949,7 @@
   "loadPathGrid": "ai",
   "loadSaveSlot": "save",
   "loadSaveSlots": "save",
+  "loadStageBanks": "ai",
   "makeRotYMtxF": "gfx",
   "makeShotRay": "collision",
   "makeYRotMatrix": "gfx",
@@ -33014,6 +33056,7 @@
   "resetVoice": "audio",
   "resolveDispBanks": "disk",
   "resolveSweepPosition": "collision",
+  "restartVoiceSlot": "audio",
   "resumeSoundSlots": "audio",
   "romDmaRead": "disk",
   "rotateVec2Deg": "camera",
@@ -33239,6 +33282,7 @@
   "waitMilliseconds": "save",
   "walkSplitTree": "collision",
   "worldToCell": "collision",
+  "worldToCellX": "ai",
   "worldToCellZ": "ai",
   "wrappedTextHeight": "gfx",
   "writeAndVerifySave": "save",

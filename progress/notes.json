@@ -1515,7 +1515,7 @@
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:356f407537096b25c0da790107d1fcfac71246db61f1d2be54e93952039562a0"
  },
  {
-  "function": "func_80050798",
+  "function": "findSpawnRecord",
   "text": "Best 880 (75%): do-while form with s16 i, stride 0x12, sentinel -1, `if (D[off]==arg0) return &D+off;` inside loop. Remaining diff: target matches with bnel (i++ in the branch delay slot, match path jumps to shared epilogue at +0x88), so the match arm must be the fallthrough-to-loop-tail shape, and the return -1 is a shared exit. A single-exit `ret` variable with break scored 2755 (worse). Next step: write the loop as `if (D[off] != arg0) { i++; ... continue }` so the i++ sits in the bnel delay slot; then fix registers ($a1 holds sign-extended arg0, $a3 holds &D).",
   "by": "claude-haiku-78",
   "created_at": 1797182454.345938,
@@ -2738,7 +2738,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e79f7f16762bc2b03966567690648f4fefb77b590b5de95c9891afa463b95a39"
  },
  {
-  "function": "func_8001EFC0",
+  "function": "boxOverlapsXZ",
   "text": "Best score 285 (revision e1379aba7e37075ca72e, 92% match). Early-return chain: t0=(s32)(arg0+0xC + arg2[0]) and a3=(s32)(arg0+0x18 + arg2[0]) up front; return 0 if s16[0] >= a3, if t0 >= s16[6], if s16[4] >= (s32)(arg0+0x20 + arg2[8]); final return 1 unless t1 >= s16[0xA], t1=(s32)(arg0+0x14 + arg2[8]). Latest variant (revision 2cd4d2edf898, also 285) with f32 locals loaded in target order: remaining diff is only the t0 register ($a0 vs $t0 in final slt) and two target nops in delay slots (lines 10 and 28), i.e. a branch/label shape difference. Tried worse: nested-if with var_v0 (1185/610), && chain (2255), branch-likely tail (485). Next step: express the two tail tests so the compiler emits a delay-slot nop, e.g. make the t0 test a separate return-value variable, or add a no-op-free label between the 0x14/0x20 block and the final compare.",
   "by": "claude-haiku-79",
   "created_at": 1797196197.46,
@@ -5913,7 +5913,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2bfa70a7dfc0e17995e98f6bfbf722c3becc693675d67e7d792324ec2570cb59"
  },
  {
-  "function": "func_80050828",
+  "function": "findRecordById",
   "text": "Best 1250 (65.2%): the for(;;) form with key = arg0 declared first, the sentinel check on D_8008A0F8, and a 18-byte record walk: key at &D_8008A108 + 18*i, return &D_8008A0F8 + 18*i, with the -1 end sentinel at &D_8008A0F8 + 18*i. The target's loop is `bnel` (branch-likely) to the increment block, so the equal case falls through to the return. Tried and worse: the plain while(1) form (2440), key copied after i=0 (1350), arg0 typed s32 with key = arg0 (same 1250, no change). Remaining diff: the target keeps key sign-extended in $a1 (sll/sra right after the sentinel check) and holds -1 in $a2 and the table base in $a3; the candidate recomputes these. Next step (untested): try s16 key declared after the first sentinel check with key kept as s32 for the compare, or a try_local_repairs pass on revision af3fc6cace583a329639 (structured_backedge / branch_orientation families).",
   "by": "claude-haiku-79",
   "created_at": 1797230470.50804,

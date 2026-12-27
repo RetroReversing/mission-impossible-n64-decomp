@@ -7,7 +7,7 @@ typedef struct { s32 unk0; Body *body; u8 pad8[0x10]; V3 pos; u8 pad24[0x38]; vo
 u8 objHasFlagBits(void *, s32);
 void getActorBounds(Actor *, V3 *, f32 *, f32);
 u8 boxOverlapsSlopeZ(V3 *, Wall *, f32);
-u8 func_8001EFC0(V3 *, Wall *, V3 *);
+u8 boxOverlapsXZ(V3 *, Wall *, V3 *);
 u8 boxOverlapsSlope(V3 *, Wall *, f32);
 s16 collectNearbyAreas(V3 *, s16 *, V3 *);
 void worldToCell(SV3 *);
@@ -201,7 +201,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                     if (pts[0].y < collisionBoxes.walls[*list].y0) {
                         d = arg1->y + func_8003C234() - arg0->pos.y;
                         if (pts[2].y + d >= collisionBoxes.walls[*list].y0 - 10 && pts[2].y <= collisionBoxes.walls[*list].y0) {
-                            if (func_8001EFC0(pts, &collisionBoxes.walls[*list], arg1)) {
+                            if (boxOverlapsXZ(pts, &collisionBoxes.walls[*list], arg1)) {
                                 d = pts[2].y + d - (collisionBoxes.walls[*list].y0 - 10);
                                 arg1->y -= d;
                                 hit = 1;

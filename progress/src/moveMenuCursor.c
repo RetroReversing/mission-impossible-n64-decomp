@@ -1,7 +1,7 @@
 typedef struct { u16 m0; u16 m2; u16 m4; s16 m6; s16 m8; s16 mA; s16 mC; u16 mE; s16 m10; } Info;
 typedef struct { s16 m0; u16 m2; u16 m4; s16 m6; s16 m8; s16 mA; s16 mC; u16 mE; u16 m10; } Info2;
-extern Info2 D_8008A0F8[];
-extern Info2 D_8008A284[];
+extern Info2 recordTable[];
+extern Info2 spawnTable[];
 extern s16 menuSelTable[][10];
 extern s16 (*menuPartTable[])[10];
 extern u8 lastMenuPart;
@@ -13,18 +13,18 @@ u16 playSoundAt(u16, void *, u16);
 
 static inline Info2 *findA(s16 id) {
     s16 i;
-    for (i = 0; D_8008A0F8[i].m0 != -1; i++) {
-        if ((s16) D_8008A0F8[i].m10 == id) {
-            return &D_8008A0F8[i];
+    for (i = 0; recordTable[i].m0 != -1; i++) {
+        if ((s16) recordTable[i].m10 == id) {
+            return &recordTable[i];
         }
     }
     return (Info2 *) -1;
 }
 static inline Info2 *findB(s16 id) {
     s16 i;
-    for (i = 0; D_8008A284[i].m0 != -1; i++) {
-        if (D_8008A284[i].m0 == id) {
-            return &D_8008A284[i];
+    for (i = 0; spawnTable[i].m0 != -1; i++) {
+        if (spawnTable[i].m0 == id) {
+            return &spawnTable[i];
         }
     }
     return (Info2 *) -1;

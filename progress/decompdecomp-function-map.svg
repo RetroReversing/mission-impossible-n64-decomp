@@ -887,7 +887,7 @@
 <g><title>boxOverlapsSlopeZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001EFC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>boxOverlapsXZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>boxOverlapsSlope: {&#x27;matched&#x27;: 1}</title>
@@ -2225,10 +2225,10 @@
 <g><title>buildModelDl: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80050798: {&#x27;matched&#x27;: 1}</title>
+<g><title>findSpawnRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80050828: {&#x27;matched&#x27;: 1}</title>
+<g><title>findRecordById: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getMenuDirection: {&#x27;matched&#x27;: 1}</title>
@@ -2603,7 +2603,7 @@
 <g><title>func_80056A24: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056A50: {&#x27;matched&#x27;: 1}</title>
+<g><title>getPrevRectIds: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getPrevRectCount: {&#x27;matched&#x27;: 1}</title>
@@ -2912,7 +2912,7 @@
 <g><title>func_8005A1CC: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A1D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadStageBanks: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005A268: {&#x27;matched&#x27;: 1}</title>
@@ -2921,7 +2921,7 @@
 <g><title>func_8005A29C: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A2A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>isPrevRectId: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005A330: {&#x27;matched&#x27;: 1}</title>
@@ -4070,7 +4070,7 @@
 <g><title>updateSeqChannel: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>voice_slot_restart: {&#x27;matched&#x27;: 1}</title>
+<g><title>restartVoiceSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>seqUpdateVolPan: {&#x27;matched&#x27;: 1}</title>
