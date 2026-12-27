@@ -121,7 +121,7 @@ M2C_UNK func_8005FE08(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FE30(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSelectObj(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorValue(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005FF80(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetStageTimer(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FFE8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060040(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptMoveActorToPoint(s32, s32, M2C_UNK);           /* extern */
@@ -461,7 +461,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetInteractorValue(arg0, arg1, arg2);
         return;
     case 0xC3:
-        func_8005FF80(arg0, arg1, arg2);
+        scriptSetStageTimer(arg0, arg1, arg2);
         return;
     case 0xC4:
         func_8005EFF0(arg0, arg1, arg2);

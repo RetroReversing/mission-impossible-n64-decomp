@@ -23,7 +23,7 @@ void func_80035CC0(void); /* matched callee */
 void func_80046140(void); /* matched callee */
 void func_80046BF8(void); /* matched callee */
 void func_80053310(void); /* matched callee */
-void func_80054B70(void); /* matched callee */
+void initBankSystem(void); /* matched callee */
 void func_800632B8(void); /* matched callee */
 void func_8006858C(s32); /* matched callee */
 s32 initRomDma(s32); /* matched callee */
@@ -61,7 +61,7 @@ extern M2C_UNK func_80048AB4;
     func_80028CB8();
     initAnimBanks();
     func_80053310();
-    func_80054B70();
+    initBankSystem();
     func_80056BC0();
     initMessageState();
     func_80028604();

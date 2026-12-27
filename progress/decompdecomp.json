@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798350658.9046998,
- "revision": 2458,
+ "saved_at": 1798350870.718508,
+ "revision": 2465,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2725,11 +2725,10 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "func_80034158": {
+  "isPointInBox": {
    "vram": 2147696984,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80034158.c"
+   "readable": true
   },
   "isSpanInBox": {
    "vram": 2147697088,
@@ -4614,10 +4613,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80054B70": {
+  "initBankSystem": {
    "vram": 2147830640,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "clearBankSlotsCache": {
    "vram": 2147830744,
@@ -5058,35 +5057,30 @@
    "readable": false,
    "build": "src/main/func_800579C8.c"
   },
-  "func_80057A30": {
+  "scriptGetInteractorLinkValue": {
    "vram": 2147842608,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80057A30.c"
+   "readable": true
   },
-  "func_80057A98": {
+  "scriptGetInteractorValue": {
    "vram": 2147842712,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80057A98.c"
+   "readable": true
   },
-  "func_80057B00": {
+  "scriptGetInteractorActorValue": {
    "vram": 2147842816,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80057B00.c"
+   "readable": true
   },
-  "func_80057B68": {
+  "scriptGetInteractorField20": {
    "vram": 2147842920,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80057B68.c"
+   "readable": true
   },
-  "func_80057BD0": {
+  "scriptGetInteractorField44": {
    "vram": 2147843024,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80057BD0.c"
+   "readable": true
   },
   "func_80057C38": {
    "vram": 2147843128,
@@ -6153,10 +6147,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005FF80": {
+  "scriptSetStageTimer": {
    "vram": 2147876736,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005FFE8": {
    "vram": 2147876840,
@@ -7495,8 +7489,7 @@
   "chanUpdateLimit": {
    "vram": 2147944924,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/chanUpdateLimit.c"
+   "readable": true
   },
   "envStepRamp": {
    "vram": 2147945028,
@@ -11730,7 +11723,7 @@
    "status": "open"
   },
   {
-   "name": "func_80034158",
+   "name": "isPointInBox",
    "vram": 2147696984,
    "size": 104,
    "status": "open"
@@ -13854,7 +13847,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054B70",
+   "name": "initBankSystem",
    "vram": 2147830640,
    "size": 104,
    "status": "open"
@@ -14346,31 +14339,31 @@
    "status": "open"
   },
   {
-   "name": "func_80057A30",
+   "name": "scriptGetInteractorLinkValue",
    "vram": 2147842608,
    "size": 104,
    "status": "open"
   },
   {
-   "name": "func_80057A98",
+   "name": "scriptGetInteractorValue",
    "vram": 2147842712,
    "size": 104,
    "status": "open"
   },
   {
-   "name": "func_80057B00",
+   "name": "scriptGetInteractorActorValue",
    "vram": 2147842816,
    "size": 104,
    "status": "open"
   },
   {
-   "name": "func_80057B68",
+   "name": "scriptGetInteractorField20",
    "vram": 2147842920,
    "size": 104,
    "status": "open"
   },
   {
-   "name": "func_80057BD0",
+   "name": "scriptGetInteractorField44",
    "vram": 2147843024,
    "size": 104,
    "status": "open"
@@ -15582,7 +15575,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005FF80",
+   "name": "scriptSetStageTimer",
    "vram": 2147876736,
    "size": 104,
    "status": "open"
@@ -20912,6 +20905,12 @@
    "kind": "func"
   },
   {
+   "name": "isPointInBox",
+   "address": 2147696984,
+   "size": 104,
+   "kind": "func"
+  },
+  {
    "name": "isSpanInBox",
    "address": 2147697088,
    "size": 124,
@@ -21992,6 +21991,12 @@
    "kind": "func"
   },
   {
+   "name": "initBankSystem",
+   "address": 2147830640,
+   "size": 104,
+   "kind": "func"
+  },
+  {
    "name": "clearBankSlotsCache",
    "address": 2147830744,
    "size": 36,
@@ -22187,6 +22192,42 @@
    "name": "scriptRandomInRange",
    "address": 2147842328,
    "size": 176,
+   "kind": "func"
+  },
+  {
+   "name": "scriptGetInteractorLinkField4",
+   "address": 2147842504,
+   "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "scriptGetInteractorLinkValue",
+   "address": 2147842608,
+   "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "scriptGetInteractorValue",
+   "address": 2147842712,
+   "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "scriptGetInteractorActorValue",
+   "address": 2147842816,
+   "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "scriptGetInteractorField20",
+   "address": 2147842920,
+   "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "scriptGetInteractorField44",
+   "address": 2147843024,
+   "size": 104,
    "kind": "func"
   },
   {
@@ -22835,6 +22876,12 @@
    "name": "scriptSetInteractorValue",
    "address": 2147876576,
    "size": 160,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetStageTimer",
+   "address": 2147876736,
+   "size": 104,
    "kind": "func"
   },
   {
@@ -27128,6 +27175,12 @@
    "kind": "bss"
   },
   {
+   "name": "bankEntryCount",
+   "address": 2148124520,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
    "name": "menuEntries",
    "address": 2148124528,
    "size": 16,
@@ -27590,6 +27643,12 @@
    "kind": "bss"
   },
   {
+   "name": "mainThreadStack",
+   "address": 2148170320,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "pathNextNodeId",
    "address": 2148170324,
    "size": 4,
@@ -27815,6 +27874,12 @@
    "name": "messageSrc",
    "address": 2148177544,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "mainThread",
+   "address": 2148177552,
+   "size": 432,
    "kind": "bss"
   },
   {
@@ -31748,7 +31813,7 @@
   },
   {
    "address": 2148124512,
-   "type": "Tab *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -33468,6 +33533,7 @@
   "__osPfsGetOneChannelData": "os",
   "__osPfsGetStatus": "os",
   "__osPfsRequestOneChannel": "os",
+  "__osSiGetAccess": "os",
   "__osSiRawStartDma": "os",
   "__osSpRawStartDma": "os",
   "__osTimerInterrupt": "gfx",
@@ -33588,6 +33654,7 @@
   "cameraSetTarget": "camera",
   "cameraUpdateView": "camera",
   "cellDistSq": "ai",
+  "chanUpdateLimit": "audio",
   "checkActorBoxHits": "collision",
   "checkActorSight": "ai",
   "checkAttackHit": "collision",
@@ -33747,6 +33814,7 @@
   "inflateFromSource": "disk",
   "inflateStored": "disk",
   "initAnimBanks": "audio",
+  "initBankSystem": "disk",
   "initControllerPaks": "disk",
   "initControllers": "disk",
   "initEntityPath": "ai",
@@ -33766,6 +33834,7 @@
   "isDrawEnabled": "gfx",
   "isInCone": "camera",
   "isObjInFrontOfPlayer": "camera",
+  "isPointInBox": "collision",
   "isPrevRectId": "ai",
   "isSoundPlayingForObj": "audio",
   "isSpanInBox": "collision",
@@ -33961,7 +34030,12 @@
   "scriptEntityPath": "ai",
   "scriptFindActorTask": "ai",
   "scriptGetActorAnimPercent": "ai/script",
+  "scriptGetInteractorActorValue": "ai/script",
+  "scriptGetInteractorField20": "ai/script",
+  "scriptGetInteractorField44": "ai/script",
   "scriptGetInteractorFlag": "ai/script",
+  "scriptGetInteractorLinkValue": "ai/script",
+  "scriptGetInteractorValue": "ai/script",
   "scriptGetObjFloorHeight": "ai/script",
   "scriptGetSupportTaskId": "ai",
   "scriptInitObjTask": "ai",
@@ -34019,6 +34093,7 @@
   "scriptSetSightAndAim": "ai",
   "scriptSetSightSpot": "ai",
   "scriptSetSoundSource": "audio",
+  "scriptSetStageTimer": "ai/script",
   "scriptSetViewOrigin": "ai",
   "scriptSnapActorHeight": "ai",
   "scriptSnapActorToFloor": "ai",

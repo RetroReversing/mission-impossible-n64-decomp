@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -22,20 +21,21 @@ s8 *loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
 extern s32 osTvType;
 extern s32 bankSlots;
 extern s8 *bankDataBase;
-extern s16 D_8009C768;
+extern s16 bankEntryCount;
 extern M2C_UNK D_801470;
 extern M2C_UNK D_82A280;
 
-void func_80054B70(void) {
-    M2C_UNK var_a1;
-    s8 *temp_v0;
+/* Loads the bank archive, records its entry count and creates the bank cache table. The cache size depends on TV type. */
+void initBankSystem(void) {
+    M2C_UNK cacheSize;
+    s8 *archive;
 
-    temp_v0 = loadArchive(&D_801470, &D_82A280);
-    bankDataBase = temp_v0;
-    D_8009C768 = getBankEntryCount(temp_v0);
-    var_a1 = 0xBB8;
+    archive = loadArchive(&D_801470, &D_82A280);
+    bankDataBase = archive;
+    bankEntryCount = getBankEntryCount(archive);
+    cacheSize = 0xBB8;
     if (osTvType != 0) {
-        var_a1 = 0xE10;
+        cacheSize = 0xE10;
     }
-    bankSlots = cacheCreateTable(0xA, var_a1);
+    bankSlots = cacheCreateTable(0xA, cacheSize);
 }
