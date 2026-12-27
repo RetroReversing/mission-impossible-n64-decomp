@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798353240.544676,
- "revision": 2530,
+ "saved_at": 1798353391.359235,
+ "revision": 2534,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2232,10 +2232,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80027B0C": {
+  "freeMessageFonts": {
    "vram": 2147646220,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80027B5C": {
    "vram": 2147646300,
@@ -3849,8 +3849,7 @@
   "func_80046C50": {
    "vram": 2147773520,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046C50.c"
+   "readable": false
   },
   "func_80046C6C": {
    "vram": 2147773548,
@@ -4200,10 +4199,10 @@
    "matched_by": "manual-7cbd4efbb9f84d3a",
    "readable": true
   },
-  "func_80050E74": {
+  "runMenuBlipSelect": {
    "vram": 2147815028,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "runSelectMenuIntro": {
    "vram": 2147815108,
@@ -4799,10 +4798,10 @@
    "matched_by": "manual-6b46067b5bc94ffe",
    "readable": true
   },
-  "func_800566B0": {
+  "loadRectList": {
    "vram": 2147837616,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80056700": {
    "vram": 2147837696,
@@ -6744,11 +6743,10 @@
    "matched_by": "manual-1dcc30f10ca64344",
    "readable": true
   },
-  "func_800682D0": {
+  "initObjState": {
    "vram": 2147910352,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800682D0.c"
+   "readable": true
   },
   "offsetObjectPosition": {
    "vram": 2147910432,
@@ -6818,11 +6816,10 @@
    "matched_by": "manual-c6d8f6c037a348f4",
    "readable": true
   },
-  "func_80068990": {
+  "freeObjBuffers": {
    "vram": 2147912080,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80068990.c"
+   "readable": true
   },
   "getBankInfo": {
    "vram": 2147912160,
@@ -7684,20 +7681,20 @@
    "readable": false,
    "build": "src/main/func_80071F50.c"
   },
-  "func_80071F60": {
+  "readNoteRandomOffset": {
    "vram": 2147950432,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80071FB0": {
+  "readRandomizedNoteAlt": {
    "vram": 2147950512,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80072000": {
+  "readRandomizedNote": {
    "vram": 2147950592,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80072050": {
    "vram": 2147950672,
@@ -7835,8 +7832,7 @@
   "alSynAddPlayer": {
    "vram": 2147955664,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alSynAddPlayer.c"
+   "readable": true
   },
   "alSynAllocVoice": {
    "vram": 2147955744,
@@ -11076,7 +11072,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027B0C",
+   "name": "freeMessageFonts",
    "vram": 2147646220,
    "size": 80,
    "status": "open"
@@ -13326,7 +13322,7 @@
    "status": "open"
   },
   {
-   "name": "func_80050E74",
+   "name": "runMenuBlipSelect",
    "vram": 2147815028,
    "size": 80,
    "status": "open"
@@ -14010,7 +14006,7 @@
    "status": "open"
   },
   {
-   "name": "func_800566B0",
+   "name": "loadRectList",
    "vram": 2147837616,
    "size": 80,
    "status": "open"
@@ -16230,7 +16226,7 @@
    "status": "open"
   },
   {
-   "name": "func_800682D0",
+   "name": "initObjState",
    "vram": 2147910352,
    "size": 80,
    "status": "open"
@@ -16314,7 +16310,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068990",
+   "name": "freeObjBuffers",
    "vram": 2147912080,
    "size": 80,
    "status": "open"
@@ -17304,19 +17300,19 @@
    "status": "open"
   },
   {
-   "name": "func_80071F60",
+   "name": "readNoteRandomOffset",
    "vram": 2147950432,
    "size": 80,
    "status": "open"
   },
   {
-   "name": "func_80071FB0",
+   "name": "readRandomizedNoteAlt",
    "vram": 2147950512,
    "size": 80,
    "status": "open"
   },
   {
-   "name": "func_80072000",
+   "name": "readRandomizedNote",
    "vram": 2147950592,
    "size": 80,
    "status": "open"
@@ -17838,7 +17834,7 @@
    "status": "asm"
   },
   {
-   "name": "func_80076AA0",
+   "name": "setIntState",
    "vram": 2147969696,
    "size": 160,
    "status": "asm"
@@ -20636,6 +20632,12 @@
    "kind": "func"
   },
   {
+   "name": "freeMessageFonts",
+   "address": 2147646220,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "showSubtitle",
    "address": 2147646348,
    "size": 436,
@@ -21932,6 +21934,12 @@
    "kind": "func"
   },
   {
+   "name": "runMenuBlipSelect",
+   "address": 2147815028,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "runSelectMenuIntro",
    "address": 2147815108,
    "size": 976,
@@ -22253,6 +22261,12 @@
    "name": "drawMenuBox",
    "address": 2147837136,
    "size": 468,
+   "kind": "func"
+  },
+  {
+   "name": "loadRectList",
+   "address": 2147837616,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -23750,6 +23764,12 @@
    "kind": "func"
   },
   {
+   "name": "initObjState",
+   "address": 2147910352,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "offsetObjectPosition",
    "address": 2147910432,
    "size": 56,
@@ -23801,6 +23821,12 @@
    "name": "loadArchive",
    "address": 2147911712,
    "size": 368,
+   "kind": "func"
+  },
+  {
+   "name": "freeObjBuffers",
+   "address": 2147912080,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -24458,6 +24484,24 @@
    "kind": "func"
   },
   {
+   "name": "readNoteRandomOffset",
+   "address": 2147950432,
+   "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "readRandomizedNoteAlt",
+   "address": 2147950512,
+   "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "readRandomizedNote",
+   "address": 2147950592,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "playSoundOpcode",
    "address": 2147950688,
    "size": 208,
@@ -24929,6 +24973,12 @@
    "name": "__osRestoreInt",
    "address": 2147969568,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "setIntState",
+   "address": 2147969696,
+   "size": 160,
    "kind": "func"
   },
   {
@@ -26429,6 +26479,12 @@
    "name": "menuScreenModels",
    "address": 2148048628,
    "size": 30,
+   "kind": "data"
+  },
+  {
+   "name": "menuBlipTable",
+   "address": 2148048696,
+   "size": 6,
    "kind": "data"
   },
   {
@@ -30266,7 +30322,7 @@
   },
   {
    "address": 2148052800,
-   "type": "s8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -33326,7 +33382,7 @@
   },
   {
    "address": 2148178008,
-   "type": "s32",
+   "type": "s8 *",
    "source": "match"
   },
   {
@@ -33526,7 +33582,7 @@
   },
   {
    "address": 2148247796,
-   "type": "s32",
+   "type": "s8 *",
    "source": "match"
   },
   {
@@ -34237,6 +34293,7 @@
   "alResampleNew": "audio",
   "alResampleParam": "audio",
   "alResamplePull": "audio",
+  "alSynAddPlayer": "audio",
   "alSynAllocFX": "audio",
   "alSynAllocVoice": "audio",
   "alSynNew": "audio",
@@ -34437,6 +34494,7 @@
   "freeAllTaskSlots": "ai",
   "freeAreaData": "collision",
   "freeCachesForHeap": "disk",
+  "freeObjBuffers": "disk",
   "freeObjData": "ai",
   "freeRadarBlip": "hud",
   "freeStageLists": "ai",
@@ -34506,6 +34564,7 @@
   "initItemBounds": "gfx",
   "initMessageState": "gfx",
   "initObjShape": "ai",
+  "initObjState": "math",
   "initParticles": "gfx",
   "initPiAccessQueue": "os",
   "initRomDma": "disk",
@@ -34544,6 +34603,7 @@
   "loadFont": "gfx",
   "loadPakEntryByName": "disk",
   "loadPathGrid": "ai",
+  "loadRectList": "collision",
   "loadSaveSlot": "save",
   "loadSaveSlots": "save",
   "loadSceneFromHeader": "disk",
@@ -34655,6 +34715,9 @@
   "rampVolume": "audio",
   "randomUpTo": "math",
   "readLfoParams": "audio",
+  "readNoteRandomOffset": "audio",
+  "readRandomizedNote": "audio",
+  "readRandomizedNoteAlt": "audio",
   "readSoolHeader": "disk",
   "readSpinEffectParams": "audio",
   "rebuildSlotRings": "menu",
@@ -34688,6 +34751,7 @@
   "runItemMenu": "menu",
   "runKeyPromptPage": "menu",
   "runMainMenu": "menu",
+  "runMenuBlipSelect": "menu",
   "runMenuChoice": "menu",
   "runMenuDescription": "menu",
   "runMenuFade": "menu",
@@ -35758,7 +35822,7 @@
    }
   },
   {
-   "name": "func_80076AA0",
+   "name": "setIntState",
    "vram": 2147969696,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {

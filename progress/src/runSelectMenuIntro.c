@@ -7,7 +7,7 @@ u8 runSelectMenuTitle(void *);
 void drawFillRect(void *, s16, s16, s16, s16, u8, u8, u8, u8);
 void drawMenuBox(void *, s16, s16, s16, s16, u8, u8, u8, u8);
 void drawBlip(void *, s16, u8);
-extern s16 D_80089F38;
+extern s16 menuBlipTable;
 extern s16 D_80089F3E;
 extern s16 D_80089F44;
 extern s16 D_80089F4A;
@@ -36,7 +36,7 @@ s32 runSelectMenuIntro(void *dl) {
         drawBlip(dl, D_80089F4A, 0xFF);
         drawBlip(dl, D_80089F50, 0xFF);
         if (timerExpired(0)) {
-            drawBlip(dl, D_80089F38, 0xFF);
+            drawBlip(dl, menuBlipTable, 0xFF);
             playSoundAt(0x49, 0, 0);
             timerStart(0, 0xA);
             selectMenuState++;
@@ -44,7 +44,7 @@ s32 runSelectMenuIntro(void *dl) {
         break;
     case 3:
         drawFillRect(dl, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
-        drawBlip(dl, D_80089F38, 0xFF);
+        drawBlip(dl, menuBlipTable, 0xFF);
         drawBlip(dl, D_80089F3E, 0xFF);
         drawBlip(dl, D_80089F44, 0xFF);
         drawBlip(dl, D_80089F4A, 0xFF);
@@ -56,7 +56,7 @@ s32 runSelectMenuIntro(void *dl) {
         break;
     default:
         drawFillRect(dl, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
-        drawBlip(dl, D_80089F38, 0xFF);
+        drawBlip(dl, menuBlipTable, 0xFF);
         if (runSelectMenuTitle(dl)) {
             drawBlip(dl, D_80089F3E, 0xFF);
             drawBlip(dl, D_80089F44, 0xFF);

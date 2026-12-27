@@ -27,7 +27,7 @@ s8 func_80047CF8(Msg *, u8, s32);
 u8 runMenuSequence(void);
 s8 selectMenuSubItem(s16);
 u8 saveMenuCursor(void);
-void func_80050E74(void);
+void runMenuBlipSelect(void);
 void runScrollingText(void);
 void runMenuTitleScreen(s16, s16);
 
@@ -83,7 +83,7 @@ loop:
                     if (D_8008AC28 == 2 && D_8008A4E8[pairIdx].unk4 != 0 && D_8008A4E8[pairIdx].unk8 != 0) {
                         func_80047CF8(&D_8008A4E8[pairIdx], 1, 0);
                     }
-                    func_80050E74();
+                    runMenuBlipSelect();
                 }
                 menuButtonLatch = 1;
                 func_80046A34(1);

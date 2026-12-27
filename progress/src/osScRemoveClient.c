@@ -41,7 +41,7 @@
 /* identical to osScRemoveClient in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osScRemoveClient in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80059640 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
-s32 func_80076AA0(s32);
+s32 setIntState(s32);
 /* Unlinks a client from the scheduler's client list (at +0x260) with interrupts disabled. */ void osScRemoveClient(void *sched, s32 client)
 {
   s32 *cur;
@@ -49,7 +49,7 @@ s32 func_80076AA0(s32);
   s32 savedInt;
   cur = *((s32 **) (((char *) sched) + 0x260));
   prev = NULL;
-  savedInt = func_80076AA0(1);
+  savedInt = setIntState(1);
   if (cur != NULL)
   {
     loop_1:
@@ -75,6 +75,6 @@ s32 func_80076AA0(s32);
     }
 
   }
-  func_80076AA0(savedInt);
+  setIntState(savedInt);
 }
 

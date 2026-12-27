@@ -16,16 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK relocateSpotList(s32);                         /* extern */
-M2C_UNK func_80056700();                            /* extern */
-s32 loadBank(s32, s16);                        /* extern */
-extern s32 rectList;
+void func_800469F0(void); /* matched callee */
+M2C_UNK timerStart(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK runSelectMenu(M2C_UNK);                     /* extern */
+M2C_UNK showMenuBlips(M2C_UNK *);                   /* extern */
+M2C_UNK hideMenuBlips(M2C_UNK *);                   /* extern */
+extern M2C_UNK menuBlipTable;
 
-void func_800566B0(s32 arg0, s16 arg1) {
-    s32 temp_v0;
-
-    func_80056700();
-    temp_v0 = loadBank(arg0, arg1);
-    rectList = temp_v0;
-    relocateSpotList(temp_v0);
+/* Runs the menu selection with radar blips shown from menuBlipTable, then runs func_800469F0. */
+void runMenuBlipSelect(void) {
+    timerStart(0, 0xA);
+    showMenuBlips(&menuBlipTable);
+    runSelectMenu(1);
+    hideMenuBlips(&menuBlipTable);
+    func_800469F0();
 }

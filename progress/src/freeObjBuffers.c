@@ -16,17 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800469F0(void); /* matched callee */
-M2C_UNK timerStart(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK runSelectMenu(M2C_UNK);                     /* extern */
-M2C_UNK showMenuBlips(M2C_UNK *);                   /* extern */
-M2C_UNK hideMenuBlips(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80089F38;
+M2C_UNK taskPoolFree(void *);                      /* extern */
 
-void func_80050E74(void) {
-    timerStart(0, 0xA);
-    showMenuBlips(&D_80089F38);
-    runSelectMenu(1);
-    hideMenuBlips(&D_80089F38);
-    func_800469F0();
+/* Frees an object's two attached buffers (at +0x8 and +0x4) when present, then the object itself. */
+void freeObjBuffers(void *obj) {
+    void *temp_a0;
+    void *temp_a0_2;
+
+    temp_a0 = M2C_FIELD(obj, M2C_UNK **, 8);
+    if (temp_a0 != NULL) {
+        taskPoolFree(temp_a0);
+    }
+    temp_a0_2 = M2C_FIELD(obj, M2C_UNK **, 4);
+    if (temp_a0_2 != NULL) {
+        taskPoolFree(temp_a0_2);
+    }
+    taskPoolFree(obj);
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800566B0(s32, s16); /* matched callee */
+void loadRectList(s32, s16); /* matched callee */
 void func_8005B4E0(void); /* matched callee */
 M2C_UNK relocateSpotList(s32);                         /* extern */
 M2C_UNK stageBeginLoad(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
@@ -42,7 +42,7 @@ extern M2C_UNK func_8005B7C0;
     mainBank = loadBank(archive, 1);
     stageTaskList = mainBank;
     if (mainBank != 0) {
-        func_800566B0(archive, 2);
+        loadRectList(archive, 2);
         spotBank = loadBank(archive, 3);
         spotList = spotBank;
         if (spotBank != 0) {

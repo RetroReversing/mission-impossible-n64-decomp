@@ -44,14 +44,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80076AA0(s32);                             /* extern */
+s32 setIntState(s32);                             /* extern */
 
 /* Adds a client with its message queue to the front of the scheduler's client list, with interrupts disabled. */ void osScAddClient(void *sched, void *client, s32 msgQ) {
     s32 intState;
 
-    intState = func_80076AA0(1);
+    intState = setIntState(1);
     M2C_FIELD(client, s32 *, 4) = msgQ;
     M2C_FIELD(client, M2C_UNK **, 0) = (void *) M2C_FIELD(sched, M2C_UNK **, 0x260);
     M2C_FIELD(sched, M2C_UNK **, 0x260) = client;
-    func_80076AA0(intState);
+    setIntState(intState);
 }

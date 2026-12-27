@@ -17,7 +17,7 @@ typedef struct Hdr {
 
 extern void *taskAlloc(s32);
 extern void romDmaRead(s32, void *, s32);
-extern void func_80068990(void *);
+extern void freeObjBuffers(void *);
 
 /* Loads an archive laid out in ROM between romStart and romEnd: its entry table, plus the optional aux block its first entry points at. Entries are rebased to the loaded addresses. Returns NULL if the header magic is wrong or memory runs out. */
 Hdr *loadArchive(s32 romStart, s32 romEnd) {
@@ -51,7 +51,7 @@ Hdr *loadArchive(s32 romStart, s32 romEnd) {
                 if (archive->aux != NULL) {
                     romDmaRead(tabBytes, archive->aux, auxSize);
                 } else {
-                    func_80068990(archive);
+                    freeObjBuffers(archive);
                 }
             } else {
                 archive->aux = NULL;

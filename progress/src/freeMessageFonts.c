@@ -5,7 +5,7 @@ void taskPoolFree(s8 *); /* matched callee */
 extern s8 *subtitleFont;
 extern s8 *messageFont;
 
-void func_80027B0C(void) {
+/* Frees the subtitle and message font buffers, if loaded, and clears their pointers. */ void freeMessageFonts(void) {
     if (subtitleFont != NULL) {
         taskPoolFree(subtitleFont);
         subtitleFont = NULL;

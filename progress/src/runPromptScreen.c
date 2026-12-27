@@ -1,7 +1,7 @@
 void silenceIdleVoices();
 s32 timerExpired();
 void resetMessageState();
-void func_80027B0C();
+void freeMessageFonts();
 s32 getString();
 s32 getDefaultFont();
 s32 getTitleFont();
@@ -48,7 +48,7 @@ void runPromptScreen(void) {
     silenceIdleVoices();
     resetMessageState();
     func_80047CF8(D_8008A880, 1, 0);
-    func_80027B0C();
+    freeMessageFonts();
     silenceIdleVoices();
     setTextAlpha(0xFF);
     func_8006C9C8(0xA, 0xA, 0xA, 1);
@@ -109,7 +109,7 @@ block_5:
     resetMessageState();
     func_80047CF8(D_8008A880, 1, 0);
     textVisible = 1;
-    func_80027B0C();
+    freeMessageFonts();
     silenceIdleVoices();
     timerStart(2, 0x1F4);
     timerStart(1, 0xA);

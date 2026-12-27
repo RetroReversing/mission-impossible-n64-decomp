@@ -100,7 +100,7 @@ void func_80063300(void);
 void expireRadarBlips(void);
 void releaseRadarBlips(void);
 s32 loadArchive(s32, s32);
-void func_80068990(s32);
+void freeObjBuffers(s32);
 void *loadBank(s32, u32);
 void taskPoolFree(void *);
 u32 heapLargestFree(void);
@@ -427,7 +427,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     freeAreaData();
     func_8000EDDC();
     func_8001DB74();
-    func_80068990(D_800A9654);
+    freeObjBuffers(D_800A9654);
     func_8006BF10(1);
     if (arg2 == 0) {
         ret = 2;

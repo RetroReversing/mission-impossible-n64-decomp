@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80027B0C(void); /* matched callee */
+void freeMessageFonts(void); /* matched callee */
 M2C_UNK resetMessageState();                            /* extern */
 M2C_UNK func_80047CF8(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_8008A880;
@@ -24,5 +24,5 @@ extern M2C_UNK D_8008A880;
 void func_80049074(void) {
     resetMessageState();
     func_80047CF8(&D_8008A880, 1, 0);
-    func_80027B0C();
+    freeMessageFonts();
 }

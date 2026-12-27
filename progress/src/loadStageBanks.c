@@ -1,4 +1,4 @@
-void func_800566B0(s32, s16);
+void loadRectList(s32, s16);
 s32 relocateSpotList(s32);
 s32 loadBank(s32, s32);
 extern s32 stageTaskList;
@@ -11,7 +11,7 @@ extern s32 stageDataList;
 
     loaded = 0;
     if (stageTaskList != 0) {
-        func_800566B0(bankTable, 2);
+        loadRectList(bankTable, 2);
         spotBank = loadBank(bankTable, 3);
         spotList = spotBank;
         if (spotBank != 0) {
