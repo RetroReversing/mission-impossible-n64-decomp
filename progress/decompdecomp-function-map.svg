@@ -1895,7 +1895,7 @@
 <g><title>handleEepromResult: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80045924: {&#x27;matched&#x27;: 1}</title>
+<g><title>verifySaveSlotCrc: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>writeAndVerifySave: {&#x27;matched&#x27;: 1}</title>
@@ -1994,7 +1994,7 @@
 <g><title>drawDebugStats: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046AF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>toggleSfxFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046B24: {&#x27;matched&#x27;: 1}</title>
@@ -2027,7 +2027,7 @@
 <g><title>func_80046BE8: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046BF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadSceneArchive: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046C2C: {&#x27;matched&#x27;: 1}</title>
@@ -2870,7 +2870,7 @@
 <g><title>scriptGetInteractorWeapon: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059EEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>getScriptSpotValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptIsInteractorActorBit13: {&#x27;matched&#x27;: 1}</title>

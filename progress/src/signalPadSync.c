@@ -1,5 +1,3 @@
-/* identical to func_8009E874 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80095314 in Donald Duck Goin' Qu (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,6 +20,7 @@ M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern u8 padSyncEnabled;
 extern M2C_UNK padSyncQueue;
 
+/* When pad sync is enabled, posts a sync message to the pad sync queue. */
 void signalPadSync(void) {
     if (padSyncEnabled != 0) {
         osSendMesg(&padSyncQueue, 0, 0);

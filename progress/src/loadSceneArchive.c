@@ -16,13 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK playSoundAt(M2C_UNK, M2C_UNK, u8);        /* extern */
-extern u8 D_800898F0;
+s32 loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
+extern s32 sceneTable;
+extern M2C_UNK sceneArchiveRomStart;
+extern M2C_UNK sceneArchiveRomEnd;
 
-void func_80046AF0(void) {
-    u8 temp_a2;
-
-    temp_a2 = D_800898F0 ^ 1;
-    D_800898F0 = temp_a2;
-    playSoundAt(0x1A, 0, temp_a2);
+/* Loads the scene archive from its ROM range into sceneTable. */
+void loadSceneArchive(void) {
+    sceneTable = loadArchive(&sceneArchiveRomStart, &sceneArchiveRomEnd);
 }

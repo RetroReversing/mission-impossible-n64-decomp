@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 extern s32 radarBlipSlots;
 
-void radarGetBlipPos(s16 arg0, u16 *arg1, u16 *arg2) {
-    void *temp_v1;
+/* Reads the screen position (+8, +0xA) of a radar blip slot (12 bytes each). */ void radarGetBlipPos(s16 blipIndex, u16 *outX, u16 *outY) {
+    void *blip;
 
-    temp_v1 = radarBlipSlots + (arg0 * 0xC);
-    *arg1 = M2C_FIELD(temp_v1, u16 *, 8);
-    *arg2 = M2C_FIELD(temp_v1, u16 *, 0xA);
+    blip = radarBlipSlots + (blipIndex * 0xC);
+    *outX = M2C_FIELD(blip, u16 *, 8);
+    *outY = M2C_FIELD(blip, u16 *, 0xA);
 }

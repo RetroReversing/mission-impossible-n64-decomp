@@ -20,10 +20,11 @@ s32 osRecvMesg(void *, void *, s32); /* matched callee */
 extern u8 padSyncEnabled;
 extern M2C_UNK padSyncQueue;
 
+/* When pad sync is enabled, waits for the pad thread to post a sync message. */
 void waitPadSync(void) {
-    M2C_UNK sp10;
+    M2C_UNK msg;
 
     if (padSyncEnabled != 0) {
-        osRecvMesg(&padSyncQueue, &sp10, 1);
+        osRecvMesg(&padSyncQueue, &msg, 1);
     }
 }

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798355776.25575,
- "revision": 2590,
+ "saved_at": 1798355964.2295659,
+ "revision": 2595,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -3574,11 +3574,10 @@
    "matched_by": "manual-5ede55f767864e8d",
    "readable": true
   },
-  "func_80045924": {
+  "verifySaveSlotCrc": {
    "vram": 2147768612,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80045924.c"
+   "readable": true
   },
   "writeAndVerifySave": {
    "vram": 2147768664,
@@ -3748,10 +3747,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_80046AF0": {
+  "toggleSfxFlag": {
    "vram": 2147773168,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80046B24": {
    "vram": 2147773220,
@@ -3810,10 +3809,10 @@
    "readable": false,
    "build": "src/main/func_80046BE8.c"
   },
-  "func_80046BF8": {
+  "loadSceneArchive": {
    "vram": 2147773432,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80046C2C": {
    "vram": 2147773484,
@@ -6290,8 +6289,7 @@
   "taskDeinit": {
    "vram": 2147881696,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/taskDeinit.c"
+   "readable": true
   },
   "func_80061314": {
    "vram": 2147881748,
@@ -6591,7 +6589,7 @@
   "radarGetBlipPos": {
    "vram": 2147891496,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "radarBlipFlags": {
    "vram": 2147891548,
@@ -7136,12 +7134,12 @@
   "waitPadSync": {
    "vram": 2147935944,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "signalPadSync": {
    "vram": 2147935996,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "padThreadMain": {
    "vram": 2147936048,
@@ -7713,8 +7711,7 @@
   "alHeapInit": {
    "vram": 2147953824,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alHeapInit.c"
+   "readable": true
   },
   "alSynNew": {
    "vram": 2147953968,
@@ -7976,8 +7973,7 @@
   "proutSprintf": {
    "vram": 2147969304,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/proutSprintf.c"
+   "readable": true
   },
   "osCreateMesgQueue": {
    "vram": 2147970032,
@@ -8048,8 +8044,7 @@
   "__osDequeueThread": {
    "vram": 2147972288,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osDequeueThread.c"
+   "readable": true
   },
   "__osTimerServicesInit": {
    "vram": 2147972352,
@@ -12562,7 +12557,7 @@
    "status": "open"
   },
   {
-   "name": "func_80045924",
+   "name": "verifySaveSlotCrc",
    "vram": 2147768612,
    "size": 52,
    "status": "open"
@@ -12760,7 +12755,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046AF0",
+   "name": "toggleSfxFlag",
    "vram": 2147773168,
    "size": 52,
    "status": "open"
@@ -12826,7 +12821,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046BF8",
+   "name": "loadSceneArchive",
    "vram": 2147773432,
    "size": 52,
    "status": "open"
@@ -19014,6 +19009,18 @@
    "kind": "data"
   },
   {
+   "name": "sceneArchiveRomStart",
+   "address": 9436352,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sceneArchiveRomEnd",
+   "address": 12371728,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "osTvType",
    "address": 2147484416,
    "size": 4,
@@ -21702,6 +21709,12 @@
    "kind": "func"
   },
   {
+   "name": "verifySaveSlotCrc",
+   "address": 2147768612,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "writeAndVerifySave",
    "address": 2147768664,
    "size": 724,
@@ -21840,6 +21853,12 @@
    "kind": "func"
   },
   {
+   "name": "toggleSfxFlag",
+   "address": 2147773168,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "setSplitParams",
    "address": 2147773232,
    "size": 20,
@@ -21861,6 +21880,12 @@
    "name": "storePendingParams",
    "address": 2147773344,
    "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "loadSceneArchive",
+   "address": 2147773432,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -26961,6 +26986,12 @@
    "name": "crc32Table",
    "address": 2148046052,
    "size": 1036,
+   "kind": "data"
+  },
+  {
+   "name": "sfxToggleFlag",
+   "address": 2148047088,
+   "size": 2,
    "kind": "data"
   },
   {
@@ -34890,6 +34921,7 @@
   "__nextSampleTime": "audio",
   "__osCheckId": "disk",
   "__osContGetInitData": "os",
+  "__osDequeueThread": "os",
   "__osDevMgrMain": "disk",
   "__osInsertTimer": "os",
   "__osLeoAbnormalResume": "disk",
@@ -34956,6 +34988,7 @@
   "alEnvmixerPull": "audio",
   "alFxParamHdl": "audio",
   "alFxPull": "audio",
+  "alHeapInit": "audio",
   "alLoadNew": "audio",
   "alLoadParam": "audio",
   "alLowPassSetCutoff": "audio",
@@ -35222,6 +35255,7 @@
   "getInteractorPathFlags": "ai",
   "getInteractorTaskId": "ai/script",
   "getInteractorVar": "ai",
+  "getItemBoundsSlot": "gfx",
   "getMenuDirection": "menu",
   "getMenuFont": "hud",
   "getMenuModeBit": "menu",
@@ -35337,6 +35371,7 @@
   "loadRectList": "collision",
   "loadSaveSlot": "save",
   "loadSaveSlots": "save",
+  "loadSceneArchive": "disk",
   "loadSceneFromHeader": "disk",
   "loadStageBanks": "ai",
   "loadTextArchive": "gfx",
@@ -35449,6 +35484,7 @@
   "radarCenterBlip": "hud",
   "radarComputeBounds": "hud",
   "radarGetBlipEntry": "hud",
+  "radarGetBlipPos": "hud",
   "radarLoadBlip": "hud",
   "radarRemoveBody": "hud",
   "radarTouchBlip": "hud",
@@ -35771,6 +35807,7 @@
   "showTimedMessage": "hud",
   "siReadWordChecked": "os",
   "siWriteWordChecked": "os",
+  "signalPadSync": "disk",
   "silenceIdleVoices": "audio",
   "sinAngle": "math",
   "sinRad": "math",
@@ -35828,6 +35865,7 @@
   "syncSlotSoundAndButtons": "save",
   "tanRadians": "math",
   "taskAlloc": "disk",
+  "taskDeinit": "ai",
   "taskInit": "ai",
   "taskListSpawn": "ai",
   "taskPoolFree": "disk",
@@ -35840,6 +35878,7 @@
   "timerStart": "os",
   "toggleAnimSpeedDouble": "os",
   "toggleMusicChannels": "audio",
+  "toggleSfxFlag": "audio",
   "traceGridLine": "ai",
   "trailDropOldest": "camera",
   "turnToAngle": "ai",
@@ -35890,9 +35929,11 @@
   "updateVoiceVibrato": "audio",
   "vec3Cross": "math",
   "vec3Length": "math",
+  "verifySaveSlotCrc": "save",
   "viMgrMain": "gfx",
   "voiceVolumeRampStep": "audio",
   "waitMilliseconds": "save",
+  "waitPadSync": "disk",
   "walkSplitTree": "collision",
   "worldToCell": "collision",
   "worldToCellX": "ai",

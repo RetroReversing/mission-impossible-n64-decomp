@@ -125,7 +125,7 @@ void queueRumble(s8);
 void initRumblePak(s32);
 s32 strToInt(char *);
 s32 func_800768C0(char *, char *, ...);
-extern u8 D_800898F0;
+extern u8 sfxToggleFlag;
 extern u8 menuActiveFlag;
 extern Lights1C ambientLight;
 extern Lights1C D_80089910;
@@ -349,7 +349,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
         }
         drawTimedHudMessages(&gfx);
         updateFade(&gfx);
-        if (D_800898F0 != 0) {
+        if (sfxToggleFlag != 0) {
             drawFps(&gfx, frame - last);
         }
         last = frame;

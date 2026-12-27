@@ -16,11 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
-extern s32 sceneTable;
-extern M2C_UNK D_8FFCC0;
-extern M2C_UNK D_BCC710;
+/* Tears down a task: clears its handle at 0xB8, then calls its deinit callback at 0xC8 with the task data at +4. */
+void taskDeinit(void *task) {
+    M2C_UNK (*deinit)(s32);
 
-void func_80046BF8(void) {
-    sceneTable = loadArchive(&D_8FFCC0, &D_BCC710);
+    if (M2C_FIELD(task, s32 *, 0xB8) != 0) {
+        M2C_FIELD(task, s32 *, 0xB8) = 0;
+    }
+    deinit = M2C_FIELD(task, M2C_UNK (**)(s32), 0xC8);
+    if (deinit != NULL) {
+        deinit(M2C_FIELD(task, s32 *, 4));
+    }
 }

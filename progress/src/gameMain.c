@@ -21,7 +21,7 @@ void loadTextArchive(void); /* matched callee */
 void loadBankArchive(void); /* matched callee */
 void loadRadarBlips(void); /* matched callee */
 void initSaveSystem(void); /* matched callee */
-void func_80046BF8(void); /* matched callee */
+void loadSceneArchive(void); /* matched callee */
 void initBankArchive(void); /* matched callee */
 void initBankSystem(void); /* matched callee */
 void loadRadarBlipArchive(void); /* matched callee */
@@ -56,7 +56,7 @@ extern M2C_UNK haltGame;
     initControllerPaks();
     audioSystemInit();
     func_8006C860((s32) &haltGame);
-    func_80046BF8();
+    loadSceneArchive();
     loadRadarBlips();
     loadBankArchive();
     initAnimBanks();
