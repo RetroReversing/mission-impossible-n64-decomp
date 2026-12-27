@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798349603.523886,
- "revision": 2433,
+ "saved_at": 1798349664.872927,
+ "revision": 2434,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "407112:2147887688": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "scriptDumpStack",
+   "vram": 2147887688
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main": "common_main.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -26460,6 +26474,12 @@
    "kind": "bss"
   },
   {
+   "name": "timerDeadlines",
+   "address": 2148088472,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
    "name": "textBankTable",
    "address": 2148088496,
    "size": 16,
@@ -33452,6 +33472,7 @@
   "getBoneEuler": "ai",
   "getCamTrackDirection": "camera",
   "getControllerStick": "menu",
+  "getElapsedTimerTicks": "os",
   "getFacingSector": "math",
   "getFirstPadButtons": "os",
   "getFlaggedPathNeighbor": "ai",
