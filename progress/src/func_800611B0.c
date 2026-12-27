@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005A1CC(void); /* matched callee */
+s32 getStageDataList(void); /* matched callee */
 M2C_UNK setSubtitle(s32, s8);                     /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
@@ -24,7 +24,7 @@ void func_800611B0(int __reuse_arg0, M2C_UNK arg1) {
     s32 temp_s0;
     s32 temp_s0_2;
 
-    temp_s0 = func_8005A1CC();
+    temp_s0 = getStageDataList();
     temp_s0_2 = temp_s0 + scriptStackTop(arg1, 2);
     setSubtitle(temp_s0_2, scriptStackTop(arg1, 3));
 }

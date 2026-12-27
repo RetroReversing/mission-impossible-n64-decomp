@@ -1529,7 +1529,7 @@
 <g><title>func_8003A6A0: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A6B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuResetFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003A6DC: {&#x27;matched&#x27;: 1}</title>
@@ -2909,7 +2909,7 @@
 <g><title>func_8005A1A4: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A1CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>getStageDataList: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadStageBanks: {&#x27;matched&#x27;: 1}</title>
@@ -3056,7 +3056,7 @@
 <g><title>func_8005D248: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D28C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptShowStageMessage: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptDeactivateActor: {&#x27;matched&#x27;: 1}</title>
@@ -3359,7 +3359,7 @@
 <g><title>func_800606C4: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800606CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptApplyMenuFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetRecordByte: {&#x27;matched&#x27;: 1}</title>
@@ -3704,7 +3704,7 @@
 <g><title>normalizeVec3: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068468: {&#x27;matched&#x27;: 1}</title>
+<g><title>vec3Cross: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>vec3LengthSq: {&#x27;matched&#x27;: 1}</title>

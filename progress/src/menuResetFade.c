@@ -4,7 +4,7 @@ extern s16 menuFadeTimer;
 extern s16 menuFadeLevel;
 extern s16 menuFlags;
 
-void func_8003A6B0(void) {
+void menuResetFade(void) {
     menuFadeLevel = 0xFF;
     menuFadeTimer = 0;
     titleAnimStep = 0;

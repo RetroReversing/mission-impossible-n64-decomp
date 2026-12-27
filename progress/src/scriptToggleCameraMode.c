@@ -3,7 +3,7 @@ s32 camAddMode();
 s32 clearCameraMode();
 s16 scriptStackTop();
 
-/* Script command: adds camera mode 3 when script arg 2 is nonzero, otherwise clears it (camAddMode / clearCameraMode). */ void scriptToggleCameraMode(s32 obj, s32 script) {
+/* Script command: when script arg 2 is nonzero, adds the camera mode given by arg 3 (camAddMode); otherwise clears that mode (clearCameraMode). */ /* Script command: adds camera mode 3 when script arg 2 is nonzero, otherwise clears it (camAddMode / clearCameraMode). */ void scriptToggleCameraMode(s32 obj, s32 script) {
     if ((scriptStackTop(script, 2) << 0x10) != 0) {
         camAddMode(scriptStackTop(script, 3));
         return;

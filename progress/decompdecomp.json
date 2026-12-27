@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798351306.672123,
- "revision": 2472,
+ "saved_at": 1798351420.451636,
+ "revision": 2475,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2741,7 +2741,7 @@
   "numberTreeLeaves": {
    "vram": 2147697468,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "collectTreeLeafAreas": {
    "vram": 2147697568,
@@ -2970,7 +2970,7 @@
    "readable": false,
    "build": "src/main/func_8003A6A0.c"
   },
-  "func_8003A6B0": {
+  "menuResetFade": {
    "vram": 2147722928,
    "matched_by": "autopilot",
    "readable": false
@@ -5433,7 +5433,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005A1CC": {
+  "getStageDataList": {
    "vram": 2147852748,
    "matched_by": "autopilot",
    "readable": false
@@ -5682,10 +5682,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005D28C": {
+  "scriptShowStageMessage": {
    "vram": 2147865228,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptDeactivateActor": {
    "vram": 2147865328,
@@ -6001,8 +6001,7 @@
   "func_8005F78C": {
    "vram": 2147874700,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F78C.c"
+   "readable": false
   },
   "scriptSetActorField50": {
    "vram": 2147874768,
@@ -6215,10 +6214,10 @@
    "readable": false,
    "build": "src/main/func_800606C4.c"
   },
-  "func_800606CC": {
+  "scriptApplyMenuFlags": {
    "vram": 2147878604,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptSetRecordByte": {
    "vram": 2147878704,
@@ -6836,11 +6835,10 @@
    "matched_by": "manual-b10fc60add344366",
    "readable": true
   },
-  "func_80068468": {
+  "vec3Cross": {
    "vram": 2147910760,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80068468.c"
+   "readable": true
   },
   "vec3LengthSq": {
    "vram": 2147910860,
@@ -11994,7 +11992,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003A6B0",
+   "name": "menuResetFade",
    "vram": 2147722928,
    "size": 44,
    "status": "open"
@@ -14754,7 +14752,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A1CC",
+   "name": "getStageDataList",
    "vram": 2147852748,
    "size": 12,
    "status": "open"
@@ -15048,7 +15046,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005D28C",
+   "name": "scriptShowStageMessage",
    "vram": 2147865228,
    "size": 100,
    "status": "open"
@@ -15654,7 +15652,7 @@
    "status": "open"
   },
   {
-   "name": "func_800606CC",
+   "name": "scriptApplyMenuFlags",
    "vram": 2147878604,
    "size": 100,
    "status": "open"
@@ -16344,7 +16342,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068468",
+   "name": "vec3Cross",
    "vram": 2147910760,
    "size": 100,
    "status": "open"
@@ -21062,6 +21060,12 @@
    "kind": "func"
   },
   {
+   "name": "menuResetFade",
+   "address": 2147722928,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "updateMenuScreen",
    "address": 2147722984,
    "size": 564,
@@ -22400,6 +22404,12 @@
    "kind": "func"
   },
   {
+   "name": "getStageDataList",
+   "address": 2147852748,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "loadStageBanks",
    "address": 2147852760,
    "size": 144,
@@ -22613,6 +22623,12 @@
    "name": "scriptSetInteractorByte13",
    "address": 2147865052,
    "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "scriptShowStageMessage",
+   "address": 2147865228,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -22961,6 +22977,12 @@
    "name": "scriptSetSightAndAim",
    "address": 2147878432,
    "size": 164,
+   "kind": "func"
+  },
+  {
+   "name": "scriptApplyMenuFlags",
+   "address": 2147878604,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -23333,6 +23355,12 @@
    "name": "normalizeVec3",
    "address": 2147910504,
    "size": 256,
+   "kind": "func"
+  },
+  {
+   "name": "vec3Cross",
+   "address": 2147910760,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -33918,6 +33946,7 @@
   "normalizeVec3": "math",
   "nudgePathTarget": "ai",
   "nudgeRoutePoints": "ai",
+  "numberTreeLeaves": "collision",
   "objHitsArea": "collision",
   "objPlaceAtSpawn": "collision",
   "objSetMoveTarget": "ai",
@@ -34054,6 +34083,7 @@
   "scriptAdjustActorSlot": "ai/script",
   "scriptAimActorAtActor": "ai",
   "scriptAngleBetween": "ai",
+  "scriptApplyMenuFlags": "ai/script",
   "scriptAttachActor": "ai",
   "scriptCamTransition": "camera",
   "scriptCameraFollowInteractor": "ai",
@@ -34149,6 +34179,7 @@
   "scriptStorePendingParams": "ai/script",
   "scriptStorePoint": "ai",
   "scriptStorePoint2": "ai",
+  "scriptToggleCameraMode": "ai/script",
   "scriptTurnActorToPoint": "ai",
   "scriptTurnActorToSpot": "ai",
   "scriptTurnToAngle": "ai",
@@ -34306,6 +34337,7 @@
   "updateSoundVolumeAndPan": "audio",
   "updateStageTimer": "menu",
   "updateVoicePitch": "audio",
+  "vec3Cross": "math",
   "vec3Length": "math",
   "viMgrMain": "gfx",
   "voiceVolumeRampStep": "audio",

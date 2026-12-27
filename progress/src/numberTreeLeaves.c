@@ -18,21 +18,16 @@ extern f32 m2c_fbits;
 
 extern u16 nodeLeafCount;
 
-typedef struct {
-    void *m0;
-    void *m4;
-    s16 m8;
-} Rec_func_8003433C_arg0;
+/* Walks a collision split tree and gives each leaf the next area-list index, stored at leaf+0x12. */
+void numberTreeLeaves(SplitNode *node) {
+    u16 index;
 
-void numberTreeLeaves(void *arg0) {
-    u16 temp_v0;
-
-    if ((((Rec_func_8003433C_arg0 *) arg0)->m8) == 3) {
-        temp_v0 = nodeLeafCount;
-        nodeLeafCount = temp_v0 + 1;
-        M2C_FIELD((((Rec_func_8003433C_arg0 *) arg0)->m0), u16 *, 0x12) = temp_v0;
+    if (node->kind == 3) {
+        index = nodeLeafCount;
+        nodeLeafCount = index + 1;
+        *(u16 *)((u8 *)node->left + 0x12) = index;
         return;
     }
-    numberTreeLeaves((((Rec_func_8003433C_arg0 *) arg0)->m0));
-    numberTreeLeaves((((Rec_func_8003433C_arg0 *) arg0)->m4));
+    numberTreeLeaves(node->left);
+    numberTreeLeaves(node->right);
 }

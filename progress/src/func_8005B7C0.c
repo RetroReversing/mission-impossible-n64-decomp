@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_8005C664(s32, s32, s32); /* matched callee */
 void func_8005D248(s32, s32, s32); /* matched callee */
-void func_8005D28C(s32, s32, s32); /* matched callee */
+void scriptShowStageMessage(s32, s32, s32); /* matched callee */
 M2C_UNK scriptSpawnTask(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorValue(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptMoveActorToSpot(s32, s32, M2C_UNK);           /* extern */
@@ -135,7 +135,7 @@ M2C_UNK scriptPlaceAtSpawn(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStorePendingParams(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetSightAndAim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800606C4(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_800606CC(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptApplyMenuFlags(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetRecordByte(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800607A4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaySfx(s32, s32, M2C_UNK);           /* extern */
@@ -275,7 +275,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetInteractorActorValue(arg0, arg1, arg2);
         return;
     case 0x85:
-        func_8005D28C(arg0, arg1, arg2);
+        scriptShowStageMessage(arg0, arg1, arg2);
         return;
     case 0x86:
         scriptSetActorWait(arg0, arg1, arg2);
@@ -518,7 +518,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005E0B8(arg0, arg1, arg2);
         return;
     case 0xD6:
-        func_800606CC(arg0, arg1, arg2);
+        scriptApplyMenuFlags(arg0, arg1, arg2);
         return;
     case 0xD7:
         scriptSetRecordByte(arg0, arg1, arg2);
