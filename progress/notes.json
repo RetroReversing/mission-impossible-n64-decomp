@@ -2864,7 +2864,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9bb674ba8a195c00283c1cdf7caeaa7e732fd4137a1809f7d93f0fa41e3279d9"
  },
  {
-  "function": "func_8000F4A0",
+  "function": "camSetLimitRecs",
   "text": "Best saved is 1865 (the m2c-style draft with var_v0/var_v0_2 and goto block_10). Structure from the target: if (x<4) goto copy; else compute v=(x-0x20 <2u); if !v and ((x&8) && x<0x10 && D_800BAD1A==0) goto copy; else skip; copy = three f32 stores D_800BAB24/28/2C from D_800BABA4/A8/AC; then D_800BAC44=arg0; D_800BAB5C|=0x800; D_800BAC68=arg1; D_800BAC6A=1; D_800BAC4C=*(s32*)(arg0+4); call func_800166C4. The target reloads D_800BAB5C from memory in the second block (lui/lhu) rather than reusing the first load. My attempts with a local u16 or a direct global compare gave 2260 to 3195, all worse than 1865. The compiler CSEs the global load in my versions, which the target does not do. Next step: keep the m2c goto structure (saved_best), and try a local-free version with the second read written as a fresh load of D_800BAB5C in the block after the first test.\nexplicit if-chain with global reloads\nscore 2260 (worse than 1865)",
   "by": "claude-haiku-78",
   "created_at": 1797197713.739531,
@@ -2873,7 +2873,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:62adee988602b256be5305de0fe8c92779998fe52a35c3baf06b89f35b4d20af"
  },
  {
-  "function": "func_800294F4",
+  "function": "setObjBoundsType",
   "text": "Best 1904 with the plain C version (pointer D_80093AC8 indexed by arg1, e = D_80093AD0 + v*12, dx/dy from s16 fields at e+0/6 and e+4/10 divided by 2.0f, sum = dx*dx+dy*dy, len = sqrtf(sum), store fields at s0+0x10/0x18/0x14, NaN test then func_80073A30, then func_80028934(s0)). Remaining mismatch: the target computes sqrt with the inline sqrt.s instruction and no jal; every sqrtf/__builtin_sqrtf spelling I tried emits a call to sqrtf that does not link (sqrtf is not a known symbol). Also the stack frame in the target is 0x18 with only ra and s0 saved, my version uses 0x30. Flag search (search_flags) gave no match. Next step: find a spelling where gcc 2.7.2 emits sqrt.s inline for this profile, e.g. a sqrt helper or a different float expression, or check whether the target expects a sqrt function symbol at a known address (rename_symbol if one exists).\nsqrtf / __builtin_sqrtf spellings and flag search\nstill links to missing sqrtf, score 1904",
   "by": "claude-haiku-78",
   "created_at": 1797197769.062009,
@@ -2882,7 +2882,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:40f3d0fd8829f7359026c20c1725b56875ca2f99c4dcf0622fd2bf67652a3057"
  },
  {
-  "function": "func_8003CE08",
+  "function": "equipWeapon",
   "text": "Best 2037 (revision e6ad404ffaca321d7b68 from try_local_repairs variant 3: lit_FFFBFFFF local). Structure matches: early return when (u16)arg0==0xFFFF with D_80093EF4 &= 0xFFDFFFFF; else flags=D_80093EF4|0x200000; bit=flags&0x10; D_80093EF4 = flags & ~1 & ~0x4000 & 0xFFFBFFFF & ~8; if bit func_8003CA34(bit, 0xFFFBFFFF); D_80093D8C=arg0 (u16 store); if (arg1&0xFF) func_800536B0(D_80093D5C,(u16)arg0,0) else func_80053764(D_80093D5C,(u16)arg0,0,0xA). Remaining diff: register allocation and stack layout. The target keeps arg0 in s0 and arg1 in s1 (saves s0 first, frame 0x20, ra at 0x18). My builds keep arg1 in s2 (frame 0x28, ra at 0x1c). Also the constant folding of the mask: the target emits the masks as separate ands with a1=0xFFFBFFFF loaded via lui/ori and addiu -0x4001 / -2 / -9. Tried and no better: hoisting arg1 test, using lit local (variant 2 didn't compile). Next step: force arg0 and arg1 to be read in the same order as the target (arg0 used first in the compare), e.g. copy arg0 into a local s16 before the 0xFFFF test.\nlocal literal for 0xFFFBFFFF mask via repair variant 3\nscore 2097 to 2037",
   "by": "claude-haiku-78",
   "created_at": 1797197825.362165,
@@ -2909,7 +2909,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af319ed2e1ebdfc977f10ba1249581b022dc6097cf484b4eb9d998a9eb449339"
  },
  {
-  "function": "func_8001CB2C",
+  "function": "trailDropOldest",
   "text": "Best 4825 (first hand version: D_800BAC40 is a u16 count; decrement and store back with sh; if ((s16)n > 0) do-while over i with src=(i+1)*12, dst=i*12 copying six f32 values from D_800BABC8, D_800BABCC, D_800BABD0, D_800BAC04, D_800BAC08, D_800BAC0C (lwc1/swc1, so the copy is by f32 not by byte); loop test (s16)(i+1) < (s16)D_800BAC40). The target is 67 instructions with a 12-byte record stride computed as ((i*2+i)<<2). Scores: 4825 is still far off (23% match) because the target reloads D_800BAC40 at each loop bottom and keeps i as a sign-extended s16 in a2. Two variants with s16 i and with the reloaded count were worse (5285, 5120 from the machine draft). Next step: write the loop with i as s16 that is incremented in the loop bottom, computing src from i+1 before the store, and reuse one 12-byte stride variable so the compiler folds (i*3)<<2 like the target.\nf32 copies with s32 i and reloaded count\nscore 4825 (best)",
   "by": "claude-haiku-78",
   "created_at": 1797197916.403983,
@@ -6672,7 +6672,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8982536e2105eee8ad953d60c8143c2370577b406b2cca9b1751de5f31cac2ea"
  },
  {
-  "function": "func_8001CB2C",
+  "function": "trailDropOldest",
   "text": "Profile probe: this saved C scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703396.899898,
@@ -7261,7 +7261,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d1934a617386486bb9cf685eff3a8771f4afde82795fd59559ac140fa4ad9e42"
  },
  {
-  "function": "func_8001CB2C",
+  "function": "trailDropOldest",
   "text": "Profile probe: the attempt kept under another profile scores 2665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 3660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798107538.1578639,

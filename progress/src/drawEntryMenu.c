@@ -10,7 +10,7 @@ s32 drawBlip(s32 *, s16, s32);
 s32 beginFrameDl();
 s32 submitGfxTask(s32);
 s32 func_8006C3A4(s32 *);
-s32 func_8006C494(s32 *);
+s32 gfxClearZBuffer(s32 *);
 extern s16 D_80089B3E;
 extern s16 D_80089B40;
 extern s16 D_80089B60;
@@ -33,7 +33,7 @@ extern u8 lastMenuSel;
     s32 t;
 
     dl = beginFrameDl();
-    func_8006C494(&dl);
+    gfxClearZBuffer(&dl);
     func_8006C3A4(&dl);
     drawBlip(&dl, D_80089BCE, 0xFF);
     drawBlip(&dl, D_80089BBC, 0xFF);

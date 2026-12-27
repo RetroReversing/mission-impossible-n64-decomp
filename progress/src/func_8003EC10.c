@@ -100,7 +100,7 @@ extern f32 D_80093D7C;
 extern u16 D_80093D80;
 extern f32 D_80093D84;
 extern f32 D_80093D88;
-extern u16 D_80093D8C;
+extern u16 equippedWeaponId;
 extern f32 D_80093D90;
 extern f32 D_80093D94;
 extern f32 D_80093D98;
@@ -532,10 +532,10 @@ void func_8003EC10(s16 arg0) {
         playerFlags &= ~0x10000;
     }
     if (test(0x200000)) {
-        if (id0 == D_80093D8C || id1 == D_80093D8C || D_80093D5C->t[2].id == D_80093D8C) {
+        if (id0 == equippedWeaponId || id1 == equippedWeaponId || D_80093D5C->t[2].id == equippedWeaponId) {
             u16 cur = id0;
 
-            if (cur != D_80093D8C || D_80093D5C->t[0].f6 == 0) {
+            if (cur != equippedWeaponId || D_80093D5C->t[0].f6 == 0) {
                 return;
             }
         }

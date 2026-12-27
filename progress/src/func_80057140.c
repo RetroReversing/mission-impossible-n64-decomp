@@ -17,7 +17,7 @@ s16 func_80057D3C(s32, s32, s32);
 s16 getRefDistance(s32, s32, s32);
 s16 checkActorSight(s32, s32, s32);
 s16 checkSightCondition(s32, s32, s32);
-s16 func_8005891C(s32, s32, s32);
+s16 scriptNextActorTask(s32, s32, s32);
 s16 func_80058A10(s32, s32, s32);
 s16 func_80058A88(s32, s32, s32);
 s16 scriptFindActorTask(s32, s32, s32);
@@ -91,7 +91,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x7: r = func_80057D3C(arg0, arg1, arg2); break;
     case 0xA: r = getRefDistance(arg0, arg1, arg2); break;
     case 0xB: r = checkActorSight(arg0, arg1, arg2); break;
-    case 0xC: r = func_8005891C(arg0, arg1, arg2); break;
+    case 0xC: r = scriptNextActorTask(arg0, arg1, arg2); break;
     case 0xD: r = func_80058A10(arg0, arg1, arg2); break;
     case 0xF: r = func_80058A88(arg0, arg1, arg2); break;
     case 0x10: r = scriptFindActorTask(arg0, arg1, arg2); break;

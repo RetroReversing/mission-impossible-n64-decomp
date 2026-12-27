@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798342685.3054872,
- "revision": 2243,
+ "saved_at": 1798342836.02009,
+ "revision": 2247,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1486,10 +1486,10 @@
    "matched_by": "manual-139f867915a04e01",
    "readable": true
   },
-  "func_8000F4A0": {
+  "camSetLimitRecs": {
    "vram": 2147546272,
    "matched_by": "manual-aa0394a9a5624018",
-   "readable": false
+   "readable": true
   },
   "camSetPathPoint": {
    "vram": 2147546520,
@@ -1794,11 +1794,10 @@
    "readable": false,
    "build": "src/main/func_8001BCA0.c"
   },
-  "func_8001CB2C": {
+  "trailDropOldest": {
    "vram": 2147601196,
    "matched_by": "manual-689fa6d4168a43e9",
-   "readable": false,
-   "build": "src/main/func_8001CB2C.c"
+   "readable": true
   },
   "func_8001CC28": {
    "vram": 2147601448,
@@ -2544,10 +2543,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800294F4": {
+  "setObjBoundsType": {
    "vram": 2147652852,
    "matched_by": "manual-cd70772007d44e19",
-   "readable": false
+   "readable": true
   },
   "func_800295EC": {
    "vram": 2147653100,
@@ -2571,11 +2570,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800296A0": {
+  "mtxFromAngles": {
    "vram": 2147653280,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800296A0.c"
+   "readable": true
   },
   "func_80029794": {
    "vram": 2147653524,
@@ -3384,10 +3382,10 @@
    "readable": false,
    "build": "src/main/func_8003C744.c"
   },
-  "func_8003C778": {
+  "equipShooterWeapon": {
    "vram": 2147731320,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "updateShooterHeight": {
    "vram": 2147731564,
@@ -3412,11 +3410,10 @@
    "readable": true,
    "build": "src/collision/applyWeaponSettings.c"
   },
-  "func_8003CE08": {
+  "equipWeapon": {
    "vram": 2147733000,
    "matched_by": "manual-7d22070b54eb44f1",
-   "readable": false,
-   "build": "src/main/func_8003CE08.c"
+   "readable": true
   },
   "setCameraPathActive": {
    "vram": 2147733248,
@@ -5254,11 +5251,10 @@
    "readable": true,
    "build": "src/ai/checkSightCondition.c"
   },
-  "func_8005891C": {
+  "scriptNextActorTask": {
    "vram": 2147846428,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_8005891C.c"
+   "readable": true
   },
   "func_80058A10": {
    "vram": 2147846672,
@@ -5989,8 +5985,7 @@
   "func_8005E040": {
    "vram": 2147868736,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005E040.c"
+   "readable": false
   },
   "func_8005E0B8": {
    "vram": 2147868856,
@@ -6253,8 +6248,7 @@
   "func_8005FAA0": {
    "vram": 2147875488,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005FAA0.c"
+   "readable": false
   },
   "func_8005FB14": {
    "vram": 2147875604,
@@ -6479,14 +6473,12 @@
   "func_800609A8": {
    "vram": 2147879336,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800609A8.c"
+   "readable": false
   },
   "func_800609D4": {
    "vram": 2147879380,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800609D4.c"
+   "readable": false
   },
   "func_80060A00": {
    "vram": 2147879424,
@@ -6508,8 +6500,7 @@
   "func_80060B7C": {
    "vram": 2147879804,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80060B7C.c"
+   "readable": false
   },
   "func_80060BA4": {
    "vram": 2147879844,
@@ -7393,10 +7384,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8006C494": {
+  "gfxClearZBuffer": {
    "vram": 2147927188,
    "matched_by": "manual-aa27772e5bdf4e10",
-   "readable": false
+   "readable": true
   },
   "gfxInit": {
    "vram": 2147927436,
@@ -8727,8 +8718,7 @@
   "osLeoDiskInit": {
    "vram": 2147985424,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osLeoDiskInit.c"
+   "readable": true
   },
   "func_8007A910": {
    "vram": 2147985680,
@@ -9165,8 +9155,7 @@
   "__osSpRawStartDma": {
    "vram": 2148014000,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osSpRawStartDma.c"
+   "readable": true
   },
   "viGetCurrentContext": {
    "vram": 2148014256,
@@ -10595,7 +10584,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000F4A0",
+   "name": "camSetLimitRecs",
    "vram": 2147546272,
    "size": 248,
    "status": "open"
@@ -10949,7 +10938,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001CB2C",
+   "name": "trailDropOldest",
    "vram": 2147601196,
    "size": 252,
    "status": "open"
@@ -11777,7 +11766,7 @@
    "status": "open"
   },
   {
-   "name": "func_800294F4",
+   "name": "setObjBoundsType",
    "vram": 2147652852,
    "size": 248,
    "status": "open"
@@ -11807,7 +11796,7 @@
    "status": "open"
   },
   {
-   "name": "func_800296A0",
+   "name": "mtxFromAngles",
    "vram": 2147653280,
    "size": 244,
    "status": "open"
@@ -12701,7 +12690,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C778",
+   "name": "equipShooterWeapon",
    "vram": 2147731320,
    "size": 244,
    "status": "open"
@@ -12731,7 +12720,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003CE08",
+   "name": "equipWeapon",
    "vram": 2147733000,
    "size": 248,
    "status": "open"
@@ -14753,7 +14742,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005891C",
+   "name": "scriptNextActorTask",
    "vram": 2147846428,
    "size": 244,
    "status": "open"
@@ -17033,7 +17022,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C494",
+   "name": "gfxClearZBuffer",
    "vram": 2147927188,
    "size": 248,
    "status": "open"
@@ -20047,6 +20036,12 @@
    "kind": "func"
   },
   {
+   "name": "camSetLimitRecs",
+   "address": 2147546272,
+   "size": 248,
+   "kind": "func"
+  },
+  {
    "name": "camSetPathPoint",
    "address": 2147546520,
    "size": 520,
@@ -20581,6 +20576,18 @@
    "kind": "func"
   },
   {
+   "name": "setObjBoundsType",
+   "address": 2147652852,
+   "size": 248,
+   "kind": "func"
+  },
+  {
+   "name": "mtxFromAngles",
+   "address": 2147653280,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "partInit",
    "address": 2147654104,
    "size": 328,
@@ -20869,6 +20876,12 @@
    "kind": "func"
   },
   {
+   "name": "equipShooterWeapon",
+   "address": 2147731320,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "updateShooterHeight",
    "address": 2147731564,
    "size": 280,
@@ -20878,6 +20891,12 @@
    "name": "applyWeaponSettings",
    "address": 2147732020,
    "size": 980,
+   "kind": "func"
+  },
+  {
+   "name": "equipWeapon",
+   "address": 2147733000,
+   "size": 248,
    "kind": "func"
   },
   {
@@ -21547,6 +21566,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptNextActorTask",
+   "address": 2147846428,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "scriptFindActorTask",
    "address": 2147846936,
    "size": 256,
@@ -21760,6 +21785,12 @@
    "name": "drawSortedObjs",
    "address": 2147889460,
    "size": 292,
+   "kind": "func"
+  },
+  {
+   "name": "radarCenterBlip",
+   "address": 2147891044,
+   "size": 244,
    "kind": "func"
   },
   {
@@ -22030,6 +22061,12 @@
    "name": "getFrameCount",
    "address": 2147926884,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "gfxClearZBuffer",
+   "address": 2147927188,
+   "size": 248,
    "kind": "func"
   },
   {
@@ -24931,6 +24968,12 @@
    "kind": "bss"
   },
   {
+   "name": "equippedWeaponId",
+   "address": 2148089228,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "sightX",
    "address": 2148089248,
    "size": 2,
@@ -26083,9 +26126,27 @@
    "kind": "bss"
   },
   {
+   "name": "camLimitRecSize",
+   "address": 2148248652,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "camTracks",
    "address": 2148248656,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camLimitParam",
+   "address": 2148248680,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "camLimitActive",
+   "address": 2148248682,
+   "size": 2,
    "kind": "bss"
   },
   {
@@ -27470,7 +27531,7 @@
   },
   {
    "address": 2148067024,
-   "type": "s16",
+   "type": "Scr",
    "source": "match"
   },
   {
@@ -28695,7 +28756,7 @@
   },
   {
    "address": 2148088520,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -28945,7 +29006,7 @@
   },
   {
    "address": 2148089180,
-   "type": "B *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29010,7 +29071,7 @@
   },
   {
    "address": 2148089228,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -29310,7 +29371,7 @@
   },
   {
    "address": 2148089610,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -29715,7 +29776,7 @@
   },
   {
    "address": 2148146976,
-   "type": "s32",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -30335,7 +30396,7 @@
   },
   {
    "address": 2148177532,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30930,7 +30991,7 @@
   },
   {
    "address": 2148248644,
-   "type": "Rec[]",
+   "type": "Act *",
    "source": "match"
   },
   {
@@ -31245,6 +31306,7 @@
   "__osDevMgrMain": "disk",
   "__osInsertTimer": "os",
   "__osLeoInterrupt": "disk",
+  "__osSpRawStartDma": "os",
   "__osTimerInterrupt": "gfx",
   "__osViInit": "os",
   "__scHandleRSP": "gfx",
@@ -31308,6 +31370,7 @@
   "camComputeTrackStep": "camera",
   "camEaseToTarget": "camera",
   "camFaceNearestTarget": "camera",
+  "camSetLimitRecs": "camera",
   "camSetPathPoint": "camera",
   "camStepTracks": "camera",
   "cameraReset": "camera",
@@ -31375,6 +31438,7 @@
   "engineTaskOp": "ai",
   "envStepRamp": "audio",
   "envelopeStep": "audio",
+  "equipWeapon": "ai",
   "faceActorToward": "collision",
   "fastArccos": "math",
   "findActorBelow": "collision",
@@ -31393,6 +31457,7 @@
   "getPathNeighbor": "ai",
   "getRefDistance": "ai",
   "getSoundVolumeAndPan": "audio",
+  "gfxClearZBuffer": "gfx",
   "gfxInit": "gfx",
   "gfxSetMode": "gfx",
   "gfxThreadMain": "gfx",
@@ -31433,6 +31498,7 @@
   "moveBlocked": "collision",
   "moveCameraAlongPath": "camera",
   "moveMenuCursor": "menu",
+  "mtxFromAngles": "gfx",
   "normalizeVec3": "math",
   "nudgePathTarget": "ai",
   "nudgeRoutePoints": "ai",
@@ -31444,6 +31510,7 @@
   "osEPiRawStartDma": "disk",
   "osEepromRead": "save",
   "osJamMesg": "disk",
+  "osLeoDiskInit": "disk",
   "osRecvMesg": "disk",
   "osSendMesg": "os",
   "osSpTaskLoad": "gfx",
@@ -31512,6 +31579,7 @@
   "scriptEntityPath": "ai",
   "scriptFindActorTask": "ai",
   "scriptMoveActorToSpot": "ai",
+  "scriptNextActorTask": "ai",
   "scriptSnapActorHeight": "ai",
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
@@ -31536,6 +31604,7 @@
   "setMessage": "hud",
   "setMusicTrack": "audio",
   "setObjBoundsBox": "gfx",
+  "setObjBoundsType": "collision",
   "setObjMoveProgress": "ai",
   "setObjRotation": "ai",
   "setSightTarget": "collision",
@@ -31579,6 +31648,7 @@
   "taskAlloc": "disk",
   "taskRealloc": "disk",
   "traceGridLine": "ai",
+  "trailDropOldest": "camera",
   "turnToAngle": "ai",
   "updateActorMotion": "ai",
   "updateActorPathCell": "ai",

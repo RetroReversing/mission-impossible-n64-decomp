@@ -656,7 +656,7 @@
 <g><title>clearCameraMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F4A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>camSetLimitRecs: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>camSetPathPoint: {&#x27;matched&#x27;: 1}</title>
@@ -833,7 +833,7 @@
 <g><title>func_8001BCA0: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001CB2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>trailDropOldest: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001CC28: {&#x27;matched&#x27;: 1}</title>
@@ -1247,7 +1247,7 @@
 <g><title>func_800294C0: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800294F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjBoundsType: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800295EC: {&#x27;matched&#x27;: 1}</title>
@@ -1262,7 +1262,7 @@
 <g><title>func_80029670: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800296A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>mtxFromAngles: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80029794: {&#x27;matched&#x27;: 1}</title>
@@ -1709,7 +1709,7 @@
 <g><title>func_8003C744: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C778: {&#x27;matched&#x27;: 1}</title>
+<g><title>equipShooterWeapon: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateShooterHeight: {&#x27;matched&#x27;: 1}</title>
@@ -1724,7 +1724,7 @@
 <g><title>applyWeaponSettings: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003CE08: {&#x27;matched&#x27;: 1}</title>
+<g><title>equipWeapon: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setCameraPathActive: {&#x27;matched&#x27;: 1}</title>
@@ -2735,7 +2735,7 @@
 <g><title>checkSightCondition: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005891C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptNextActorTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80058A10: {&#x27;matched&#x27;: 1}</title>
@@ -3617,7 +3617,7 @@
 <g><title>func_800636A4: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80063764: {&#x27;matched&#x27;: 1}</title>
+<g><title>radarCenterBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80063858: {&#x27;matched&#x27;: 1}</title>
@@ -3875,7 +3875,7 @@
 <g><title>func_8006C3A4: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006C494: {&#x27;matched&#x27;: 1}</title>
+<g><title>gfxClearZBuffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>gfxInit: {&#x27;matched&#x27;: 1}</title>

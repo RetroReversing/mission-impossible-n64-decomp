@@ -21,7 +21,7 @@ s16 floorHeightAt(s32, s32, s32);                   /* extern */
 M2C_UNK playAnim(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 extern void *shooterObj;
 extern s32 D_80093D5C;
-extern s16 D_80093D8C;
+extern s16 equippedWeaponId;
 extern s32 playerFlags;
 extern s16 savedShooterY;
 
@@ -38,22 +38,24 @@ typedef struct {
     void *m4;
 } Rec_func_8003C778_temp_a1;
 
-void func_8003C778(s16 arg0) {
-    u16 var_v0;
-    void *temp_a1;
+/* Equips a weapon on the shooter and saves the height the shooter fires from: the height of its target
+ * if it has one, else the floor height, else the area height. */
+void equipShooterWeapon(s16 weaponId) {
+    u16 height;
+    void *target;
 
-    temp_a1 = (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m60);
-    D_80093D8C = arg0;
+    target = (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m60);
+    equippedWeaponId = weaponId;
     playerFlags |= 0x800000;
-    if (temp_a1 != NULL) {
-        var_v0 = M2C_FIELD((((Rec_func_8003C778_temp_a1 *) temp_a1)->m4), u16 *, 0xC);
-        do { savedShooterY = (s16) var_v0; } while (0);
+    if (target != NULL) {
+        height = M2C_FIELD((((Rec_func_8003C778_temp_a1 *) target)->m4), u16 *, 0xC);
+        do { savedShooterY = (s16) height; } while (0);
     } else if (savedShooterY == 0x7FFF) {
-        var_v0 = floorHeightAt((s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m18), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m20), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m1C));
-        do { savedShooterY = (s16) var_v0; } while (0);
+        height = floorHeightAt((s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m18), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m20), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m1C));
+        do { savedShooterY = (s16) height; } while (0);
     } else {
-        var_v0 = findAreaHeight((s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m18), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m20), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m1C), 0xA);
-        do { savedShooterY = (s16) var_v0; } while (0);
+        height = findAreaHeight((s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m18), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m20), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m1C), 0xA);
+        do { savedShooterY = (s16) height; } while (0);
     }
-    do { playAnim(D_80093D5C, arg0 & 0xFFFF, 0, 0xA); } while (0);
+    do { playAnim(D_80093D5C, weaponId & 0xFFFF, 0, 0xA); } while (0);
 }

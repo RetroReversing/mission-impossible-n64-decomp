@@ -26,7 +26,7 @@ extern Cam camDesiredX;
 void func_800040A0(void *, s32);
 void *getPlayer(void);
 u16 func_8000EB20(void);
-void func_8001CB2C(void);
+void trailDropOldest(void);
 void func_8001CC28(CamVec *);
 f32 vec3LengthSq(f32, f32, f32);
 f32 sqrtf(f32);
@@ -75,7 +75,7 @@ void moveCameraAlongPath(s16 speed) {
                 placed = 1;
             } else {
                 remaining -= segLen;
-                func_8001CB2C();
+                trailDropOldest();
             }
         } else {
             remaining /= segLen;

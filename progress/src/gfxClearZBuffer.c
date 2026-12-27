@@ -14,15 +14,15 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gDPSetFillColor(pkt, d) gDPSetColor(pkt, 0xF7, d)
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 
-void func_8006C494(void **arg0) {
-    Gfx *gfx = (Gfx *)(*arg0);
+/* Queues RDP commands that clear the Z-buffer to its far value, if a Z-buffer is enabled. */ void gfxClearZBuffer(void **dlPtr) {
+    Gfx *dl = (Gfx *)(*dlPtr);
     if (gfxModeId.z != 0) {
-        gRawWords(gfx++, 0xBA001402, 0x300000);
-        gDPSetDepthImage(gfx++, gfxZBuf[0]);
-        gDPSetColorImage(gfx++, 0, 2, gfxModeId.w, gfxZBuf[0]);
-        gDPSetFillColor(gfx++, 0xFFFCFFFC);
-        gDPFillRectangle(gfx++, 0, 0, gfxModeId.w - 1, gfxModeId.h - 1);
-        gDPPipeSync(gfx++);
+        gRawWords(dl++, 0xBA001402, 0x300000);
+        gDPSetDepthImage(dl++, gfxZBuf[0]);
+        gDPSetColorImage(dl++, 0, 2, gfxModeId.w, gfxZBuf[0]);
+        gDPSetFillColor(dl++, 0xFFFCFFFC);
+        gDPFillRectangle(dl++, 0, 0, gfxModeId.w - 1, gfxModeId.h - 1);
+        gDPPipeSync(dl++);
     }
-    *arg0 = gfx;
+    *dlPtr = dl;
 }
