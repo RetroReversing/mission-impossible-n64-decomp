@@ -130,7 +130,7 @@ extern u8 menuActiveFlag;
 extern Lights1C ambientLight;
 extern Lights1C D_80089910;
 extern u8 D_80089928;
-extern u8 D_80089929;
+extern u8 menuPageFlag;
 extern char D_80092010[];
 extern Scene *sceneBase;
 extern s32 sceneSplitTree;
@@ -211,7 +211,7 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
     clearBankSlotTableCache();
     setDrawDistSq(3000);
     resetBoxEntries();
-    menuResetSlots(D_80089929);
+    menuResetSlots(menuPageFlag);
     setSceneState(1);
     setTextColor(0xFF, 0xFF, 0xFF);
     loadedArchive = loadArchive(stageRef->rom, stageRef->size);

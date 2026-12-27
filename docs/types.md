@@ -35,7 +35,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_000BA988` | 14 | 40 bytes | 6 | 14: `func_8002913C`, `func_80029284`, `func_800340F0`, `func_8003423C`, `func_8003433C`, … |
 | `S_func_80010AF0_arg0` | 6 | 100 bytes | 0 | 14: `func_80010AF0`, `func_80010FF0`, `func_800126B8`, `func_80012AE4`, `func_80013580`, … |
 | `S_D_800A2F58` | 13 | 102 bytes | 0 | 12: `osPfsInitPak`, `osMotorStop`, `osMotorStart`, `osMotorInit`, `__osRepairPackId`, … |
-| `S_func_80061314_arg0` | 9 | 192 bytes | 0 | 12: `func_80061314`, `func_800625DC`, [func\_800625F0](../src/main/func_800625F0.c "[[func_800625F0]]"), [func\_800625F8](../src/main/func_800625F8.c "[[func_800625F8]]"), [func\_80062604](../src/main/func_80062604.c "[[func_80062604]]"), … |
+| `S_func_80061314_arg0` | 9 | 192 bytes | 0 | 12: `func_80061314`, `func_800625DC`, [func\_800625F0](../src/main/func_800625F0.c "[[func_800625F0]]"), `func_800625F8`, [func\_80062604](../src/main/func_80062604.c "[[func_80062604]]"), … |
 | `S_func_80034748_arg0` | 7 | 16 bytes | 0 | 12: `func_800334F8`, `func_80033864`, `func_80033A14`, `func_80033C6C`, `func_8003423C`, … |
 | `S_D_800BAB08` | 2 | 184 bytes | 0 | 12: `func_8000EF90`, `func_8000F0F0`, `func_80010DB8`, `func_80010FF0`, `func_80011338`, … |
 | `S___osRunningThread_0` | 60 | 432 bytes | 0 | 11: `func_80076CF0`, [osJamMesg](../src/main/osJamMesg.c "[[osJamMesg]]"), [osRecvMesg](../src/main/osRecvMesg.c "[[osRecvMesg]]"), [osSendMesg](../src/main/osSendMesg.c "[[osSendMesg]]"), [osSetThreadPri](../src/main/osSetThreadPri.c "[[osSetThreadPri]]"), … |

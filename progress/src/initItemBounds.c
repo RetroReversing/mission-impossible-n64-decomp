@@ -1,6 +1,6 @@
 int getBankEntryCount(char *);
 s32 cacheCreateTable(u16, s32);
-void *func_80046C6C(void);
+void *getSceneBase(void);
 s32 findNamedEntry(s8 *, void *);
 s32 loadBank(s8 *, s32);
 s32 taskAlloc(s32);
@@ -25,7 +25,7 @@ void initItemBounds(void)
   s32 i;
   u16 count;
   u8 *items;
-  items = *((u8 **) (((u8 *) func_80046C6C()) + 4));
+  items = *((u8 **) (((u8 *) getSceneBase()) + 4));
   itemCount = 0;
   if ((*items) != 0)
   {

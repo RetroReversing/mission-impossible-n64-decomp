@@ -8,7 +8,7 @@ u16 updateTaskCounter(void *);
 unsigned int func_80062880(unsigned int);
 unsigned int func_80062888(unsigned int);
 unsigned int func_80062898(unsigned int);
-void func_80062A40(void *);
+void clearObjField98(void *);
 void debugPrint(char *);
 s32 stepInteractorOpcode(s32, u32);
 void taskSetFlag(s32, s32, s32);
@@ -29,7 +29,7 @@ int sprintf(char *, const char *, ...);
         if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0 && func_8006260C((char *)task) != 0) {
             latchTaskRequest((void *)task, func_80062604((char *)task) & 0xFFFF);
             loadTaskTableEntry(task);
-            func_80062A40((void *)func_80062898(task));
+            clearObjField98((void *)func_80062898(task));
             taskSetFlag(task, 2, 0);
         }
     }

@@ -7,7 +7,7 @@ typedef struct { u8 pad0[0x14]; s32 x; s32 y; s32 z; u8 pad20[4]; f32 m24; u8 pa
 typedef struct { s32 m0; Item *m4; } Level;
 void requestItemBank(s32);
 s32 updateObjBounds(Shape *);
-Level *func_80046C6C(void);
+Level *getSceneBase(void);
 void *taskAlloc(s32);
 f32 sqrtf(f32);
 void memset(void *, s32, s32);
@@ -23,7 +23,7 @@ void initObjShape(Obj *obj) {
     u16 id;
 
     id = obj->m13;
-    item = &func_80046C6C()->m4[id];
+    item = &getSceneBase()->m4[id];
     shape = taskAlloc(0xB0);
     memset(shape, 0, 0xB0);
     shape->idx = itemBankIds[id];

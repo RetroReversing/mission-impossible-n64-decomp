@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798373421.884717,
- "revision": 2862,
+ "saved_at": 1798373765.451602,
+ "revision": 2869,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "408632:2147889208": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "resetDepthEntries",
-   "vram": 2147889208
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -530,8 +516,7 @@
   "getObjX": {
    "vram": 2147498516,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/getObjX.c"
+   "readable": true
   },
   "getObjY": {
    "vram": 2147498524,
@@ -796,11 +781,10 @@
    "matched_by": "manual-85fed89d40494cf7",
    "readable": true
   },
-  "func_80008270": {
+  "clearPathCount": {
    "vram": 2147517040,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80008270.c"
+   "readable": true
   },
   "isCellBlockedAtAngle": {
    "vram": 2147517048,
@@ -3027,7 +3011,7 @@
   "getSoundSetting": {
    "vram": 2147730148,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "toggleSoundSetting": {
    "vram": 2147730160,
@@ -3222,7 +3206,7 @@
   "getPlayer": {
    "vram": 2147734320,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "shooterTryAltAnim": {
    "vram": 2147734332,
@@ -3298,7 +3282,7 @@
   "setStageByte": {
    "vram": 2147752056,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setMenuResetFrame": {
    "vram": 2147752068,
@@ -3313,7 +3297,7 @@
   "getMenuState": {
    "vram": 2147752256,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setMenuState": {
    "vram": 2147752268,
@@ -3355,10 +3339,10 @@
    "matched_by": "manual-5ebc65b5af794731",
    "readable": true
   },
-  "func_80043114": {
+  "setActiveWeaponSlot": {
    "vram": 2147758356,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getActiveWeaponId": {
    "vram": 2147758368,
@@ -3400,10 +3384,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_800432D8": {
+  "getWeaponCount": {
    "vram": 2147758808,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "isSpecialSlotItem": {
    "vram": 2147758820,
@@ -3634,7 +3618,7 @@
   "menuIsActive": {
    "vram": 2147772748,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "freeCachesForHeap": {
    "vram": 2147772760,
@@ -3646,11 +3630,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80046A34": {
+  "setMenuPageFlag": {
    "vram": 2147772980,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046A34.c"
+   "readable": true
   },
   "drawDebugStats": {
    "vram": 2147772992,
@@ -3672,16 +3655,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80046B44": {
+  "getSplitTolerance": {
    "vram": 2147773252,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046B44.c"
+   "readable": true
   },
-  "func_80046B50": {
+  "getSplitWidth": {
    "vram": 2147773264,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setScriptRgb": {
    "vram": 2147773276,
@@ -3698,17 +3680,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80046BD0": {
+  "setPackedFlagByte": {
    "vram": 2147773392,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046BD0.c"
+   "readable": true
   },
-  "func_80046BDC": {
+  "getPackedFlagByte": {
    "vram": 2147773404,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046BDC.c"
+   "readable": true
   },
   "setTriggerFlag": {
    "vram": 2147773416,
@@ -3730,10 +3710,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80046C6C": {
+  "getSceneBase": {
    "vram": 2147773548,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "isDrawEnabled": {
    "vram": 2147773560,
@@ -3828,7 +3808,7 @@
   "setMenuButtonLatch": {
    "vram": 2147781660,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "isLastMenuItemSpecial": {
    "vram": 2147781672,
@@ -3840,11 +3820,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80048CB0": {
+  "setScriptLatchValue": {
    "vram": 2147781808,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80048CB0.c"
+   "readable": true
   },
   "setLastMenuSel": {
    "vram": 2147781820,
@@ -4223,11 +4202,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80053A8C": {
+  "getObjFloat70": {
    "vram": 2147826316,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80053A8C.c"
+   "readable": true
   },
   "pickObjStateValue": {
    "vram": 2147826324,
@@ -4245,11 +4223,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80053AF0": {
+  "clearAnimSlot": {
    "vram": 2147826416,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80053AF0.c"
+   "readable": true
   },
   "isAnimSlotUnset": {
    "vram": 2147826428,
@@ -6293,11 +6270,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_80062A40": {
+  "clearObjField98": {
    "vram": 2147887680,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80062A40.c"
+   "readable": true
   },
   "scriptDumpStack": {
    "vram": 2147887688,
@@ -9119,7 +9095,7 @@
    "status": "open"
   },
   {
-   "name": "func_80008270",
+   "name": "clearPathCount",
    "vram": 2147517040,
    "size": 8,
    "status": "open"
@@ -12173,7 +12149,7 @@
    "status": "open"
   },
   {
-   "name": "func_80043114",
+   "name": "setActiveWeaponSlot",
    "vram": 2147758356,
    "size": 12,
    "status": "open"
@@ -12227,7 +12203,7 @@
    "status": "open"
   },
   {
-   "name": "func_800432D8",
+   "name": "getWeaponCount",
    "vram": 2147758808,
    "size": 12,
    "status": "open"
@@ -12515,7 +12491,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046A34",
+   "name": "setMenuPageFlag",
    "vram": 2147772980,
    "size": 12,
    "status": "open"
@@ -12545,13 +12521,13 @@
    "status": "open"
   },
   {
-   "name": "func_80046B44",
+   "name": "getSplitTolerance",
    "vram": 2147773252,
    "size": 12,
    "status": "open"
   },
   {
-   "name": "func_80046B50",
+   "name": "getSplitWidth",
    "vram": 2147773264,
    "size": 12,
    "status": "open"
@@ -12575,13 +12551,13 @@
    "status": "open"
   },
   {
-   "name": "func_80046BD0",
+   "name": "setPackedFlagByte",
    "vram": 2147773392,
    "size": 12,
    "status": "open"
   },
   {
-   "name": "func_80046BDC",
+   "name": "getPackedFlagByte",
    "vram": 2147773404,
    "size": 12,
    "status": "open"
@@ -12611,7 +12587,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046C6C",
+   "name": "getSceneBase",
    "vram": 2147773548,
    "size": 12,
    "status": "open"
@@ -12743,7 +12719,7 @@
    "status": "open"
   },
   {
-   "name": "func_80048CB0",
+   "name": "setScriptLatchValue",
    "vram": 2147781808,
    "size": 12,
    "status": "open"
@@ -13199,7 +13175,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053A8C",
+   "name": "getObjFloat70",
    "vram": 2147826316,
    "size": 8,
    "status": "open"
@@ -13223,7 +13199,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053AF0",
+   "name": "clearAnimSlot",
    "vram": 2147826416,
    "size": 12,
    "status": "open"
@@ -15653,7 +15629,7 @@
    "status": "open"
   },
   {
-   "name": "func_80062A40",
+   "name": "clearObjField98",
    "vram": 2147887680,
    "size": 8,
    "status": "open"
@@ -19345,6 +19321,12 @@
    "kind": "func"
   },
   {
+   "name": "clearPathCount",
+   "address": 2147517040,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "isCellBlockedAtAngle",
    "address": 2147517048,
    "size": 800,
@@ -22375,6 +22357,12 @@
    "kind": "func"
   },
   {
+   "name": "setActiveWeaponSlot",
+   "address": 2147758356,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "getActiveWeaponId",
    "address": 2147758368,
    "size": 28,
@@ -22420,6 +22408,12 @@
    "name": "findWeaponRecord",
    "address": 2147758708,
    "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "getWeaponCount",
+   "address": 2147758808,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -22681,6 +22675,12 @@
    "kind": "func"
   },
   {
+   "name": "setMenuPageFlag",
+   "address": 2147772980,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "drawDebugStats",
    "address": 2147772992,
    "size": 176,
@@ -22705,6 +22705,18 @@
    "kind": "func"
   },
   {
+   "name": "getSplitTolerance",
+   "address": 2147773252,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "getSplitWidth",
+   "address": 2147773264,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "setScriptRgb",
    "address": 2147773276,
    "size": 28,
@@ -22720,6 +22732,18 @@
    "name": "storePendingParams",
    "address": 2147773344,
    "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "setPackedFlagByte",
+   "address": 2147773392,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "getPackedFlagByte",
+   "address": 2147773404,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -22744,6 +22768,12 @@
    "name": "freeObjBuffersCallback",
    "address": 2147773520,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "getSceneBase",
+   "address": 2147773548,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -22870,6 +22900,12 @@
    "name": "menuInputReady",
    "address": 2147781736,
    "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "setScriptLatchValue",
+   "address": 2147781808,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -23317,6 +23353,12 @@
    "kind": "func"
   },
   {
+   "name": "getObjFloat70",
+   "address": 2147826316,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "pickObjStateValue",
    "address": 2147826324,
    "size": 52,
@@ -23326,6 +23368,12 @@
    "name": "getObjStateByte",
    "address": 2147826384,
    "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "clearAnimSlot",
+   "address": 2147826416,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -25663,6 +25711,12 @@
    "kind": "func"
   },
   {
+   "name": "clearObjField98",
+   "address": 2147887680,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "scriptDumpStack",
    "address": 2147887688,
    "size": 116,
@@ -27160,6 +27214,12 @@
    "name": "__nextSampleTime",
    "address": 2147955480,
    "size": 168,
+   "kind": "func"
+  },
+  {
+   "name": "zeroAudioWord",
+   "address": 2147955648,
+   "size": 8,
    "kind": "func"
   },
   {
@@ -29185,6 +29245,12 @@
    "kind": "string"
   },
   {
+   "name": "menuPageFlag",
+   "address": 2148047145,
+   "size": 7,
+   "kind": "data"
+  },
+  {
    "name": "animSpeedDouble",
    "address": 2148047304,
    "size": 8,
@@ -29380,6 +29446,12 @@
    "name": "menuSelTable",
    "address": 2148051908,
    "size": 100,
+   "kind": "data"
+  },
+  {
+   "name": "scriptLatchValue",
+   "address": 2148052008,
+   "size": 2,
    "kind": "data"
   },
   {
@@ -33120,7 +33192,7 @@
   },
   {
    "address": 2148045852,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -33195,12 +33267,12 @@
   },
   {
    "address": 2148047144,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
    "address": 2148047145,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -33530,7 +33602,7 @@
   },
   {
    "address": 2148052010,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -35225,7 +35297,7 @@
   },
   {
    "address": 2148089176,
-   "type": "Actor *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -35600,7 +35672,7 @@
   },
   {
    "address": 2148089616,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -35700,7 +35772,7 @@
   },
   {
    "address": 2148098048,
-   "type": "Scene *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -35715,12 +35787,12 @@
   },
   {
    "address": 2148098058,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
    "address": 2148098060,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -37733,6 +37805,7 @@
   "clampCameraToWall": "camera",
   "clearActorPathBoxFlag4": "ai/path",
   "clearAnimCache": "ai/anim",
+  "clearAnimSlot": "ai/anim",
   "clearAudioDmaQueue": "audio",
   "clearBankSlotTableCache": "disk",
   "clearBankSlotsCache": "disk",
@@ -37743,10 +37816,12 @@
   "clearMenuItemStates": "menu",
   "clearMessageState": "gfx",
   "clearMessageTextPtr": "gfx",
+  "clearObjField98": "ai",
   "clearObjFlagB0": "ai",
   "clearObjFlagCA": "ai",
   "clearObjFlagCF": "ai",
   "clearPathCellFlags": "ai/path",
+  "clearPathCount": "ai/path",
   "clearPathGrid": "ai/path",
   "clearPathGridDone": "ai/path",
   "clearPlayerFlags": "ai",
@@ -38028,9 +38103,12 @@
   "getObjAgeTenths": "ai",
   "getObjBoundsEntry": "collision",
   "getObjDisplayList": "gfx",
+  "getObjFloat70": "ai",
   "getObjHeading": "ai",
   "getObjPitch": "ai",
   "getObjStateByte": "ai",
+  "getObjX": "ai",
+  "getPackedFlagByte": "menu",
   "getPadButtons": "disk",
   "getPadSlot": "disk",
   "getPadStick": "menu",
@@ -38040,6 +38118,7 @@
   "getPathGridWord": "ai/path",
   "getPathNeighbor": "ai",
   "getPathNode": "ai/path",
+  "getPlayer": "ai",
   "getPlayerActorValue": "ai",
   "getPlayerActorValueS16": "ai/script",
   "getPlayerFlags": "ai",
@@ -38059,6 +38138,7 @@
   "getSavedMoveVec": "ai",
   "getSavedShooterY": "ai",
   "getSavedVec3": "camera",
+  "getSceneBase": "ai",
   "getSchedCmdQueue": "os",
   "getScheduler": "os",
   "getScriptMenuFlags": "ai/script",
@@ -38073,7 +38153,10 @@
   "getSlideMargin": "collision",
   "getSlotAnimPercent": "ai",
   "getSlotFont": "hud",
+  "getSoundSetting": "audio",
   "getSoundVolumeAndPan": "audio",
+  "getSplitTolerance": "camera",
+  "getSplitWidth": "camera",
   "getSpot": "ai/script",
   "getSpotLink": "collision",
   "getSpotListEntry": "ai",
@@ -38100,6 +38183,7 @@
   "getViewOrigin": "camera",
   "getWallSlotCount": "collision",
   "getWallSlotEndpoints": "collision",
+  "getWeaponCount": "ai",
   "getWeaponRecord": "ai",
   "gfxClearColorBuffer": "gfx",
   "gfxClearZBuffer": "gfx",
@@ -38257,7 +38341,7 @@
   "menuFindNextItem": "menu",
   "menuHasElapsed": "menu",
   "menuInputReady": "menu",
-  "menuIsActive": "disk",
+  "menuIsActive": "menu",
   "menuResetFade": "menu",
   "menuResetFadeWithFlags": "menu",
   "menuResetSlots": "menu",
@@ -38724,6 +38808,7 @@
   "seqSetDrumKit": "audio",
   "seqUpdateVolPan": "audio",
   "setActiveArchive": "hud",
+  "setActiveWeaponSlot": "ai",
   "setActorAnimSpeed": "ai",
   "setActorFlags": "ai",
   "setActorMode": "ai",
@@ -38778,6 +38863,7 @@
   "setLastMenuPart": "menu",
   "setLastMenuSel": "menu",
   "setMenuActive": "menu",
+  "setMenuButtonLatch": "menu",
   "setMenuButtonMapIndex": "menu",
   "setMenuCursor": "menu",
   "setMenuFlags": "menu",
@@ -38786,6 +38872,7 @@
   "setMenuMode": "menu",
   "setMenuObjA": "menu",
   "setMenuObjB": "menu",
+  "setMenuPageFlag": "menu",
   "setMenuPendingFlag1": "menu",
   "setMenuPendingFlag2": "hud",
   "setMenuPendingFlag4": "gfx",
@@ -38816,6 +38903,7 @@
   "setObjValue": "gfx",
   "setObjVelocity": "ai",
   "setOwnerChannelValue": "audio",
+  "setPackedFlagByte": "menu",
   "setPairChannelMasks": "audio",
   "setPathCellFlags": "ai/path",
   "setPathGridWord": "ai/path",
@@ -38834,6 +38922,7 @@
   "setSavedShooterY": "ai",
   "setSceneState": "hud",
   "setScriptByteVar": "ai/script",
+  "setScriptLatchValue": "ai/script",
   "setScriptRgb": "ai/script",
   "setScriptValue": "ai/script",
   "setScriptVar": "ai/script",
@@ -38850,6 +38939,7 @@
   "setSoundSource": "audio",
   "setSoundVolume": "audio",
   "setSplitParams": "gfx",
+  "setStageByte": "ai",
   "setStageCounter": "ai",
   "setStageReadyFlag": "hud",
   "setStageTimer": "menu",

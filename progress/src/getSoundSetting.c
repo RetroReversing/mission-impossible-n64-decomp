@@ -5,6 +5,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s8 soundSetting;
 
-s8 getSoundSetting(void) {
+/* Returns the current sound setting (soundSetting). */ s8 getSoundSetting(void) {
     return soundSetting;
 }

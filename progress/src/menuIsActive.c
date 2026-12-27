@@ -13,6 +13,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern u8 menuActiveFlag;
 
-u8 menuIsActive(void) {
+/* Returns menuActiveFlag, which is nonzero while a menu is open. */ u8 menuIsActive(void) {
     return menuActiveFlag;
 }
