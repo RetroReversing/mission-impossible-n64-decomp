@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007CA90(void *, s32, s32, s32); /* matched callee */
+void initAudioObj(void *, s32, s32, s32); /* matched callee */
 extern M2C_UNK alMainBusPull;
 extern M2C_UNK synAppendCommandValue;
 
 /* Initializes the main audio bus: sets up the base bus, clears its pull hook and stores the two fields from the arguments. */ void alMainBusNew(void *bus, s32 arg1, s32 arg2) {
-    func_8007CA90(bus, (s32) &alMainBusPull, (s32) &synAppendCommandValue, 7);
+    initAudioObj(bus, (s32) &alMainBusPull, (s32) &synAppendCommandValue, 7);
     M2C_FIELD(bus, s32 *, 0x14) = 0;
     M2C_FIELD(bus, s32 *, 0x18) = arg2;
     M2C_FIELD(bus, s32 *, 0x1C) = arg1;

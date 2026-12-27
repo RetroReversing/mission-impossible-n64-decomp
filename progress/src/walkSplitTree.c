@@ -6,7 +6,7 @@ void addDepthSortEntry(void *, u16);
 extern u16 splitTolerance;
 extern u8 zClipMode;
 extern u8 xClipMode;
-extern u8 D_800A9852;
+extern u8 camResetFlag;
 extern u8 D_800BAF80;
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
@@ -30,7 +30,7 @@ void walkSplitTree(void *ctx, Node *node, s16 x, s16 y, s16 z) {
         }
         return;
     case 1:
-        if (D_800BAF80 && D_800A9852) {
+        if (D_800BAF80 && camResetFlag) {
             if (z >= node->limit && ABS(z - node->limit) > splitTolerance) aboveChild = 0;
             if (z <= node->limit && ABS(z - node->limit) > splitTolerance) belowChild = 0;
             if (z <= node->limit && zClipMode == 1) belowChild = 0;
@@ -39,7 +39,7 @@ void walkSplitTree(void *ctx, Node *node, s16 x, s16 y, s16 z) {
         if (z < node->limit) { nearChild = belowChild; farChild = aboveChild; } else { nearChild = aboveChild; farChild = belowChild; }
         break;
     case 0:
-        if (D_800BAF80 && D_800A9852) {
+        if (D_800BAF80 && camResetFlag) {
             if (x >= node->limit && ABS(x - node->limit) > splitTolerance) aboveChild = 0;
             if (x <= node->limit && ABS(x - node->limit) > splitTolerance) belowChild = 0;
             if (x <= node->limit && xClipMode == 1) belowChild = 0;

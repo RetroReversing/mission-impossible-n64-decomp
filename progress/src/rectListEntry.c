@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 rectListEntry(void *arg0, s32 arg1) {
-    return M2C_FIELD(arg0, s32 *, 0xC) + ((arg1 & 0xFFFF) * 0xE);
+/* Returns the address of entry index in the rect table (14-byte entries, table pointer at +0xC) of a spot list bank. */ s32 rectListEntry(void *spotList, s32 index) {
+    return M2C_FIELD(spotList, s32 *, 0xC) + ((index & 0xFFFF) * 0xE);
 }

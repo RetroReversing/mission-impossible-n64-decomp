@@ -3,8 +3,8 @@ extern f32 viewOrigin;
 extern f32 viewOriginY;
 extern s32 viewOriginZ;
 
-void setViewOrigin(f32 arg0, f32 arg1, s32 arg2) {
-    viewOrigin = arg0;
-    viewOriginY = arg1;
-    viewOriginZ = arg2;
+/* Sets the camera's view origin point (x, y, z). */ void setViewOrigin(f32 x, f32 y, s32 z) {
+    viewOrigin = x;
+    viewOriginY = y;
+    viewOriginZ = z;
 }

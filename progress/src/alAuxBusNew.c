@@ -15,13 +15,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007CA90(void *, s32, s32, s32);
+void initAudioObj(void *, s32, s32, s32);
 extern M2C_UNK alAuxBusPull;
 extern M2C_UNK alSynCommandAppend;
 
 /* Initializes an aux bus: installs the pull and update callbacks, clears its state and stores the two parameters. */
 void alAuxBusNew(void *bus, s32 arg1, s32 arg2) {
-    func_8007CA90(bus, (s32) &alAuxBusPull, (s32) &alSynCommandAppend, 6);
+    initAudioObj(bus, (s32) &alAuxBusPull, (s32) &alSynCommandAppend, 6);
     M2C_FIELD(bus, s32 *, 0x14) = 0;
     M2C_FIELD(bus, s32 *, 0x18) = arg2;
     M2C_FIELD(bus, s32 *, 0x1C) = arg1;

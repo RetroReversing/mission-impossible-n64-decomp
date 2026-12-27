@@ -68,13 +68,13 @@
 /* identical to alLoadNew in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLoadNew in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLoadNew in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8007CA90(void *a0, void *fn2, void *fn3, s32 n4);
+s32 initAudioObj(void *a0, void *fn2, void *fn3, s32 n4);
 s32 alHeapDBAlloc(s32, s32, s32, s32, s32);
 extern void *alAdpcmPull;
 extern void *alLoadParam;
 
 /* Initializes an ALLoad: sets up its load parameters, allocates two buffers of bufSize bytes, and stores the result of initFunc as the load's handle. */ void alLoadNew(void *load, s32 (*initFunc)(void *), s32 bufSize) {
-    func_8007CA90(load, &alAdpcmPull, &alLoadParam, 0);
+    initAudioObj(load, &alAdpcmPull, &alLoadParam, 0);
     *(s32 *)((s8 *)load + 0x14) = alHeapDBAlloc(0, 0, bufSize, 1, 0x20);
     *(s32 *)((s8 *)load + 0x18) = alHeapDBAlloc(0, 0, bufSize, 1, 0x20);
     *(s32 *)((s8 *)load + 0x30) = initFunc((s8 *)load + 0x34);

@@ -1,5 +1,5 @@
 void func_8000EA90(f32);
-void func_80023670(s32);
+void setRangeSquared(s32);
 void func_80023684(f32);
 void *findWeaponRecord(u16);
 s32 setObjAnim(s32, s32);
@@ -156,7 +156,7 @@ void applyWeaponSettings(void)
 
   rec = findWeaponRecord(curWeaponId);
   weaponPower = ((WeaponRec *) rec)->mC;
-  func_80023670(((WeaponRec *) rec)->m8);
+  setRangeSquared(((WeaponRec *) rec)->m8);
   setObjAnim(shooterModel, soundId);
   D_80093EE8 = 0;
 }

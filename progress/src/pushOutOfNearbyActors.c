@@ -1,6 +1,6 @@
 s32 getActorList(void);
 s16 getActorCount(void);
-s32 func_80003B2C(void *);
+s32 objHasStatusBit1(void *);
 s32 getActorPushOffset(s32, void *, s32);
 s32 getPlayer();
 extern f64 D_80091560;
@@ -18,7 +18,7 @@ extern f64 D_80091560;
     wrapRange = D_80091560;
     while (i < getActorCount()) {
         other = *entry;
-        if ((*(u8 *) (other + 0x12) == 0) && (other != actor) && (other != getPlayer()) && (func_80003B2C((void *) other) & 0xFF)) {
+        if ((*(u8 *) (other + 0x12) == 0) && (other != actor) && (other != getPlayer()) && (objHasStatusBit1((void *) other) & 0xFF)) {
             rawDiff = *(s32 *) (other + 0x54) - *(s32 *) (actor + 0x54);
             dist = (f64) rawDiff;
             if (rawDiff < 0) {

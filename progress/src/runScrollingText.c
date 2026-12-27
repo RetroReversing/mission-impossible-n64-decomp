@@ -1,6 +1,6 @@
 typedef struct { s32 unk0; u8 unk4; u8 unk5; } Font_;
 u8 *loadScrollTextBank(void);
-void func_80028804(u8 *);
+void freeScrollTextTasks(u8 *);
 Font_ *getDefaultFont(void);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
@@ -65,7 +65,7 @@ void runScrollingText(void) {
         scrollY--;
     } while (scrollY >= 0x23 - (lineCount + 1) * lineHeight);
     taskPoolFree(lines);
-    func_80028804(textBuf);
+    freeScrollTextTasks(textBuf);
     runBlipScreen(0x113, 0x1E, 0x46);
     menuButtonLatch = 1;
 }

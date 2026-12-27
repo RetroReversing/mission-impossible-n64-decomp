@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80053BF0(void *); /* matched callee */
+s32 isActorFlagPairSet(void *); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-/* Script op: returns 1 if the actor of the interactor named by stack slot 2 passes the check in func_80053BF0 (its flag word at +0x62 is set and the one at +0x64 is nonzero), else 0. */
+/* Script op: returns 1 if the actor of the interactor named by stack slot 2 passes the check in isActorFlagPairSet (its flag word at +0x62 is set and the one at +0x64 is nonzero), else 0. */
 s32 scriptIsInteractorActorFlagSet(void *obj, M2C_UNK script) {
     s32 temp_s0;
 
     temp_s0 = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
-    return func_80053BF0(M2C_FIELD(getActor(findInteractor(temp_s0, scriptStackTop(script, 2))), M2C_UNK **, 4)) & 0xFF;
+    return isActorFlagPairSet(M2C_FIELD(getActor(findInteractor(temp_s0, scriptStackTop(script, 2))), M2C_UNK **, 4)) & 0xFF;
 }

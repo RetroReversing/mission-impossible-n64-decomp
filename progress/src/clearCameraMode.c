@@ -23,8 +23,8 @@ void resetIdleActors(void);
 void camGetPathPoint(s32, s16, f32 *, f32 *, f32 *);
 void resetCameraView(void);
 void applyCameraMode(void);
-void func_8003A670(s32);
-void func_8003A688(void);
+void setCamPendingFlags(s32);
+void clearMenuFlagBit0(void);
 f32 atan2Rad(f32, f32);
 f32 wrapAngleDeg(f32);
 void taskPoolFree(CamPath *);
@@ -36,7 +36,7 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
     if ((*modePtr & arg0) || (arg0 == 0x400 && (*(s32 *)modePtr & 0x0C000000) == 0x08000000)) {
         if ((*modePtr & 0x40) && *modePtr < 0x80) {
             if (arg0 == 0x40) {
-                func_8003A688();
+                clearMenuFlagBit0();
             }
         }
         if (arg0 == 0x4000) {
@@ -77,7 +77,7 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
             *clearedModePtr &= ~arg0;
             if ((*clearedModePtr & 0x40) && *clearedModePtr < 0x80) {
                 if (arg0 > 0x40) {
-                    func_8003A670(1);
+                    setCamPendingFlags(1);
                 }
             }
         }

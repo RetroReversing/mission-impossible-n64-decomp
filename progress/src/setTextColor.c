@@ -3,8 +3,11 @@ extern s8 textEnvR;
 extern s8 textEnvG;
 extern s8 textEnvB;
 
-void setTextColor(s8 arg0, s8 arg1, s8 arg2) {
-    textEnvR = arg0;
-    textEnvG = arg1;
-    textEnvB = arg2;
+/**
+ * Sets the RGB colour used for drawing text.
+ */
+void setTextColor(s8 r, s8 g, s8 b) {
+    textEnvR = r;
+    textEnvG = g;
+    textEnvB = b;
 }

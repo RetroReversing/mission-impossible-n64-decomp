@@ -2,7 +2,7 @@ typedef struct { u8 pad0[0x6A]; u16 id; } Obj;
 typedef struct { Obj *obj; u16 kind; u8 pad6[10]; } Slot;
 void resumeActiveInteractor(Obj *, u16);
 u16 getCamMode(void);
-void func_80023670(s32);
+void setRangeSquared(s32);
 void func_80023684(f32);
 void setPlayerFlag80(s32);
 void radarSetCenterBody(s32);
@@ -16,7 +16,7 @@ extern u16 weaponCount;
 extern s16 liveSlotRingPos;
 extern s16 emptySlotRingPos;
 extern u16 lastActiveSlot;
-extern u16 activeSlot;
+extern u16 activeWeaponSlot;
 extern u16 emptySlotRingLen;
 extern Slot weaponRecords[];
 extern u16 emptySlotRing[];
@@ -49,16 +49,16 @@ extern s32 savedCamState;
             }
         }
     }
-    if (activeSlot != selectedSlot) {
+    if (activeWeaponSlot != selectedSlot) {
         if (weaponRecords[selectedSlot].obj != NULL && weaponRecords[selectedSlot].obj->id != 0xFFFF) {
             objClearFlags(weaponRecords[selectedSlot].obj, 0x10);
             objClearFlags(weaponRecords[selectedSlot].obj, 0x20);
             objClearFlagBits(weaponRecords[selectedSlot].obj, 0x20);
             resumeActiveInteractor(weaponRecords[selectedSlot].obj, weaponRecords[selectedSlot].obj->id);
         } else {
-            activeSlot = lastActiveSlot = selectedSlot;
+            activeWeaponSlot = lastActiveSlot = selectedSlot;
             if (weaponRecords[selectedSlot].kind == 0x19) {
-                func_80023670(0);
+                setRangeSquared(0);
                 func_80023684(16000.0f);
                 if (savedCamState == 0) {
                     savedCamState = func_80055B88();
@@ -66,7 +66,7 @@ extern s32 savedCamState;
                 radarSetCenterBody(0);
                 setCameraTrack(1);
             } else if (weaponRecords[selectedSlot].kind == 0x26) {
-                func_80023670(0);
+                setRangeSquared(0);
                 func_80023684(16000.0f);
                 if (savedCamState == 0) {
                     savedCamState = func_80055B88();

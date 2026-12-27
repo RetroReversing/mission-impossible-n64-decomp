@@ -11,7 +11,7 @@ void setTextColorRgba(u8, u8, u8, u8);
 void showMenuBlips(void *);
 void hideMenuBlips(void *);
 s32 loadMenuTextBank(void);
-void func_800286B8(s32);
+void freeMenuTasks(s32);
 void freeMenuTaskHandle(void);
 void freeMenuDataBlock(void);
 void waitGfxTaskAcks(void);
@@ -54,7 +54,7 @@ static inline u8 ready(void) {
                 if ((getFirstPadButtons() & 0x1000) || (getFirstPadButtons() & 0x4000)) {
                     waitGfxTaskAcks();
                     hideMenuBlips(D_80089B98);
-                    func_800286B8(textId);
+                    freeMenuTasks(textId);
                     freeMenuTaskHandle();
                     freeMenuDataBlock();
                     menuButtonLatch = 1;
@@ -65,7 +65,7 @@ static inline u8 ready(void) {
                     menuButtonLatch = 1;
                     if (action != NULL) {
                         waitGfxTaskAcks();
-                        func_800286B8(textId);
+                        freeMenuTasks(textId);
                         hideMenuBlips(D_80089B98);
                         if (action(0)) {
                             freeMenuTaskHandle();
@@ -90,7 +90,7 @@ static inline u8 ready(void) {
                     if (subChoice == 0) {
                         waitGfxTaskAcks();
                         hideMenuBlips(D_80089B98);
-                        func_800286B8(textId);
+                        freeMenuTasks(textId);
                         freeMenuTaskHandle();
                         freeMenuDataBlock();
                         menuButtonLatch = 1;

@@ -26,7 +26,7 @@ typedef struct {
     s8 mB6;
     s8 type;
 } Rec;
-void func_80031B48(Packet **, Rec *);
+void drawRadarBlipSprites(Packet **, Rec *);
 u16 radarTouchBlip(s16);
 void radarCenterBlip(s16);
 void radarGetBlipPos(s16, u16 *, u16 *);
@@ -98,7 +98,7 @@ static inline void rotate(Rec *p, FMtx *rot) {
 
     if (p->type == 11) {
         lastDepthKind = 0xFFFF;
-        func_80031B48(gfxp, p);
+        drawRadarBlipSprites(gfxp, p);
         return;
     }
     gfx = *gfxp;

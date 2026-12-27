@@ -81,7 +81,7 @@ inline static int inline_fn(int arg0)
   return (*((volatile s32 *) 0xA450000C)) <= arg0;
 }
 
-s32 amDmaFull(void)
+/* Reports whether the audio DMA queue is full, using the inline status check. */ s32 amDmaFull(void)
 {
   return inline_fn(0 - 1);
 }

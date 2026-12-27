@@ -1,8 +1,8 @@
 typedef struct { s32 p0; s32 p4; } Obj;
 extern u16 camFlags;
-extern f32 D_800BAB30;
-extern f32 D_800BAB34;
-extern f32 D_800BAB38;
+extern f32 scriptPointX;
+extern f32 scriptPointY;
+extern f32 scriptPointZ;
 extern s16 camModeId;
 extern s32 D_800BAB80;
 extern f32 viewFovDeg;
@@ -20,9 +20,9 @@ void cameraSetTarget(Obj *target, f32 offsetX, f32 offsetY, f32 dist) {
  *modePtr |= 0;
  camTarget = target;
  savedField = *field;
- D_800BAB30 = offsetX;
- D_800BAB34 = offsetY;
- D_800BAB38 = dist;
+ scriptPointX = offsetX;
+ scriptPointY = offsetY;
+ scriptPointZ = dist;
  camFlags |= 2;
  camModeId = -1;
  D_800BAB80 = savedField;

@@ -22,7 +22,7 @@
 /* identical to func_800A6AC0 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800650EC in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F74C in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80046C50 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
+/* identical to freeObjBuffersCallback in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _saveBuffer in Supercross (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _saveBuffer in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007F600 in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */

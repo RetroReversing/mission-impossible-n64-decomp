@@ -1,8 +1,8 @@
-extern u16 activeSlot;
+extern u16 activeWeaponSlot;
 typedef struct { u16 ammo; u8 pad[14]; } WeaponSlot;
-extern WeaponSlot weaponSlots[];
+extern WeaponSlot weaponSlotTable[];
 
 /* Spends one round of ammo from the active weapon slot. */
 void consumeAmmo(void) {
-    weaponSlots[activeSlot].ammo = weaponSlots[activeSlot].ammo - 1;
+    weaponSlotTable[activeWeaponSlot].ammo = weaponSlotTable[activeWeaponSlot].ammo - 1;
 }

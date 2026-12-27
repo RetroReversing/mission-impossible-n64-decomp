@@ -4,7 +4,7 @@ s32 getSlotFont(void);
 void setCurFont(s32);
 void setTextAlpha(u8);
 void radarLoadBlip(s16);
-void func_80023670(s32);
+void setRangeSquared(s32);
 void func_80023684(f32);
 s32 func_80055B88(void);
 void radarSetCenterBody(s32);
@@ -40,7 +40,7 @@ extern s16 D_8008941E;
 extern s16 D_80089420;
 extern s16 D_80089422;
 extern s16 D_80089424;
-extern u16 activeSlot;
+extern u16 activeWeaponSlot;
 extern u16 D_80093F12[3];
 extern u16 D_80093F18[3];
 extern u8 menuRestartReq;
@@ -98,7 +98,7 @@ void drawWeaponMenu(s32 dl) {
     if (stageByte != 0) {
         if (D_80089422 == 0) {
             if (D_80089424 == 0) {
-                func_80023670(0);
+                setRangeSquared(0);
                 func_80023684(16000.0f);
                 if (savedCamState == 0) {
                     savedCamState = func_80055B88();
@@ -108,7 +108,7 @@ void drawWeaponMenu(s32 dl) {
                 D_80089424 = 1;
             }
         } else if (D_80089424 == 0) {
-            func_80023670(0);
+            setRangeSquared(0);
             func_80023684(16000.0f);
             if (savedCamState == 0) {
                 savedCamState = func_80055B88();
@@ -171,13 +171,13 @@ void drawWeaponMenu(s32 dl) {
                         D_80089420 = 1;
                     } else {
                         liveSlotRingPos = 0;
-                        lastActiveSlot = activeSlot = selectedSlot;
+                        lastActiveSlot = activeWeaponSlot = selectedSlot;
                         menuResetFrame = getFrameCount();
                         D_8008941E = 0xFF;
                         D_80089420 = 1;
                         menuState = 0;
                         if (weaponRecords[lastActiveSlot].kind == 0x19) {
-                            func_80023670(0);
+                            setRangeSquared(0);
                             func_80023684(16000.0f);
                             if (savedCamState == 0) {
                                 savedCamState = func_80055B88();
@@ -185,7 +185,7 @@ void drawWeaponMenu(s32 dl) {
                             radarSetCenterBody(0);
                             setCameraTrack(1);
                         } else if (weaponRecords[lastActiveSlot].kind == 0x26) {
-                            func_80023670(0);
+                            setRangeSquared(0);
                             func_80023684(16000.0f);
                             if (savedCamState == 0) {
                                 savedCamState = func_80055B88();
@@ -296,7 +296,7 @@ void drawWeaponMenu(s32 dl) {
             D_80089420 = 1;
             menuRestartReq = 0;
         }
-        selectedSlot = activeSlot;
+        selectedSlot = activeWeaponSlot;
         if (menuInputReady() && (getButtonsPressed() & 0x4000) && !getGameLockFlag() && weaponCount > 1) {
             menuState = 1;
         }

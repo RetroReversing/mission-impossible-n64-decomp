@@ -10,7 +10,7 @@ extern s8 menuState;
 extern s16 emptySlotRingPos;
 extern s16 liveSlotRingPos;
 extern u16 lastActiveSlot;
-extern u16 activeSlot;
+extern u16 activeWeaponSlot;
 extern s8 menuRestartReq;
 extern s16 timedEvents;
 extern s16 D_80093F22;
@@ -41,11 +41,11 @@ void menuResetSlots(s32 fullReset) {
         slot = *(u16 *)((s8 *)&emptySlotRing + (emptySlotRingPos * 2));
         lastActiveSlot = slot;
         selectedSlot = slot;
-        activeSlot = slot;
+        activeWeaponSlot = slot;
     } else {
         emptySlotRingPos = 0;
         lastActiveSlot = 0;
-        activeSlot = 0;
+        activeWeaponSlot = 0;
         selectedSlot = 0;
         weaponCount = 0;
         memset(&weaponRecords, 0, 0x320);

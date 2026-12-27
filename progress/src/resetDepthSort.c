@@ -2,7 +2,7 @@
 extern s32 depthSortCount;
 extern u16 lastDepthKind;
 
-void resetDepthSort(void) {
+/* Empties the depth-sort list and marks no object kind as drawn yet, so the next drawDepthSorted starts fresh. */ void resetDepthSort(void) {
     depthSortCount = 0;
     lastDepthKind = 0xFFFF;
 }

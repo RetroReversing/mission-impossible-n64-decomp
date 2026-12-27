@@ -5,7 +5,7 @@ s32 getDefaultFont(void);
 void freeMenuDataBlock(void);
 void setMenuButtonLatch(s8);
 u8 menuInputReady(void);
-u8 func_80055524(void);
+u8 menuEntriesEmpty(void);
 void setTextAlpha(u8);
 void timerStart(s16, s16);
 s32 showMenuBlips(s16 *);
@@ -27,7 +27,7 @@ s32 runOptionMenu(s16 timed) {
     s8 current;
     s8 optionCount;
 
-    if (func_80055524()) {
+    if (menuEntriesEmpty()) {
         if (timed != 0) {
             freeMenuDataBlock();
         }

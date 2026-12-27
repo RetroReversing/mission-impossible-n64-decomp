@@ -105,7 +105,7 @@ M2C_UNK scriptReleaseSlot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetPlayerFlag80(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorBoundsType(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetMusicFromStack(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005FB3C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSilenceIdleVoices(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAdjustActorSlot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetRadarOn(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetPlayerStateFromStack(s32, s32, M2C_UNK);           /* extern */
@@ -128,7 +128,7 @@ M2C_UNK scriptMoveActorToPoint(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptMoveActorToPoint2(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSnapActorHeight(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaceOnSurface(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8006040C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptOpClearFlag(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetGadgetActive(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetSightSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaceAtSpawn(s32, s32, M2C_UNK);           /* extern */
@@ -151,7 +151,7 @@ M2C_UNK scriptEquipShooterWeapon(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartMoveToSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptOtherActorClearPathFlag(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptMoveActorToSpotPos(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80060D48(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetTriggerFlag(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorParam(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorRadarCenter(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSnapActorToFloor(s32, s32, M2C_UNK);           /* extern */
@@ -167,7 +167,7 @@ M2C_UNK scriptSetMusicTrack(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptShowSubtitle(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetMenuActiveFromStack(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetSceneByteFromStack(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80061264(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptOpResetMenu(s32, s32, M2C_UNK);           /* extern */
 s32 scriptStackTop(s32, M2C_UNK);                    /* extern */
 
 /* Reads the opcode from the script stack and calls the handler for it; unknown opcodes do nothing. */ void runScriptOpcode(s32 ctx, s32 script, M2C_UNK args) {
@@ -401,7 +401,7 @@ s32 scriptStackTop(s32, M2C_UNK);                    /* extern */
         scriptSetMusicFromStack(ctx, script, args);
         return;
     case 0xAF:
-        func_8005FB3C(ctx, script, args);
+        scriptSilenceIdleVoices(ctx, script, args);
         return;
     case 0xB0:
         scriptAdjustActorSlot(ctx, script, args);
@@ -488,7 +488,7 @@ s32 scriptStackTop(s32, M2C_UNK);                    /* extern */
         scriptSnapActorHeight(ctx, script, args);
         return;
     case 0xCC:
-        func_8006040C(ctx, script, args);
+        scriptOpClearFlag(ctx, script, args);
         return;
     case 0xCD:
         scriptSetGadgetActive(ctx, script, args);
@@ -569,7 +569,7 @@ s32 scriptStackTop(s32, M2C_UNK);                    /* extern */
         scriptTurnActorToSpot(ctx, script, args);
         return;
     case 0xE8:
-        func_80060D48(ctx, script, args);
+        scriptSetTriggerFlag(ctx, script, args);
         return;
     case 0xE9:
         scriptSetInteractorParam(ctx, script, args);
@@ -626,7 +626,7 @@ s32 scriptStackTop(s32, M2C_UNK);                    /* extern */
         scriptSetSceneByteFromStack(ctx, script, args);
         return;
     case 0xFB:
-        func_80061264(ctx, script, args);
+        scriptOpResetMenu(ctx, script, args);
         return;
     case 0xFC:
         scriptStorePoint2(ctx, script, args);

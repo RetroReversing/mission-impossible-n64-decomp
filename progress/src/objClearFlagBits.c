@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void objClearFlagBits(void *arg0, M2C_UNK arg1) {
-    M2C_FIELD(arg0, u16 *, 0x16) = (u16) (M2C_FIELD(arg0, u16 *, 0x16) & ~arg1);
+/* Clears the bits in mask from the object's 16-bit flags word at offset 0x16. */ void objClearFlagBits(void *obj, M2C_UNK mask) {
+    M2C_FIELD(obj, u16 *, 0x16) = (u16) (M2C_FIELD(obj, u16 *, 0x16) & ~mask);
 }

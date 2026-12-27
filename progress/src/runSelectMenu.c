@@ -45,7 +45,7 @@ u16 getButtonsPressed(void);
 void playSoundAt(u16, void *, u16);
 void waitGfxTaskAcks(void);
 void freeActorWithBody(Disp *);
-void func_800286B8(s32);
+void freeMenuTasks(s32);
 void hideMenuBlips(void *);
 void freeCachesForHeap(void);
 #define PKT(cur, a, b) { Cmd *p = cur++; p->w0 = (a); p->w1 = (b); }
@@ -148,7 +148,7 @@ s32 runSelectMenu(s16 arg0) {
                     menuButtonLatch = 1;
                     waitGfxTaskAcks();
                     freeActorWithBody(dispObj);
-                    func_800286B8(textHandle);
+                    freeMenuTasks(textHandle);
                     hideMenuBlips(selectMenuItems);
                     freeCachesForHeap();
                     return 1;
@@ -158,7 +158,7 @@ s32 runSelectMenu(s16 arg0) {
                     menuButtonLatch = 1;
                     waitGfxTaskAcks();
                     freeActorWithBody(dispObj);
-                    func_800286B8(textHandle);
+                    freeMenuTasks(textHandle);
                     hideMenuBlips(selectMenuItems);
                     freeCachesForHeap();
                     if (returnPad) {

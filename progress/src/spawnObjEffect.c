@@ -26,7 +26,7 @@ extern s32 puffPoolCount;
 #define TV(a, b) (osTvType ? (a) : (b))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
+/* Spawns the particle and puff effect for an object hit or event, shaped by its kind (puffs, sparks, flashes or a blast), and optionally blasts nearby actors. */ void spawnObjEffect(Obj *obj, s32 slot, s16 size, s16 blastRange, s16 kind) {
     V3 v;
     Pt3s pos;
     Pt3s p2;
@@ -37,40 +37,40 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s32 isBox;
     s32 d;
 
-    if (arg0 == NULL) {
+    if (obj == NULL) {
         return;
     }
-    if (arg2 <= 0) {
-        arg2 = 100;
+    if (size <= 0) {
+        size = 100;
     }
     if (heapLargestFree() < 200000) {
         evictStaleBankSlots();
         evictStaleCurrentBankSlots();
     }
-    pos.x = arg0->pos.x;
-    pos.y = arg0->pos.y;
-    pos.z = arg0->pos.z;
-    if (arg0->type == 1 && (arg1 >= 0)) {
-        getItemBoundsSlot(arg0->box, arg1);
-    } else if (arg0->type == 1 && (arg1 == -2)) {
-        spawnBoxSmallPuffGrid(arg0, arg2, arg3);
+    pos.x = obj->pos.x;
+    pos.y = obj->pos.y;
+    pos.z = obj->pos.z;
+    if (obj->type == 1 && (slot >= 0)) {
+        getItemBoundsSlot(obj->box, slot);
+    } else if (obj->type == 1 && (slot == -2)) {
+        spawnBoxSmallPuffGrid(obj, size, blastRange);
         return;
-    } else if (arg0->type == 1 && (arg1 == -3)) {
-        spawnBoxPuffGrid(arg0, arg2, arg3);
+    } else if (obj->type == 1 && (slot == -3)) {
+        spawnBoxPuffGrid(obj, size, blastRange);
         return;
-    } else if (arg0->type == 1 && (arg1 == -4)) {
-        spawnBoxPuffs(arg0, arg2, arg3);
+    } else if (obj->type == 1 && (slot == -4)) {
+        spawnBoxPuffs(obj, size, blastRange);
         return;
     }
-    if (arg4 == 8) {
+    if (kind == 8) {
         n = randomNext() % 5 + 1;
         if (n > puffPoolCount) {
             n = puffPoolCount;
         }
         for (i = 0; i < n; i++) {
-            spawnPuff(&pos, -1.0f, (s16) (arg2 / 50), arg2 / 10, 10, 0x80);
+            spawnPuff(&pos, -1.0f, (s16) (size / 50), size / 10, 10, 0x80);
         }
-        arg2 = 100;
+        size = 100;
         rnd = guRandom() % 15;
         if (rnd < 5) {
             spawnParticle(0xBD, 0xBD, &pos, NULL, 0xFF, 200.0f, 15, TV(15, 12), 15);
@@ -84,60 +84,60 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         p2.z = pos.z + guRandom() % 20;
         rnd = guRandom() % 15;
         if (rnd < 5) {
-            spawnParticle(0xBE, 0xBE, &p2, NULL, 0xFF, arg2, TV(22, 21), TV(60, 50), 15);
+            spawnParticle(0xBE, 0xBE, &p2, NULL, 0xFF, size, TV(22, 21), TV(60, 50), 15);
         } else if (rnd > 10) {
-            spawnParticle(0xC1, 0xC1, &p2, NULL, 0xFF, arg2, TV(22, 21), TV(60, 50), 15);
+            spawnParticle(0xC1, 0xC1, &p2, NULL, 0xFF, size, TV(22, 21), TV(60, 50), 15);
         } else {
-            spawnParticle(0x6B, 0x6B, &p2, NULL, 0xFF, arg2, TV(22, 21), TV(60, 50), 15);
+            spawnParticle(0x6B, 0x6B, &p2, NULL, 0xFF, size, TV(22, 21), TV(60, 50), 15);
         }
         p2.x = pos.x + guRandom() % 20;
         p2.y = pos.y + guRandom() % 20;
         p2.z = pos.z + guRandom() % 20;
         rnd = guRandom() % 15;
         if (rnd < 5) {
-            spawnParticle(0xBF, 0xBF, &p2, NULL, 0xFF, arg2, TV(29, 27), TV(120, 100), 15);
+            spawnParticle(0xBF, 0xBF, &p2, NULL, 0xFF, size, TV(29, 27), TV(120, 100), 15);
         } else if (rnd > 10) {
-            spawnParticle(0xC2, 0xC2, &p2, NULL, 0xFF, arg2, TV(29, 27), TV(120, 100), 15);
+            spawnParticle(0xC2, 0xC2, &p2, NULL, 0xFF, size, TV(29, 27), TV(120, 100), 15);
         } else {
-            spawnParticle(0x6C, 0x6C, &p2, NULL, 0xFF, arg2, TV(29, 27), TV(120, 100), 15);
+            spawnParticle(0x6C, 0x6C, &p2, NULL, 0xFF, size, TV(29, 27), TV(120, 100), 15);
         }
         return;
     }
-    if (arg4 == 9) {
+    if (kind == 9) {
         n = randomNext() % 20 + 10;
         if (n > puffPoolCount) {
             n = puffPoolCount;
         }
         for (i = 0; i < n; i++) {
-            spawnPuff(&pos, -1.0f, (s16) (arg2 / 80), arg2 / 10, 0, 0x200);
+            spawnPuff(&pos, -1.0f, (s16) (size / 80), size / 10, 0, 0x200);
         }
         return;
     }
     col.r = col.g = col.b = 200;
-    if (arg0->type == 2) {
-        spawnEffectParticles(&pos, arg2, 0);
+    if (obj->type == 2) {
+        spawnEffectParticles(&pos, size, 0);
         col.r = col.g = col.b = 200;
-        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
         col.r = col.g = col.b = 100;
         for (i = 0; i < 6; i++) {
-            spawnParticle(0x23, 0x23, &pos, &col, 200, arg2 / 2, TV(i * 30, i * 25), TV(600, 500), 5);
+            spawnParticle(0x23, 0x23, &pos, &col, 200, size / 2, TV(i * 30, i * 25), TV(600, 500), 5);
         }
-        blastNearbyActors(arg0, arg3);
+        blastNearbyActors(obj, blastRange);
         return;
     }
     col.r = col.g = col.b = 200;
-    if (arg0->type == 1) {
-        pos.x = (arg0->box->a.x + arg0->box->b.x) / 2;
-        pos.y = (arg0->box->a.y + arg0->box->b.y) / 2;
-        pos.z = (arg0->box->a.z + arg0->box->b.z) / 2;
-        if (arg4 == 1) {
-            spawnEffectParticles(&pos, arg2, 0);
+    if (obj->type == 1) {
+        pos.x = (obj->box->a.x + obj->box->b.x) / 2;
+        pos.y = (obj->box->a.y + obj->box->b.y) / 2;
+        pos.z = (obj->box->a.z + obj->box->b.z) / 2;
+        if (kind == 1) {
+            spawnEffectParticles(&pos, size, 0);
             col.r = col.g = col.b = 200;
-            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-        } else if (arg4 == 12) {
-            spawnEffectParticles(&pos, arg2, 2);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
+        } else if (kind == 12) {
+            spawnEffectParticles(&pos, size, 2);
             n = randomNext() % 10 + 3;
             if (n > puffPoolCount) {
                 n = puffPoolCount;
@@ -146,11 +146,11 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
                 p2.x = pos.x + guRandom() % 50;
                 p2.y = pos.y;
                 p2.z = pos.z + guRandom() % 50;
-                spawnPuff(&p2, -1.0f, (s16) (arg2 / 20), arg2 / 10, 0, 0x100);
+                spawnPuff(&p2, -1.0f, (s16) (size / 20), size / 10, 0, 0x100);
             }
-        } else if (arg4 == 10) {
-            spawnEffectParticles(&pos, arg2, 0);
-        } else if (arg4 == 0) {
+        } else if (kind == 10) {
+            spawnEffectParticles(&pos, size, 0);
+        } else if (kind == 0) {
             getViewOrigin(&v.x, &v.y, &v.z);
             v.x -= pos.x;
             v.y -= pos.y;
@@ -160,52 +160,52 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             pos.y = pos.y + v.y * 200.0f;
             pos.z = pos.z + v.z * 200.0f;
             pos.y = areaHeightAt(pos.x, pos.z);
-            spawnEffectParticles(&pos, arg2, 0);
+            spawnEffectParticles(&pos, size, 0);
             col.r = col.g = col.b = 200;
-            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
             pos.y = areaHeightAt(pos.x, pos.z);
-        } else if (arg4 == 4) {
+        } else if (kind == 4) {
             getViewOrigin(&v.x, &v.y, &v.z);
             v.x -= pos.x;
             v.y -= pos.y;
             v.z -= pos.z;
             guNormalize(&v.x, &v.y, &v.z);
-            d = ABS(pos.x - arg0->box->a.x);
+            d = ABS(pos.x - obj->box->a.x);
             pos.x = pos.x + v.x * d;
-            d = ABS(pos.z - arg0->box->a.z);
+            d = ABS(pos.z - obj->box->a.z);
             pos.z = pos.z + v.z * d;
             pos.y = areaHeightAt(pos.x, pos.z);
-            spawnEffectParticles(&pos, arg2, 0);
+            spawnEffectParticles(&pos, size, 0);
             col.r = col.g = col.b = 200;
-            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
             pos.y = areaHeightAt(pos.x, pos.z);
-        } else if (arg4 == 5) {
+        } else if (kind == 5) {
             getViewOrigin(&v.x, &v.y, &v.z);
             v.x -= pos.x;
             v.y -= pos.y;
             v.z -= pos.z;
             guNormalize(&v.x, &v.y, &v.z);
-            d = ABS(pos.x - arg0->box->a.x);
+            d = ABS(pos.x - obj->box->a.x);
             pos.x = pos.x + v.x * d;
-            d = ABS(pos.y - arg0->box->a.y);
+            d = ABS(pos.y - obj->box->a.y);
             pos.y = pos.y + v.y * d;
-            d = ABS(pos.z - arg0->box->a.z);
+            d = ABS(pos.z - obj->box->a.z);
             pos.z = pos.z + v.z * d;
-            spawnEffectParticles(&pos, arg2, 0);
+            spawnEffectParticles(&pos, size, 0);
             col.r = col.g = col.b = 200;
-            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-        } else if (arg4 == 3) {
-            spawnEffectParticles(&pos, arg2, 1);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
+        } else if (kind == 3) {
+            spawnEffectParticles(&pos, size, 1);
             col.r = 200;
             col.g = 255;
             col.b = 0;
-            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            pos.y = arg0->box->a.y;
-        } else if (arg4 == 6) {
+            spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
+            pos.y = obj->box->a.y;
+        } else if (kind == 6) {
             getViewOrigin(&v.x, &v.y, &v.z);
             v.x -= pos.x;
             v.y -= pos.y;
@@ -216,8 +216,8 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             pos.z = pos.z + v.z * 50.0f;
             spawnPuff(&pos, 2.0f, 0.5f, 0x74, 0, 0x20);
         }
-        if (arg4 != 10) {
-            if (arg4 == 3) {
+        if (kind != 10) {
+            if (kind == 3) {
                 col.r = 200;
                 col.g = 255;
                 col.b = 0;
@@ -225,52 +225,52 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
                 col.r = col.g = col.b = 100;
             }
             for (i = 0; i < 4; i++) {
-                spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(i * 30, i * 25), TV(600, 500), 5);
+                spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(i * 30, i * 25), TV(600, 500), 5);
             }
         }
-    } else if (arg4 == 10) {
-        spawnEffectParticles(&pos, arg2, 0);
+    } else if (kind == 10) {
+        spawnEffectParticles(&pos, size, 0);
         col.r = col.g = col.b = 200;
-        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
     } else {
-        if (arg4 == 1) {
-            spawnEffectParticles(&pos, arg2, 0);
-        } else if (arg4 == 0) {
-            spawnEffectParticles(&pos, arg2, 0);
-        } else if (arg4 == 12) {
-            spawnEffectParticles(&pos, arg2, 3);
+        if (kind == 1) {
+            spawnEffectParticles(&pos, size, 0);
+        } else if (kind == 0) {
+            spawnEffectParticles(&pos, size, 0);
+        } else if (kind == 12) {
+            spawnEffectParticles(&pos, size, 3);
         }
         col.r = col.g = col.b = 200;
-        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-        spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
+        spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(30, 25), TV(300, 250), 4);
         col.r = col.g = col.b = 100;
         for (i = 0; i < 4; i++) {
-            spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(i * 30, i * 25), TV(600, 500), 5);
+            spawnParticle(0x23, 0x23, &pos, &col, 100, size, TV(i * 30, i * 25), TV(600, 500), 5);
         }
     }
-    if (arg2 > 500) {
+    if (size > 500) {
         n = randomNext() % 10 + 3;
         if (n > puffPoolCount) {
             n = puffPoolCount;
         }
         for (i = 0; i < n; i++) {
             if (guRandom() % 10 > 8) {
-                if (arg0->type == 1) {
-                    spawnPuff(&pos, -1.0f, (s16) (arg2 / 40), arg2 / 10, 10, 2);
+                if (obj->type == 1) {
+                    spawnPuff(&pos, -1.0f, (s16) (size / 40), size / 10, 10, 2);
                 } else {
-                    spawnPuff(&pos, -1.0f, 5.0f, arg2 / 4, 10, 2);
+                    spawnPuff(&pos, -1.0f, 5.0f, size / 4, 10, 2);
                 }
             } else {
-                if (arg0->type == 1) {
-                    spawnPuff(&pos, -1.0f, (s16) (arg2 / 40), arg2 / 10, 10, 1);
+                if (obj->type == 1) {
+                    spawnPuff(&pos, -1.0f, (s16) (size / 40), size / 10, 10, 1);
                 } else {
-                    spawnPuff(&pos, -1.0f, 10.0f, arg2, 10, 1);
+                    spawnPuff(&pos, -1.0f, 10.0f, size, 10, 1);
                 }
             }
         }
     }
-    if (arg3 != 0) {
-        blastNearbyActors(arg0, arg3);
+    if (blastRange != 0) {
+        blastNearbyActors(obj, blastRange);
     }
 }

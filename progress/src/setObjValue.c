@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,6 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setObjValue(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x20) = (f32) (arg1 & 0xFFFF);
+/* Stores value, truncated to 16 bits, as a float at offset 0x20 of obj. */
+void setObjValue(void *obj, s32 value) {
+    M2C_FIELD(obj, f32 *, 0x20) = (f32) (value & 0xFFFF);
 }

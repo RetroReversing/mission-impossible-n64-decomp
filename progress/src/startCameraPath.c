@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0x14]; s16 *path; } Ent;
 typedef struct { s16 *a[2]; s16 h8[2]; s16 hC[2]; s16 h10[2]; V v14; V v20; s8 b2C; s8 b2D; } Cam;
-void applyCameraMode(void); void func_8003A688(void); void setCameraPathActive(s16); void *taskAlloc(s32);
+void applyCameraMode(void); void clearMenuFlagBit0(void); void setCameraPathActive(s16); void *taskAlloc(s32);
 void camComputeTrackStep(s16); void camGetPathPoint(s16, s16, f32 *, f32 *, f32 *);
 extern Cam *camTrackState; typedef struct { s16 **p; } PP; extern PP camPathTable;
 extern u16 camFlags, camMode; extern s8 D_800BAB85;
@@ -13,7 +13,7 @@ extern u8 viewFovDeg[];
 #define PATH(i) (*(s16 **)((s8 *)&camPathTable.p[i] + 0x14))
 /* Starts a camera move along the path between two nodes: sets the path-camera state, aims the camera at both ends and snaps the view to them. */ void startCameraPath(s16 fromNode, s16 toNode) {
     if ((camMode & 0x40) && camMode < 0x80) {
-        func_8003A688();
+        clearMenuFlagBit0();
     }
     camMode |= 0x4000;
     camFlags |= 3;

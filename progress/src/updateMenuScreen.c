@@ -24,7 +24,7 @@ s32 runSelectMenuTitle(s32);
 M2C_UNK drawMenuFrame(s32);
 M2C_UNK drawFillRect(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32);
 extern u8 D_80093D30;
-extern u8 D_80093D31;
+extern u8 camPendingFlags;
 extern u16 menuFlags;
 
 /* Runs one frame of the menu screen. menuFlags bits: 0x01 frame, 0x02 list, 0x04 closing, 0x08/0x10 transitions, 0x20 redraw background, 0x40 bars, 0x80 reset. */
@@ -60,10 +60,10 @@ s32 updateMenuScreen(s32 ctx) {
     } else if (menuFlags & 2) {
         drawRadarBlips(ctx);
     }
-    if (D_80093D31 != 0) {
+    if (camPendingFlags != 0) {
         menuFlags |= 1;
     }
     D_80093D30 = 0;
-    D_80093D31 = 0;
+    camPendingFlags = 0;
     return 0;
 }

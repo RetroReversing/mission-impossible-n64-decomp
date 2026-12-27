@@ -28,7 +28,7 @@ void playSoundAt(s32, s32, s32);
 void startFadeOut(s32);
 u8 isFadeActive(void);
 void waitGfxTaskAcks(void);
-void func_800286B8(s32);
+void freeMenuTasks(s32);
 void freeRadarBlip(s16);
 
 static inline void drawTitle(s32 *gfx, s32 text) {
@@ -112,6 +112,6 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         submitGfxTask(dl);
     }
     waitGfxTaskAcks();
-    func_800286B8(textTable);
+    freeMenuTasks(textTable);
     freeModels(menuScreenModels);
 }

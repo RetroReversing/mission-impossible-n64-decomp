@@ -1,10 +1,10 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern f32 D_800BAB3C;
-extern f32 D_800BAB40;
-extern s32 D_800BAB44;
+extern f32 scriptPoint2X;
+extern f32 scriptPoint2Y;
+extern s32 scriptPoint2Z;
 
-void storeScriptPoint2(f32 arg0, f32 arg1, s32 arg2) {
-    D_800BAB3C = arg0;
-    D_800BAB40 = arg1;
-    D_800BAB44 = arg2;
+/* Stores a second script-supplied point (x, y, z) in its own globals. */ void storeScriptPoint2(f32 x, f32 y, s32 z) {
+    scriptPoint2X = x;
+    scriptPoint2Y = y;
+    scriptPoint2Z = z;
 }

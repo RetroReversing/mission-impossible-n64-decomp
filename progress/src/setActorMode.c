@@ -16,9 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setActorMode(void *arg0, s32 arg1) {
-    void *temp_v1;
+/**
+ * Sets the mode nibble of the actor's path box flags.
+ */
+void setActorMode(void *actor, s32 mode) {
+    void *pathBox;
 
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    M2C_FIELD(temp_v1, u8 *, 0x1D) = (u8) ((M2C_FIELD(temp_v1, u8 *, 0x1D) & 0xF) | arg1);
+    pathBox = M2C_FIELD(actor, M2C_UNK **, 4);
+    M2C_FIELD(pathBox, u8 *, 0x1D) = (u8) ((M2C_FIELD(pathBox, u8 *, 0x1D) & 0xF) | mode);
 }

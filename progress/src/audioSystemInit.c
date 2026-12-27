@@ -14,7 +14,7 @@ s32 gfxSchedulerClient(void);
 u32 getBankEntryCount(void *);
 void waitForNextFrame(void);
 void setPairChannelMasks(s32, u16);
-void func_8006FCBC(s32, s32);
+void initSoundBank(s32, s32);
 
 extern u8 D_94440[];
 extern u8 D_2FE2A0[];
@@ -88,7 +88,7 @@ void audioSystemInit(void) {
         taskRealloc(audioWorkBuf, size);
     }
     max = 0;
-    func_8006FCBC(D_800938D4, D_800938D8);
+    initSoundBank(D_800938D4, D_800938D8);
     waitForNextFrame();
     waitForNextFrame();
     setPairLevels(7, 7);

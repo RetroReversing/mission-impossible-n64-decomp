@@ -9,7 +9,7 @@ typedef struct { Pt3s a; Pt3s b; Trio col; s32 time; u8 pad14[2]; s16 tex; Obj *
 void spawnParticle(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
 u8 areaRectVisible(s16, s16, s16, s16);
 u8 pointInVisibleArea(s16, s16);
-void func_800378B8(Packet **, Slot *);
+void drawSlotQuads(Packet **, Slot *);
 void addDepthSortEntry(void *, u16);
 u16 radarBlipFlags(s16);
 f32 cosRad(f32);
@@ -280,7 +280,7 @@ extern u8 D_80093D20;
                     if ((radarBlipFlags(p->tex) & 8) || (radarBlipFlags(p->tex) & 2)) {
                         addDepthSortEntry(p, 3);
                     } else {
-                        func_800378B8(&gfx, p);
+                        drawSlotQuads(&gfx, p);
                     }
                     p->state = 1;
                 }
@@ -293,7 +293,7 @@ extern u8 D_80093D20;
                 }
                 break;
             case 10:
-                func_800378B8(&gfx, p);
+                drawSlotQuads(&gfx, p);
                 break;
             }
         }

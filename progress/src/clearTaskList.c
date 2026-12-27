@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void freeTaskTableData(void *); /* matched callee */
 int listCount(char *); /* matched callee */
-void func_80056FFC(void *); /* matched callee */
+void resetTaskList(void *); /* matched callee */
 M2C_UNK freeTaskListSlot(s32, s32);                    /* extern */
 
 /* Frees every task in the task list at owner + 0x24, then calls the two list-teardown helpers on that list and on owner + 8. */ void clearTaskList(s32 owner) {
@@ -34,5 +34,5 @@ loop_1:
         goto loop_1;
     }
     freeTaskTableData(list);
-    func_80056FFC(owner + 8);
+    resetTaskList(owner + 8);
 }

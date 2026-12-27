@@ -16,9 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setObjFlagBit1(void *arg0) {
-    void *temp_v1;
+/**
+ * Sets bit 0x01 in an actor's path-box flags.
+ */
+void setObjFlagBit1(void *obj) {
+    void *pathBox;
 
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    M2C_FIELD(temp_v1, u8 *, 0x1D) = (u8) (M2C_FIELD(temp_v1, u8 *, 0x1D) | 1);
+    pathBox = M2C_FIELD(obj, M2C_UNK **, 4);
+    M2C_FIELD(pathBox, u8 *, 0x1D) = (u8) (M2C_FIELD(pathBox, u8 *, 0x1D) | 1);
 }

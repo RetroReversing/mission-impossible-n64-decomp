@@ -166,6 +166,21 @@ typedef struct DepthEntry {
     f32 z;
 } DepthEntry;
 
+/* One 0xE-byte entry of the spot table. x and value are read by the script and collision code. */
+typedef struct SpotEntry {
+    u8 pad0[2];
+    s16 x;
+    u8 pad4[6];
+    s16 value;
+    u8 padC[2];
+} SpotEntry;
+
+/* Spot table: entries is the array of SpotEntry records. */
+typedef struct SpotTable {
+    u8 pad0[4];
+    SpotEntry *entries;
+} SpotTable;
+
 /* Table of 0x14-byte entries; the field at +8 of the table is a handle that must be nonzero. */
 typedef struct EntryTable {
     u32 count;

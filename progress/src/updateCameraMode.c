@@ -1,13 +1,13 @@
 u16 func_8000E2EC(void);
 u16 getMenuCursor(void);
-void func_8003C314(s32);
-void func_8003C32C(s32);
+void setPlayerFlags(s32);
+void clearPlayerFlags(s32);
 u8 testPlayerFlag(s32);
 u8 getGameLockFlag(void);
 void clearCameraMode(u16);
 void camFaceNearestTarget(void);
 void applyCameraMode(void);
-void func_8003A688(void);
+void clearMenuFlagBit0(void);
 extern u16 camFlags;
 extern u16 D_800BAB0A;
 extern f32 savedViewX;
@@ -51,7 +51,7 @@ static inline void startCamMode(s16 arg0) {
 
     if ((camMode & 0x40) && (camMode < 0x80)) {
         if (arg0 >= 0x41) {
-            func_8003A688();
+            clearMenuFlagBit0();
         }
     }
     if (arg0 == 1 && camMode == 0) {
@@ -63,7 +63,7 @@ static inline void startCamMode(s16 arg0) {
     camFlags |= 3;
     viewFovDeg = 55.0f;
     if (arg0 == 0x20 || arg0 == 0x100) {
-        func_8003C314(4);
+        setPlayerFlags(4);
         countScale = 10.0f;
     }
     applyCameraMode();
@@ -98,7 +98,7 @@ void updateCameraMode(void) {
         if (!testPlayerFlag(4)) {
             u16 *p = &camMode;
             if (*p < 0x40) {
-                func_8003C314(4);
+                setPlayerFlags(4);
                 if ((*p == 1 || *p == 3) && testPlayerFlag(2) && D_800BAB89 == 0 && D_800BAB88 != 1) {
                     camFaceNearestTarget();
                 }
@@ -106,7 +106,7 @@ void updateCameraMode(void) {
             }
         }
     } else if (testPlayerFlag(4) && (!(camMode & 0x100) || camMode >= 0x200)) {
-        func_8003C32C(4);
+        clearPlayerFlags(4);
         clearCameraMode(0x20);
         if (D_800BAB0A & 1) {
             startCamLook(camTargetFlags, camTargetObj, camTargetX, camTargetY, camTargetZ, camTargetLo, camTargetType, camTargetHi, camTargetExtra);

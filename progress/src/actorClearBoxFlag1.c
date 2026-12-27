@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void actorClearBoxFlag1(void *arg0) {
-    void *temp_v1;
+/* Clears bit 0 of the flags byte in the path box owned by the actor (the box pointer lives at offset 4). */ void actorClearBoxFlag1(void *actor) {
+    void *pathBox;
 
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    M2C_FIELD(temp_v1, u8 *, 0x1D) = (u8) (M2C_FIELD(temp_v1, u8 *, 0x1D) & 0xFE);
+    pathBox = M2C_FIELD(actor, M2C_UNK **, 4);
+    M2C_FIELD(pathBox, u8 *, 0x1D) = (u8) (M2C_FIELD(pathBox, u8 *, 0x1D) & 0xFE);
 }

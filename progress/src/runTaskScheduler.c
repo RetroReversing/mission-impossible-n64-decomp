@@ -12,7 +12,7 @@ void func_80062A40(void *);
 void debugPrint(char *);
 s32 stepInteractorOpcode(s32, u32);
 void taskSetFlag(s32, s32, s32);
-void func_80062864(s32);
+void loadTaskTableEntry(s32);
 int sprintf(char *, const char *, ...);
 
 /* One scheduler pass over the task list: runs tasks that are ready, waits out locked tasks (forcing an unlock after too long), then gives each unlocked task its time budget. */ void runTaskScheduler(void *sched) {
@@ -28,7 +28,7 @@ int sprintf(char *, const char *, ...);
         task = listGet(taskList, i);
         if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0 && func_8006260C((char *)task) != 0) {
             func_800625F8((void *)task, func_80062604((char *)task) & 0xFFFF);
-            func_80062864(task);
+            loadTaskTableEntry(task);
             func_80062A40((void *)func_80062898(task));
             taskSetFlag(task, 2, 0);
         }

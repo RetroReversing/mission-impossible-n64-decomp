@@ -53,13 +53,13 @@
 /* identical to func_80192E9C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80033DAC in WORMS ARMAGEDDON (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osSpTaskStartGo in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 spIsBusy(void);
+s32 spIsDmaBusy(void);
 void spWriteStatus(u32 value);
 
 /* Starts the RSP: waits until it is no longer halted or busy, then writes 0x125 to SP_STATUS. */
 /* Starts the RSP: waits until the SP is no longer busy with DMA, then writes 0x125 to SP_STATUS. */ void osSpTaskStartGo(void) {
     do {
 
-    } while (spIsBusy() != 0);
+    } while (spIsDmaBusy() != 0);
     spWriteStatus(0x125);
 }

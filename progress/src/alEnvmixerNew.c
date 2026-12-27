@@ -1,11 +1,11 @@
-s32 func_8007CA90(void *a0, void *fn2, void *fn3, s32 n4);
+s32 initAudioObj(void *a0, void *fn2, void *fn3, s32 n4);
 s32 alHeapDBAlloc(s32, s32, s32, s32, s32);
 extern void *alEnvmixerPull;
 extern void *alEnvmixerParam;
 /* Sets up an envmixer unit: registers its pull and param handlers, allocates nVoices
  * voice records of 0x50 bytes, and resets the unit's state fields to idle values. */
 void alEnvmixerNew(AlEnvmix *envmix, s32 nVoices) {
-    func_8007CA90(envmix, &alEnvmixerPull, &alEnvmixerParam, 4);
+    initAudioObj(envmix, &alEnvmixerPull, &alEnvmixerParam, 4);
     envmix->voices = alHeapDBAlloc(0, 0, nVoices, 1, 0x50);
     envmix->unk38 = 1;
     envmix->unk48 = 0;

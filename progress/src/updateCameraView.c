@@ -16,9 +16,9 @@ extern char camMtxBuf[];
 extern f32 camState;
 extern f32 camPosY;
 extern f32 camPosZ;
-extern s32 D_800BAB30;
-extern s32 D_800BAB34;
-extern s32 D_800BAB38;
+extern s32 scriptPointX;
+extern s32 scriptPointY;
+extern s32 scriptPointZ;
 extern f32 camYaw;
 extern s16 scriptValue;
 extern u16 camMode;
@@ -59,7 +59,7 @@ block_7:
         } else {
             if (camMode == 0) {
                 if (D_800BAB8B != 0) {
-                    updateObjCam(scriptValue, D_800BAB30, D_800BAB34, D_800BAB38);
+                    updateObjCam(scriptValue, scriptPointX, scriptPointY, scriptPointZ);
                     moved = 1;
                 }
             }

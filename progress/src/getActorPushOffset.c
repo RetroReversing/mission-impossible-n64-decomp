@@ -5,7 +5,7 @@ typedef struct {
 } Body;
 typedef struct { s32 unk0; Body *body; u8 pad8[0xA]; u8 type; u8 active; u8 pad14[4]; V3 pos; } Actor;
 s32 objHasFlagBits(void *, s32);
-s32 func_80003B2C(void *);
+s32 objHasStatusBit1(void *);
 s32 testPlayerFlag(s32);
 s32 getPlayer(void);
 s32 shooterIsFarAboveFloor(void);
@@ -80,12 +80,12 @@ f32 sqrtf(f32);
         a.x = (arg0->pos.x + body->x) / 2.0f;
         a.z = (arg0->pos.z + body->z) / 2.0f;
     }
-    if (arg1->active == 0 || (u8) func_80003B2C(arg1)) {
+    if (arg1->active == 0 || (u8) objHasStatusBit1(arg1)) {
         body = arg1->body;
         b.x = (arg1->pos.x + body->x) / 2.0f;
         b.z = (arg1->pos.z + body->z) / 2.0f;
     }
-    if ((u8) func_80003B2C(arg1) && !(u8) objHasFlagBits(arg1, 0x1000) && arg1 != (Actor *) getPlayer()) {
+    if ((u8) objHasStatusBit1(arg1) && !(u8) objHasFlagBits(arg1, 0x1000) && arg1 != (Actor *) getPlayer()) {
         body = arg1->body;
         id = body->id;
         if ((id == 0x2F || id == 0x17) || (id == 0x14 || id == 0x14) || (id == 0x18 || id == 0x19) || (id == 0x15 || id == 0x20) ||

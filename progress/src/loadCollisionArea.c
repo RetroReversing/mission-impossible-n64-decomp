@@ -6,8 +6,8 @@ extern s32 collisionBoxes;
 extern s32 *areaBoxLists;
 extern s8 D_800BA8FA;
 extern s8 mainThreadStack;
-extern s32 D_800A9844;
-extern s32 D_800A9200;
+extern s32 rangeSquared;
+extern s32 shooterValueSq;
 extern f32 aimRange;
 
 /* Loads collision bank 9 for the current area and rebases its internal offsets: the area box list pointers and the
@@ -37,7 +37,7 @@ void loadCollisionArea(s32 arg0) {
     }
     D_800BA8FA = 0;
     mainThreadStack = 0;
-    D_800A9844 = 0xF4240;
-    D_800A9200 = 0x3D090;
+    rangeSquared = 0xF4240;
+    shooterValueSq = 0x3D090;
     aimRange = 3000.0f;
 }

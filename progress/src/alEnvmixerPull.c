@@ -26,7 +26,7 @@ typedef struct PosStreamObj {
 } PosStreamObj;
 #define F(p,t,o) (*(t *)((u8 *)(p)+(o)))
 extern s16 D_8008F290[];extern u8 D_80093320[],D_80093324[];extern void *audioInitialized;
-extern void debugAssertFail(void *,void *,s32);extern void func_800731D8(void *);extern void _freePVoice(void *,void *);
+extern void debugAssertFail(void *,void *,s32);extern void linkAudioNode(void *);extern void _freePVoice(void *,void *);
 extern void *_pullSubFrame(VRALEnv *,s16 *,s16 *,s32,s32,void *);extern f32 rampVolume(f32,s32,s16,u16);
 
 /* Mixes one audio frame of envelope state for `env`. Walks the env's control
@@ -132,7 +132,7 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd) {
         right += delta * 2;
         env->ctrl = done->next;
         if (!env->ctrl) env->tail = 0;
-        func_800731D8(done);
+        linkAudioNode(done);
     }
     cmd = _pullSubFrame(env, &left, &right, count, time, cmd);
     if (env->delta > env->segEnd) env->delta = env->segEnd;

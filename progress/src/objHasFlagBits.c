@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 objHasFlagBits(void *arg0, s32 arg1) {
-    return (M2C_FIELD(arg0, u16 *, 0x16) & arg1) != 0;
+/* Returns nonzero if any of the given flag bits are set in the object's flags field at +0x16. */ s32 objHasFlagBits(void *obj, s32 flags) {
+    return (M2C_FIELD(obj, u16 *, 0x16) & flags) != 0;
 }

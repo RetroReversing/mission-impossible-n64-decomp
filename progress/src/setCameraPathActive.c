@@ -5,8 +5,8 @@ void objClearFlags(s32, s32);
 void applyWeaponSettings(void);
 void queueRumble(s32);
 extern s16 camPathActive;
-extern s32 D_80093D50;
-extern s16 D_80093D54;
+extern s32 idleTimer;
+extern s16 idleStage;
 extern s32 camPathStartFrame;
 extern f32 D_80093D6C;
 extern s32 D_80093D70;
@@ -71,8 +71,8 @@ void setCameraPathActive(s16 active) {
         screenShakeOn = 0;
         ((u8 *) pathCellFlagGrid)[*(u16 *) (getPlayer() + 0x78)] &= 0xFE;
     }
-    D_80093D50 = 0;
-    D_80093D54 = 0;
+    idleTimer = 0;
+    idleStage = 0;
     D_80093D88 = 0;
     playerFlags &= ~0x10000;
     playerFlags &= ~0x20000;

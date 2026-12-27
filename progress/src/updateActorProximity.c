@@ -6,7 +6,7 @@ void objClearFlagBits(void *, s32);
 s32 objHasFlagBits(void *, s32);
 Actor **getActorList(void);
 s16 getActorCount(void);
-s32 func_80003B2C(void *);
+s32 objHasStatusBit1(void *);
 void resumeActiveInteractor(void *, u16);
 u16 playSoundAt(u16, void *, u16);
 s16 checkAttackHit(Actor *, Actor *, V3 *, s16);
@@ -15,8 +15,8 @@ s32 testPlayerFlag(s32);
 Actor *getPlayer(void);
 void radarRemoveBody(void *);
 extern u8 mainThreadStack;
-extern u32 D_800A9200;
-extern u32 D_800A9844;
+extern u32 shooterValueSq;
+extern u32 rangeSquared;
 extern s16 scriptVar;
 extern u8 D_800BA8FA;
 
@@ -45,18 +45,18 @@ void updateActorProximity(Actor *arg0, V3 *arg1) {
             } else {
                 obj->dist = (pos.x - obj->pos.x) * (pos.x - obj->pos.x) + (pos.z - obj->pos.z) * (pos.z - obj->pos.z);
             }
-            if ((u8) testPlayerFlag(8) && (u8) func_80003B2C(obj) && obj->type != 1 && obj->active) {
+            if ((u8) testPlayerFlag(8) && (u8) objHasStatusBit1(obj) && obj->type != 1 && obj->active) {
                 if (checkAttackHit(arg0, obj, arg1, scriptVar)) {
                     arg0->hit = obj;
                 }
             }
             if (obj->type == 0 && obj->active && !(u8) objHasFlagBits(obj, 0x200)) {
-                if ((u8) func_80003B2C(obj) && obj->dist < 40000.0f) {
+                if ((u8) objHasStatusBit1(obj) && obj->dist < 40000.0f) {
                     getActorPushOffset(arg0, obj, arg1);
                 }
                 if (!(u8) objHasFlagBits(obj, 2)) {
-                    if ((D_800BA8FA && obj->dist < D_800A9844) || (mainThreadStack && obj->dist < 900) ||
-                        ((u8) objHasFlagBits((void *) getPlayer(), 1) && obj->dist < D_800A9200)) {
+                    if ((D_800BA8FA && obj->dist < rangeSquared) || (mainThreadStack && obj->dist < 900) ||
+                        ((u8) objHasFlagBits((void *) getPlayer(), 1) && obj->dist < shooterValueSq)) {
                         setActorFlags(obj, 0x40);
                     }
                 }

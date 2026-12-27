@@ -38,12 +38,12 @@ void freeCollisionBank(void);
 void startTimer(void);
 u16 getMenuCursor(void);
 void setSceneByte(s8);
-void func_8002742C(void);
+void setStageReadyFlag(void);
 void drawCurrentAreaBlip(Cmd **);
 void drawHud(Cmd **);
 void clearMessageState(void);
 void setDebugFontWhite(void);
-void func_80027EE8(void);
+void clearSubtitle(void);
 u8 getSubtitleShown(void);
 void drawTimedHudMessages(Cmd **);
 void flushBankCache(void);
@@ -73,7 +73,7 @@ u8 testPlayerFlag(s32);
 void setSelectedSlot(s16);
 u8 getGameLockFlag(void);
 Obj *getPlayer(void);
-void func_8003EC10(s16);
+void updateShooterPlayer(s16);
 void setStageByte(s8);
 void menuResetSlots(s32);
 void updateRadarSlots(void);
@@ -111,8 +111,8 @@ void submitGfxTask(Cmd *);
 void waitGfxTaskAcks(void);
 void waitForNextFrame(void);
 s32 getFrameCount(void);
-void func_8006C370(void);
-void func_8006C384(void);
+void saveFrameCount(void);
+void restoreFrameCount(void);
 void gfxClearColorBuffer(Cmd **);
 void gfxClearZBuffer(Cmd **);
 s32 func_8006C840(void);
@@ -136,13 +136,13 @@ extern Scene *sceneBase;
 extern s32 sceneSplitTree;
 extern u8 D_80096008;
 extern s16 splitTolerance;
-extern s16 D_8009600C;
+extern s16 splitWidth;
 extern u16 bankParamB;
 extern u16 bankParamA;
 extern u8 entryInitial0;
 extern u8 entryInitial1;
 extern u8 entryInitial2;
-extern u8 D_8009C464;
+extern u8 triggerFlag;
 extern s16 D_800A7A52;
 extern s32 debugFont;
 extern s32 loadedArchive;
@@ -200,7 +200,7 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
     Cmd *dl;
 
     D_800BAF80 = 1;
-    D_8009600C = 10;
+    splitWidth = 10;
     splitTolerance = 5000;
     setFadeAlpha(0xFF);
     waitGfxTaskAcks();
@@ -276,7 +276,7 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
     menuResetFadeWithFlags(0);
     disableStageTimer();
     clearMessageState();
-    func_8002742C();
+    setStageReadyFlag();
     resetStageTaskSlots();
     setDebugFontWhite();
     cameraReset();
@@ -326,15 +326,15 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
             CMD(dl, 0xBC000008, ((128000 / (bankParamB - bankParamA)) << 16) | (((500 - bankParamA) * 256 / (bankParamB - bankParamA)) & 0xFFFF));
         }
         queueRumble(0);
-        if (D_8009C464 != 0) {
+        if (triggerFlag != 0) {
             startRumble(0);
         }
-        D_8009C464 = 0;
+        triggerFlag = 0;
         if (!getGameLockFlag() && getMenuCursor()) {
-            func_8003EC10(getCamMode());
+            updateShooterPlayer(getCamMode());
         }
         if (getSubtitleShown() && (getButtonsPressed() & 0x8000)) {
-            func_80027EE8();
+            clearSubtitle();
         }
         drawWorldScene(&dl);
         runStageTaskSlot();
@@ -358,12 +358,12 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
         updateCameraLookInput();
         if (D_800A98C8 != 0) {
             waitGfxTaskAcks();
-            func_8006C370();
+            saveFrameCount();
             initRumblePak(0);
             showImageScreen(D_800BB064, D_800A7A52, 1, D_800BADC8, D_800B9948);
             D_800A98C8 = 0;
             pollMenuButtons();
-            func_8006C384();
+            restoreFrameCount();
         }
         if (!menuInputReady()) {
             continue;
@@ -389,7 +389,7 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
             if (stageFlags == 0) {
                 break;
             }
-            func_8006C370();
+            saveFrameCount();
             pauseSoundSlots();
             resetPendingSound();
             setMenuButtonLatch(1);
@@ -401,7 +401,7 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
             setDebugFontWhite();
             resumeSoundSlots();
             playPendingSound();
-            func_8006C384();
+            restoreFrameCount();
         }
         if (D_80089928 != 0) {
             initRumblePak(0);

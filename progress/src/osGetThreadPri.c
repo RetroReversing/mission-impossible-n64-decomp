@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,10 +17,11 @@ extern f32 m2c_fbits;
 
 extern void *__osRunningThread;
 
-s32 osGetThreadPri(void *arg0) {
+/* Returns the priority of thread (the running thread if NULL), read from offset 4 of its record. */
+s32 osGetThreadPri(void *thread) {
     void *var_a0;
 
-    var_a0 = arg0;
+    var_a0 = thread;
     if (var_a0 == NULL) {
         var_a0 = __osRunningThread;
     }

@@ -1,7 +1,7 @@
 s32 loadSaveSlot(s32, void *);
 void memset(void *, s32, s32);
 extern u8 eepromPresent;
-extern char saveSlotData[];
+extern char saveSlots[];
 extern s32 saveSlotState[];
 
 /* Marks every save slot empty, then, if the save system is ready, loads each of the four slots and marks the ones that load as valid. */ void loadSaveSlots(void) {
@@ -13,7 +13,7 @@ extern s32 saveSlotState[];
     if (eepromPresent != 0) {
         do {
             index = slot;
-            if (loadSaveSlot(index, saveSlotData + (index << 5)) == 0) {
+            if (loadSaveSlot(index, saveSlots + (index << 5)) == 0) {
                 slot++;
                 saveSlotState[index] = index;
             } else {

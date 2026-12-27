@@ -1,9 +1,9 @@
 s32 getString(s32);
 void showSubtitle(s32);
 u8 hasActiveSpecialSlot(void);
-extern u16 activeSlot;
+extern u16 activeWeaponSlot;
 typedef struct { u16 f0; u16 pad[7]; } Row16;
-extern Row16 weaponSlots[];
+extern Row16 weaponSlotTable[];
 extern Row16 slotItem[];
 static inline u8 isSubtitleItem(u16 c) {
     s32 r = 0;
@@ -18,8 +18,8 @@ static inline u8 isSubtitleItem(u16 c) {
 void showActiveSlotSubtitle(void) {
     u16 t;
 
-    if (isSubtitleItem(slotItem[activeSlot].f0)) {
-        t = weaponSlots[activeSlot].f0;
+    if (isSubtitleItem(slotItem[activeWeaponSlot].f0)) {
+        t = weaponSlotTable[activeWeaponSlot].f0;
         if (t == 0) {
             if (hasActiveSpecialSlot()) {
                 showSubtitle(getString(0x5AF));
@@ -27,7 +27,7 @@ void showActiveSlotSubtitle(void) {
                 showSubtitle(getString(0x5CB));
             }
         } else if (t == 5) {
-            if (slotItem[activeSlot].f0 != 0xB3) {
+            if (slotItem[activeWeaponSlot].f0 != 0xB3) {
                 showSubtitle(getString(0x5E6));
             }
         }

@@ -18,7 +18,7 @@ extern Entry boxEntries[];
 extern s16 boxEntryCount;
 extern u8 *roomVisible;
 u8 objHasFlags(Obj *, s32);
-u8 func_80003B2C(Obj *);
+u8 objHasStatusBit1(Obj *);
 void radarLoadBlip(s16);
 void radarCenterBlip(s16);
 void radarGetBlipPos(s16, s16 *, s16 *);
@@ -57,7 +57,7 @@ void drawEntryBoxGroup(Gfx **gfxp) {
             box.h = box.size->h - box.cy;
             bounds = &box;
             if (entry->flags & 8) {
-                if (entry->obj->state < 2 && !objHasFlags(entry->obj, 0x20) && func_80003B2C(entry->obj)) {
+                if (entry->obj->state < 2 && !objHasFlags(entry->obj, 0x20) && objHasStatusBit1(entry->obj)) {
                     setEntryBounds(entry, bounds);
                     drawBoxQuad(gfxp, index + 0x32, bounds, &lastState);
                 }

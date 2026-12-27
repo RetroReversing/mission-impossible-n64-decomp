@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,6 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 objHasFlags(void *arg0, s32 arg1) {
-    return (M2C_FIELD(arg0, u16 *, 0x14) & arg1) != 0;
+/* Returns nonzero if any of the given bits are set in the object's flags field at +0x14. */
+s32 objHasFlags(void *obj, s32 flags) {
+    return (M2C_FIELD(obj, u16 *, 0x14) & flags) != 0;
 }

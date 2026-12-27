@@ -2,7 +2,7 @@ void pollPadButtons(void);
 u16 getButtonsPressed(void);
 u8 timerExpired(s16);
 s32 loadMenuTextBank(void);
-void func_800286B8(s32);
+void freeMenuTasks(s32);
 s32 getDefaultFont(void);
 void setMenuButtonLatch(s8);
 u8 menuInputReady(void);
@@ -64,6 +64,6 @@ s8 runMenuChoice(s16 mode) {
     waitGfxTaskAcks();
     setMenuButtonLatch(1);
     hideMenuBlips(&menuBlipX0);
-    func_800286B8(menu);
+    freeMenuTasks(menu);
     return result;
 }

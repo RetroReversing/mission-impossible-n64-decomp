@@ -4,7 +4,7 @@ extern f32 viewFovDeg, D_800BAB70;
 extern u16 camMode;
 extern u8 scriptByteVar;
 extern s16 scriptValue;
-extern f32 savedViewX, savedViewY, savedViewZ, D_800BAB30, D_800BAB34, D_800BAB38;
+extern f32 savedViewX, savedViewY, savedViewZ, scriptPointX, scriptPointY, scriptPointZ;
 extern f32 viewOrigin, viewOriginY, viewOriginZ, camSnapX, camRailParam, camSnapZ, D_800BABBC, D_800BABC0, D_800BABC4;
 extern Pos7C *camTarget;
 extern Obj80 *D_800BAB80;
@@ -20,7 +20,7 @@ void updateObjCam(s16, f32, f32, f32);
         } else {
             camEaseToTarget(0, D_800BAB80->x, camTarget->y + D_800BAB80->h + 70.0f, D_800BAB80->z);
         }
-        updateObjCam(scriptValue, D_800BAB30, D_800BAB34, D_800BAB38);
+        updateObjCam(scriptValue, scriptPointX, scriptPointY, scriptPointZ);
         viewOrigin = camSnapX = D_800BABBC;
         viewOriginY = camRailParam = D_800BABC0;
         viewOriginZ = camSnapZ = D_800BABC4;

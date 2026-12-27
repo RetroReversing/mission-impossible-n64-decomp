@@ -13,7 +13,7 @@ extern Obj *currentActor;
 u8 objHasFlagBits(void *, s32);
 Obj **getActorList(void);
 s16 getActorCount(void);
-u8 func_80003B2C(Obj *);
+u8 objHasStatusBit1(Obj *);
 u16 getCamMode(void);
 void getViewOrigin(f32 *, f32 *, f32 *);
 u8 isWithinAimCone(Obj *, Ray *, f32 *, s32);
@@ -107,7 +107,7 @@ Obj *traceShot(Obj *shooter, s32 spread) {
             }
         } else {
             ray.start.x = shooter->pos.x;
-            if (!func_80003B2C(shooter)) {
+            if (!objHasStatusBit1(shooter)) {
                 if (shooter->pos.y < shooter->info->shotY) {
                     ray.start.y = shooter->info->shotY;
                 } else {
@@ -124,7 +124,7 @@ Obj *traceShot(Obj *shooter, s32 spread) {
     actors = getActorList();
     for (i = 0; i < getActorCount(); i++) {
         target = *actors;
-        if ((func_80003B2C(target) || currentActor == target) && target->kind < 2 && target != shooter && isWithinAimCone(target, &ray, &ray.ang, 1)) {
+        if ((objHasStatusBit1(target) || currentActor == target) && target->kind < 2 && target != shooter && isWithinAimCone(target, &ray, &ray.ang, 1)) {
             if (target->kind == 1) {
                 hitA = traceRayToBox(target, &ray, 1);
                 ray.cur = hitA;

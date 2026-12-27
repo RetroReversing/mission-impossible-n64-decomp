@@ -29,12 +29,12 @@ M2C_UNK drawTimerHud(s32);                         /* extern */
 M2C_UNK updateStageTimer();                            /* extern */
 M2C_UNK drawWeaponMenu(s32);                         /* extern */
 M2C_UNK drawRadar(s32);                         /* extern */
-extern u8 D_800862C5;
+extern u8 stageReadyFlag;
 extern u8 sceneByte;
 
 /* Draws the HUD for one view: runs the one-time reset when its pending flag is set, updates the blink and stage timers, then draws the meter, the message, the timer and the radar. */ void drawHud(s32 view) {
-    if (D_800862C5 != 0) {
-        D_800862C5 = 0;
+    if (stageReadyFlag != 0) {
+        stageReadyFlag = 0;
         setMenuPendingFlag4(0);
         setMenuPendingFlag2(0);
         setMenuPendingFlag1(0);

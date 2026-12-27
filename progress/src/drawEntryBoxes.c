@@ -22,7 +22,7 @@ void radarCenterBlip(s32);
 void radarGetBlipPos(s32, s16 *, s16 *);
 void radarGetBlipEntry(s32, s32, Size **);
 u8 objHasFlags(void *, s32);
-u8 func_80003B2C(void *);
+u8 objHasStatusBit1(void *);
 void setEntryBounds(Entry *, Box *);
 void drawBoxQuad(Gfx **, s16, Box *, s32 *);
 
@@ -81,7 +81,7 @@ void drawEntryBoxes(Gfx **dl) {
         box.cy >>= 1;
         box.h >>= 1;
         if (e->flags & 8) {
-            if (*((u8 *)e->obj + 0x12) == 1 && !objHasFlags(e->obj, 0x20) && func_80003B2C(e->obj)) {
+            if (*((u8 *)e->obj + 0x12) == 1 && !objHasFlags(e->obj, 0x20) && objHasStatusBit1(e->obj)) {
                 setEntryBounds(e, b);
                 drawBoxQuad(dl, i, b, &last);
             }

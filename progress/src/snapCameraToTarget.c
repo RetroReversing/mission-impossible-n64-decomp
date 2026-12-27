@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void setObjLinkedSlot();
-void func_8003C32C();
+void clearPlayerFlags();
 s32 testPlayerFlag();
 f32 wrapAngleDeg(f32); /* matched callee */
 void *getPlayer();
@@ -44,7 +44,7 @@ extern f32 camTargetType;
 extern f32 camTargetHi;
 
 /* Snaps the camera behind the current target: resets the view offsets and sets the camera yaw to face away from the view origin. */ void snapCameraToTarget(void) {
-    { func_8003C32C(4);
+    { clearPlayerFlags(4);
     if (!(testPlayerFlag(0x100000) & 0xFF)) {
         setObjLinkedSlot(getPlayer(), 0xFF);
     }

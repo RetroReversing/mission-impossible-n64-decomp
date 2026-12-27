@@ -16,7 +16,7 @@ void playSoundAt(u16, Obj *, u16);
 void setObjHeading(void *, f32);
 void updateObjMove(Obj *);
 void updateObjPhysics(Obj *);
-u8 func_80003B2C(void *);
+u8 objHasStatusBit1(void *);
 void func_80053BA0(void *, u16);
 void resolveDispBanks(Anim *);
 void updateBoneTree(Anim *, s32, V3 *);
@@ -120,7 +120,7 @@ void updateObjects(void *arg0) {
                     objClearFlags(o, 0x200);
                 }
                 updateObjPhysics(o);
-                if (func_80003B2C(o)) {
+                if (objHasStatusBit1(o)) {
                     Anim *anim = o->anim;
                     resolveDispBanks(anim);
                     if (anim->unk68 == 0 || (anim->unk62 != 0 && anim->unk88 == 0)) {
@@ -142,7 +142,7 @@ void updateObjects(void *arg0) {
                 anim->frame += (f32) (objFrameTime - o->time) / anim->rate;
             }
         }
-        if (func_80003B2C(o)) {
+        if (objHasStatusBit1(o)) {
             if (objHasFlags(o, 0x80)) {
                 addDepthSortEntry(o, 0);
             } else {

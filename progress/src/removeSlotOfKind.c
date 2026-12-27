@@ -1,7 +1,7 @@
 typedef struct { void *obj; u16 kind; u8 pad[10]; } Slot;
 extern u16 weaponCount;
 extern u16 lastActiveSlot;
-extern u16 activeSlot;
+extern u16 activeWeaponSlot;
 extern u16 selectedSlot;
 extern Slot weaponRecords[];
 void updateSelectedSlot(s32);
@@ -18,8 +18,8 @@ void removeSlotOfKind(u16 kind) {
     }
     if (i < weaponCount) if (i != 0) {
         if (lastActiveSlot == i) updateSelectedSlot(0);
-        if (activeSlot == i) activeSlot = 0;
-        else if (activeSlot > i) activeSlot--;
+        if (activeWeaponSlot == i) activeWeaponSlot = 0;
+        else if (activeWeaponSlot > i) activeWeaponSlot--;
         if (selectedSlot == i) selectedSlot = 0;
         else if (selectedSlot > i) selectedSlot--;
         keptKind = weaponRecords[lastActiveSlot].kind;

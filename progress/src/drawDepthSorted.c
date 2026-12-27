@@ -8,7 +8,7 @@ void drawModelObj(PGfx **, PObj *);
 void appendObjDisplayList(PGfx **, PObj *);
 void drawSplitModel(PGfx **, PObj *);
 void drawRadarBlipAnim(PGfx **, PObj *);
-void func_800378B8(PGfx **, PObj *);
+void drawSlotQuads(PGfx **, PObj *);
 void drawPartByFlags(PGfx **, PObj *);
 extern PEnt depthSortList[];
 extern u32 depthSortCount;
@@ -33,7 +33,7 @@ void drawDepthSorted(PGfx **gfx) {
                 break;
             case 1: drawSplitModel(gfx, e->obj); break;
             case 2: drawRadarBlipAnim(gfx, e->obj); break;
-            case 3: func_800378B8(gfx, e->obj); break;
+            case 3: drawSlotQuads(gfx, e->obj); break;
             case 4: drawPartByFlags(gfx, e->obj); break;
             }
             lastDepthKind = e->kind;

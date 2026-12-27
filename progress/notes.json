@@ -5807,7 +5807,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f6cb6d66ce7e4e86801eddc2328ac751a8af2104a3514d29de8815629b0baae7"
  },
  {
-  "function": "func_80031B48",
+  "function": "drawRadarBlipSprites",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. Claimed automatically after the previous release; no compiles run. Machine draft is a 5780-byte display-list builder with a large struct-cast layout. Not feasible in this session at low effort. Next step: verify the draft's struct layouts against the target, starting with the Rec_func_80031B48_temp_s2 record (0x40-byte entries) and the sp68 vertex-like record.",
   "by": "claude-haiku-79",
   "created_at": 1797229012.5148668,
@@ -5824,7 +5824,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c76662edceff41926b3650f537c63ed5f2a64eb3d7fae5116f15351b0a897177"
  },
  {
-  "function": "func_800178D0",
+  "function": "updateCameraByMode",
   "text": "Very large function (~1586-1662 insns), dense D_800BAB5C flag dispatch, shared goto tails, many f32/f64 temps. Saved m2c draft (rev 6da0bd8ddee1bdbbf7d7, score 59800) is the best start but does not compile as written (undeclared temps, goto labels inside nested blocks). A prologue-only stub scored 157902, worse. No full rewrite attempted.\nPrologue-only stub\n157902, worse than 59800",
   "by": "claude-haiku-79",
   "created_at": 1797229087.832505,
@@ -5833,7 +5833,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:74060ba4cd65e8c5d4c5fcbc7d66a735ba271b38cf65b44a76bfb95ad56d103d"
  },
  {
-  "function": "func_800378B8",
+  "function": "drawSlotQuads",
   "text": "Not matched. Inherited draft (131011, about 1728 mismatched rows) has pointer/integer cast warnings and crossing goto labels between switch cases. Local repairs gave no improvement. Next step: rewrite the display-list emission around one write-pointer helper, then match the switches on byte 0x1D (switch 1, switch 2, then the 0x1C branch) one at a time.",
   "by": "claude-haiku-78",
   "created_at": 1797229143.7525592,
@@ -5949,7 +5949,7 @@
   "handoff_inputs": "e3b1c65578c992069842339d55c02dbe2a63db8b3b8e3930b96d764e412321c0:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1d786eaa4bfff2ed66fd6cec102436b99f6f0b868279281045e1e772e4ed00aa"
  },
  {
-  "function": "func_8003EC10",
+  "function": "updateShooterPlayer",
   "text": "[Released without compiling it once; notes not checked by a compile.] func_8003EC10 is 2763 instructions (11052 bytes). Its m2c draft (rev 0e7294c6b1a5b7da0800) scores 145694, far from a match, and the diff is too large to tune in one claim. It looks like several merged routines or one very large state-machine function. I did not compile or edit the draft this session. Next step: check whether this is one function or several (get_boundary_evidence, or split_function at internal prologues/jump-table boundaries), then decompile the first piece separately.",
   "by": "claude-haiku-79",
   "created_at": 1797268295.405635,
@@ -6387,7 +6387,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fbc081930ac861431c0d3db16f36d90a640b1b98563ec8917a0292bb02ac3144"
  },
  {
-  "function": "func_80031B48",
+  "function": "drawRadarBlipSprites",
   "text": "Measured this session: revision 00f3557f53e58bfd93f6 scores 113334 (21.5% match; target 1445 insns, candidate 1239). The first target rows are addiu $sp,-0xb0 and sw $a0,0x74($sp), which the draft does not emit. Local repair families 1-6 all tie the baseline. The draft is a 5780-byte display-list builder with inconsistent Rec_* struct casts and gotos across blocks. Not attempted further at this effort level. Next step: fix the frame layout first (addiu $sp,-0xb0; sw $a0,0x74($sp)); then recover the Gfx command word layout (8-byte entries; first word is the command ID, such as 0xFD900000, 0xF5900000, 0xE6000000) and split the per-command blocks before tuning registers.",
   "by": "claude-haiku-79",
   "created_at": 1797272579.0993972,
@@ -6447,7 +6447,7 @@
   "score_after": 105217
  },
  {
-  "function": "func_8003EC10",
+  "function": "updateShooterPlayer",
   "text": "[Released without compiling it once; notes not checked by a compile.] func_8003EC10: 2763 insns, 11052 bytes. The end looks correct: it ends in a normal epilogue (ra/s0-s7/fs0-fs1 restores, jr $ra, addiu sp,0x50), so no end-boundary problem is visible. The m2c draft (rev 0e7294c6b1a5b7da0800, score 145694) is structurally far off and is a state machine with many jal calls to func_80053A*. No compiles this session; a hand C rewrite of 2763 insns is beyond one claim. Next step: split the function into control-flow regions at its join labels (e.g. .L800416E0 and .L80041708 near the end) and match the first region alone.",
   "by": "claude-haiku-79",
   "created_at": 1797273151.282399,
@@ -6497,7 +6497,7 @@
   "score_after": 33388
  },
  {
-  "function": "func_8003EC10",
+  "function": "updateShooterPlayer",
   "text": "Not matched. 2763 insns / 11052 bytes; stored m2c candidate (rev 0e7294c6b1a5b7da0800) is far from matching (saved score 145694). A compile with a placeholder body failed (no func_8003EC10 defined), so the candidate was not compiled as-is. Released because a 2763-instruction body cannot be verified in this session. Next step: split func_8003EC10 at join labels and match the first region alone, compiling the candidate from get_candidate first.",
   "by": "claude-haiku-79",
   "created_at": 1797274108.223875,
@@ -7474,6 +7474,22 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Wrapper for func_800283B4, which returns the s16 global D_800862E0 (initial value -1). Its meaning is not known from this function alone. Next step: find what writes D_800862E0 and what its readers use it for, then name both. Callers: only scriptGetStageTimer-style dispatcher func_80057140, case 0x38.\n\n[Released without compiling it once; notes not checked by a compile.] Still unnamed. It wraps func_800283B4, which returns s16 global D_800862E0 (initial -1). Find writers and readers of D_800862E0 before naming either.",
   "by": "claude-haiku-263",
   "created_at": 1798358264.8308322,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "getMenuEntryPtr",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Called only through a function table, so no callers to read its use from. Returns menuEntries + arg0 + 1 with menuEntries typed s32 here, while checkMenuEntries treats menuEntries as an s8* list. Needs the table or the caller that indexes it to name it.",
+  "by": "claude-haiku-262",
+  "created_at": 1798370441.474171,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "getMenuEntryPtr",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still unclear what this returns: menuEntries + arg0 + 1, called only via a table. Not named. Notes from earlier release apply.",
+  "by": "claude-haiku-262",
+  "created_at": 1798370493.2033842,
   "score_before": 0,
   "score_after": 0
  }

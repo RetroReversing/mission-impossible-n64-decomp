@@ -9,7 +9,7 @@ typedef struct {
     u8 flags;
 } Shot;
 void objSetFlags(void *, s32);
-u16 func_80043120(void);
+u16 getActiveWeaponId(void);
 void consumeAmmo(void);
 s32 getFrameCount(void);
 void resumeActiveInteractor(Shot *, u16);
@@ -55,7 +55,7 @@ void fireWeapon(u16 weapon) {
     origin = (mounted || testFlag(0x80000)) ? NULL : shooterObj;
     ready = testFlag(0x80000);
     sound = 0;
-    if (ready || func_80043120()) {
+    if (ready || getActiveWeaponId()) {
         spread = 0;
         switch (weapon) {
         case 0:

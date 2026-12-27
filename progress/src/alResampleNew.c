@@ -61,12 +61,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 alHeapDBAlloc();
-s32 func_8007CA90();
+s32 initAudioObj();
 extern s32 alResamplePull;
 extern s32 alResampleParam;
 
 /* Sets up a resample effect: registers its pull and parameter handlers, allocates a 0x20-byte state buffer from heap into +0x14, and clears its state with a unit rate (+0x18 = 1.0). */ void alResampleNew(void *resample, s32 heap) {
-    func_8007CA90(resample, &alResamplePull, &alResampleParam, 1);
+    initAudioObj(resample, &alResamplePull, &alResampleParam, 1);
     M2C_FIELD(resample, s32 *, 0x14) = alHeapDBAlloc(0, 0, heap, 1, 0x20);
     M2C_FIELD(resample, s32 *, 0x20) = 0;
     M2C_FIELD(resample, s32 *, 0x24) = 1;

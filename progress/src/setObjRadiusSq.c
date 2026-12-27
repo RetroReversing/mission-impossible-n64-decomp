@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setObjRadiusSq(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x74) = (s32) (arg1 * arg1);
+/* Stores the squared radius of an object at offset 0x74, so later distance checks can skip the square root. */ void setObjRadiusSq(void *obj, s32 radius) {
+    M2C_FIELD(obj, s32 *, 0x74) = (s32) (radius * radius);
 }

@@ -41,7 +41,7 @@ u16 getFirstPadButtons(void);
 u16 getButtonsPressed(void);
 void playSoundAt(u16, void *, u16);
 void waitGfxTaskAcks(void);
-void func_800286B8(s32);
+void freeMenuTasks(s32);
 void hideMenuBlips(Icon *);
 void freeCachesForHeap(void);
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (b); }
@@ -125,7 +125,7 @@ s32 runMenuInfoScreen(s16 index) {
                     playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
                     waitGfxTaskAcks();
-                    func_800286B8(textTable);
+                    freeMenuTasks(textTable);
                     freeObjTaskPoolEntry(&obj);
                     hideMenuBlips(menuInfoIcons);
                     clearBankSlotsCache();
@@ -135,7 +135,7 @@ s32 runMenuInfoScreen(s16 index) {
                     playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
                     waitGfxTaskAcks();
-                    func_800286B8(textTable);
+                    freeMenuTasks(textTable);
                     freeObjTaskPoolEntry(&obj);
                     hideMenuBlips(menuInfoIcons);
                     clearBankSlotsCache();
@@ -145,7 +145,7 @@ s32 runMenuInfoScreen(s16 index) {
                     playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
                     waitGfxTaskAcks();
-                    func_800286B8(textTable);
+                    freeMenuTasks(textTable);
                     freeObjTaskPoolEntry(&obj);
                     hideMenuBlips(menuInfoIcons);
                     clearBankSlotsCache();

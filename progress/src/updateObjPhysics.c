@@ -11,7 +11,7 @@ void objClearFlags(void *, s32);
 u8 objHasFlags(void *, s32);
 void setActorFlags(void *, s32);
 u8 objHasFlagBits(void *, s32);
-u8 func_80003B2C(void *);
+u8 objHasStatusBit1(void *);
 void setObjHeading(void *, f32);
 void resumeActiveInteractor(void *, u16);
 void applyRootMotion(void *, V3 *);
@@ -26,15 +26,15 @@ void pushOutOfNearbyActors(void *, V3 *);
 u8 getActorPushOffset(void *, void *, V3 *);
 void updateArcProjectile(void *, f32);
 s32 floorHeightAt(s32, s32, s32);
-void func_8003C21C(void);
+void cacheShooterField44(void);
 s16 func_8003C234(void);
 void func_8003C240(s16);
 s32 probeObjFloor(V3 *);
-void func_8003C314(s32);
-void func_8003C32C(s32);
+void setPlayerFlags(s32);
+void clearPlayerFlags(s32);
 u8 testPlayerFlag(s32);
 V3 *func_8003C540(void);
-void func_8003C728(u8);
+void setShooterAnimMask(u8);
 void updateShooterHeight(void);
 void applyDriftStep(V3 *, s32);
 u8 getGameLockFlag(void);
@@ -120,14 +120,14 @@ extern Slot *animInfos;
         }
         if (testPlayerFlag(0x2000)) {
             applyDriftStep(&v, dt);
-            func_8003C32C(0x2000);
+            clearPlayerFlags(0x2000);
         }
         if (testPlayerFlag(0x800000)) {
             p = v;
             slideActorInCollision(body->owner, &p);
         } else if (testPlayerFlag(0x1000)) {
             old = a->plat;
-            func_8003C728(slideActorInCollision(body->owner, &v));
+            setShooterAnimMask(slideActorInCollision(body->owner, &v));
         }
         if (testPlayerFlag(8) && a->hit != NULL) {
             if (a->hit->type == 0) {
@@ -173,7 +173,7 @@ extern Slot *animInfos;
                     }
                 } else {
                     if (!testPlayerFlag(0x10000)) {
-                        func_8003C21C();
+                        cacheShooterField44();
                     }
                     w->y = -2.0f;
                     a->plat = old;
@@ -192,17 +192,17 @@ extern Slot *animInfos;
                                     a->owner = NULL;
                                 }
                             } else {
-                                func_8003C32C(0x20000);
+                                clearPlayerFlags(0x20000);
                             }
                         }
-                        func_8003C314(0x40000);
+                        setPlayerFlags(0x40000);
                         w->y = 0.0f;
                     } else {
-                        func_8003C314(0x20000);
+                        setPlayerFlags(0x20000);
                     }
                 } else {
                     v.y = a->pos.y + w->y;
-                    func_8003C314(0x20000);
+                    setPlayerFlags(0x20000);
                 }
             } else {
                 v.y += h;
@@ -230,7 +230,7 @@ extern Slot *animInfos;
         }
         return;
     } else {
-        if (func_80003B2C(a)) {
+        if (objHasStatusBit1(a)) {
             pushOutOfNearbyActors(a, &v);
         }
         if (a->dist < 40000.0f) {

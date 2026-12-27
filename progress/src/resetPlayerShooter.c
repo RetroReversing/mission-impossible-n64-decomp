@@ -8,11 +8,11 @@ typedef struct {
 } Rec_func_8003D100_arg0;
 
 extern s16 camPathActive;
-extern s32 D_80093D50;
-extern s16 D_80093D54;
+extern s32 idleTimer;
+extern s16 idleStage;
 extern Rec_func_8003D100_arg0 *shooterObj;
 extern s32 shooterModel;
-extern u16 D_80093D60;
+extern u16 lastWeaponId;
 extern u16 curWeaponId;
 extern s16 weaponPower;
 extern s32 camPathStartFrame;
@@ -69,7 +69,7 @@ void resetPlayerShooter(Rec_func_8003D100_arg0 *shooter) {
     setCurrentActor(shooter);
     savedShooterY = 0x7FFF;
     shooterAnimMask = 0;
-    D_80093D60 = 0xFFFF;
+    lastWeaponId = 0xFFFF;
     curWeaponId = 0xFFFF;
     playerFlags |= 0x1000;
     camPathStartFrame = getFrameCount();
@@ -93,8 +93,8 @@ void resetPlayerShooter(Rec_func_8003D100_arg0 *shooter) {
     D_80093EB0 = 0;
     D_80093EB4 = 0;
     shooterYawVel = 0;
-    D_80093D50 = 0;
-    D_80093D54 = 0;
+    idleTimer = 0;
+    idleStage = 0;
     nextShoutFrame = 0;
     shooterModel = shooter->m4;
     var_a1 = 0x11;

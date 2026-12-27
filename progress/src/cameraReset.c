@@ -1,8 +1,8 @@
-void func_8001940C(void);
+void setCamResetFlag(void);
 extern s32 camTrackState;
-extern f32 D_800BAB3C;
-extern f32 D_800BAB40;
-extern f32 D_800BAB44;
+extern f32 scriptPoint2X;
+extern f32 scriptPoint2Y;
+extern f32 scriptPoint2Z;
 extern s16 scriptValue;
 extern s16 camMode;
 extern f32 viewFovDeg;
@@ -52,8 +52,8 @@ void cameraReset(void) {
     D_800BAB70 = 1.0f;
     D_800BAB74 = 55.0f;
     scriptFloatReg = 80.0f;
-    func_8001940C();
-    D_800BAB3C = zero;
-    D_800BAB40 = 158.0f;
-    D_800BAB44 = 300.0f;
+    setCamResetFlag();
+    scriptPoint2X = zero;
+    scriptPoint2Y = 158.0f;
+    scriptPoint2Z = 300.0f;
 }

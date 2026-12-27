@@ -25,9 +25,9 @@ void loadSceneArchive(void); /* matched callee */
 void initBankArchive(void); /* matched callee */
 void initBankSystem(void); /* matched callee */
 void loadRadarBlipArchive(void); /* matched callee */
-void func_8006858C(s32); /* matched callee */
+void setRomDmaMaxChunk(s32); /* matched callee */
 s32 initRomDma(s32); /* matched callee */
-void func_8006C84C(s32, s32); /* matched callee */
+void setGfxBufferPtrs(s32, s32); /* matched callee */
 void func_8006C860(s32); /* matched callee */
 void osViSetSpecialFeatures(u32); /* matched callee */
 M2C_UNK audioSystemInit();                            /* extern */
@@ -46,8 +46,8 @@ extern M2C_UNK D_800905E0;
 extern M2C_UNK haltGame;
 
 /* Game entry point: brings up the video, graphics, controllers, audio and animation systems in order, then runs the prompt screen loop forever. */ void gameMain(void) {
-    func_8006C84C((s32) &D_80083F30, (s32) &D_800905E0);
-    func_8006858C(0x4000);
+    setGfxBufferPtrs((s32) &D_80083F30, (s32) &D_800905E0);
+    setRomDmaMaxChunk(0x4000);
     initRomDma(0xC8);
     initScheduler((-(osTvType == 2) & 0x1E) | 2, 1);
     gfxSetMode((-(osTvType == 2) & 0x1E) | 2, 1, &D_80089930, 0x1194);

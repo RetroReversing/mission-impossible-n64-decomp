@@ -21,7 +21,7 @@ void resolveDispBanks(Disp *);
 s32 getFrameCount(void);
 s32 updateObjAnims(Disp *, s32);
 void applyRootMotion(Disp *, Vec *);
-u8 func_80003B2C(Body *);
+u8 objHasStatusBit1(Body *);
 void updateBoneTree(Disp *, s32, Vec *);
 void osWritebackDCache(void *, s32);
 u8 func_80053AFC(Disp *);
@@ -38,7 +38,7 @@ u8 func_80053AFC(Disp *);
     applyRootMotion(disp, &v);
     v.x = v.z = disp->body->pos.x = disp->body->pos.z = 0.0f;
     disp->body->pos.y = v.y;
-    if (func_80003B2C(disp->body)) {
+    if (objHasStatusBit1(disp->body)) {
         updateBoneTree(disp, 0, &v);
         base = disp->mtx[0];
         osWritebackDCache(!disp->idx ? base : disp->mtx[1], 0x580);

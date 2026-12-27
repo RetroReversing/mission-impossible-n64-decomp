@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80054148(s32);                         /* extern */
+M2C_UNK releaseTaskPool(s32);                         /* extern */
 
 /* Frees the task table at +4 of obj, if one is allocated, and clears the pointer. */ void freeObjTaskTable(void *obj) {
     s32 table;
 
     table = M2C_FIELD(obj, s32 *, 4);
     if (table != 0) {
-        func_80054148(table);
+        releaseTaskPool(table);
         M2C_FIELD(obj, s32 *, 4) = 0;
     }
 }

@@ -3,7 +3,7 @@ extern s16 weaponPower;
 extern s32 D_80093EEC;
 extern s32 playerFlags;
 
-void func_80023670(s32);
+void setRangeSquared(s32);
 void func_80023684(f32);
 void func_8000EA90(f32);
 void *getPlayer(void);
@@ -20,7 +20,7 @@ void setGadgetActive(s32 active) {
         playerFlags &= ~0x200;
         playerFlags &= ~0x400;
         playerFlags |= 6;
-        func_80023670(0x46);
+        setRangeSquared(0x46);
         func_80023684(5000.0f);
         func_8000EA90(55.0f);
         weaponPower = 0x14;

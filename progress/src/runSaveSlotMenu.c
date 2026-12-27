@@ -12,7 +12,7 @@ s32 saveCurrentSlot(void);
 void clearSaveSlot(s16);
 Save *getCurrentSlot(void);
 u8 resetSaveSlotState(void);
-void func_80046398(s16);
+void setCurrentSaveSlot(s16);
 u8 isSaveSlotUsed(s16);
 void drawSaveSlotScreen(s16, s16, u8, s16, u8, s16);
 void drawSaveSlotDetails(s16, s16, u8, s16, u8, s16, Save *);
@@ -67,7 +67,7 @@ static inline u8 released(void) {
     no = 1;
     loadSaveSlots();
     copying = 0;
-    func_80046398(0);
+    setCurrentSaveSlot(0);
     accept = 0;
     while (1) {
         start = 0;
@@ -107,7 +107,7 @@ static inline u8 released(void) {
                 }
             }
             if (dir != 0) {
-                func_80046398(slot);
+                setCurrentSaveSlot(slot);
             }
             if (released()) {
                 if (getFirstPadButtons() & 0x1000) {

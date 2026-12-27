@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s8 actorTestState(void *arg0, s32 arg1) {
-    return (s8) (M2C_FIELD(arg0, u8 *, 0xB4) & arg1);
+/* Returns the bits of mask that are set in the actor's state byte at offset 0xB4. */ s8 actorTestState(void *actor, s32 mask) {
+    return (s8) (M2C_FIELD(actor, u8 *, 0xB4) & mask);
 }

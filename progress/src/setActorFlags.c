@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setActorFlags(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u16 *, 0x16) = (u16) (M2C_FIELD(arg0, u16 *, 0x16) | arg1);
+/* Sets the given flag bits in the actor's 16-bit flags field at +0x16. */ void setActorFlags(void *actor, s32 flags) {
+    M2C_FIELD(actor, u16 *, 0x16) = (u16) (M2C_FIELD(actor, u16 *, 0x16) | flags);
 }

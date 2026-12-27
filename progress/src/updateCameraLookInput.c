@@ -50,15 +50,15 @@ void applyCameraMode(void);
 s32 moveBlocked(f32 *, f32 *, u8);
 void rotateVec2Deg(f32, f32 *, f32 *);
 void getPadStick(s8 *, s8 *);
-void func_8003A688(void);
-void func_8003C314(s32);
+void clearMenuFlagBit0(void);
+void setPlayerFlags(s32);
 
 static inline void start_mode(s16 arg0) {
     u16 *p;
 
     if ((C.mode & 0x40) && (C.mode < 0x80)) {
         if (arg0 >= 0x41) {
-            func_8003A688();
+            clearMenuFlagBit0();
         }
     }
     if (arg0 == 1 && C.mode == 0) {
@@ -70,7 +70,7 @@ static inline void start_mode(s16 arg0) {
     camFlags |= 3;
     C.fov = 55.0f;
     if (arg0 == 0x20 || arg0 == 0x100) {
-        func_8003C314(4);
+        setPlayerFlags(4);
         C.height = 10.0f;
     }
     applyCameraMode();

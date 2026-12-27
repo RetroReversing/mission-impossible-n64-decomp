@@ -3,12 +3,12 @@ typedef struct {
     Slot *f0; u16 id; s8 f6; u8 f7; f32 f8; f32 fC; s32 f10; u16 f14; u16 f16; s16 f18; s16 f1A; s16 f1C; s16 pad1E;
 } Trk;
 typedef struct { u8 pad0[0x5F]; u8 f5F; u16 f60; u16 f62; u16 f64; s16 pad66; Trk t[3]; u8 padC8[0xB00]; void *fBC8; } Obj;
-s32 func_80003B2C(void *);
+s32 objHasStatusBit1(void *);
 Slot *getAnimInfo(s32);
 extern Slot *animInfos;
 
 static inline Slot *findAnimInfo(Obj *anim, u16 id) {
-    if (func_80003B2C(anim->fBC8) & 0xFF) {
+    if (objHasStatusBit1(anim->fBC8) & 0xFF) {
         return getAnimInfo(id);
     }
     return &animInfos[id];

@@ -1,5 +1,5 @@
-void func_8003A688(void);
-void func_8003C314(s32);
+void clearMenuFlagBit0(void);
+void setPlayerFlags(s32);
 void applyCameraMode(void);
 extern u16 camFlags;
 extern f32 countScale;
@@ -13,7 +13,7 @@ extern s8 D_800BAB88;
 
     if ((camMode & 0x40) && (camMode < 0x80)) {
         if (modeFlags >= 0x41) {
-            func_8003A688();
+            clearMenuFlagBit0();
         }
     }
     if (modeFlags == 1 && camMode == 0) {
@@ -25,7 +25,7 @@ extern s8 D_800BAB88;
     camFlags |= 3;
     viewFovDeg = 55.0f;
     if (modeFlags == 0x20 || modeFlags == 0x100) {
-        func_8003C314(4);
+        setPlayerFlags(4);
         countScale = 10.0f;
     }
     applyCameraMode();

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getSpot(void *, s32); /* matched callee */
-s32 func_80046764(s32, s32); /* matched callee */
+s32 getSpotLink(s32, s32); /* matched callee */
 s32 findInteractor(s32, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
@@ -50,7 +50,7 @@ extern void *spotList;
         return;
     }
     if (scriptStackTop(script, 4) == 2) {
-        targetSpot = func_80046764((s32) spotList, scriptStackTop(script, 3) & 0xFFFF);
+        targetSpot = getSpotLink((s32) spotList, scriptStackTop(script, 3) & 0xFFFF);
         initEntityPath(actor, targetSpot, scriptStackTop(script, 5));
     }
 }
