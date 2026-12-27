@@ -23,7 +23,7 @@ void drawMenuItems(Cmd **, Msg *, u8, s16);
 s16 func_8004F17C(Msg *);
 void func_8005227C(Cmd **, s16, s16, s16, s16, char *);
 void func_800527D4(Cmd **, char *);
-void func_80052874(s32, Cmd **);
+void setMenuItemTextStyle(s32, Cmd **);
 u8 func_80055234(void);
 void drawFillRect(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void drawMenuBox(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
@@ -127,7 +127,7 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
     if (D_8008AC34 >= 2 && n <= func_8004F17C(list) && list[n].subs != 0) {
         drawMenuItems(&g, list[n].subs, arg3, arg2);
     }
-    func_80052874(0x20, &g);
+    setMenuItemTextStyle(0x20, &g);
     strcpy(buf, getString(0x17A));
     if (func_80055234()) {
         func_80083560(buf, getString(0x138));

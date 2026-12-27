@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006F594(s32);                             /* extern */
+s32 startSongVoices(s32);                             /* extern */
 extern void *voiceDefaultParam;
 extern void *D_800A3184;
 
@@ -26,7 +26,7 @@ s32 MusBankStartSong(void *arg0, s32 arg1) {
     if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
         voiceDefaultParam = arg0;
     }
-    temp_v0 = func_8006F594(arg1);
+    temp_v0 = startSongVoices(arg1);
     voiceDefaultParam = D_800A3184;
     return temp_v0;
 }

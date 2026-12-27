@@ -22,6 +22,7 @@ extern s32 pathGridCols;
 extern s32 pathGridRows;
 extern s32 pathCellSize;
 
+/* Converts a world position (x, z) to path grid column and row, clamped to the grid, and stores the flat cell index. */
 void worldToCell(void *arg0) {
     s32 temp_lo;
     s32 temp_lo_2;

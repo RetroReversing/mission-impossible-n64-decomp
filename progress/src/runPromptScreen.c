@@ -3,7 +3,7 @@ s32 timerExpired();
 void func_80027A78();
 void func_80027B0C();
 s32 getString();
-s32 func_80035DCC();
+s32 getDefaultFont();
 s32 func_80035E34();
 void setTextColor();
 void setTextAlpha();
@@ -21,7 +21,7 @@ s32 func_8006C2F0();
 s32 func_8006C3A4();
 s32 textWidth();
 s32 drawText();
-s32 func_8006E35C();
+s32 setCurFont();
 s32 func_8006E530();
 extern char D_80089C98[];
 extern char D_8008A020[];
@@ -39,9 +39,9 @@ void runPromptScreen(void) {
     u32 temp_s0;
     u32 var_v0;
 
-    func_8006E35C(func_80035E34());
+    setCurFont(func_80035E34());
     textVisible = 1;
-    func_8006E35C(func_80035DCC());
+    setCurFont(getDefaultFont());
     alpha = 0x50;
     runSlideInText();
     choice = 0;
@@ -56,8 +56,8 @@ void runPromptScreen(void) {
     timerStart(1, 5);
     showMenuBlips(D_80089C98);
 loop_1:
-    func_8006E35C(func_80035E34());
-    func_8006E35C(func_80035DCC());
+    setCurFont(func_80035E34());
+    setCurFont(getDefaultFont());
     if (timerExpired(1) & 0xFF) {
         temp_v0 = textVisible;
         textVisible = 0;

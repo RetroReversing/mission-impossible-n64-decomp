@@ -14,7 +14,7 @@ void alSynAddPlayer(void *, void *);
 s32 alSynAllocVoice(void *, void *, void *);
 void func_8006F568(s32, s16);
 void relocateSoundBank(void *, void *);
-void func_80071358(Chan *);
+void resetVoice(Chan *);
 void func_8007160C(void *, s32, s32);
 void *alHeapDBAlloc(u8 *, s32, Heap *, s32, s32);
 s32 amInit(void *, SynConfig *, s32, AmConfig *, s32, s32, s32);
@@ -85,7 +85,7 @@ s32 audioInit(Config *config) {
     alSynAddPlayer(audioSynth, &audioPlayer);
     for (i = 0; i < audioVoiceCount; i++) {
         audioChans[i].fC1 = 0;
-        func_80071358(&audioChans[i]);
+        resetVoice(&audioChans[i]);
         vc.unityPitch = 0;
         vc.priority = config->priority;
         vc.fxBus = 0;

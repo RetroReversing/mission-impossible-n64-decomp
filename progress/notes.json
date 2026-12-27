@@ -189,7 +189,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:251edbebc9f8b6c13b202ae5587186543ed28f825e177c3672e820549047a803"
  },
  {
-  "function": "func_80057130",
+  "function": "engineError",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875385.7977831,
@@ -1623,7 +1623,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4725bf912021d6f7c2e1d0f215f08f44705efcab418ee43abe62ce9ffa3738d8"
  },
  {
-  "function": "func_8005B2B4",
+  "function": "getInteractorVar",
   "text": "Best 260 (97%) saved as aea6b05e28c367ba96c6. Remaining diff is register allocation only: compiler assigns arg0 to s3 and arg1 to s4, target has arg0 in s4 and arg1 in s3, plus the second loop's id recompute. Three further variants (id temp at top, temp declared after, arg order swap) scored 665 or 1684, so the blocker is the register order of params. Next step: try declaring the id as s32 computed from arg1 in a separate helper-free expression, or a param-order-preserving local for arg0 (e.g. char *base = (char *)arg0 stored before id).",
   "by": "claude-haiku-78",
   "created_at": 1797183694.893962,
@@ -1911,7 +1911,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:25d79b25e3663277dfca807410ae4791e0dae23d9a23c01d23b7b018f9e87410"
  },
  {
-  "function": "func_8006E35C",
+  "function": "setCurFont",
   "text": "Target: no stack frame; v1=lw 8(a0); D_800A2774=a0; a3 = v1 & 0x80000000 via lui v0,0x8000 + and (not bltz); if a3!=0 return; else store 8(a0)=a0+v1, a1=a0+lw 0xC(a0), store 0xC(a0)=a1, loop a2 over lbu 2(a0) doing *a1 += a0, a1 += 8. Tried (all 1710, 36.6%): draft with (s32)/u32 mask literal; mask hoisted into local hi; early return form. Every variant gets an extra move $a2,$a0 and a frame addiu -8, which the target lacks. Next step (untested): write the pointer pieces via u32 arithmetic (no u8* arg0), or keep arg0 as s32 so a0 is not copied to a2.",
   "by": "claude-haiku-79",
   "created_at": 1797187204.14248,
@@ -3098,7 +3098,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c3c8c03f7e2279ce75516f61c147afa261fd8a7f2c84f98264ce38efca8769b3"
  },
  {
-  "function": "func_80052874",
+  "function": "setMenuItemTextStyle",
   "text": "Best 4078 (52%, revision 579f9a9f5ea16f74214d). Function is a flag-driven sequence of func_8006C9BC calls (one-arg) followed by func_8006C9A0(var_a0, var_a1, var_a2); the three vars must be u8 (0xFF/0x80/0xF9 constants, not -1). Remaining: target's frame is 0x18 with only $s0 saved; ours adds a $s1 for the three values across the func_8006C9BC calls, and keeps temp_v0 = arg0 & 0x10 alive. Next step: drop temp_v0 (inline arg0 & 0x10 at both uses) and restructure the else-branch so the constants are re-materialised after each call, as the target does.",
   "by": "claude-haiku-79",
   "created_at": 1797198903.84114,
@@ -3116,7 +3116,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a867ce1d14ed326cf7be62412f23f3edcd4e21bfe241b950cb252b7903306f56"
  },
  {
-  "function": "func_80059560",
+  "function": "scriptAddCollisionSlots",
   "text": "Best 3945 (54%, revision 2f67a484d5359d7b44dc). Signature needs a leading s32 arg0 that is unused (the target copies $a1 into $s0 and the call uses $a1 as the func_800629E0 base). The arg0 change scored 3990 (worse). Remaining: the 0xD / (v0 < 7) branch test compiles as xori/sltiu/or in ours but as slti/bnez/addiu 0xD/bne in the target, so the condition is likely written as two nested ifs (v0 >= 5 && v0 < 7) || v0 == 13 with separate branches. Next step: rewrite that condition as nested if statements and compile.\nsignature with leading unused s32 arg0 (3990, worse) and the combined && / || condition\n3945 best; the condition still compiles to xori/sltiu/or",
   "by": "claude-haiku-79",
   "created_at": 1797198949.6665,
@@ -3982,7 +3982,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:06eea494e80f151c0adf41f003822bb0d5273240b7a5223d72d9768f7f78d21f"
  },
  {
-  "function": "corrupted_init",
+  "function": "initInodeCache",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 344-byte function fingerprint d33be59e9f676206335a438bd09a3e77406416f4; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1797208102.402542,

@@ -12,14 +12,14 @@ void func_8000E100(void);
 s32 beginFrameDl(void);
 void func_8006C3A4(s32 *);
 void drawBlip(s32 *, s16, u8);
-s32 func_80035DCC(void);
+s32 getDefaultFont(void);
 s32 func_80035E34(void);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 s32 func_80028820(s32, s32);
 s32 textWidth(s32);
 s32 drawText(s32 *, s16, s32, s32, s32);
-s32 func_8006E35C(s32);
+s32 setCurFont(s32);
 void updateFade(s32 *);
 void submitGfxTask(s32);
 u8 timerExpired(s32);
@@ -35,13 +35,13 @@ static inline void drawTitle(s32 *gfx, s32 text) {
     s32 width;
     s32 room;
 
-    func_8006E35C(func_80035E34());
+    setCurFont(func_80035E34());
     setTextAlpha(0xC8);
     setTextColor(0x37, 0x58, 0xF9);
     width = textWidth(text);
     room = 0x109;
     drawText(gfx, (room - (width & 0xFFFF)) / 2 + 0x1B, 0x2D, text, 0);
-    func_8006E35C(func_80035DCC());
+    setCurFont(getDefaultFont());
 }
 
 static inline void loadModels(Model *list) {
@@ -77,11 +77,11 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         drawBlip(&dl, menuScreenModels[5].id, 0xFF);
         drawBlip(&dl, menuScreenModels[6].id, 0xFF);
         drawBlip(&dl, menuScreenModels[slot].id, 0xFF);
-        func_8006E35C(func_80035E34());
+        setCurFont(func_80035E34());
         setTextAlpha(0xC8);
         setTextColor(0x37, 0x58, 0xF9);
         drawTitle(&dl, func_80028820(textTable, menuTitles[lastMenuSel].title));
-        func_8006E35C(func_80035DCC());
+        setCurFont(getDefaultFont());
         updateFade(&dl);
         submitGfxTask(dl);
     } while (!timerExpired(0) && !(getButtonsPressed() & 0x1000));

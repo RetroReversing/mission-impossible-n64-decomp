@@ -7,7 +7,7 @@ void func_8006C3A4(s32 *);
 void drawBlip(s32 *, s16, s32);
 void drawTitleText(s32 *, s32);
 s32 setBlipPos(s16, s16, s16);
-void func_80052874(s32, s32 *);
+void setMenuItemTextStyle(s32, s32 *);
 void submitGfxTask(s32);
 s32 getString(s32);
 void setTextColor(u8, u8, u8);
@@ -34,7 +34,7 @@ void drawText(s32 *, s16, s16, s32, s32);
         setTextColor(0x5A, 0x5A, 0x96);
         drawText(&dl, (0x74 - textWidth(getString(menuOptions[1].id))) / 2 + 0x66, 0x8E, getString(menuOptions[1].id), 0);
     } else {
-        func_80052874(2, &dl);
+        setMenuItemTextStyle(2, &dl);
         setBlipPos(menuBlips[4].a, menuBlips[4].b, menuBlips[4].c);
         drawBlip(&dl, menuBlips[4].a, 0xFF);
         setTextAlpha(0xC8);

@@ -1439,7 +1439,7 @@
 <g><title>func_80035D9C: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035DCC: {&#x27;matched&#x27;: 1}</title>
+<g><title>getDefaultFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80035E04: {&#x27;matched&#x27;: 1}</title>
@@ -2282,7 +2282,7 @@
 <g><title>func_800527D4: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80052874: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMenuItemTextStyle: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800529C8: {&#x27;matched&#x27;: 1}</title>
@@ -2669,7 +2669,7 @@
 <g><title>func_80057128: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80057130: {&#x27;matched&#x27;: 1}</title>
+<g><title>engineError: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80057138: {&#x27;matched&#x27;: 1}</title>
@@ -2798,7 +2798,7 @@
 <g><title>func_80059478: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059560: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptAddCollisionSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800596B8: {&#x27;matched&#x27;: 1}</title>
@@ -2969,7 +2969,7 @@
 <g><title>setInteractorField: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B2B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>getInteractorVar: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005B410: {&#x27;matched&#x27;: 1}</title>
@@ -3503,10 +3503,10 @@
 <g><title>getInteractorList: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006273C: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkInteractorVarIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800627DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>interactorVarAddr: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800627EC: {&#x27;matched&#x27;: 1}</title>
@@ -3929,7 +3929,7 @@
 <g><title>drawText: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E35C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setCurFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006E3C8: {&#x27;matched&#x27;: 1}</title>
@@ -4013,7 +4013,7 @@
 <g><title>func_8006F568: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006F594: {&#x27;matched&#x27;: 1}</title>
+<g><title>startSongVoices: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006F6F0: {&#x27;matched&#x27;: 1}</title>
@@ -4112,7 +4112,7 @@
 <g><title>func_800712C4: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80071358: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pickVoiceSlot: {&#x27;matched&#x27;: 1}</title>
@@ -4907,7 +4907,7 @@
 <g><title>osPfsChecker: {&#x27;aside&#x27;: 1}</title>
 <rect x="310.000" y="360" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>corrupted_init: {&#x27;matched&#x27;: 1}</title>
+<g><title>initInodeCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>countInodeCopies: {&#x27;matched&#x27;: 1}</title>

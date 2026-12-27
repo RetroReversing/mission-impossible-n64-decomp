@@ -4,7 +4,7 @@ void setTextAlpha(s32);
 s32 func_8006BD28(void);
 s32 func_8006BDEC(void);
 void drawText(s32, s32, s32, u8 *, s32);
-void func_8006E35C(s32);
+void setCurFont(s32);
 s32 sprintf(u8 *, u8 *, ...);
 extern s32 D_800A950C;
 
@@ -15,7 +15,7 @@ void func_80046A40(s32 arg0, s32 arg1) {
     s32 temp_s0;
     s32 temp_v0;
 
-    func_8006E35C(D_800A950C);
+    setCurFont(D_800A950C);
     setTextColor(0xFF, 0xFF, 0xFF);
     setTextAlpha(0xFF);
     temp_s2 = func_8006BD28();

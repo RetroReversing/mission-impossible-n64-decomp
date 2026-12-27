@@ -1,7 +1,7 @@
 s32 getFrameCount(void);
 void func_8006CA10(s16, s16, s16, s16);
 s16 wrappedTextHeight(s32, s8 *);
-s32 func_8006E35C(s32);
+s32 setCurFont(s32);
 s32 strlen(s8 *);
 extern s32 osTvType;
 extern s32 D_800A950C;
@@ -37,7 +37,7 @@ void showSubtitle(s8 *text) {
         subtitleExpireFrame = 0;
     } else {
         subtitleText = text;
-        func_8006E35C(D_800A950C);
+        setCurFont(D_800A950C);
         func_8006CA10(0x1E, 0x28, 0x104, 0x64);
         subtitleHeight = wrappedTextHeight(0, text);
         if (subtitleHeight == 0) {

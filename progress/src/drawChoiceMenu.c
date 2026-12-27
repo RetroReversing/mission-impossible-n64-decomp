@@ -1,7 +1,7 @@
 typedef struct { u32 w0, w1; } Gfx;
 s32 getString(s32);
 void setTextColor(u8, u8, u8);
-s32 func_80052874(s32, s32);
+s32 setMenuItemTextStyle(s32, s32);
 s32 drawFillRect(Gfx **, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 drawBlip(Gfx **, s32, s32);
 u16 textWidth(s32);
@@ -13,7 +13,7 @@ void drawChoiceMenu(Gfx **gfxp, s16 selected, u16 titleId) {
 
     drawFillRect(gfxp, 0, 0, 0x140, 0xF0, 0, 0, 0, 0x46);
     drawBlip(gfxp, 0xB2, 0xFF);
-    func_80052874(1, gfxp);
+    setMenuItemTextStyle(1, gfxp);
     drawText(gfxp, (0xA5 - textWidth(getString(titleId))) / 2 + 0x4D, 0x72, getString(titleId), 0);
     if (selected != 0) {
         setTextColor(0x3C, 0x3C, 0x3C);

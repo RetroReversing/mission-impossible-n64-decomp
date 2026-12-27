@@ -1,7 +1,7 @@
 void func_8000E100(void);
 u16 getButtonsPressed(void);
 u8 timerExpired(s16);
-s32 func_80035DCC(void);
+s32 getDefaultFont(void);
 void func_80035E04(void);
 void setMenuButtonLatch(s8);
 u8 menuInputReady(void);
@@ -17,7 +17,7 @@ s32 beginFrameDl(void);
 s32 submitGfxTask(s32);
 s32 func_8006C2F0(void);
 s32 func_8006C3A4(s32 *);
-s32 func_8006E35C(s32);
+s32 setCurFont(s32);
 extern s16 optionBlips[];
 
 /* Runs an option menu until the player confirms or cancels. For timed menus (timed != 0) it also advances the highlight each timer tick and finishes when every option has been shown. Returns 1 on confirm or timeout, 0 on cancel. */
@@ -35,7 +35,7 @@ s32 runOptionMenu(s16 timed) {
         return 0;
     }
     showMenuBlips(optionBlips);
-    func_8006E35C(func_80035DCC());
+    setCurFont(getDefaultFont());
     setTextAlpha(0xDC);
     optionCount = func_80055904();
     current = (timed != 0) ? 0 : -1;

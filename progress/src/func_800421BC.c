@@ -1,7 +1,7 @@
 typedef struct { u8 pad0[0x6A]; u16 id; } Obj;
 typedef struct { Obj *obj; u16 kind; s16 count; s32 w8; u16 hC; s16 icon; } Slot;
 s32 func_80035E9C(void);
-void func_8006E35C(s32);
+void setCurFont(s32);
 void setTextAlpha(u8);
 void func_80063480(s16);
 void func_80023670(s32);
@@ -90,7 +90,7 @@ void func_800421BC(s32 arg0) {
     s16 pos;
     u16 kind;
 
-    func_8006E35C(func_80035E9C());
+    setCurFont(func_80035E9C());
     setTextAlpha(0xFF);
     func_80063480(0x67);
     func_80063480(2);

@@ -119,7 +119,7 @@ s32 func_8006C840(void);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 void drawText(Cmd **, s16, s16, char *, s32);
-void func_8006E35C(s32);
+void setCurFont(s32);
 void startRumble(s8);
 void func_8006EBC8(s8);
 void func_8006EC70(s32);
@@ -183,7 +183,7 @@ static inline void drawFps(Cmd **gfx, s32 frames) {
     s32 b;
 
     fps = 60 / frames;
-    func_8006E35C(D_800A950C);
+    setCurFont(D_800A950C);
     setTextColor(0xFF, 0xFF, 0xFF);
     setTextAlpha(0xFF);
     a = func_8006BD28();

@@ -18,7 +18,7 @@ void drawChoiceMenu(s32 *, s16, u16);
 void func_80051DD8(s32 *, s16, s16, s16, s16);
 void func_8005227C(s32 *, s16, s16, s16, s16, char *);
 void drawTitleText(s32 *, s32);
-void func_80052874(s32, s32 *);
+void setMenuItemTextStyle(s32, s32 *);
 void drawBlip(s32 *, s16, u8);
 s32 beginFrameDl(void);
 void submitGfxTask(s32);
@@ -77,7 +77,7 @@ void func_8004A740(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5, Sav
         }
     }
     if (func_800463AC(arg0)) {
-        func_80052874(1, &g);
+        setMenuItemTextStyle(1, &g);
         sprintf(buf, "%s %d", getString(0x42A), arg0 + 1);
         func_8005227C(&g, 0x28, 0x49, 0xAA, 0xB, buf);
         setTextAlpha(0x64);
@@ -111,9 +111,9 @@ void func_8004A740(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5, Sav
             drawText(&g, CENTRE(menuItems[save->mission[1]].subs[save->part[1]].key, 0xA2), 0xA9, getString(menuItems[save->mission[1]].subs[save->part[1]].key), 0);
         }
     } else {
-        func_80052874(1, &g);
+        setMenuItemTextStyle(1, &g);
         func_8005227C(&g, 0x28, 0x49, 0xAA, 0xB, getString(0x1EA));
-        func_80052874(4, &g);
+        setMenuItemTextStyle(4, &g);
         func_8005227C(&g, 0xA2, 0x59, 0x72, 0x61, getString(0x42F));
     }
     if (arg4 & 2) {

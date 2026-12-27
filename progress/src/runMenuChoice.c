@@ -3,7 +3,7 @@ u16 getButtonsPressed(void);
 u8 timerExpired(s16);
 s32 func_80028694(void);
 void func_800286B8(s32);
-s32 func_80035DCC(void);
+s32 getDefaultFont(void);
 void setMenuButtonLatch(s8);
 u8 menuInputReady(void);
 void timerStart(s16, s16);
@@ -14,7 +14,7 @@ s32 beginFrameDl(void);
 s32 submitGfxTask(s32);
 s32 func_8006C2F0(void);
 s32 func_8006C3A4(s32 *);
-s32 func_8006E35C(s32);
+s32 setCurFont(s32);
 extern s32 menuBlipX0;
 
 /* Runs a menu until a button is pressed or the idle timer runs out, then animates it out.
@@ -33,7 +33,7 @@ s8 runMenuChoice(s16 mode) {
     selection = 0;
     anim = 0;
     showMenuBlips(&menuBlipX0);
-    func_8006E35C(func_80035DCC());
+    setCurFont(getDefaultFont());
     timerStart(2, 500);
     while (1) {
         dl = beginFrameDl();

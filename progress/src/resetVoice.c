@@ -51,7 +51,7 @@ extern s32 voiceDefaultParam;
 /* Resets one voice block to its default state: zeroes the whole block (0x134
    bytes) and then sets the default levels, rates and timing, keeping the
    block's fC1 byte across the reset. */
-void func_80071358(u8 *voice)
+void resetVoice(u8 *voice)
 {
   Obj *p;
   u8 save;

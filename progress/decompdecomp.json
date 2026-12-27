@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798340122.0593002,
- "revision": 2181,
+ "saved_at": 1798340295.069159,
+ "revision": 2185,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -846,7 +846,7 @@
   "findPathRoute": {
    "vram": 2147519112,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "pathCellContains": {
    "vram": 2147519456,
@@ -1938,7 +1938,7 @@
   "worldToCell": {
    "vram": 2147611708,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateActorPathCell": {
    "vram": 2147612052,
@@ -2919,11 +2919,10 @@
    "readable": false,
    "build": "src/main/func_80035D9C.c"
   },
-  "func_80035DCC": {
+  "getDefaultFont": {
    "vram": 2147704268,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80035DCC.c"
+   "readable": false
   },
   "func_80035E04": {
    "vram": 2147704324,
@@ -4467,10 +4466,10 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "func_80052874": {
+  "setMenuItemTextStyle": {
    "vram": 2147821684,
    "matched_by": "manual-29164158856a4626",
-   "readable": false
+   "readable": true
   },
   "func_800529C8": {
    "vram": 2147822024,
@@ -5178,11 +5177,10 @@
    "readable": false,
    "build": "src/main/func_80057128.c"
   },
-  "func_80057130": {
+  "engineError": {
    "vram": 2147840304,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80057130.c"
+   "readable": false
   },
   "func_80057138": {
    "vram": 2147840312,
@@ -5430,10 +5428,10 @@
    "matched_by": "claude-haiku-78",
    "readable": false
   },
-  "func_80059560": {
+  "scriptAddCollisionSlots": {
    "vram": 2147849568,
    "matched_by": "manual-ecdc40e91a4b4772",
-   "readable": false
+   "readable": true
   },
   "func_800596B8": {
    "vram": 2147849912,
@@ -5730,8 +5728,7 @@
   "findInteractor": {
    "vram": 2147854368,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/findInteractor.c"
+   "readable": false
   },
   "engineTaskOp": {
    "vram": 2147854532,
@@ -5761,11 +5758,10 @@
    "matched_by": "manual-b7257a8351594eba",
    "readable": true
   },
-  "func_8005B2B4": {
+  "getInteractorVar": {
    "vram": 2147857076,
    "matched_by": "manual-02457493430c471f",
-   "readable": false,
-   "build": "src/main/func_8005B2B4.c"
+   "readable": true
   },
   "func_8005B410": {
    "vram": 2147857424,
@@ -6709,14 +6705,12 @@
   "func_80061314": {
    "vram": 2147881748,
    "matched_by": "manual-0ab49b1b69f441cd",
-   "readable": false,
-   "build": "src/main/func_80061314.c"
+   "readable": false
   },
   "func_8006255C": {
    "vram": 2147886428,
    "matched_by": "manual-4067f11aac76482c",
-   "readable": false,
-   "build": "src/main/func_8006255C.c"
+   "readable": false
   },
   "func_800625DC": {
    "vram": 2147886556,
@@ -6763,8 +6757,7 @@
   "func_80062680": {
    "vram": 2147886720,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_80062680.c"
+   "readable": false
   },
   "getActor": {
    "vram": 2147886872,
@@ -6784,17 +6777,15 @@
    "readable": false,
    "build": "src/main/getInteractorList.c"
   },
-  "func_8006273C": {
+  "checkInteractorVarIndex": {
    "vram": 2147886908,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8006273C.c"
+   "readable": false
   },
-  "func_800627DC": {
+  "interactorVarAddr": {
    "vram": 2147887068,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800627DC.c"
+   "readable": false
   },
   "func_800627EC": {
    "vram": 2147887084,
@@ -6871,26 +6862,22 @@
   "func_800628C4": {
    "vram": 2147887300,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_800628C4.c"
+   "readable": false
   },
   "func_80062924": {
    "vram": 2147887396,
    "matched_by": "manual-ecde735958e84f61",
-   "readable": false,
-   "build": "src/main/func_80062924.c"
+   "readable": false
   },
   "func_80062980": {
    "vram": 2147887488,
    "matched_by": "manual-a713365c9d074a00",
-   "readable": false,
-   "build": "src/main/func_80062980.c"
+   "readable": false
   },
   "scriptStackTop": {
    "vram": 2147887584,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/scriptStackTop.c"
+   "readable": false
   },
   "func_80062A40": {
    "vram": 2147887680,
@@ -7584,11 +7571,10 @@
    "readable": false,
    "build": "src/main/drawText.c"
   },
-  "func_8006E35C": {
+  "setCurFont": {
    "vram": 2147935068,
    "matched_by": "manual-5f8ae2b05add4175",
-   "readable": false,
-   "build": "src/main/func_8006E35C.c"
+   "readable": false
   },
   "func_8006E3C8": {
    "vram": 2147935176,
@@ -7730,10 +7716,10 @@
    "readable": false,
    "build": "src/main/func_8006F568.c"
   },
-  "func_8006F594": {
+  "startSongVoices": {
    "vram": 2147939732,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_8006F6F0": {
    "vram": 2147940080,
@@ -7914,7 +7900,7 @@
    "readable": false,
    "build": "src/main/func_800712C4.c"
   },
-  "func_80071358": {
+  "resetVoice": {
    "vram": 2147947352,
    "matched_by": "autopilot",
    "readable": false
@@ -9183,11 +9169,10 @@
    "best_score": 3882,
    "best_by": "autopilot"
   },
-  "corrupted_init": {
+  "initInodeCache": {
    "vram": 2148006524,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/corrupted_init.c"
+   "readable": true
   },
   "countInodeCopies": {
    "vram": 2148006868,
@@ -12286,7 +12271,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035DCC",
+   "name": "getDefaultFont",
    "vram": 2147704268,
    "size": 56,
    "status": "open"
@@ -13972,7 +13957,7 @@
    "status": "open"
   },
   {
-   "name": "func_80052874",
+   "name": "setMenuItemTextStyle",
    "vram": 2147821684,
    "size": 340,
    "status": "open"
@@ -14746,7 +14731,7 @@
    "status": "open"
   },
   {
-   "name": "func_80057130",
+   "name": "engineError",
    "vram": 2147840304,
    "size": 8,
    "status": "open"
@@ -15004,7 +14989,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059560",
+   "name": "scriptAddCollisionSlots",
    "vram": 2147849568,
    "size": 344,
    "status": "open"
@@ -15346,7 +15331,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005B2B4",
+   "name": "getInteractorVar",
    "vram": 2147857076,
    "size": 348,
    "status": "open"
@@ -16414,13 +16399,13 @@
    "status": "open"
   },
   {
-   "name": "func_8006273C",
+   "name": "checkInteractorVarIndex",
    "vram": 2147886908,
    "size": 160,
    "status": "open"
   },
   {
-   "name": "func_800627DC",
+   "name": "interactorVarAddr",
    "vram": 2147887068,
    "size": 16,
    "status": "open"
@@ -17266,7 +17251,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006E35C",
+   "name": "setCurFont",
    "vram": 2147935068,
    "size": 108,
    "status": "open"
@@ -17434,7 +17419,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006F594",
+   "name": "startSongVoices",
    "vram": 2147939732,
    "size": 348,
    "status": "open"
@@ -17632,7 +17617,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071358",
+   "name": "resetVoice",
    "vram": 2147947352,
    "size": 308,
    "status": "open"
@@ -19222,7 +19207,7 @@
    "status": "asm"
   },
   {
-   "name": "corrupted_init",
+   "name": "initInodeCache",
    "vram": 2148006524,
    "size": 344,
    "status": "open"
@@ -20700,6 +20685,12 @@
    "kind": "func"
   },
   {
+   "name": "getDefaultFont",
+   "address": 2147704268,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "emitBoxVertices",
    "address": 2147710728,
    "size": 432,
@@ -21234,6 +21225,12 @@
    "kind": "func"
   },
   {
+   "name": "setMenuItemTextStyle",
+   "address": 2147821684,
+   "size": 340,
+   "kind": "func"
+  },
+  {
    "name": "checkCheatInput",
    "address": 2147822100,
    "size": 788,
@@ -21372,6 +21369,12 @@
    "kind": "func"
   },
   {
+   "name": "engineError",
+   "address": 2147840304,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "getRefDistance",
    "address": 2147843512,
    "size": 1192,
@@ -21393,6 +21396,12 @@
    "name": "scriptSpawnShot",
    "address": 2147847260,
    "size": 536,
+   "kind": "func"
+  },
+  {
+   "name": "scriptAddCollisionSlots",
+   "address": 2147849568,
+   "size": 344,
    "kind": "func"
   },
   {
@@ -21423,6 +21432,12 @@
    "name": "setInteractorField",
    "address": 2147856716,
    "size": 360,
+   "kind": "func"
+  },
+  {
+   "name": "getInteractorVar",
+   "address": 2147857076,
+   "size": 348,
    "kind": "func"
   },
   {
@@ -21489,6 +21504,18 @@
    "name": "getInteractorList",
    "address": 2147886900,
    "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "checkInteractorVarIndex",
+   "address": 2147886908,
+   "size": 160,
+   "kind": "func"
+  },
+  {
+   "name": "interactorVarAddr",
+   "address": 2147887068,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -21810,6 +21837,12 @@
    "kind": "func"
   },
   {
+   "name": "setCurFont",
+   "address": 2147935068,
+   "size": 108,
+   "kind": "func"
+  },
+  {
    "name": "padThreadMain",
    "address": 2147936048,
    "size": 224,
@@ -21855,6 +21888,12 @@
    "name": "audioInit",
    "address": 2147938840,
    "size": 848,
+   "kind": "func"
+  },
+  {
+   "name": "startSongVoices",
+   "address": 2147939732,
+   "size": 348,
    "kind": "func"
   },
   {
@@ -21939,6 +21978,12 @@
    "name": "relocateSoundBank",
    "address": 2147946796,
    "size": 408,
+   "kind": "func"
+  },
+  {
+   "name": "resetVoice",
+   "address": 2147947352,
+   "size": 308,
    "kind": "func"
   },
   {
@@ -23172,7 +23217,7 @@
    "kind": "func"
   },
   {
-   "name": "corrupted_init",
+   "name": "initInodeCache",
    "address": 2148006524,
    "size": 344,
    "kind": "func"
@@ -29335,7 +29380,7 @@
   },
   {
    "address": 2148151648,
-   "type": "Voice *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29585,7 +29630,7 @@
   },
   {
    "address": 2148176400,
-   "type": "Grid",
+   "type": "f32",
    "source": "match"
   },
   {
@@ -30718,6 +30763,7 @@
   "fastArccos": "math",
   "findAreaHeight": "collision",
   "findPathAStar": "ai",
+  "findPathRoute": "ai",
   "findSweepHit": "collision",
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
@@ -30725,6 +30771,7 @@
   "getAnimRootMotion": "ai",
   "getBoneEuler": "ai",
   "getFlaggedPathNeighbor": "ai",
+  "getInteractorVar": "ai",
   "getPathNeighbor": "ai",
   "getRefDistance": "ai",
   "getSoundVolumeAndPan": "audio",
@@ -30740,6 +30787,7 @@
   "initControllerPaks": "disk",
   "initControllers": "disk",
   "initEntityPath": "ai",
+  "initInodeCache": "save",
   "initObjShape": "ai",
   "initSegment": "collision",
   "isCellBlockedAtAngle": "ai",
@@ -30810,6 +30858,7 @@
   "saveMenuCursor": "menu",
   "screenToRay": "camera",
   "scriptAddCamAngleLimit": "camera",
+  "scriptAddCollisionSlots": "collision",
   "scriptAddEffect": "ai",
   "scriptAttachActor": "ai",
   "scriptCamTransition": "camera",
@@ -30828,6 +30877,7 @@
   "setCameraTrack": "camera",
   "setEntryBounds": "collision",
   "setInteractorField": "ai",
+  "setMenuItemTextStyle": "menu",
   "setMessage": "hud",
   "setMusicTrack": "audio",
   "setObjMoveProgress": "ai",
@@ -30855,6 +30905,7 @@
   "startCameraPathTo": "camera",
   "startEntityMove": "camera",
   "startSfxVoices": "audio",
+  "startSongVoices": "audio",
   "startVoice": "audio",
   "stepAnim": "ai",
   "submitGfxTask": "gfx",
@@ -30900,6 +30951,7 @@
   "viMgrMain": "gfx",
   "waitMilliseconds": "save",
   "walkSplitTree": "collision",
+  "worldToCell": "collision",
   "wrappedTextHeight": "gfx",
   "writeAndVerifySave": "save",
   "writeSaveSlot": "save"

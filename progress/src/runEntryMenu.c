@@ -4,8 +4,8 @@ extern Entry entryMenuItems[];
 extern Item D_80089B98[];
 extern u8 menuButtonLatch;
 s32 func_80035E34(void);
-s32 func_80035DCC(void);
-void func_8006E35C(s32);
+s32 getDefaultFont(void);
+void setCurFont(s32);
 void setTextAlpha(u8);
 void func_8006C9C8(u8, u8, u8, u8);
 void showMenuBlips(void *);
@@ -42,7 +42,7 @@ static inline u8 ready(void) {
     menuButtonLatch = 1;
     for (entryCount = 0; entryMenuItems[entryCount].text != 0; entryCount++) {
     }
-    subChoice = 1; func_8006E35C(func_80035E34());  func_8006E35C(func_80035DCC());
+    subChoice = 1; setCurFont(func_80035E34());  setCurFont(getDefaultFont());
     setTextAlpha(0xFF);
     func_8006C9C8(0xA, 0xA, 0xA, 1);
     showMenuBlips(D_80089B98);

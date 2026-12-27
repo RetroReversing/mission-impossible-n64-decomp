@@ -5,7 +5,7 @@ s32 func_80035D64();
 void setTextColor();
 void setTextAlpha();
 s32 drawText();
-s32 func_8006E35C();
+s32 setCurFont();
 s32 memset();
 s32 sprintf();
 extern s16 timerMode;
@@ -19,7 +19,7 @@ void drawTimerHud(s32 gfxCtx) {
     u8 textR;
     u8 textG;
 
-    func_8006E35C(func_80035D64());
+    setCurFont(func_80035D64());
     setTextAlpha(0x80);
     memset(timeText, 0, 0xA);
     if (timerMinutes != 0) {

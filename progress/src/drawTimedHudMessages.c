@@ -16,7 +16,7 @@ void func_8006C9C8(u8, u8, u8, u8);
 void func_8006CA10(u16, u16, u16, u16);
 M2C_UNK func_8006CFA8(void **, M2C_UNK, M2C_UNK, M2C_UNK *);
 M2C_UNK drawText(void **, M2C_UNK, M2C_UNK, M2C_UNK *, s32);
-M2C_UNK func_8006E35C(s32);
+M2C_UNK setCurFont(s32);
 extern u16 D_800862E0;
 extern s8 D_800862E2;
 extern M2C_UNK *subtitleNext;
@@ -52,7 +52,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             subtitleText = NULL;
             D_800862E2 = 0;
         } else {
-            func_8006E35C(D_800A950C);
+            setCurFont(D_800A950C);
             setTextColor(0xFF, 0xFF, 0xFF);
             setTextAlpha(0xFF);
             func_8006C9C8(5, 5, 5, 0x80);
@@ -72,7 +72,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             messageText = NULL;
             D_800862E0 = D_800A9648;
         } else {
-            func_8006E35C(D_800A950C);
+            setCurFont(D_800A950C);
             setTextColor(0xFF, 0xFF, 0xFF);
             setTextAlpha(0xFF);
             func_8006CA10(0x3C, 0xA5, 0xEA, 0x2E);
@@ -87,7 +87,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
         if ((u32) D_800BA8B8 < getFrameCount()) {
             D_800A9848 = 0;
         } else {
-            func_8006E35C(D_800A950C);
+            setCurFont(D_800A950C);
             setTextColor(0xFF, 0xFF, 0xFF);
             setTextAlpha(0xFF);
             func_8006C9C8(5, 5, 5, 0x80);
@@ -99,7 +99,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             subtitleNext = NULL;
             return;
         }
-        func_8006E35C(D_800A9858);
+        setCurFont(D_800A9858);
         setTextColor(0xF0, 0x10, 0x10);
         setTextAlpha(0xFF);
         if (subtitleFlags != 0) {
@@ -113,7 +113,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
         func_8006CA10(boxX, 0x28, boxW, 0x64);}
         func_8006C9C8(0xA, 0xA, 0xA, 1);
         func_8006CFA8(dlPtr, 0, 0, &subtitleLine);
-        func_8006E35C(D_800BA8F4);
+        setCurFont(D_800BA8F4);
         setTextColor(0xFF, 0xFF, 0xFF);
         setTextAlpha(0xFF);
         boxX2 = 0xB4;

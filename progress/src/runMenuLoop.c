@@ -17,7 +17,7 @@ extern u8 lastMenuPart;
 extern u8 lastMenuSel;
 void playSoundAt(s32, s32, s32);
 void setMusicTrack(u16);
-s32 func_80035DCC(void);
+s32 getDefaultFont(void);
 void func_80035E04(void);
 s32 func_80035E34(void);
 void func_80035E6C(void);
@@ -30,7 +30,7 @@ void showMenuBlips(Icon *);
 void hideMenuBlips(Icon *);
 void checkCheatInput(void);
 void func_8006C2F0(void);
-void func_8006E35C(s32);
+void setCurFont(s32);
 u16 func_8006E530(void);
 s32 func_80082E90(void);
 
@@ -162,14 +162,14 @@ void runMenuLoop(void) {
         func_80035E04();
         step = 0;
         if (runMenuPage(level, 1, &step)) {
-            func_8006E35C(func_80035E34());
-            func_8006E35C(func_80035DCC());
+            setCurFont(func_80035E34());
+            setCurFont(getDefaultFont());
             runKeyPromptPage(sel);
         }
         sel = lastMenuSel;
         part = lastMenuPart;
         setMusicTrack(0);
-        func_8006E35C(func_80035E34());
-        func_8006E35C(func_80035DCC());
+        setCurFont(func_80035E34());
+        setCurFont(getDefaultFont());
     }
 }

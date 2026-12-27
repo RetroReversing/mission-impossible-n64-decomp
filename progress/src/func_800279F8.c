@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8006E3C8(s32); /* matched callee */
-M2C_UNK func_8006E35C(s32);                         /* extern */
+M2C_UNK setCurFont(s32);                         /* extern */
 extern s16 D_800862E0;
 extern s8 D_800862E2;
 extern s32 subtitleNext;
@@ -35,7 +35,7 @@ void func_800279F8(void) {
 
     temp_v0 = func_8006E3C8(0);
     D_800A950C = temp_v0;
-    func_8006E35C(temp_v0);
+    setCurFont(temp_v0);
     messageSrc = 0;
     subtitleText = 0;
     subtitleNext = 0;
