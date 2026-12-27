@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798338917.6189692,
- "revision": 2144,
+ "saved_at": 1798339095.056267,
+ "revision": 2148,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -108,7 +108,7 @@
    ]
   },
   "521812:2148002388": {
-   "function": "func_8007EA54",
+   "function": "__osSiGetAccess",
    "vram": 2148002388,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -685,23 +685,20 @@
    "readable": false,
    "build": "src/main/func_80004D64.c"
   },
-  "func_80004E40": {
+  "getBoneEuler": {
    "vram": 2147503680,
    "matched_by": "manual-921bb9f2afe74e77",
-   "readable": false,
-   "build": "src/main/func_80004E40.c"
+   "readable": true
   },
   "func_80004FCC": {
    "vram": 2147504076,
    "matched_by": "manual-f2c7db380e2a4457",
-   "readable": false,
-   "build": "src/main/func_80004FCC.c"
+   "readable": false
   },
   "setObjRotation": {
    "vram": 2147506180,
    "matched_by": "manual-c6d8f6c037a348f4",
-   "readable": true,
-   "build": "src/ai/setObjRotation.c"
+   "readable": true
   },
   "getAnimRootMotion": {
    "vram": 2147507068,
@@ -1113,17 +1110,15 @@
    "readable": false,
    "build": "src/main/func_8000D50C.c"
   },
-  "func_8000D5B0": {
+  "setMusicTrack": {
    "vram": 2147538352,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8000D5B0.c"
+   "readable": true
   },
   "func_8000D73C": {
    "vram": 2147538748,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8000D73C.c"
+   "readable": false
   },
   "func_8000D784": {
    "vram": 2147538820,
@@ -3609,10 +3604,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80041970": {
+  "addRadarSlot": {
    "vram": 2147752304,
    "matched_by": "manual-6b46067b5bc94ffe",
-   "readable": false
+   "readable": true
   },
   "removeSlotOfKind": {
    "vram": 2147752700,
@@ -6188,8 +6183,7 @@
   "func_8005EC8C": {
    "vram": 2147871884,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8005EC8C.c"
+   "readable": false
   },
   "func_8005ED38": {
    "vram": 2147872056,
@@ -6370,8 +6364,7 @@
   "func_8005FB14": {
    "vram": 2147875604,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005FB14.c"
+   "readable": false
   },
   "func_8005FB3C": {
    "vram": 2147875644,
@@ -8807,8 +8800,7 @@
   "osEepromRead": {
    "vram": 2147976224,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osEepromRead.c"
+   "readable": true
   },
   "__osContRamRead": {
    "vram": 2147977808,
@@ -8833,8 +8825,7 @@
   "osContStartReadData": {
    "vram": 2147979744,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osContStartReadData.c"
+   "readable": false
   },
   "osContGetReadData": {
    "vram": 2147979880,
@@ -9208,17 +9199,15 @@
    "readable": false,
    "build": "src/main/func_8007EA00.c"
   },
-  "func_8007EA54": {
+  "__osSiGetAccess": {
    "vram": 2148002388,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007EA54.c"
+   "readable": false
   },
-  "func_8007EAC0": {
+  "__osSiRelAccess": {
    "vram": 2148002496,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007EAC0.c"
+   "readable": false
   },
   "__osRepairPackId": {
    "vram": 2148002844,
@@ -9915,7 +9904,7 @@
    "status": "open"
   },
   {
-   "name": "func_80004E40",
+   "name": "getBoneEuler",
    "vram": 2147503680,
    "size": 396,
    "status": "open"
@@ -10383,7 +10372,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000D5B0",
+   "name": "setMusicTrack",
    "vram": 2147538352,
    "size": 396,
    "status": "open"
@@ -13077,7 +13066,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041970",
+   "name": "addRadarSlot",
    "vram": 2147752304,
    "size": 396,
    "status": "open"
@@ -19221,13 +19210,13 @@
    "status": "open"
   },
   {
-   "name": "func_8007EA54",
+   "name": "__osSiGetAccess",
    "vram": 2148002388,
    "size": 108,
    "status": "open"
   },
   {
-   "name": "func_8007EAC0",
+   "name": "__osSiRelAccess",
    "vram": 2148002496,
    "size": 40,
    "status": "open"
@@ -19841,6 +19830,12 @@
    "kind": "func"
   },
   {
+   "name": "getBoneEuler",
+   "address": 2147503680,
+   "size": 396,
+   "kind": "func"
+  },
+  {
    "name": "setObjRotation",
    "address": 2147506180,
    "size": 888,
@@ -20042,6 +20037,12 @@
    "name": "stopSoundSlot",
    "address": 2147537492,
    "size": 92,
+   "kind": "func"
+  },
+  {
+   "name": "setMusicTrack",
+   "address": 2147538352,
+   "size": 396,
    "kind": "func"
   },
   {
@@ -20810,6 +20811,12 @@
    "name": "setMenuState",
    "address": 2147752268,
    "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "addRadarSlot",
+   "address": 2147752304,
+   "size": 396,
    "kind": "func"
   },
   {
@@ -22925,6 +22932,18 @@
    "kind": "func"
   },
   {
+   "name": "__osSiGetAccess",
+   "address": 2148002388,
+   "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "__osSiRelAccess",
+   "address": 2148002496,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "__osContAddressCrc",
    "address": 2148002544,
    "size": 72,
@@ -23603,6 +23622,12 @@
    "kind": "data"
   },
   {
+   "name": "blipIconTable",
+   "address": 2148052528,
+   "size": 240,
+   "kind": "data"
+  },
+  {
    "name": "radarBodies",
    "address": 2148052784,
    "size": 4,
@@ -23930,6 +23955,18 @@
    "name": "actorCount",
    "address": 2148087876,
    "size": 12,
+   "kind": "bss"
+  },
+  {
+   "name": "limbBendHi",
+   "address": 2148087888,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "limbBendLo",
+   "address": 2148087892,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -25882,7 +25919,7 @@
   },
   {
    "address": 2148045842,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -29222,7 +29259,7 @@
   },
   {
    "address": 2148175504,
-   "type": "u16",
+   "type": "Slot[]",
    "source": "match"
   },
   {
@@ -30313,6 +30350,7 @@
   "addCamAngleLimit": "camera",
   "addCollisionSlots": "collision",
   "addDepthSortEntry": "camera",
+  "addRadarSlot": "camera",
   "addTextBoxGfx": "gfx",
   "addWallPair": "collision",
   "advanceAnimTracks": "audio",
@@ -30396,6 +30434,7 @@
   "floorHeightAt": "collision",
   "getActorBounds": "collision",
   "getAnimRootMotion": "ai",
+  "getBoneEuler": "ai",
   "getFlaggedPathNeighbor": "ai",
   "getPathNeighbor": "ai",
   "getRefDistance": "ai",
@@ -30431,6 +30470,7 @@
   "objHitsArea": "collision",
   "osCreateViManager": "gfx",
   "osEPiRawStartDma": "disk",
+  "osEepromRead": "save",
   "osSpTaskLoad": "gfx",
   "pathCellCost": "ai",
   "pathCellsBlocked": "ai",
@@ -30484,6 +30524,7 @@
   "setCameraTargets": "camera",
   "setCameraTrack": "camera",
   "setEntryBounds": "collision",
+  "setMusicTrack": "audio",
   "setObjRotation": "ai",
   "setSightTarget": "collision",
   "shooterTryAltAnim": "ai",

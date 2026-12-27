@@ -3276,7 +3276,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c6d0e1d25af3369c72d71b4090b41a149dc5df0074a2c2b70e2f436cd0933f44"
  },
  {
-  "function": "func_80041970",
+  "function": "addRadarSlot",
   "text": "Best 2870 (71%). Struct Slot {u16 id; u16 val; u32 w4 @4; u16 h8; u16 h10; void *p12 (table D_800A8E94 stride 16; the arg1 store is at &slot[i]-4)}. Count D_80089412 read into n once; return if n==0x32; i=0; if (n!=0) for-loop search by id; if (arg1) *(s32*)(arg1+0x50)=0xFFFF; if (i<D_80089412) val+=arg2 else {id, h10 = (id!=0xFFFF)?D_8008AE30[id]:0x48, w4=arg3, p12(-4)=arg1, val=arg2, h8=arg4, count++, func_800638FC((s16)h10,0x2E,0xB1)}; if ((s16)val>=100) val=0x63; func_800420F0(). Remaining diff: target loads count into v1 once and uses it for both loop and 0x32 check, masks arg0 into t0 once, and reads arg4 (stack 0x2a) first; candidate has an extra beqz and reloads count. Tried, not better: local n (2870), local id (2870). Next step: drop the separate 'if (n!=0)' and write the loop as a do-while guarded by the 0x32 check so only one beqz on count remains.\nlocal n and id, for-loop search, slot struct with -4 pointer store\nscore 2870 (71%); extra branch on count and count reload differ",
   "by": "claude-haiku-78",
   "created_at": 1797199836.181364,
@@ -3732,7 +3732,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a26e3d009dee05847c0b6d4926817ce67000a9a1c9a13d3c70445cb7a7b1b3cd"
  },
  {
-  "function": "func_80004E40",
+  "function": "getBoneEuler",
   "text": "Best 1200 (87.8%), 6 opcode-only diffs. Pointer chain, the three x/y/z stores, and the three guarded additions match in structure. Remaining diff is boolean materialization: target does sltu $v0,$zero,$t0 then and $v0,$v1,$v0 (full and, not andi 1), then xori+and for the other flags; ours folds to andi/bnez. Also the first out->z store lands before the D_80093858 flag test in the target. Tried: nested-if form (1200), u32 nz temp (1395, worse). Next step: make the flag variables non-boolean-known (e.g. compute v1 from a float compare stored into s32 via a helper) so gcc emits the full and/xori sequence.\n(The best attempt is now C that does what the game does, score 1200: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797207105.877367,
@@ -6726,7 +6726,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d1934a617386486bb9cf685eff3a8771f4afde82795fd59559ac140fa4ad9e42"
  },
  {
-  "function": "func_80041970",
+  "function": "addRadarSlot",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3275 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7931 under its own settings (the saved C: 1825); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703411.0579321,
@@ -6923,7 +6923,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5529d4a89b24d81942814a9e9851bfaee1064884fbcabc9ce6a0ff47f6cb0365"
  },
  {
-  "function": "func_80041970",
+  "function": "addRadarSlot",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3675 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7931 under its own settings (the saved C: 1825); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797862138.876575,

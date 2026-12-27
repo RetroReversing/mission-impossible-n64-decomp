@@ -215,7 +215,7 @@
 <g><title>func_80004D64: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004E40: {&#x27;matched&#x27;: 1}</title>
+<g><title>getBoneEuler: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80004FCC: {&#x27;matched&#x27;: 1}</title>
@@ -449,7 +449,7 @@
 <g><title>func_8000D50C: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000D5B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMusicTrack: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000D73C: {&#x27;matched&#x27;: 1}</title>
@@ -1796,7 +1796,7 @@
 <g><title>setMenuState: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041970: {&#x27;matched&#x27;: 1}</title>
+<g><title>addRadarSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>removeSlotOfKind: {&#x27;matched&#x27;: 1}</title>
@@ -4868,10 +4868,10 @@
 <g><title>func_8007EA00: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007EA54: {&#x27;matched&#x27;: 1}</title>
+<g><title>__osSiGetAccess: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007EAC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>__osSiRelAccess: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__osContAddressCrc: {&#x27;aside&#x27;: 1}</title>

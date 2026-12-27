@@ -36,8 +36,8 @@ void func_80004FCC(void *, void *, u16, f32, Quat *);
 void setObjRotation(void *, u16, Quat *);
 void func_800742D0(f32 (*)[4], FixMtx *);
 extern u16 D_800892A0;
-extern f32 D_80093850;
-extern f32 D_80093854;
+extern f32 limbBendHi;
+extern f32 limbBendLo;
 extern f32 tiltAngle;
 extern f32 D_8009385C;
 
@@ -133,13 +133,13 @@ void updateBoneTree(Model *arg0, u16 arg1, Vec *arg2) {
         arg2->z *= 20.0;
         arg0->tip = 0;
         if (!(*(Owner **)((u8 *)arg0 + 0xBC8))->dead) {
-            D_80093850 = func_8003C368();
-            D_80093854 = func_8003C374();
+            limbBendHi = func_8003C368();
+            limbBendLo = func_8003C374();
             tiltAngle = func_8003C380();
             D_8009385C = func_8003C35C();
         } else {
-            D_80093850 = 0.0f;
-            D_80093854 = 0.0f;
+            limbBendHi = 0.0f;
+            limbBendLo = 0.0f;
             tiltAngle = 0.0f;
             D_8009385C = 0.0f;
         }

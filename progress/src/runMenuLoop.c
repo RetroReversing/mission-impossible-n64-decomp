@@ -16,7 +16,7 @@ extern u8 menuButtonLatch;
 extern u8 lastMenuPart;
 extern u8 lastMenuSel;
 void playSoundAt(s32, s32, s32);
-void func_8000D5B0(u16);
+void setMusicTrack(u16);
 s32 func_80035DCC(void);
 void func_80035E04(void);
 s32 func_80035E34(void);
@@ -168,7 +168,7 @@ void runMenuLoop(void) {
         }
         sel = lastMenuSel;
         part = lastMenuPart;
-        func_8000D5B0(0);
+        setMusicTrack(0);
         func_8006E35C(func_80035E34());
         func_8006E35C(func_80035DCC());
     }

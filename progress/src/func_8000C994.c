@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D5B0(u16); /* matched callee */
+void setMusicTrack(u16); /* matched callee */
 void func_8000D73C(s32, s32); /* matched callee */
 M2C_UNK startSfxVoices(u16, s32, u16);               /* extern */
 extern s32 D_800938F4;
@@ -28,7 +28,7 @@ void func_8000C994(void) {
     if (D_800938F8 != 0xFFFF) {
         if (D_800938FA == 0xFFFF) {
             if (D_800938FC != 0x80) {
-                func_8000D5B0(D_800938F8);
+                setMusicTrack(D_800938F8);
                 return;
             }
             func_8000D73C((s32) D_800938F8, 0x80);
