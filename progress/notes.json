@@ -5004,7 +5004,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5ff411895e2f163ce3815a52b7bd5fd86b190a98bbc059e5ccfba990ccd67191"
  },
  {
-  "function": "func_8000F0F0",
+  "function": "clearCameraMode",
   "text": "Not matched. Best 5350 (77.3%). The candidate is an automated m2c-based draft with leftover held_pointer hacks and goto/block labels that don't match the target's structure. The target has a 0x28-byte frame and a prologue the candidate lacks. The target has 236 instructions and the candidate has 219. Local repair families (signedness, declaration_order, merge_integer_lifetimes) only rename or retype variables and never move the score off 5350. Next step: rewrite the function from the target assembly, dropping the held_ pointer blocks and gotos. Begin with the flag tests on D_800BAB5C (masks 0x40, 0x4000, 0x400, 0x80, 0x200) and the D_80086280 block that calls func_80012520 and func_80066FAC.\ntry_local_repairs families (signedness, declaration_order, merge_integer_lifetimes); compile_patch changing var_v0 to u32\nscore unchanged at 5350; 71 differing rows; prologue still missing; candidate has 219 insns vs target 236",
   "by": "claude-haiku-78",
   "created_at": 1797221345.0560691,
@@ -5013,7 +5013,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:58e7d2022de95880d198aa100f9453f8addbf9d3cf88f6c880449e2d7bf4b774"
  },
  {
-  "function": "func_80003018",
+  "function": "updateObjVisibility",
   "text": "Best kept at score 506 (revision d051423828d986a431c9, 97.8% match, 238 target insns). The machine draft (19482) used u16 locals and separate sp10..sp1C variables; the fix that mattered was one s16 array sp[7] at 0x10($sp) (slots 0,1,2,4,5,6; slot 3 unused), with sp20[3] and sp30[3] floats, and calls exactly in the asm order (func_800258E4(sp20, sp30, 0, sp[k]) with the 4th argument the third triple element). Remaining 30 differing rows are load order/register choice: the target loads each triple as three `lh` into $v0, $v1, $a3 before the conversions and the stores (lh $v0,0x10; lh $v1,0x12; lh $a3,0x14), and then passes $a3 as the 4th argument; mine loads $a3 first. Tried: temporaries t0/t1/t2 via a TST macro (8201, worse: lhu plus sll/sra sign-extension, and a missing move $a2,$zero); try_local_repairs on the 506 candidate (no improvement: only callee-width and temp-hoist variants, all equal or worse). Next step: keep sp[] as s16 and try a local `s32` copy of sp[0..2] declared before the first call, or write the first triple's conversion as (f32)sp[0] etc. with sp[2] read last, to match the lh order; the average block (sp[k]+sp[k+4] >> 1) is separate and matches already.\nTST macro with s16 temporaries t0/t1/t2 for each triple\nscore 506 -> 8201; lhu plus sll/sra sign-extension and a missing move $a2,$zero",
   "by": "claude-haiku-79",
   "created_at": 1797221395.924001,
@@ -5031,7 +5031,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b723975a67e1d124c36294202965900e682b0740382525c2d7214ea513f74777"
  },
  {
-  "function": "func_8003AB44",
+  "function": "runSelectMenuTitle",
   "text": "Best 80 (99.6%, revision 7510c9cd0bc45df69924; the saved best is the per-case version). The target is a switch on D_800892E0 with case groups 0,1,2,3,4/5 and default. Each case calls func_80056300 with the arguments in the C, then does D_800892E0 = (u16)D_800892E0 + 1 and returns 0. Default stores 0 and returns 1. Remaining diff: rows 213-217 use $v0 in the target and $v1 in mine (increment tail register choice). Tried: call_one_shot_scope wraps (290-892, worse); a shared post-switch increment with break (1110, worse, target keeps the increment duplicated per case). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then change only the case-0 increment expression type (drop the u16 cast or use an s32 temporary) and compile.\ncall_one_shot_scope wraps; shared post-switch increment with break\nwraps 290-892 worse; shared tail 1110 worse; per-case version best at 80",
   "by": "claude-haiku-78",
   "created_at": 1797221743.474294,

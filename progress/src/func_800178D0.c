@@ -74,7 +74,7 @@ extern s32 osTvType;
 #define sqrtf __builtin_sqrtf
 void func_800040A0(Obj *, s32);
 s32 func_800040FC(Obj *);
-void func_8000F0F0(u16);
+void clearCameraMode(u16);
 void func_80010710(void);
 s32 func_8001259C(void);
 s32 snapCameraToRail(void);
@@ -189,7 +189,7 @@ void func_800178D0(void) {
         D_80086284++;
         if (D_80086284 == 4) {
             D_80086284 = 0;
-            func_8000F0F0(0x2000);
+            clearCameraMode(0x2000);
         }
         return;
     } else if (C.mode & 0x1000) {
@@ -234,7 +234,7 @@ void func_800178D0(void) {
         set_yaw();
     } else if (C.mode & 0x80) {
         if ((u32) R[3].w < getFrameCount() && R[3].w != -1) {
-            func_8000F0F0(0x80);
+            clearCameraMode(0x80);
             func_8003C4EC(1);
         } else {
             func_80015834();
@@ -289,7 +289,7 @@ void func_800178D0(void) {
             dist = func_800684CC(C.look.x - C.lookTo.x, C.look.y - C.lookTo.y, C.look.z - C.lookTo.z);
             set_yaw();
             if (dist < 10000.0f) {
-                func_8000F0F0(2);
+                clearCameraMode(2);
             }
             return;
         }

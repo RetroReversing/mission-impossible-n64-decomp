@@ -3,7 +3,7 @@ extern u8 selectMenuSlide;
 u8 func_80027828(s32);
 u16 func_8000D014(u16, void *, u16);
 void func_800277B4(s16, s16);
-u8 func_8003AB44(void *);
+u8 runSelectMenuTitle(void *);
 void func_80056300(void *, s16, s16, s16, s16, u8, u8, u8, u8);
 void func_800564D0(void *, s16, s16, s16, s16, u8, u8, u8, u8);
 void func_80063A10(void *, s16, u8);
@@ -57,7 +57,7 @@ s32 runSelectMenuIntro(void *dl) {
     default:
         func_80056300(dl, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
         func_80063A10(dl, D_80089F38, 0xFF);
-        if (func_8003AB44(dl)) {
+        if (runSelectMenuTitle(dl)) {
             func_80063A10(dl, D_80089F3E, 0xFF);
             func_80063A10(dl, D_80089F44, 0xFF);
             func_80063A10(dl, D_80089F4A, 0xFF);

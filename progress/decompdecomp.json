@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798333315.498708,
- "revision": 1926,
+ "saved_at": 1798333443.228178,
+ "revision": 1929,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -457,10 +457,10 @@
    "matched_by": "manual-e9e6e7d04ef54e87",
    "readable": false
   },
-  "func_80003018": {
+  "updateObjVisibility": {
    "vram": 2147495960,
    "matched_by": "manual-cf79094ba5d544b6",
-   "readable": false
+   "readable": true
   },
   "func_800033D0": {
    "vram": 2147496912,
@@ -1481,13 +1481,12 @@
   "func_8000F090": {
    "vram": 2147545232,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000F090.c"
+   "readable": false
   },
-  "func_8000F0F0": {
+  "clearCameraMode": {
    "vram": 2147545328,
    "matched_by": "manual-139f867915a04e01",
-   "readable": false
+   "readable": true
   },
   "func_8000F4A0": {
    "vram": 2147546272,
@@ -3036,8 +3035,7 @@
   "func_8003A630": {
    "vram": 2147722800,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003A630.c"
+   "readable": false
   },
   "func_8003A658": {
    "vram": 2147722840,
@@ -3066,8 +3064,7 @@
   "func_8003A6B0": {
    "vram": 2147722928,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003A6B0.c"
+   "readable": false
   },
   "func_8003A6DC": {
    "vram": 2147722972,
@@ -3078,8 +3075,7 @@
   "func_8003A6E8": {
    "vram": 2147722984,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003A6E8.c"
+   "readable": false
   },
   "func_8003A91C": {
    "vram": 2147723548,
@@ -3105,11 +3101,10 @@
    "readable": false,
    "build": "src/main/func_8003AAD0.c"
   },
-  "func_8003AB44": {
+  "runSelectMenuTitle": {
    "vram": 2147724100,
    "matched_by": "manual-30496ffd28c14f6f",
-   "readable": false,
-   "build": "src/main/func_8003AB44.c"
+   "readable": true
   },
   "func_8003AF08": {
    "vram": 2147725064,
@@ -3597,7 +3592,8 @@
   "func_800421BC": {
    "vram": 2147754428,
    "matched_by": "manual-5ebc65b5af794731",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_800421BC.c"
   },
   "func_80043114": {
    "vram": 2147758356,
@@ -3680,8 +3676,7 @@
   "func_80043568": {
    "vram": 2147759464,
    "matched_by": "manual-71237e2342334db7",
-   "readable": false,
-   "build": "src/main/func_80043568.c"
+   "readable": false
   },
   "func_800438F0": {
    "vram": 2147760368,
@@ -5952,8 +5947,7 @@
   "func_8005D95C": {
    "vram": 2147866972,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005D95C.c"
+   "readable": false
   },
   "func_8005D9C0": {
    "vram": 2147867072,
@@ -7233,14 +7227,12 @@
   "func_80069954": {
    "vram": 2147916116,
    "matched_by": "manual-6ec72f8f5c0e44d9",
-   "readable": false,
-   "build": "src/main/func_80069954.c"
+   "readable": false
   },
   "func_8006A118": {
    "vram": 2147918104,
    "matched_by": "manual-0912395f86274d93",
-   "readable": false,
-   "build": "src/main/func_8006A118.c"
+   "readable": false
   },
   "func_8006A4BC": {
    "vram": 2147919036,
@@ -7256,14 +7248,12 @@
   "func_8006B358": {
    "vram": 2147922776,
    "matched_by": "manual-0912395f86274d93",
-   "readable": false,
-   "build": "src/main/func_8006B358.c"
+   "readable": false
   },
   "func_8006B5FC": {
    "vram": 2147923452,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8006B5FC.c"
+   "readable": false
   },
   "func_8006B720": {
    "vram": 2147923744,
@@ -8478,8 +8468,7 @@
   "__osDevMgrMain": {
    "vram": 2147967696,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osDevMgrMain.c"
+   "readable": true
   },
   "func_80076690": {
    "vram": 2147968656,
@@ -8969,8 +8958,7 @@
   "alFxPull": {
    "vram": 2147995344,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alFxPull.c"
+   "readable": true
   },
   "func_8007D280": {
    "vram": 2147996288,
@@ -9614,7 +9602,7 @@
    "status": "open"
   },
   {
-   "name": "func_80003018",
+   "name": "updateObjVisibility",
    "vram": 2147495960,
    "size": 952,
    "status": "open"
@@ -10724,7 +10712,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000F0F0",
+   "name": "clearCameraMode",
    "vram": 2147545328,
    "size": 944,
    "status": "open"
@@ -12518,7 +12506,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003AB44",
+   "name": "runSelectMenuTitle",
    "vram": 2147724100,
    "size": 964,
    "status": "open"
@@ -19660,6 +19648,12 @@
    "kind": "func"
   },
   {
+   "name": "updateObjVisibility",
+   "address": 2147495960,
+   "size": 952,
+   "kind": "func"
+  },
+  {
    "name": "getActorList",
    "address": 2147497504,
    "size": 12,
@@ -19753,6 +19747,12 @@
    "name": "main",
    "address": 2147541136,
    "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "clearCameraMode",
+   "address": 2147545328,
+   "size": 944,
    "kind": "func"
   },
   {
@@ -21946,6 +21946,12 @@
    "kind": "bss"
   },
   {
+   "name": "infInptr",
+   "address": 2148133616,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "amDma",
    "address": 2148159888,
    "size": 4,
@@ -22358,7 +22364,7 @@
   },
   {
    "address": 2148033152,
-   "type": "Path *",
+   "type": "CamPath *",
    "source": "match"
   },
   {
@@ -26578,7 +26584,7 @@
   },
   {
    "address": 2148248344,
-   "type": "Cam",
+   "type": "CamView",
    "source": "match"
   },
   {
@@ -27120,14 +27126,17 @@
   }
  ],
  "source_folders": {
+  "__osDevMgrMain": "disk",
   "__osLeoInterrupt": "disk",
   "addCollisionSlots": "collision",
   "alAdpcmPull": "audio",
   "alEnvmixerPull": "audio",
+  "alFxPull": "audio",
   "amInit": "audio",
   "applyWeaponSettings": "collision",
   "boxInViewCone": "collision",
   "clampCameraToWall": "camera",
+  "clearCameraMode": "camera",
   "collectAreaBoxes": "collision",
   "drawAnimatedObj": "gfx",
   "drawHudMeter": "hud",
@@ -27158,6 +27167,7 @@
   "runMenuTitleScreen": "menu",
   "runSelectMenu": "menu",
   "runSelectMenuIntro": "menu",
+  "runSelectMenuTitle": "menu",
   "runSettingsMenu": "menu",
   "snapCameraToRail": "camera",
   "sweepHitBodyCylinder": "collision",
@@ -27167,6 +27177,7 @@
   "updateArcProjectile": "collision",
   "updateCamera": "camera",
   "updateCameraMode": "camera",
+  "updateObjVisibility": "camera",
   "updateObjects": "ai",
   "updatePathFollower": "ai",
   "updateSeqChannel": "audio"

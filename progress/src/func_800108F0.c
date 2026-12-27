@@ -5,7 +5,7 @@ extern u8 D_800BAD1A;
 static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
 static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1A == 0) { return 1; } return 0; }
 typedef struct { s32 m0; s32 m4; } Act;
-void func_800040A0(void *, s32); void func_8003A6A0(void); void func_8000F0F0(s32);
+void func_800040A0(void *, s32); void func_8003A6A0(void); void clearCameraMode(s32);
 typedef struct { Act *a, *b; s32 c; } R70; extern R70 D_800BAC70; extern s32 D_800BAC98; extern s8 D_800BAC96;
 void func_800108F0(s16 arg0, Act *arg1, Act *arg2) {
     u16 *q;
@@ -20,7 +20,7 @@ void func_800108F0(s16 arg0, Act *arg1, Act *arg2) {
     q = &camMode;
     if (*q & 0x800) {
         arg0 &= ~2;
-        func_8000F0F0(0x800);
+        clearCameraMode(0x800);
     }
     if ((*q & 0x400) && *q < 0x800) {
         func_800040A0(D_800BAC70.a, 0xFF);

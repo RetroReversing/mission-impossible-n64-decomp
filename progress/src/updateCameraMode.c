@@ -4,7 +4,7 @@ void func_8003C314(s32);
 void func_8003C32C(s32);
 u8 func_8003C348(s32);
 u8 func_8003D0F4(void);
-void func_8000F0F0(u16);
+void clearCameraMode(u16);
 void func_800138EC(void);
 void func_800166C4(void);
 void func_8003A688(void);
@@ -92,7 +92,7 @@ static inline void startCamLook(s16 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4
 void updateCameraMode(void) {
     if ((func_8000E2EC() & 0x10) && func_80027394() && !func_8003D0F4() && func_8003C348(0x80)) {
         if ((camMode & 0x80) && camMode < 0x100 && D_800BACF0 == -1) {
-            func_8000F0F0(0x80);
+            clearCameraMode(0x80);
             D_800BAB0A |= 1;
         }
         if (!func_8003C348(4)) {
@@ -107,7 +107,7 @@ void updateCameraMode(void) {
         }
     } else if (func_8003C348(4) && (!(camMode & 0x100) || camMode >= 0x200)) {
         func_8003C32C(4);
-        func_8000F0F0(0x20);
+        clearCameraMode(0x20);
         if (D_800BAB0A & 1) {
             startCamLook(D_800BACEC, D_800BACC8, D_800BACD4, D_800BACD8, D_800BACDC, D_800BACE0, D_800BACE4, D_800BACE8, D_800BACF0);
             D_800BAB0A &= ~1;

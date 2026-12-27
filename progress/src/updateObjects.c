@@ -21,7 +21,7 @@ void func_80053BA0(void *, u16);
 void func_80053CDC(Anim *);
 void func_800060E8(Anim *, s32, V3 *);
 Obj *func_8003D330(void);
-void func_80003018(void *);
+void updateObjVisibility(void *);
 void func_80062AD8(Obj *, s32);
 void func_80063044(Obj *);
 void func_80063134(void *);
@@ -129,7 +129,7 @@ void updateObjects(void *arg0) {
                         pos = o->pos;
                         func_800060E8(anim, 0, &pos);
                         if (o != func_8003D330() && !func_800025F0(o, 0x400)) {
-                            func_80003018(o);
+                            updateObjVisibility(o);
                         }
                     }
                 }

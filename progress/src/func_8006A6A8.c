@@ -12,7 +12,7 @@ struct huft {
 s32 func_80068638(s32, u8 *, u32);
 void *memcpy(void *, const void *, u32);
 extern u16 D_8008E684[];  /* mask_bits */
-extern u8 *D_8009EAF0;  /* inptr */
+extern u8 *infInptr;  /* inptr */
 extern u8 *D_8009EAF4;  /* outptr */
 extern s32 D_8009EAF8;  /* source address */
 extern u8 *D_8009EAFC;  /* inbuf */
@@ -38,11 +38,11 @@ extern u32 D_8009EB0C;  /* bk */
         } \
         D_8009EAF8 += m; \
     } \
-    D_8009EAF0 = D_8009EAFC; \
+    infInptr = D_8009EAFC; \
 }
 #define NEEDBITS(n) { while (k < (n)) { \
-    b |= ((ulg)*D_8009EAF0++) << k; k += 8; \
-    if (D_8009EAF0 >= D_8009EAFC + D_8009EB00) FILL() } }
+    b |= ((ulg)*infInptr++) << k; k += 8; \
+    if (infInptr >= D_8009EAFC + D_8009EB00) FILL() } }
 #define DUMPBITS(n) { b >>= (n); k -= (n); }
 
 s32 func_80069274(u32 *, u32, u32, u16 *, u16 *, struct huft **, s32 *, u8);

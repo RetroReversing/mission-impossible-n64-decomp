@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000F0F0(M2C_UNK);                     /* extern */
+M2C_UNK clearCameraMode(M2C_UNK);                     /* extern */
 s32 func_8006BEC4();                                /* extern */
 M2C_UNK func_8006EB64(M2C_UNK);                     /* extern */
 extern s32 D_80086284;
@@ -49,7 +49,7 @@ void func_80014E74(void) {
         D_80086284 = temp_v0;
         if (temp_v0 == 0x29) {
             D_80086284 = 0;
-            func_8000F0F0(0x10);
+            clearCameraMode(0x10);
         }
     }
 }

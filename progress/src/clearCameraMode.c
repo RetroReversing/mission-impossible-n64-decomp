@@ -31,10 +31,10 @@ void taskPoolFree(CamPath *);
 static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
 static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1A == 0) { return 1; } return 0; }
 
-void func_8000F0F0(u16 arg0) {
-    u16 *q = &camMode;
-    if ((*q & arg0) || (arg0 == 0x400 && (*(s32 *)q & 0x0C000000) == 0x08000000)) {
-        if ((*q & 0x40) && *q < 0x80) {
+/* Clears camera mode bit(s) arg0 and runs each mode's exit work: for the path-camera bit, snaps the eye and look points to the path's ends and frees the path; stops the related camera tasks; and chains to clearing the 0x800 bit when 0x400 is cleared with it unset. */ /* Clears camera mode bit(s) arg0 and runs each mode's exit work: restores the path camera's start and end points, stops the path's camera tasks, and recomputes the view when the last mode is cleared. */ void clearCameraMode(u16 arg0) {
+    u16 *modePtr = &camMode;
+    if ((*modePtr & arg0) || (arg0 == 0x400 && (*(s32 *)modePtr & 0x0C000000) == 0x08000000)) {
+        if ((*modePtr & 0x40) && *modePtr < 0x80) {
             if (arg0 == 0x40) {
                 func_8003A688();
             }
@@ -63,19 +63,19 @@ void func_8000F0F0(u16 arg0) {
             }
         }
         if (arg0 == 0x400 && !(camMode & 0x400)) {
-            func_8000F0F0(0x800);
+            clearCameraMode(0x800);
             return;
         }
         if (arg0 == 0x80) {
-            u16 *f = &D_800BAB0A;
-            if (*f & 1) {
-                *f &= ~1;
+            u16 *flagsPtr = &D_800BAB0A;
+            if (*flagsPtr & 1) {
+                *flagsPtr &= ~1;
             }
         }
         {
-            u16 *p = &camMode;
-            *p &= ~arg0;
-            if ((*p & 0x40) && *p < 0x80) {
+            u16 *clearedModePtr = &camMode;
+            *clearedModePtr &= ~arg0;
+            if ((*clearedModePtr & 0x40) && *clearedModePtr < 0x80) {
                 if (arg0 > 0x40) {
                     func_8003A670(1);
                 }
@@ -87,7 +87,7 @@ void func_8000F0F0(u16 arg0) {
         if (arg0 == 0x800) {
             func_800040A0(D_800BAC44, 0xFF);
         }
-        { u16 *r = &camMode; if (*r < 4 || pred_a() || pred_b()) {
+        { u16 *modeRef = &camMode; if (*modeRef < 4 || pred_a() || pred_b()) {
             if (!(camFlags & 1)) {
                 func_80012AE4();
             }

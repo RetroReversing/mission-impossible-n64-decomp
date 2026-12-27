@@ -1,5 +1,5 @@
 s32 getPlayer(void);
-void func_8000F0F0(s32);
+void clearCameraMode(s32);
 void func_8000F598(s32, s16, s32, s32);
 void func_80010AF0(void *, s16);
 typedef struct Row { s16 type; s16 v2; s16 v4; s16 v6; s16 v8; s16 vA; s16 vC; s16 vE; } Row;
@@ -30,8 +30,8 @@ void func_80013AD8(void) {
             return;
         }
         if (camTarget.cur == i) {
-            func_8000F0F0(8);
-            func_8000F0F0(4);
+            clearCameraMode(8);
+            clearCameraMode(4);
         }
     }
     camTarget.cur = -1;
