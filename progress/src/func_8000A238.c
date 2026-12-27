@@ -33,7 +33,7 @@ s32 nudgePathTarget(Path *);
 s32 getPathNeighbor(u16, f32, s32);
 s32 getFlaggedPathNeighbor(u16, f32, s32);
 s32 findPathRoute(Path *);
-s32 func_80008BE0(V3f *, u16);
+s32 pathCellContains(V3f *, u16);
 void clearPathGrid(s32);
 void stopPathing(void *, void *);
 s32 func_8000C090(void *);
@@ -86,7 +86,7 @@ void func_8000A238(Ent *e) {
     a.x = getObjX(e);
     a.z = getObjZ(e);
     if (p->cur == p->n - 1) {
-        if (func_80008BE0(&a, p->cell)) {
+        if (pathCellContains(&a, p->cell)) {
             turnToAngle(e, wrapAngleDeg(p->id), 10);
             p->cur = p->n;
             return;
@@ -95,7 +95,7 @@ void func_8000A238(Ent *e) {
     p->x0 = worldToCellX(a.x);
     p->y0 = worldToCellZ(a.z);
     if (p->n != 0) {
-        if (func_80008BE0(&a, p->last)) {
+        if (pathCellContains(&a, p->last)) {
             clearPathGrid(pathMaxNodes);
             p->n = 0;
             p->x1 = p->cell % pathGridWidth;
@@ -151,7 +151,7 @@ void func_8000A238(Ent *e) {
                 p->f1C = w;
             }
         }
-        if (func_80008BE0(&a, p->route[p->cur])) {
+        if (pathCellContains(&a, p->route[p->cur])) {
             p->cur++;
             p->f1C = 0;
         }

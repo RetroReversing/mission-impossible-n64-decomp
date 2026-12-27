@@ -3633,7 +3633,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d3b08cf515070dc1abb839ee29b8a21aca12d0a38564462ba01de036b319a3ac"
  },
  {
-  "function": "func_80008BE0",
+  "function": "pathCellContains",
   "text": "Best 5470 (revision a289a75c7211ec276a08): precomputed lox/hix/loy/hiy as s16-cast s32 locals before the two tests. Remaining: target has two bc1f .L16c exits (the four comparisons all branch to one false exit), mine uses bc1fl .L180 with move $t0,$zero x3, so the && chain is being emitted as separate blocks with extra zeroing. Also target keeps the D_800A9230 load (lui/lw) and the mult pairs in a different order (lhu sp12 before the second mult). Next step: write the test as a single && of the four comparisons (no nested if), or set var_v0 = 0 only once before the chain, and check whether the bc1f count drops to 2.",
   "by": "claude-haiku-79",
   "created_at": 1797206487.761374,
@@ -3651,7 +3651,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f3ad2828651d718729c7679f2ac036c1883611d3262559a618355d8bc21ccd4a"
  },
  {
-  "function": "func_8001F050",
+  "function": "boxOverlapsSlope",
   "text": "Best 3140 at revision 8151a827e61b0c5464cc (plain s8-offset version of the m2c draft). Target loads arg0 0x18 first and adds arg2 (mtc1 a2 to f4) before reading arg1 fields, and loads temp_t0 (s16 at arg1+0) only after that; our version reads arg1 first. Remaining: the f32 compare chain ordering (lwc1 f2 vs f0), the register choice for temp_a2/temp_t0 (target uses a2 for arg1[2] and t0 for arg1[0]), and the tail: target has the (s32)(f32) conversion as trunc.w.s into f4 then mfc1 v1, and the else-arm is a cvt.s.w of the s16 field. Next step: reorder the first comparison so the f32 add is the leftmost expression and read arg1[0] in the comparison itself, not in a named local.\nplain s8-offset version\n3140",
   "by": "claude-haiku-78",
   "created_at": 1797206523.908465,
@@ -3660,7 +3660,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0c256a411fdf2427ece7918e0df5013ff9234912f008e2760661484382708620"
  },
  {
-  "function": "func_8001EE44",
+  "function": "boxOverlapsSlopeZ",
   "text": "Best 3140 (revision f429e0e701b87acd7292). Tried flattening the else-if (&8) into nested if/else: still 3140, same diff, so branch shape is not the blocker. Tried s32 arg2 with casts: 3240. Remaining blocker: target computes the guard's float from a register loaded as 0x20 into $f2 and the arg2 conversion via mtc1 $a2 + cvt.s.w; mine loads into $f0 and reads the m4/mA halfwords in a different order. Next step: reorder the guard so the first float load happens after reading temp_t0 from arg1->m4 (already) and make arg2 a local f32 copied from the parameter before the first compare.\nflatten else-if (&8) into nested if/else\nunchanged at 3140; same register and cvt diff",
   "by": "claude-haiku-79",
   "created_at": 1797206545.333386,
@@ -3678,7 +3678,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a51f2b0c45e15e2afd5f15d8b83396c0ac94a4c316b79998343c9c8bb6c65157"
  },
  {
-  "function": "func_8003A358",
+  "function": "releaseCollisionSlot",
   "text": "Best score 770 (91.9%). Struct Slot size 0x2C (state u8 @0x1D, idx u8 @0x1E, f24 s16 @0x24, f29 s8 @0x29, p18 ptr @0x18). Remaining diff: target keeps two pointer computations (a0 = off+base, then a1 = off+base again in a bnel delay slot after the first if), and target does st via andi $a0,$v1,0xff while ours does a move. Tried, equal or worse: separate p2 pointer (1195), local base copy (worse), raw u8 + s32 st (770, no change), recomputing p inside the first if (1715). Next step: keep p2 as a separate pointer computed from off after the first block, but write the 10/5/6 test as separate ifs, or find a source that makes gcc emit the bnel with pointer in delay slot.\n(The best attempt is now C that does what the game does, score 770: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797206709.2852101,
@@ -6762,7 +6762,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:696c2df4d01f6ed6b38c92025137a336b49b2176db6bbf9c679f25ef8f170c8f"
  },
  {
-  "function": "func_8003A358",
+  "function": "releaseCollisionSlot",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1480 under its own settings (the saved C: 170); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703414.7461991,

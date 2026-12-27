@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_80071358(u8 *); /* matched callee */
 void relocateOffsetTable(s32 *, s32, s32); /* matched callee */
-s32 func_8007148C(void *, s32);                     /* extern */
+s32 pickVoiceSlot(void *, s32);                     /* extern */
 extern s32 audioChans;
 extern s32 nextVoiceId;
 
@@ -46,7 +46,7 @@ s32 func_8006F594(void *arg0) {
         __repair_rows: {
             temp_s2 = var_s3 * 4;
             if (*(s32 *)(temp_s2 + M2C_FIELD(arg0, u32 *, 4)) != 0) {
-                temp_s0 = audioChans + (func_8007148C(arg0, var_s3) * 0x130);
+                temp_s0 = audioChans + (pickVoiceSlot(arg0, var_s3) * 0x130);
                 func_80071358(temp_s0);
                 M2C_FIELD(temp_s0, M2C_UNK **, 0x70) = arg0;
                 temp_v0 = M2C_FIELD(arg0, s32 **, 8)[var_s3];

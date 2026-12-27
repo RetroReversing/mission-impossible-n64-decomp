@@ -6,9 +6,9 @@ typedef struct { s32 unk0; Body *body; u8 pad8[0x10]; V3 pos; u8 pad24[0x38]; vo
 
 u8 objHasFlagBits(void *, s32);
 void getActorBounds(Actor *, V3 *, f32 *, f32);
-u8 func_8001EE44(V3 *, Wall *, f32);
+u8 boxOverlapsSlopeZ(V3 *, Wall *, f32);
 u8 func_8001EFC0(V3 *, Wall *, V3 *);
-u8 func_8001F050(V3 *, Wall *, f32);
+u8 boxOverlapsSlope(V3 *, Wall *, f32);
 s16 collectNearbyAreas(V3 *, s16 *, V3 *);
 void worldToCell(SV3 *);
 s16 collectNearbyObjs(Actor *);
@@ -111,7 +111,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
             if (collisionBoxes.walls[*list].flags & 1) {
                 if (arg1->z < 0.0f) {
                     d = pos.z - collisionBoxes.walls[*list].z0;
-                    if (d >= 0.0f && d <= pos.y - arg1->z && func_8001F050(pts, &collisionBoxes.walls[*list], 0.0f)) {
+                    if (d >= 0.0f && d <= pos.y - arg1->z && boxOverlapsSlope(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         axisDirFlags |= 8;
                         if (axisDirFlags & 4) {
@@ -126,7 +126,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                     }
                 } else if (arg1->z > 0.0f) {
                     d = collisionBoxes.walls[*list].z0 - pos.z;
-                    if (d >= 0.0f && d <= pos.y + arg1->z && func_8001F050(pts, &collisionBoxes.walls[*list], 0.0f)) {
+                    if (d >= 0.0f && d <= pos.y + arg1->z && boxOverlapsSlope(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         axisDirFlags |= 4;
                         if (axisDirFlags & 8) {
@@ -141,7 +141,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                     }
                 } else if (still) {
                     d = collisionBoxes.walls[*list].z0 - pos.z;
-                    if (d >= -pos.y && d <= pos.y && func_8001F050(pts, &collisionBoxes.walls[*list], 0.0f)) {
+                    if (d >= -pos.y && d <= pos.y && boxOverlapsSlope(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         if (d < 0.0f) {
                             d += pos.y;
@@ -155,7 +155,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
             } else if (!(collisionBoxes.walls[*list].flags & 3)) {
                 if (arg1->x < 0.0f) {
                     d = pos.x - collisionBoxes.walls[*list].x0;
-                    if (d >= 0.0f && d <= pos.y - arg1->x && func_8001EE44(pts, &collisionBoxes.walls[*list], 0.0f)) {
+                    if (d >= 0.0f && d <= pos.y - arg1->x && boxOverlapsSlopeZ(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         axisDirFlags |= 2;
                         if (axisDirFlags & 1) {
@@ -170,7 +170,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                     }
                 } else if (arg1->x > 0.0f) {
                     d = collisionBoxes.walls[*list].x0 - pos.x;
-                    if (d >= 0.0f && d <= pos.y + arg1->x && func_8001EE44(pts, &collisionBoxes.walls[*list], 0.0f)) {
+                    if (d >= 0.0f && d <= pos.y + arg1->x && boxOverlapsSlopeZ(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         axisDirFlags |= 1;
                         if (axisDirFlags & 2) {
@@ -185,7 +185,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                     }
                 } else if (still) {
                     d = collisionBoxes.walls[*list].x0 - pos.x;
-                    if (d >= -pos.y && d <= pos.y && func_8001EE44(pts, &collisionBoxes.walls[*list], 0.0f)) {
+                    if (d >= -pos.y && d <= pos.y && boxOverlapsSlopeZ(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         if (d < 0.0f) {
                             d += pos.y;
