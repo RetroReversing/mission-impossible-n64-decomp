@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798340295.069159,
- "revision": 2185,
+ "saved_at": 1798340399.940178,
+ "revision": 2189,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2800,8 +2800,7 @@
   "areaHeightAt": {
    "vram": 2147695124,
    "matched_by": "manual-a24fe910c30340d4",
-   "readable": false,
-   "build": "src/main/areaHeightAt.c"
+   "readable": true
   },
   "func_80033B60": {
    "vram": 2147695456,
@@ -4080,11 +4079,10 @@
    "matched_by": "manual-63b055f33b5c4323",
    "readable": true
   },
-  "func_80047358": {
+  "drawSplitNode": {
    "vram": 2147775320,
    "matched_by": "manual-93f4019658c44254",
-   "readable": false,
-   "build": "src/main/func_80047358.c"
+   "readable": true
   },
   "drawSplitModel": {
    "vram": 2147775652,
@@ -5832,11 +5830,10 @@
    "readable": false,
    "build": "src/main/func_8005C704.c"
   },
-  "func_8005C77C": {
+  "scriptMoveActorToSpot": {
    "vram": 2147862396,
    "matched_by": "manual-d9590317ff334746",
-   "readable": false,
-   "build": "src/main/func_8005C77C.c"
+   "readable": true
   },
   "func_8005C8C8": {
    "vram": 2147862728,
@@ -7950,11 +7947,10 @@
    "readable": false,
    "build": "src/main/func_80071860.c"
   },
-  "func_8007186C": {
+  "seqReadEnvelope": {
    "vram": 2147948652,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8007186C.c"
+   "readable": false
   },
   "func_800719B4": {
    "vram": 2147948980,
@@ -8352,8 +8348,7 @@
   "cosf": {
    "vram": 2147957312,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/cosf.c"
+   "readable": true
   },
   "coss": {
    "vram": 2147957648,
@@ -8647,8 +8642,7 @@
   "osCreateScheduler": {
    "vram": 2147973312,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osCreateScheduler.c"
+   "readable": true
   },
   "osScAddClient": {
    "vram": 2147973640,
@@ -13519,7 +13513,7 @@
    "status": "open"
   },
   {
-   "name": "func_80047358",
+   "name": "drawSplitNode",
    "vram": 2147775320,
    "size": 332,
    "status": "open"
@@ -15409,7 +15403,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005C77C",
+   "name": "scriptMoveActorToSpot",
    "vram": 2147862396,
    "size": 332,
    "status": "open"
@@ -17671,7 +17665,7 @@
    "status": "open"
   },
   {
-   "name": "func_8007186C",
+   "name": "seqReadEnvelope",
    "vram": 2147948652,
    "size": 328,
    "status": "open"
@@ -21015,6 +21009,12 @@
    "kind": "func"
   },
   {
+   "name": "drawSplitNode",
+   "address": 2147775320,
+   "size": 332,
+   "kind": "func"
+  },
+  {
    "name": "drawSplitModel",
    "address": 2147775652,
    "size": 716,
@@ -21438,6 +21438,12 @@
    "name": "getInteractorVar",
    "address": 2147857076,
    "size": 348,
+   "kind": "func"
+  },
+  {
+   "name": "scriptMoveActorToSpot",
+   "address": 2147862396,
+   "size": 332,
    "kind": "func"
   },
   {
@@ -22008,6 +22014,12 @@
    "name": "Fwave",
    "address": 2147948560,
    "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "seqReadEnvelope",
+   "address": 2147948652,
+   "size": 328,
    "kind": "func"
   },
   {
@@ -30695,6 +30707,7 @@
   "applyWeaponSettings": "collision",
   "approxAsin": "math",
   "approxSpecialFunc": "audio",
+  "areaHeightAt": "collision",
   "atan2": "math",
   "atan2Rad": "ai",
   "audioInit": "audio",
@@ -30727,6 +30740,7 @@
   "computeRampRate": "audio",
   "cordicAtanVectoring": "math",
   "cordicSinCos": "audio",
+  "cosf": "math",
   "countInodeCopies": "save",
   "decodeChunk": "audio",
   "drawAnimatedObj": "gfx",
@@ -30751,6 +30765,7 @@
   "drawRadarDot": "camera",
   "drawShooterSight": "gfx",
   "drawSplitModel": "gfx",
+  "drawSplitNode": "gfx",
   "drawTimedHudMessages": "hud",
   "drawTimerHud": "menu",
   "drawTwoChoiceMenu": "menu",
@@ -30809,6 +30824,7 @@
   "nudgePathTarget": "ai",
   "nudgeRoutePoints": "ai",
   "objHitsArea": "collision",
+  "osCreateScheduler": "gfx",
   "osCreateViManager": "gfx",
   "osEPiRawStartDma": "disk",
   "osEepromRead": "save",
@@ -30863,6 +30879,7 @@
   "scriptAttachActor": "ai",
   "scriptCamTransition": "camera",
   "scriptEntityPath": "ai",
+  "scriptMoveActorToSpot": "ai",
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
   "scriptStartActorPairCam": "camera",

@@ -3,7 +3,7 @@ typedef struct Node { struct Node *a; struct Node *b; s16 axis; s16 limit; } Nod
 typedef struct { u8 pad0[0xC]; Node *root; u16 flags; u16 pad12; s16 x; s16 y; s16 z; } Model;
 void getViewOrigin(f32 *, f32 *, f32 *);
 void mtxSetTranslate(void *, f32, f32, f32);
-void func_80047358(Gfx **, Node *, s16, s16, s16);
+void drawSplitNode(Gfx **, Node *, s16, s16, s16);
 void guMtxF2L(void *, void *);
 void osWritebackDCache(void *, s32);
 extern f32 modelMtx[4][4];
@@ -37,8 +37,8 @@ static inline void walkNode(Gfx **arg0, Node *arg1, s16 arg2, s16 arg3, s16 arg4
         if (arg3 < arg1->limit) { first = b; second = a; } else { first = a; second = b; }
         break;
     }
-    func_80047358(&gfx, first, arg2, arg3, arg4);
-    func_80047358(&gfx, second, arg2, arg3, arg4);
+    drawSplitNode(&gfx, first, arg2, arg3, arg4);
+    drawSplitNode(&gfx, second, arg2, arg3, arg4);
     *arg0 = gfx;
 }
 

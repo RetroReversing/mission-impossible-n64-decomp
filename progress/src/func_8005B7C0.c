@@ -21,7 +21,7 @@ void func_8005D248(s32, s32, s32); /* matched callee */
 void func_8005D28C(s32, s32, s32); /* matched callee */
 M2C_UNK func_8005C684(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005C704(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005C77C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptMoveActorToSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005C8C8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005C9D4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CA5C(s32, s32, M2C_UNK);           /* extern */
@@ -185,7 +185,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005C704(arg0, arg1, arg2);
         return;
     case 0x67:
-        func_8005C77C(arg0, arg1, arg2);
+        scriptMoveActorToSpot(arg0, arg1, arg2);
         return;
     case 0x68:
         func_8005C9D4(arg0, arg1, arg2);

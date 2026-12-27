@@ -3089,7 +3089,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3c35c5a463d71fd28136086f4c53369153b2d030825bc73549f04b63835746ed"
  },
  {
-  "function": "func_80047358",
+  "function": "drawSplitNode",
   "text": "Recursive function: a0 is void** (sp18 holds the list head), arg1 is a 0xC-byte record {m0,m4,m8 s16 kind,mA s16 limit}. Target branches on kind: 1 and 0 compare arg (arg4 for kind 1, arg2 for kind 0) against mA; kind 3 writes 0x06000000 and chains sp18+8; other kinds compare arg3 against mA. Best saved 2790 (historical); my latest rewrite scored 5230 (wrong branch layout, register $s0 vs $t3 and $s1 vs $s3 mismatches). Next step: rebuild the branch layout from the target (kind==1 test first, then kind<2 with the beq/beqz chain) before tuning registers.\nsingle if/else-if chain on temp_a0 (1, 0, 3, default) with shared recursive tail\nscore 5230, worse than saved 2790; branch order and arg3/arg4 register roles differ",
   "by": "claude-haiku-79",
   "created_at": 1797198854.66893,
@@ -3107,7 +3107,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0647f8e1c6e2e03a23dd38a3cc714f018fff92e733ec12a6df8418f2edc9cb20"
  },
  {
-  "function": "func_8005C77C",
+  "function": "scriptMoveActorToSpot",
   "text": "Best 1361 (83.6%) at revision 94f32aa0ca459601d326. Found: func_8005A820 returns s32 and its return value feeds func_80062718 (target `move $a0,$v0` between the two calls); written as temp_s1 = func_80062718((void*) func_8005A820(temp_s0, (s32) func_800629E0(arg1,2))), which improved 1466 -> 1461. The condition `(temp_v1 == 0) || ((u32)(temp_v1-1) < 2U)` helped (1461 -> 1361). Remaining: ours has an extra `sw $ra,0x2c` and frame layout differs; the target has ra at 0x28, s1 at 0x24; our temp_v1 check emits andi/beqz where the target uses bnez v0 / bnez v1 (the two conditions may be nested differently, e.g. an else-if chain on temp_v1 or the 0 check done as a separate branch). Also the target reads field 0x12 with lbu on temp_s1 (ours reads from s2 due to register choice). Next step: try the nested form `if (temp_v1 == 0) goto body; if ((u32)(temp_v1-1) >= 2U) goto else` as two separate if/else arms, and check whether sp10 should be declared after the scalar locals.",
   "by": "claude-haiku-78",
   "created_at": 1797198919.353354,
