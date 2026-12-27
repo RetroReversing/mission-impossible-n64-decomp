@@ -61,7 +61,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x800306A4` | [func\_800306A4](../src/main/func_800306A4.c "[[func_800306A4]]") |  | Calls guLookAtF, guMtxCatF, guMtxIdentF | Matched C |
 | `0x80030978` | [func\_80030978](../src/main/func_80030978.c "[[func_80030978]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF | Matched C |
 | `0x80031B48` | [func\_80031B48](../src/main/func_80031B48.c "[[func_80031B48]]") |  | Calls guMtxF2L | Matched C |
-| `0x800360B8` | `func_800360B8` |  | Calls guNormalize | Not matched yet |
+| `0x800360B8` | [func\_800360B8](../progress/src/func_800360B8.c "[[func_800360B8]]") |  | Calls guNormalize | Not matched yet |
 | `0x800474A4` | [func\_800474A4](../src/main/func_800474A4.c "[[func_800474A4]]") |  | Calls guMtxF2L | Matched C |
 | `0x80048988` | [func\_80048988](../src/main/func_80048988.c "[[func_80048988]]") |  | Calls osViSetSpecialFeatures | Matched C |
 | `0x80048AB4` | [func\_80048AB4](../src/main/func_80048AB4.c "[[func_80048AB4]]") |  | Calls osViBlack | Matched C |
