@@ -316,6 +316,19 @@
    "timeout": 20,
    "function": "snapAimToActor",
    "vram": 2147632884
+  },
+  "514080:2147994656": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "alResamplePull",
+   "vram": 2147994656
   }
  },
  "instructions": "",
@@ -9178,8 +9191,7 @@
   "alResamplePull": {
    "vram": 2147994656,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alResamplePull.c"
+   "readable": true
   },
   "alResampleParam": {
    "vram": 2147995148,
