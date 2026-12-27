@@ -2267,7 +2267,7 @@
 <g><title>func_8005233C: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80052400: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawMenuDescription: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80052618: {&#x27;matched&#x27;: 1}</title>
@@ -2753,7 +2753,7 @@
 <g><title>func_80058C3C: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80058C5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSpawnShot: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80058E74: {&#x27;matched&#x27;: 1}</title>

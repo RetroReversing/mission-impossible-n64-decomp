@@ -40,42 +40,44 @@ extern u8 D_800A2300[];
 extern u8 D_800A2710[];
 extern ScMsg_ D_800A2728[];
 
-void submitGfxTask(Gfx_ *gfx) {
-    ScTask_ *t = &gfxState.tasks[gfxTaskIdx];
-    s32 n;
+/* Ends the display list with an end-DL and a sync command, records its size, fills the current
+ * task descriptor for the RSP ucode, queues it, then flips to the other task slot. */
+void submitGfxTask(Gfx_ *dl) {
+    ScTask_ *task = &gfxState.tasks[gfxTaskIdx];
+    s32 dlWords;
 
-    { Gfx_ *_g = gfx++; _g->w0 = 0xE9000000; _g->w1 = 0; }
-    { Gfx_ *_g = gfx++; _g->w0 = 0xB8000000; _g->w1 = 0; }
-    n = gfx - gfxState.gfx[gfxTaskIdx];
-    if (gfxMaxDlWords < n) {
-        gfxMaxDlWords = n;
+    { Gfx_ *_g = dl++; _g->w0 = 0xE9000000; _g->w1 = 0; }
+    { Gfx_ *_g = dl++; _g->w0 = 0xB8000000; _g->w1 = 0; }
+    dlWords = dl - gfxState.gfx[gfxTaskIdx];
+    if (gfxMaxDlWords < dlWords) {
+        gfxMaxDlWords = dlWords;
     }
-    t = &gfxState.tasks[gfxTaskIdx];
-    t->list.data_ptr = gfxState.gfx[gfxTaskIdx];
-    n *= 8;
-    t->list.data_size = n;
-    t->list.type = 1;
-    t->list.flags = 0;
-    t->list.ucode_boot = D_80083E60;
-    t->list.ucode_boot_size = (s32) D_80083F30 - (s32) D_80083E60;
-    t->list.ucode = D_800A1F30;
-    t->list.ucode_data = D_800A1F34;
-    t->list.ucode_data_size = 0x800;
-    t->list.dram_stack = D_800A2300;
-    t->list.dram_stack_size = 0x400;
-    t->list.output_buff = D_8008E6E8;
-    t->list.output_buff_size = D_8008E6E8 + 0x8000;
-    t->list.yield_data_ptr = D_8008E6F0;
-    t->list.yield_data_size = 0xC00;
-    t->next = NULL;
-    t->flags = 0x63;
-    t->msgQ = D_800A2710;
-    t->msg = &D_800A2728[gfxTaskIdx];
-    t->framebuffer = gfxState.fb[gfxTaskIdx];
-    osWritebackDCache(gfxState.gfx[gfxTaskIdx], n);
+    task = &gfxState.tasks[gfxTaskIdx];
+    task->list.data_ptr = gfxState.gfx[gfxTaskIdx];
+    dlWords *= 8;
+    task->list.data_size = dlWords;
+    task->list.type = 1;
+    task->list.flags = 0;
+    task->list.ucode_boot = D_80083E60;
+    task->list.ucode_boot_size = (s32) D_80083F30 - (s32) D_80083E60;
+    task->list.ucode = D_800A1F30;
+    task->list.ucode_data = D_800A1F34;
+    task->list.ucode_data_size = 0x800;
+    task->list.dram_stack = D_800A2300;
+    task->list.dram_stack_size = 0x400;
+    task->list.output_buff = D_8008E6E8;
+    task->list.output_buff_size = D_8008E6E8 + 0x8000;
+    task->list.yield_data_ptr = D_8008E6F0;
+    task->list.yield_data_size = 0xC00;
+    task->next = NULL;
+    task->flags = 0x63;
+    task->msgQ = D_800A2710;
+    task->msg = &D_800A2728[gfxTaskIdx];
+    task->framebuffer = gfxState.fb[gfxTaskIdx];
+    osWritebackDCache(gfxState.gfx[gfxTaskIdx], dlWords);
     if (D_800A1E44 == 0) {
         D_800A1F39[gfxTaskIdx] = 1;
-        osSendMesg(func_8006BE4C(), t, 1);
+        osSendMesg(func_8006BE4C(), task, 1);
     }
     gfxTaskIdx ^= 1;
 }

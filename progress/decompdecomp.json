@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798336876.5297751,
- "revision": 2061,
+ "saved_at": 1798336926.632458,
+ "revision": 2063,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -4585,10 +4585,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80052400": {
+  "drawMenuDescription": {
    "vram": 2147820544,
    "matched_by": "manual-29164158856a4626",
-   "readable": false
+   "readable": true
   },
   "func_80052618": {
    "vram": 2147821080,
@@ -5353,8 +5353,7 @@
   "func_80057140": {
    "vram": 2147840320,
    "matched_by": "manual-cbff6ade6a474d5f",
-   "readable": false,
-   "build": "src/main/func_80057140.c"
+   "readable": false
   },
   "func_80057878": {
    "vram": 2147842168,
@@ -5506,10 +5505,10 @@
    "readable": false,
    "build": "src/main/func_80058C3C.c"
   },
-  "func_80058C5C": {
+  "scriptSpawnShot": {
    "vram": 2147847260,
    "matched_by": "manual-ecdc40e91a4b4772",
-   "readable": false
+   "readable": true
   },
   "func_80058E74": {
    "vram": 2147847796,
@@ -7639,7 +7638,7 @@
   "submitGfxTask": {
    "vram": 2147926232,
    "matched_by": "manual-722ce992ef804250",
-   "readable": false
+   "readable": true
   },
   "func_8006C2F0": {
    "vram": 2147926768,
@@ -14212,7 +14211,7 @@
    "status": "open"
   },
   {
-   "name": "func_80052400",
+   "name": "drawMenuDescription",
    "vram": 2147820544,
    "size": 536,
    "status": "open"
@@ -15184,7 +15183,7 @@
    "status": "open"
   },
   {
-   "name": "func_80058C5C",
+   "name": "scriptSpawnShot",
    "vram": 2147847260,
    "size": 536,
    "status": "open"
@@ -20964,6 +20963,12 @@
    "kind": "func"
   },
   {
+   "name": "drawMenuDescription",
+   "address": 2147820544,
+   "size": 536,
+   "kind": "func"
+  },
+  {
    "name": "drawTitleText",
    "address": 2147821352,
    "size": 172,
@@ -25218,7 +25223,7 @@
   },
   {
    "address": 2148051872,
-   "type": "s32",
+   "type": "Title[]",
    "source": "match"
   },
   {
@@ -29252,6 +29257,7 @@
   "drawEntryBoxes": "gfx",
   "drawEntryMenu": "menu",
   "drawHudMeter": "hud",
+  "drawMenuDescription": "menu",
   "drawMenuFrame": "menu",
   "drawMenuItems": "menu",
   "drawMenuScreen": "menu",
@@ -29327,6 +29333,7 @@
   "saveMenuCursor": "menu",
   "screenToRay": "camera",
   "scriptSpawnEffect": "gfx",
+  "scriptSpawnShot": "ai",
   "selectMenuSubItem": "menu",
   "setCameraRail": "camera",
   "setCameraTrack": "camera",

@@ -4160,7 +4160,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3b6ae414693691178267c0330843af492873a520c7154b33afa041c7ce909a80"
  },
  {
-  "function": "func_80052400",
+  "function": "drawMenuDescription",
   "text": "Best candidate 3187 (saved best 3149 from another agent). Why it can't get closer with local edits: the frame is 0x38 in every variant against the target 0x30, and changing the local types (s32/s8/u8[2]) does not change it (scores identical). The call order, arguments and branch structure now match by reading. Next step: check whether the target's frame size comes from a different outgoing-argument layout, e.g. func_8006E5CC taking a struct pointer for both out-params, or the locals being declared in an inner block so the compiler drops a slot; try a single struct local { s8 a; s8 b; } for the two out-params. Next step untested.",
   "by": "claude-haiku-78",
   "created_at": 1797210077.2317922,
@@ -4187,7 +4187,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b3f80adb7ebf9e403220a59767b3bcb91621aacd83bc3e30c44f041086f595d4"
  },
  {
-  "function": "func_80058C5C",
+  "function": "scriptSpawnShot",
   "text": "Stopping here: best 3715 (72%). Why it can't get closer with the current edits: the shift temp still lands in $s0 (the sh-expression change and the case-table rewrites all compile to the same instructions), and the switch compiles to xori/sltu chains where the target uses beq chains with shared `j` tails. Both are codegen-shape issues, not missing semantics. Next step: test the switch with the default case written first (if (t != 0x4E) { ...nested... } else var=0x39) and recheck the shift by moving the func_8005A820 call after the func_80062718 call, which the asm does not order that way, so only if the diff confirms it.",
   "by": "claude-haiku-78",
   "created_at": 1797210410.0594828,
