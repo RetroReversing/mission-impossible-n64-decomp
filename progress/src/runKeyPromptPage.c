@@ -6,7 +6,7 @@ extern u8 menuButtonLatch;
 void func_8000E100(void);
 u16 getButtonsPressed(void);
 char *getString(s32);
-void func_80027870(char *);
+void encodeFontText(char *);
 s32 scrollTextBox(s32 *, char *, s16 *, u16, u16, u16, s16);
 void showMenuBlips(Icon *);
 void hideMenuBlips(Icon *);
@@ -58,7 +58,7 @@ void runKeyPromptPage(s16 page) {
     }
     func_80083560(titleLine, getString(cheatCodes[page].title));
     func_80083560(titleLine, getString(0x941));
-    func_80027870(titleLine);
+    encodeFontText(titleLine);
     while (1) {
         func_8000E100();
         if (buttonReleased() && (getButtonsPressed() & 0x9000)) {

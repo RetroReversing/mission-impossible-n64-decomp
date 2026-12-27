@@ -548,7 +548,7 @@
 <g><title>func_8000E74C: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E818: {&#x27;matched&#x27;: 1}</title>
+<g><title>cacheTableFree: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000E8F4: {&#x27;matched&#x27;: 1}</title>
@@ -1100,7 +1100,7 @@
 <g><title>timerExpired: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027870: {&#x27;matched&#x27;: 1}</title>
+<g><title>encodeFontText: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002794C: {&#x27;matched&#x27;: 1}</title>
@@ -1850,7 +1850,7 @@
 <g><title>func_800432E4: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043374: {&#x27;matched&#x27;: 1}</title>
+<g><title>hasActiveSpecialSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>showActiveSlotSubtitle: {&#x27;matched&#x27;: 1}</title>
@@ -1973,7 +1973,7 @@
 <g><title>pointInRect: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046830: {&#x27;matched&#x27;: 1}</title>
+<g><title>pointInBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046910: {&#x27;matched&#x27;: 1}</title>
@@ -2054,7 +2054,7 @@
 <g><title>func_80046F38: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046FC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>getFacingSector: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800470A4: {&#x27;matched&#x27;: 1}</title>
@@ -2210,7 +2210,7 @@
 <g><title>refreshMenuUnlocks: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004FF68: {&#x27;matched&#x27;: 1}</title>
+<g><title>cameraSetOffset: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80050044: {&#x27;matched&#x27;: 1}</title>
@@ -2534,7 +2534,7 @@
 <g><title>drawOptionMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055904: {&#x27;matched&#x27;: 1}</title>
+<g><title>countMenuEntriesForMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>shellSort: {&#x27;matched&#x27;: 1}</title>
@@ -2612,7 +2612,7 @@
 <g><title>func_80056A68: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056AE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getActorRectFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80056BC0: {&#x27;matched&#x27;: 1}</title>
@@ -3104,7 +3104,7 @@
 <g><title>func_8005DBC8: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005DC64: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptCameraSetFollowGoal: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005DD40: {&#x27;matched&#x27;: 1}</title>
@@ -3152,7 +3152,7 @@
 <g><title>func_8005E690: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E6FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetActorWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005E7DC: {&#x27;matched&#x27;: 1}</title>
@@ -3980,7 +3980,7 @@
 <g><title>func_8006EC2C: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006EC70: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRumblePak: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initControllerPaks: {&#x27;matched&#x27;: 1}</title>
@@ -5051,7 +5051,7 @@
 <g><title>cordicSinCos: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800830F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>mathSin: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800831D0: {&#x27;matched&#x27;: 1}</title>

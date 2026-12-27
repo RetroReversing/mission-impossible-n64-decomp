@@ -1,0 +1,26 @@
+extern u16 slotCount;
+extern s16 slotState[];
+extern u16 slotItem[];
+
+/* Returns 1 if any active slot holds one of the special item ids in the list, otherwise 0. */ s32 hasActiveSpecialSlot(void) {
+    u16 i;
+    u16 itemId;
+    s32 isSpecial;
+    u8 special;
+
+    u16 total;
+    i = 0;
+    if (slotCount != 0) {
+        total = slotCount;
+        loop_1: {
+            itemId = slotItem[i * 8];
+            isSpecial = (itemId == 0x29) || (itemId == 0x69) || (itemId == 0x79) || (itemId == 0x8D) || (itemId == 0xA3) || (itemId == 0xF) || (itemId == 0xB3) || (itemId == 0xA4);
+            special = isSpecial;
+            if (special && slotState[i * 8] != 0) {
+                return 1;
+            }
+            i++;
+        } if (i < total) goto loop_1;
+    }
+    return 0;
+}

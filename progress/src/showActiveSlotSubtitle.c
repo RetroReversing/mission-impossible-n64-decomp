@@ -1,6 +1,6 @@
 s32 getString(s32);
 void showSubtitle(s32);
-u8 func_80043374(void);
+u8 hasActiveSpecialSlot(void);
 extern u16 activeSlot;
 typedef struct { u16 f0; u16 pad[7]; } Row16;
 extern Row16 slotState[];
@@ -14,14 +14,14 @@ static inline u8 isSubtitleItem(u16 c) {
 }
 
 /* Shows a subtitle for the active slot when its item is one of the subtitle items. The
- * text depends on the slot state (and, for state 0, on func_80043374). */
+ * text depends on the slot state (and, for state 0, on hasActiveSpecialSlot). */
 void showActiveSlotSubtitle(void) {
     u16 t;
 
     if (isSubtitleItem(slotItem[activeSlot].f0)) {
         t = slotState[activeSlot].f0;
         if (t == 0) {
-            if (func_80043374()) {
+            if (hasActiveSpecialSlot()) {
                 showSubtitle(getString(0x5AF));
             } else {
                 showSubtitle(getString(0x5CB));

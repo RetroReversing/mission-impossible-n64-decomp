@@ -21,28 +21,28 @@ s32 osMotorInit(M2C_UNK *, void *, u32);            /* extern */
 M2C_UNK osMotorStop(void *);                        /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern u8 numControllers;
-extern u8 D_8008E722;
+extern u8 padSyncEnabled;
 extern M2C_UNK padMsgQueue;
-extern M2C_UNK D_800A2B80;
+extern M2C_UNK padSyncQueue;
 extern M2C_UNK D_800A2F58;
 extern u8 rumblePakMask;
-extern M2C_UNK D_800A3100;
+extern M2C_UNK rumbleInitResult;
 
-void func_8006EC70(s32 arg0) {
-    M2C_UNK sp10;
-    u32 temp_s1;
-    void *temp_s0;
+/* Initialises the rumble pak on a controller channel if the rumble mask has it and it exists, syncing with the pad thread around the setup. */ void initRumblePak(s32 channel) {
+    M2C_UNK msg;
+    u32 idx;
+    void *motor;
 
-    temp_s1 = arg0 & 0xFF;
-    if ((((s32) rumblePakMask >> temp_s1) & 1) && (temp_s1 < (u8) numControllers)) {
-        if (D_8008E722 != 0) {
-            osRecvMesg(&D_800A2B80, &sp10, 1);
+    idx = channel & 0xFF;
+    if ((((s32) rumblePakMask >> idx) & 1) && (idx < (u8) numControllers)) {
+        if (padSyncEnabled != 0) {
+            osRecvMesg(&padSyncQueue, &msg, 1);
         }
-        temp_s0 = (void *)((temp_s1 * 0x68)); temp_s0 = (void *)((char *)temp_s0 + (s32)(&D_800A2F58));
-        *(&D_800A3100 + temp_s1) = osMotorInit(&padMsgQueue, temp_s0, temp_s1);
-        osMotorStop(temp_s0);
-        if (D_8008E722 != 0) {
-            osSendMesg(&D_800A2B80, 0, 0);
+        motor = (void *)((idx * 0x68)); motor = (void *)((char *)motor + (s32)(&D_800A2F58));
+        *(&rumbleInitResult + idx) = osMotorInit(&padMsgQueue, motor, idx);
+        osMotorStop(motor);
+        if (padSyncEnabled != 0) {
+            osSendMesg(&padSyncQueue, 0, 0);
         }
     }
 }

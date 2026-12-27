@@ -18,7 +18,7 @@ extern s16 D_8008AC36;
 extern s16 D_8008AC38;
 char *getString(s32);
 u16 playSoundAt(u16, void *, u16);
-void func_80027870(char *);
+void encodeFontText(char *);
 void drawMenuItems(Cmd **, Msg *, u8, s16);
 s16 func_8004F17C(Msg *);
 void func_8005227C(Cmd **, s16, s16, s16, s16, char *);
@@ -119,7 +119,7 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
         char denied[32];
 
         strcpy(denied, "~ACCESS DENIED");
-        func_80027870(denied);
+        encodeFontText(denied);
         func_800527D4(&g, denied);
     } else {
         func_800527D4(&g, getString(list[n].key));

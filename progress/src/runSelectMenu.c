@@ -31,7 +31,7 @@ void drawSlotPips(Cmd **, s16, s16, s16, s16);
 void buildModelDl(Cmd **, Disp *);
 void drawMenuBox(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 s32 func_80028820(s32, u16);
-void func_80027870(s32);
+void encodeFontText(s32);
 void drawTitleText(Cmd **, s32);
 u16 textWidth(s32);
 void drawText(Cmd **, s16, s16, s32, s32);
@@ -121,7 +121,7 @@ s32 runSelectMenu(s16 arg0) {
                 fade -= 0xA;
                 drawMenuBox(&dl, 0x2A, 0x59, 0x70, 0xBA, 0x1E, 0x1E, 0xFF, fade / 2);
             }
-            func_80027870(func_80028820(textHandle, item->m10));
+            encodeFontText(func_80028820(textHandle, item->m10));
             PKT(dl, 0xED000000, 0x5003C0);
             if (iconMode) {
                 drawTitleText(&dl, 0x819);

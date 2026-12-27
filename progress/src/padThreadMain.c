@@ -5,30 +5,32 @@ void osCreateMesgQueue(void *, s32, s32);
 s32 osRecvMesg(void *, void *, s32);
 void osScAddClient(void *, void *, s32);
 s32 osSendMesg(void *, s32, s32);
-extern u8 D_8008E722;
+extern u8 padSyncEnabled;
 extern s32 padMsgQueue;
-extern s32 D_800A2B50;
+extern s32 padSchedClient;
 extern s32 padData;
-extern s32 D_800A2B80;
+extern s32 padSyncQueue;
 
+/* Pad thread: registers with the scheduler, then loops reading controller data. When padSyncEnabled is
+ * set, it waits on padSyncQueue before each read and signals it afterwards. */
 void padThreadMain(void) {
-    u8 sp10[0x18];
-    s32 sp28[2];
-    u8 sp30[0x8];
+    u8 frameQueue[0x18];
+    s32 frameMsgs[2];
+    u8 syncMsg[0x8];
 
-    sp28[1] = 0;
-    osCreateMesgQueue(sp10, (s32) &sp28[0], 1);
-    osScAddClient(gfxSchedulerClient(), &D_800A2B50, (s32) sp10);
+    frameMsgs[1] = 0;
+    osCreateMesgQueue(frameQueue, (s32) &frameMsgs[0], 1);
+    osScAddClient(gfxSchedulerClient(), &padSchedClient, (s32) frameQueue);
     for (;;) {
-        osRecvMesg(sp10, &sp28[1], 1);
-        if (D_8008E722 != 0) {
-            osRecvMesg(&D_800A2B80, sp30, 1);
+        osRecvMesg(frameQueue, &frameMsgs[1], 1);
+        if (padSyncEnabled != 0) {
+            osRecvMesg(&padSyncQueue, syncMsg, 1);
         }
         osContStartReadData((s32) &padMsgQueue);
-        osRecvMesg(&padMsgQueue, &sp28[1], 1);
+        osRecvMesg(&padMsgQueue, &frameMsgs[1], 1);
         osContGetReadData(&padData);
-        if (D_8008E722 != 0) {
-            osSendMesg(&D_800A2B80, 0, 0);
+        if (padSyncEnabled != 0) {
+            osSendMesg(&padSyncQueue, 0, 0);
         }
     }
 }

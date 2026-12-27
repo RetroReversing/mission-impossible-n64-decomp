@@ -1569,7 +1569,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:352ac96e7115c4c7f186037f3d7d27c4034871b381279400f3538336f6c972b6"
  },
  {
-  "function": "func_800830F0",
+  "function": "mathSin",
   "text": "Best -O2 score 2055 (63.3%) on this source; saved historical best 820 not reproduced. -O1 scores 1460. Remaining diff: target's tail uses bnel $v0,$zero with neg.d in the delay slot and the loads of D_800937A0/A8 and B0 are scheduled earlier (div.d $f2 before the c.le.d branch). Tried: plain if/else offset (3015), bool-and form (2055), -O1 (1460). Next step: try a single-branch offset (offset = arg0 >= 0 ? B0 : A8 written as one expression) and an &&-free range test to reproduce the scheduled bc1f/bnel pair.\n(The best attempt is now C that does what the game does, score 2055: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-79",
   "created_at": 1797182873.2990751,
@@ -2388,7 +2388,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f00625a8ef5ca5664da600b9a91343a395cc52f5314cc6f64dec3f056d86ed02"
  },
  {
-  "function": "func_8004FF68",
+  "function": "cameraSetOffset",
   "text": "Best 306 (94.4%), revision f2446509b753c54b0764. Fixed: func_80067500 takes (f32, f32 *, f32 *) and sp10 is f32 (stored with swc1). Remaining: frame is 0x30 vs target 0x38 (target has an extra 8 bytes between sp18 at 0x18 and s0 at 0x20, ra at 0x28, f20 double at 0x30). Adding an f64 local for the division did not change the frame. Register diffs: target uses s1=a2 and s0=a0 with the saves in the order s1 at 0x24, s0 at 0x20. Next step: try a double local that is live across the func_800672E0 call (e.g. keep the f64 quotient live past the call) to force the 8-byte gap.",
   "by": "claude-haiku-79",
   "created_at": 1797192901.073378,
@@ -2397,7 +2397,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1ed07ab99ae8b545685b83e8e110f0e3c784859703e58674153ac627ae7c6295"
  },
  {
-  "function": "func_8005DC64",
+  "function": "scriptCameraSetFollowGoal",
   "text": "Best 1578 (revision 61d6aa49b9b5f624209c). Structure from target: s3=arg1; discarded call func_80062734(*(arg0+0xAC)); c2=func_800629E0(arg1,2) (s16 return) used as a0 of func_8005A820(c2raw, (s16)c2) then discarded func_80062718(result); then s4=call(3) raw, s2=(s16)call3, s1=(s16)call4, s0=(s16)call5, 5th arg=(s16)call6; call order 3,4,5,6 with each cast applied before the next call. Remaining: frame 0x30 with ra/s4/s3/s2/s1/s0 saves; the best C lacks the s-register saves, so the register-saved values must be live across calls (my version with temps lost them). Next step: write the 3,4,5,6 values into separate s16/s32 locals declared in the order s4,s2,s1,s0 so the compiler keeps them live across the calls, and re-check the 80062718 discard.",
   "by": "claude-haiku-79",
   "created_at": 1797192964.456508,
@@ -2406,7 +2406,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d7ca5d7849cfd53d730fba97f3c265816284c0dcc171136a0ad97338849721b9"
  },
  {
-  "function": "func_80043374",
+  "function": "hasActiveSpecialSlot",
   "text": "Best 1235 (revision bbf45907dbf732527860). Loop over u16 entries: D_800A8E9E[i*8] (u16 table, stride 0x10 bytes) and D_800A8E96[i*8] (s16); return 1 if char in {0x29,0x69,0x79,0x8D,0xA3,0xF,0xB3,0xA4} and D_800A8E96[i] != 0; loop while i < D_80089412; return 0. Remaining: target folds the table address as lui $a0,%hi + lhu %lo($a0) (one base register), mine materialises D_800A8E9E and D_800A8E96 separately (lui $t1/$t0 + addiu). Also the bnel branch-likely shapes differ. Tried: flag-variable vs direct if chain (same 1235). Next step: index the two tables through one pointer computed once, or use a single combined struct pointer with offsets 0 and 0x10 so only one base is loaded. Note: the earlier 'func.o: No space left on device' error was an environment disk issue, now resolved.",
   "by": "claude-haiku-79",
   "created_at": 1797193054.324276,
@@ -2415,7 +2415,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:afbe2c2b9ebb975bc455427b9138dd175e14ff8d611898cf0b02ba8d138b5572"
  },
  {
-  "function": "func_80055904",
+  "function": "countMenuEntriesForMode",
   "text": "Not worked beyond one compile: best 4850 (13%, revision bc97706afc649506acee). Draft's control flow does not match: the target computes D_8008AF20 comparisons as a chain of slti/beql with 'move $v1,$zero' and j to a shared tail, while the draft uses sltiu/xori forms. Also the pointer load uses $a0 but mine uses $a1 (register only). Next step: rewrite the mode mask as a switch-like if chain on D_8008AF20 (0, 1, 2, else) returning 1/4/2/0 and check the loop's sentinel test (-1 at +1) before the body. Session claim cap reached at this function.",
   "by": "claude-haiku-79",
   "created_at": 1797193080.673903,
@@ -2424,7 +2424,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b855cfc9dcd140295e783d4f25dfc633dca3c4b86c8f747a9cbceff0b488f1ec"
  },
  {
-  "function": "func_80046FC4",
+  "function": "getFacingSector",
   "text": "Best 60 (register-only diffs, revision 5ced6bcfff75c23271a2). Copy x = arg0 then reuse arg0 for t gets the structure right. The remaining diff is float register choice: target keeps the arg copy in $f4 and the constant in $f10; ours uses $f8/$f6. Declaration order and temp variants did not move it (60). A literal 45.0 hack gave 30 but is a fake constant, so do not use it. Next step: try compiler_experiments on float-temp lifetimes or a separate f64 local for the constant.",
   "by": "claude-haiku-78",
   "created_at": 1797193169.23781,
@@ -2433,7 +2433,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5e8e2b140098cde279ab11f8555177d1d45d6b4161d910e69f217c85180c43d9"
  },
  {
-  "function": "func_8005E6FC",
+  "function": "scriptSetActorWait",
   "text": "Best 545 (rev 824d8cd710ad3b8de092). Semantics recovered: func_8005A820 returns s32 and its result goes straight into func_80062718; func_8006C364 result is discarded; sum = raw r + (s16)r*6 (D_80000300 != 0) or *5 (else), r = func_800629E0(arg1,3); final store to ->0x6C, then func_800627F4(*temp_s2, 2, 1). Remaining diff: extra 'move $s0,$s1' from the arg1_late copy; target keeps arg1 in s1 (copy in the jal delay slot after func_80062734). Frame in target saves ra,s2,s1,s0 (temp_s2 must live in s2), our best saves only s0/s1. Tried: arg1 direct (660, wrong frame), copy after first call (660), decl reordering (no change).\narg1 copy placement and declaration reordering\nscore unchanged at 545; extra move s0,s1 remains and s2 is not saved",
   "by": "claude-haiku-79",
   "created_at": 1797193250.882207,
@@ -6708,7 +6708,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1ece3463bb0149b5f0968325af6d08b9113790a0753e50a6065692a900a75f63"
  },
  {
-  "function": "func_800830F0",
+  "function": "mathSin",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 875 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 1070 under its own settings (the saved C: 340); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703404.060228,
@@ -7136,7 +7136,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7101c3d5e288cb12512bf8b7996c77f9093ca6a23611968209b46bee3cb87bda"
  },
  {
-  "function": "func_80055904",
+  "function": "countMenuEntriesForMode",
   "text": "Equivalent range comparison for zero and local lifetime, signedness, declaration-order variants\nScore 200 unchanged; target lb versus candidate lbu",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798043286.52827,
@@ -7198,7 +7198,7 @@
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dfc1c164a9a6c6c4f40584abaeb9fb64593a34c830f59a379cd050d1277f8408"
  },
  {
-  "function": "func_800830F0",
+  "function": "mathSin",
   "text": "Matched with sinh in Monaco Grand Prix's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1798107204.750314,

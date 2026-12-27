@@ -1,7 +1,7 @@
 s32 func_80055524(void);
-extern u8 D_8008AF20;
+extern u8 menuMode;
 extern s8 *menuEntries;
-static inline s32 sel(void) { s32 mask; switch (D_8008AF20) {
+static inline s32 sel(void) { s32 mask; switch (menuMode) {
         case 0: mask = 1; break;
         case 1: mask = 2; break;
         case 2: mask = 4; break;

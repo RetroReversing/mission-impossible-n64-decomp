@@ -8,10 +8,10 @@ s32 osMotorInit(void *, void *, s32);
 s32 osPfsInitPak(void *, void *, s32);
 s32 osSendMesg(void *, void *, s32);
 extern u8 numControllers;
-extern u8 D_8008E722;
+extern u8 padSyncEnabled;
 extern u8 padMsgQueue[];
 extern PadRec padData[];
-extern u8 D_800A2B80[];
+extern u8 padSyncQueue[];
 extern u8 D_800A2B98[];
 extern u8 D_800A2BA0[];
 extern u8 motorThreadStarted;
@@ -19,7 +19,7 @@ extern PfsRec D_800A2F58[];
 extern u8 rumblePakMask;
 extern u8 badPakMask;
 extern u8 pakInitDone;
-extern s32 D_800A3100[];
+extern s32 rumbleInitResult[];
 extern u8 D_800A3110[];
 extern u8 D_800A3128[];
 extern void pakStatusThread(void *);
@@ -32,33 +32,33 @@ extern void pakStatusThread(void *);
     s32 result;
 
     if (pakInitDone == 0) {
-        osCreateMesgQueue(D_800A2B80, D_800A2B98, 1);
-        osSendMesg(D_800A2B80, 0, 0);
+        osCreateMesgQueue(padSyncQueue, D_800A2B98, 1);
+        osSendMesg(padSyncQueue, 0, 0);
     }
-    D_8008E722 = 1;
-    osRecvMesg(D_800A2B80, &queueMsg, 1);
+    padSyncEnabled = 1;
+    osRecvMesg(padSyncQueue, &queueMsg, 1);
     rumblePakMask = 0;
     badPakMask = 0;
     for (i = 0, padBit = 1; i < numControllers; i++, padBit <<= 1) {
         if (padData[i].errno == 0) {
             result = osPfsInitPak(padMsgQueue, &D_800A2F58[i], i);
-            D_800A3100[i] = result;
+            rumbleInitResult[i] = result;
             if (result == 0 || (result != 1 && result != 0xA && result != 0xB)) {
                 badPakMask = padBit | badPakMask;
             } else {
-                prevErr = D_800A3100[i];
-                D_800A3100[i] = osMotorInit(padMsgQueue, &D_800A2F58[i], i);
-                if (D_800A3100[i] == 0) {
+                prevErr = rumbleInitResult[i];
+                rumbleInitResult[i] = osMotorInit(padMsgQueue, &D_800A2F58[i], i);
+                if (rumbleInitResult[i] == 0) {
                     rumblePakMask = padBit | rumblePakMask;
                 } else if (prevErr == 0xA) {
-                    D_800A3100[i] = prevErr;
+                    rumbleInitResult[i] = prevErr;
                     badPakMask = padBit | badPakMask;
                 }
             }
         }
     }
-    if (D_8008E722 != 0) {
-        osSendMesg(D_800A2B80, 0, 0);
+    if (padSyncEnabled != 0) {
+        osSendMesg(padSyncQueue, 0, 0);
     }
     if ((rumblePakMask != 0) && (motorThreadStarted == 0)) {
         osCreateMesgQueue(D_800A3110, D_800A3128, 1);

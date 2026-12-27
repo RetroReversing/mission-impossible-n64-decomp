@@ -11,7 +11,7 @@ void timerStart(s16, s16);
 s32 showMenuBlips(s16 *);
 s32 hideMenuBlips(s16 *);
 s32 drawOptionMenu(s32 *, s8, s8);
-s8 func_80055904(void);
+s8 countMenuEntriesForMode(void);
 s32 drawBlip(s32 *, s16, s32);
 s32 beginFrameDl(void);
 s32 submitGfxTask(s32);
@@ -37,7 +37,7 @@ s32 runOptionMenu(s16 timed) {
     showMenuBlips(optionBlips);
     setCurFont(getDefaultFont());
     setTextAlpha(0xDC);
-    optionCount = func_80055904();
+    optionCount = countMenuEntriesForMode();
     current = (timed != 0) ? 0 : -1;
     timerStart(0, timed);
     while (1) {

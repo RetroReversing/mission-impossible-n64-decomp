@@ -122,7 +122,7 @@ void drawText(Cmd **, s16, s16, char *, s32);
 void setCurFont(s32);
 void startRumble(s8);
 void func_8006EBC8(s8);
-void func_8006EC70(s32);
+void initRumblePak(s32);
 s32 func_80082BDC(char *);
 s32 func_800768C0(char *, char *, ...);
 extern u8 D_800898F0;
@@ -358,7 +358,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         if (D_800A98C8 != 0) {
             func_8006C2F0();
             func_8006C370();
-            func_8006EC70(0);
+            initRumblePak(0);
             showImageScreen(D_800BB064, D_800A7A52, 1, D_800BADC8, D_800B9948);
             D_800A98C8 = 0;
             func_8000E13C();
@@ -369,7 +369,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         }
         if ((D_800898F2 != 0 ? arg2 == 0 : 1) && (getButtonsPressed() & 0x1000)
             && ((func_8000EB20() & 0x4000) == 0 | arg2 == 0)) {
-            func_8006EC70(0);
+            initRumblePak(0);
             func_8006C2F0();
             func_800633E4();
             if (func_8006BD28() < 0x55730) {
@@ -403,7 +403,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             func_8006C384();
         }
         if (D_80089928 != 0) {
-            func_8006EC70(0);
+            initRumblePak(0);
             func_8006BF10(1);
             break;
         }

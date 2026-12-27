@@ -5,12 +5,12 @@ void func_8006C9C8(u8, u8, u8, u8);
 void drawTitleText(s32, s32);
 void drawBlip(s32, s16, u8);
 void drawText(s32, s16, s16, s8 *, s32);
-extern u8 D_8008AF20;
+extern u8 menuMode;
 extern s8 *menuEntries;
 
 /* Draws a menu of items, centred vertically on the screen. Each entry is a flag byte followed by its
  * text; the list ends at a -1 byte. Flag 0x10 draws the item greyed out, 0x20 draws it in blue, and
- * an item is shown only if its bit (chosen by D_8008AF20) is set. The item at index selected is
+ * an item is shown only if its bit (chosen by menuMode) is set. The item at index selected is
  * highlighted white, the others are drawn blue-violet. */
 void drawOptionMenu(s32 ctx, s8 itemCount, s8 selected) {
     s8 *entry = menuEntries;
@@ -28,7 +28,7 @@ void drawOptionMenu(s32 ctx, s8 itemCount, s8 selected) {
     drawTitleText(ctx, 0x157);
     setTextAlpha(0xFF);
     baseY = (-itemCount / 2) * 10 + 0x7C;
-    switch (D_8008AF20) {
+    switch (menuMode) {
     case 0: visibleMask = 1; break;
     case 1: visibleMask = 2; break;
     case 2: visibleMask = 4; break;
@@ -60,7 +60,7 @@ void drawOptionMenu(s32 ctx, s8 itemCount, s8 selected) {
             return;
         }
         if (*entry++ == 0) {
-            switch (D_8008AF20) {
+            switch (menuMode) {
             case 0: visibleMask = 1; break;
             case 1: visibleMask = 2; break;
             case 2: visibleMask = 4; break;

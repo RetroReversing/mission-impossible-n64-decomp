@@ -29,7 +29,7 @@ void appendObjDisplayList(Cmd **, Obj *);
 void drawMenuBox(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 s32 func_80028820(s32, u16);
 s32 getString(u16);
-void func_80027870(s32);
+void encodeFontText(s32);
 void drawTitleText(Cmd **, s32);
 u16 textWidth(s32);
 void drawText(Cmd **, s16, s16, s32, s32);
@@ -112,7 +112,7 @@ s32 runMenuInfoScreen(s16 index) {
                 drawMenuBox(&g, 0x2A, 0x59, 0x70, 0xBA, 0x1E, 0x1E, 0xFF, alpha / 2);
             }
             PKT(0xED000000, 0x5003C0);
-            func_80027870(func_80028820(textTable, entry->m10));
+            encodeFontText(func_80028820(textTable, entry->m10));
             PKT(0xED000000, 0x5003C0);
             drawTitleText(&g, 0x170);
             drawText(&g, (0xA7 - textWidth(getString(entry->mE))) / 2 + 0x29, 0x52, getString(entry->mE), 0);

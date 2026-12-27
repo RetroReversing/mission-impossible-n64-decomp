@@ -50,7 +50,7 @@ M2C_UNK scriptCameraFollowInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DAA4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DB14(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DBC8(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005DC64(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptCameraSetFollowGoal(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DD40(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DDB8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DE08(s32, s32, M2C_UNK);           /* extern */
@@ -66,7 +66,7 @@ M2C_UNK scriptStartActorPairCam(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E50C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAddCamAngleLimit(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E690(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005E6FC(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetActorWait(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E7DC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E848(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E91C(s32, s32, M2C_UNK);           /* extern */
@@ -278,7 +278,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005D28C(arg0, arg1, arg2);
         return;
     case 0x86:
-        func_8005E6FC(arg0, arg1, arg2);
+        scriptSetActorWait(arg0, arg1, arg2);
         return;
     case 0x87:
         func_8005E7DC(arg0, arg1, arg2);
@@ -605,7 +605,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_800609D4(arg0, arg1, arg2);
         return;
     case 0xF4:
-        func_8005DC64(arg0, arg1, arg2);
+        scriptCameraSetFollowGoal(arg0, arg1, arg2);
         return;
     case 0xF5:
         func_80061110(arg0, arg1, arg2);
