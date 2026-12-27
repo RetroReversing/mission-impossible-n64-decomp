@@ -13,13 +13,13 @@ extern Tab *D_8009C750;
 extern void *D_800BA8E4;
 
 typedef struct { s32 f0; s32 f4; void *ptr; } Slot;
-extern Slot *D_800BA97C;
+extern Slot *animInfos;
 
 static inline void *load(u32 id) {
     void *p;
 
     p = loadBank(D_800BA8E4, id);
-    D_800BA97C[id].ptr = p;
+    animInfos[id].ptr = p;
     return p;
 }
 

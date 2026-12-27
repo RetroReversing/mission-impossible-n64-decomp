@@ -224,7 +224,7 @@
 <g><title>setObjRotation: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80005B7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getAnimRootMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80005E94: {&#x27;matched&#x27;: 1}</title>
@@ -293,7 +293,7 @@
 <g><title>func_80008270: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80008278: {&#x27;matched&#x27;: 1}</title>
+<g><title>isCellBlockedAtAngle: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80008598: {&#x27;matched&#x27;: 1}</title>
@@ -1484,7 +1484,7 @@
 <g><title>func_800392EC: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80039374: {&#x27;matched&#x27;: 1}</title>
+<g><title>addWallPair: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>addCollisionSlots: {&#x27;matched&#x27;: 1}</title>
@@ -1865,7 +1865,7 @@
 <g><title>func_80043914: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800449A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawBoxQuad: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80044CC4: {&#x27;matched&#x27;: 1}</title>
@@ -1901,7 +1901,7 @@
 <g><title>func_80045958: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80045C2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadSaveSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80045F34: {&#x27;matched&#x27;: 1}</title>
@@ -2288,7 +2288,7 @@
 <g><title>func_800529C8: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80052A14: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkCheatInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runMenuTitleScreen: {&#x27;matched&#x27;: 1}</title>

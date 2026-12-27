@@ -12,13 +12,13 @@ typedef struct Slot {
 } Slot;
 
 extern Slot *slotPool;
-extern u8 D_800BA974;
+extern u8 wallSlotCount;
 
 void func_8003A358(s16 arg0) {
 
     if (arg0 != -1) {
         if (((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->state == 1) {
-            D_800BA974 -= 1;
+            wallSlotCount -= 1;
             slotPool[((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->idx].f29 = 0;
         }
         if (((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->state == 5 || ((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->state == 6) {

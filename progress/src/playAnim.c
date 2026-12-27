@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x60]; s16 f60; u16 f62; u16 f64; s16 pad66; Trk t[3]; 
 typedef struct { u16 f0; u16 f2; s32 f4; s32 f8; } Slot;
 s32 func_800025F0(void *, s32);
 extern u8 D_800899C8;
-extern Slot *D_800BA97C;
+extern Slot *animInfos;
 
 static inline void init(Trk *t, u16 id, u8 flags) {
     t->f8 = D_800899C8 + 1.0f;
@@ -34,7 +34,7 @@ void playAnim(Obj *o, s32 id, u8 flags, u16 n) {
                 o->f60 = 0;
                 o->f62 = n;
                 if (flags & o->t[0].f7 & 2) {
-                    o->t[1].f14 = o->t[0].fC / D_800BA97C[o->t[0].id].f2 * D_800BA97C[o->t[1].id].f2;
+                    o->t[1].f14 = o->t[0].fC / animInfos[o->t[0].id].f2 * animInfos[o->t[1].id].f2;
                     o->t[1].fC = o->t[1].f14;
                     o->t[1].f16 = o->t[1].f14;
                 }

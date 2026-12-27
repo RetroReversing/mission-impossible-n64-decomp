@@ -1,7 +1,7 @@
 typedef struct { u8 b[4]; } Str4;
 typedef struct { u8 pad[0x12]; Str4 id; u8 ver; u8 p2[5]; u32 crc; } Save;
 typedef struct { s16 id; s16 y; } Item;
-extern Str4 D_80092000;
+extern Str4 saveGameId;
 extern Item D_800A9870[];
 extern u64 osClockRate;
 extern u64 osGetTime(void);

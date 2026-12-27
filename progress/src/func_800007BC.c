@@ -48,7 +48,7 @@ void rotateVec2Deg(f32, f32 *, f32 *);
 extern s32 osTvType;
 extern u32 objFrameTime;
 extern Grid pathCellFlagGrid;
-extern Slot *D_800BA97C;
+extern Slot *animInfos;
 
 void func_800007BC(Actor *a) {
     V3 v;
@@ -159,8 +159,8 @@ void func_800007BC(Actor *a) {
                 }
             }
             if (func_8003C348(0x10000)) {
-                if (h > ground && v.y + ground < D_800BA97C->f4->y + h) {
-                    v.y = D_800BA97C->f4->y;
+                if (h > ground && v.y + ground < animInfos->f4->y + h) {
+                    v.y = animInfos->f4->y;
                 } else {
                     h = ground;
                 }
@@ -215,8 +215,8 @@ void func_800007BC(Actor *a) {
 
             h = floorHeightAt(v.x, v.z, a->pos.y);
             y = a->pos.y + v.y;
-            if (y < D_800BA97C->f4->y + h) {
-                v.y = D_800BA97C->f4->y + h;
+            if (y < animInfos->f4->y + h) {
+                v.y = animInfos->f4->y + h;
             } else if (y > func_8003DE04()->y - 0xC8) {
                 v.y = func_8003DE04()->y - 0xC8;
             } else {

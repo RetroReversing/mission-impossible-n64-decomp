@@ -1,7 +1,7 @@
 typedef struct { u8 b[4]; } Str4;
 typedef struct { u8 pad[0x12]; Str4 id; u8 ver; u8 p2[5]; u32 crc; } Save;
 typedef struct { s16 id; s16 y; } Item;
-extern Str4 D_80092000;
+extern Str4 saveGameId;
 extern Item D_800A9870[];
 extern u64 osClockRate;
 extern u64 osGetTime(void);
@@ -32,7 +32,7 @@ static inline u8 valid(Save *s) {
     return 0;
 }
 
-s32 func_80045C2C(s32 arg0, Save *arg1) {
+s32 loadSaveSlot(s32 arg0, Save *arg1) {
     Save buf;
     s16 n;
     s32 ret;
@@ -47,7 +47,7 @@ s32 func_80045C2C(s32 arg0, Save *arg1) {
     func_800458C8(ret);
     if (ret == 0) {
         if (!valid(p)) {
-            if (func_80083610(&p->id, &D_80092000)) {
+            if (func_80083610(&p->id, &saveGameId)) {
                 func_80045F34(arg0);
             } else {
                 D_800A9870[n++].id = 0x355;

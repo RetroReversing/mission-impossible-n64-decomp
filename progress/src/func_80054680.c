@@ -10,7 +10,7 @@ extern s32 osTvType;
 extern void *D_8009C750;
 extern f32 *D_800A9680;
 extern s32 D_800BA8E4;
-extern Entry *D_800BA97C;
+extern Entry *animInfos;
 extern f64 D_80092158;
 
 static inline void avg(u16 id) {
@@ -19,13 +19,13 @@ static inline void avg(u16 id) {
     Item *p;
     u16 i;
 
-    n = D_800BA97C[id].count;
-    p = D_800BA97C[id].list;
-    for (i = 0; i < D_800BA97C[id].count; i++, p++) {
+    n = animInfos[id].count;
+    p = animInfos[id].list;
+    for (i = 0; i < animInfos[id].count; i++, p++) {
         sum += p->val;
     }
     sum /= D_80092158;
-    sum /= D_800BA97C[id].count;
+    sum /= animInfos[id].count;
     D_800A9680[id] = sum;
 }
 
@@ -36,10 +36,10 @@ void func_80054680(void) {
     D_800BA8E4 = func_80068820(D_63E510, D_785160);
     D_8009C750 = func_8000E8F4(0xC, osTvType ? 0x2A30 : 0x2328);
     n = func_80068B50(D_800BA8E4);
-    D_800BA97C = loadBank(D_800BA8E4, n - 1);
+    animInfos = loadBank(D_800BA8E4, n - 1);
     D_800A9680 = taskAlloc((n - 1) * 4);
     for (i = 0; i < n - 1; i++) {
-        D_800BA97C[i].list = (Item *) ((s32) D_800BA97C[i].list + (s32) D_800BA97C);
+        animInfos[i].list = (Item *) ((s32) animInfos[i].list + (s32) animInfos);
         avg(i);
     }
 }

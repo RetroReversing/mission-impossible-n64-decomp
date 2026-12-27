@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798334390.586022,
- "revision": 1952,
+ "saved_at": 1798334534.1329868,
+ "revision": 1956,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -699,11 +699,10 @@
    "matched_by": "manual-c6d8f6c037a348f4",
    "readable": true
   },
-  "func_80005B7C": {
+  "getAnimRootMotion": {
    "vram": 2147507068,
    "matched_by": "manual-2db655a900b34454",
-   "readable": false,
-   "build": "src/main/func_80005B7C.c"
+   "readable": true
   },
   "func_80005E94": {
    "vram": 2147507860,
@@ -714,8 +713,7 @@
   "func_80005FCC": {
    "vram": 2147508172,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80005FCC.c"
+   "readable": false
   },
   "func_800060E8": {
    "vram": 2147508456,
@@ -822,10 +820,10 @@
    "readable": false,
    "build": "src/main/func_80008270.c"
   },
-  "func_80008278": {
+  "isCellBlockedAtAngle": {
    "vram": 2147517048,
    "matched_by": "manual-f2c7db380e2a4457",
-   "readable": false
+   "readable": true
   },
   "func_80008598": {
    "vram": 2147517848,
@@ -2963,10 +2961,10 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "func_80039374": {
+  "addWallPair": {
    "vram": 2147718004,
    "matched_by": "manual-ad2ccf7879484256",
-   "readable": false
+   "readable": true
   },
   "addCollisionSlots": {
    "vram": 2147718792,
@@ -2992,8 +2990,7 @@
   "func_8003A560": {
    "vram": 2147722592,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003A560.c"
+   "readable": false
   },
   "func_8003A56C": {
    "vram": 2147722604,
@@ -3653,11 +3650,10 @@
    "matched_by": "manual-20ada9ac972a4e83",
    "readable": false
   },
-  "func_800449A8": {
+  "drawBoxQuad": {
    "vram": 2147764648,
    "matched_by": "manual-3c5af8a93e7048d5",
-   "readable": false,
-   "build": "src/main/func_800449A8.c"
+   "readable": true
   },
   "func_80044CC4": {
    "vram": 2147765444,
@@ -3720,7 +3716,7 @@
    "matched_by": "manual-0de3542552e44650",
    "readable": false
   },
-  "func_80045C2C": {
+  "loadSaveSlot": {
    "vram": 2147769388,
    "matched_by": "manual-0de3542552e44650",
    "readable": false
@@ -3739,8 +3735,7 @@
   "func_80046184": {
    "vram": 2147770756,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80046184.c"
+   "readable": false
   },
   "func_80046224": {
    "vram": 2147770916,
@@ -3751,8 +3746,7 @@
   "func_80046264": {
    "vram": 2147770980,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80046264.c"
+   "readable": false
   },
   "func_800462B8": {
    "vram": 2147771064,
@@ -4430,10 +4424,10 @@
    "readable": false,
    "build": "src/main/func_800529C8.c"
   },
-  "func_80052A14": {
+  "checkCheatInput": {
    "vram": 2147822100,
    "matched_by": "manual-29164158856a4626",
-   "readable": false
+   "readable": true
   },
   "runMenuTitleScreen": {
    "vram": 2147822888,
@@ -4602,8 +4596,7 @@
   "func_80053C0C": {
    "vram": 2147826700,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_80053C0C.c"
+   "readable": false
   },
   "func_80053CDC": {
    "vram": 2147826908,
@@ -4614,8 +4607,7 @@
   "func_80053DB4": {
    "vram": 2147827124,
    "matched_by": "manual-a0bfa2612039464b",
-   "readable": false,
-   "build": "src/main/func_80053DB4.c"
+   "readable": false
   },
   "func_800540A8": {
    "vram": 2147827880,
@@ -4689,8 +4681,7 @@
   "func_800545C4": {
    "vram": 2147829188,
    "matched_by": "manual-6e6192ab36d04991",
-   "readable": false,
-   "build": "src/main/func_800545C4.c"
+   "readable": false
   },
   "func_80054680": {
    "vram": 2147829376,
@@ -4711,8 +4702,7 @@
   "func_80054A14": {
    "vram": 2147830292,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80054A14.c"
+   "readable": false
   },
   "func_80054A64": {
    "vram": 2147830372,
@@ -9692,7 +9682,7 @@
    "status": "open"
   },
   {
-   "name": "func_80005B7C",
+   "name": "getAnimRootMotion",
    "vram": 2147507068,
    "size": 792,
    "status": "open"
@@ -9830,7 +9820,7 @@
    "status": "open"
   },
   {
-   "name": "func_80008278",
+   "name": "isCellBlockedAtAngle",
    "vram": 2147517048,
    "size": 800,
    "status": "open"
@@ -12212,7 +12202,7 @@
    "status": "open"
   },
   {
-   "name": "func_80039374",
+   "name": "addWallPair",
    "vram": 2147718004,
    "size": 788,
    "status": "open"
@@ -12974,7 +12964,7 @@
    "status": "open"
   },
   {
-   "name": "func_800449A8",
+   "name": "drawBoxQuad",
    "vram": 2147764648,
    "size": 796,
    "status": "open"
@@ -13046,7 +13036,7 @@
    "status": "open"
   },
   {
-   "name": "func_80045C2C",
+   "name": "loadSaveSlot",
    "vram": 2147769388,
    "size": 776,
    "status": "open"
@@ -13820,7 +13810,7 @@
    "status": "open"
   },
   {
-   "name": "func_80052A14",
+   "name": "checkCheatInput",
    "vram": 2147822100,
    "size": 788,
    "status": "open"
@@ -19534,6 +19524,12 @@
    "kind": "func"
   },
   {
+   "name": "getAnimRootMotion",
+   "address": 2147507068,
+   "size": 792,
+   "kind": "func"
+  },
+  {
    "name": "pathCellFlags",
    "address": 2147511856,
    "size": 52,
@@ -19567,6 +19563,12 @@
    "name": "findPathAStar",
    "address": 2147515272,
    "size": 1524,
+   "kind": "func"
+  },
+  {
+   "name": "isCellBlockedAtAngle",
+   "address": 2147517048,
+   "size": 800,
    "kind": "func"
   },
   {
@@ -19840,6 +19842,12 @@
    "kind": "func"
   },
   {
+   "name": "addWallPair",
+   "address": 2147718004,
+   "size": 788,
+   "kind": "func"
+  },
+  {
    "name": "addCollisionSlots",
    "address": 2147718792,
    "size": 1592,
@@ -19882,9 +19890,21 @@
    "kind": "func"
   },
   {
+   "name": "drawBoxQuad",
+   "address": 2147764648,
+   "size": 796,
+   "kind": "func"
+  },
+  {
    "name": "setEntryBounds",
    "address": 2147765656,
    "size": 848,
+   "kind": "func"
+  },
+  {
+   "name": "loadSaveSlot",
+   "address": 2147769388,
+   "size": 776,
    "kind": "func"
   },
   {
@@ -19975,6 +19995,12 @@
    "name": "runMenuInfoScreen",
    "address": 2147817580,
    "size": 1388,
+   "kind": "func"
+  },
+  {
+   "name": "checkCheatInput",
+   "address": 2147822100,
+   "size": 788,
    "kind": "func"
   },
   {
@@ -21748,6 +21774,12 @@
    "kind": "data"
   },
   {
+   "name": "boxVtxFlip",
+   "address": 2148045872,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "ambientLight",
    "address": 2148047096,
    "size": 8,
@@ -21760,13 +21792,19 @@
    "kind": "data"
   },
   {
+   "name": "cheatInputBuf",
+   "address": 2148047344,
+   "size": 10,
+   "kind": "data"
+  },
+  {
    "name": "menuResult",
    "address": 2148047354,
    "size": 2,
    "kind": "data"
   },
   {
-   "name": "keyPages",
+   "name": "cheatCodes",
    "address": 2148047356,
    "size": 10,
    "kind": "data"
@@ -21964,6 +22002,12 @@
    "kind": "data"
   },
   {
+   "name": "saveGameId",
+   "address": 2148081664,
+   "size": 16,
+   "kind": "data"
+  },
+  {
    "name": "farDepth",
    "address": 2148084296,
    "size": 8,
@@ -22042,6 +22086,12 @@
    "kind": "bss"
   },
   {
+   "name": "wallSlotList",
+   "address": 2148089100,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "shooterObj",
    "address": 2148089176,
    "size": 4,
@@ -22093,6 +22143,12 @@
    "name": "activeSlot",
    "address": 2148089616,
    "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "boxVerts",
+   "address": 2148089664,
+   "size": 7296,
    "kind": "bss"
   },
   {
@@ -22453,6 +22509,18 @@
    "name": "eepromMsg",
    "address": 2148247732,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "wallSlotCount",
+   "address": 2148247924,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "animInfos",
+   "address": 2148247932,
+   "size": 140,
    "kind": "bss"
   },
   {
@@ -23185,7 +23253,7 @@
   },
   {
    "address": 2148047356,
-   "type": "Page[]",
+   "type": "Cheat[]",
    "source": "match"
   },
   {
@@ -26875,7 +26943,7 @@
   },
   {
    "address": 2148247932,
-   "type": "Slot *",
+   "type": "AnimInfo *",
    "source": "match"
   },
   {
@@ -27475,11 +27543,13 @@
   "audioInit": "audio",
   "boxInViewCone": "collision",
   "checkActorSight": "ai",
+  "checkCheatInput": "menu",
   "checkSightCondition": "ai",
   "clampCameraToWall": "camera",
   "clearCameraMode": "camera",
   "collectAreaBoxes": "collision",
   "drawAnimatedObj": "gfx",
+  "drawBoxQuad": "gfx",
   "drawHudMeter": "hud",
   "drawMenuScreen": "menu",
   "drawOptionMenu": "menu",
@@ -27495,11 +27565,13 @@
   "findPathAStar": "ai",
   "findSweepHit": "collision",
   "fireWeapon": "collision",
+  "getAnimRootMotion": "ai",
   "getRefDistance": "ai",
   "guLookAtF": "camera",
   "guLookAtHiliteF": "gfx",
   "inflateStored": "disk",
   "initEntityPath": "ai",
+  "isCellBlockedAtAngle": "ai",
   "moveCameraAlongPath": "camera",
   "moveMenuCursor": "menu",
   "nudgePathTarget": "ai",

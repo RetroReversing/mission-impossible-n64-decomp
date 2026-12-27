@@ -20,13 +20,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 slotPool;
-extern s32 D_80093D0C;
+extern s32 wallSlotList;
 extern s32 D_80093D10;
 extern s32 D_80093D14;
 
 void func_80036070(void) {
     taskPoolFree(slotPool);
-    taskPoolFree(D_80093D0C);
+    taskPoolFree(wallSlotList);
     taskPoolFree(D_80093D10);
     taskPoolFree(D_80093D14);
 }

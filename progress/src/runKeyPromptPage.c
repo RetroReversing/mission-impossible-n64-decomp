@@ -1,7 +1,7 @@
 typedef struct { s16 id; s16 x; s16 y; } Icon;
 typedef struct { u8 keys[10]; u16 title; s32 on; s32 pad; } Page;
 extern Icon keyPageIcons[];
-extern Page keyPages[];
+extern Page cheatCodes[];
 extern u8 menuButtonLatch;
 void func_8000E100(void);
 u16 func_8000E2E0(void);
@@ -44,19 +44,19 @@ void runKeyPromptPage(s16 page) {
     u16 i;
     u16 pad;
 
-    if (keyPages[page].on == 0) {
+    if (cheatCodes[page].on == 0) {
         return;
     }
     func_80052618(keyPageIcons);
     scrollPos = 0;
     strcpy(titleLine, func_8002882C(0x8BE));
-    pad = (0xDA - func_8006CA34(func_8002882C(keyPages[page].title))) / 2;
+    pad = (0xDA - func_8006CA34(func_8002882C(cheatCodes[page].title))) / 2;
     pad /= 7;
     while (pad != 0) {
         func_80083560(titleLine, " ");
         pad--;
     }
-    func_80083560(titleLine, func_8002882C(keyPages[page].title));
+    func_80083560(titleLine, func_8002882C(cheatCodes[page].title));
     func_80083560(titleLine, func_8002882C(0x941));
     func_80027870(titleLine);
     while (1) {
@@ -72,7 +72,7 @@ void runKeyPromptPage(s16 page) {
         func_80063A10(&dl, keyPageIcons[2].id, 0xFF);
         func_80056300(&dl, 0x32, 0x64, 0x10C, 0xB6, 0, 0, 0, 0xAA);
         for (; i < 5; i++) {
-            switch ((s8) (keyPages[page].keys[i] - 'B')) {
+            switch ((s8) (cheatCodes[page].keys[i] - 'B')) {
             case 'D' - 'B':
                 func_800638FC(keyPageIcons[3].id, keyPageIcons[3].x + i * 30, keyPageIcons[3].y);
                 func_80063A10(&dl, keyPageIcons[3].id, 0xFF);

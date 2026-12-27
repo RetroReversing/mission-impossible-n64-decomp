@@ -21,26 +21,26 @@ M2C_UNK func_80082DC0(s32, M2C_UNK, s32);           /* extern */
 extern s32 slotPoolCount;
 extern s32 slotPool;
 extern s32 D_80093D08;
-extern s32 D_80093D0C;
+extern s32 wallSlotList;
 extern s32 D_80093D10;
 extern s32 D_80093D14;
 extern s32 D_80093D18;
 extern s8 D_80093D20;
-extern s8 D_800BA974;
+extern s8 wallSlotCount;
 
 void func_80035F80(s32 arg0) {
     s32 temp_v0;
 
     slotPoolCount = arg0;
     slotPool = taskAlloc(arg0 * 0x2C);
-    D_80093D0C = taskAlloc(slotPoolCount * 4);
+    wallSlotList = taskAlloc(slotPoolCount * 4);
     func_80082DC0(slotPool, 0, slotPoolCount * 0x2C);
-    func_80082DC0(D_80093D0C, 0, slotPoolCount * 4);
+    func_80082DC0(wallSlotList, 0, slotPoolCount * 4);
     D_80093D10 = taskAlloc(slotPoolCount << 6);
     temp_v0 = taskAlloc(slotPoolCount << 6);
     D_80093D14 = temp_v0;
     D_80093D08 = 0;
     D_80093D20 = 0;
     D_80093D18 = temp_v0;
-    D_800BA974 = 0;
+    wallSlotCount = 0;
 }

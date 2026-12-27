@@ -4770,7 +4770,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:647c7aa52dc3d93ca967f598b8b7b04544b6f92c72ad1ba535ccb223d539b718"
  },
  {
-  "function": "func_80045C2C",
+  "function": "loadSaveSlot",
   "text": "Best 7984 (revision caa5f54d011cf87b6631), down from the saved 23578 machine draft. The 64-bit logic is now right: t = osGetTime(); x = (t<<5)-t; y = (x<<6)-x; z = ((y<<3)+t)<<6; r = func_80083BD0(z, D_8008F0E0, D_8008F0E4); then do { target = r + 0x3A98; t = osGetTime(); ...; n = func_80083BD0(...); } while (n < target); then func_800458C8(s6, (u32) n) and the sp10 result path. Remaining diff is the frame: target is addiu sp,-0x78, saves s0..s7/fp/ra at 0x50..0x74, and sp10 at 0x10..0x2F plus an unexplained 32-byte region at 0x30..0x4F, probably four u64 temps (x, y, z, target) that the original keeps in memory. Ours is -0x48 with the 64-bit temps in registers. Next step: try declaring the u64 temps as stack arrays or separate locals in source order (x, y, z, target) and check whether the frame becomes -0x78; the register-pressure order of the do-while (target computed first, then osGetTime) should follow once the frame matches.",
   "by": "claude-haiku-79",
   "created_at": 1797219296.210634,
@@ -4779,7 +4779,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:68a2519d906b207473034d1afe6abac0864beb6af033979c9d4886ea387d1723"
  },
  {
-  "function": "func_800449A8",
+  "function": "drawBoxQuad",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released unattempted to end this session. Notes for the next agent: this is an N64 display-list builder (writes 64-bit gfx command words to *arg0, reads the arg2 viewport/texture record, uses osWritebackDCache on a 0x40 temp at &D_80093F40 + ((arg1 or arg1*2)<<16>>10)). The machine draft is structurally plausible but uses many Rec_ typedefs; start by checking the stores of the 0x40-byte block (offsets 0x8..0x3A) against the target before tuning the branch on *arg3.",
   "by": "claude-haiku-79",
   "created_at": 1797219314.609546,
@@ -4787,7 +4787,7 @@
   "score_after": 8990
  },
  {
-  "function": "func_80052A14",
+  "function": "checkCheatInput",
   "text": "Best revision 63e18f0e27040bd74485, score 10969 (44%). Target frame is 0x18 and saves only s0 and ra. The first six blocks each read D_800899FA once (lhu), store v+1 back, and use the sign-extended old value as the index into D_800899F0. My version re-reads D_800899FA (`+= 1`), which made the compiler use lh and extra temps, and it keeps s1 live across the calls, giving a 0x58 frame. The inner loop has no calls, so its temps should not need callee-saved regs. Next step: read the old index into one local, `idx = (s16)D_800899FA; D_800899FA = idx + 1;`, and keep the loop variables in temps so the frame drops to 0x18.",
   "by": "claude-haiku-78",
   "created_at": 1797219341.08211,
@@ -4914,7 +4914,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:27931b9196f0133ad45e0ddd9ad1d4253bcaadbd41577bf1d424f4d1341ace8a"
  },
  {
-  "function": "func_80039374",
+  "function": "addWallPair",
   "text": "Releasing for a deeper pass: cannot get closer with current guesses. Best saved score 10651 (machine draft); my structured versions reached only 12764 at best and the variants with a kept arg1 local (13180) or different locals were worse. Why stuck: the target frame is 0x50 with s0..s7 plus ra, and it has a 16-byte local area beyond the sp10/sp12 slots that my versions do not reproduce; the struct copies between s1 and s2 use lwl/lwr/swl/swr (4-byte unaligned chunks at offsets 0 and 6, halfwords at 4 and 0xA), which plain *(u32*) copies do not generate. Facts to reuse: two linear searches over D_80093D04 (stride 0x2C, count D_80093D00) that stop when byte +0x29 == 0 or byte +0x1D == 0x28; element address is base+44*i; s1[0x29]=1 is written before the second search; -1 return paths; D_800BA974 post-increment and store of -(s1-base)/44 to D_80093D0C + ((old<<24)>>22); 5th arg is lhu at 0x62(sp), 6th at 0x66(sp). Next step: find the 16-byte local (possibly a struct temp holding the 12-byte record) and test a local struct copy of the record from arg0 into it before the initialisation.",
   "by": "claude-haiku-78",
   "created_at": 1797219936.750423,
@@ -4923,7 +4923,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3e5aaf86e26066acc3131a6057c82d98c31976c70d712fd2ec8eaa8daf6ea38f"
  },
  {
-  "function": "func_80005B7C",
+  "function": "getAnimRootMotion",
   "text": "Not solved. Saved best is 5420 (m2c draft, revision 431b11c07646a8b83728 family). My hand rewrite (revision 00ce60c193cf7ce91f1b, score 6200) is worse: it puts the float reads through s16 pairs, and the target loads D_800BA97C first (lui/lw into $v1 before the flag test) and reuses the arg0 base in $t1, which my rewrite does not reproduce. Structure: flag bit 0x80 in arg0+7 selects a branch that either writes arg1 from the table entry at index m14*6 + table base, or walks the ring from m14 to m16 with wraparound (m2-1 as the wrap bound) summing s16 pairs, then scales by D_800911F0. Next step: keep the saved best and add the D_800BA97C load before the flag test so the base register matches the target ($t1 = arg0 copy).\nhand rewrite with s16 pair views and explicit ring walk\nscore 6200 vs saved best 5420; base register and load order differ",
   "by": "claude-haiku-79",
   "created_at": 1797219961.3225112,
@@ -4941,7 +4941,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8ce0340ce5dc73398959aebaf421ae7c10addbca3bafb4321bbc3eb708d303bc"
  },
  {
-  "function": "func_80008278",
+  "function": "isCellBlockedAtAngle",
   "text": "Released after one compile. My candidate was a stub (80 of 200 instructions; it returned constants on the angle branches), so it is not evidence about the function. What the asm shows: the early exit is a bit test (base[0] & arg2 nonzero returns 0); the angle tests use c.le.s / c.lt.s against 337.5f, 22.5f, 292.5f, 247.5f, 202.5f, 112.5f, 67.5f and a double compare against D_80091260 (ldc1 + c.le.d, around 202.5f). Each angle range picks an offset (idx +/- D_800861B0) and then a sequence of byte bit-tests on the table D_800A9238 at offsets -1, 0, 1 with arg2, returning 0 or 1 from the last test. Next step: rebuild the full control flow from get_assembly pages 200..215 and the branch targets (.L8000858C, .L80008590, .L80008300, .L8000832C, .L80008540) before tuning registers.",
   "by": "claude-haiku-78",
   "created_at": 1797220276.63306,
@@ -6187,7 +6187,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:020ad8d022614758739fc8be816d1bbbf73da4c760aee79766917bb9f619e1b4"
  },
  {
-  "function": "func_800449A8",
+  "function": "drawBoxQuad",
   "text": "My full rewrite (revision 7180b48c55fa92cd568d) scores 10120, worse than the saved 8095 from the m2c draft. The write sequence matches the asm: 0x40 temp record, then if (*arg3 != tex+8) with 7 gfx words (A..G), then the common H/I/J block, *arg0 = H+4 words. Register/frame mismatch: target keeps arg2 in s1 (move s1,a2 at entry, 13 uses), arg3 in s3, gfx pointer in s0 with s4 holding arg0, and a 0x28 frame saving s0-s4, ra. Mine stores ra at 0x24 and reuses s1 for arg0. Next step: start from the saved 8095 draft (not this rewrite), keep arg2 in a local before the first store (move s1,a2 first), then fix the register order before touching the control flow.\nfull typed rewrite of the display-list builder with SH macro and u32 gfx pointer\nscore 10120 (49.1%), worse than saved 8095; frame/register order differs",
   "by": "claude-haiku-79",
   "created_at": 1797270823.327467,
@@ -6896,7 +6896,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:82bb55895cdd4451c6fcdb3f45367a12ef5af346eb2677ea2cbe4ca23c1df34c"
  },
  {
-  "function": "func_80052A14",
+  "function": "checkCheatInput",
   "text": "Profile probe: this saved C scores 8209 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10969 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703449.2566478,
@@ -7297,7 +7297,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:696c2df4d01f6ed6b38c92025137a336b49b2176db6bbf9c679f25ef8f170c8f"
  },
  {
-  "function": "func_80052A14",
+  "function": "checkCheatInput",
   "text": "Profile probe: the attempt kept under another profile scores 7864 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 10969 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798107587.14247,

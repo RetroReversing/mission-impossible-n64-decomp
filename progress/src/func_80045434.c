@@ -11,7 +11,7 @@ typedef struct {
     s16 ox; s16 oy;
 } Box;
 typedef struct { u32 w0; u32 w1; } Gfx;
-extern u8 D_80089430;
+extern u8 boxVtxFlip;
 extern Gfx D_80089438[];
 extern Gfx D_80089488[];
 extern Entry D_80095EE8[];
@@ -24,7 +24,7 @@ void func_80063764(s16);
 void func_80063928(s16, s16 *, s16 *);
 void func_80063858(s16, s32, Size **);
 void setEntryBounds(Entry *, Box *);
-void func_800449A8(Gfx **, s16, Box *, s32 *);
+void drawBoxQuad(Gfx **, s16, Box *, s32 *);
 
 void func_80045434(Gfx **arg0) {
     Box box;
@@ -36,7 +36,7 @@ void func_80045434(Gfx **arg0) {
 
     gfx = *arg0;
     last = -1;
-    D_80089430 ^= 1;
+    boxVtxFlip ^= 1;
     { Gfx *g = gfx++; g->w0 = 0x06000000; g->w1 = (u32)D_80089438; }
     *arg0 = gfx;
     e = D_80095EE8;
@@ -56,7 +56,7 @@ void func_80045434(Gfx **arg0) {
             if (e->flags & 8) {
                 if (e->obj->state < 2 && !func_800025F0(e->obj, 0x20) && func_80003B2C(e->obj)) {
                     setEntryBounds(e, b);
-                    func_800449A8(arg0, i + 0x32, b, &last);
+                    drawBoxQuad(arg0, i + 0x32, b, &last);
                 }
             } else if (D_800B9930[e->room]) {
                 box.x0 = box.x1 = e->x;
@@ -71,7 +71,7 @@ void func_80045434(Gfx **arg0) {
                     box.z0 -= box.cx;
                     box.z1 += box.w;
                 }
-                func_800449A8(arg0, i + 0x32, &box, &last);
+                drawBoxQuad(arg0, i + 0x32, &box, &last);
             }
         }
     }

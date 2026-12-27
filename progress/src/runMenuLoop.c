@@ -28,7 +28,7 @@ s16 func_8004F17C(Msg *);
 s8 func_800508B8(u8);
 void func_80052618(Icon *);
 void func_800526AC(Icon *);
-void func_80052A14(void);
+void checkCheatInput(void);
 void func_8006C2F0(void);
 void func_8006E35C(s32);
 u16 func_8006E530(void);
@@ -81,7 +81,7 @@ void runMenuLoop(void) {
         func_8000D014(0x51, 0, 0);
         while (!done) {
             func_80082E90();
-            func_80052A14();
+            checkCheatInput();
             if (released()) {
                 if (func_8006E530() & 0x1000) {
                     if (sel > func_8004F17C(menuItems)) {

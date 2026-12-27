@@ -1,7 +1,7 @@
 typedef struct { u8 pad0[4]; u16 id; u8 looped; u8 flags; f32 speed; f32 pos; u32 last; u16 frame; } Anim;
 typedef struct { u16 a; u16 count; u8 pad[8]; } AnimInfo;
 extern s32 osTvType;
-extern AnimInfo *D_800BA97C;
+extern AnimInfo *animInfos;
 u8 func_80006AC0(Anim *p, u32 now) {
     u16 count;
     u32 dt;
@@ -9,7 +9,7 @@ u8 func_80006AC0(Anim *p, u32 now) {
     f32 d;
     if (p->id == 0xFFFF) return 0;
     if (p->flags & 1) p->looped = 0;
-    count = D_800BA97C[p->id].count;
+    count = animInfos[p->id].count;
     if (p->last != 0) {
         dt = now - p->last;
         if (dt > 15) dt = 15;
