@@ -3,12 +3,14 @@ extern s32 D_8008E6D8[];
 extern Gfx_ *gfxDlBuf[];
 extern volatile u8 gfxTaskIdx;
 extern u8 gfxTaskAck0[];
+
+/* Starts the frame's display list in the current gfx task buffer: waits until that buffer is free, sets segment 0 to 0, and calls the extra display list in D_8008E6D8[0] when it is set. Returns the write position. */
 Gfx_ *beginFrameDl(void) {
-    Gfx_ *g;
-    
+    Gfx_ *dl;
+
     while (gfxTaskAck0[gfxTaskIdx] != 0) {}
-    g = gfxDlBuf[gfxTaskIdx];
-    { Gfx_ *_g = g++; _g->w0 = 0xBC000006; _g->w1 = 0; }
-    if (D_8008E6D8[0]) { Gfx_ *_g = g++; _g->w0 = 0x06000000; _g->w1 = D_8008E6D8[0]; }
-    return g;
+    dl = gfxDlBuf[gfxTaskIdx];
+    { Gfx_ *_g = dl++; _g->w0 = 0xBC000006; _g->w1 = 0; }
+    if (D_8008E6D8[0]) { Gfx_ *_g = dl++; _g->w0 = 0x06000000; _g->w1 = D_8008E6D8[0]; }
+    return dl;
 }

@@ -39,7 +39,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8006FCD8` | [MusBankStartSong](../src/main/MusBankStartSong.c "[[MusBankStartSong]]") |  | Its name | Matched C |
 | `0x8006FF6C` | `func_8006FF6C` |  | Calls alSynStopVoice | Matched C |
 | `0x800701D4` | `func_800701D4` |  | Calls alSynSetFXMix, alSynSetVol, alSynStopVoice | Matched C |
-| `0x800706D8` | [voice\_slot\_restart](../src/main/voice_slot_restart.c "[[voice_slot_restart]]") |  | Its name | Matched C |
+| `0x800706D8` | `voice_slot_restart` |  | Its name | Matched C |
 | `0x80070764` | `Seq_UpdateVolPan` |  | Calls alSynSetPan, alSynSetVol | Matched C |
 | `0x800708C8` | `func_800708C8` |  | Calls alSynSetPitch | Matched C |
 | `0x80070C54` | [voiceVolumeRampStep](../src/main/voiceVolumeRampStep.c "[[voiceVolumeRampStep]]") |  | Its name | Matched C |
@@ -94,7 +94,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8007BD60` | [alEnvmixerPull](../src/audio/alEnvmixerPull.c "[[alEnvmixerPull]]") | naudio | Envelope mixer pull: emits commands to apply a voice's volume ramp and pan and mix it into the output. | Its name |
 | `0x8007C2AC` | [alEnvmixerParam](../src/main/alEnvmixerParam.c "[[alEnvmixerParam]]") | naudio | Sets a parameter on an envelope mixer, such as volume, pan or its source. | Its name |
 | `0x8007C784` | `_getRate` | naudio | Envelope mixer helper: computes the per-sample rate to ramp volume between two levels over a time. | Its name |
-| `0x8007CA04` | [\_getVol](../src/main/_getVol.c "[[_getVol]]") | naudio | Envelope mixer helper: computes the volume reached after ramping for a number of samples. | Its name |
+| `0x8007CA04` | `_getVol` | naudio | Envelope mixer helper: computes the volume reached after ramping for a number of samples. | Its name |
 | `0x8007CAB0` | `alMainBusPull` | libultra C library | Main bus pull: mixes its sources into the main output buffer. | Exact bytes |
 | `0x8007CC20` | [alResamplePull](../src/main/alResamplePull.c "[[alResamplePull]]") | naudio | Resampler pull: emits commands to resample a voice to its pitch. | Its name |
 | `0x8007CE0C` | [alResampleParam](../src/main/alResampleParam.c "[[alResampleParam]]") | naudio | Sets a parameter on a resampler, such as its pitch ratio. | Its name |

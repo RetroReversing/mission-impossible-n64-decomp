@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_8005C664(s32, s32, s32); /* matched callee */
 void func_8005D248(s32, s32, s32); /* matched callee */
 void func_8005D28C(s32, s32, s32); /* matched callee */
-M2C_UNK func_8005C684(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSpawnTask(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005C704(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptMoveActorToSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaceActorOnSpot(s32, s32, M2C_UNK);           /* extern */
@@ -29,7 +29,7 @@ M2C_UNK scriptPlayObjAnim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptResetInteractorTask(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptInitObjTask(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartActorTask(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005CDB8(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractorState(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptResetInteractorActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptTurnToAngle(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptEntityPath(s32, s32, M2C_UNK);           /* extern */
@@ -179,7 +179,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005C664(arg0, arg1, arg2);
         return;
     case 0x65:
-        func_8005C684(arg0, arg1, arg2);
+        scriptSpawnTask(arg0, arg1, arg2);
         return;
     case 0x66:
         func_8005C704(arg0, arg1, arg2);
@@ -197,7 +197,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptPlayObjAnim(arg0, arg1, arg2);
         return;
     case 0x6B:
-        func_8005CDB8(arg0, arg1, arg2);
+        scriptSetInteractorState(arg0, arg1, arg2);
         return;
     case 0x6C:
         scriptResetInteractorActor(arg0, arg1, arg2);

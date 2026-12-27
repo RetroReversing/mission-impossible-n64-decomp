@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80046C84();           /* extern */
+M2C_UNK relocateSceneTree();           /* extern */
 extern s32 sceneBase;
 
 typedef struct {
@@ -51,8 +51,8 @@ typedef struct {
             if ((childKind & 0xFF000000) != 0x80000000) {
                 (((Rec_func_80046D04_temp_s0 *) child)->m0) = (s32) ((childKind & 0xFFFFFF) + sceneBase);
                 (((Rec_func_80046D04_temp_s0 *) child)->m4) = (s32) (((((Rec_func_80046D04_temp_s0 *) child)->m4) & 0xFFFFFF) + sceneBase);
-                func_80046C84((((Rec_func_80046D04_temp_s0 *) child)->m0));
-                func_80046C84((((Rec_func_80046D04_temp_s0 *) child)->m4));
+                relocateSceneTree((((Rec_func_80046D04_temp_s0 *) child)->m0));
+                relocateSceneTree((((Rec_func_80046D04_temp_s0 *) child)->m4));
             }
         }
     } else {

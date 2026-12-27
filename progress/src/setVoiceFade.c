@@ -11,17 +11,18 @@ typedef struct Ent {
 extern s32 audioVoiceCount;
 extern Ent *audioChans;
 
+/* Sets the fade speed of the voices. Flag 1 selects voices that are playing, flag 2 selects idle ones. The rate field gets speed, or 1 when speed is 0. */
 void setVoiceFade(s32 flags, s32 speed) {
-    u8 pad[1]; s32 old; s32 i; Ent *e;
+    u8 pad[1]; s32 rawSpeed; s32 i; Ent *voice;
 
-    old = speed;
+    rawSpeed = speed;
     if (speed == 0) {
         speed = 1;
     }
     i = 0;
-    e = audioChans;
-    for (; i < audioVoiceCount; i++, e++) {
-        if (e->h9E != 0) {
+    voice = audioChans;
+    for (; i < audioVoiceCount; i++, voice++) {
+        if (voice->h9E != 0) {
             if (flags & 1) {
                 goto hit;
             }
@@ -30,7 +31,7 @@ void setVoiceFade(s32 flags, s32 speed) {
             continue;
         }
     hit:
-        e->h0C = old;
-        e->h18 = speed;
+        voice->h0C = rawSpeed;
+        voice->h18 = speed;
     }
 }

@@ -23,14 +23,15 @@ int getInteractorList(char *); /* matched callee */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-s32 func_80058F44(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
-    void *temp_v0;
+/* Script query: finds the interactor numbered by the stack's top value. Returns the 0x80 flag for type-1 interactors and the generic status for the others. */
+s32 scriptGetInteractorFlag(void *owner, M2C_UNK stack) {
+    s32 interactorList;
+    void *actor;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_v0 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
-    if (M2C_FIELD(temp_v0, u8 *, 0x12) == 1) {
-        return objHasFlags(temp_v0, 0x80) & 0xFF;
+    interactorList = getInteractorList(M2C_FIELD(owner, s8 **, 0xAC));
+    actor = getActor(findInteractor(interactorList, scriptStackTop(stack, 2)));
+    if (M2C_FIELD(actor, u8 *, 0x12) == 1) {
+        return objHasFlags(actor, 0x80) & 0xFF;
     }
-    return func_800040FC(temp_v0) & 0xFF;
+    return func_800040FC(actor) & 0xFF;
 }

@@ -2042,7 +2042,7 @@
 <g><title>func_80046C78: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046C84: {&#x27;matched&#x27;: 1}</title>
+<g><title>relocateSceneTree: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sceneFixupNode: {&#x27;matched&#x27;: 1}</title>
@@ -2759,7 +2759,7 @@
 <g><title>scriptCheckAttackHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80058F44: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptGetInteractorFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80058FC4: {&#x27;matched&#x27;: 1}</title>
@@ -2900,7 +2900,7 @@
 <g><title>func_8005A124: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A12C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getActorTaskSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005A168: {&#x27;matched&#x27;: 1}</title>
@@ -3002,7 +3002,7 @@
 <g><title>func_8005C664: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005C684: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSpawnTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005C704: {&#x27;matched&#x27;: 1}</title>
@@ -3032,7 +3032,7 @@
 <g><title>scriptStartActorTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005CDB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorState: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptResetInteractorActor: {&#x27;matched&#x27;: 1}</title>

@@ -1983,7 +1983,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5b4c0c5e34ff3ca84737a26cbea77d1d275c19a4fa0f3aad642d96f7e89897af"
  },
  {
-  "function": "func_80046C84",
+  "function": "relocateSceneTree",
   "text": "Best 930 (revision 90b296d086c83c6b8091): struct {s32 m0; s32 m4; s16 m8;} on arg0; checks m8!=3 and (m0&0xFF000000)!=0x80000000; m0=(m0&0xFFFFFF)+D_80096000; m4=(m4&0xFFFFFF)+D_80096000; recurses on m0 then m4 with (D_80096000, 0xFFFFFF). Remaining: target materializes the mask 0xFFFFFF in $a2 once (before the first and), loads D_80096000 into $a1 after the early exit, and reuses both for both calls with no extra spill; mine rebuilds the mask into $v1 and reloads the global. Tried: arg1/arg2 reassignment and local mask/base variables: both 1372 (extra s1 save, 0x20 frame). Next step: try_local_repairs on revision 90b296d086c83c6b8091 with families scratch_role_reuse and parameter_carriers, or hoist the mask into a local declared before the if.",
   "by": "claude-haiku-79",
   "created_at": 1797188079.460581,
