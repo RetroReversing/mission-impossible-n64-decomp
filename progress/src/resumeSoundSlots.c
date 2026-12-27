@@ -6,7 +6,9 @@ extern char soundSlots[];
 extern char savedSoundSlots[];
 extern u8 savedSoundReverb;
 
-void func_8000C860(void) {
+/* Undoes pauseSoundSlots: restarts each saved sound slot (12 bytes each, 8 slots) that was active and restores
+ * the saved reverb setting. */
+void resumeSoundSlots(void) {
     u16 i;
     u32 off;
 

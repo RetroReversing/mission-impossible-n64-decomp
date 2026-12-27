@@ -16,7 +16,7 @@ void func_80007140(void);
 void func_8000C670(s32);
 void func_8000C694(s8);
 void pauseSoundSlots(void);
-void func_8000C860(void);
+void resumeSoundSlots(void);
 void func_8000C948(void);
 void func_8000C994(void);
 void func_8000CD48(void);
@@ -33,7 +33,7 @@ void func_80010FF0(Obj *, f32, f32, f32);
 void func_800136D4(s32);
 void func_80014080(void);
 void updateCameraMatrices(Cmd **);
-void func_8001DA88(s32);
+void loadCollisionArea(s32);
 void func_8001DB74(void);
 void func_80026980(void);
 u16 func_80027394(void);
@@ -222,7 +222,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     }
     func_80033430(D_800A9654);
     func_800136D4(D_800A9654);
-    func_8001DA88(D_800A9654);
+    loadCollisionArea(D_800A9654);
     loadPathGrid(D_800A9654);
     func_80029974(D_800A9654);
     sceneBase = loadBank(D_800A9840, (u8) stageNumber());
@@ -398,7 +398,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             func_8000E100();
             setMenuButtonLatch(1);
             func_800279C4();
-            func_8000C860();
+            resumeSoundSlots();
             func_8000C994();
             func_8006C384();
         }

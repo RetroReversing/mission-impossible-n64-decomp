@@ -2846,7 +2846,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9e90dae5904e6140c9119de4d1fba2e169f2cbad0a8cc3ba5e4e0e38d017413b"
  },
  {
-  "function": "func_8001DA88",
+  "function": "loadCollisionArea",
   "text": "Best: revision 3bf83fee0b02f75d8cb5, score 325. Key findings: the callee func_80068CF0 needs 2 args (a0 is the function's own arg0, a1=9), so the function takes `s32 arg0` and calls func_80068CF0(arg0, 9). D_800B9934 must be `volatile s32` and written via `*(volatile s32 *) &D_800B9934 = (s32) temp;` so the target's lui/addiu a2 + sw pattern appears. Reading the global once into `g = (s32 *) D_800B9934` before D_800B9938 and the `if (g[0] > 0)` test helps. Changing the do-while bound to `g[0]` made it worse (990). Remaining diff: register allocation: target reloads the global into a1 (lui a1; lw a1) for `lw v1,8(a1)`, and the loop read of the global uses a2. Next step: try the loop body as `*arr += D_800B9934` with arr declared as `s32 *arr = (s32 *) temp + 3` computed after the global store, or swap the order of D_800B993C and D_800B9938 assignments.",
   "by": "claude-haiku-79",
   "created_at": 1797197616.4620621,

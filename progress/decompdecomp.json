@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798343068.232537,
- "revision": 2253,
+ "saved_at": 1798343233.4650161,
+ "revision": 2257,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -850,11 +850,10 @@
    "matched_by": "manual-2db655a900b34454",
    "readable": true
   },
-  "func_80008D5C": {
+  "startPathSearch": {
    "vram": 2147519836,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80008D5C.c"
+   "readable": true
   },
   "clearPathGrid": {
    "vram": 2147520068,
@@ -1022,10 +1021,10 @@
    "matched_by": "manual-b80d8c3624044b80",
    "readable": true
   },
-  "func_8000C860": {
+  "resumeSoundSlots": {
    "vram": 2147534944,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_8000C948": {
    "vram": 2147535176,
@@ -1257,8 +1256,7 @@
   "cacheFindSlot": {
    "vram": 2147542168,
    "matched_by": "manual-c854956e36c74aee",
-   "readable": false,
-   "build": "src/main/cacheFindSlot.c"
+   "readable": true
   },
   "cacheEvictOldest": {
    "vram": 2147542400,
@@ -1845,17 +1843,15 @@
    "readable": false,
    "build": "src/main/func_8001DA7C.c"
   },
-  "func_8001DA88": {
+  "loadCollisionArea": {
    "vram": 2147605128,
    "matched_by": "manual-af93291b2f704175",
-   "readable": false,
-   "build": "src/main/func_8001DA88.c"
+   "readable": true
   },
   "func_8001DB74": {
    "vram": 2147605364,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8001DB74.c"
+   "readable": false
   },
   "func_8001DB98": {
    "vram": 2147605400,
@@ -2120,11 +2116,10 @@
    "matched_by": "manual-1b258ec10de94faa",
    "readable": true
   },
-  "func_80026180": {
+  "objPlaceAtSpawn": {
    "vram": 2147639680,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80026180.c"
+   "readable": true
   },
   "faceActorToward": {
    "vram": 2147639916,
@@ -5359,10 +5354,10 @@
    "readable": false,
    "build": "src/main/func_80059458.c"
   },
-  "func_80059478": {
+  "scriptAddWall": {
    "vram": 2147849336,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "scriptAddCollisionSlots": {
    "vram": 2147849568,
@@ -5788,10 +5783,10 @@
    "readable": false,
    "build": "src/main/func_8005CA5C.c"
   },
-  "func_8005CAE4": {
+  "scriptPlayObjAnim": {
    "vram": 2147863268,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_8005CBCC": {
    "vram": 2147863500,
@@ -6403,8 +6398,7 @@
   "func_800604D4": {
    "vram": 2147878100,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_800604D4.c"
+   "readable": false
   },
   "func_80060590": {
    "vram": 2147878288,
@@ -9881,7 +9875,7 @@
    "status": "open"
   },
   {
-   "name": "func_80008D5C",
+   "name": "startPathSearch",
    "vram": 2147519836,
    "size": 232,
    "status": "open"
@@ -10073,7 +10067,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000C860",
+   "name": "resumeSoundSlots",
    "vram": 2147534944,
    "size": 232,
    "status": "open"
@@ -10985,7 +10979,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001DA88",
+   "name": "loadCollisionArea",
    "vram": 2147605128,
    "size": 236,
    "status": "open"
@@ -11291,7 +11285,7 @@
    "status": "open"
   },
   {
-   "name": "func_80026180",
+   "name": "objPlaceAtSpawn",
    "vram": 2147639680,
    "size": 236,
    "status": "open"
@@ -14855,7 +14849,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059478",
+   "name": "scriptAddWall",
    "vram": 2147849336,
    "size": 232,
    "status": "open"
@@ -15305,7 +15299,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005CAE4",
+   "name": "scriptPlayObjAnim",
    "vram": 2147863268,
    "size": 232,
    "status": "open"
@@ -19765,6 +19759,12 @@
    "kind": "func"
   },
   {
+   "name": "startPathSearch",
+   "address": 2147519836,
+   "size": 232,
+   "kind": "func"
+  },
+  {
    "name": "clearPathGrid",
    "address": 2147520068,
    "size": 108,
@@ -19876,6 +19876,12 @@
    "name": "pauseSoundSlots",
    "address": 2147534692,
    "size": 252,
+   "kind": "func"
+  },
+  {
+   "name": "resumeSoundSlots",
+   "address": 2147534944,
+   "size": 232,
    "kind": "func"
   },
   {
@@ -20428,6 +20434,12 @@
    "name": "resolveSweepPosition",
    "address": 2147638228,
    "size": 1452,
+   "kind": "func"
+  },
+  {
+   "name": "objPlaceAtSpawn",
+   "address": 2147639680,
+   "size": 236,
    "kind": "func"
   },
   {
@@ -21439,6 +21451,12 @@
    "kind": "func"
   },
   {
+   "name": "actorInitTask",
+   "address": 2147825328,
+   "size": 180,
+   "kind": "func"
+  },
+  {
    "name": "playAnim",
    "address": 2147825508,
    "size": 640,
@@ -21625,6 +21643,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptAddWall",
+   "address": 2147849336,
+   "size": 232,
+   "kind": "func"
+  },
+  {
    "name": "scriptAddCollisionSlots",
    "address": 2147849568,
    "size": 344,
@@ -21676,6 +21700,18 @@
    "name": "scriptPlaceActorOnSpot",
    "address": 2147862728,
    "size": 268,
+   "kind": "func"
+  },
+  {
+   "name": "scriptPlayObjAnim",
+   "address": 2147863268,
+   "size": 232,
+   "kind": "func"
+  },
+  {
+   "name": "scriptStartActorTask",
+   "address": 2147863764,
+   "size": 228,
    "kind": "func"
   },
   {
@@ -21754,6 +21790,12 @@
    "name": "taskDeinit",
    "address": 2147881696,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "actorTestState",
+   "address": 2147886556,
+   "size": 20,
    "kind": "func"
   },
   {
@@ -24604,6 +24646,18 @@
    "name": "cordicAtanTable",
    "address": 2148074208,
    "size": 512,
+   "kind": "data"
+  },
+  {
+   "name": "f64Pi",
+   "address": 2148079184,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "f64Deg180",
+   "address": 2148079192,
+   "size": 8,
    "kind": "data"
   },
   {
@@ -28723,7 +28777,7 @@
   },
   {
    "address": 2148088064,
-   "type": "Ent[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -28738,7 +28792,7 @@
   },
   {
    "address": 2148088160,
-   "type": "Ent[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -30233,7 +30287,7 @@
   },
   {
    "address": 2148170320,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -30333,7 +30387,7 @@
   },
   {
    "address": 2148176384,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30483,7 +30537,7 @@
   },
   {
    "address": 2148177540,
-   "type": "G9684 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30503,7 +30557,7 @@
   },
   {
    "address": 2148177988,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30528,7 +30582,7 @@
   },
   {
    "address": 2148178001,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -30648,12 +30702,12 @@
   },
   {
    "address": 2148243768,
-   "type": "Box *",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2148243772,
-   "type": "s16 **",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -30753,7 +30807,7 @@
   },
   {
    "address": 2148247802,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -31443,6 +31497,7 @@
   "buildCameraMatrices": "gfx",
   "buildModelDl": "gfx",
   "cacheAcquireBank": "audio",
+  "cacheFindSlot": "disk",
   "camAddMode": "camera",
   "camApplyTrackDeltas": "camera",
   "camComputeTrackStep": "camera",
@@ -31566,6 +31621,7 @@
   "loadArchive": "disk",
   "loadBank": "disk",
   "loadCachedBank": "disk",
+  "loadCollisionArea": "collision",
   "loadPakEntryByName": "disk",
   "loadPathGrid": "ai",
   "loadSaveSlot": "save",
@@ -31584,6 +31640,7 @@
   "nudgePathTarget": "ai",
   "nudgeRoutePoints": "ai",
   "objHitsArea": "collision",
+  "objPlaceAtSpawn": "collision",
   "objSetMoveTarget": "ai",
   "osAiSetFrequency": "audio",
   "osCreateScheduler": "gfx",
@@ -31628,6 +31685,7 @@
   "resetPlayerShooter": "ai",
   "resetVoice": "audio",
   "resolveSweepPosition": "collision",
+  "resumeSoundSlots": "audio",
   "romDmaRead": "disk",
   "rotateVec2Deg": "camera",
   "runBlipScreen": "menu",
@@ -31659,6 +31717,7 @@
   "scriptAddCamAngleLimit": "camera",
   "scriptAddCollisionSlots": "collision",
   "scriptAddEffect": "ai",
+  "scriptAddWall": "collision",
   "scriptAimActorAtActor": "ai",
   "scriptAngleBetween": "ai",
   "scriptAttachActor": "ai",
@@ -31668,6 +31727,7 @@
   "scriptMoveActorToSpot": "ai",
   "scriptNextActorTask": "ai",
   "scriptPlaceOnSurface": "ai",
+  "scriptPlayObjAnim": "ai",
   "scriptSnapActorHeight": "ai",
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
@@ -31720,6 +31780,7 @@
   "startCameraPath": "camera",
   "startCameraPathTo": "camera",
   "startEntityMove": "camera",
+  "startPathSearch": "ai",
   "startSfxVoices": "audio",
   "startSongVoices": "audio",
   "startVoice": "audio",

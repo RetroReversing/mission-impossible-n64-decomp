@@ -37,7 +37,7 @@ s16 func_80059384(s32, s32, s32);
 s16 func_800593A4(s32, s32, s32);
 s16 func_80059404(s32, s32, s32);
 s16 func_80059458(s32, s32, s32);
-s16 func_80059478(s32, s32, s32);
+s16 scriptAddWall(s32, s32, s32);
 s16 scriptAddCollisionSlots(s32, s32, s32);
 s16 func_800596B8(s32, s32, s32);
 s16 func_800596EC(s32, s32, s32);
@@ -109,7 +109,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x1D: r = func_800593A4(arg0, arg1, arg2); break;
     case 0x1E: r = func_80059404(arg0, arg1, arg2); break;
     case 0x1F: r = func_80059458(arg0, arg1, arg2); break;
-    case 0x20: r = func_80059478(arg0, arg1, arg2); break;
+    case 0x20: r = scriptAddWall(arg0, arg1, arg2); break;
     case 0x21: r = scriptAddCollisionSlots(arg0, arg1, arg2); break;
     case 0x22: r = func_800596B8(arg0, arg1, arg2); break;
     case 0x23: r = func_800596EC(arg0, arg1, arg2); break;

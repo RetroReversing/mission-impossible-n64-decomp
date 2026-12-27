@@ -25,7 +25,7 @@ M2C_UNK scriptMoveActorToSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaceActorOnSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005C9D4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CA5C(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005CAE4(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptPlayObjAnim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CBCC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CC50(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CCD4(s32, s32, M2C_UNK);           /* extern */
@@ -194,7 +194,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005CA5C(arg0, arg1, arg2);
         return;
     case 0x69:
-        func_8005CAE4(arg0, arg1, arg2);
+        scriptPlayObjAnim(arg0, arg1, arg2);
         return;
     case 0x6B:
         func_8005CDB8(arg0, arg1, arg2);

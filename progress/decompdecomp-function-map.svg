@@ -308,7 +308,7 @@
 <g><title>pathCellContains: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80008D5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>startPathSearch: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearPathGrid: {&#x27;matched&#x27;: 1}</title>
@@ -404,7 +404,7 @@
 <g><title>pauseSoundSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C860: {&#x27;matched&#x27;: 1}</title>
+<g><title>resumeSoundSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000C948: {&#x27;matched&#x27;: 1}</title>
@@ -1013,7 +1013,7 @@
 <g><title>resolveSweepPosition: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80026180: {&#x27;matched&#x27;: 1}</title>
+<g><title>objPlaceAtSpawn: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>faceActorToward: {&#x27;matched&#x27;: 1}</title>
@@ -2312,7 +2312,7 @@
 <g><title>func_8005368C: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800536B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorInitTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>playAnim: {&#x27;matched&#x27;: 1}</title>
@@ -2795,7 +2795,7 @@
 <g><title>func_80059458: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059478: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptAddWall: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptAddCollisionSlots: {&#x27;matched&#x27;: 1}</title>
@@ -3020,7 +3020,7 @@
 <g><title>func_8005CA5C: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005CAE4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptPlayObjAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005CBCC: {&#x27;matched&#x27;: 1}</title>
@@ -3029,7 +3029,7 @@
 <g><title>func_8005CC50: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005CCD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStartActorTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005CDB8: {&#x27;matched&#x27;: 1}</title>
@@ -3470,7 +3470,7 @@
 <g><title>func_8006255C: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800625DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorTestState: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800625F0: {&#x27;matched&#x27;: 1}</title>
