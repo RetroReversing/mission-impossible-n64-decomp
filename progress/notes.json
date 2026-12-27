@@ -561,7 +561,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c7ad753eee1f80e0b9a7321b415809d50b611065d8d67491c2d7f0ab9ffad3c7"
  },
  {
-  "function": "_timeToSamplesNoRound",
+  "function": "timeToSamplesNoRound",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 72-byte function fingerprint c86d034723f946c8dc9c22d64e28949a6ebf5914; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795875420.995913,
@@ -3971,6 +3971,15 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:35e12f5966ae446d133c308a051113a7d87a8899cdde95bd265d31f4d3865c05"
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 76-byte function fingerprint 91f065a1bf9a3d79f758a4cbf16b00ef58171eee; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1797208097.082206,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:06eea494e80f151c0adf41f003822bb0d5273240b7a5223d72d9768f7f78d21f"
  },
  {
   "function": "initInodeCache",
@@ -7451,14 +7460,5 @@
   "created_at": 1798342089.1842828,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "__osPfsSelectBank",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 76-byte function fingerprint 91f065a1bf9a3d79f758a4cbf16b00ef58171eee; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1797208097.082206,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:06eea494e80f151c0adf41f003822bb0d5273240b7a5223d72d9768f7f78d21f"
  }
 ]

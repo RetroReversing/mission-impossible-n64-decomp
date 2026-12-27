@@ -5,7 +5,7 @@ void *cacheCreateTable(u16, s32);
 s32 getBankEntryCount(s32);
 Entry *loadBank(s32, u32);
 void *taskAlloc(s32);
-extern u8 D_63E510[], D_785160[];
+extern u8 bankArchiveRomEnd[], radarBlipRomStart[];
 extern s32 osTvType;
 extern void *animCache;
 extern f32 *animAverages;
@@ -35,7 +35,7 @@ void initAnimBanks(void) {
     u32 n;
     u32 i;
 
-    animBankArchive = loadArchive(D_63E510, D_785160);
+    animBankArchive = loadArchive(bankArchiveRomEnd, radarBlipRomStart);
     animCache = cacheCreateTable(0xC, osTvType ? 0x2A30 : 0x2328);
     n = getBankEntryCount(animBankArchive);
     animInfos = loadBank(animBankArchive, n - 1);

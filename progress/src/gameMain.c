@@ -22,9 +22,9 @@ void func_80028CB8(void); /* matched callee */
 void func_80035CC0(void); /* matched callee */
 void func_80046140(void); /* matched callee */
 void func_80046BF8(void); /* matched callee */
-void func_80053310(void); /* matched callee */
+void initBankArchive(void); /* matched callee */
 void initBankSystem(void); /* matched callee */
-void func_800632B8(void); /* matched callee */
+void loadRadarBlipArchive(void); /* matched callee */
 void func_8006858C(s32); /* matched callee */
 s32 initRomDma(s32); /* matched callee */
 void func_8006C84C(s32, s32); /* matched callee */
@@ -60,13 +60,13 @@ extern M2C_UNK haltGame;
     func_80035CC0();
     func_80028CB8();
     initAnimBanks();
-    func_80053310();
+    initBankArchive();
     initBankSystem();
     initShadowVerts();
     initMessageState();
     loadTextArchive();
     func_80046140();
-    func_800632B8();
+    loadRadarBlipArchive();
     osViSetSpecialFeatures(0x55U);
 loop_1:
     runPromptScreen();

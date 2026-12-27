@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 void func_8006E41C(s32); /* matched callee */
 s32 loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
-extern M2C_UNK D_7FF7C0;
+extern M2C_UNK radarBlipRomEnd;
 extern s32 D_80093CF0;
 extern M2C_UNK D_801470;
 
 void func_80035CC0(void) {
     s32 temp_v0;
 
-    temp_v0 = loadArchive(&D_7FF7C0, &D_801470);
+    temp_v0 = loadArchive(&radarBlipRomEnd, &D_801470);
     D_80093CF0 = temp_v0;
     func_8006E41C(temp_v0);
 }

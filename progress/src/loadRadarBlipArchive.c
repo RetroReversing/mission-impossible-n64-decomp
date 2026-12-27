@@ -19,16 +19,16 @@ extern f32 m2c_fbits;
 int getBankEntryCount(char *); /* matched callee */
 M2C_UNK allocRadarBlips();                            /* extern */
 s8 *loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
-extern M2C_UNK D_785160;
-extern M2C_UNK D_7FF7C0;
+extern M2C_UNK radarBlipRomStart;
+extern M2C_UNK radarBlipRomEnd;
 extern s8 *radarBlipBank;
 extern s16 radarBlipCount;
 
-void func_800632B8(void) {
-    s8 *temp_v0;
+/* Loads the radar blip archive from ROM into radarBlipBank, records its entry count, and allocates the blip slots. */ void loadRadarBlipArchive(void) {
+    s8 *archive;
 
-    temp_v0 = loadArchive(&D_785160, &D_7FF7C0);
-    radarBlipBank = temp_v0;
-    radarBlipCount = getBankEntryCount(temp_v0);
+    archive = loadArchive(&radarBlipRomStart, &radarBlipRomEnd);
+    radarBlipBank = archive;
+    radarBlipCount = getBankEntryCount(archive);
     allocRadarBlips();
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void setMusicTrack(u16); /* matched callee */
-void func_8000D73C(s32, s32); /* matched callee */
+void setMusicTrackVolume(s32, s32); /* matched callee */
 M2C_UNK startSfxVoices(u16, s32, u16);               /* extern */
 extern s32 soundSourceObj;
 extern u16 pendingSoundId;
@@ -31,7 +31,7 @@ extern u8 pendingSoundVol;
                 setMusicTrack(pendingSoundId);
                 return;
             }
-            func_8000D73C((s32) pendingSoundId, 0x80);
+            setMusicTrackVolume((s32) pendingSoundId, 0x80);
             return;
         }
         startSfxVoices(pendingSoundId, soundSourceObj, pendingSoundParam);

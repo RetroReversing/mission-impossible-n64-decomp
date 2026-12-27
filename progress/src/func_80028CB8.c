@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 s32 loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
 extern M2C_UNK textArchiveRomEnd;
-extern M2C_UNK D_487550;
+extern M2C_UNK bankArchiveRomStart;
 extern s32 bankArchive;
 
 void func_80028CB8(void) {
-    bankArchive = loadArchive(&textArchiveRomEnd, &D_487550);
+    bankArchive = loadArchive(&textArchiveRomEnd, &bankArchiveRomStart);
 }

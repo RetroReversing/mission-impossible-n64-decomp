@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798353800.2249951,
- "revision": 2542,
+ "saved_at": 1798353914.9854348,
+ "revision": 2544,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "524764:2148005340": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "__osPfsSelectBank",
-   "vram": 2148005340
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -1089,7 +1075,7 @@
    "matched_by": "",
    "readable": true
   },
-  "func_8000D73C": {
+  "setMusicTrackVolume": {
    "vram": 2147538748,
    "matched_by": "claude-haiku-79",
    "readable": false
@@ -2851,11 +2837,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80036070": {
+  "freeSlotPools": {
    "vram": 2147704944,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80036070.c"
+   "readable": true
   },
   "func_800360B8": {
    "vram": 2147705016,
@@ -3970,7 +3955,7 @@
   "menuInputReady": {
    "vram": 2147781736,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80048CB0": {
    "vram": 2147781808,
@@ -4298,10 +4283,10 @@
    "matched_by": "manual-29164158856a4626",
    "readable": true
   },
-  "func_80053310": {
+  "initBankArchive": {
    "vram": 2147824400,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80053358": {
    "vram": 2147824472,
@@ -6274,8 +6259,7 @@
   "func_80060F18": {
    "vram": 2147880728,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80060F18.c"
+   "readable": false
   },
   "scriptSetDrawColor": {
    "vram": 2147880800,
@@ -6309,11 +6293,10 @@
    "readable": false,
    "build": "src/main/func_8006113C.c"
   },
-  "func_80061168": {
+  "scriptSetMusicTrack": {
    "vram": 2147881320,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80061168.c"
+   "readable": true
   },
   "scriptShowSubtitle": {
    "vram": 2147881392,
@@ -6580,10 +6563,10 @@
    "matched_by": "codex-gpt-6.1-terra-17",
    "readable": true
   },
-  "func_800632B8": {
+  "loadRadarBlipArchive": {
    "vram": 2147889848,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80063300": {
    "vram": 2147889920,
@@ -7813,11 +7796,10 @@
    "readable": false,
    "build": "src/main/_freePVoice.c"
   },
-  "_timeToSamplesNoRound": {
+  "timeToSamplesNoRound": {
    "vram": 2147955332,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/_timeToSamplesNoRound.c"
+   "readable": true
   },
   "timeUsToSamples": {
    "vram": 2147955404,
@@ -8081,8 +8063,7 @@
   "__osResetGlobalIntMask": {
    "vram": 2147971088,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osResetGlobalIntMask.c"
+   "readable": true
   },
   "osSendMesg": {
    "vram": 2147971168,
@@ -8149,7 +8130,7 @@
   "osYieldThread": {
    "vram": 2147973216,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "debugAssertFail": {
    "vram": 2147973296,
@@ -8668,8 +8649,7 @@
   "osEPiRawWriteIo": {
    "vram": 2148007792,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osEPiRawWriteIo.c"
+   "readable": true
   },
   "__osLeoInterrupt": {
    "vram": 2148007872,
@@ -9749,7 +9729,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000D73C",
+   "name": "setMusicTrackVolume",
    "vram": 2147538748,
    "size": 72,
    "status": "open"
@@ -11783,7 +11763,7 @@
    "status": "open"
   },
   {
-   "name": "func_80036070",
+   "name": "freeSlotPools",
    "vram": 2147704944,
    "size": 72,
    "status": "open"
@@ -13433,7 +13413,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053310",
+   "name": "initBankArchive",
    "vram": 2147824400,
    "size": 72,
    "status": "open"
@@ -15731,7 +15711,7 @@
    "status": "open"
   },
   {
-   "name": "func_80061168",
+   "name": "scriptSetMusicTrack",
    "vram": 2147881320,
    "size": 72,
    "status": "open"
@@ -16025,7 +16005,7 @@
    "status": "open"
   },
   {
-   "name": "func_800632B8",
+   "name": "loadRadarBlipArchive",
    "vram": 2147889848,
    "size": 72,
    "status": "open"
@@ -17459,7 +17439,7 @@
    "status": "open"
   },
   {
-   "name": "_timeToSamplesNoRound",
+   "name": "timeToSamplesNoRound",
    "vram": 2147955332,
    "size": 72,
    "status": "open"
@@ -19075,6 +19055,18 @@
    "kind": "data"
   },
   {
+   "name": "radarBlipRomStart",
+   "address": 7885152,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "radarBlipRomEnd",
+   "address": 8386496,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "osTvType",
    "address": 2147484416,
    "size": 4,
@@ -19774,6 +19766,12 @@
    "name": "setMusicTrack",
    "address": 2147538352,
    "size": 396,
+   "kind": "func"
+  },
+  {
+   "name": "setMusicTrackVolume",
+   "address": 2147538748,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -21112,6 +21110,12 @@
    "name": "collisionSlotsInit",
    "address": 2147704704,
    "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "freeSlotPools",
+   "address": 2147704944,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -23557,6 +23561,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetMusicTrack",
+   "address": 2147881320,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "scriptShowSubtitle",
    "address": 2147881392,
    "size": 100,
@@ -23710,6 +23720,12 @@
    "name": "ceilLog2",
    "address": 2147889760,
    "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "loadRadarBlipArchive",
+   "address": 2147889848,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -24757,7 +24773,7 @@
    "kind": "func"
   },
   {
-   "name": "_timeToSamplesNoRound",
+   "name": "timeToSamplesNoRound",
    "address": 2147955332,
    "size": 72,
    "kind": "func"
@@ -32032,7 +32048,7 @@
   },
   {
    "address": 2148089092,
-   "type": "Rec2C *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32042,7 +32058,7 @@
   },
   {
    "address": 2148089100,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32702,7 +32718,7 @@
   },
   {
    "address": 2148124480,
-   "type": "Tab *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32752,7 +32768,7 @@
   },
   {
    "address": 2148129968,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -34433,6 +34449,7 @@
   "__osPfsGetStatus": "os",
   "__osPfsRequestOneChannel": "os",
   "__osPfsSelectBank": "disk",
+  "__osResetGlobalIntMask": "os",
   "__osSetTimerIntr": "os",
   "__osSiCreateAccessQueue": "os",
   "__osSiGetAccess": "os",
@@ -34695,6 +34712,7 @@
   "freeObjBuffers": "disk",
   "freeObjData": "ai",
   "freeRadarBlip": "hud",
+  "freeSlotPools": "collision",
   "freeStageLists": "ai",
   "freeTaskListSlot": "ai",
   "freeTaskPools": "ai",
@@ -34757,6 +34775,7 @@
   "inflateFromSource": "disk",
   "inflateStored": "disk",
   "initAnimBanks": "audio",
+  "initBankArchive": "disk",
   "initBankSystem": "disk",
   "initControllerPaks": "disk",
   "initControllers": "disk",
@@ -34806,6 +34825,7 @@
   "loadFont": "gfx",
   "loadPakEntryByName": "disk",
   "loadPathGrid": "ai",
+  "loadRadarBlipArchive": "hud",
   "loadRectList": "collision",
   "loadSaveSlot": "save",
   "loadSaveSlots": "save",
@@ -34827,6 +34847,7 @@
   "menuCountItems": "menu",
   "menuFindNextItem": "menu",
   "menuHasElapsed": "menu",
+  "menuInputReady": "menu",
   "menuResetSlots": "menu",
   "menuRunScreen": "menu",
   "menuSetEntryBits": "menu",
@@ -34856,6 +34877,7 @@
   "osCreateViManager": "gfx",
   "osDestroyThread": "os",
   "osEPiRawStartDma": "disk",
+  "osEPiRawWriteIo": "os",
   "osEepromRead": "save",
   "osJamMesg": "disk",
   "osLeoDiskInit": "disk",
@@ -34875,6 +34897,7 @@
   "osViSetMode": "os",
   "osViSetSpecialFeatures": "gfx",
   "osVirtualToPhysical": "os",
+  "osYieldThread": "os",
   "padThreadMain": "menu",
   "pairActorCheckDone": "camera",
   "pakStatusThread": "disk",
@@ -35269,6 +35292,7 @@
   "taskPoolFree": "disk",
   "taskRealloc": "disk",
   "textWidth": "gfx",
+  "timeToSamplesNoRound": "audio",
   "timeUsToSamples": "audio",
   "timerStart": "os",
   "traceGridLine": "ai",

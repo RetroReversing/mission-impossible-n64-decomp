@@ -2,18 +2,18 @@
 s32 getFirstPadButtons();                                /* extern */
 extern u8 menuButtonLatch;
 
-s32 menuInputReady(void) {
-    s32 var_v0;
+/* Returns 1 when menu input may be accepted. While menuButtonLatch is set, it waits until A, B and Start are all released, then clears the latch and returns 1. */ s32 menuInputReady(void) {
+    s32 ready;
 
     if (menuButtonLatch != 0) {
-        var_v0 = 0;
+        ready = 0;
         if (!(getFirstPadButtons() & 0xD000)) {
             menuButtonLatch = 0;
             return 1;
         }
         /* Duplicate return node #4. Try simplifying control flow for better match */
-        return var_v0;
+        return ready;
     }
-    var_v0 = 1;
-    return var_v0;
+    ready = 1;
+    return ready;
 }

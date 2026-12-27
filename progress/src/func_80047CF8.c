@@ -59,7 +59,7 @@ void freeAreaData(void);
 void updateRoomVisibility(s32, s32);
 void buildNodeAreaLists(s32);
 void func_80035E04(void);
-void func_80036070(void);
+void freeSlotPools(void);
 s32 func_8003A60C(void);
 void func_8003A618(s32);
 void func_8003A630(s16);
@@ -443,7 +443,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_80063300();
     func_80055204();
     func_80029B20();
-    func_80036070();
+    freeSlotPools();
     func_80030454();
     setMenuButtonLatch(1);
     return ret;

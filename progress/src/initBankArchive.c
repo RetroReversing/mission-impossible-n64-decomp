@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 s32 cacheCreateTable(M2C_UNK, M2C_UNK);                /* extern */
 s32 loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
-extern M2C_UNK D_487550;
-extern M2C_UNK D_63E510;
+extern M2C_UNK bankArchiveRomStart;
+extern M2C_UNK bankArchiveRomEnd;
 extern s32 bankSlotTable;
 extern s32 bankArchiveBase;
 
-void func_80053310(void) {
-    bankArchiveBase = loadArchive(&D_487550, &D_63E510);
+/* Loads the bank archive from its ROM range and creates the 30-slot bank table cache. */ void initBankArchive(void) {
+    bankArchiveBase = loadArchive(&bankArchiveRomStart, &bankArchiveRomEnd);
     bankSlotTable = cacheCreateTable(0x1E, 0);
 }

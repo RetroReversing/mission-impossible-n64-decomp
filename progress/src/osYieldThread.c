@@ -52,13 +52,13 @@ static inline char *inline_fn()
 
 /* Marks the current thread as yielding (state 2 at the thread's +0x10 field) and
  * hands the run queue at __osRunQueue to __osEnqueueAndYield, with interrupts masked. */
-void osYieldThread(void)
+/* Marks the running thread as yielding and enqueues it on the run queue, with interrupts masked. */ void osYieldThread(void)
 {
-  int new_var;
-  s32 saved;
-  saved = __osDisableInt();
-  new_var = 2;
-  *((s16 *) inline_fn()) = new_var;
+  int yieldState;
+  s32 savedInt;
+  savedInt = __osDisableInt();
+  yieldState = 2;
+  *((s16 *) inline_fn()) = yieldState;
   __osEnqueueAndYield(&__osRunQueue, 2);
-  __osRestoreInt(saved);
+  __osRestoreInt(savedInt);
 }
