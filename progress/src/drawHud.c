@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 void setMenuPendingFlag4(s32); /* matched callee */
-void setMenuFlagA(s32); /* matched callee */
-void setMenuFlagB(s32); /* matched callee */
+void setMenuPendingFlag2(s32); /* matched callee */
+void setMenuPendingFlag1(s32); /* matched callee */
 s32 hasMessage(void); /* matched callee */
 u8 func_8003BE4C(void); /* matched callee */
 void func_800562E4(s8); /* matched callee */
@@ -36,8 +36,8 @@ extern u8 D_80093A90;
     if (D_800862C5 != 0) {
         D_800862C5 = 0;
         setMenuPendingFlag4(0);
-        setMenuFlagA(0);
-        setMenuFlagB(0);
+        setMenuPendingFlag2(0);
+        setMenuPendingFlag1(0);
         func_800562E4(1);
     }
     updateBlinkTimers();

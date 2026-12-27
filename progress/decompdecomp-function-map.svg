@@ -1043,10 +1043,10 @@
 <g><title>setMenuPendingFlag4: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>setMenuFlagA: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMenuPendingFlag2: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>setMenuFlagB: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMenuPendingFlag1: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80027318: {&#x27;matched&#x27;: 1}</title>
@@ -1205,7 +1205,7 @@
 <g><title>setObjBoundsBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80028CB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadBankArchive: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>flushBankCache: {&#x27;matched&#x27;: 1}</title>
@@ -1244,7 +1244,7 @@
 <g><title>func_800294B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800294C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getItemBoundsSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setObjBoundsType: {&#x27;matched&#x27;: 1}</title>
@@ -1505,7 +1505,7 @@
 <g><title>getWallSlotEndpoints: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A5D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>isSlotActive: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003A60C: {&#x27;matched&#x27;: 1}</title>
@@ -2492,7 +2492,7 @@
 <g><title>attachObjBoundsTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800551A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeObjTaskPoolEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800551E0: {&#x27;matched&#x27;: 1}</title>
@@ -4604,7 +4604,7 @@
 <g><title>__scExec: {&#x27;aside&#x27;: 1}</title>
 <rect x="100.000" y="350" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>__scYield: {&#x27;matched&#x27;: 1}</title>
+<g><title>scYieldGfxTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__scSchedule: {&#x27;matched&#x27;: 1}</title>

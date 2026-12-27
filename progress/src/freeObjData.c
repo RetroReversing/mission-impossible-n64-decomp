@@ -1,6 +1,6 @@
 void freeObjTaskTable(void *);
 void freeObjTaskBuffer(void *);
-void func_800551A4(void *);
+void freeObjTaskPoolEntry(void *);
 void taskPoolFree(void *);
 
 /* Frees an object's type-specific data (chosen by the type byte at 0x12), its two buffers at 0x8 and 0xC, and resets the two u16 fields at 0x68 and 0x6A to 0xFFFF. */
@@ -18,7 +18,7 @@ void freeObjData(void *obj) {
         freeObjTaskBuffer(obj);
         break;
     case 2:
-        func_800551A4(obj);
+        freeObjTaskPoolEntry(obj);
         break;
     }
     sub = ((void **) obj)[2];

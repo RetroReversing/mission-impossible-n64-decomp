@@ -139,7 +139,7 @@ None recognised.
 | `0x80077F40` | [\_\_scTaskComplete](../src/main/__scTaskComplete.c "[[__scTaskComplete]]") | `__scTaskComplete` | libultra | Scheduler helper: checks whether a task is fully done and, if so, sends its completion message; returns 1 if done. | Its name |
 | `0x80077FF0` | [\_\_scAppendList](../src/main/__scAppendList.c "[[__scAppendList]]") | `__scAppendList` | libultra | Scheduler helper: appends a task to the audio or graphics queue it belongs to. | Its name |
 | `0x8007809C` | `__scExec` | `__scExec` | libultra | Scheduler helper: starts a task on the RSP (and RDP, for graphics) and marks those units busy. | Its name |
-| `0x800781D0` | [\_\_scYield](../src/main/__scYield.c "[[__scYield]]") | `__scYield` | libultra | Scheduler helper: asks the running graphics task on the RSP to yield so an audio task can run. | Its name |
+| `0x800781D0` | `__scYield` | `__scYield` | libultra | Scheduler helper: asks the running graphics task on the RSP to yield so an audio task can run. | Its name |
 | `0x80078208` | [\_\_scSchedule](../src/main/__scSchedule.c "[[__scSchedule]]") | `__scSchedule` | libultra | Scheduler helper: picks the next audio and graphics tasks that can run given which units are free. | Its name |
 | `0x80078420` | [osEepromRead](../src/main/osEepromRead.c "[[osEepromRead]]") | `osEepromRead` | libultra | Reads one 8-byte block of the cartridge EEPROM at the given block address. | Its name |
 | `0x800785B4` | `__osPackEepReadData` | `__osPackEepReadData` | libultra | Builds the joybus command block to read an EEPROM block. | Its name |

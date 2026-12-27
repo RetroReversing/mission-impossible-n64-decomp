@@ -172,3 +172,12 @@ typedef struct EntryTable {
     void *entries;
     s32 handle;
 } EntryTable;
+
+/* Scheduler state as scYieldGfxTask sees it: curRSPTask is the task the RSP is running now. */
+typedef struct SchedRspState {
+    u8 pad0[0x274];
+    OSScTask *curRSPTask;
+} SchedRspState;
+
+#define M_GFXTASK 1      /* OSScTask listType of a graphics task */
+#define OS_SC_YIELD 0x10 /* OSScTask state bit: the task asked to yield the RSP */

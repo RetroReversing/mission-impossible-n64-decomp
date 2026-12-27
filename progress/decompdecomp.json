@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798355555.3916411,
- "revision": 2584,
+ "saved_at": 1798355776.25575,
+ "revision": 2590,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2092,15 +2092,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "setMenuFlagA": {
+  "setMenuPendingFlag2": {
    "vram": 2147644080,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "setMenuFlagB": {
+  "setMenuPendingFlag1": {
    "vram": 2147644132,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80027318": {
    "vram": 2147644184,
@@ -2374,10 +2374,10 @@
    "matched_by": "manual-5514616d54f146f2",
    "readable": true
   },
-  "func_80028CB8": {
+  "loadBankArchive": {
    "vram": 2147650744,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "flushBankCache": {
    "vram": 2147650796,
@@ -2442,10 +2442,10 @@
    "readable": false,
    "build": "src/main/func_800294B8.c"
   },
-  "func_800294C0": {
+  "getItemBoundsSlot": {
    "vram": 2147652800,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setObjBoundsType": {
    "vram": 2147652852,
@@ -2636,7 +2636,7 @@
   "isFadeActive": {
    "vram": 2147693564,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "loadAreaData": {
    "vram": 2147693616,
@@ -2886,11 +2886,10 @@
    "matched_by": "manual-69565bf1bc23432d",
    "readable": true
   },
-  "func_8003A5D4": {
+  "isSlotActive": {
    "vram": 2147722708,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8003A5D4.c"
+   "readable": true
   },
   "func_8003A60C": {
    "vram": 2147722764,
@@ -4606,11 +4605,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800551A4": {
+  "freeObjTaskPoolEntry": {
    "vram": 2147832228,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800551A4.c"
+   "readable": true
   },
   "func_800551E0": {
    "vram": 2147832288,
@@ -5171,8 +5169,7 @@
   "func_800598D8": {
    "vram": 2147850456,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800598D8.c"
+   "readable": false
   },
   "scriptActorInRect": {
    "vram": 2147850508,
@@ -6704,8 +6701,7 @@
   "offsetObjectPosition": {
    "vram": 2147910432,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/offsetObjectPosition.c"
+   "readable": true
   },
   "mtxSetTranslate": {
    "vram": 2147910488,
@@ -8150,10 +8146,10 @@
    "best_score": 550,
    "best_by": "autopilot"
   },
-  "__scYield": {
+  "scYieldGfxTask": {
    "vram": 2147975632,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__scSchedule": {
    "vram": 2147975688,
@@ -10862,13 +10858,13 @@
    "status": "open"
   },
   {
-   "name": "setMenuFlagA",
+   "name": "setMenuPendingFlag2",
    "vram": 2147644080,
    "size": 52,
    "status": "open"
   },
   {
-   "name": "setMenuFlagB",
+   "name": "setMenuPendingFlag1",
    "vram": 2147644132,
    "size": 52,
    "status": "open"
@@ -11186,7 +11182,7 @@
    "status": "open"
   },
   {
-   "name": "func_80028CB8",
+   "name": "loadBankArchive",
    "vram": 2147650744,
    "size": 52,
    "status": "open"
@@ -11264,7 +11260,7 @@
    "status": "open"
   },
   {
-   "name": "func_800294C0",
+   "name": "getItemBoundsSlot",
    "vram": 2147652800,
    "size": 52,
    "status": "open"
@@ -11786,7 +11782,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003A5D4",
+   "name": "isSlotActive",
    "vram": 2147722708,
    "size": 56,
    "status": "open"
@@ -13760,7 +13756,7 @@
    "status": "open"
   },
   {
-   "name": "func_800551A4",
+   "name": "freeObjTaskPoolEntry",
    "vram": 2147832228,
    "size": 56,
    "status": "open"
@@ -17984,7 +17980,7 @@
    "status": "asm"
   },
   {
-   "name": "__scYield",
+   "name": "scYieldGfxTask",
    "vram": 2147975632,
    "size": 56,
    "status": "open"
@@ -20620,13 +20616,13 @@
    "kind": "func"
   },
   {
-   "name": "setMenuFlagA",
+   "name": "setMenuPendingFlag2",
    "address": 2147644080,
    "size": 52,
    "kind": "func"
   },
   {
-   "name": "setMenuFlagB",
+   "name": "setMenuPendingFlag1",
    "address": 2147644132,
    "size": 52,
    "kind": "func"
@@ -20794,6 +20790,12 @@
    "kind": "func"
   },
   {
+   "name": "loadBankArchive",
+   "address": 2147650744,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "flushBankCache",
    "address": 2147650796,
    "size": 44,
@@ -20845,6 +20847,12 @@
    "name": "setObjValue",
    "address": 2147652768,
    "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "getItemBoundsSlot",
+   "address": 2147652800,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -21259,6 +21267,12 @@
    "name": "getWallSlotEndpoints",
    "address": 2147722604,
    "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "isSlotActive",
+   "address": 2147722708,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -22489,6 +22503,12 @@
    "name": "attachObjBoundsTask",
    "address": 2147831964,
    "size": 264,
+   "kind": "func"
+  },
+  {
+   "name": "freeObjTaskPoolEntry",
+   "address": 2147832228,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -25690,7 +25710,7 @@
    "kind": "func"
   },
   {
-   "name": "__scYield",
+   "name": "scYieldGfxTask",
    "address": 2147975632,
    "size": 56,
    "kind": "func"
@@ -32304,7 +32324,7 @@
   },
   {
    "address": 2148088512,
-   "type": "s8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32479,7 +32499,7 @@
   },
   {
    "address": 2148089092,
-   "type": "s32",
+   "type": "s8 *",
    "source": "match"
   },
   {
@@ -35165,6 +35185,8 @@
   "freeMessageFonts": "gfx",
   "freeObjBuffers": "disk",
   "freeObjData": "ai",
+  "freeObjTaskBuffer": "os",
+  "freeObjTaskPoolEntry": "disk",
   "freeObjTaskTable": "os",
   "freePartBuffers": "gfx",
   "freeParticleBuffers": "gfx",
@@ -35281,6 +35303,7 @@
   "isCamSnapBlocked": "camera",
   "isCellBlockedAtAngle": "ai",
   "isDrawEnabled": "gfx",
+  "isFadeActive": "gfx",
   "isInCone": "camera",
   "isLastMenuItemSpecial": "menu",
   "isObjInFrontOfPlayer": "camera",
@@ -35288,6 +35311,7 @@
   "isPointInBox": "collision",
   "isPosNear": "ai",
   "isPrevRectId": "ai",
+  "isSlotActive": "collision",
   "isSoundPlayingForObj": "audio",
   "isSpanInBox": "collision",
   "isSpecialSlotItem": "ai",
@@ -35298,6 +35322,7 @@
   "loadArchive": "disk",
   "loadAreaData": "collision",
   "loadBank": "disk",
+  "loadBankArchive": "disk",
   "loadBankByName": "disk",
   "loadBankParams": "disk",
   "loadCachedBank": "disk",
@@ -35352,6 +35377,7 @@
   "objSetPosition": "ai",
   "objSetSoundId": "audio",
   "offsetBehindHeading": "camera",
+  "offsetObjectPosition": "ai",
   "osAiSetFrequency": "audio",
   "osContGetReadData": "os",
   "osContStartReadData": "os",
@@ -35502,6 +35528,7 @@
   "saveCrc": "save",
   "saveCurrentSlot": "save",
   "saveMenuCursor": "menu",
+  "scYieldGfxTask": "os",
   "sceneFixupNode": "gfx",
   "sceneRelocateSplitTree": "gfx",
   "screenToRay": "camera",
@@ -35699,6 +35726,8 @@
   "setMenuActive": "menu",
   "setMenuCursor": "menu",
   "setMenuItemTextStyle": "menu",
+  "setMenuPendingFlag1": "menu",
+  "setMenuPendingFlag2": "hud",
   "setMenuPendingFlag4": "gfx",
   "setMessage": "hud",
   "setMessageExpireFrame": "hud",

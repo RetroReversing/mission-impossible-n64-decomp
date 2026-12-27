@@ -10,8 +10,8 @@ void getViewOrigin(f32 *, f32 *, f32 *);
 void cameraUpdateView(Dir *);
 Ent **getActorList(void);
 s16 *getPrevRectIds(void);
-void setMenuFlagA(s32);
-void setMenuFlagB(s32);
+void setMenuPendingFlag2(s32);
+void setMenuPendingFlag1(s32);
 void taskSetFlag(void *, s32, s32);
 void freeObjData(Ent *);
 u16 func_80003A04(Ent *);
@@ -60,8 +60,8 @@ void func_80002750(void) {
     out = getActorList();
     ids = getPrevRectIds();
     actorCount = 0;
-    setMenuFlagA(0);
-    setMenuFlagB(0);
+    setMenuPendingFlag2(0);
+    setMenuPendingFlag1(0);
     menuObjA = NULL;
     menuObjB = NULL;
     for (i = 0; i < count(); i++) {
@@ -155,14 +155,14 @@ void func_80002750(void) {
                     if (flag2(o, 0x100)) {
                         if ((o->type == 1 || o->type == 4) && o->dist < o->near) {
                             if (ABS(getPlayer()->pos.y - o->pos.y) < 150.0f && isObjInFrontOfPlayer(o)) {
-                                setMenuFlagA(1);
+                                setMenuPendingFlag2(1);
                                 if (menuObjA == NULL || o->dist < menuObjA->dist) {
                                     menuObjA = o;
                                 }
                             }
                         }
                         if (o->type == 0 && !flag2(o, 0x200) && o->dist < o->near && isObjInFrontOfPlayer(o)) {
-                            setMenuFlagB(1);
+                            setMenuPendingFlag1(1);
                             if (menuObjB == NULL || o->dist < menuObjB->dist) {
                                 menuObjB = o;
                             }

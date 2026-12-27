@@ -5,7 +5,7 @@ typedef struct { s16 pad0[2]; Pt3s a; Pt3s b; } Box3s;
 typedef struct { s32 pad0; Box3s *box; u8 pad8[0xA]; u8 type; u8 pad13[5]; V3 pos; } Obj;
 
 void getViewOrigin(f32 *, f32 *, f32 *);
-void func_800294C0(Box3s *, u16);
+void getItemBoundsSlot(Box3s *, u16);
 void spawnPuff(Pt3s *, f32, f32, s16, s16, s32);
 void spawnBoxSmallPuffGrid(Obj *, s16, s16);
 void spawnBoxPuffs(Obj *, s16, s16);
@@ -51,7 +51,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     pos.y = arg0->pos.y;
     pos.z = arg0->pos.z;
     if (arg0->type == 1 && (arg1 >= 0)) {
-        func_800294C0(arg0->box, arg1);
+        getItemBoundsSlot(arg0->box, arg1);
     } else if (arg0->type == 1 && (arg1 == -2)) {
         spawnBoxSmallPuffGrid(arg0, arg2, arg3);
         return;

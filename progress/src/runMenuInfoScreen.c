@@ -16,7 +16,7 @@ void func_8005368C(void);
 void func_80054A64(void);
 void func_80054F58(void);
 void attachObjBoundsTask(Obj *);
-void func_800551A4(Obj *);
+void freeObjTaskPoolEntry(Obj *);
 void clearBankSlotsCache(void);
 void func_80003B3C(Obj *, s32);
 Cmd *beginFrameDl(void);
@@ -126,7 +126,7 @@ s32 runMenuInfoScreen(s16 index) {
                     menuButtonLatch = 1;
                     waitGfxTaskAcks();
                     func_800286B8(textTable);
-                    func_800551A4(&obj);
+                    freeObjTaskPoolEntry(&obj);
                     hideMenuBlips(menuInfoIcons);
                     clearBankSlotsCache();
                     return 1;
@@ -136,7 +136,7 @@ s32 runMenuInfoScreen(s16 index) {
                     menuButtonLatch = 1;
                     waitGfxTaskAcks();
                     func_800286B8(textTable);
-                    func_800551A4(&obj);
+                    freeObjTaskPoolEntry(&obj);
                     hideMenuBlips(menuInfoIcons);
                     clearBankSlotsCache();
                     return 0;
@@ -146,14 +146,14 @@ s32 runMenuInfoScreen(s16 index) {
                     menuButtonLatch = 1;
                     waitGfxTaskAcks();
                     func_800286B8(textTable);
-                    func_800551A4(&obj);
+                    freeObjTaskPoolEntry(&obj);
                     hideMenuBlips(menuInfoIcons);
                     clearBankSlotsCache();
                     return -altExit;
                 }
             }
             if (moveMenuCursor(&index, &entry, 0, 0)) {
-                func_800551A4(&obj);
+                freeObjTaskPoolEntry(&obj);
                 freeCachesForHeap();
                 scroll = 0;
                 break;

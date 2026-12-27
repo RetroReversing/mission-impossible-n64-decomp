@@ -1,8 +1,8 @@
 s32 getMenuObjA(void);
 s32 getMenuObjB(void);
 u16 getButtonsPressed(void);
-void setMenuFlagA(s32);
-void setMenuFlagB(s32);
+void setMenuPendingFlag2(s32);
+void setMenuPendingFlag1(s32);
 s32 hasMessage(void);
 s32 testPlayerFlag(s32);
 s32 getPlayer(void);
@@ -67,7 +67,7 @@ extern u8 menuPendingFlags;
             return 0;
         }
         setMenuState(0);
-        setMenuFlagA(0);
+        setMenuPendingFlag2(0);
         if (*(u16 *) ((s8 *) getMenuObjA() + 0x6A) == 0xFFFF) {
             return 0;
         }
@@ -85,7 +85,7 @@ extern u8 menuPendingFlags;
         return 0;
     }
     setMenuState(0);
-    setMenuFlagB(0);
+    setMenuPendingFlag1(0);
     if (*(u16 *) ((s8 *) getMenuObjB() + 0x6A) == 0xFFFF) {
         return 0;
     }

@@ -1,12 +1,12 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern f32 fadeStep;
 
-s32 isFadeActive(void) {
-    s32 var_v0;
+/* Returns 1 while a screen fade is running (fadeStep is nonzero), otherwise 0. */ s32 isFadeActive(void) {
+    s32 active;
 
-    var_v0 = 1;
+    active = 1;
     if ((f64) fadeStep == 0.0) {
-        var_v0 = 0;
+        active = 0;
     }
-    return var_v0;
+    return active;
 }

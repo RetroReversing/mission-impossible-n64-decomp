@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void initMessageState(void); /* matched callee */
 void loadTextArchive(void); /* matched callee */
-void func_80028CB8(void); /* matched callee */
+void loadBankArchive(void); /* matched callee */
 void loadRadarBlips(void); /* matched callee */
 void initSaveSystem(void); /* matched callee */
 void func_80046BF8(void); /* matched callee */
@@ -58,7 +58,7 @@ extern M2C_UNK haltGame;
     func_8006C860((s32) &haltGame);
     func_80046BF8();
     loadRadarBlips();
-    func_80028CB8();
+    loadBankArchive();
     initAnimBanks();
     initBankArchive();
     initBankSystem();

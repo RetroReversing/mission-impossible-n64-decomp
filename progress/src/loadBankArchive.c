@@ -21,6 +21,7 @@ extern M2C_UNK textArchiveRomEnd;
 extern M2C_UNK bankArchiveRomStart;
 extern s32 bankArchive;
 
-void func_80028CB8(void) {
+/* Loads the bank archive, which lies in ROM between the end of the text archive and the start of the bank archive's own ROM range. */
+void loadBankArchive(void) {
     bankArchive = loadArchive(&textArchiveRomEnd, &bankArchiveRomStart);
 }
