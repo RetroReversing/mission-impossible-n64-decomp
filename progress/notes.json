@@ -2478,7 +2478,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6aa1c64e0a54c19262a0413ba1330ce76eb8cf1abee33b9f40e44d5213a890e1"
  },
  {
-  "function": "func_80041784",
+  "function": "queueTimedEvent",
   "text": "func_80041784 best 1880 with s16 params, u16 i, u16 idx = D_80093F38, timer chain. Target reads D_80093F38 twice and sign-extends arg0 at entry; several variants tried, none better.\ns16 params with u16 idx local, timer chain; plus variants s32 params with (s16) compares, u16 i with direct D_80093F38 reads, s32 with sext local.\nBest 1880 (69.1%). Remaining: D_80093F38 register allocation (target reloads into v1 for the second use) and branch order of the arg0==2 / 0x2D chain.",
   "by": "claude-haiku-78",
   "created_at": 1797193892.033812,
@@ -2487,7 +2487,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d1934a617386486bb9cf685eff3a8771f4afde82795fd59559ac140fa4ad9e42"
  },
  {
-  "function": "func_80063764",
+  "function": "radarCenterBlip",
   "text": "func_80063764 best 670 (89%): base = *(u8**)(D_8008C524 + arg0*12); count = u16 at base+0; flag = ((u16)(base+2) & 0x30) != 0 << 2; do/while over k with off = *(s32*)(tbl+k*4+flag), e = base+off; e->d==0 -> sum a; e->c==0 -> sum b; call func_800638FC(arg0, sum/2, sum/2) with s16 casts. Target: sums zeroed first (t0, a3), count kept in t1, k in a2.\nTable-driven do/while over u8 *base with flag = ((u16)(base+2) & 0x30) != 0 shifted by 2, entry = base + *(s32*)(tbl + k*4 + flag), d-check adds e->a, c-check adds e->b, loop compares k < count without a cast, call with (s16) sums / 2.\nScore 670 (89.0%). Remaining differences are register allocation of the two sums and k, and the order in which tbl+k*4 and flag are added; swapping sum names, operand order in the index, and adding the cast back were all no better.",
   "by": "claude-haiku-78",
   "created_at": 1797193980.348274,
@@ -2900,7 +2900,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e7cabdd15a9f69c50df5453ec479b5b087b69c0920d9ca85aa3db68000153cea"
  },
  {
-  "function": "func_8000817C",
+  "function": "pathInsertCell",
   "text": "u16 j with buf[j] stores and j=i / j=i++ reordering\nscored 740 (worse); saved best 15 unchanged",
   "by": "claude-haiku-79",
   "created_at": 1797197892.569128,
@@ -6717,7 +6717,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:57df4d71ae92897c0b263ea54c8a0ab7a5580356df0a1770c233d874e5790b50"
  },
  {
-  "function": "func_80041784",
+  "function": "queueTimedEvent",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3700 under its own settings (the saved C: 1130); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703404.1450398,
@@ -7172,7 +7172,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e5fa6236132ad82b17b76abc7e0d9eb478d4f1fa276d328d71a054b4a1c2a8f8"
  },
  {
-  "function": "func_80041784",
+  "function": "queueTimedEvent",
   "text": "Compared offset view and loop guard (680), pointer walk (1855), and branch orientation (cached 680). Timer selection remains divergent and progress budget is exhausted.\nOffset view, pointer walk, loop guard and branch orientation\n680 unchanged except pointer walk worsened to 1855",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798045896.2917252,
@@ -7252,7 +7252,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:32099d351829007767380df33acddb92493651631f17d2fc3cac7bfc028f70a7"
  },
  {
-  "function": "func_80041784",
+  "function": "queueTimedEvent",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3700 under its own settings (the saved C: 680); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798107537.145917,

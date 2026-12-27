@@ -28,7 +28,7 @@ typedef struct {
 } Rec;
 void func_80031B48(Packet **, Rec *);
 u16 func_800635E0(s16);
-void func_80063764(s16);
+void radarCenterBlip(s16);
 void func_80063928(s16, u16 *, u16 *);
 s32 guRandom(void);
 f32 sinRad(f32);
@@ -106,7 +106,7 @@ void func_80030978(Packet **arg0, Rec *p) {
     if (n > 1) {
         return;
     }
-    func_80063764(p->id);
+    radarCenterBlip(p->id);
     func_80063928(p->id, &cx, &cy);
     PKT(0xBC003806, D_80093BE8);
     if (p->type < 10) {

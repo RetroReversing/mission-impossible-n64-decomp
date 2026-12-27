@@ -20,7 +20,7 @@ extern u8 *roomVisible;
 u8 objHasFlags(Obj *, s32);
 u8 func_80003B2C(Obj *);
 void func_80063480(s16);
-void func_80063764(s16);
+void radarCenterBlip(s16);
 void func_80063928(s16, s16 *, s16 *);
 void func_80063858(s16, s32, Size **);
 void setEntryBounds(Entry *, Box *);
@@ -48,7 +48,7 @@ void drawEntryBoxGroup(Gfx **gfxp) {
             box.id = entry->frame + 0x2D;
             entry->frame++;
             func_80063480(box.id);
-            func_80063764(box.id);
+            radarCenterBlip(box.id);
             func_80063928(box.id, &box.ox, &box.oy);
             func_80063858(box.id, 0, &box.size);
             box.cx = box.ox;

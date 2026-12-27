@@ -9,7 +9,7 @@ void setBlipPos(s16, s16, s16);
 void func_80063928(s16, u16 *, u16 *);
 void func_8003C3C8(u16 *);
 void func_80063480(s16);
-void func_80063764(s16);
+void radarCenterBlip(s16);
 void drawBlip(s32, s16, s32);
 
 /* Picks the blip icon for the current area code and, if there is one, draws it at the player's position on the map. */ void drawCurrentAreaBlip(s32 layer) {
@@ -47,7 +47,7 @@ void drawBlip(s32, s16, s32);
     if (blipId != -1) {
         func_8003C3C8(myPos);
         func_80063480(blipId);
-        func_80063764(blipId);
+        radarCenterBlip(blipId);
         func_80063928(blipId, offset, &offset[1]);
         setBlipPos(blipId, (s16)(myPos[0] - offset[0] + 2), (s16)(myPos[1] - offset[1] - 1));
         drawBlip(layer, blipId, 0xFF);

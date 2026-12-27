@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798342836.02009,
- "revision": 2247,
+ "saved_at": 1798342952.1689768,
+ "revision": 2250,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -813,11 +813,10 @@
    "matched_by": "manual-39281c34cb1e4d03",
    "readable": true
   },
-  "func_8000817C": {
+  "pathInsertCell": {
    "vram": 2147516796,
    "matched_by": "manual-85fed89d40494cf7",
-   "readable": false,
-   "build": "src/main/func_8000817C.c"
+   "readable": true
   },
   "func_80008270": {
    "vram": 2147517040,
@@ -2596,7 +2595,8 @@
   "func_80029974": {
    "vram": 2147654004,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_80029974.c"
   },
   "partInit": {
    "vram": 2147654104,
@@ -2933,11 +2933,10 @@
    "readable": false,
    "build": "src/main/func_80035F48.c"
   },
-  "func_80035F80": {
+  "collisionSlotsInit": {
    "vram": 2147704704,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80035F80.c"
+   "readable": true
   },
   "func_80036070": {
    "vram": 2147704944,
@@ -3503,14 +3502,12 @@
   "func_80041740": {
    "vram": 2147751744,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80041740.c"
+   "readable": false
   },
-  "func_80041784": {
+  "queueTimedEvent": {
    "vram": 2147751812,
    "matched_by": "manual-5514616d54f146f2",
-   "readable": false,
-   "build": "src/main/func_80041784.c"
+   "readable": false
   },
   "func_80041878": {
    "vram": 2147752056,
@@ -3668,8 +3665,7 @@
   "func_80044CC4": {
    "vram": 2147765444,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_80044CC4.c"
+   "readable": false
   },
   "setEntryBounds": {
    "vram": 2147765656,
@@ -6918,10 +6914,10 @@
    "readable": false,
    "build": "src/main/func_800636A4.c"
   },
-  "func_80063764": {
+  "radarCenterBlip": {
    "vram": 2147891044,
    "matched_by": "manual-31c2eb34242347d3",
-   "readable": false
+   "readable": true
   },
   "func_80063858": {
    "vram": 2147891288,
@@ -9846,7 +9842,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000817C",
+   "name": "pathInsertCell",
    "vram": 2147516796,
    "size": 244,
    "status": "open"
@@ -12204,7 +12200,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035F80",
+   "name": "collisionSlotsInit",
    "vram": 2147704704,
    "size": 240,
    "status": "open"
@@ -12828,7 +12824,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041784",
+   "name": "queueTimedEvent",
    "vram": 2147751812,
    "size": 244,
    "status": "open"
@@ -16506,7 +16502,7 @@
    "status": "open"
   },
   {
-   "name": "func_80063764",
+   "name": "radarCenterBlip",
    "vram": 2147891044,
    "size": 244,
    "status": "open"
@@ -19736,6 +19732,12 @@
    "kind": "func"
   },
   {
+   "name": "pathInsertCell",
+   "address": 2147516796,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "isCellBlockedAtAngle",
    "address": 2147517048,
    "size": 800,
@@ -20768,6 +20770,12 @@
    "kind": "func"
   },
   {
+   "name": "collisionSlotsInit",
+   "address": 2147704704,
+   "size": 240,
+   "kind": "func"
+  },
+  {
    "name": "emitBoxVertices",
    "address": 2147710728,
    "size": 432,
@@ -20945,6 +20953,12 @@
    "name": "fireWeapon",
    "address": 2147739528,
    "size": 1160,
+   "kind": "func"
+  },
+  {
+   "name": "queueTimedEvent",
+   "address": 2147751812,
+   "size": 244,
    "kind": "func"
   },
   {
@@ -25070,6 +25084,18 @@
    "kind": "bss"
   },
   {
+   "name": "timedEvents",
+   "address": 2148089632,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "timedEventNext",
+   "address": 2148089656,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
    "name": "boxVerts",
    "address": 2148089664,
    "size": 7296,
@@ -27456,7 +27482,7 @@
   },
   {
    "address": 2148058404,
-   "type": "RadarBlip *",
+   "type": "Rec *",
    "source": "match"
   },
   {
@@ -28921,7 +28947,7 @@
   },
   {
    "address": 2148089092,
-   "type": "Slot *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -28931,7 +28957,7 @@
   },
   {
    "address": 2148089100,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -28946,7 +28972,7 @@
   },
   {
    "address": 2148089112,
-   "type": "Vertex *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -28956,7 +28982,7 @@
   },
   {
    "address": 2148089120,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -30701,7 +30727,7 @@
   },
   {
    "address": 2148247924,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -31392,6 +31418,7 @@
   "collectNearbyObjs": "collision",
   "collectVisibleActors": "ai",
   "collideNodeCollectAreas": "collision",
+  "collisionSlotsInit": "collision",
   "computeRampRate": "audio",
   "computeSweepBounds": "collision",
   "cordicAtanVectoring": "math",
@@ -31438,6 +31465,7 @@
   "engineTaskOp": "ai",
   "envStepRamp": "audio",
   "envelopeStep": "audio",
+  "equipShooterWeapon": "ai",
   "equipWeapon": "ai",
   "faceActorToward": "collision",
   "fastArccos": "math",
@@ -31523,6 +31551,7 @@
   "pathCellIndexAt": "ai",
   "pathCellIndexXZ": "ai",
   "pathCellsBlocked": "ai",
+  "pathInsertCell": "ai",
   "pauseSoundSlots": "audio",
   "pickVoiceAndStart": "audio",
   "pickVoiceSlot": "audio",
@@ -31532,6 +31561,7 @@
   "playSoundAt": "audio",
   "pollMenuDirections": "menu",
   "pushOutOfNearbyActors": "collision",
+  "radarCenterBlip": "hud",
   "radarComputeBounds": "hud",
   "readSoolHeader": "disk",
   "refreshMenuUnlocks": "menu",

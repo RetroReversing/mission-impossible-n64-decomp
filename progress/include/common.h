@@ -26,3 +26,6 @@ typedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;
 typedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;
 
 typedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;
+
+/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */
+typedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;

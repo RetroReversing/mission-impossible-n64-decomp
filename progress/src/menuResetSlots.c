@@ -12,7 +12,7 @@ extern s16 liveSlotRingPos;
 extern u16 lastActiveSlot;
 extern u16 activeSlot;
 extern s8 menuRestartReq;
-extern s16 D_80093F20;
+extern s16 timedEvents;
 extern s16 D_80093F22;
 extern s16 D_80093F24;
 extern s16 emptySlotRingLen;
@@ -55,8 +55,8 @@ void menuResetSlots(s32 fullReset) {
     i = 0;
     do {
         off = (u16)i * 6;
-        if (*(s16 *)((s8 *)&D_80093F20 + off) != -1 && !(func_80048C28() & 0xFF)) {
-            addRadarSlot(*(u16 *)((s8 *)&D_80093F20 + off), 0, 0x1E,
+        if (*(s16 *)((s8 *)&timedEvents + off) != -1 && !(func_80048C28() & 0xFF)) {
+            addRadarSlot(*(u16 *)((s8 *)&timedEvents + off), 0, 0x1E,
                           *(u16 *)((s8 *)&D_80093F22 + off), *(u16 *)((s8 *)&D_80093F24 + off));
         }
         i++;
