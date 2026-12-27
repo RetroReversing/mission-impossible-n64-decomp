@@ -49,7 +49,7 @@ void drawTimedHudMessages(Cmd **);
 void flushBankCache(void);
 void initItemBounds(void);
 void func_80029454(void);
-void func_80029974(s32);
+void initStageSystems(s32);
 void func_80029B20(void);
 void func_80030454(void);
 void func_800331E0(s32);
@@ -224,7 +224,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     loadCamPathBank(D_800A9654);
     loadCollisionArea(D_800A9654);
     loadPathGrid(D_800A9654);
-    func_80029974(D_800A9654);
+    initStageSystems(D_800A9654);
     sceneBase = loadBank(sceneTable, (u8) stageNumber());
     if (sceneBase != NULL) {
         sceneRelocateSplitTree();

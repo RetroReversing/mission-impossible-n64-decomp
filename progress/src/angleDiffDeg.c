@@ -1,13 +1,13 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-f32 angleDiffDeg(f32 arg0, f32 arg1) {
-    f32 var_fa1;
+/* Returns the signed shortest difference in degrees from fromDeg to toDeg, in the range -180 to 180. */ f32 angleDiffDeg(f32 fromDeg, f32 toDeg) {
+    f32 diff;
 
-    var_fa1 = arg1 - arg0;
-    if (var_fa1 > 180.0f) {
-        var_fa1 -= 360.0f;
+    diff = toDeg - fromDeg;
+    if (diff > 180.0f) {
+        diff -= 360.0f;
     }
-    if (var_fa1 < -180.0f) {
-        var_fa1 += 360.0f;
+    if (diff < -180.0f) {
+        diff += 360.0f;
     }
-    return var_fa1;
+    return diff;
 }

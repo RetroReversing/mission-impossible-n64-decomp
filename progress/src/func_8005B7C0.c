@@ -45,7 +45,7 @@ M2C_UNK scriptClearObjFlags(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D8A4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D8FC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D954(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005D95C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptToggleCameraMode(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCameraFollowInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartCamPath(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartCameraPath(s32, s32, M2C_UNK);           /* extern */
@@ -245,7 +245,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005D954(arg0, arg1, arg2);
         return;
     case 0x7B:
-        func_8005D95C(arg0, arg1, arg2);
+        scriptToggleCameraMode(arg0, arg1, arg2);
         return;
     case 0x7C:
         scriptStartCamPath(arg0, arg1, arg2);

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798351189.899329,
- "revision": 2469,
+ "saved_at": 1798351306.672123,
+ "revision": 2472,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "361928:2147842504": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "scriptGetInteractorLinkField4",
-   "vram": 2147842504
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -2539,11 +2525,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80029974": {
+  "initStageSystems": {
    "vram": 2147654004,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80029974.c"
+   "readable": true
   },
   "partInit": {
    "vram": 2147654104,
@@ -5753,10 +5738,10 @@
    "readable": false,
    "build": "src/main/func_8005D954.c"
   },
-  "func_8005D95C": {
+  "scriptToggleCameraMode": {
    "vram": 2147866972,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptCameraFollowInteractor": {
    "vram": 2147867072,
@@ -6871,7 +6856,7 @@
   "angleDiffDeg": {
    "vram": 2147910932,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80068580": {
    "vram": 2147911040,
@@ -11499,7 +11484,7 @@
    "status": "open"
   },
   {
-   "name": "func_80029974",
+   "name": "initStageSystems",
    "vram": 2147654004,
    "size": 100,
    "status": "open"
@@ -15129,7 +15114,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005D95C",
+   "name": "scriptToggleCameraMode",
    "vram": 2147866972,
    "size": 100,
    "status": "open"
@@ -20765,6 +20750,12 @@
    "kind": "func"
   },
   {
+   "name": "initStageSystems",
+   "address": 2147654004,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "partInit",
    "address": 2147654104,
    "size": 328,
@@ -22658,6 +22649,12 @@
    "name": "scriptClearObjFlags",
    "address": 2147866672,
    "size": 116,
+   "kind": "func"
+  },
+  {
+   "name": "scriptToggleCameraMode",
+   "address": 2147866972,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -33864,6 +33861,7 @@
   "initRomDma": "disk",
   "initRumblePak": "disk",
   "initSegment": "collision",
+  "initStageSystems": "collision",
   "initStageTask": "ai",
   "initTaskPools": "ai",
   "isCamSnapBlocked": "camera",
