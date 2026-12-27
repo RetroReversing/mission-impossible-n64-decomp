@@ -19,8 +19,8 @@ void guNormalize(f32 *, f32 *, f32 *);
 s32 guRandom(void);
 f32 sqrtf(f32);
 extern s32 D_80000300;
-extern s32 D_80093D00;
-extern Slot *D_80093D04;
+extern s32 slotPoolCount;
+extern Slot *slotPool;
 extern s32 D_80093D10;
 extern s32 D_80093D14;
 extern s32 D_80093D18;
@@ -35,7 +35,7 @@ void func_800360B8(Packet **arg0) {
     Pt3s pos;
     V3 d;
     Packet *gfx = *arg0;
-    Slot *p = D_80093D04;
+    Slot *p = slotPool;
     s32 i;
 
     D_80093D1C = 0;
@@ -45,7 +45,7 @@ void func_800360B8(Packet **arg0) {
         D_80093D18 = D_80093D14;
     }
     { Packet *g = gfx++; g->w0 = 0xBC003006; g->w1 = D_80093D18; }
-    for (i = 0; i < D_80093D00; i++) {
+    for (i = 0; i < slotPoolCount; i++) {
         if (p->state == 1) {
             switch (p->kind) {
             case 30: {
