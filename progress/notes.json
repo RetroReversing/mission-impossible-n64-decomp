@@ -1938,15 +1938,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:61e2a2a8793eea06cc90acd2eff0da6bd310ed54d974e93b05aec528c3be8c10"
  },
  {
-  "function": "initHeap",
-  "text": "Best 950 (revision 2cee86c2cd1e7903082f). Structure matches: globals/stores are in the right places, the byte store `*(u8*)(a0+8)=0` after the word store is needed. Remaining diff is the size mask: the target does `(x+7)&-8` then `&0xFFFFFF` in separate ANDs (lui 0xff / ori 0xffff, mask kept in a register), but gcc 2.7.2 folds `& -8 & 0xFFFFFF` into one 0xFFFFF8 constant. Splitting into a temp (t = x+7; t &= -8; t &= 0xFFFFFF) scored 1925 because the loads were reordered. Also target loads a0 from 0x80000000-based address with the stores after the lui for D_8008E6B0.\nmask folding variants (~7, -8, split temp)\n950 best; split temp 1925",
-  "by": "claude-haiku-78",
-  "created_at": 1797187520.430967,
-  "score_before": 1740,
-  "score_after": 950,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e0aaf106fd58a530cd9971de33165b0681594b43d13ac6d631cf7c28ea1343b"
- },
- {
   "function": "setVoiceChannelsByOwner",
   "text": "Best 530 (revision 1b267bd6b02ed94f1385): a struct Chan8006FAC8 with owner at +0x40, value (s16) at +0xA8, dirty (u8) at +0xB6, stride 0x130, pointer c = D_800A3160, loop with do/while on D_800A3158. Remaining: (1) target has an 8-byte frame (addiu sp,-8 at entry, addiu sp,8 at end) that the candidate lacks, same as func_80046778 and func_8006F9A0, so it is probably a shared gcc 2.7.2 pattern for this early-return shape; (2) the counter and hit registers are swapped (target: i in a3, count in a2). Tried: guard inversion (930), declaration order (530 base). Next step: find which local produces the frame, or try the early-return via a flag.\nstruct channel pointer, do/while, early return\n530 best; guard inversion 930",
   "by": "claude-haiku-78",
@@ -6591,15 +6582,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:46ff50d56f05d7ff2314f92c2d54ed6ca68c049f92fb1da0d7ccbf43689d57da"
  },
  {
-  "function": "initHeap",
-  "text": "Profile probe: this saved C scores 765 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797703382.566856,
-  "score_before": 950,
-  "score_after": 765,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e0aaf106fd58a530cd9971de33165b0681594b43d13ac6d631cf7c28ea1343b"
- },
- {
   "function": "func_8005A020",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1563 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 2650 under its own settings (the saved C: 600); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7189,15 +7171,6 @@
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:57df4d71ae92897c0b263ea54c8a0ab7a5580356df0a1770c233d874e5790b50"
  },
  {
-  "function": "initHeap",
-  "text": "Profile probe: the attempt kept under another profile scores 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798107527.5549598,
-  "score_before": 770,
-  "score_after": 665,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e0aaf106fd58a530cd9971de33165b0681594b43d13ac6d631cf7c28ea1343b"
- },
- {
   "function": "radarGetBlipEntry",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1565 under its own settings (the saved C: 1275); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7460,5 +7433,32 @@
   "score_before": 780,
   "score_after": 590,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b78a19ca8187047e46e73f228eeffbcb3b894e0df57a804bd8966f56fb386529"
+ },
+ {
+  "function": "initHeap",
+  "text": "Best 950 (revision 2cee86c2cd1e7903082f). Structure matches: globals/stores are in the right places, the byte store `*(u8*)(a0+8)=0` after the word store is needed. Remaining diff is the size mask: the target does `(x+7)&-8` then `&0xFFFFFF` in separate ANDs (lui 0xff / ori 0xffff, mask kept in a register), but gcc 2.7.2 folds `& -8 & 0xFFFFFF` into one 0xFFFFF8 constant. Splitting into a temp (t = x+7; t &= -8; t &= 0xFFFFFF) scored 1925 because the loads were reordered. Also target loads a0 from 0x80000000-based address with the stores after the lui for D_8008E6B0.\nmask folding variants (~7, -8, split temp)\n950 best; split temp 1925",
+  "by": "claude-haiku-78",
+  "created_at": 1797187520.430967,
+  "score_before": 1740,
+  "score_after": 950,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e0aaf106fd58a530cd9971de33165b0681594b43d13ac6d631cf7c28ea1343b"
+ },
+ {
+  "function": "initHeap",
+  "text": "Profile probe: this saved C scores 765 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797703382.566856,
+  "score_before": 950,
+  "score_after": 765,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e0aaf106fd58a530cd9971de33165b0681594b43d13ac6d631cf7c28ea1343b"
+ },
+ {
+  "function": "initHeap",
+  "text": "Profile probe: the attempt kept under another profile scores 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798107527.5549598,
+  "score_before": 770,
+  "score_after": 665,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e0aaf106fd58a530cd9971de33165b0681594b43d13ac6d631cf7c28ea1343b"
  }
 ]

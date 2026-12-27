@@ -329,6 +329,19 @@
    "timeout": 20,
    "function": "setSoundHandleSpeed",
    "vram": 2147940768
+  },
+  "443168:2147923744": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "initHeap",
+   "vram": 2147923744
   }
  },
  "instructions": "",
@@ -7048,7 +7061,7 @@
   "initHeap": {
    "vram": 2147923744,
    "matched_by": "manual-82db537a7dd544b5",
-   "readable": false
+   "readable": true
   },
   "taskAlloc": {
    "vram": 2147923856,

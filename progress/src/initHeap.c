@@ -2,16 +2,17 @@ typedef struct Blk { struct Blk *a; struct Blk *b; u32 used:8; u32 size:24; s32 
 extern s32 osMemSize;
 extern Blk *heapHead;
 extern u8 heapArena[];
+/* Sets up the heap as one free block covering the aligned arena up to the end of RAM. */
 void initHeap(void) {
-    Blk *p;
-    s32 a;
+    Blk *first;
+    s32 physStart;
 
-    p = (Blk *)((u32)heapArena & ~7);
-    a = (s32)p - 0x80000000;
-    heapHead = p;
-    p->size = (osMemSize - a + 7) & ~7;
-    p->used = 0;
-    p->b = 0;
-    p->a = 0;
+    first = (Blk *)((u32)heapArena & ~7);
+    physStart = (s32)first - 0x80000000;
+    heapHead = first;
+    first->size = (osMemSize - physStart + 7) & ~7;
+    first->used = 0;
+    first->b = 0;
+    first->a = 0;
     heapHead->c = 0;
 }
