@@ -20,7 +20,7 @@ void func_8000C860(void);
 void func_8000C948(void);
 void func_8000C994(void);
 void func_8000CD48(void);
-void func_8000CDEC(void);
+void updateSoundSlots(void);
 void func_8000D37C(void);
 void func_8000E100(void);
 void func_8000E13C(void);
@@ -64,7 +64,7 @@ s32 func_8003A60C(void);
 void func_8003A618(s32);
 void func_8003A630(s16);
 s16 func_8003A6DC(void);
-void func_8003A6E8(Cmd **);
+void updateMenuScreen(Cmd **);
 void func_8003A91C(void);
 s32 func_8003B390(s16);
 void showImageScreen(s16, s16, u8, s16, s32);
@@ -293,7 +293,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_80055B7C(getPlayer());
     while (1) {
         func_8000E13C();
-        func_8000CDEC();
+        updateSoundSlots();
         func_8000CD48();
         func_80063324();
         func_8006BF10(((D_80096012 << 8) & 0xF800) | ((D_80096013 << 3) & 0x7C0) | ((D_80096014 >> 2) & 0x3E) | 1);
@@ -343,7 +343,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
                 func_8002743C(&gfx);
             }
         }
-        func_8003A6E8(&gfx);
+        updateMenuScreen(&gfx);
         if (arg2 & 1) {
             func_80027540(&gfx);
         }

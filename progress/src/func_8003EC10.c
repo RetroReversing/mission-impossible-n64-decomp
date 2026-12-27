@@ -40,7 +40,7 @@ typedef struct {
 typedef struct { char pad0[4]; u16 id; } Item;
 typedef struct { f32 x; f32 y; f32 z; } Vec;
 
-u8 func_800025F0(void *, s32);
+u8 objHasFlags(void *, s32);
 void func_80002610(void *, s32);
 u8 func_80002624(void *, s32);
 u16 playSoundAt(u16, void *, u16);
@@ -638,7 +638,7 @@ void func_8003EC10(s16 arg0) {
         playerFlags &= ~0x40000;
         D_80093EE8 = getFrameCount() + D_80093EEC;
         fireWeapon(curWeaponId);
-        if (func_800025F0(shooterObj, 0x200)) {
+        if (objHasFlags(shooterObj, 0x200)) {
             if (test(0x80000)) {
                 playAnim(D_80093D5C, 0x9E, 0, 0xA);
                 return;

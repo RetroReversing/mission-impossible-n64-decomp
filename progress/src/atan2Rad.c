@@ -1,4 +1,4 @@
-extern u16 D_8008C530[];
+extern u16 arccosTable[];
 
 static inline f32 arccos(f32 a) {
     if (a < -1.0f) {
@@ -7,20 +7,20 @@ static inline f32 arccos(f32 a) {
         a = 1.0f;
     }
     if (a < 0.0f) {
-        return 3.14159265358979323846 - D_8008C530[(u16)(u32)(-a * 4095.0f)] * (1.0 / 32767.0);
+        return 3.14159265358979323846 - arccosTable[(u16)(u32)(-a * 4095.0f)] * (1.0 / 32767.0);
     }
-    return D_8008C530[(u16)(u32)(a * 4095.0f)] * (1.0 / 32767.0);
+    return arccosTable[(u16)(u32)(a * 4095.0f)] * (1.0 / 32767.0);
 }
 
-f32 atan2Rad(f32 arg0, f32 arg1) {
-    f32 v;
+/* Returns the angle in radians of the XZ vector (dx, dz), measured from +Z toward +X, using an arccos lookup table. */ f32 atan2Rad(f32 dx, f32 dz) {
+    f32 angle;
 
-    if (arg1 == 0.0f && arg0 == 0.0f) {
+    if (dz == 0.0f && dx == 0.0f) {
         return 0.0f;
     }
-    v = arccos(arg1 / __builtin_sqrtf(arg1 * arg1 + arg0 * arg0));
-    if (arg0 < 0.0f) {
-        v = -v;
+    angle = arccos(dz / __builtin_sqrtf(dz * dz + dx * dx));
+    if (dx < 0.0f) {
+        angle = -angle;
     }
-    return v;
+    return angle;
 }

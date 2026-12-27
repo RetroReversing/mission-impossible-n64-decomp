@@ -8,13 +8,13 @@ void func_80029110(void);
 u32 getFrameCount(void);
 Obj **func_80003620(void);
 s16 func_8000362C(void);
-u8 func_800025F0(void *, s32);
+u8 objHasFlags(void *, s32);
 void objClearFlags(void *, s32);
 void taskSetFlag(s32, s32, s32);
 u8 func_8000CCD0(Obj *);
 void playSoundAt(u16, Obj *, u16);
 void func_80003B8C(void *, f32);
-void func_800004F0(Obj *);
+void updateObjMove(Obj *);
 void func_800007BC(Obj *);
 u8 func_80003B2C(void *);
 void func_80053BA0(void *, u16);
@@ -48,14 +48,14 @@ void updateObjects(void *arg0) {
     objs = func_80003620();
     for (i = 0; i < func_8000362C(); i++) {
         o = objs[i];
-        if (o->wake < objFrameTime && o->wake != 0 && !func_800025F0(o, 1)) {
+        if (o->wake < objFrameTime && o->wake != 0 && !objHasFlags(o, 1)) {
             taskSetFlag(o->unk0, 2, 0);
             o->wake = 0;
         }
         if (o == NULL) {
             continue;
         }
-        if (func_800025F0(o, 0x20)) {
+        if (objHasFlags(o, 0x20)) {
             continue;
         }
         if (o->unk7A != 0 && !func_8000CCD0(o)) {
@@ -64,7 +64,7 @@ void updateObjects(void *arg0) {
         if (o->type == 4) {
             continue;
         }
-        if (func_800025F0(o, 4)) {
+        if (objHasFlags(o, 4)) {
             dt = o->time == 0 ? 1 : objFrameTime - o->time;
             if (dt >= o->turnTime) {
                 func_80003B8C(o, o->turnTo);
@@ -77,12 +77,12 @@ void updateObjects(void *arg0) {
                 func_80003B8C(o, o->angle + o->turnStep * dt);
             }
         }
-        if (func_800025F0(o, 8)) {
-            func_800004F0(o);
+        if (objHasFlags(o, 8)) {
+            updateObjMove(o);
         }
         if (o->type == 0) {
             if (o->anim->id != 0xFFFF) {
-                if (func_800025F0(o, 0x200)) {
+                if (objHasFlags(o, 0x200)) {
                     Anim *anim = o->anim;
                     u16 nextAnim;
                     if (anim->id == 0x32) {
@@ -128,7 +128,7 @@ void updateObjects(void *arg0) {
                     } else {
                         pos = o->pos;
                         updateBoneTree(anim, 0, &pos);
-                        if (o != func_8003D330() && !func_800025F0(o, 0x400)) {
+                        if (o != func_8003D330() && !objHasFlags(o, 0x400)) {
                             updateObjVisibility(o);
                         }
                     }
@@ -143,7 +143,7 @@ void updateObjects(void *arg0) {
             }
         }
         if (func_80003B2C(o)) {
-            if (func_800025F0(o, 0x80)) {
+            if (objHasFlags(o, 0x80)) {
                 addDepthSortEntry(o, 0);
             } else {
                 func_80063044(o);

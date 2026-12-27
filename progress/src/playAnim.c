@@ -3,7 +3,7 @@ typedef struct {
 } Trk;
 typedef struct { u8 pad0[0x60]; s16 f60; u16 f62; u16 f64; s16 pad66; Trk t[3]; u8 padC8[0xB00]; void *fBC8; } Obj;
 typedef struct { u16 f0; u16 f2; s32 f4; s32 f8; } Slot;
-s32 func_800025F0(void *, s32);
+s32 objHasFlags(void *, s32);
 extern u8 D_800899C8;
 extern Slot *animInfos;
 
@@ -25,7 +25,7 @@ static inline void initTrack(Trk *t, u16 id, u8 flags) {
 /* Plays animation animId on obj. Track 0 is the main track. If it is already playing,
  * the animation blends in on track 1, or waits on track 2 while track 1 is busy. */
 void playAnim(Obj *obj, s32 animId, u8 flags, u16 repeats) {
-    if (!(func_800025F0(obj->fBC8, 1) & 0xFF)) {
+    if (!(objHasFlags(obj->fBC8, 1) & 0xFF)) {
         obj->t[0].f6 = 0;
         if (obj->t[0].f0 != 0) {
             if (obj->f62 != 0) {
@@ -41,7 +41,7 @@ void playAnim(Obj *obj, s32 animId, u8 flags, u16 repeats) {
                     obj->t[1].f16 = obj->t[1].f14;
                 }
             }
-        } else if (!(func_800025F0(obj->fBC8, 1) & 0xFF)) {
+        } else if (!(objHasFlags(obj->fBC8, 1) & 0xFF)) {
             initTrack(&obj->t[0], animId, flags);
             obj->f62 = 0;
             obj->f64 = 0;

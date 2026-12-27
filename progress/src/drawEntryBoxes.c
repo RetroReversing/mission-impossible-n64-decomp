@@ -21,7 +21,7 @@ void func_80063480(s32);
 void func_80063764(s32);
 void func_80063928(s32, s16 *, s16 *);
 void func_80063858(s32, s32, Size **);
-u8 func_800025F0(void *, s32);
+u8 objHasFlags(void *, s32);
 u8 func_80003B2C(void *);
 void setEntryBounds(Entry *, Box *);
 void drawBoxQuad(Gfx **, s16, Box *, s32 *);
@@ -81,7 +81,7 @@ void drawEntryBoxes(Gfx **dl) {
         box.cy >>= 1;
         box.h >>= 1;
         if (e->flags & 8) {
-            if (*((u8 *)e->obj + 0x12) == 1 && !func_800025F0(e->obj, 0x20) && func_80003B2C(e->obj)) {
+            if (*((u8 *)e->obj + 0x12) == 1 && !objHasFlags(e->obj, 0x20) && func_80003B2C(e->obj)) {
                 setEntryBounds(e, b);
                 drawBoxQuad(dl, i, b, &last);
             }

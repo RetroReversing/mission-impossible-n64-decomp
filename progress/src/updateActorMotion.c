@@ -3,7 +3,7 @@ typedef struct { s16 x, y, z; } Point3s;
 typedef struct { Point3s a, b; } Seg;
 typedef struct { Point3s *points; s16 pointCount; s16 pointIndex; s32 segTime; s32 speed; char pad10[8]; s32 pathKind; } Motion;
 typedef struct { char pad0[8]; Motion *motion; char padC[6]; u8 mode12; } Obj;
-s32 func_800025F0(void *, s32);
+s32 objHasFlags(void *, s32);
 void objClearFlags(void *, s32);
 void turnToAngle(void *, s16, s16);
 void func_80003E4C(void *, void *, s16);
@@ -22,7 +22,7 @@ void updateActorMotion(void *actor) {
 
     if (((Obj *) actor)->motion != NULL) {
         if (((Obj *) actor)->mode12 == 1) {
-            if (!(func_800025F0(actor, 8) & 0xFF)) {
+            if (!(objHasFlags(actor, 8) & 0xFF)) {
                 motion = ((Obj *) actor)->motion;
                 motion->pointIndex++;
                 motion->points++;

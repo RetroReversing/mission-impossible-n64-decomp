@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800025F0(void *, s32); /* matched callee */
+s32 objHasFlags(void *, s32); /* matched callee */
 M2C_UNK getSoundVolumeAndPan(void *, u8 *, u8 *);          /* extern */
 M2C_UNK func_8006FA68(s32, u8);                     /* extern */
 M2C_UNK func_8006FAC8(s32, u8);                     /* extern */
@@ -30,7 +30,7 @@ void func_8000CD48(void) {
     u8 sp11;
 
     if ((D_80086232 != 0xFFFF) && (D_800938F0 != 0)) {
-        if ((D_800938F4 != NULL) && !(func_800025F0(D_800938F4, 0x20) & 0xFF)) {
+        if ((D_800938F4 != NULL) && !(objHasFlags(D_800938F4, 0x20) & 0xFF)) {
             getSoundVolumeAndPan(D_800938F4, &sp10, &sp11);
         } else {
             sp11 = 0x80;

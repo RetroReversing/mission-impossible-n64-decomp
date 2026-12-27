@@ -25,7 +25,7 @@ extern u8 *pathCellFlagGrid;
 extern f32 pathGrid;
 extern f32 D_800A9218;
 extern s32 D_800A9230;
-s32 func_800025F0(void *, s32);
+s32 objHasFlags(void *, s32);
 f32 getObjX(void *);
 f32 getObjZ(void *);
 void turnToAngle(void *, s16, s16);
@@ -192,7 +192,7 @@ void func_8000A238(Ent *e) {
             if (func_80054560(e->anim->f6C) < 4.0f) {
                 sp = 20;
             }
-            if (!(u8)func_800025F0(e, 4)) {
+            if (!(u8)objHasFlags(e, 4)) {
                 turnToAngle(e, -(atan2Rad(b.z - a.z, b.x - a.x) * 180.0f / 3.14159265358979323846) + 90.0, sp);
             }
         }

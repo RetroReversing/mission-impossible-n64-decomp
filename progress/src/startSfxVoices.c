@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getBankInfo(void *, u32); /* matched callee */
-s32 func_8006F924(s32); /* matched callee */
-s32 MusBankStartSong(void *, s32); /* matched callee */
-M2C_UNK getSoundVolumeAndPan(s32, u8 *, u8 *);             /* extern */
-s32 func_80068BB4(void *, s32, s32);                /* extern */
-M2C_UNK func_8006F8A4(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8006FA68(s32, u8);                     /* extern */
-M2C_UNK func_8006FAC8(s32, u8);                     /* extern */
-M2C_UNK func_8006FBA8(s32, M2C_UNK);                /* extern */
+s32 getBankInfo(void *, u32);
+s32 func_8006F924(s32);
+s32 MusBankStartSong(void *, s32);
+M2C_UNK getSoundVolumeAndPan(s32, u8 *, u8 *);
+s32 func_80068BB4(void *, s32, s32);
+M2C_UNK func_8006F8A4(M2C_UNK, M2C_UNK);
+M2C_UNK func_8006FA68(s32, u8);
+M2C_UNK func_8006FAC8(s32, u8);
+M2C_UNK func_8006FBA8(s32, M2C_UNK);
 extern u16 D_80086230;
 extern u16 D_80086232;
 extern s8 D_80086234;
@@ -39,12 +39,13 @@ extern s32 D_800938EC;
 extern s32 D_800938F0;
 extern s32 D_800938F4;
 
-void func_8000D798(u16 arg0, s32 arg1, u16 arg2) {
-    u8 sp10;
-    u8 sp11;
+/* Starts a sound effect on two voices (main sample arg0, second sample arg2); volume and pan come from source arg1, or centre/default when 0. */
+void startSfxVoices(u16 arg0, s32 arg1, u16 arg2) {
+    u8 vol;
+    u8 pan;
     s32 t;
     s32 temp_a2;
-    
+
     s32 temp_v0;
 
     if (func_8006F924(2) & 0xFFFF) {
@@ -69,17 +70,17 @@ void func_8000D798(u16 arg0, s32 arg1, u16 arg2) {
     }
     D_800938F4 = arg1;
     if (arg1 != 0) {
-        getSoundVolumeAndPan(arg1, &sp10, &sp11);
+        getSoundVolumeAndPan(arg1, &vol, &pan);
     } else {
-        sp11 = 0x80;
-        sp10 = D_80086235;
+        pan = 0x80;
+        vol = D_80086235;
     }
     D_800938E8 = MusBankStartSong(D_800938D4, D_800938E4);
     temp_v0 = MusBankStartSong(D_800938D4, D_800938EC);
     D_800938F0 = temp_v0;
-    func_8006FA68(temp_v0, sp10);
+    func_8006FA68(temp_v0, vol);
     func_8006FAC8(D_800938E8, 0x80U);
-    func_8006FAC8(D_800938F0, sp11);
+    func_8006FAC8(D_800938F0, pan);
     if (D_800899C8 != 0) {
         func_8006FBA8(D_800938E8, 0xC0);
         func_8006FBA8(D_800938F0, 0xC0);

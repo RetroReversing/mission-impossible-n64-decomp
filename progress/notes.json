@@ -1731,7 +1731,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:32d2287e41e29359fc91010b5b6054b0e66cf7774cfb0327f28aa21c976ef501"
  },
  {
-  "function": "func_8006FC34",
+  "function": "setVoiceReverb",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2305 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2960 under its own settings (the saved C: 150); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797184033.154316,
@@ -2037,7 +2037,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dc36358b044265b559e959c6d45b7c00bb721b69d494e320cae42e42becb4d97"
  },
  {
-  "function": "func_8006FC34",
+  "function": "setVoiceReverb",
   "text": "Tried a clean C rewrite (clamp a1 to [0,127], loop over entries with stride 0x130, field at +0x40 matched against a0, writes byte at +0xC3 = a1 and +0xC4 = 0xFF, count reloaded from D_800A3158 each iteration). Best remained saved candidate at score 150. Rewrites scored 1630-2370. Persistent diffs: the target puts a0!=0 test as bnez jumping over a fallthrough 'return 0'; our compile uses beqz. Loads of D_800A3160 (base pointer) come before the D_800A3158 count test in the target, and the compiler folds p-0x84 into an extra addiu v1,0xc3. Next step: try a0-guard as early return (if a0==0 return 0 with matching epilogue), and the base pointer read placed before the count load, with the field access written as base[0xC4 + i*0x130 - 0x84].",
   "by": "claude-haiku-78",
   "created_at": 1797189241.341395,
@@ -4503,7 +4503,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:634796585e30a82f752eb11c1cf4efc1a02784abdeed8ae62e2fbddee368c6bb"
  },
  {
-  "function": "func_8003D100",
+  "function": "resetPlayerShooter",
   "text": "Best 4905 (was 5360), revision 4b4c59bce4d65baa1dd2. Gain: `extern volatile s32 D_80093D5C` (the store to D_80093D58 is then reloaded from D_80093D5C). Tried and no change: splitting the flag-clear chain with parentheses (5360), casting to u32 (4905, equal). Remaining blocker: gcc folds the and-chain `& ~0x800 & ~0x2000 & ~0x4000 & 0xFFFEFFFF ... & 0xFFBFFFFF` into two constants (0xFF8097FF etc.). The target keeps each mask separate: the seven big masks are loaded into t4,t3,t2,t1,t0,a3,a2 before the lw, the small ones are separate addiu -0x801 / -0x2001 / -0x4001 operations, and a2/a3 are shared with the func_800025DC(0x200, 0xFFBFFFFF, 0xFFDFFFFF) argument setup. Also the target's first 0x200 argument is set after the store.\nParenthesising the clear chain and casting to u32 did not change the output.\nScore 4905, unchanged output.",
   "by": "claude-haiku-78",
   "created_at": 1797214255.554092,
@@ -4512,7 +4512,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c4232a8a1a437feff199de19d4cdcccbfc40f85fec11e2cbadd21311e20340ba"
  },
  {
-  "function": "func_80010DB8",
+  "function": "startCameraPath",
   "text": "Best 2048 (from the draft's ~unscored start), revision ad67cb491895451da97d. The draft is structurally close: 85% match. Remaining diff: the frame is 0x30 vs target 0x28, saves s0..s3+ra instead of s0..s2+ra. The extra live callee-saved value is the arg1 temp (temp_a0 = arg1<<16>>14) and temp_a2 kept live across the many stores. Target keeps arg0/arg1 as s1/s2 and loads D_800BAB60 into s0 for the float stores. Not tried yet: inlining temp_a0/temp_a2 into their uses so only two arg copies stay live, and checking whether D_80086280 is reloaded (the target loads it twice: lui/lw at [37]-[38] and again later).\nSingle compile of the m2c draft with named externs and void* for D_80086280.\nScore 2048, frame 0x30 vs 0x28.",
   "by": "claude-haiku-78",
   "created_at": 1797214402.9989388,
@@ -4521,7 +4521,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6fa80734120f7d777ae024f8a0e878b79e6f3866d6c0f59904bb79facfd468b3"
  },
  {
-  "function": "func_800004F0",
+  "function": "updateObjMove",
   "text": "Best is 3155 at revision 9c58519efd94ee602952 (77.6%), down from the draft's 7159. Key fix: the 12-byte float triples are a `Vec3 {f32 x,y,z}` struct. The target copies them with lw/sw through integer registers, so the locals must be struct copies. Layout that matches: m18 Vec3 at 0x18, m24 Vec3 at 0x24, u16 m30, m34 Vec3 at 0x34, s32 m4C at 0x4C, s32 m70 at 0x70. Still differs: the success path's `func_800025DC(arg0,8)` then `goto` the shared tail (target: `jal 25DC; addiu a1,8; j tail; move a0,s0`); ours' tail sits 8 bytes later, so the body is about 6 instructions longer (147 vs 141). Also the z component of sp10 is a read-modify-write through the stack in ours (`lwc1 0x18($sp); add.s; swc1`), where the target keeps it in $f2. Tried with no gain: `+=` vs `= a + b*c`, default_into_then/else, load_sum_split, and the var_s1 init reorder (all 3155). Next step, untested: write the m70 < m30 else-branch with the 25DC calls before the struct copy, and compare the tail offset with last_diff.",
   "by": "claude-haiku-79",
   "created_at": 1797214615.2707798,
@@ -4556,7 +4556,7 @@
   "score_after": 3161
  },
  {
-  "function": "func_8000D798",
+  "function": "startSfxVoices",
   "text": "func_8000D798 not matched. Best 365 at revision e067cdc0cfb1087e5cc6. Target: frame 0x30, saves s0-s3 and ra; s1=arg0, s2=arg1, s3=arg2, s0=arg2&0xFFFF live across calls. Control flow is right. Extra temps add a callee-saved register and grow the frame (1392, 385). Remaining diff is the register for the arg0 mask.\nCombined-condition form with sp10/sp11 else reordered: 365. Separate arg2 temp: 1392 (extra saves). Inline arg0 mask: 385.\nBest 365; remaining 5 rows are the register for the arg0 mask (target andi into a1, candidate keeps it in s0).",
   "by": "claude-haiku-78",
   "created_at": 1797215045.3658628,
@@ -6834,7 +6834,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9eb0bfb0330e4efa9cb987e2b3aee8951084f4f9215c00134f52921e5aefb4ba"
  },
  {
-  "function": "func_8000CDEC",
+  "function": "updateSoundSlots",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3535 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7659 under its own settings (the saved C: 1315); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703424.6811242,
@@ -7037,7 +7037,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:32d2287e41e29359fc91010b5b6054b0e66cf7774cfb0327f28aa21c976ef501"
  },
  {
-  "function": "func_8006FC34",
+  "function": "setVoiceReverb",
   "text": "Saved best is marked adapted from another game and conflicts with project-only source restriction. Independent reconstruction revision bf4f530a9758a60e66df scored 1280; clamp branch and register allocation differ. Next step: reconstruct independently using the same-game assembly and tune clamp control flow.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798030059.041681,

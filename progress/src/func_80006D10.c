@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800025F0(void *, s32); /* matched callee */
+s32 objHasFlags(void *, s32); /* matched callee */
 M2C_UNK objClearFlags(s32 *, M2C_UNK);              /* extern */
 s32 stepAnim();                     /* extern */
 M2C_UNK taskSetFlag(s32, M2C_UNK, M2C_UNK);       /* extern */
@@ -29,7 +29,7 @@ s32 func_80006D10(void *arg0, s32 arg1) {
     u16 temp_v1_2;
 
     var_s3 = stepAnim(arg0 + 0x68);
-    if ((var_s3 & 0xFF) && (func_800025F0(M2C_FIELD(arg0, s32 **, 0xBC8), 1) & 0xFF) && (M2C_FIELD(arg0, u8 *, 0x6F) & 4)) {
+    if ((var_s3 & 0xFF) && (objHasFlags(M2C_FIELD(arg0, s32 **, 0xBC8), 1) & 0xFF) && (M2C_FIELD(arg0, u8 *, 0x6F) & 4)) {
         temp_a0 = M2C_FIELD(arg0, s32 **, 0xBC8);
         if (temp_a0 != NULL) {
             temp_a0_2 = *temp_a0;

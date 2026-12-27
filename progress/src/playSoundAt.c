@@ -1,11 +1,11 @@
 typedef struct { s32 id; void *pos; u16 sound; u16 delay; } Slot;
-extern Slot D_80093900[];
-extern u8 D_80086237;
+extern Slot soundSlots[];
+extern u8 soundReverb;
 void *getPlayer(void);
 s32 func_8006F79C(s32, s32, s32, s32, s16);
 void getSoundVolumeAndPan(void *, u8 *, u8 *);
 void func_8006F9A0(s32, s32);
-void func_8006FC34(s32, u8);
+void setVoiceReverb(s32, u8);
 
 static inline u16 find_slot(u16 sound) {
     u16 oldest = 0xFFFF;
@@ -15,16 +15,16 @@ static inline u16 find_slot(u16 sound) {
     u16 r;
 
     for (i = 0; i < 8; i++) {
-        if (D_80093900[i].id == 0) {
+        if (soundSlots[i].id == 0) {
             break;
         }
-        if (D_80093900[i].delay != 0xFFFF) {
-            if (D_80093900[i].sound == sound) {
+        if (soundSlots[i].delay != 0xFFFF) {
+            if (soundSlots[i].sound == sound) {
                 same = i;
             }
-            if ((u32) D_80093900[i].id < min) {
+            if ((u32) soundSlots[i].id < min) {
                 oldest = i;
-                min = D_80093900[i].id;
+                min = soundSlots[i].id;
             }
         }
     }
@@ -36,7 +36,7 @@ static inline u16 find_slot(u16 sound) {
             r = same;
         }
         if (r != 0xFFFF) {
-            func_8006F9A0(D_80093900[r].id, 0);
+            func_8006F9A0(soundSlots[r].id, 0);
         }
     }
     return r;
@@ -53,10 +53,10 @@ static inline u16 play(u16 slot, u16 snd, void *pos, u16 delay, u8 vol, u8 pan) 
     s32 id;
 
     id = func_8006F79C(snd, vol, pan, 0, prio(pos, delay));
-    D_80093900[slot].id = id;
+    soundSlots[slot].id = id;
     if (id != 0) {
-        if (pos != NULL && D_80086237 != 0) {
-            func_8006FC34(id, D_80086237);
+        if (pos != NULL && soundReverb != 0) {
+            setVoiceReverb(id, soundReverb);
         }
         return slot;
     }
@@ -78,9 +78,9 @@ static inline u16 play(u16 slot, u16 snd, void *pos, u16 delay, u8 vol, u8 pan) 
         slot = find_slot(soundId);
 
         if (slot != 0xFFFF) {
-            D_80093900[slot].sound = soundId;
-            D_80093900[slot].pos = srcPos;
-            D_80093900[slot].delay = startDelay;
+            soundSlots[slot].sound = soundId;
+            soundSlots[slot].pos = srcPos;
+            soundSlots[slot].delay = startDelay;
             slot = play(slot, soundId, srcPos, startDelay, vol, pan);
         }
     } else {

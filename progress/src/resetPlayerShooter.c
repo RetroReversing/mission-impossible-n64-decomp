@@ -40,8 +40,8 @@ extern s32 playerFlags;
 extern s32 nextShoutFrame;
 extern s16 savedShooterY;
 
-
-void func_8003D100(Rec_func_8003D100_arg0 *arg0) {
+/* Resets the player's shooter for a new run: clears player flags and per-weapon counters, then attaches the shooter object. */
+void resetPlayerShooter(Rec_func_8003D100_arg0 *shooter) {
     s32 var_a1;
 
     playerFlags &= ~1;
@@ -65,8 +65,8 @@ void func_8003D100(Rec_func_8003D100_arg0 *arg0) {
     playerFlags &= ~0x100000;
     playerFlags &= ~0x200000;
     playerFlags &= ~0x400000;
-    objClearFlags(arg0, 0x200);
-    func_8001DA70(arg0);
+    objClearFlags(shooter, 0x200);
+    func_8001DA70(shooter);
     savedShooterY = 0x7FFF;
     D_80093EE0 = 0;
     D_80093D60 = 0xFFFF;
@@ -77,7 +77,7 @@ void func_8003D100(Rec_func_8003D100_arg0 *arg0) {
     D_80093EE8 = 0;
     screenShakeOn = 0;
     weaponPower = 0;
-    shooterObj = arg0;
+    shooterObj = shooter;
     D_80093D90 = 0;
     D_80093D94 = 0;
     D_80093D98 = 0;
@@ -96,7 +96,7 @@ void func_8003D100(Rec_func_8003D100_arg0 *arg0) {
     D_80093D50 = 0;
     D_80093D54 = 0;
     nextShoutFrame = 0;
-    D_80093D5C = arg0->m4;
+    D_80093D5C = shooter->m4;
     var_a1 = 0x11;
     if (D_80093EF2 != 0) { if (D_80093EF2 == 1) { var_a1 = 0x12; } }
     func_80053B7C(D_80093D5C, var_a1);

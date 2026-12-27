@@ -8,7 +8,7 @@ typedef struct { u8 *cells; } Grid;
 
 void objSetFlags(void *, s32);
 void objClearFlags(void *, s32);
-u8 func_800025F0(void *, s32);
+u8 objHasFlags(void *, s32);
 void func_80002600(void *, s32);
 u8 func_80002624(void *, s32);
 u8 func_80003B2C(void *);
@@ -70,7 +70,7 @@ void func_800007BC(Actor *a) {
     func_80006D10(body, objFrameTime);
     if (a == getPlayer() && func_8003C348(0x800000)) {
         func_8003C86C();
-    } else if (func_800025F0(a, 0x2000)) {
+    } else if (objHasFlags(a, 0x2000)) {
         Body *b = a->body;
         s16 t;
 
@@ -89,8 +89,8 @@ void func_800007BC(Actor *a) {
     dt = a->last != 0 ? objFrameTime - a->last : 1;
     if (a->active == 0) {
         old = NULL;
-        if (a->plat != NULL && !func_800025F0(a, 8)) {
-            if (func_800025F0(a->plat, 4)) {
+        if (a->plat != NULL && !objHasFlags(a, 8)) {
+            if (objHasFlags(a->plat, 4)) {
                 d.x = a->pos.x - a->plat->pos.x;
                 d.z = a->pos.z - a->plat->pos.z;
                 rotateVec2Deg(a->plat->turn * dt, &d.x, &d.z);
@@ -99,7 +99,7 @@ void func_800007BC(Actor *a) {
                 func_80003B8C(a, a->angle + a->plat->turn * dt);
                 rotateVec2Deg(a->plat->turn * dt, &v.x, &v.z);
             }
-            if (func_800025F0(a->plat, 8) && !func_800025F0(a->plat, 0x1000)) {
+            if (objHasFlags(a->plat, 8) && !objHasFlags(a->plat, 0x1000)) {
                 v.x += a->plat->vel.x * dt;
                 v.z += a->plat->vel.z * dt;
             }
@@ -147,7 +147,7 @@ void func_800007BC(Actor *a) {
                 s32 g = func_8003C24C(&v);
 
                 h = g;
-                if (a->plat != NULL && (!func_800025F0(a, 0x100) || a->plat != old)) {
+                if (a->plat != NULL && (!objHasFlags(a, 0x100) || a->plat != old)) {
                     if (a->plat->body->top >= (s16) g) {
                         h = a->plat->body->top;
                     } else {
@@ -223,9 +223,9 @@ void func_800007BC(Actor *a) {
                 v.y += a->pos.y;
             }
         }
-    } else if (func_800025F0(a, 0x40)) {
+    } else if (objHasFlags(a, 0x40)) {
         updateArcProjectile(a, dt);
-        if (!func_800025F0(a, 2)) {
+        if (!objHasFlags(a, 2)) {
             func_80054268(body, &v);
         }
         return;
@@ -246,17 +246,17 @@ void func_800007BC(Actor *a) {
         if (func_80002624(a, 2)) {
             func_8001DF60(a, &v);
         }
-        if (func_800025F0(a, 0x800)) {
+        if (objHasFlags(a, 0x800)) {
             a->hit = NULL;
             getActorBounds(a, &p, &r, 35.0f);
             func_8001F91C(a, &v, &p, r, func_8001F738(a), 1);
             if (a->plat != NULL) {
                 h = a->plat->body->top;
-                if (func_800025F0(a->plat, 8) && !func_800025F0(a->plat, 0x1000)) {
+                if (objHasFlags(a->plat, 8) && !objHasFlags(a->plat, 0x1000)) {
                     v.x += a->plat->vel.x * dt;
                     v.z += a->plat->vel.z * dt;
                 }
-                if (func_800025F0(a->plat, 4)) {
+                if (objHasFlags(a->plat, 4)) {
                     d.x = v.x + a->pos.x - a->plat->pos.x;
                     d.z = v.z + a->pos.z - a->plat->pos.z;
                     rotateVec2Deg(a->plat->turn * dt, &d.x, &d.z);
@@ -272,7 +272,7 @@ void func_800007BC(Actor *a) {
                 v.z += a->pos.z;
                 h = floorHeightAt(v.x, v.z, a->pos.y + v.y);
             }
-        } else if (func_800025F0(a, 0x4000)) {
+        } else if (objHasFlags(a, 0x4000)) {
             V3 q;
 
             a->angle = a->plat->angle + 90.0f;
@@ -291,10 +291,10 @@ void func_800007BC(Actor *a) {
         if (body->ground == 0x7FFF) {
             body->ground = h;
         }
-        if (func_800025F0(a, 0x2000)) {
+        if (objHasFlags(a, 0x2000)) {
             h = body->ground;
         }
-        if (!func_800025F0(a, 0x2000) && (func_800025F0(a, 0x100) || h < body->ground - 0x14)) {
+        if (!objHasFlags(a, 0x2000) && (objHasFlags(a, 0x100) || h < body->ground - 0x14)) {
             if (a->vel.y != 0.0f) {
                 a->vel.y -= dt * 2;
             } else {
@@ -316,7 +316,7 @@ void func_800007BC(Actor *a) {
         }
         pathCellFlagGrid.cells[func_8000C090(&v)] |= 4;
     }
-    if (!func_800025F0(a, 2)) {
+    if (!objHasFlags(a, 2)) {
         func_80054268(body, &v);
     }
     a->pos.x = v.x;
