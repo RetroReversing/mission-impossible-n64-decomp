@@ -26,7 +26,7 @@ extern s32 D_80093AF8;
 #define TV(a, b) (osTvType ? (a) : (b))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-void func_8002E4F8(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
+void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     V3 v;
     Pt3s pos;
     Pt3s p2;

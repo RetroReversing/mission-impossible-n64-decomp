@@ -1,0 +1,51 @@
+typedef struct { u16 a; u8 flags; u8 pad[0x11]; } Sub;
+typedef struct { u16 a; u8 flags; u8 pad[0xD]; Sub *subs; } Ent;
+typedef struct { u8 pad[4]; u8 a[3]; u8 b[3]; } Save;
+extern Ent menuItems[];
+Save *func_8004634C(void);
+u8 func_80055234(void);
+void func_800462B8(void);
+
+/* Returns the index of the first entry that is not flagged as open (or is open but
+ * allowed to be shown), walking until a null entry. */
+static inline s16 findOpen(Sub *entries) {
+    s16 i;
+    if (entries == 0) { return 0; }
+    for (i = 0; entries[i].a != 0; i++) {
+        if (!(entries[i].flags & 1)) {
+            if (!(entries[i].flags & 0x80)) { return i; }
+            entries[i].flags |= 1;
+        }
+    }
+    return i;
+}
+
+/* Saves the current menu item and sub-item cursor for the active player, and the
+ * top-level cursor when the active player is not 0. Returns 1 if anything changed. */
+u8 saveMenuCursor(void) {
+    Save *save;
+    s16 itemIdx;
+    s16 subIdx;
+    u8 changed;
+
+    save = func_8004634C();
+    changed = 0;
+    itemIdx = findOpen((Sub *)menuItems);
+    subIdx = findOpen(menuItems[itemIdx].subs);
+    if (save->a[func_80055234()] != itemIdx || save->b[func_80055234()] != subIdx) {
+        changed = 1;
+        save->a[func_80055234()] = itemIdx;
+        save->b[func_80055234()] = subIdx;
+    }
+    if (func_80055234() != 0) {
+        if (save->a[0] < itemIdx || (itemIdx == save->a[0] && save->b[0] < subIdx)) {
+            changed = 1;
+            save->a[0] = itemIdx;
+            save->b[0] = subIdx;
+        }
+    }
+    if (changed) {
+        func_800462B8();
+    }
+    return changed;
+}

@@ -28,7 +28,7 @@ void func_8006C3A4(Cmd **);
 void emitCameraMatrices(Cmd **, s32, s32, f32 *, s32, s32, f32);
 void drawBlip(Cmd **, s16, u8);
 void func_80051DD8(Cmd **, s16, s16, s16, s16);
-void func_80050538(Cmd **, Disp *);
+void buildModelDl(Cmd **, Disp *);
 void func_800564D0(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 s32 func_80028820(s32, u16);
 void func_80027870(s32);
@@ -116,7 +116,7 @@ s32 runSelectMenu(s16 arg0) {
             drawBlip(&dl, selectMenuItems[2].id, 0xFF);
             func_80051DD8(&dl, selectMenuItems[3].id, count, selectMenuItems[4].id, arg0);
             PKT(dl, 0xED0A8164, 0x1C02E8);
-            func_80050538(&dl, dispObj);
+            buildModelDl(&dl, dispObj);
             if (fade >= 0xA) {
                 fade -= 0xA;
                 func_800564D0(&dl, 0x2A, 0x59, 0x70, 0xBA, 0x1E, 0x1E, 0xFF, fade / 2);

@@ -69,7 +69,7 @@ s32 func_80002624(Obj *, s32);
 void func_800040A0(Obj *, s32);
 Obj *getPlayer(void);
 void func_80010710(void);
-void func_80010418(void);
+void updateCameraOcclusion(void);
 void func_80015834(void);
 void updateCamera(u8, s16);
 void clearCameraMode(u16);
@@ -227,7 +227,7 @@ void func_800166C4(void) {
             set_look(C.lookTo.x, C.lookTo.y, C.lookTo.z);
             move_eye(0, C.eyeTo.x, C.eyeTo.y, C.eyeTo.z);
         }
-        func_80010418();
+        updateCameraOcclusion();
         set_yaw();
     } else if (C.mode & 0x200) {
         C.b85 = 1;

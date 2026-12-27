@@ -26,7 +26,7 @@ void func_80046A34(s8);
 s8 func_80047CF8(Msg *, u8, s32);
 u8 func_80049870(void);
 s8 selectMenuSubItem(s16);
-u8 func_8004F908(void);
+u8 saveMenuCursor(void);
 void func_80050E74(void);
 void runScrollingText(void);
 void runMenuTitleScreen(s16, s16);
@@ -91,7 +91,7 @@ loop:
             }
             if (result == 2) {
                 result = selectMenuSubItem(sub);
-                func_8004F908();
+                saveMenuCursor();
                 if (result & 8) {
                     sub++;
                     (*stepCount)++;

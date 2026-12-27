@@ -118,7 +118,7 @@ extern u16 D_80093EFC;
 extern f32 D_80093F00;
 extern f32 D_80093F04;
 extern u8 D_80093F08;
-extern s16 D_80093F0A;
+extern s16 savedShooterY;
 
 #define PI 3.14159265358979323846
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -506,7 +506,7 @@ void func_8003EC10(s16 arg0) {
         }
         playerFlags &= ~1;
         playerFlags &= ~0x10000;
-        if (id0 != 0xAE && id1 != 0xAE && D_80093D5C->y > D_80093F0A + 0x96 && D_80093D70.y <= -6.0f) {
+        if (id0 != 0xAE && id1 != 0xAE && D_80093D5C->y > savedShooterY + 0x96 && D_80093D70.y <= -6.0f) {
             playAnim(D_80093D5C, 0xDC, 0, 5);
         }
         launch(spd, turn);
@@ -592,11 +592,11 @@ void func_8003EC10(s16 arg0) {
         }
         playAnim(D_80093D5C, D_80093D80, 0, 5);
         if (shooterObj->stand != NULL) {
-            D_80093F0A = shooterObj->stand->floor->height;
-        } else if (D_80093F0A == 0x7FFF) {
-            D_80093F0A = floorHeightAt(shooterObj->x, shooterObj->z, shooterObj->y);
+            savedShooterY = shooterObj->stand->floor->height;
+        } else if (savedShooterY == 0x7FFF) {
+            savedShooterY = floorHeightAt(shooterObj->x, shooterObj->z, shooterObj->y);
         } else {
-            D_80093F0A = findAreaHeight(shooterObj->x, shooterObj->z, shooterObj->y, 10);
+            savedShooterY = findAreaHeight(shooterObj->x, shooterObj->z, shooterObj->y, 10);
         }
         playerFlags &= ~1;
         playerFlags &= ~0x4000;

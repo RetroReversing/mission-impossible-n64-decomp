@@ -4214,7 +4214,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0ef3c694d1c42a0e706110a43db0fc6fcd896c212e61b468395702ecb7e9fb8f"
  },
  {
-  "function": "func_8004F908",
+  "function": "saveMenuCursor",
   "text": "Current candidate 9305 (the saved best 5265 is the m2c draft and is still better, so restore it as the start). Fixed in this candidate: the precedence bug (each `(func_80055234() & 0xFF) + k` is now a separate call) and the byte loads are unsigned (u8 *s2). Remaining differences are at the top and in the scans: the target saves ra at 0x20 and s3 at 0x1c with a 0x28 frame (we use a different frame and spill order), and the target's first table test is `bnez` on the table address (always non-null), which the C does not reproduce. Next step: start from the m2c draft, keep its loops, and reshape only the two scan loops to the asm (increment shared with the visited-check, flag test on e[2]&1 first) and the tail store block; the frame and spill order follow from the calls.",
   "by": "claude-haiku-78",
   "created_at": 1797210748.4093351,
@@ -4250,7 +4250,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ca98941bf80c2549bc0f66bb67107ac397985e4539bad8350d2d2e8e538a11c1"
  },
  {
-  "function": "func_80050538",
+  "function": "buildModelDl",
   "text": "Stalled after one compile. Best saved is 7382 (historical); my rewrite of the m2c draft scored 7717 (rev 5a0b659faebe7183e36e). Mismatch: target frame is 0x38 with saves at 0x2c(s3),0x24(s1),0x30(ra),0x28(s2),0x20(s0); candidate uses 0x30. The display-list writes in the target use `move $a1,$s0` / `addiu $s0,$s0,8` with `sw` pairs through one pointer (the Gfx pointer style), not the candidate's temp_s0_N chain. Target also zeroes f0 with mtc1 and stores 0.0f into 0x20/0x18/0x18(sp)/0x10(sp) through swc1. Next step: rewrite the body as `Gfx *gp = *arg0;` with each word pair written via gp[i].w0 / gp[i].w1 (one pointer, advanced by 8 per command), and hoist the 0.0f stores to match the swc1 order. Leave the pointer-style decision to the next agent.",
   "by": "claude-haiku-79",
   "created_at": 1797211347.3147352,
@@ -4259,7 +4259,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2a9174eb3fbae92558eeb69cc13360314127cfac7c1d0cab9aa8f6bee5308ffd"
  },
  {
-  "function": "func_8005F35C",
+  "function": "scriptSpawnEffect",
   "text": "Best 2947 (80.3%), revision 51017a9583d48cd788bb (same as 7e419d5bec2de54aeb5c). Control flow and all calls now match: if(c4==0){block1 with 0x12-byte local struct, f32 fields at 0x18/0x1C/0x20, sb 0 at 0x12, then func_8002E4F8(&sp18,-1,s1,s0,v)} else if(c4==1){s4=func_80062718(func_8005A820(func_80062734(arg0->0xAC),(s16)call2)); ...}; if(c4>=2){...s2,s1=c4-2,s0,call6}. Frame 0xB0 matches with a Sp18 local whose tail[0x54] pads to 0x78 bytes. Calls return s32 and are cast to s16 on assignment (s16 locals gave sll/sra missing; s32 s0,s1 gave 3468). Remaining diff is register allocation: target keeps arg0 in s2 and arg1 in s3 with 5 callee-saved regs (s0-s4); ours keeps arg0 in s5 and arg1 in s1 (6 regs). Tried without gain: reordering declarations, signedness/pointer tweaks via try_local_repairs (score unchanged). Next step: make arg0 die before s2 is assigned, e.g. pass arg0 via a single block-local copy in block 2 and block 3 only, or try int-typed arg1 so it lands in s3.",
   "by": "claude-haiku-78",
   "created_at": 1797211588.699842,
@@ -4574,7 +4574,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fd8efb2c55d60ee664258806c1b7ca6fa60aac9962b62ec752c1139c732fcecf"
  },
  {
-  "function": "func_80006AC0",
+  "function": "stepAnim",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked yet; released at the end of this session with no compile. The machine draft is not valid C as given: it has a stray labelled block `__repair_rows:` with a `goto` that jumps into a block, and a `do { } while` whose condition uses `temp_v0_3` declared outside it. Rewrite the control flow cleanly first. The function is about 150 instructions. It has a float update of arg0+0xC (f32) via a double-precision path chosen by D_80000300, and a u16 counter at arg0+0x14. Start from the structure of the draft and fix types before any register work.",
   "by": "claude-haiku-79",
   "created_at": 1797215153.780295,
@@ -4582,7 +4582,7 @@
   "score_after": 4635
  },
  {
-  "function": "func_8000B7DC",
+  "function": "updateActorMotion",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked yet; released at the end of this session with no compile. The machine draft uses `M2C_FIELD` with `M2C_UNK` pointers, so types are wrong throughout. The draft is plausible: check the callees (func_800025F0 is matched; func_80003C28, func_80003E4C, func_800025DC are extern), and the `sp10[3]` float vector, which the target likely copies with lw/sw as in func_800004F0 (a struct copy, not three floats). Start by fixing the pointer types and then the `sp10` layout.",
   "by": "claude-haiku-79",
   "created_at": 1797215168.718771,
@@ -4599,7 +4599,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6bd28c211b721acef981b11adb162c7d8948481bfe7772038f984814038916d8"
  },
  {
-  "function": "func_80010418",
+  "function": "updateCameraOcclusion",
   "text": "func_80010418 not matched; best 1185 (92.0%) at revision d2014237d44c5816b803. Target: 149 insns, frame 0x38, saves s0-s5, ra; fs0 holds 200.0f (sdc1 at prologue) but the draft loads 200.0f inline. Logic matches the target's branch structure (goto block_11/14/15/17 layout). Remaining diffs are register order and the three move-zero inits of the loop counter.\nBest 1185 (92.0%): loop with inline D_800BAC74 reloads, q/q2 pointers, nested gotos. Tried: ref local (1981), tmp for ref+0x18 (1195, swaps fsub operands), u32 lim/i (worse), q2 inline.\nRemaining: target loads &D_800BABB0 into v1 and keeps 3 'move s3,zero' loop-counter inits; frame 0x38 saves s0-s5 and ra.",
   "by": "claude-haiku-78",
   "created_at": 1797215594.0502248,
@@ -4608,7 +4608,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6b432202dcea1308a4f1f141dd8ea23ae6660146dc5a1c0efa6683b6823bd1c9"
  },
  {
-  "function": "func_80008834",
+  "function": "getFlaggedPathNeighbor",
   "text": "Function is an 8-way angle-range lookup: arg1 (f32) picks a range (thresholds 337.5, 22.5, 292.5, 247.5, 202.5, 157.5 as double, 112.5, 67.5); each range tests byte at D_800A9238 + idx, idx = (arg0&0xFFFF) +/- D_800861B0 or plain, with offset 0, -1 or +1, returns idx(+/-1) or -1. Best: score 290, revision e39d0603aa79e55bae9f (BYTE_AT macro, (arg0 & 0xFFFF) expressions inline per branch). Remaining diff is register allocation of idx (target keeps idx in v1 after one andi, mine in a0) and branch sense in the 292.5 and 157.5 branches. Tried without gain: shared s32 u = arg0&0xFFFF (1340), D+u operand order (295), separate idx2 locals (675), idx += D (1680), s32 temp=arg0 (290), single ret variable with else-chain (3200), inverted sense in 292.5 branch (1080). Next step: try a goto-based layout or emit the 157.5 double branch with a shared idx assigned before the compare.",
   "by": "claude-haiku-79",
   "created_at": 1797215672.42332,
@@ -4617,7 +4617,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6126d0951598083c66af92a9b2294e5de31ce46fa34037bbf7834af659ca11ca"
  },
  {
-  "function": "func_8003D844",
+  "function": "setSightTarget",
   "text": "func_8003D844 not matched; best 270 (98.2%) at revision ef65a5890c7108fad12e. Target: NULL branch loads D_80093D58 first; the non-NULL path puts s0=&D_80093DA8 at the top, uses s1=arg0 across the call, and reads arg0 with u16 casts at each store. Last patch chain to try: ef temp approach (1745 when applied on the wrong revision; redo from ef65 with the patch as a single change).\nBest 270 (98.2%): arg0 as void*, u16 reads via casts, EF4 |= 0x100000 before the zero stores, DA4 store after. Tried: pointer p = &DA8 at top (825 to 1135 depending on placement), tmp for D58 load in NULL branch (825), EF4 read into ef and or-store later (1745, patch broke the top stores).\nRemaining 3 rows: target stores EF4 after the zero stores and before the DA4 store, with the load before them; candidate stores EF4 early.",
   "by": "claude-haiku-78",
   "created_at": 1797215769.960611,
@@ -5841,7 +5841,7 @@
   "score_after": 131011
  },
  {
-  "function": "func_8002E4F8",
+  "function": "spawnObjEffect",
   "text": "Re-release request with reason: this is a 1842-instruction function. The candidate's stack frame (-0x80) does not match the target (-0xB8), and the local-repair families (6 compiles) gave no improvement. Getting closer needs a full body rewrite from the assembly, which is well beyond this session's budget. Not matched; no shared knowledge. Next step: determine the true local/stack layout first (the target saves s0,s1,s3,s6,fp at 0x80-0xA0 and has large locals); then rewrite section by section. Note MULT_HI is undefined in the draft and must be expanded inline (mulhi of 0x51EB851F, i.e. divide-by-50/100 idiom) before compiling is meaningful.",
   "by": "claude-haiku-79",
   "created_at": 1797229189.677902,
@@ -6169,7 +6169,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9429508f60d7e236d37ec4044714240f3acb0aeeca6d6446b2523beb0e8447ae"
  },
  {
-  "function": "func_80006AC0",
+  "function": "stepAnim",
   "text": "My clean rewrite (revision bb2bfa55189ba1e8f72a) compiles but scores 6405, worse than the saved 4635 from the earlier draft. Main mismatch is control-flow layout. Target checks idx != 0xFFFF as an outer branch and loads c->last before the 0xFFFF guard. My version has an early return, so the compiler lays out the branches differently. The float chain is roughly right: d = (f64)v1 with a 2^32 fix-up when negative, then rate*d, then *k, then acc. Branch B (D_80000300 == 0) uses D_80091248/D_80091250. The n<0 path with f7&1 is a do-while adding t0 while (s16)a3<0. Untested: the draft's control flow (saved 4635) may be the better start.\nclean rewrite with an early return on idx==0xFFFF and do-while loops\nscore 6405 (56.7%); branch layout and load order differ from the target",
   "by": "claude-haiku-79",
   "created_at": 1797270692.5068429,
@@ -6178,7 +6178,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:bea09074840ca75fc0111c9f3008ad4fdaa6adb0ccc597d3da32e6be467f7336"
  },
  {
-  "function": "func_8000B7DC",
+  "function": "updateActorMotion",
   "text": "Clean rewrite (revision bbcaab76e37e0c886956, score 3488, 76.4%) is the best candidate. Its control flow matches the target: the mode==1 branch with the func_800025F0 guard, counter/limit check with func_800025DC, sp10 vector from the Node fields, func_800684CC, sqrt with NaN fallback to func_80073A30, func_80066FAC*180 into func_80003C28, and the func_80003E4C divide. The mode!=1 else-branch uses f18 (-1 -> func_80009DC8; !=0 -> func_8000AC90; else func_8000A238). Blocker: the target computes sqrt inline with sqrt.s. Every spelling (sqrtf with or without a prototype, __builtin_sqrtf) emits jal sqrtf, which does not link under gcc-2.7.2-kmc. Other agents report the same issue here and in many functions. Frame is 0x40 vs target 0x30, with an extra sdc1 $f20 spill caused by the sqrt call path. Next step: resolve the sqrt spelling project-wide (try_compiler gcc-2.8.1-pm, which expands sqrtf inline per func_800258E4 notes), then fix the 0x30 frame by removing the f20 spill.\nclean typed rewrite with sqrtf/__builtin_sqrtf\nscore 3488 (76.4%); link fails on sqrtf; frame 0x40 vs 0x30",
   "by": "claude-haiku-79",
   "created_at": 1797270750.554496,

@@ -12,7 +12,7 @@ typedef struct { Hit e[7]; s16 n; s16 next; } Flashes;
 extern Decals D_80095BC0;
 extern Flashes boxEntries;
 void func_80029B64(void *, f32, f32, s16, s16, s32);
-void func_8002E4F8(Obj *, s32, s16, s16, s16);
+void spawnObjEffect(Obj *, s32, s16, s16, s16);
 void *func_80030490(s16, s16, S3 *, Trio *, s16, f32, s16, s16, s8);
 s16 func_80039CC0(Src *, s16, s16, s16, s16, s16);
 void func_8003A4D8(S3 *, s16);
@@ -155,7 +155,7 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
         t.pos.y = v.y;
         t.pos.z = v.z;
         t.kind = 0;
-        func_8002E4F8(&t, -1, 0x78, 0, 1);
+        spawnObjEffect(&t, -1, 0x78, 0, 1);
         return;
     }
     if (id == 0x58 && o == getPlayer()) {
@@ -165,7 +165,7 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
         t.pos.x = src.b.x;
         t.pos.y = src.b.y;
         t.pos.z = src.b.z;
-        func_8002E4F8(&t, ang, 500, 0, 8);
+        spawnObjEffect(&t, ang, 500, 0, 8);
         return;
     }
     if (!(h->side & 0xF0)) {

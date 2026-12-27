@@ -27,8 +27,8 @@ void osWritebackDCache(void *, s32);
 u8 func_80053AFC(Disp *);
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (b); }
 
-void func_80050538(Cmd **arg0, Disp *disp) {
-    Cmd *g = *arg0;
+/* Advances a model's animation, updates its bone matrices, then appends the display-list commands that draw it to *gfxp, including its second model when one is set. */ void buildModelDl(Cmd **gfxp, Disp *disp) {
+    Cmd *g = *gfxp;
     Vec v;
     u8 *base;
 
@@ -61,5 +61,5 @@ void func_80050538(Cmd **arg0, Disp *disp) {
             PKT(0x06000000, disp->model2->dl);
         }
     }
-    *arg0 = g;
+    *gfxp = g;
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void * func_8004634C(void); /* matched callee */
-M2C_UNK func_8004F908();                            /* extern */
+M2C_UNK saveMenuCursor();                            /* extern */
 M2C_UNK refreshMenuUnlocks();                            /* extern */
 
 void func_800529C8(s8 arg0, s8 arg1) {
@@ -29,5 +29,5 @@ void func_800529C8(s8 arg0, s8 arg1) {
     M2C_FIELD(temp_v0, s8 *, 7) = arg1;
     M2C_FIELD(temp_v0, s8 *, 8) = arg1;
     refreshMenuUnlocks();
-    func_8004F908();
+    saveMenuCursor();
 }

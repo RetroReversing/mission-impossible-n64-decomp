@@ -31,7 +31,7 @@ f32 getObjZ(void *);
 void turnToAngle(void *, s16, s16);
 s32 nudgePathTarget(Path *);
 s32 getPathNeighbor(u16, f32, s32);
-s32 func_80008834(u16, f32, s32);
+s32 getFlaggedPathNeighbor(u16, f32, s32);
 s32 findPathRoute(Path *);
 s32 func_80008BE0(V3f *, u16);
 void clearPathGrid(s32);
@@ -146,7 +146,7 @@ void func_8000A238(Ent *e) {
             if (!(pathCellFlagGrid[v] & 0x1E)) {
                 insert(p, v);
             } else {
-                s32 w = func_80008834(cell, e->angle, 4);
+                s32 w = getFlaggedPathNeighbor(cell, e->angle, 4);
                 insert(p, w);
                 p->f1C = w;
             }
