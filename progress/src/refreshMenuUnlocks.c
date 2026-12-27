@@ -4,7 +4,7 @@ typedef struct { u8 pad[4]; u8 a[3]; u8 b[3]; u8 cur; } Save;
 extern Ent menuItems[];
 Save *getCurrentSlot(void);
 u8 getMenuMode(void);
-s32 func_800462B8(void);
+s32 saveCurrentSlot(void);
 
 static inline void clearAll(void) {
     s16 i;
@@ -41,7 +41,7 @@ s32 refreshMenuUnlocks(void) {
     }
     if (getMenuMode() != save->cur) {
         save->cur = getMenuMode();
-        func_800462B8();
+        saveCurrentSlot();
         return 1;
     }
     return 0;

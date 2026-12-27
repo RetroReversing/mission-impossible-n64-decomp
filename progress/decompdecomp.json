@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798353085.547481,
- "revision": 2525,
+ "saved_at": 1798353240.544676,
+ "revision": 2530,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -873,11 +873,10 @@
    "matched_by": "manual-9d0a77f336dc4c32",
    "readable": true
   },
-  "func_80009D78": {
+  "isPosNear": {
    "vram": 2147523960,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80009D78.c"
+   "readable": true
   },
   "updatePathFollower": {
    "vram": 2147524040,
@@ -2659,10 +2658,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_800334A8": {
+  "freeAreaData": {
    "vram": 2147693736,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "findAreaHeight": {
    "vram": 2147693816,
@@ -2728,7 +2727,7 @@
   "collectTreeLeafAreas": {
    "vram": 2147697568,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "buildNodeAreaLists": {
    "vram": 2147697648,
@@ -3622,8 +3621,7 @@
   "func_80046140": {
    "vram": 2147770688,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046140.c"
+   "readable": false
   },
   "loadSaveSlots": {
    "vram": 2147770756,
@@ -3635,17 +3633,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80046264": {
+  "loadCurrentSlot": {
    "vram": 2147770980,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80046264.c"
+   "readable": true
   },
-  "func_800462B8": {
+  "saveCurrentSlot": {
    "vram": 2147771064,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800462B8.c"
+   "readable": true
   },
   "clearSaveSlot": {
    "vram": 2147771148,
@@ -3667,8 +3663,7 @@
   "func_80046398": {
    "vram": 2147771288,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046398.c"
+   "readable": false
   },
   "func_800463AC": {
    "vram": 2147771308,
@@ -3752,11 +3747,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8004694C": {
+  "menuIsActive": {
    "vram": 2147772748,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8004694C.c"
+   "readable": false
   },
   "freeCachesForHeap": {
    "vram": 2147772760,
@@ -4408,13 +4402,12 @@
   "setActorPairValue": {
    "vram": 2147826460,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_80053B70": {
    "vram": 2147826544,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80053B70.c"
+   "readable": false
   },
   "func_80053B7C": {
    "vram": 2147826556,
@@ -5333,10 +5326,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005A020": {
+  "scriptMenuDismissed": {
    "vram": 2147852320,
    "matched_by": "manual-85b17a332689421c",
-   "readable": false
+   "readable": true
   },
   "func_8005A074": {
    "vram": 2147852404,
@@ -6848,11 +6841,10 @@
    "matched_by": "manual-c0228fd937ad46d7",
    "readable": true
   },
-  "func_80068AFC": {
+  "copyArchiveEntry": {
    "vram": 2147912444,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80068AFC.c"
+   "readable": true
   },
   "getBankEntryCount": {
    "vram": 2147912528,
@@ -6980,13 +6972,12 @@
   "func_8006BE4C": {
    "vram": 2147925580,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006BE4C.c"
+   "readable": false
   },
-  "func_8006BE58": {
+  "initScheduler": {
    "vram": 2147925592,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_8006BEB0": {
    "vram": 2147925680,
@@ -8178,11 +8169,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80077AF0": {
+  "schedGetCmdQueue": {
    "vram": 2147973872,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80077AF0.c"
+   "readable": false
   },
   "__scMain": {
    "vram": 2147973880,
@@ -9520,7 +9510,7 @@
    "status": "open"
   },
   {
-   "name": "func_80009D78",
+   "name": "isPosNear",
    "vram": 2147523960,
    "size": 80,
    "status": "open"
@@ -11584,7 +11574,7 @@
    "status": "open"
   },
   {
-   "name": "func_800334A8",
+   "name": "freeAreaData",
    "vram": 2147693736,
    "size": 80,
    "status": "open"
@@ -12688,13 +12678,13 @@
    "status": "open"
   },
   {
-   "name": "func_80046264",
+   "name": "loadCurrentSlot",
    "vram": 2147770980,
    "size": 84,
    "status": "open"
   },
   {
-   "name": "func_800462B8",
+   "name": "saveCurrentSlot",
    "vram": 2147771064,
    "size": 84,
    "status": "open"
@@ -12814,7 +12804,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004694C",
+   "name": "menuIsActive",
    "vram": 2147772748,
    "size": 12,
    "status": "open"
@@ -14614,7 +14604,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A020",
+   "name": "scriptMenuDismissed",
    "vram": 2147852320,
    "size": 84,
    "status": "open"
@@ -16348,7 +16338,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068AFC",
+   "name": "copyArchiveEntry",
    "vram": 2147912444,
    "size": 84,
    "status": "open"
@@ -16504,7 +16494,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006BE58",
+   "name": "initScheduler",
    "vram": 2147925592,
    "size": 84,
    "status": "open"
@@ -18010,7 +18000,7 @@
    "status": "open"
   },
   {
-   "name": "func_80077AF0",
+   "name": "schedGetCmdQueue",
    "vram": 2147973872,
    "size": 8,
    "status": "open"
@@ -19554,6 +19544,12 @@
    "kind": "func"
   },
   {
+   "name": "isPosNear",
+   "address": 2147523960,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "updatePathFollower",
    "address": 2147524040,
    "size": 1136,
@@ -20916,6 +20912,12 @@
    "kind": "func"
   },
   {
+   "name": "freeAreaData",
+   "address": 2147693736,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "findAreaHeight",
    "address": 2147693816,
    "size": 876,
@@ -21522,6 +21524,18 @@
    "kind": "func"
   },
   {
+   "name": "loadCurrentSlot",
+   "address": 2147770980,
+   "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "saveCurrentSlot",
+   "address": 2147771064,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "clearSaveSlot",
    "address": 2147771148,
    "size": 64,
@@ -21579,6 +21593,12 @@
    "name": "pointInBox",
    "address": 2147772464,
    "size": 220,
+   "kind": "func"
+  },
+  {
+   "name": "menuIsActive",
+   "address": 2147772748,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -22623,6 +22643,12 @@
    "name": "getInteractorPathFlags",
    "address": 2147852160,
    "size": 160,
+   "kind": "func"
+  },
+  {
+   "name": "scriptMenuDismissed",
+   "address": 2147852320,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -23790,6 +23816,12 @@
    "kind": "func"
   },
   {
+   "name": "copyArchiveEntry",
+   "address": 2147912444,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "getBankEntryCount",
    "address": 2147912528,
    "size": 8,
@@ -23919,6 +23951,12 @@
    "name": "gfxSchedulerClient",
    "address": 2147925568,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "initScheduler",
+   "address": 2147925592,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -25047,6 +25085,12 @@
    "name": "osScRemoveClient",
    "address": 2147973728,
    "size": 144,
+   "kind": "func"
+  },
+  {
+   "name": "schedGetCmdQueue",
+   "address": 2147973872,
+   "size": 8,
    "kind": "func"
   },
   {
@@ -26304,6 +26348,12 @@
    "kind": "data"
   },
   {
+   "name": "menuActiveFlag",
+   "address": 2148047090,
+   "size": 6,
+   "kind": "data"
+  },
+  {
    "name": "ambientLight",
    "address": 2148047096,
    "size": 8,
@@ -26475,6 +26525,12 @@
    "name": "selectMenuSlide",
    "address": 2148052027,
    "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "playerActorValue",
+   "address": 2148052032,
+   "size": 8,
    "kind": "data"
   },
   {
@@ -27600,6 +27656,18 @@
    "kind": "bss"
   },
   {
+   "name": "saveSlotData",
+   "address": 2148097888,
+   "size": 128,
+   "kind": "bss"
+  },
+  {
+   "name": "currentSaveSlot",
+   "address": 2148098020,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "saveSlotState",
    "address": 2148098024,
    "size": 24,
@@ -27825,6 +27893,18 @@
    "name": "inflateDistBits",
    "address": 2148133656,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "scheduler",
+   "address": 2148137904,
+   "size": 648,
+   "kind": "bss"
+  },
+  {
+   "name": "schedCmdQueue",
+   "address": 2148138552,
+   "size": 8200,
    "kind": "bss"
   },
   {
@@ -31671,7 +31751,7 @@
   },
   {
    "address": 2148089048,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32231,7 +32311,7 @@
   },
   {
    "address": 2148097888,
-   "type": "char[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32251,7 +32331,7 @@
   },
   {
    "address": 2148098024,
-   "type": "s32[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -33341,7 +33421,7 @@
   },
   {
    "address": 2148243760,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -34259,6 +34339,7 @@
   "collectAreaBoxes": "collision",
   "collectNearbyAreas": "collision",
   "collectNearbyObjs": "collision",
+  "collectTreeLeafAreas": "collision",
   "collectVisibleActors": "ai",
   "collideNodeCollectAreas": "collision",
   "collisionSlotsInit": "collision",
@@ -34266,6 +34347,7 @@
   "computeRampRate": "audio",
   "computeSweepBounds": "collision",
   "convertGameString": "save",
+  "copyArchiveEntry": "disk",
   "cordicAtanVectoring": "math",
   "cordicSinCos": "audio",
   "cosRad": "math",
@@ -34353,6 +34435,7 @@
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
   "freeAllTaskSlots": "ai",
+  "freeAreaData": "collision",
   "freeCachesForHeap": "disk",
   "freeObjData": "ai",
   "freeRadarBlip": "hud",
@@ -34427,6 +34510,7 @@
   "initPiAccessQueue": "os",
   "initRomDma": "disk",
   "initRumblePak": "disk",
+  "initScheduler": "os",
   "initSegment": "collision",
   "initShadowVerts": "gfx",
   "initStageSystems": "collision",
@@ -34440,6 +34524,7 @@
   "isObjInFrontOfPlayer": "camera",
   "isObjInRect": "ai",
   "isPointInBox": "collision",
+  "isPosNear": "ai",
   "isPrevRectId": "ai",
   "isSoundPlayingForObj": "audio",
   "isSpanInBox": "collision",
@@ -34455,6 +34540,7 @@
   "loadCachedBank": "disk",
   "loadCamPathBank": "camera",
   "loadCollisionArea": "collision",
+  "loadCurrentSlot": "save",
   "loadFont": "gfx",
   "loadPakEntryByName": "disk",
   "loadPathGrid": "ai",
@@ -34621,6 +34707,7 @@
   "runSettingsMenu": "menu",
   "runSlideInText": "menu",
   "runTaskScheduler": "ai",
+  "saveCurrentSlot": "save",
   "saveMenuCursor": "menu",
   "sceneFixupNode": "gfx",
   "sceneRelocateSplitTree": "gfx",
@@ -34683,6 +34770,7 @@
   "scriptIsInteractorLinkUnset": "ai/script",
   "scriptKeepInteractorsAtRange": "ai",
   "scriptLoadInteractorBank": "ai/script",
+  "scriptMenuDismissed": "ai/script",
   "scriptMoveActorToPoint": "ai",
   "scriptMoveActorToPoint2": "ai",
   "scriptMoveActorToSpot": "ai",
@@ -34783,6 +34871,7 @@
   "seqPushCallFrame": "audio",
   "seqReadEnvelope": "audio",
   "seqUpdateVolPan": "audio",
+  "setActorPairValue": "ai",
   "setAudioLevels": "audio",
   "setBoxFromPos": "gfx",
   "setCamFollowGoal": "camera",

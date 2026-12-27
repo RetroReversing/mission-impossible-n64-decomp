@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8009FBB0;
+extern M2C_UNK scheduler;
 
 M2C_UNK *gfxSchedulerClient(void) {
-    return &D_8009FBB0;
+    return &scheduler;
 }

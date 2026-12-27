@@ -18,11 +18,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK collideNodeCollectAreas(void *);                      /* extern */
 
-void collectTreeLeafAreas(void *arg0) {
-    if (M2C_FIELD(arg0, s16 *, 8) == 3) {
-        collideNodeCollectAreas(M2C_FIELD(arg0, M2C_UNK **, 0));
+/* Walks a collision BSP tree: type 3 nodes hold a leaf whose areas are collected; other nodes recurse into both children. */
+void collectTreeLeafAreas(void *node) {
+    if (M2C_FIELD(node, s16 *, 8) == 3) {
+        collideNodeCollectAreas(M2C_FIELD(node, M2C_UNK **, 0));
         return;
     }
-    collectTreeLeafAreas(M2C_FIELD(arg0, M2C_UNK **, 0));
-    collectTreeLeafAreas(M2C_FIELD(arg0, M2C_UNK **, 4));
+    collectTreeLeafAreas(M2C_FIELD(node, M2C_UNK **, 0));
+    collectTreeLeafAreas(M2C_FIELD(node, M2C_UNK **, 4));
 }

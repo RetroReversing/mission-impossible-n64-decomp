@@ -332,7 +332,7 @@
 <g><title>updateEntityPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80009D78: {&#x27;matched&#x27;: 1}</title>
+<g><title>isPosNear: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePathFollower: {&#x27;matched&#x27;: 1}</title>
@@ -1364,7 +1364,7 @@
 <g><title>loadAreaData: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800334A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeAreaData: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>findAreaHeight: {&#x27;matched&#x27;: 1}</title>
@@ -1916,10 +1916,10 @@
 <g><title>func_80046224: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046264: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadCurrentSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800462B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>saveCurrentSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearSaveSlot: {&#x27;matched&#x27;: 1}</title>
@@ -1979,7 +1979,7 @@
 <g><title>func_80046910: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004694C: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuIsActive: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>freeCachesForHeap: {&#x27;matched&#x27;: 1}</title>
@@ -2879,7 +2879,7 @@
 <g><title>getInteractorPathFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A020: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptMenuDismissed: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005A074: {&#x27;matched&#x27;: 1}</title>
@@ -3746,7 +3746,7 @@
 <g><title>findNamedEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068AFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>copyArchiveEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getBankEntryCount: {&#x27;matched&#x27;: 1}</title>
@@ -3824,7 +3824,7 @@
 <g><title>func_8006BE4C: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006BE58: {&#x27;matched&#x27;: 1}</title>
+<g><title>initScheduler: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006BEB0: {&#x27;matched&#x27;: 1}</title>
@@ -4577,7 +4577,7 @@
 <g><title>osScRemoveClient: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80077AF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>schedGetCmdQueue: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__scMain: {&#x27;matched&#x27;: 1}</title>

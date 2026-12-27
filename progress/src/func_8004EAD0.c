@@ -8,7 +8,7 @@ u16 playSoundAt(u16, void *, u16);
 void setMusicTrack(u16);
 void loadSaveSlots(void);
 s32 func_80046224(s16);
-s32 func_800462B8(void);
+s32 saveCurrentSlot(void);
 void clearSaveSlot(s16);
 Save *getCurrentSlot(void);
 u8 func_80046368(void);
@@ -166,7 +166,7 @@ void func_8004EAD0(void) {
                             }
                             if (err == 0) {
                                 *getCurrentSlot() = copy;
-                                err = func_800462B8();
+                                err = saveCurrentSlot();
                             }
                         }
                         copying = 0;

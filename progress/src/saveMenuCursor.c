@@ -4,7 +4,7 @@ typedef struct { u8 pad[4]; u8 a[3]; u8 b[3]; } Save;
 extern Ent menuItems[];
 Save *getCurrentSlot(void);
 u8 getMenuMode(void);
-void func_800462B8(void);
+void saveCurrentSlot(void);
 
 /* Returns the index of the first entry that is not flagged as open (or is open but
  * allowed to be shown), walking until a null entry. */
@@ -45,7 +45,7 @@ static inline s16 findOpen(Sub *entries) {
         }
     }
     if (changed) {
-        func_800462B8();
+        saveCurrentSlot();
     }
     return changed;
 }

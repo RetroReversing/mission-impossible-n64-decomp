@@ -2,7 +2,7 @@ typedef struct { s32 (*fn)(s8); u16 f; u16 pad; } Ent8;
 u16 getButtonsPressed(void);
 u32 getFrameCount(void);
 u16 playSoundAt(u16, void *, u16);
-s32 func_800462B8(void);
+s32 saveCurrentSlot(void);
 void drawMenuScreen(u16);
 u8 runSettingsMenu(void);
 u8 func_8004FB54(void);
@@ -114,7 +114,7 @@ u8 runMainMenu(void) {
     changed |= func_8004FB54();
     changed |= syncSlotSettings();
     if (changed) {
-        func_800462B8();
+        saveCurrentSlot();
     }
     return result;
 }

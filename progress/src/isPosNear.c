@@ -16,17 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 areaBank;
-extern s32 nodeAreaLists;
-extern s32 areaCount;
-extern s32 roomVisible;
+/* Returns 1 when posA and posB are within about 24.5 units on the x/z plane, else 0. */ s32 isPosNear(void *posA, void *posB) {
+    f32 temp_fv0;
+    f32 temp_fv1;
+    s32 var_v0;
 
-void func_800334A8(void) {
-    taskPoolFree(areaBank);
-    taskPoolFree(roomVisible);
-    if (nodeAreaLists != 0) {
-        taskPoolFree(nodeAreaLists);
+    temp_fv1 = M2C_FIELD(posB, f32 *, 0) - M2C_FIELD(posA, f32 *, 0);
+    temp_fv0 = M2C_FIELD(posB, f32 *, 8) - M2C_FIELD(posA, f32 *, 8);
+    var_v0 = 1;
+    if (!(((temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0)) < 600.0f)) {
+        var_v0 = 0;
     }
-    areaCount = 0;
+    return var_v0;
 }

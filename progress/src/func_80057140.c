@@ -65,7 +65,7 @@ s16 scriptGetInteractorWeapon(s32, s32, s32);
 s16 func_80059EEC(s32, s32, s32);
 s16 scriptIsInteractorActorBit13(s32, s32, s32);
 s16 getInteractorPathFlags(s32, s32, s32);
-s16 func_8005A020(s32, s32, s32);
+s16 scriptMenuDismissed(s32, s32, s32);
 s16 func_8005A074(s32, s32, s32);
 s16 func_8005A094(s32, s32, s32);
 s16 func_8005A0B4(s32, s32, s32);
@@ -143,7 +143,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x3F: r = scriptIsInteractorActorBit13(arg0, arg1, arg2); break;
     case 0x40: r = scriptGetInteractorAgeTenths(arg0, arg1, arg2); break;
     case 0x41: r = getInteractorPathFlags(arg0, arg1, arg2); break;
-    case 0x42: r = func_8005A020(arg0, arg1, arg2); break;
+    case 0x42: r = scriptMenuDismissed(arg0, arg1, arg2); break;
     case 0x43: r = func_8005A074(arg0, arg1, arg2); break;
     case 0x44: r = func_8005A094(arg0, arg1, arg2); break;
     case 0x45: r = func_8005A0B4(arg0, arg1, arg2); break;

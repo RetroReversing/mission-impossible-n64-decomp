@@ -147,3 +147,9 @@ typedef struct SpinEffect {
     u8 padCE[0xD4 - 0xCE];
     f32 angleStep;
 } SpinEffect;
+
+/* One 0x14-byte entry of an archive table: size and ROM offset of its data, and a flag that is nonzero when the data is compressed. */
+typedef struct ArchiveEntry { s32 unk0; u32 size; s32 unk8; s32 romOffset; s32 compressed; } ArchiveEntry;
+
+/* Archive table: count entries starting at entries. */
+typedef struct ArchiveTable { u32 count; ArchiveEntry *entries; } ArchiveTable;

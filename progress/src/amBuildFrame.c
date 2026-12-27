@@ -13,7 +13,7 @@ extern u64 D_80083E60[], D_80083F30[], D_80085360[], D_80090DE0[];
 Acmd_ *alAudioFrame();
 void clearAudioDmaQueue();
 u32 func_80074EF0();
-void *func_80077AF0();
+void *schedGetCmdQueue();
 s32 osVirtualToPhysical();
 s32 osSendMesg();
 s32 amStartDma();
@@ -62,7 +62,7 @@ s32 amBuildFrame(AudioInfo_ *info, AudioInfo_ *last) {
     t->list.output_buff_size = 0;
     t->list.yield_data_ptr = 0;
     t->list.yield_data_size = 0;
-    osSendMesg(func_80077AF0(amSched), t, 1);
+    osSendMesg(schedGetCmdQueue(amSched), t, 1);
     amFrameIdx ^= 1;
     return 1;
 }

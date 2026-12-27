@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK pollMenuButtons();                            /* extern */
-extern u8 D_800898F2;
+extern u8 menuActiveFlag;
 
 void func_80046910(u8 arg0) {
-    if (D_800898F2 != 0) {
+    if (menuActiveFlag != 0) {
         pollMenuButtons();
     }
-    D_800898F2 = arg0;
+    menuActiveFlag = arg0;
 }

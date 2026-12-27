@@ -55,7 +55,7 @@ void func_80030454(void);
 void func_800331E0(s32);
 void updateFade(Cmd **);
 void loadAreaData(s32);
-void func_800334A8(void);
+void freeAreaData(void);
 void updateRoomVisibility(s32, s32);
 void buildNodeAreaLists(s32);
 void func_80035E04(void);
@@ -126,7 +126,7 @@ void initRumblePak(s32);
 s32 strToInt(char *);
 s32 func_800768C0(char *, char *, ...);
 extern u8 D_800898F0;
-extern u8 D_800898F2;
+extern u8 menuActiveFlag;
 extern Lights1C ambientLight;
 extern Lights1C D_80089910;
 extern u8 D_80089928;
@@ -367,7 +367,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         if (!menuInputReady()) {
             continue;
         }
-        if ((D_800898F2 != 0 ? arg2 == 0 : 1) && (getButtonsPressed() & 0x1000)
+        if ((menuActiveFlag != 0 ? arg2 == 0 : 1) && (getButtonsPressed() & 0x1000)
             && ((func_8000EB20() & 0x4000) == 0 | arg2 == 0)) {
             initRumblePak(0);
             waitGfxTaskAcks();
@@ -424,7 +424,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     taskPoolFree(sceneBase);
     func_80029454();
     func_80007140();
-    func_800334A8();
+    freeAreaData();
     func_8000EDDC();
     func_8001DB74();
     func_80068990(D_800A9654);

@@ -369,7 +369,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e2d67bd8816df938ddf4d7eaeedda1447126f25b47f7c9154eaafc27e6092d0f"
  },
  {
-  "function": "func_80077AF0",
+  "function": "schedGetCmdQueue",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875391.027468,
@@ -1650,7 +1650,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dba2880f6e600341b6990e9cdea3fd64ad3944544a9a08f3c187aad664199864"
  },
  {
-  "function": "func_8005A020",
+  "function": "scriptMenuDismissed",
   "text": "Profile probe: this saved C scores 1563 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 2650 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797183834.125757,
@@ -1875,7 +1875,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:da80611b42689961f624e8b38d8f5b62804971f6109491786d6ec959f05819aa"
  },
  {
-  "function": "func_8005A020",
+  "function": "scriptMenuDismissed",
   "text": "Target: 3 calls in order func_80048C68 (&0xFF, if 0 return -1), func_8004694C (&0xFF, if 0 return 1), func_8000E2E0 (&0x1000: nonzero return 1 else -1). Best 600 (early-return chain with u16 or s32 proto for func_8000E2E0). Remaining diff: target does andi 0x1000 + bnez with addiu 1 / addiu -1 in the delay/fallthrough; compiler emits sltiu/negu/ori instead. Tried: var_v0 form (835), s32 proto (600, same), nested-else form (2100), all others worse.\nearly-return chain with s32 prototype for func_8000E2E0 (score 600, best)\nsltiu/negu/ori instead of andi+bnez; same score as u16 proto",
   "by": "claude-haiku-79",
   "created_at": 1797185862.681839,
@@ -6618,7 +6618,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e0aaf106fd58a530cd9971de33165b0681594b43d13ac6d631cf7c28ea1343b"
  },
  {
-  "function": "func_8005A020",
+  "function": "scriptMenuDismissed",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1563 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 2650 under its own settings (the saved C: 600); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703382.962147,

@@ -34,7 +34,7 @@ M2C_UNK audioSystemInit();                            /* extern */
 M2C_UNK runPromptScreen();                            /* extern */
 M2C_UNK initAnimBanks();                            /* extern */
 M2C_UNK initShadowVerts();                            /* extern */
-M2C_UNK func_8006BE58(s32, M2C_UNK);                /* extern */
+M2C_UNK initScheduler(s32, M2C_UNK);                /* extern */
 M2C_UNK gfxSetMode(s32, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK gfxInit();                            /* extern */
 M2C_UNK initControllers(M2C_UNK);                     /* extern */
@@ -49,7 +49,7 @@ extern M2C_UNK func_80048AB4;
     func_8006C84C((s32) &D_80083F30, (s32) &D_800905E0);
     func_8006858C(0x4000);
     initRomDma(0xC8);
-    func_8006BE58((-(osTvType == 2) & 0x1E) | 2, 1);
+    initScheduler((-(osTvType == 2) & 0x1E) | 2, 1);
     gfxSetMode((-(osTvType == 2) & 0x1E) | 2, 1, &D_80089930, 0x1194);
     gfxInit();
     initControllers(1);

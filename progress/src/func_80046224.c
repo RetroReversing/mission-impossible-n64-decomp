@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800462B8();                            /* extern */
+M2C_UNK saveCurrentSlot();                            /* extern */
 M2C_UNK resetMenuState();                            /* extern */
 extern M2C_UNK saveSlotState;
 
 void func_80046224(s16 arg0) {
     resetMenuState();
     *(&saveSlotState + arg0) = (s32) arg0;
-    func_800462B8();
+    saveCurrentSlot();
 }
