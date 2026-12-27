@@ -121573,12 +121573,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "157d89003ae6efbc125d9074681a0b85dc4a227878412600ee89dada56a03d00",
-   "recorded_at": 1797703017.616989,
-   "attempt_id": 1267015361246,
-   "source_sha256": "46a69922946c56630f3668160c7a07b27135e608fec02ae851e2137d5b31adce",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "796ca3b11e432e9e89c62e39fecf1e7738558498945109086cfe08278beb3682",
+   "recorded_at": 1798345135.2102551,
+   "attempt_id": 1267015363147,
+   "source_sha256": "45b873933b5bb323404f940740e4f100d1dd59f555d0fcecaaec9948f6c6be30",
+   "header_sha256": "3441f43c02b8119191370e28fc585abbc91406a3c27b0a07befe2fe383b66985",
+   "context_version": 14,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -121592,7 +121592,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -121614,7 +121614,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -121623,24 +121623,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "3441f43c02b8119191370e28fc585abbc91406a3c27b0a07befe2fe383b66985"
    },
    "target_sha256": "4d584dc3361d2fde9732a927e55d098ed55c0b1fb696c77983a5c99b48eb1d8a",
    "relocations_sha256": "52904d7670873dfb3f20a405c0938f45718735e26429ca1f87daffeba8a8d484",
@@ -130237,7 +130222,8 @@
   "ccb1b8042473b1a0ccbc34c6ea8416e02a8082b6da1859d34d4be8c75423d2a9": "/* adapted from similar verified C in fix64ToDouble in TOM AND JERRY (matched), with its names changed by decompdecomp */\n/* identical to stringCompare in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8004AB70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */\n/* identical to strCompare in TWINE (local match library) (matched), with its names changed by decompdecomp */\n/* Compares two NUL-terminated strings like strcmp, scanning a word at a time once aligned. */ /* Compares two NUL-terminated strings like strcmp, scanning a word at a time once aligned. */ s32 strCompare(const u8 *lhs, const u8 *rhs)\n{\n  s32 diff;\n  u32 ch;\n  u32 lhsWord;\n  u32 rhsWord;\n\n  if (((u32) lhs - (u32) rhs) & 3)\n  {\n    for (;;)\n    {\n      ch = *lhs++;\n      diff = ch - *rhs++;\n      if (diff != 0 || ch == 0)\n        return diff;\n    }\n  }\n  while ((u32) lhs & 3)\n  {\n    ch = *lhs++;\n    diff = ch - *rhs++;\n    if (diff != 0 || ch == 0)\n      return diff;\n  }\n  for (;;)\n  {\n    lhsWord = *(const u32 *) lhs;\n    lhs += 4;\n    rhsWord = *(const u32 *) rhs;\n    diff = lhsWord - rhsWord;\n    rhs += 4;\n    if (diff != 0)\n    {\n      if (!(lhsWord & 0xFF000000))\n        diff = 0xFF000000;\n      else if (!(lhsWord & 0xFF0000))\n        diff = 0xFFFF0000;\n      else if (!(lhsWord & 0xFF00))\n        diff = 0xFFFFFF00;\n      else\n        return diff;\n      return (lhsWord & diff) - (rhsWord & diff);\n    }\n    if ((lhsWord << 24) == 0 || !(lhsWord & 0xFF00) || !(lhsWord & 0xFF0000) || !(lhsWord & 0xFF000000))\n      return diff;\n  }\n}\n",
   "1e7a2aee372bc78726aa2fbde0e72928df0908042898ae06607954f7106fe519": "/* Copies the NUL-terminated string src to dst. When src and dst are misaligned relative to each other it copies byte by byte; otherwise it aligns dst, then copies a word at a time, stopping at the first NUL inside a word. Returns dst. */\nchar *strcpy(char *dst, const char *src) {\n    char *out = dst;\n\n    if (((src - dst) & 3) != 0) {\n        *dst = *src;\n        src++;\n        out = dst + 1;\n        if (*dst == '\\0') {\n            return dst;\n        }\n        do {\n            *out = *src++;\n        } while (*out++ != '\\0');\n        return dst;\n    }\n\n    while (((s32)out & 3) != 0) {\n        *out = *src++;\n        if (*out++ == '\\0') {\n            return dst;\n        }\n    }\n\n    for (;;) {\n        u32 word = *(const u32 *)src;\n\n        src += 4;\n        if ((word & 0xFF000000) == 0) {\n            out[0] = '\\0';\n            return dst;\n        }\n        if ((word & 0x00FF0000) == 0) {\n            *(u16 *)out = (u16)(word >> 16);\n            return dst;\n        }\n        if ((word & 0x0000FF00) == 0) {\n            *(u16 *)out = (u16)(word >> 16);\n            out[2] = '\\0';\n            return dst;\n        }\n\n        *(u32 *)out = word;\n        out += 4;\n        if ((word & 0xFF) == 0) {\n            return dst;\n        }\n    }\n}\n",
   "8bf134a4b893c0f38a22a370933bc23b36ea58c17b4e0cdb23a960d7e923eaf2": "/* adapted from similar verified C in func_800823F0 in Supercross (matched), with its names changed by decompdecomp */\n/* identical to func_8008D390 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_800BBF60 in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */\n/* identical to libmMathError in TWINE (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80083E50();\nextern s32 D_800A9208;\n\nf64 func_800837F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {\n    struct {\n        s32 f10;\n        s32 f14;\n        s32 f18;\n        s32 f1C;\n        f64 f20;\n        f64 f28;\n    } __repair_frame;\n\n    __repair_frame.f10 = arg0;\n    __repair_frame.f14 = arg1;\n    __repair_frame.f18 = arg2;\n    __repair_frame.f1C = arg3;\n    __repair_frame.f20 = arg4;\n    __repair_frame.f28 = arg6;\n    if (func_80083E50(&__repair_frame) == 0) {\n        D_800A9208 = ((u32) (arg0 - 3) < 2U) ? 0x22 : 0x21;\n    }\n    return __repair_frame.f28;\n}\n",
-  "12f037cb4a08d39f528d1d136c5c7ea9048e976928f5f6286a3bb1c8731640de": "unsigned int func_80083E50(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + 0; }"
+  "12f037cb4a08d39f528d1d136c5c7ea9048e976928f5f6286a3bb1c8731640de": "unsigned int func_80083E50(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + 0; }",
+  "45b873933b5bb323404f940740e4f100d1dd59f555d0fcecaaec9948f6c6be30": "s32 func_8007CA90(void *a0, void *fn2, void *fn3, s32 n4);\ns32 alHeapDBAlloc(s32, s32, s32, s32, s32);\nextern void *alEnvmixerPull;\nextern void *alEnvmixerParam;\n/* Sets up an envmixer unit: registers its pull and param handlers, allocates nVoices\n * voice records of 0x50 bytes, and resets the unit's state fields to idle values. */\nvoid alEnvmixerNew(AlEnvmix *envmix, s32 nVoices) {\n    func_8007CA90(envmix, &alEnvmixerPull, &alEnvmixerParam, 4);\n    envmix->voices = alHeapDBAlloc(0, 0, nVoices, 1, 0x50);\n    envmix->unk38 = 1;\n    envmix->unk48 = 0;\n    envmix->unk1A = 1;\n    envmix->unk28 = 1;\n    envmix->unk2E = 1;\n    envmix->unk1C = 1;\n    envmix->unk1E = 1;\n    envmix->unk20 = 0;\n    envmix->unk22 = 0;\n    envmix->unk26 = 1;\n    envmix->unk24 = 0;\n    envmix->unk26 = 1;\n    envmix->unk24 = 0;\n    envmix->unk30 = 0;\n    envmix->unk34 = 0;\n    envmix->unk18 = 0;\n    envmix->unk3C = 0;\n    envmix->unk40 = 0;\n    envmix->unk44 = 0;\n}\n"
  },
  "headers": {
   "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
@@ -130247,6 +130233,7 @@
   "b7b46138e50df5dd655850fe0adb752d18dacc7fcb056aff528faa4b1c9f78d3": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ntypedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;\ntypedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;\n\ntypedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;\n\n/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */\ntypedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;\n",
   "e8f107a81b578680a00a575f87ca58b939cd821d0bb8b17b7dd818697aca4e21": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ntypedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;\ntypedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;\n\ntypedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;\n\n/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */\ntypedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;\n\n/* Audio parameter target: voices whose groupId matches its id belong to it. */\ntypedef struct AudioParamGroup {\n    u8 pad0[0x70];\n    s32 id;\n    u8 pad74[0x1C];\n    s16 scale;\n    u8 pad92[2];\n    s16 level;\n    u8 pad96[8];\n    u16 flags;\n} AudioParamGroup;\n\n/* One voice entry of audioChans (304 bytes each). */\ntypedef struct AudioParamVoice {\n    u8 pad0[0x70];\n    s32 groupId;\n    u8 pad74[0x20];\n    s16 scaledLevel;\n    u8 pad96[0xA];\n    s16 level;\n    u8 padA2[304 - 0xA2];\n} AudioParamVoice;\n\n/* Node of the collision split tree. kind == 3 marks a leaf parent: left points to a leaf whose 0x12 field holds its area-list index. */\ntypedef struct SplitNode { void *left; void *right; s16 kind; } SplitNode;\n",
   "a9c510078a7258fe25612fe48e7a3c93cd5ecaf1eeff52be0de16403e0abe185": "typedef unsigned char u8;\ntypedef unsigned short u16;\ntypedef signed int s32;\nextern u16 D_80037758;\nextern u16 D_80037754;\nextern void func_80028B10(void);\nextern s32 func_8002C0B0(void);\nextern void func_80028260(void *, s32, void (*)(void *), void *, void *, s32);\nextern void func_80034C90(void *);\nextern s32 D_80000300;\nextern u8 D_80057BD0[];\nextern u8 D_80059D80[];\nvoid func_80001124(void *arg0) ;",
-  "554a40ea2961faf692d9f33167971c3e9b6a27a443a7ee9b0f823ad28a5da74e": "typedef unsigned int u32;\ndouble func_80056690( int type, char *name, double arg1, double arg2, double retval );\ntypedef union {\n    double d;\n    struct {\n\n\n\n\n        u32 hi;\n        u32 lo;\n\n    } w;\n} DoubleBits;\ntypedef union {\n    float f;\n    u32   w;\n} FloatBits;"
+  "554a40ea2961faf692d9f33167971c3e9b6a27a443a7ee9b0f823ad28a5da74e": "typedef unsigned int u32;\ndouble func_80056690( int type, char *name, double arg1, double arg2, double retval );\ntypedef union {\n    double d;\n    struct {\n\n\n\n\n        u32 hi;\n        u32 lo;\n\n    } w;\n} DoubleBits;\ntypedef union {\n    float f;\n    u32   w;\n} FloatBits;",
+  "3441f43c02b8119191370e28fc585abbc91406a3c27b0a07befe2fe383b66985": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ntypedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;\ntypedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;\n\ntypedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;\n\n/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */\ntypedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;\n\n/* Audio parameter target: voices whose groupId matches its id belong to it. */\ntypedef struct AudioParamGroup {\n    u8 pad0[0x70];\n    s32 id;\n    u8 pad74[0x1C];\n    s16 scale;\n    u8 pad92[2];\n    s16 level;\n    u8 pad96[8];\n    u16 flags;\n} AudioParamGroup;\n\n/* One voice entry of audioChans (304 bytes each). */\ntypedef struct AudioParamVoice {\n    u8 pad0[0x70];\n    s32 groupId;\n    u8 pad74[0x20];\n    s16 scaledLevel;\n    u8 pad96[0xA];\n    s16 level;\n    u8 padA2[304 - 0xA2];\n} AudioParamVoice;\n\n/* Node of the collision split tree. kind == 3 marks a leaf parent: left points to a leaf whose 0x12 field holds its area-list index. */\ntypedef struct SplitNode { void *left; void *right; s16 kind; } SplitNode;\n\ntypedef struct AlEnvmix {\n    u8 pad0[0x14];\n    s32 voices;\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    u8 pad2A[4];\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmix;\n"
  }
 }

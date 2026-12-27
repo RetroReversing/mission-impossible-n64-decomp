@@ -55,3 +55,26 @@ typedef struct AudioParamVoice {
 
 /* Node of the collision split tree. kind == 3 marks a leaf parent: left points to a leaf whose 0x12 field holds its area-list index. */
 typedef struct SplitNode { void *left; void *right; s16 kind; } SplitNode;
+
+typedef struct AlEnvmix {
+    u8 pad0[0x14];
+    s32 voices;
+    s16 unk18;
+    s16 unk1A;
+    s16 unk1C;
+    s16 unk1E;
+    s16 unk20;
+    s16 unk22;
+    s16 unk24;
+    s16 unk26;
+    s16 unk28;
+    u8 pad2A[4];
+    s16 unk2E;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+} AlEnvmix;

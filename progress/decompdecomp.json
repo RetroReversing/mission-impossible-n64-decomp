@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798345108.51663,
- "revision": 2307,
+ "saved_at": 1798345223.637486,
+ "revision": 2309,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -316,6 +316,19 @@
    "timeout": 20,
    "function": "scriptKeepInteractorsAtRange",
    "vram": 2147879616
+  },
+  "506444:2147987020": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "alEnvmixerNew",
+   "vram": 2147987020
   }
  },
  "instructions": "",
@@ -8656,8 +8669,7 @@
   "alEnvmixerNew": {
    "vram": 2147987020,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alEnvmixerNew.c"
+   "readable": true
   },
   "alLoadNew": {
    "vram": 2147987204,
@@ -31976,6 +31988,7 @@
   "ageCacheEntries": "disk",
   "alAdpcmPull": "audio",
   "alAudioFrame": "audio",
+  "alEnvmixerNew": "audio",
   "alEnvmixerParam": "audio",
   "alEnvmixerPull": "audio",
   "alFxParamHdl": "audio",
@@ -31986,6 +31999,7 @@
   "alResamplePull": "audio",
   "alSynAllocVoice": "audio",
   "alSynNew": "audio",
+  "alSynSetVol": "audio",
   "allocAudioVoice": "audio",
   "allocVoice": "audio",
   "amBuildFrame": "audio",
