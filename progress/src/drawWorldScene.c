@@ -4,13 +4,13 @@ void getViewOrigin();
 f32 getCamYaw();
 void resetDepthSort();
 void updateObjects();
-s32 func_80002750();
+s32 refreshActorVisibility();
 s32 updateCameraView();
 s32 updateCameraMatrices();
-s32 func_8002BE60();
+s32 updatePuffs();
 s32 updateRoomVisibility();
 s32 updateRoomVisibilityBit();
-s32 func_800360B8();
+s32 drawSlotEffects();
 s32 drawEntryBoxes();
 s32 drawEntryBoxGroup();
 s32 updateClipModes(f64);
@@ -51,7 +51,7 @@ void drawWorldScene(Gfx **dl) {
     updateRoomVisibilityBit();
     updateRoomVisibility((s16) (s32) viewX, (s16) (s32) viewZ);
     snapshotPrevRects();
-    func_80002750();
+    refreshActorVisibility();
     resetDepthSort();
     func_80063038();
     if (sceneSplitTree != 0) {
@@ -59,8 +59,8 @@ void drawWorldScene(Gfx **dl) {
     }
     drawEntryBoxes(dl);
     drawEntryBoxGroup(dl);
-    func_8002BE60(dl);
-    func_800360B8(dl);
+    updatePuffs(dl);
+    drawSlotEffects(dl);
     updateObjects(dl);
     updateCameraView();
 }

@@ -1,13 +1,13 @@
 s32 getDefaultFont(void);
 s32 setCurFont(s32);
-void func_8006C9C8(s16, s16, s16, s16);
+void setTextColorRgba(s16, s16, s16, s16);
 void setTextAlpha(u8);
 void setTextColor(u8, u8, u8);
 
 /* Sets the font, shadow, alpha and color for a menu item's text, chosen from the item's state flags. */
 void setMenuItemTextStyle(s32 flags) {
     setCurFont(getDefaultFont());
-    func_8006C9C8(0xA, 0xA, 0xA, 1);
+    setTextColorRgba(0xA, 0xA, 0xA, 1);
     setTextAlpha(0xFF);
     if (flags & 1) {
         if (flags & 2) {

@@ -41,8 +41,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sightX;
+extern M2C_UNK sightAnchor;
 
 M2C_UNK *func_8003DE04(void) {
-    return &sightX;
+    return &sightAnchor;
 }

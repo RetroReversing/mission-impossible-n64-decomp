@@ -1,7 +1,7 @@
 typedef struct { u8 pad[0x44]; f32 f44; } A;
 typedef struct { u8 pad[0x70]; f32 f70; } B;
 extern A *shooterObj;
-extern B *D_80093D5C;
+extern B *shooterModel;
 extern u8 shooterAnimMask;
 extern s32 playerFlags;
 void playAnim(void *, s32, u8, u16);
@@ -12,7 +12,7 @@ void playAnim(void *, s32, u8, u16);
 s32 shooterTryAltAnim(u16 anim) {
     u16 id;
 
-    if (D_80093D5C->f70 <= 1.0) {
+    if (shooterModel->f70 <= 1.0) {
         return 0;
     }
     id = anim;
@@ -27,7 +27,7 @@ s32 shooterTryAltAnim(u16 anim) {
     }
     if (anim != id) {
         playerFlags |= 0x800;
-        playAnim(D_80093D5C, id, 0, 0xA);
+        playAnim(shooterModel, id, 0, 0xA);
         return 1;
     }
     return 0;

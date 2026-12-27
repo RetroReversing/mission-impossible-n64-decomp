@@ -7,10 +7,10 @@ s32 getTitleFont(void);
 s32 getDefaultFont(void);
 void setCurFont(s32);
 void setTextAlpha(u8);
-void func_8006C9C8(u8, u8, u8, u8);
+void setTextColorRgba(u8, u8, u8, u8);
 void showMenuBlips(void *);
 void hideMenuBlips(void *);
-s32 func_80028694(void);
+s32 loadMenuTextBank(void);
 void func_800286B8(s32);
 void freeMenuTaskHandle(void);
 void freeMenuDataBlock(void);
@@ -44,10 +44,10 @@ static inline u8 ready(void) {
     }
     subChoice = 1; setCurFont(getTitleFont());  setCurFont(getDefaultFont());
     setTextAlpha(0xFF);
-    func_8006C9C8(0xA, 0xA, 0xA, 1);
+    setTextColorRgba(0xA, 0xA, 0xA, 1);
     showMenuBlips(D_80089B98);
     selIndex = 0;
-    textId = func_80028694();
+    textId = loadMenuTextBank();
     while (1) {
         if (!inSubmenu) {
             if (ready()) {
@@ -73,7 +73,7 @@ static inline u8 ready(void) {
                             return 0;
                         }
                         showMenuBlips(D_80089B98);
-                        textId = func_80028694();
+                        textId = loadMenuTextBank();
                     } else {
                         inSubmenu = 1;
                     }

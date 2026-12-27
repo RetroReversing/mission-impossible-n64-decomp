@@ -10,7 +10,7 @@ s32 func_80003B2C(void *);
 void resumeActiveInteractor(void *, u16);
 u16 playSoundAt(u16, void *, u16);
 s16 checkAttackHit(Actor *, Actor *, V3 *, s16);
-void func_800200B0(Actor *, Actor *, V3 *);
+void getActorPushOffset(Actor *, Actor *, V3 *);
 s32 testPlayerFlag(s32);
 Actor *getPlayer(void);
 void radarRemoveBody(void *);
@@ -52,7 +52,7 @@ void updateActorProximity(Actor *arg0, V3 *arg1) {
             }
             if (obj->type == 0 && obj->active && !(u8) objHasFlagBits(obj, 0x200)) {
                 if ((u8) func_80003B2C(obj) && obj->dist < 40000.0f) {
-                    func_800200B0(arg0, obj, arg1);
+                    getActorPushOffset(arg0, obj, arg1);
                 }
                 if (!(u8) objHasFlagBits(obj, 2)) {
                     if ((D_800BA8FA && obj->dist < D_800A9844) || (mainThreadStack && obj->dist < 900) ||

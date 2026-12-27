@@ -1,7 +1,7 @@
 void setBlipPos(s16, s16, s16);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
-void func_8006C9C8(u8, u8, u8, u8);
+void setTextColorRgba(u8, u8, u8, u8);
 void drawTitleText(s32, s32);
 void drawBlip(s32, s16, u8);
 void drawText(s32, s16, s16, s8 *, s32);
@@ -19,7 +19,7 @@ void drawOptionMenu(s32 ctx, s8 itemCount, s8 selected) {
     s16 rowHeight;
     s32 visibleMask;
 
-    func_8006C9C8(0, 0, 0, 1);
+    setTextColorRgba(0, 0, 0, 1);
     row = 0;
     rowHeight = 12;
     if (itemCount >= 10) {

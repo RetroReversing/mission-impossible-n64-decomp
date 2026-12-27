@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
-M2C_UNK func_80053B7C(s32, s16);                    /* extern */
+M2C_UNK setObjAnim(s32, s16);                    /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
@@ -30,6 +30,6 @@ void scriptSetInteractorState(void *owner, M2C_UNK stack) {
     interactorList = getInteractorList(M2C_FIELD(owner, s8 **, 0xAC));
     actor = getActor(findInteractor(interactorList, scriptStackTop(stack, 2)));
     if (M2C_FIELD(actor, s32 *, 4) != 0) {
-        func_80053B7C(M2C_FIELD(actor, s32 *, 4), scriptStackTop(stack, 3));
+        setObjAnim(M2C_FIELD(actor, s32 *, 4), scriptStackTop(stack, 3));
     }
 }

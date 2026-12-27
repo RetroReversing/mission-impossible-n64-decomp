@@ -12,7 +12,7 @@ s32 audioInit(Config *);
 void memset(s32, s32, s32);
 s32 gfxSchedulerClient(void);
 u32 getBankEntryCount(void *);
-void func_8006C31C(void);
+void waitForNextFrame(void);
 void setPairChannelMasks(s32, u16);
 void func_8006FCBC(s32, s32);
 
@@ -89,8 +89,8 @@ void audioSystemInit(void) {
     }
     max = 0;
     func_8006FCBC(D_800938D4, D_800938D8);
-    func_8006C31C();
-    func_8006C31C();
+    waitForNextFrame();
+    waitForNextFrame();
     setPairLevels(7, 7);
     drawDistSq = 9000000.0f;
     for (i = 0; i < getBankEntryCount(sfxBank); i++) {

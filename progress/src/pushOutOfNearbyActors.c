@@ -1,11 +1,11 @@
 s32 getActorList(void);
 s16 getActorCount(void);
 s32 func_80003B2C(void *);
-s32 func_800200B0(s32, void *, s32);
+s32 getActorPushOffset(s32, void *, s32);
 s32 getPlayer();
 extern f64 D_80091560;
 
-/* Pushes the actor out of every nearby live actor it overlaps (skipping itself and the player), using func_800200B0 with the given offset. */ void pushOutOfNearbyActors(s32 actor, s32 offset) {
+/* Pushes the actor out of every nearby live actor it overlaps (skipping itself and the player), using getActorPushOffset with the given offset. */ void pushOutOfNearbyActors(s32 actor, s32 offset) {
     f64 wrapRange;
     f64 dist;
     s16 i;
@@ -25,7 +25,7 @@ extern f64 D_80091560;
                 dist += wrapRange;
             }
             if ((f32) dist < 40000.0f) {
-                func_800200B0(actor, (void *) other, offset);
+                getActorPushOffset(actor, (void *) other, offset);
             }
         }
         entry++;

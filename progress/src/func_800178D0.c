@@ -73,14 +73,14 @@ extern s32 osTvType;
 #define R camMtxBuf.recs
 #define sqrtf __builtin_sqrtf
 void setObjLinkedSlot(Obj *, s32);
-s32 func_800040FC(Obj *);
+s32 getLinkedObjByte5D(Obj *);
 void clearCameraMode(u16);
 void beginCameraTransition(void);
 s32 camApplyTrackDeltas(void);
 s32 snapCameraToRail(void);
 void updateCameraRegion(void);
 void updateFollowCam(void);
-void func_80015048(void);
+void updateCameraStickOrbit(void);
 void snapCameraToTarget(void);
 void updateObjCam(s16, f32, f32, f32);
 void applyCameraMode(void);
@@ -204,8 +204,8 @@ void func_800178D0(void) {
         move_eye(4, C.eyeTo.x, C.eyeTo.y, C.eyeTo.z);
         moveCameraAlongPath(4);
         set_yaw();
-        setObjLinkedSlot(R[5].obj, (u8) (func_800040FC(R[5].obj) - 3));
-        setObjLinkedSlot(R[5].obj2, (u8) (func_800040FC(R[5].obj2) + 3));
+        setObjLinkedSlot(R[5].obj, (u8) (getLinkedObjByte5D(R[5].obj) - 3));
+        setObjLinkedSlot(R[5].obj2, (u8) (getLinkedObjByte5D(R[5].obj2) + 3));
         return;
     } else if (C.mode & 0x800) {
         C.h94 = -1;
@@ -241,7 +241,7 @@ void func_800178D0(void) {
         }
         return;
     } else if (C.mode & 0x40) {
-        func_80015048();
+        updateCameraStickOrbit();
         return;
     } else {
         if (C.mode & 0x20) {

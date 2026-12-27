@@ -7,7 +7,7 @@ s32 getDefaultFont();
 s32 getTitleFont();
 void setTextColor();
 void setTextAlpha();
-void func_8006C9C8();
+void setTextColorRgba();
 s32 playSoundAt();
 s32 timerStart();
 s32 runStage();
@@ -51,7 +51,7 @@ void runPromptScreen(void) {
     freeMessageFonts();
     silenceIdleVoices();
     setTextAlpha(0xFF);
-    func_8006C9C8(0xA, 0xA, 0xA, 1);
+    setTextColorRgba(0xA, 0xA, 0xA, 1);
     timerStart(2, 0x1F4);
     timerStart(1, 5);
     showMenuBlips(D_80089C98);

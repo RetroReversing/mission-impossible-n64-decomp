@@ -1,5 +1,5 @@
 typedef struct { s32 unk0; u8 unk4; u8 unk5; } Font_;
-u8 *func_800287E0(void);
+u8 *loadScrollTextBank(void);
 void func_80028804(u8 *);
 Font_ *getDefaultFont(void);
 void setTextColor(u8, u8, u8);
@@ -12,7 +12,7 @@ void setGfxClearColor(s32);
 s32 beginFrameDl(void);
 void submitGfxTask(s32);
 void waitGfxTaskAcks(void);
-void func_8006C31C(void);
+void waitForNextFrame(void);
 void gfxClearColorBuffer(s32 *);
 u16 textWidth(u8 *);
 void drawWrappedText(s32 *, s32, s32, u8 *);
@@ -22,7 +22,7 @@ u32 strlen(u8 *);
 extern s8 menuButtonLatch;
 extern u8 D_80092138[];
 
-/* Shows the text block from func_800287E0 as a scrolling list: it rises from the bottom of
+/* Shows the text block from loadScrollTextBank as a scrolling list: it rises from the bottom of
  * the screen one pixel per frame until the last line leaves the top. Lines ending in ':'
  * are drawn in grey. */
 void runScrollingText(void) {
@@ -34,7 +34,7 @@ void runScrollingText(void) {
     s16 scrollY;
     u16 i;
 
-    textBuf = func_800287E0();
+    textBuf = loadScrollTextBank();
     lines = splitTextLines(textBuf, &lineCount);
     lineHeight = getDefaultFont()->unk4 + getDefaultFont()->unk5 + 1;
     scrollY = lineHeight * 2 + 0xCD;
@@ -61,7 +61,7 @@ void runScrollingText(void) {
         }
         submitGfxTask(dlPtr);
         waitGfxTaskAcks();
-        func_8006C31C();
+        waitForNextFrame();
         scrollY--;
     } while (scrollY >= 0x23 - (lineCount + 1) * lineHeight);
     taskPoolFree(lines);

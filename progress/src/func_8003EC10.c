@@ -57,7 +57,7 @@ s32 findAreaHeight(s32, s32, s32, s32);
 s32 floorHeightAt(s32, s32, s32);
 void applyWeaponSettings(void);
 u8 shooterTryAltAnim(u16);
-void func_8003DEE4(s8, s8, u32);
+void updateShooterControl(s8, s8, u32);
 void fireWeapon(u16);
 u8 getMenuState(void);
 Item *func_80043184(void);
@@ -90,7 +90,7 @@ extern s32 interactorParam;
 extern u32 D_80093D50;
 extern u16 D_80093D54;
 extern Actor *shooterObj;
-extern Model *D_80093D5C;
+extern Model *shooterModel;
 extern u16 D_80093D60;
 extern u16 curWeaponId;
 extern u32 camPathStartFrame;
@@ -134,9 +134,9 @@ static inline u8 test(s32 mask) {
 static inline u8 level(void) {
     f32 rate;
 
-    rate = getAnimSpeed(D_80093D5C->t[0].id) * D_80093D5C->t[0].f8;
-    if (D_80093D5C->t[1].id != 0xFFFF) {
-        rate = (rate + getAnimSpeed(D_80093D5C->t[1].id) * D_80093D5C->t[1].f8) * 0.5;
+    rate = getAnimSpeed(shooterModel->t[0].id) * shooterModel->t[0].f8;
+    if (shooterModel->t[1].id != 0xFFFF) {
+        rate = (rate + getAnimSpeed(shooterModel->t[1].id) * shooterModel->t[1].f8) * 0.5;
     }
     if (rate >= 14.5) {
         return 3;
@@ -198,11 +198,11 @@ static inline u16 idle(u16 id, u16 cur, u32 dt, u8 *flags) {
     }
     t = D_80093D50;
     if (osTvType != 0 ? t > 3600 : t > 3000) {
-        if (cur == 0x9A && D_80093D5C->t[0].f6 != 0) {
+        if (cur == 0x9A && shooterModel->t[0].f6 != 0) {
             D_80093D54++;
             D_80093D50 = 0;
         } else {
-            if (cur != 0x9A && D_80093D5C->t[1].id != 0x9A) {
+            if (cur != 0x9A && shooterModel->t[1].id != 0x9A) {
                 playSoundAt(0x5A, shooterObj, 0);
             }
             *flags &= ~1;
@@ -239,7 +239,7 @@ void func_8003EC10(s16 arg0) {
     s32 anim;
 
     randomU16();
-    D_80093D5C = shooterObj->model;
+    shooterModel = shooterObj->model;
     dt = getFrameCount() - camPathStartFrame;
     if (dt == 0) {
         dt++;
@@ -256,7 +256,7 @@ void func_8003EC10(s16 arg0) {
         sy = 0;
     }
     if (test(0x100000)) {
-        func_8003DEE4(sx, sy, dt);
+        updateShooterControl(sx, sy, dt);
         return;
     }
     spd = dt;
@@ -374,8 +374,8 @@ void func_8003EC10(s16 arg0) {
         }
     }
     D_80093D84 = getCamYaw();
-    id0 = D_80093D5C->t[0].id;
-    id1 = D_80093D5C->t[1].id;
+    id0 = shooterModel->t[0].id;
+    id1 = shooterModel->t[1].id;
     item = func_80043184()->id;
     if (turn < 0) {
         spd = -1.0f;
@@ -402,12 +402,12 @@ void func_8003EC10(s16 arg0) {
     if (test(0x800)) {
         switch (id0) {
         case 0x25:
-            if (D_80093D5C->t[0].f6 != 0) {
-                actorInitTask(D_80093D5C, 0x23, 0);
+            if (shooterModel->t[0].f6 != 0) {
+                actorInitTask(shooterModel, 0x23, 0);
             }
             return;
         case 0x23:
-            if (D_80093D5C->t[0].f6 == 0) {
+            if (shooterModel->t[0].f6 == 0) {
                 return;
             }
             playerFlags &= ~0x800;
@@ -484,16 +484,16 @@ void func_8003EC10(s16 arg0) {
             playerFlags &= ~0x20000;
             playerFlags &= ~8;
             id = (id0 == 0xAE || id0 == 0xAF) ? 0xB1 : 0xE0;
-            actorInitTask(D_80093D5C, id, 0);
+            actorInitTask(shooterModel, id, 0);
             startRumble(0);
             playSoundAt(0x2D, shooterObj, 0);
             return;
         }
         if (id0 == 0xE0 || id0 == 0xB1) {
-            if (getSlotAnimPercent(D_80093D5C, id0) < 10) {
+            if (getSlotAnimPercent(shooterModel, id0) < 10) {
                 startRumble(0);
             }
-            if (D_80093D5C->t[0].f6 != 0) {
+            if (shooterModel->t[0].f6 != 0) {
                 playerFlags &= ~0x40000;
             }
         } else {
@@ -506,36 +506,36 @@ void func_8003EC10(s16 arg0) {
         }
         playerFlags &= ~1;
         playerFlags &= ~0x10000;
-        if (id0 != 0xAE && id1 != 0xAE && D_80093D5C->y > savedShooterY + 0x96 && D_80093D70.y <= -6.0f) {
-            playAnim(D_80093D5C, 0xDC, 0, 5);
+        if (id0 != 0xAE && id1 != 0xAE && shooterModel->y > savedShooterY + 0x96 && D_80093D70.y <= -6.0f) {
+            playAnim(shooterModel, 0xDC, 0, 5);
         }
         launch(spd, turn);
         return;
     }
     if (test(0x10000)) {
         if (id0 == D_80093D80) {
-            if (!test(0x20000) && D_80093D5C->t[0].f6 != 0) {
+            if (!test(0x20000) && shooterModel->t[0].f6 != 0) {
                 playerFlags |= 0x20000;
                 anim = id0 == 0xAF ? 0xAE : 0xDB;
-                actorInitTask(D_80093D5C, anim, 0);
+                actorInitTask(shooterModel, anim, 0);
             }
-            if (!test(0x20000) && D_80093D80 == 0xDF && getSlotAnimPercent(D_80093D5C, 0xDF) < 0x19) {
+            if (!test(0x20000) && D_80093D80 == 0xDF && getSlotAnimPercent(shooterModel, 0xDF) < 0x19) {
                 D_80093D70.x = D_80093D70.z = 0.0f;
             } else {
                 launch(spd, turn);
             }
             return;
         }
-        if (id1 == D_80093D80 || D_80093D5C->t[2].id == D_80093D80) {
+        if (id1 == D_80093D80 || shooterModel->t[2].id == D_80093D80) {
             return;
         }
         playerFlags &= ~0x10000;
     }
     if (test(0x200000)) {
-        if (id0 == equippedWeaponId || id1 == equippedWeaponId || D_80093D5C->t[2].id == equippedWeaponId) {
+        if (id0 == equippedWeaponId || id1 == equippedWeaponId || shooterModel->t[2].id == equippedWeaponId) {
             u16 cur = id0;
 
-            if (cur != equippedWeaponId || D_80093D5C->t[0].f6 == 0) {
+            if (cur != equippedWeaponId || shooterModel->t[0].f6 == 0) {
                 return;
             }
         }
@@ -545,11 +545,11 @@ void func_8003EC10(s16 arg0) {
         if (id0 != D_80093ED8) {
             return;
         }
-        n = getSlotAnimPercent(D_80093D5C, id0);
+        n = getSlotAnimPercent(shooterModel, id0);
         if (n >= 0x28 && n <= 0x32) {
             startRumble(0);
         }
-        if (D_80093D5C->t[0].f6 == 0) {
+        if (shooterModel->t[0].f6 == 0) {
             return;
         }
         playerFlags &= ~8;
@@ -561,10 +561,10 @@ void func_8003EC10(s16 arg0) {
         if (id0 != 0xD9) {
             return;
         }
-        if (getSlotAnimPercent(D_80093D5C, 0xD9) <= 0x50) {
+        if (getSlotAnimPercent(shooterModel, 0xD9) <= 0x50) {
             return;
         }
-        D_80093D5C->t[0].f6 = 0;
+        shooterModel->t[0].f6 = 0;
         applyWeaponSettings();
     }
     if (!test(0x80000) && item != D_80093D60) {
@@ -572,8 +572,8 @@ void func_8003EC10(s16 arg0) {
         playerFlags &= ~1;
         playerFlags &= ~0x4000;
         playerFlags &= ~0x40000;
-        playAnim(D_80093D5C, 0xD9, 0, 0xA);
-        setActorSpeed(D_80093D5C, 1.0f);
+        playAnim(shooterModel, 0xD9, 0, 0xA);
+        setActorSpeed(shooterModel, 1.0f);
         D_80093D60 = curWeaponId = item;
         return;
     }
@@ -590,7 +590,7 @@ void func_8003EC10(s16 arg0) {
             D_80093D80 = 0xDF;
             D_80093D70.x = D_80093D70.z = 0.0f;
         }
-        playAnim(D_80093D5C, D_80093D80, 0, 5);
+        playAnim(shooterModel, D_80093D80, 0, 5);
         if (shooterObj->stand != NULL) {
             savedShooterY = shooterObj->stand->floor->height;
         } else if (savedShooterY == 0x7FFF) {
@@ -613,11 +613,11 @@ void func_8003EC10(s16 arg0) {
             playerFlags &= ~0x40000;
             D_80093ED8 = anim;
             if (id0 == D_80093ED8) {
-                actorInitTask(D_80093D5C, D_80093ED8, 0);
-                setActorAnimSpeed(D_80093D5C, 1.5f);
+                actorInitTask(shooterModel, D_80093ED8, 0);
+                setActorAnimSpeed(shooterModel, 1.5f);
             } else {
-                playAnim(D_80093D5C, D_80093ED8, 0, 0xA);
-                setActorSpeed(D_80093D5C, 1.5f);
+                playAnim(shooterModel, D_80093ED8, 0, 0xA);
+                setActorSpeed(shooterModel, 1.5f);
             }
             return;
         }
@@ -640,18 +640,18 @@ void func_8003EC10(s16 arg0) {
         fireWeapon(curWeaponId);
         if (objHasFlags(shooterObj, 0x200)) {
             if (test(0x80000)) {
-                playAnim(D_80093D5C, 0x9E, 0, 0xA);
+                playAnim(shooterModel, 0x9E, 0, 0xA);
                 return;
             }
             if (curWeaponId != 0xB) {
                 if (test(4)) {
                     anim = test(1) ? 0x64 : 0x7B;
-                    playAnim(D_80093D5C, anim, 0, 1);
+                    playAnim(shooterModel, anim, 0, 1);
                     return;
                 }
             } else {
                 anim = test(1) ? 1 : 2;
-                playAnim(D_80093D5C, anim, 0, 5);
+                playAnim(shooterModel, anim, 0, 5);
                 return;
             }
         }
@@ -831,16 +831,16 @@ void func_8003EC10(s16 arg0) {
         break;
     }
     if (id != id0 && id1 != id) {
-        playAnim(D_80093D5C, id, flags | kind, 0xA);
-        setActorSpeed(D_80093D5C, spd);
+        playAnim(shooterModel, id, flags | kind, 0xA);
+        setActorSpeed(shooterModel, spd);
         if (id == 0xC7) {
-            setActorTargetPos(D_80093D5C, 0, 5, 0);
+            setActorTargetPos(shooterModel, 0, 5, 0);
         }
     } else if (id == id0) {
-        setActorAnimSpeed(D_80093D5C, spd);
-        func_80053A58(D_80093D5C, flags | kind);
+        setActorAnimSpeed(shooterModel, spd);
+        func_80053A58(shooterModel, flags | kind);
     } else {
-        setActorSpeed(D_80093D5C, spd);
-        setModelTrackFlags(D_80093D5C, flags | kind);
+        setActorSpeed(shooterModel, spd);
+        setModelTrackFlags(shooterModel, flags | kind);
     }
 }

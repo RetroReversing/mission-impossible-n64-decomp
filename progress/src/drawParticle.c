@@ -37,8 +37,8 @@ void radarGetBlipEntry(s16, s32, Tex **);
 void guMtxF2L(void *, void *);
 void osWritebackDCache(void *, s32);
 extern u32 partSetupDl[];
-extern s8 partDlState;
-extern u8 partMtxSlot;
+extern s8 puffDlState;
+extern u8 puffMtxSlot;
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((1 << (w)) - 1)) << (s)))
@@ -70,15 +70,15 @@ void drawParticle(Cmd **cmdPtr, Part *part) {
     guScaleF(m, part->size, part->size, part->size);
     part->size += part->rx;
     mtxSetTranslate(m, part->x, part->y, part->z);
-    guMtxF2L(m, &part->mtx[partMtxSlot]);
-    osWritebackDCache(&part->mtx[partMtxSlot], 0x40);
-    PKT(0x01040040, (u32) &part->mtx[partMtxSlot] - 0x80000000);
+    guMtxF2L(m, &part->mtx[puffMtxSlot]);
+    osWritebackDCache(&part->mtx[puffMtxSlot], 0x40);
+    PKT(0x01040040, (u32) &part->mtx[puffMtxSlot] - 0x80000000);
     PKT(0xB6000000, 0x3000);
     radarTouchBlip(part->tex);
     radarGetBlipEntry(part->tex, 0, &tex);
-    if (partDlState != 2) {
+    if (puffDlState != 2) {
         PKT(0x06000000, partSetupDl);
-        partDlState = 2;
+        puffDlState = 2;
     }
     PKT(0xFD180000, tex->data);
     PKT(0xF5180000, 0x07014050);

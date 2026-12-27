@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void setObjLinkedSlot(void *, s32); /* matched callee */
-s32 func_800040FC(void *); /* matched callee */
+s32 getLinkedObjByte5D(void *); /* matched callee */
 M2C_UNK objClearFlagBits(void *, M2C_UNK);             /* extern */
 M2C_UNK setActorPairValue(s32, u16);                    /* extern */
 extern M2C_UNK pairActorA;
@@ -28,9 +28,9 @@ extern s32 D_800BAD28;
     s32 state0;
     s32 done;
 
-    state0 = func_800040FC(M2C_FIELD(&pairActorA, M2C_UNK **, 0));
+    state0 = getLinkedObjByte5D(M2C_FIELD(&pairActorA, M2C_UNK **, 0));
     done = 0;
-    if (((u32) (state0 & 0xFF) < 3U) & ((u32) (func_800040FC(M2C_FIELD(&pairActorA, M2C_UNK **, 4)) & 0xFF) >= 0xFDU)) {
+    if (((u32) (state0 & 0xFF) < 3U) & ((u32) (getLinkedObjByte5D(M2C_FIELD(&pairActorA, M2C_UNK **, 4)) & 0xFF) >= 0xFDU)) {
         setActorPairValue(D_800BAD28, M2C_FIELD(M2C_FIELD(pairActorB, M2C_UNK **, 4), u16 *, 4));
         setObjLinkedSlot(M2C_FIELD(&pairActorA, M2C_UNK **, 0), 0xFF);
         setObjLinkedSlot(M2C_FIELD(&pairActorA, M2C_UNK **, 4), 0);

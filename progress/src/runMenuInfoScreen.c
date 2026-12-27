@@ -7,7 +7,7 @@ extern Icon menuInfoIcons[];
 extern u8 menuButtonLatch;
 extern Vec cameras;
 extern Vec infoPosB;
-s32 func_80028670(void);
+s32 loadInfoTextBank(void);
 void setGfxClearColor(s32);
 u8 moveMenuCursor(s16 *, Info **, s32, s32);
 void showMenuBlips(Icon *);
@@ -72,7 +72,7 @@ s32 runMenuInfoScreen(s16 index) {
     s16 alpha;
     s32 textTable;
 
-    textTable = func_80028670();
+    textTable = loadInfoTextBank();
     setGfxClearColor(1);
     showMenuBlips(menuInfoIcons);
     angle = 0.0f;

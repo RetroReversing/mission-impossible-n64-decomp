@@ -25,9 +25,9 @@ typedef struct {
 extern Cam camDesiredX;
 void setObjLinkedSlot(void *, s32);
 void *getPlayer(void);
-u16 func_8000EB20(void);
+u16 getCamMode(void);
 void trailDropOldest(void);
-void func_8001CC28(CamVec *);
+void buildCamTrail(CamVec *);
 f32 vec3LengthSq(f32, f32, f32);
 f32 sqrtf(f32);
 #define MODE(b) ((camDesiredX.mode & (b)) && camDesiredX.mode < (b) * 2)
@@ -44,10 +44,10 @@ void moveCameraAlongPath(s16 speed) {
 
     placed = 0;
     camDesiredX.found = 0;
-    if (!MODE(0x20) && !MODE(0x1000) && !((func_8000EB20() & 0x400) && func_8000EB20() < 0x800)) {
+    if (!MODE(0x20) && !MODE(0x1000) && !((getCamMode() & 0x400) && getCamMode() < 0x800)) {
         setObjLinkedSlot(getPlayer(), 0xFF);
     }
-    func_8001CC28(&camDesiredX.look);
+    buildCamTrail(&camDesiredX.look);
     seg[0] = camDesiredX.path[1].x - camDesiredX.look.x;
     seg[1] = camDesiredX.path[1].y - camDesiredX.look.y;
     seg[2] = camDesiredX.path[1].z - camDesiredX.look.z;

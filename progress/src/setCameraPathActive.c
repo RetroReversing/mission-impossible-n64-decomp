@@ -17,12 +17,12 @@ extern s32 D_80093D88;
 extern s32 D_80093D90;
 extern s32 D_80093D94;
 extern s32 D_80093D98;
-extern s32 D_80093D9C;
-extern s32 D_80093EAC;
+extern s32 shooterPitch;
+extern s32 sightSway;
 extern s32 D_80093EB0;
 extern s32 D_80093EB4;
-extern s32 D_80093EB8;
-extern s32 D_80093EBC;
+extern s32 shooterYawVel;
+extern s32 savedMoveVec;
 extern s32 D_80093EC0;
 extern s32 D_80093EC4;
 extern s32 D_80093EE8;
@@ -47,7 +47,7 @@ void setCameraPathActive(s16 active) {
         D_80093D90 = 0;
         D_80093D94 = 0;
         D_80093D98 = 0;
-        D_80093D9C = 0;
+        shooterPitch = 0;
         D_80093D70 = 0;
         D_80093D74 = 0;
         D_80093D78 = 0;
@@ -58,13 +58,13 @@ void setCameraPathActive(s16 active) {
         playerFlags &= ~0x4000;
         playerFlags &= ~0x200000;
         if (playerHasFlag(0x100000)) {
-            D_80093EAC = 0;
+            sightSway = 0;
             D_80093EB0 = 0;
             D_80093EB4 = 0;
-            D_80093EBC = 0;
+            savedMoveVec = 0;
             D_80093EC0 = 0;
             D_80093EC4 = 0;
-            D_80093EB8 = 0;
+            shooterYawVel = 0;
         }
         queueRumble(0);
         D_80093EE8 = 0;

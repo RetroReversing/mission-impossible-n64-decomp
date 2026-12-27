@@ -10,7 +10,7 @@ void spawnPuff(Pt3s *, f32, f32, s16, s16, s32);
 void spawnBoxSmallPuffGrid(Obj *, s16, s16);
 void spawnBoxPuffs(Obj *, s16, s16);
 void spawnBoxPuffGrid(Obj *, s16, s16);
-void func_8002D100(Pt3s *, s16, s32);
+void spawnEffectParticles(Pt3s *, s16, s32);
 void blastNearbyActors(Obj *, s16);
 void spawnParticle(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
 s32 areaHeightAt(s16, s16);
@@ -21,7 +21,7 @@ s32 randomNext(void);
 void guNormalize(f32 *, f32 *, f32 *);
 s32 guRandom(void);
 extern s32 osTvType;
-extern s32 partCount;
+extern s32 puffPoolCount;
 
 #define TV(a, b) (osTvType ? (a) : (b))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -64,8 +64,8 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     if (arg4 == 8) {
         n = randomNext() % 5 + 1;
-        if (n > partCount) {
-            n = partCount;
+        if (n > puffPoolCount) {
+            n = puffPoolCount;
         }
         for (i = 0; i < n; i++) {
             spawnPuff(&pos, -1.0f, (s16) (arg2 / 50), arg2 / 10, 10, 0x80);
@@ -105,8 +105,8 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     if (arg4 == 9) {
         n = randomNext() % 20 + 10;
-        if (n > partCount) {
-            n = partCount;
+        if (n > puffPoolCount) {
+            n = puffPoolCount;
         }
         for (i = 0; i < n; i++) {
             spawnPuff(&pos, -1.0f, (s16) (arg2 / 80), arg2 / 10, 0, 0x200);
@@ -115,7 +115,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     col.r = col.g = col.b = 200;
     if (arg0->type == 2) {
-        func_8002D100(&pos, arg2, 0);
+        spawnEffectParticles(&pos, arg2, 0);
         col.r = col.g = col.b = 200;
         spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
         spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
@@ -132,15 +132,15 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         pos.y = (arg0->box->a.y + arg0->box->b.y) / 2;
         pos.z = (arg0->box->a.z + arg0->box->b.z) / 2;
         if (arg4 == 1) {
-            func_8002D100(&pos, arg2, 0);
+            spawnEffectParticles(&pos, arg2, 0);
             col.r = col.g = col.b = 200;
             spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
             spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
         } else if (arg4 == 12) {
-            func_8002D100(&pos, arg2, 2);
+            spawnEffectParticles(&pos, arg2, 2);
             n = randomNext() % 10 + 3;
-            if (n > partCount) {
-                n = partCount;
+            if (n > puffPoolCount) {
+                n = puffPoolCount;
             }
             for (i = 0; i < n; i++) {
                 p2.x = pos.x + guRandom() % 50;
@@ -149,7 +149,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
                 spawnPuff(&p2, -1.0f, (s16) (arg2 / 20), arg2 / 10, 0, 0x100);
             }
         } else if (arg4 == 10) {
-            func_8002D100(&pos, arg2, 0);
+            spawnEffectParticles(&pos, arg2, 0);
         } else if (arg4 == 0) {
             getViewOrigin(&v.x, &v.y, &v.z);
             v.x -= pos.x;
@@ -160,7 +160,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             pos.y = pos.y + v.y * 200.0f;
             pos.z = pos.z + v.z * 200.0f;
             pos.y = areaHeightAt(pos.x, pos.z);
-            func_8002D100(&pos, arg2, 0);
+            spawnEffectParticles(&pos, arg2, 0);
             col.r = col.g = col.b = 200;
             spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
             spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
@@ -176,7 +176,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             d = ABS(pos.z - arg0->box->a.z);
             pos.z = pos.z + v.z * d;
             pos.y = areaHeightAt(pos.x, pos.z);
-            func_8002D100(&pos, arg2, 0);
+            spawnEffectParticles(&pos, arg2, 0);
             col.r = col.g = col.b = 200;
             spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
             spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
@@ -193,12 +193,12 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             pos.y = pos.y + v.y * d;
             d = ABS(pos.z - arg0->box->a.z);
             pos.z = pos.z + v.z * d;
-            func_8002D100(&pos, arg2, 0);
+            spawnEffectParticles(&pos, arg2, 0);
             col.r = col.g = col.b = 200;
             spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
             spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
         } else if (arg4 == 3) {
-            func_8002D100(&pos, arg2, 1);
+            spawnEffectParticles(&pos, arg2, 1);
             col.r = 200;
             col.g = 255;
             col.b = 0;
@@ -229,17 +229,17 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             }
         }
     } else if (arg4 == 10) {
-        func_8002D100(&pos, arg2, 0);
+        spawnEffectParticles(&pos, arg2, 0);
         col.r = col.g = col.b = 200;
         spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
         spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
     } else {
         if (arg4 == 1) {
-            func_8002D100(&pos, arg2, 0);
+            spawnEffectParticles(&pos, arg2, 0);
         } else if (arg4 == 0) {
-            func_8002D100(&pos, arg2, 0);
+            spawnEffectParticles(&pos, arg2, 0);
         } else if (arg4 == 12) {
-            func_8002D100(&pos, arg2, 3);
+            spawnEffectParticles(&pos, arg2, 3);
         }
         col.r = col.g = col.b = 200;
         spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
@@ -251,8 +251,8 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     if (arg2 > 500) {
         n = randomNext() % 10 + 3;
-        if (n > partCount) {
-            n = partCount;
+        if (n > puffPoolCount) {
+            n = puffPoolCount;
         }
         for (i = 0; i < n; i++) {
             if (guRandom() % 10 > 8) {

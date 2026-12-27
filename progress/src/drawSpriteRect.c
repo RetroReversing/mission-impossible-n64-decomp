@@ -75,7 +75,7 @@ static inline void getImage(s16 id, u16 i, Image **out) {
     if (h->count >= n) *out = (Image *)((u8 *)h + t[n]); else *out = NULL;
 }
 
-void drawSpriteRect(Gfx **gfxp, s16 id, s16 x0, s16 y0, s16 x1, s16 y1, s16 alpha, s16 mirrorS, s16 mirrorT) {
+/* Draws a radar blip by stretching its frames into the given screen rectangle, emitting RDP display-list commands for each frame. */ void drawSpriteRect(Gfx **gfxp, s16 id, s16 left, s16 top, s16 right, s16 bottom, s16 alpha, s16 mirrorS, s16 mirrorT) {
     s16 w, h;
     Image *pal;
     Image *img;
@@ -104,10 +104,10 @@ void drawSpriteRect(Gfx **gfxp, s16 id, s16 x0, s16 y0, s16 x1, s16 y1, s16 alph
     PKT(gfx++, 0xBA000602, 0xC0);
     n = radarTouchBlip(id);
     getSize(id, (u16 *)&w, (u16 *)&h);
-    sx = ((f32)x1 - (f32)x0) / (f32)w;
-    sy = ((f32)y1 - (f32)y0) / (f32)h;
-    px = x0;
-    py = y0;
+    sx = ((f32)right - (f32)left) / (f32)w;
+    sy = ((f32)bottom - (f32)top) / (f32)h;
+    px = left;
+    py = top;
     if (getFlags(id) & 0x10) {
         getPalette(id, &pal);
         PKT(gfx++, 0xFD100000, (u32)pal->data);

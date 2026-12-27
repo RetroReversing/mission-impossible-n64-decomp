@@ -2,8 +2,8 @@ void func_8000EA90(f32);
 void func_80023670(s32);
 void func_80023684(f32);
 void *findWeaponRecord(u16);
-s32 func_80053B7C(s32, s32);
-extern s32 D_80093D5C;
+s32 setObjAnim(s32, s32);
+extern s32 shooterModel;
 extern u16 curWeaponId;
 extern u16 weaponPower;
 extern s32 D_80093EE8;
@@ -157,6 +157,6 @@ void applyWeaponSettings(void)
   rec = findWeaponRecord(curWeaponId);
   weaponPower = ((WeaponRec *) rec)->mC;
   func_80023670(((WeaponRec *) rec)->m8);
-  func_80053B7C(D_80093D5C, soundId);
+  setObjAnim(shooterModel, soundId);
   D_80093EE8 = 0;
 }

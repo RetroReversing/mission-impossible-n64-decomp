@@ -27,7 +27,7 @@ M2C_UNK drawHudMeter(s32);                         /* extern */
 M2C_UNK updateBlinkTimers();                            /* extern */
 M2C_UNK drawTimerHud(s32);                         /* extern */
 M2C_UNK updateStageTimer();                            /* extern */
-M2C_UNK func_800421BC(s32);                         /* extern */
+M2C_UNK drawWeaponMenu(s32);                         /* extern */
 M2C_UNK drawRadar(s32);                         /* extern */
 extern u8 D_800862C5;
 extern u8 sceneByte;
@@ -44,7 +44,7 @@ extern u8 sceneByte;
     updateStageTimer();
     drawHudMeter(view);
     if ((sceneByte != 0) && !(hasMessage() & 0xFF)) {
-        func_800421BC(view);
+        drawWeaponMenu(view);
     }
     if (func_8003BE4C() & 0xFF) {
         drawTimerHud(view);

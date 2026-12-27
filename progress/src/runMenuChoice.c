@@ -1,7 +1,7 @@
 void pollPadButtons(void);
 u16 getButtonsPressed(void);
 u8 timerExpired(s16);
-s32 func_80028694(void);
+s32 loadMenuTextBank(void);
 void func_800286B8(s32);
 s32 getDefaultFont(void);
 void setMenuButtonLatch(s8);
@@ -28,7 +28,7 @@ s8 runMenuChoice(s16 mode) {
     s16 prevSelection;
     s8 result;
 
-    menu = func_80028694();
+    menu = loadMenuTextBank();
     phase = 0;
     selection = 0;
     anim = 0;

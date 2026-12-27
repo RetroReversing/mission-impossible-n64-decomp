@@ -8,8 +8,8 @@ void objClearFlags(void *, s32);
 void turnToAngle(void *, s16, s16);
 void objSetMoveTarget(void *, void *, s16);
 void updatePathFollower(void *);
-void func_8000AC90(void *);
-void func_8000A238(void *);
+void followActorPath(void *);
+void chaseActorAlongPath(void *);
 f32 atan2Rad(f32, f32);
 f32 vec3LengthSq(f32, f32, f32);
 f32 sqrtf(f32);
@@ -44,9 +44,9 @@ void updateActorMotion(void *actor) {
         } else if (((Obj *) actor)->motion->pathKind == -1) {
             updatePathFollower(actor);
         } else if (((Obj *) actor)->motion->pathKind != 0) {
-            func_8000AC90(actor);
+            followActorPath(actor);
         } else {
-            func_8000A238(actor);
+            chaseActorAlongPath(actor);
         }
     }
 }

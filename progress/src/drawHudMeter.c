@@ -2,7 +2,7 @@ u8 objHasFlagBits(void *, s32);
 u16 getMenuCursor(void);
 u8 func_80027778(void);
 u8 testPlayerFlag(s32);
-u8 func_8003D0F4(void);
+u8 getGameLockFlag(void);
 void *getPlayer(void);
 void setBlipPos(s16, s16, s16);
 u32 getFrameCount(void);
@@ -10,7 +10,7 @@ void playSoundAt(s32, s32, s32);
 void drawFillRect(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void radarLoadBlip(s16);
 void drawBlip(void *, s16, s32);
-void func_80065AF8(void *, s32, s32, s32, s32, s32, s32);
+void drawRadarBlip(void *, s32, s32, s32, s32, s32, s32);
 extern s32 osTvType;
 extern u8 menuPendingFlags;
 extern u8 menuCursorMax;
@@ -40,7 +40,7 @@ void drawHudMeter(void *arg0) {
     setBlipPos(5, 0x1D, 0xAE);
     radarLoadBlip(0x50);
     setBlipPos(0x50, 0x1D, 0xAE);
-    if (!func_8003D0F4() && testPlayerFlag(0x80)) {
+    if (!getGameLockFlag() && testPlayerFlag(0x80)) {
         if (menuPendingFlags & 4) {
             if (func_80027778()) {
                 icon = 0x3D;
@@ -83,7 +83,7 @@ void drawHudMeter(void *arg0) {
         offset = D_80093A82 - D_80093A80;
         offset = D_800862B6 * (offset / 4) - 0x3C;
         D_80093A84 = D_80093A82 - offset;
-        func_80065AF8(arg0, 0x39, 0x3C, 0xD9, D_80093A84, 0xDD, 0xFF);
+        drawRadarBlip(arg0, 0x39, 0x3C, 0xD9, D_80093A84, 0xDD, 0xFF);
         radarLoadBlip(D_800862B6 + 0x6F);
         setBlipPos(D_800862B6 + 0x6F, D_80093A84 - 8, 0xD2);
         drawBlip(arg0, D_800862B6 + 0x6F, 0xFF);
@@ -104,7 +104,7 @@ void drawHudMeter(void *arg0) {
         }
     } else {
         D_80093A82 = D_80093A80 = getMenuCursor() * 231 / menuCursorMax;
-        func_80065AF8(arg0, 0x39, 0x3C, 0xD9, (s16)(D_80093A80 + 0x3C), 0xDD, 0xFF);
+        drawRadarBlip(arg0, 0x39, 0x3C, 0xD9, (s16)(D_80093A80 + 0x3C), 0xDD, 0xFF);
         radarLoadBlip(D_800862B6 + 0x15);
         setBlipPos(D_800862B6 + 0x15, D_80093A80 + 0x34, 0xD3);
         drawBlip(arg0, D_800862B6 + 0x15, 0xFF);

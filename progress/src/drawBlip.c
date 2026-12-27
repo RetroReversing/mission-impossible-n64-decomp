@@ -60,64 +60,65 @@ static inline void getImage(s16 id, u16 i, Image **out) {
     if (h->count >= n) *out = (Image *)((u8 *)h + t[n]); else *out = NULL;
 }
 
-void drawBlip(Gfx **gfxp, s16 id, s16 alpha) {
-    u16 px, py;
-    Image *pal;
+/* Appends the display-list commands that draw one radar blip: its palette when it has one, then each of its images at the blip's position. */
+void drawBlip(Gfx **dlPtr, s16 blipId, s16 alpha) {
+    u16 blipX, blipY;
+    Image *palette;
     Image *img;
-    Gfx *gfx;
+    Gfx *dl;
     u16 i;
-    u16 x, y;
-    s16 n;
-    u8 *data;
+    u16 imgX, imgY;
+    s16 imageCount;
+    u8 *pixels;
 
-    gfx = *gfxp;
-    PKT(gfx++, 0xBA001402, 0);
+    dl = *dlPtr;
+    PKT(dl++, 0xBA001402, 0);
     if (alpha < 0xFF) {
-        PKT(gfx++, 0xFB000000, alpha & 0xFF);
-        PKT(gfx++, 0xFCFFD3FF, 0xFFA4FE7F);
-        PKT(gfx++, 0xB900031D, 0x4041C8);
+        PKT(dl++, 0xFB000000, alpha & 0xFF);
+        PKT(dl++, 0xFCFFD3FF, 0xFFA4FE7F);
+        PKT(dl++, 0xB900031D, 0x4041C8);
     } else {
-        PKT(gfx++, 0xFCFFFFFF, 0xFFFCF279);
-        PKT(gfx++, 0xB900031D, 0x443048);
+        PKT(dl++, 0xFCFFFFFF, 0xFFFCF279);
+        PKT(dl++, 0xB900031D, 0x443048);
     }
-    PKT(gfx++, 0xBA001301, 0);
-    PKT(gfx++, 0xBA000C02, 0);
-    PKT(gfx++, 0xBA000602, 0xC0);
-    n = radarTouchBlip(id);
-    getPos(id, &px, &py);
-    if (getFlags(id) & 0x10) {
-        getPalette(id, &pal);
-        PKT(gfx++, 0xFD100000, (u32)pal->data);
-        PKT(gfx++, 0xE8000000, 0);
-        PKT(gfx++, 0xF5000100, 0x07000000);
-        PKT(gfx++, 0xE6000000, 0);
-        PKT(gfx++, 0xF0000000, 0x073FC000);
-        PKT(gfx++, 0xE7000000, 0);
-        PKT(gfx++, 0xBA000E02, 0x8000);
+    PKT(dl++, 0xBA001301, 0);
+    PKT(dl++, 0xBA000C02, 0);
+    PKT(dl++, 0xBA000602, 0xC0);
+    imageCount = radarTouchBlip(blipId);
+    getPos(blipId, &blipX, &blipY);
+    if (getFlags(blipId) & 0x10) {
+        getPalette(blipId, &palette);
+        PKT(dl++, 0xFD100000, (u32)palette->data);
+        PKT(dl++, 0xE8000000, 0);
+        PKT(dl++, 0xF5000100, 0x07000000);
+        PKT(dl++, 0xE6000000, 0);
+        PKT(dl++, 0xF0000000, 0x073FC000);
+        PKT(dl++, 0xE7000000, 0);
+        PKT(dl++, 0xBA000E02, 0x8000);
     }
-    for (i = 0; i < n; i++) {
-        getImage(id, i, &img);
-        data = img->data;
-        x = px + img->x;
-        y = py + img->y;
-        if (getFlags(id) & 4) {
-            LOADTEX(gfx++, data, 0, 2, 2, 0, 0, 2, 2, img->w, img->h);
-        } else if (getFlags(id) & 0x10) {
-            LOADTEX(gfx++, data, 2, 1, 2, 1, 1, 1, 1, img->w, img->h);
-        } else if (getFlags(id) & 8) {
-            LOADTEX(gfx++, data, 3, 1, 2, 1, 1, 1, 1, img->w, img->h);
-        } else if (getFlags(id) & 2) {
-            LOADTEX(gfx++, data, 0, 3, 3, 0, 0, 4, 2, img->w, img->h);
+    for (i = 0; i < imageCount; i++) {
+        getImage(blipId, i, &img);
+        pixels = img->data;
+        imgX = blipX + img->x;
+        imgY = blipY + img->y;
+        if (getFlags(blipId) & 4) {
+            LOADTEX(dl++, pixels, 0, 2, 2, 0, 0, 2, 2, img->w, img->h);
+        } else if (getFlags(blipId) & 0x10) {
+            LOADTEX(dl++, pixels, 2, 1, 2, 1, 1, 1, 1, img->w, img->h);
+        } else if (getFlags(blipId) & 8) {
+            LOADTEX(dl++, pixels, 3, 1, 2, 1, 1, 1, 1, img->w, img->h);
+        } else if (getFlags(blipId) & 2) {
+            LOADTEX(dl++, pixels, 0, 3, 3, 0, 0, 4, 2, img->w, img->h);
         }
-        PKT(gfx++, SHL(0xE4, 24, 8) | SHL((x + img->w) << 2, 12, 12) | SHL((y + img->h) << 2, 0, 12), SHL(0, 24, 3) | SHL(x << 2, 12, 12) | SHL(y << 2, 0, 12));
-        PKT(gfx++, 0xB4000000, 0);
-        PKT(gfx++, 0xB3000000, 0x04000400);
+        PKT(dl++, SHL(0xE4, 24, 8) | SHL((imgX + img->w) << 2, 12, 12) | SHL((imgY + img->h) << 2, 0, 12), SHL(0, 24, 3) | SHL(imgX << 2, 12, 12) | SHL(imgY << 2, 0, 12));
+        PKT(dl++, 0xB4000000, 0);
+        PKT(dl++, 0xB3000000, 0x04000400);
     }
-    if (getFlags(id) & 0x10) {
-        PKT(gfx++, 0xBA000E02, 0);
+    if (getFlags(blipId) & 0x10) {
+        PKT(dl++, 0xBA000E02, 0);
     }
-    PKT(gfx++, 0xBA001301, 0x80000);
-    PKT(gfx++, 0xBA000C02, 0x2000);
-    PKT(gfx++, 0xBA000602, 0);
-    *gfxp = gfx;
+    PKT(dl++, 0xBA001301, 0x80000);
+    PKT(dl++, 0xBA000C02, 0x2000);
+    PKT(dl++, 0xBA000602, 0);
+    *dlPtr = dl;
 }

@@ -48,12 +48,12 @@ extern u32 infBitCount;  /* bk */
 s32 huftBuild(u32 *, u32, u32, u16 *, u16 *, struct huft **, s32 *, u8);
 s32 inflateCodes(struct huft *, struct huft *, s32, s32);
 void taskPoolFree(void *);     /* free */
-extern u32 D_8008E540[];        /* border */
+extern u32 inflateCodeLengthOrder[];        /* border */
 extern u16 inflateLengthBase[];        /* cplens */
 extern u16 inflateLengthExtra[];        /* cplext */
 extern u16 inflateDistBase[];        /* cpdist */
 extern u16 inflateDistExtra[];        /* cpdext */
-extern u32 D_8009E600[];        /* ll */
+extern u32 inflateLengths[];        /* ll */
 
 static inline void huft_free(struct huft *t) {
     register struct huft *p, *q;
@@ -66,7 +66,7 @@ static inline void huft_free(struct huft *t) {
     }
 }
 
-s32 inflateDynamic(void) {
+/* Inflates a dynamic-Huffman DEFLATE block: reads the code-length code, uses it to read the literal/length and distance code lengths, builds both Huffman trees and decodes the block's data. Returns 0 on success and 1 for corrupt input. */ s32 inflateDynamic(void) {
     s32 i;
     u32 j;
     u32 l;
@@ -97,13 +97,13 @@ s32 inflateDynamic(void) {
         return 1;
     for (j = 0; j < nb; j++) {
         NEEDBITS(3)
-        D_8009E600[D_8008E540[j]] = (u32)b & 7;
+        inflateLengths[inflateCodeLengthOrder[j]] = (u32)b & 7;
         DUMPBITS(3)
     }
     for (; j < 19; j++)
-        D_8009E600[D_8008E540[j]] = 0;
+        inflateLengths[inflateCodeLengthOrder[j]] = 0;
     bl = 7;
-    if ((i = huftBuild(D_8009E600, 19, 19, 0, 0, &tl, &bl, 0)) != 0) {
+    if ((i = huftBuild(inflateLengths, 19, 19, 0, 0, &tl, &bl, 0)) != 0) {
         if (i == 1)
             huft_free(tl);
         return i;
@@ -117,7 +117,7 @@ s32 inflateDynamic(void) {
         DUMPBITS(j)
         j = td->v.n;
         if (j < 16)
-            D_8009E600[i++] = l = j;
+            inflateLengths[i++] = l = j;
         else if (j == 16) {
             NEEDBITS(2)
             j = 3 + ((u32)b & 3);
@@ -125,7 +125,7 @@ s32 inflateDynamic(void) {
             if ((u32)i + j > n)
                 return 1;
             while (j-- > 0)
-                D_8009E600[i++] = l;
+                inflateLengths[i++] = l;
         } else if (j == 17) {
             NEEDBITS(3)
             j = 3 + ((u32)b & 7);
@@ -133,7 +133,7 @@ s32 inflateDynamic(void) {
             if ((u32)i + j > n)
                 return 1;
             while (j-- > 0)
-                D_8009E600[i++] = 0;
+                inflateLengths[i++] = 0;
             l = 0;
         } else {
             NEEDBITS(7)
@@ -142,7 +142,7 @@ s32 inflateDynamic(void) {
             if ((u32)i + j > n)
                 return 1;
             while (j-- > 0)
-                D_8009E600[i++] = 0;
+                inflateLengths[i++] = 0;
             l = 0;
         }
     }
@@ -150,13 +150,13 @@ s32 inflateDynamic(void) {
     infBitBuf = b;
     infBitCount = k;
     bl = 9;
-    if ((i = huftBuild(D_8009E600, nl, 257, inflateLengthBase, inflateLengthExtra, &tl, &bl, 0)) != 0) {
+    if ((i = huftBuild(inflateLengths, nl, 257, inflateLengthBase, inflateLengthExtra, &tl, &bl, 0)) != 0) {
         if (i == 1)
             huft_free(tl);
         return i;
     }
     bd = 6;
-    if ((i = huftBuild(D_8009E600 + nl, nd, 0, inflateDistBase, inflateDistExtra, &td, &bd, 0)) != 0) {
+    if ((i = huftBuild(inflateLengths + nl, nd, 0, inflateDistBase, inflateDistExtra, &td, &bd, 0)) != 0) {
         if (i == 1)
             huft_free(td);
         huft_free(tl);

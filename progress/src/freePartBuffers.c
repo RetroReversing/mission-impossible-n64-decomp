@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 partDlBuf;
-extern s32 partVtxA;
-extern s32 partVtxB;
+extern s32 puffPool;
+extern s32 puffVtxA;
+extern s32 puffVtxB;
 
-/* Frees the particle display-list and vertex buffers and clears partDlBuf; called when a stage is torn down. */ void freePartBuffers(void) {
-    taskPoolFree(partDlBuf);
-    taskPoolFree(partVtxA);
-    taskPoolFree(partVtxB);
-    partDlBuf = 0;
+/* Frees the particle display-list and vertex buffers and clears puffPool; called when a stage is torn down. */ void freePartBuffers(void) {
+    taskPoolFree(puffPool);
+    taskPoolFree(puffVtxA);
+    taskPoolFree(puffVtxB);
+    puffPool = 0;
 }

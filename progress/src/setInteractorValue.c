@@ -17,6 +17,6 @@ extern f32 m2c_fbits;
 #endif
 
 void setObjValue(void *, s32); /* matched callee */
-void setInteractorValue(void *arg0, s32 arg1) {
-    setObjValue(M2C_FIELD(arg0, M2C_UNK **, 4), arg1 & 0xFFFF);
+/* Sets the 16-bit value of the object that the interactor at +4 points to. */ void setInteractorValue(void *interactor, s32 value) {
+    setObjValue(M2C_FIELD(interactor, M2C_UNK **, 4), value & 0xFFFF);
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 objHasFlags(void *, s32); /* matched callee */
-s32 func_800040FC(void *); /* matched callee */
+s32 getLinkedObjByte5D(void *); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
 void *findInteractor(s32, s16);                      /* extern */
@@ -33,5 +33,5 @@ s32 scriptGetInteractorFlag(void *owner, M2C_UNK stack) {
     if (M2C_FIELD(actor, u8 *, 0x12) == 1) {
         return objHasFlags(actor, 0x80) & 0xFF;
     }
-    return func_800040FC(actor) & 0xFF;
+    return getLinkedObjByte5D(actor) & 0xFF;
 }

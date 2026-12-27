@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void loadRectList(s32, s16); /* matched callee */
-void func_8005B4E0(void); /* matched callee */
+void resetTaskSlots(void); /* matched callee */
 M2C_UNK relocateSpotList(s32);                         /* extern */
 M2C_UNK stageBeginLoad(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 s32 addStageTask(s32, M2C_UNK);                    /* extern */
@@ -27,18 +27,18 @@ extern s32 stageTaskList;
 extern s32 spotList;
 extern s32 stageDataList;
 extern s32 stageSlotTable;
-extern M2C_UNK func_80057140;
+extern M2C_UNK scriptEvalQuery;
 extern M2C_UNK stageReadChunk;
 extern M2C_UNK matchAnyTaskSlot;
-extern M2C_UNK func_8005B7C0;
+extern M2C_UNK runScriptOpcode;
 
 /* Loads the banks a stage needs from the archive: the main bank, the spot list bank and the bank at id 7. Then it sets up the stage's handle and callbacks. */ void stageLoadBanks(s32 archive) {
     s32 mainBank;
     s32 spotBank;
     s32 handle;
 
-    func_8005B4E0();
-    stageBeginLoad(1, &func_80057140, &func_8005B7C0, &stageReadChunk);
+    resetTaskSlots();
+    stageBeginLoad(1, &scriptEvalQuery, &runScriptOpcode, &stageReadChunk);
     mainBank = loadBank(archive, 1);
     stageTaskList = mainBank;
     if (mainBank != 0) {

@@ -58,15 +58,15 @@ typedef struct {
     FontTex *tex;
 } Font;
 
-extern u8 D_8008E700;
-extern u8 D_8008E701;
-extern u8 D_8008E702;
-extern u8 D_8008E703;
+extern u8 textEnvR;
+extern u8 textEnvG;
+extern u8 textEnvB;
+extern u8 textEnvA;
 extern u16 textSpacing;
 extern u16 textPadLeft;
 extern u16 textPadRight;
-extern u16 D_8008E70E;
-extern u16 D_8008E710;
+extern u16 textPadTop;
+extern u16 textPadBottom;
 extern u16 textBoxX;
 extern u16 textBoxY;
 extern u16 textBoxWidth;
@@ -114,76 +114,79 @@ static inline void drawBox(Gfx **arg0, s16 x0, s16 y0, s16 x1, s16 y1) {
     *arg0 = gfx;
 }
 
-s32 drawWrappedText(Gfx **arg0, s16 x, s16 y, u8 *str) {
-    Gfx *gfx = *arg0;
-    u16 width;
-    u8 last = 0xFF;
+/* Draws str word-wrapped into the text box, starting at (x, y) inside it. Words that would
+ * run past the right padding move to the next line, and line spacing follows the font's
+ * ascent and descent. Returns the height of the wrapped text in pixels. */
+s32 drawWrappedText(Gfx **dlPtr, s16 x, s16 y, u8 *str) {
+    Gfx *dl = *dlPtr;
+    u16 wordWidth;
+    u8 lastTex = 0xFF;
     u8 done = 0;
-    s16 cy;
-    u8 *end;
+    s16 lineY;
+    u8 *wordEnd;
     u8 c;
-    Glyph *g;
-    FontTex *t;
+    Glyph *glyph;
+    FontTex *tex;
 
-    gDPSetScissor(gfx++, 0, textBoxX, textBoxY, textBoxX + textBoxWidth, textBoxY + textBoxHeight);
-    addTextBoxGfx(&gfx, textBoxX, textBoxY, textBoxX + textBoxWidth, textBoxY + textBoxHeight);
-    gDPSetScissor(gfx++, 0, textBoxX + textPadLeft - 1, textBoxY + D_8008E70E - 1, textBoxX + textBoxWidth - textPadLeft + 1, textBoxY + textBoxHeight - D_8008E710 + 1);
-    PKT(gfx++, 0xBA001301, 0);
-    PKT(gfx++, 0xBA000C02, 0);
+    gDPSetScissor(dl++, 0, textBoxX, textBoxY, textBoxX + textBoxWidth, textBoxY + textBoxHeight);
+    addTextBoxGfx(&dl, textBoxX, textBoxY, textBoxX + textBoxWidth, textBoxY + textBoxHeight);
+    gDPSetScissor(dl++, 0, textBoxX + textPadLeft - 1, textBoxY + textPadTop - 1, textBoxX + textBoxWidth - textPadLeft + 1, textBoxY + textBoxHeight - textPadBottom + 1);
+    PKT(dl++, 0xBA001301, 0);
+    PKT(dl++, 0xBA000C02, 0);
     x += textBoxX + textPadLeft;
-    y += textBoxY + D_8008E70E + curFont->ascent;
-    cy = y;
+    y += textBoxY + textPadTop + curFont->ascent;
+    lineY = y;
     while (!done) {
-        end = nextWord(str, &width);
-        if (width == 0) {
+        wordEnd = nextWord(str, &wordWidth);
+        if (wordWidth == 0) {
             switch (*str++) {
             case 0:
                 done = 1;
                 break;
             case 10:
                 x = textBoxX + textPadLeft;
-                cy += curFont->ascent + curFont->descent + 1;
+                lineY += curFont->ascent + curFont->descent + 1;
                 break;
             case 32:
-                g = curFont->glyphs + 32 - curFont->lo;
-                x += g->width + textSpacing;
+                glyph = curFont->glyphs + 32 - curFont->lo;
+                x += glyph->width + textSpacing;
                 if (x >= textBoxX + textBoxWidth - textPadRight) {
                 x = textBoxX + textPadLeft;
-                cy += curFont->ascent + curFont->descent + 1;
+                lineY += curFont->ascent + curFont->descent + 1;
                 }
                 break;
             }
         } else {
-            if (x + width >= textBoxX + textBoxWidth - textPadRight) {
+            if (x + wordWidth >= textBoxX + textBoxWidth - textPadRight) {
                 x = textBoxX + textPadLeft;
-                cy += curFont->ascent + curFont->descent + 1;
+                lineY += curFont->ascent + curFont->descent + 1;
             }
-            if (cy <= textBoxY + textBoxHeight + curFont->ascent + 1 && cy >= textBoxY - curFont->descent - 1) {
-                drawBox(&gfx, x - 1, cy - curFont->ascent - 1, x + width + 1, cy + curFont->descent + 1);
-                PKT(gfx++, 0xB900031D, 0x00504240);
-                PKT(gfx++, 0xFC119623, 0xFF2FFFFF);
-                PKT(gfx++, 0xB9000002, 0);
-                PKT(gfx++, 0xFA000000, _SHIFTL(D_8008E700, 24, 8) | _SHIFTL(D_8008E701, 16, 8) | _SHIFTL(D_8008E702, 8, 8) | _SHIFTL(D_8008E703, 0, 8));
+            if (lineY <= textBoxY + textBoxHeight + curFont->ascent + 1 && lineY >= textBoxY - curFont->descent - 1) {
+                drawBox(&dl, x - 1, lineY - curFont->ascent - 1, x + wordWidth + 1, lineY + curFont->descent + 1);
+                PKT(dl++, 0xB900031D, 0x00504240);
+                PKT(dl++, 0xFC119623, 0xFF2FFFFF);
+                PKT(dl++, 0xB9000002, 0);
+                PKT(dl++, 0xFA000000, _SHIFTL(textEnvR, 24, 8) | _SHIFTL(textEnvG, 16, 8) | _SHIFTL(textEnvB, 8, 8) | _SHIFTL(textEnvA, 0, 8));
             }
-            while (str < end) {
+            while (str < wordEnd) {
                 c = *str++;
                 if (c >= curFont->lo && c <= curFont->hi) {
-                    g = curFont->glyphs + c - curFont->lo;
-                    if (cy <= textBoxY + textBoxHeight + curFont->ascent + 1 && cy >= textBoxY - curFont->descent - 1 && g->tex != 0xFF) {
-                        if (g->tex != last) {
+                    glyph = curFont->glyphs + c - curFont->lo;
+                    if (lineY <= textBoxY + textBoxHeight + curFont->ascent + 1 && lineY >= textBoxY - curFont->descent - 1 && glyph->tex != 0xFF) {
+                        if (glyph->tex != lastTex) {
                             u32 addr;
-                            t = &curFont->tex[g->tex];
-                            addr = t->addr;
-                            last = g->tex;
-                            gDPLoadTextureBlock_4b(gfx++, addr, 3, t->w, curFont->texH);
+                            tex = &curFont->tex[glyph->tex];
+                            addr = tex->addr;
+                            lastTex = glyph->tex;
+                            gDPLoadTextureBlock_4b(dl++, addr, 3, tex->w, curFont->texH);
                         }
-                        gSPScisTextureRectangle(gfx++, (x - g->xoff) << 2, (cy - g->yoff) << 2, (x - g->xoff + g->w) << 2, (cy - g->yoff + g->h) << 2, 0, g->s << 5, 0, 0x400, 0x400);
+                        gSPScisTextureRectangle(dl++, (x - glyph->xoff) << 2, (lineY - glyph->yoff) << 2, (x - glyph->xoff + glyph->w) << 2, (lineY - glyph->yoff + glyph->h) << 2, 0, glyph->s << 5, 0, 0x400, 0x400);
                     }
-                    x += g->width + textSpacing;
+                    x += glyph->width + textSpacing;
                 }
             }
         }
     }
-    *arg0 = gfx;
-    return (s16) ((cy + curFont->ascent + curFont->descent) - (s16) (y - 1));
+    *dlPtr = dl;
+    return (s16) ((lineY + curFont->ascent + curFont->descent) - (s16) (y - 1));
 }

@@ -22,7 +22,7 @@ void freeMenuDataBlock(void);
 s32 getTitleFont(void);
 void freeMenuTaskHandle(void);
 u8 runMenuPage(u8, u8, s16 *);
-void func_8004B844(Msg *, s16, s16, u8, s8 *);
+void runMenuHeaderStage(Msg *, s16, s16, u8, s8 *);
 void runKeyPromptPage(s16);
 s16 menuFindNextItem(Msg *);
 s8 getMenuDirection(u8);
@@ -149,7 +149,7 @@ void runMenuLoop(void) {
                     }
                 }
             }
-            func_8004B844(menuItems, sel, part, level, &redraw);
+            runMenuHeaderStage(menuItems, sel, part, level, &redraw);
         }
         waitGfxTaskAcks();
         hideMenuBlips(menuHeaderIcon);

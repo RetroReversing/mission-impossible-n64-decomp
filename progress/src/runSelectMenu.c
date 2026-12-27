@@ -9,7 +9,7 @@ extern u8 menuButtonLatch;
 typedef struct { f32 x, y, z; } Vec;
 extern Vec cameras;
 extern Vec infoPosB;
-s32 func_8002864C(void);
+s32 loadTextBank(void);
 void setGfxClearColor(s32);
 u8 moveMenuCursor(s16 *, Info **, s32, s32);
 void showMenuBlips(void *);
@@ -20,7 +20,7 @@ void ageAnimCacheEntries(void);
 void ageBankSlotsCache(void);
 Disp *allocMenuActor(u16);
 void actorInitTask(Disp *, u16, s32);
-void func_80053B7C(Disp *, u16);
+void setObjAnim(Disp *, u16);
 void setObjFlag(Body *, s32);
 Cmd *beginFrameDl(void);
 void gfxClearZBuffer(Cmd **);
@@ -85,7 +85,7 @@ s32 runSelectMenu(s16 arg0) {
         returnPad = 1;
     }
     scrollPos = 0;
-    textHandle = func_8002864C();
+    textHandle = loadTextBank();
     setGfxClearColor(1);
     arg0 = 0;
     moveMenuCursor(&arg0, &item, 1, 1);
@@ -101,7 +101,7 @@ s32 runSelectMenu(s16 arg0) {
         ageBankSlotsCache();
         dispObj = allocMenuActor(item->m0);
         actorInitTask(dispObj, item->m4, 1);
-        func_80053B7C(dispObj, item->m2);
+        setObjAnim(dispObj, item->m2);
         dispObj->mBC8->m44 = 180.0f;
         setObjFlag(dispObj->mBC8, 1);
         setA(item->m6, item->m8, item->mA);

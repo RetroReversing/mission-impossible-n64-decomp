@@ -14,7 +14,7 @@ void consumeAmmo(void);
 s32 getFrameCount(void);
 void resumeActiveInteractor(Shot *, u16);
 void playSoundAt(s32, void *, s32);
-Shot *spawnShot(void *, s32);
+Shot *traceShot(void *, s32);
 void showActiveSlotSubtitle(void);
 s32 randomU16(void);
 void startRumble(s32);
@@ -116,7 +116,7 @@ void fireWeapon(u16 weapon) {
         if (!mounted) {
             objSetFlags(shooterObj, 0x200);
         }
-        shot = spawnShot(mounted ? NULL : shooterObj, spread);
+        shot = traceShot(mounted ? NULL : shooterObj, spread);
         if (shot != NULL) {
             if (!mounted) {
                 shot->owner = shooterObj;

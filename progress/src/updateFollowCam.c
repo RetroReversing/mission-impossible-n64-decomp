@@ -35,7 +35,6 @@ typedef struct {
 extern Cam camState;
 extern u16 D_800BAB0A;
 extern u8 camUseOverride;
-#define C camState
 void setObjLinkedSlot(void *, s32);
 u16 func_8000E2EC(void);
 void *getPlayer(void);
@@ -46,87 +45,90 @@ s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
 f32 atan2Rad(f32, f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 
-static inline void set_yaw(void) {
-    C.yaw = wrapAngleDeg(atan2Rad(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
+static inline void setYawFromLook(void) {
+    camState.yaw = wrapAngleDeg(atan2Rad(camState.look.z - camState.eye.z, camState.eye.x - camState.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
 }
-static inline void offset(f32 *x, f32 *z, f32 a, f32 b) {
-    if (C.kind == 0 || ((C.mode & 0x20) && C.mode < 0x40) || ((C.mode & 0x100) && C.mode < 0x200)) {
-        C.yaw = ((f32 *) C.obj)[17] + 180.0f;
-        C.yaw = wrapAngleDeg(C.yaw);
+static inline void offsetByYaw(f32 *x, f32 *z, f32 a, f32 b) {
+    if (camState.kind == 0 || ((camState.mode & 0x20) && camState.mode < 0x40) || ((camState.mode & 0x100) && camState.mode < 0x200)) {
+        camState.yaw = ((f32 *) camState.obj)[17] + 180.0f;
+        camState.yaw = wrapAngleDeg(camState.yaw);
     }
     *x = a;
     *z = b;
-    rotateVec2Deg(C.yaw, x, z);
+    rotateVec2Deg(camState.yaw, x, z);
 }
 
-static inline void move_eye(f32 x, f32 y, f32 z, s16 n) {
-    C.eyeTo.x = x;
-    C.eyeTo.y = y;
-    C.eyeTo.z = z;
-    C.eye.x += (x - C.eye.x) / n;
-    if (C.mode == 0 && C.b8B != 0) {
-        C.eye.y = y;
+static inline void moveEyeTo(f32 x, f32 y, f32 z, s16 n) {
+    camState.eyeTo.x = x;
+    camState.eyeTo.y = y;
+    camState.eyeTo.z = z;
+    camState.eye.x += (x - camState.eye.x) / n;
+    if (camState.mode == 0 && camState.b8B != 0) {
+        camState.eye.y = y;
     } else {
-        C.eye.y += (y - C.eye.y) / n;
+        camState.eye.y += (y - camState.eye.y) / n;
     }
-    C.eye.z += (z - C.eye.z) / n;
+    camState.eye.z += (z - camState.eye.z) / n;
 }
+
+/* Updates the follow camera: aims the look point at the player, places the eye behind them
+   (sweeping against walls), and eases the field of view and zoom. */
 void updateFollowCam(void) {
-    f32 v[2];
-    f32 out[3];
-    void *box;
+    f32 camOffset[2];
+    f32 sweptPos[3];
+    void *sweepHit;
 
     setObjLinkedSlot(getPlayer(), 0x64);
-    C.b85 = 0;
-    C.kind = 0;
-    C.h94 = -1;
-    if ((C.mode & 8) && camUseOverride == 0) {
+    camState.b85 = 0;
+    camState.kind = 0;
+    camState.h94 = -1;
+    if ((camState.mode & 8) && camUseOverride == 0) {
         clearCameraMode(8);
     }
-    if ((C.mode & 4) && C.b86 == 0) {
+    if ((camState.mode & 4) && camState.b86 == 0) {
         clearCameraMode(4);
     }
-    offset(&v[0], &v[1], -20.0f, 60.0f);
-    if (C.mode & 0x100) {
-        C.lookTo.x = C.pos[12];
-        C.lookTo.y = C.pos[13] - 9.75f;
-        C.lookTo.z = C.pos[14];
+    offsetByYaw(&camOffset[0], &camOffset[1], -20.0f, 60.0f);
+    if (camState.mode & 0x100) {
+        camState.lookTo.x = camState.pos[12];
+        camState.lookTo.y = camState.pos[13] - 9.75f;
+        camState.lookTo.z = camState.pos[14];
     } else {
-        C.lookTo.x = C.pos[12] + v[0];
-        C.lookTo.y = C.pos[13] + C.height;
-        C.lookTo.z = C.pos[14] + v[1];
+        camState.lookTo.x = camState.pos[12] + camOffset[0];
+        camState.lookTo.y = camState.pos[13] + camState.height;
+        camState.lookTo.z = camState.pos[14] + camOffset[1];
     }
-    offset(&v[0], &v[1], 0.0f, 100.0f);
-    if (C.mode < 0x40 && !(D_800BAB0A & 1)) {
+    offsetByYaw(&camOffset[0], &camOffset[1], 0.0f, 100.0f);
+    if (camState.mode < 0x40 && !(D_800BAB0A & 1)) {
         updateCamera(1, 1);
-        move_eye(C.pos[12] - v[0], C.pos[13] + 10.0f - (C.height - 10.0f) * 5.0f / 3.0f, C.pos[14] - v[1], 1);
+        moveEyeTo(camState.pos[12] - camOffset[0], camState.pos[13] + 10.0f - (camState.height - 10.0f) * 5.0f / 3.0f, camState.pos[14] - camOffset[1], 1);
     } else {
-        C.eye.x = C.eyeTo.x = C.pos[12] - v[0];
-        C.eye.y = C.eyeTo.y = C.pos[13] + 10.0f - (C.height - 10.0f) * 5.0f / 3.0f;
-        C.eye.z = C.eyeTo.z = C.pos[14] - v[1];
-        if ((u8) resolveSweepPosition(&C.kind, &C.eyeTo.x, &C.lookTo.x, out, &box, 1)) {
-            C.lookTo.x = out[0];
-            C.lookTo.y = out[1];
-            C.lookTo.z = out[2];
+        camState.eye.x = camState.eyeTo.x = camState.pos[12] - camOffset[0];
+        camState.eye.y = camState.eyeTo.y = camState.pos[13] + 10.0f - (camState.height - 10.0f) * 5.0f / 3.0f;
+        camState.eye.z = camState.eyeTo.z = camState.pos[14] - camOffset[1];
+        if ((u8) resolveSweepPosition(&camState.kind, &camState.eyeTo.x, &camState.lookTo.x, sweptPos, &sweepHit, 1)) {
+            camState.lookTo.x = sweptPos[0];
+            camState.lookTo.y = sweptPos[1];
+            camState.lookTo.z = sweptPos[2];
         }
-        C.look.x = C.lookTo.x;
-        C.look.y = C.lookTo.y;
-        C.look.z = C.lookTo.z;
+        camState.look.x = camState.lookTo.x;
+        camState.look.y = camState.lookTo.y;
+        camState.look.z = camState.lookTo.z;
     }
-    if (C.b88 == 0) {
-        C.look.x = C.lookTo.x;
-        C.look.y = C.lookTo.y;
-        C.look.z = C.lookTo.z;
-        C.eye.x = C.pos[12] - v[0];
-        C.eye.y = C.pos[13] + 10.0f;
-        C.eye.z = C.pos[14] - v[1];
+    if (camState.b88 == 0) {
+        camState.look.x = camState.lookTo.x;
+        camState.look.y = camState.lookTo.y;
+        camState.look.z = camState.lookTo.z;
+        camState.eye.x = camState.pos[12] - camOffset[0];
+        camState.eye.y = camState.pos[13] + 10.0f;
+        camState.eye.z = camState.pos[14] - camOffset[1];
     }
-    C.b88 = 1;
-    set_yaw();
+    camState.b88 = 1;
+    setYawFromLook();
     if (func_8000E2EC() & 8) {
-        C.fov += (C.fovTo - C.fov) / 7.0f;
+        camState.fov += (camState.fovTo - camState.fov) / 7.0f;
     } else {
-        C.fov += (55.0f - C.fov) / 7.0f;
+        camState.fov += (55.0f - camState.fov) / 7.0f;
     }
-    C.zoom = (C.fov + 25.0f) / 80.0f;
+    camState.zoom = (camState.fov + 25.0f) / 80.0f;
 }

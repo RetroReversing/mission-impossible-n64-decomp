@@ -13,7 +13,7 @@ Ent *getPlayer(void);
 void startEntityMove(Ent *, S3 *);
 extern u8 *pathCellFlagGrid;
 
-void keepEntityAtRange(Ent *a, Ent *b, s16 r) {
+/* Keeps entity a at distance r from entity b. If a is too close, it is pushed out to r along the line between them, or b is pulled back when a is blocked; if a is farther than r, it starts a move toward b. Both paths check the four corners of each entity's footprint against the walls before moving. */ void keepEntityAtRange(Ent *a, Ent *b, s16 r) {
     S3 t;
     V3 d;
     V3 p;

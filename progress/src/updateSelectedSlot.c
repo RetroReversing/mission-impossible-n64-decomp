@@ -1,7 +1,7 @@
 typedef struct { u8 pad0[0x6A]; u16 id; } Obj;
 typedef struct { Obj *obj; u16 kind; u8 pad6[10]; } Slot;
 void resumeActiveInteractor(Obj *, u16);
-u16 func_8000EB20(void);
+u16 getCamMode(void);
 void func_80023670(s32);
 void func_80023684(f32);
 void setPlayerFlag80(s32);
@@ -73,7 +73,7 @@ extern s32 savedCamState;
                 }
                 radarSetCenterBody(0);
                 setCameraTrack(2);
-            } else if (func_8000EB20() & 0x40) {
+            } else if (getCamMode() & 0x40) {
                 setPlayerFlag80(1);
                 clearCameraMode(0x40);
                 radarSetCenterBody(savedCamState);

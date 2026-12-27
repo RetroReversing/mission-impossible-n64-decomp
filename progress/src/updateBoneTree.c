@@ -8,20 +8,20 @@ typedef struct { s32 m[16]; } FixMtx;
 typedef struct {
     Skel *skel;
     u8 pad4[0x14];
-    SVec tips[5];
-    SVec lo;
-    SVec hi;
+    SVec tipPos[5];
+    SVec boxLo;
+    SVec boxHi;
     u8 pad42[2];
     Vec shift;
     s32 unk50, unk54, unk58;
     u8 pad5C[2];
-    u8 tip;
-    u8 buffer;
-    u16 step;
-    u16 steps;
+    u8 tipCount;
+    u8 mtxBuffer;
+    u16 stepIdx;
+    u16 stepCount;
     u8 pad64[4];
-    u8 from[0x20];
-    u8 to[0x40];
+    u8 fromPose[0x20];
+    u8 toPose[0x40];
     FixMtx mtx[2][22];
 } Model;
 float cosf(float);
@@ -32,14 +32,14 @@ f32 func_8003C380(void);
 f32 func_8003C35C(void);
 f32 getAnimBankScale(u16);
 f32 getAnimBankValue(u16);
-void func_80004FCC(void *, void *, u16, f32, Quat *);
+void slerpBoneRotation(void *, void *, u16, f32, Quat *);
 void setObjRotation(void *, u16, Quat *);
-void func_800742D0(f32 (*)[4], FixMtx *);
+void guMtxF2L(f32 (*)[4], FixMtx *);
 extern u16 animBankIndex;
 extern f32 limbBendHi;
 extern f32 limbBendLo;
 extern f32 tiltAngle;
-extern f32 D_8009385C;
+extern f32 bodyPitch;
 
 static inline void quatPreX(Quat *out, f32 angle) {
     f32 half = angle * 0.5;
@@ -108,61 +108,66 @@ static inline void mtxApply(f32 m[4][4], Vec *v) {
     v->z = z;
 }
 
-void updateBoneTree(Model *arg0, u16 arg1, Vec *arg2) {
-    Vec pos;
-    Quat q;
+/* Updates one bone and, recursively, its children and siblings. Bone 0 is the root: it
+ * resets the body-bend values, moves the origin by the model shift and scales it to world
+ * units. Every bone gets its pose rotation (slerped between from and to while a blend is
+ * running), yaw and bend, is written into the bone matrix buffer, and the leaf bones record
+ * their tip positions and the bounding box. */
+void updateBoneTree(Model *model, u16 boneIdx, Vec *origin) {
+    Vec childPos;
+    Quat rot;
     f32 m[4][4];
     u16 child;
-    u16 next;
+    u16 sibling;
 
-    if (arg1 == 0) {
-        arg0->unk50 = 0;
-        arg0->unk54 = 0;
-        arg0->unk58 = 0;
-        arg2->x += arg0->shift.x;
-        arg2->y += arg0->shift.y;
-        arg2->z += arg0->shift.z;
-        arg0->lo.x = arg2->x;
-        arg0->lo.y = arg2->y;
-        arg0->lo.z = arg2->z;
-        arg0->hi.x = arg2->x;
-        arg0->hi.y = arg2->y;
-        arg0->hi.z = arg2->z;
-        arg2->x *= 20.0;
-        arg2->y *= 20.0;
-        arg2->z *= 20.0;
-        arg0->tip = 0;
-        if (!(*(Owner **)((u8 *)arg0 + 0xBC8))->dead) {
+    if (boneIdx == 0) {
+        model->unk50 = 0;
+        model->unk54 = 0;
+        model->unk58 = 0;
+        origin->x += model->shift.x;
+        origin->y += model->shift.y;
+        origin->z += model->shift.z;
+        model->boxLo.x = origin->x;
+        model->boxLo.y = origin->y;
+        model->boxLo.z = origin->z;
+        model->boxHi.x = origin->x;
+        model->boxHi.y = origin->y;
+        model->boxHi.z = origin->z;
+        origin->x *= 20.0;
+        origin->y *= 20.0;
+        origin->z *= 20.0;
+        model->tipCount = 0;
+        if (!(*(Owner **)((u8 *)model + 0xBC8))->dead) {
             limbBendHi = func_8003C368();
             limbBendLo = func_8003C374();
             tiltAngle = func_8003C380();
-            D_8009385C = func_8003C35C();
+            bodyPitch = func_8003C35C();
         } else {
             limbBendHi = 0.0f;
             limbBendLo = 0.0f;
             tiltAngle = 0.0f;
-            D_8009385C = 0.0f;
+            bodyPitch = 0.0f;
         }
     }
-    child = arg0->skel->bones[arg1].child;
-    next = arg0->skel->bones[arg1].next;
-    if (arg0->steps != 0) {
-        func_80004FCC(arg0->from, arg0->to, arg1, (f32)arg0->step / (f32)arg0->steps, &q);
+    child = model->skel->bones[boneIdx].child;
+    sibling = model->skel->bones[boneIdx].next;
+    if (model->stepCount != 0) {
+        slerpBoneRotation(model->fromPose, model->toPose, boneIdx, (f32)model->stepIdx / (f32)model->stepCount, &rot);
     } else {
-        setObjRotation(arg0->from, arg1, &q);
+        setObjRotation(model->fromPose, boneIdx, &rot);
     }
-    if (D_8009385C != 0.0f) {
-        quatPreX(&q, D_8009385C);
+    if (bodyPitch != 0.0f) {
+        quatPreX(&rot, bodyPitch);
     }
-    quatPreY(&q, (*(Owner **)((u8 *)arg0 + 0xBC8))->yaw * 0.017453292519943295);
-    quatToMtx(&q, m);
+    quatPreY(&rot, (*(Owner **)((u8 *)model + 0xBC8))->yaw * 0.017453292519943295);
+    quatToMtx(&rot, m);
     {
         f32 out[4][4];
         f32 *d = &out[0][0];
         f32 *s = &m[0][0];
 
         if (animBankIndex != 0) {
-            f32 k = getAnimBankScale(arg1);
+            f32 k = getAnimBankScale(boneIdx);
 
             *d++ = *s++ * k;
             *d++ = *s++ * k;
@@ -190,49 +195,49 @@ void updateBoneTree(Model *arg0, u16 arg1, Vec *arg2) {
             *d++ = *s++ * 0.05;
             *d++ = *s++;
         }
-        *d++ = arg2->x * 0.05;
-        *d++ = arg2->y * 0.05;
-        *d++ = arg2->z * 0.05;
+        *d++ = origin->x * 0.05;
+        *d++ = origin->y * 0.05;
+        *d++ = origin->z * 0.05;
         *d = 1.0f;
-{ s32 n = arg1; FixMtx *t = arg0->mtx[0] + (arg0->buffer ? n + 22 : n); func_800742D0(out, t); }
+        { s32 n = boneIdx; FixMtx *t = model->mtx[0] + (model->mtxBuffer ? n + 22 : n); guMtxF2L(out, t); }
     }
     if (child != 0) {
-        pos.x = pos.y = 0.0f;
-        pos.z = arg0->skel->bones[arg1].len;
+        childPos.x = childPos.y = 0.0f;
+        childPos.z = model->skel->bones[boneIdx].len;
         if (animBankIndex != 0) {
-            pos.z *= getAnimBankValue(arg1);
+            childPos.z *= getAnimBankValue(boneIdx);
         }
-        mtxApply(m, &pos);
-        pos.x += arg2->x;
-        pos.y += arg2->y;
-        pos.z += arg2->z;
-        updateBoneTree(arg0, child, &pos);
+        mtxApply(m, &childPos);
+        childPos.x += origin->x;
+        childPos.y += origin->y;
+        childPos.z += origin->z;
+        updateBoneTree(model, child, &childPos);
     }
-    if (next != 0) {
-        updateBoneTree(arg0, next, arg2);
+    if (sibling != 0) {
+        updateBoneTree(model, sibling, origin);
     }
-    if (!child & !next) {
-        arg2->x *= 0.05;
-        arg2->y *= 0.05;
-        arg2->z *= 0.05;
-        arg0->tips[arg0->tip].x = arg2->x;
-        arg0->tips[arg0->tip].y = arg2->y;
-        arg0->tips[arg0->tip].z = arg2->z;
-        arg0->tip++;
-        if (arg2->x < arg0->lo.x) {
-            arg0->lo.x = arg2->x;
-        } else if (arg2->x > arg0->hi.x) {
-            arg0->hi.x = arg2->x;
+    if (!child & !sibling) {
+        origin->x *= 0.05;
+        origin->y *= 0.05;
+        origin->z *= 0.05;
+        model->tipPos[model->tipCount].x = origin->x;
+        model->tipPos[model->tipCount].y = origin->y;
+        model->tipPos[model->tipCount].z = origin->z;
+        model->tipCount++;
+        if (origin->x < model->boxLo.x) {
+            model->boxLo.x = origin->x;
+        } else if (origin->x > model->boxHi.x) {
+            model->boxHi.x = origin->x;
         }
-        if (arg2->y < arg0->lo.y) {
-            arg0->lo.y = arg2->y;
-        } else if (arg2->y > arg0->hi.y) {
-            arg0->hi.y = arg2->y;
+        if (origin->y < model->boxLo.y) {
+            model->boxLo.y = origin->y;
+        } else if (origin->y > model->boxHi.y) {
+            model->boxHi.y = origin->y;
         }
-        if (arg2->z < arg0->lo.z) {
-            arg0->lo.z = arg2->z;
-        } else if (arg2->z > arg0->hi.z) {
-            arg0->hi.z = arg2->z;
+        if (origin->z < model->boxLo.z) {
+            model->boxLo.z = origin->z;
+        } else if (origin->z > model->boxHi.z) {
+            model->boxHi.z = origin->z;
         }
     }
 }

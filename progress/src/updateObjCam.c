@@ -89,7 +89,7 @@ static inline void move_eye(f32 x, f32 y, f32 z, s16 n) {
     C.eye.z += (z - C.eye.z) / n;
 }
 
-void updateObjCam(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
+/* Places the camera behind and above the actor for this frame: it aims at a probe point beside the object (moved by the 0x100 and 0x200 button bits), sweeps the eye position against walls, and then moves the look point and yaw to match. */ /* Places the camera behind and above the actor for this frame: it aims at the probe point beside the object (steered by the D-pad/C buttons), sweeps the eye position against walls, and then moves the look point and yaw to match. */ void updateObjCam(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 v[2];
     s32 h;
     f32 a, b, s, c;

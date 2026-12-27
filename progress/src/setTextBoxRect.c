@@ -7,9 +7,9 @@ extern s16 textBoxY;
 extern s16 textBoxWidth;
 extern s16 textBoxHeight;
 
-void setTextBoxRect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    textBoxX = arg0;
-    textBoxY = arg1;
-    textBoxWidth = arg2;
-    textBoxHeight = arg3;
+/* Sets the position and size of the text box. */ void setTextBoxRect(s16 x, s16 y, s16 width, s16 height) {
+    textBoxX = x;
+    textBoxY = y;
+    textBoxWidth = width;
+    textBoxHeight = height;
 }

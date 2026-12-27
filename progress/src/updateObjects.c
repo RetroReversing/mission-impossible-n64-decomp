@@ -15,7 +15,7 @@ u8 isSoundPlayingForObj(Obj *);
 void playSoundAt(u16, Obj *, u16);
 void setObjHeading(void *, f32);
 void updateObjMove(Obj *);
-void func_800007BC(Obj *);
+void updateObjPhysics(Obj *);
 u8 func_80003B2C(void *);
 void func_80053BA0(void *, u16);
 void resolveDispBanks(Anim *);
@@ -119,7 +119,7 @@ void updateObjects(void *arg0) {
                     func_80053BA0(anim, nextAnim);
                     objClearFlags(o, 0x200);
                 }
-                func_800007BC(o);
+                updateObjPhysics(o);
                 if (func_80003B2C(o)) {
                     Anim *anim = o->anim;
                     resolveDispBanks(anim);

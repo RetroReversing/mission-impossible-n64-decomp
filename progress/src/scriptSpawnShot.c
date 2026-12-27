@@ -9,7 +9,7 @@ Actor *getActor(s32);
 s32 getInteractorList(char *);
 s32 resumeActiveInteractor(Item *, u16);
 s32 playSoundAt(s32, Actor *, s32);
-Item *spawnShot(Actor *, s16);
+Item *traceShot(Actor *, s16);
 s16 scriptStackTop(s32, s32);
 
 /* Script op: spawns a shot on the actor found from the interactor list of obj (script arg 2).
@@ -47,7 +47,7 @@ s16 scriptSpawnShot(void *obj, s32 stack) {
         }
         playSoundAt(sound, actor, 0);
     }
-    shot = spawnShot(actor, scriptStackTop(stack, 3));
+    shot = traceShot(actor, scriptStackTop(stack, 3));
     if (shot == NULL) {
         return -1;
     }

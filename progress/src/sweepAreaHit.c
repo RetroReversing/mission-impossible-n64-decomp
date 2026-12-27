@@ -62,125 +62,126 @@ void normalizeVec3(V3f *v);
 f32 atan2Rad(f32 x, f32 z);
 static inline f32 absf(f32 x) { return x < 0.0f ? -x : x; }
 
-u8 sweepAreaHit(V3f *from, V3f *to, Area **out) {
-    V3f d;
+/* Tests the segment from..to against the areas the start point can see, returning 1 and the first area hit in *outArea, else 0. */
+u8 sweepAreaHit(V3f *from, V3f *to, Area **outArea) {
+    V3f dir;
     V3f hit;
-    V3f e;
-    V3f rel;
-    Area *r;
-    f32 inv;
-    f32 den;
-    f32 t;
-    s16 best;
-    s16 mask;
+    V3f edge;
+    V3f relOrigin;
+    Area *area;
+    f32 invDy;
+    f32 denom;
+    f32 tParam;
+    s16 bestArea;
+    s16 octantMask;
     u16 i;
-    u8 *p;
+    u8 *maskPtr;
 
-    r = areaTable;
-    best = findArea(1, from->x, from->z);
-    if (best == -1) {
+    area = areaTable;
+    bestArea = findArea(1, from->x, from->z);
+    if (bestArea == -1) {
         return 0;
     }
-    d.y = to->y - from->y;
-    if (d.y == 0.0f) {
+    dir.y = to->y - from->y;
+    if (dir.y == 0.0f) {
         return 0;
     }
-    d.x = to->x - from->x;
-    d.z = to->z - from->z;
-    normalizeVec3(&d);
-    inv = 1.0f / d.y;
-    mask = octant(atan2Rad(d.x, d.z));
-    p = &roomVisibilityMasks[areaCount * best];
-    for (i = 0; i < areaCount; p++, r++, i++) {
-        if (mask & *p) {
-            if (r->slope == 0.0f) {
-                if ((from->y <= r->y && r->y <= to->y) || (r->y <= from->y && to->y <= r->y)) {
-                    hit.x = (r->y - from->y) * d.x * inv + from->x;
-                    hit.y = r->y;
-                    hit.z = (r->y - from->y) * d.z * inv + from->z;
-                    if (r->x0 <= hit.x && hit.x <= r->x1 && r->z0 <= hit.z && hit.z <= r->z1) {
-                        *out = r;
+    dir.x = to->x - from->x;
+    dir.z = to->z - from->z;
+    normalizeVec3(&dir);
+    invDy = 1.0f / dir.y;
+    octantMask = octant(atan2Rad(dir.x, dir.z));
+    maskPtr = &roomVisibilityMasks[areaCount * bestArea];
+    for (i = 0; i < areaCount; maskPtr++, area++, i++) {
+        if (octantMask & *maskPtr) {
+            if (area->slope == 0.0f) {
+                if ((from->y <= area->y && area->y <= to->y) || (area->y <= from->y && to->y <= area->y)) {
+                    hit.x = (area->y - from->y) * dir.x * invDy + from->x;
+                    hit.y = area->y;
+                    hit.z = (area->y - from->y) * dir.z * invDy + from->z;
+                    if (area->x0 <= hit.x && hit.x <= area->x1 && area->z0 <= hit.z && hit.z <= area->z1) {
+                        *outArea = area;
                         return 1;
                     }
                 }
             } else {
-                switch (r->type) {
+                switch (area->type) {
                 case 0:
-                    rel.x = from->x - r->x1;
-                    rel.y = from->y - r->y;
-                    e.x = r->x0 - r->x1;
-                    e.y = absf(r->slope * e.x);
-                    e.z = r->z0 - r->z1;
-                    den = e.x * d.y - e.y * d.x;
-                    if (den != 0.0f) {
-                        t = e.y * rel.x - e.x * rel.y;
-                        t /= den;
-                        hit.x = from->x + t * d.x;
-                        hit.y = from->y + t * d.y;
-                        hit.z = from->z + t * d.z;
-                        if (r->x0 <= hit.x && hit.x <= r->x1 && r->z0 <= hit.z && hit.z <= r->z1
+                    relOrigin.x = from->x - area->x1;
+                    relOrigin.y = from->y - area->y;
+                    edge.x = area->x0 - area->x1;
+                    edge.y = absf(area->slope * edge.x);
+                    edge.z = area->z0 - area->z1;
+                    denom = edge.x * dir.y - edge.y * dir.x;
+                    if (denom != 0.0f) {
+                        tParam = edge.y * relOrigin.x - edge.x * relOrigin.y;
+                        tParam /= denom;
+                        hit.x = from->x + tParam * dir.x;
+                        hit.y = from->y + tParam * dir.y;
+                        hit.z = from->z + tParam * dir.z;
+                        if (area->x0 <= hit.x && hit.x <= area->x1 && area->z0 <= hit.z && hit.z <= area->z1
                             && MIN(from->y, to->y) <= hit.y && hit.y <= MAX(from->y, to->y)) {
-                            *out = r;
+                            *outArea = area;
                             return 1;
                         }
                     }
                     break;
                 case 1:
-                    rel.x = from->x - r->x0;
-                    rel.y = from->y - r->y;
-                    e.x = r->x1 - r->x0;
-                    e.y = absf(r->slope * e.x);
-                    e.z = r->z1 - r->z0;
-                    den = e.x * d.y - e.y * d.x;
-                    if (den != 0.0f) {
-                        t = e.y * rel.x - e.x * rel.y;
-                        t /= den;
-                        hit.x = from->x + t * d.x;
-                        hit.y = from->y + t * d.y;
-                        hit.z = from->z + t * d.z;
-                        if (r->x0 <= hit.x && hit.x <= r->x1 && r->z0 <= hit.z && hit.z <= r->z1
+                    relOrigin.x = from->x - area->x0;
+                    relOrigin.y = from->y - area->y;
+                    edge.x = area->x1 - area->x0;
+                    edge.y = absf(area->slope * edge.x);
+                    edge.z = area->z1 - area->z0;
+                    denom = edge.x * dir.y - edge.y * dir.x;
+                    if (denom != 0.0f) {
+                        tParam = edge.y * relOrigin.x - edge.x * relOrigin.y;
+                        tParam /= denom;
+                        hit.x = from->x + tParam * dir.x;
+                        hit.y = from->y + tParam * dir.y;
+                        hit.z = from->z + tParam * dir.z;
+                        if (area->x0 <= hit.x && hit.x <= area->x1 && area->z0 <= hit.z && hit.z <= area->z1
                             && MIN(from->y, to->y) <= hit.y && hit.y <= MAX(from->y, to->y)) {
-                            *out = r;
+                            *outArea = area;
                             return 1;
                         }
                     }
                     break;
                 case 2:
-                    rel.y = from->y - r->y;
-                    rel.z = from->z - r->z1;
-                    e.x = r->x0 - r->x1;
-                    e.z = r->z0 - r->z1;
-                    e.y = absf(r->slope * e.z);
-                    den = e.z * d.y - e.y * d.z;
-                    if (den != 0.0f) {
-                        t = e.y * rel.z - e.z * rel.y;
-                        t /= den;
-                        hit.x = from->x + t * d.x;
-                        hit.y = from->y + t * d.y;
-                        hit.z = from->z + t * d.z;
-                        if (r->x0 <= hit.x && hit.x <= r->x1 && r->z0 <= hit.z && hit.z <= r->z1
+                    relOrigin.y = from->y - area->y;
+                    relOrigin.z = from->z - area->z1;
+                    edge.x = area->x0 - area->x1;
+                    edge.z = area->z0 - area->z1;
+                    edge.y = absf(area->slope * edge.z);
+                    denom = edge.z * dir.y - edge.y * dir.z;
+                    if (denom != 0.0f) {
+                        tParam = edge.y * relOrigin.z - edge.z * relOrigin.y;
+                        tParam /= denom;
+                        hit.x = from->x + tParam * dir.x;
+                        hit.y = from->y + tParam * dir.y;
+                        hit.z = from->z + tParam * dir.z;
+                        if (area->x0 <= hit.x && hit.x <= area->x1 && area->z0 <= hit.z && hit.z <= area->z1
                             && MIN(from->y, to->y) <= hit.y && hit.y <= MAX(from->y, to->y)) {
-                            *out = r;
+                            *outArea = area;
                             return 1;
                         }
                     }
                     break;
                 default:
-                    rel.y = from->y - r->y;
-                    rel.z = from->z - r->z0;
-                    e.x = r->x1 - r->x0;
-                    e.z = r->z1 - r->z0;
-                    e.y = absf(r->slope * e.z);
-                    den = e.z * d.y - e.y * d.z;
-                    if (den != 0.0f) {
-                        t = e.y * rel.z - e.z * rel.y;
-                        t /= den;
-                        hit.x = from->x + t * d.x;
-                        hit.y = from->y + t * d.y;
-                        hit.z = from->z + t * d.z;
-                        if (r->x0 <= hit.x && hit.x <= r->x1 && r->z0 <= hit.z && hit.z <= r->z1
+                    relOrigin.y = from->y - area->y;
+                    relOrigin.z = from->z - area->z0;
+                    edge.x = area->x1 - area->x0;
+                    edge.z = area->z1 - area->z0;
+                    edge.y = absf(area->slope * edge.z);
+                    denom = edge.z * dir.y - edge.y * dir.z;
+                    if (denom != 0.0f) {
+                        tParam = edge.y * relOrigin.z - edge.z * relOrigin.y;
+                        tParam /= denom;
+                        hit.x = from->x + tParam * dir.x;
+                        hit.y = from->y + tParam * dir.y;
+                        hit.z = from->z + tParam * dir.z;
+                        if (area->x0 <= hit.x && hit.x <= area->x1 && area->z0 <= hit.z && hit.z <= area->z1
                             && MIN(from->y, to->y) <= hit.y && hit.y <= MAX(from->y, to->y)) {
-                            *out = r;
+                            *outArea = area;
                             return 1;
                         }
                     }

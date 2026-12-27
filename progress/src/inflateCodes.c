@@ -45,7 +45,7 @@ extern u32 infBitCount;  /* bk */
     if (infInptr >= infInbuf + infInbufSize) FILL() } }
 #define DUMPBITS(n) { b >>= (n); k -= (n); }
 
-s32 inflateCodes(struct huft *tl, struct huft *td, s32 bl, s32 bd) {
+/* Decodes one block of DEFLATE literal/length and distance codes (the Huffman tables tl and td) into the output buffer, reading bits from the shared input buffer. Returns 0 at the end-of-block code and 1 on a bad code. */ s32 inflateCodes(struct huft *tl, struct huft *td, s32 bl, s32 bd) {
     register u32 e;
     u32 n;
     u32 d;

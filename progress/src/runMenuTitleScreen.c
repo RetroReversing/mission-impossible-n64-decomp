@@ -3,7 +3,7 @@ typedef struct { u16 title; u16 pad2[2]; } Title;
 extern Model menuScreenModels[];
 extern Title menuTitles[];
 extern u8 lastMenuSel;
-s32 func_80028694(void);
+s32 loadMenuTextBank(void);
 void radarLoadBlip(s16);
 void setBlipPos(s16, s16, s16);
 void timerStart(s32, s32);
@@ -66,7 +66,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
     s32 dl;
     s32 textTable;
 
-    textTable = func_80028694();
+    textTable = loadMenuTextBank();
     loadModels(menuScreenModels);
     timerStart(0, 5);
     startFadeIn(0xF);

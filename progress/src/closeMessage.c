@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 strlen(s32);                                    /* extern */
-extern u16 D_800862E0;
+extern u16 messageTimer;
 extern u16 D_800A9648;
 extern s32 messageText;
 
@@ -25,7 +25,7 @@ extern s32 messageText;
 s32 closeMessage(void) {
     u8 endsWithNewline;
 
-    D_800862E0 = D_800A9648;
+    messageTimer = D_800A9648;
     endsWithNewline = 0;
     if (messageText != 0) {
         endsWithNewline = M2C_FIELD((strlen(messageText) + messageText), u8 *, -1) == 0xA;

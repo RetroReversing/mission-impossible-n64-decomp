@@ -6,14 +6,14 @@ u8 timerExpired(s16);
 void timerStart(s16, s16);
 u32 getFrameCount(void);
 u16 playSoundAt(u16, void *, u16);
-void func_8004CA54(s16, u8 *, s16 *, s16 *, s16 *, u8);
+void drawSettingsScreen(s16, u8 *, s16 *, s16 *, s16 *, u8);
 s32 showMenuBlips(void *);
 s32 hideMenuBlips(void *);
 s32 waitGfxTaskAcks(void);
 void getControllerStick(s32, s8 *, s8 *);
 u16 getFirstPadButtons(void);
 extern s32 osTvType;
-extern s32 D_80089F6C;
+extern s32 settingsIcons;
 extern SettingsItem settingsItems[];
 extern u8 menuButtonLatch;
 
@@ -57,7 +57,7 @@ u8 runSettingsMenu(void) {
     }
     sel = 0;
     a = 0;
-    showMenuBlips(&D_80089F6C);
+    showMenuBlips(&settingsIcons);
     dirs = 0;
     time = getFrameCount();
     held = 0;
@@ -136,7 +136,7 @@ u8 runSettingsMenu(void) {
                 break;
             }
         }
-        func_8004CA54(sel, &a, &b, &c, &d, held);
+        drawSettingsScreen(sel, &a, &b, &c, &d, held);
     }
     if (getButtonMapIndex()) {
         timerStart(1, 50);
@@ -145,12 +145,12 @@ u8 runSettingsMenu(void) {
             if (buttonReleased() && (func_8000E2EC() & 0x1000)) {
                 break;
             }
-            func_8004CA54(sel, &a, &b, &c, &d, 1);
+            drawSettingsScreen(sel, &a, &b, &c, &d, 1);
             pollPadButtons();
         }
     }
     menuButtonLatch = 1;
     waitGfxTaskAcks();
-    hideMenuBlips(&D_80089F6C);
+    hideMenuBlips(&settingsIcons);
     return result;
 }

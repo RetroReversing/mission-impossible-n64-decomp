@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 s32 getFrameCount(void);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
-void func_8006C9C8(u8, u8, u8, u8);
+void setTextColorRgba(u8, u8, u8, u8);
 void setTextBoxRect(u16, u16, u16, u16);
 M2C_UNK drawWrappedText(void **, M2C_UNK, M2C_UNK, M2C_UNK *);
 M2C_UNK drawText(void **, M2C_UNK, M2C_UNK, M2C_UNK *, s32);
 M2C_UNK setCurFont(s32);
-extern u16 D_800862E0;
+extern u16 messageTimer;
 extern s8 subtitleShown;
 extern M2C_UNK *subtitleNext;
 extern M2C_UNK timedMessageBuf;
@@ -55,7 +55,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             setCurFont(debugFont);
             setTextColor(0xFF, 0xFF, 0xFF);
             setTextAlpha(0xFF);
-            func_8006C9C8(5, 5, 5, 0x80);
+            setTextColorRgba(5, 5, 5, 0x80);
             if ((u16) subtitleHeight >= 0xDU) {
                 setTextBoxRect(0x1E, 0x28, 0x104, (subtitleHeight + 4) & 0xFFFF);
                 drawWrappedText(dlPtr, 0, 0, subtitleText);
@@ -70,13 +70,13 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
     if (messageText != NULL) {
         if ((u32) messageDeadline < getFrameCount()) {
             messageText = NULL;
-            D_800862E0 = D_800A9648;
+            messageTimer = D_800A9648;
         } else {
             setCurFont(debugFont);
             setTextColor(0xFF, 0xFF, 0xFF);
             setTextAlpha(0xFF);
             setTextBoxRect(0x3C, 0xA5, 0xEA, 0x2E);
-            func_8006C9C8(5, 5, 5, 0x80);
+            setTextColorRgba(5, 5, 5, 0x80);
             drawWrappedText(dlPtr, 0, 0, messageText);
             { gfx = (*(Gfx **) dlPtr);
                 gRawWords(gfx++, 0xED000000, 0x5003C0);
@@ -90,7 +90,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             setCurFont(debugFont);
             setTextColor(0xFF, 0xFF, 0xFF);
             setTextAlpha(0xFF);
-            func_8006C9C8(5, 5, 5, 0x80);
+            setTextColorRgba(5, 5, 5, 0x80);
             drawText(dlPtr, 0x20, 0x1E, &timedMessageBuf, 1);
         }
     }
@@ -111,7 +111,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             boxW = 0xA0;
         
         setTextBoxRect(boxX, 0x28, boxW, 0x64);}
-        func_8006C9C8(0xA, 0xA, 0xA, 1);
+        setTextColorRgba(0xA, 0xA, 0xA, 1);
         drawWrappedText(dlPtr, 0, 0, &subtitleLine);
         setCurFont(messageFont);
         setTextColor(0xFF, 0xFF, 0xFF);
@@ -125,7 +125,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             boxW2 = 0xA0;
         
         setTextBoxRect(boxX2, 0x3C, boxW2, 0x64);}
-        func_8006C9C8(0xA, 0xA, 0xA, 1);
+        setTextColorRgba(0xA, 0xA, 0xA, 1);
         drawWrappedText(dlPtr, 0, 0, subtitleNext);
         { gfx = (*(Gfx **) dlPtr);
             gRawWords(gfx++, 0xED000000, 0x5003C0);

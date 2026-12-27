@@ -1,7 +1,7 @@
 void applyWeaponSettings(void);
 void actorInitTask(s32, u16, s32);
 void playAnim(s32, u16, s32, s32);
-extern s32 D_80093D5C;
+extern s32 shooterModel;
 extern u16 equippedWeaponId;
 extern s32 playerFlags;
 
@@ -24,8 +24,8 @@ void equipWeapon(u16 weaponId, u8 instant) {
     }
     equippedWeaponId = weaponId;
     if (instant) {
-        actorInitTask(D_80093D5C, weaponId, 0);
+        actorInitTask(shooterModel, weaponId, 0);
     } else {
-        playAnim(D_80093D5C, weaponId, 0, 0xA);
+        playAnim(shooterModel, weaponId, 0, 0xA);
     }
 }

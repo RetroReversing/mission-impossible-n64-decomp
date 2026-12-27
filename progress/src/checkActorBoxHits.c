@@ -3,8 +3,8 @@ typedef struct { s32 unk0; Box *box; u8 pad8[0xA]; u8 type; } Obj;
 typedef struct { u8 pad0[0x5C]; Obj *hit; s32 unk60; } Actor;
 s32 objHasFlagBits(void *, s32);
 s32 getPlayer(void);
-u8 func_80020B5C(Actor *, Box *, f32, void *, void *);
-u8 func_80021504(Actor *, Box *, f32, void *, void *);
+u8 resolveActorBoxCollision(Actor *, Box *, f32, void *, void *);
+u8 collideActorWithBox(Actor *, Box *, f32, void *, void *);
 extern Obj *nearbyObjs[];
 extern u16 axisDirFlags;
 
@@ -29,7 +29,7 @@ u8 checkActorBoxHits(Actor *actor, void *fromPos, void *toPos, f32 radius, s16 n
             obj = nearbyObjs[i];
             if (obj->type == 1) {
                 box = obj->box;
-                if (mode == 0) { hit = func_80020B5C(actor, box, radius, fromPos, toPos); } else { hit = func_80021504(actor, box, radius, fromPos, toPos); }
+                if (mode == 0) { hit = resolveActorBoxCollision(actor, box, radius, fromPos, toPos); } else { hit = collideActorWithBox(actor, box, radius, fromPos, toPos); }
                 if (hit) {
                     if ((box->flags & 2) && actor == (Actor *) getPlayer() && !(axisDirFlags & 0x10)) {
                         again = 1;

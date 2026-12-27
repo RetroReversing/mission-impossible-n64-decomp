@@ -145,7 +145,7 @@ static inline void move_eye(s16 n, f32 x, f32 y, f32 z) {
     }
 }
 
-void applyCameraMode(void) {
+/* Applies the active camera mode each frame: follows the player or a target actor, moves the eye and look points toward their goals, and clamps the yaw when the camera hits a wall range. */ void applyCameraMode(void) {
     s16 i;
     Obj **list;
     Obj *obj;

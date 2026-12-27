@@ -34,123 +34,125 @@ static inline Slot *getFree(s16 *out) {
     return &slotPool[i];
 }
 
-s16 addEffectSlot(Src *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
-    s16 ia;
-    Slot *a;
+s16 addEffectSlot(Src *src, s16 param1, s16 param2, s16 param3, s16 param4, s16 kind) {
+    s16 slotIndex;
+    Slot *slot;
 
-    a = getFree(&ia);
-    if (arg5 == 0x32) {
+    slot = getFree(&slotIndex);
+    if (kind == 0x32) {
         V3s pos;
         s32 n;
         s32 i;
 
-        pos.x = ((Obj *) arg0)->x;
-        pos.y = ((Obj *) arg0)->y;
-        pos.z = ((Obj *) arg0)->z;
+        pos.x = ((Obj *) src)->x;
+        pos.y = ((Obj *) src)->y;
+        pos.z = ((Obj *) src)->z;
         n = randomNext() % 10 + 3;
         if (n > 10) {
             n = 10;
         }
         for (i = 0; i < n; i++) {
-            spawnPuff(&pos, -1.0f, (s16) (arg1 / 40), arg1 / 10, 10, 0x80);
+            spawnPuff(&pos, -1.0f, (s16) (param1 / 40), param1 / 10, 10, 0x80);
         }
         return -1;
     }
-    if (a == NULL) {
+    if (slot == NULL) {
         return -1;
     }
-    a->f1D = arg5;
-    a->f29 = 1;
-    if (arg5 == 0x1E) {
-        a->f14 = arg1;
-        a->f18 = arg0;
-        return ia;
+    slot->f1D = kind;
+    slot->f29 = 1;
+    if (kind == 0x1E) {
+        slot->f14 = param1;
+        slot->f18 = src;
+        return slotIndex;
     }
-    a->p0.x = arg0->a.x;
-    a->p1.x = arg0->b.x;
-    a->p0.y = arg0->a.y;
-    a->p1.y = arg0->b.y;
-    a->p0.z = arg0->a.z;
-    a->p1.z = arg0->b.z;
-    a->f14 = arg1;
-    a->u.h.f20 = 0;
-    a->u.h.f22 = 0;
-    a->f26 = 1;
-    a->f1C = 0;
-    if (arg5 == 0x28) {
- a->f24 = 1; a->fC = 0xFF; a->fD = 0; a->fE = 0; a->f27 = arg2; a->f28 = arg3; if (arg4) { a->f26 = 0; } else { a->f26 = 0; } a->f24 = 2;
- } else if (arg5 == 0x21) {
- a->f24 = 1; a->fC = 0xFF; a->fD = 0; a->fE = 0; a->f27 = arg2; a->f28 = arg3; if (arg4) { a->f26 = 0; } else { a->f26 = 0; } a->f24 = 2;
- } else if (arg5 == 0x2D || arg5 == 0x1F) {
- a->f24 = 1; a->fC = 0xFF; a->fD = 0xFF; a->fE = 0xFF; a->f27 = arg2; a->f28 = arg3; if (arg4) { a->f26 = 0; } else { a->f26 = 0; } a->f24 = 2;
- } else if (arg5 == 0x20) {
- a->f24 = 1; a->fC = 7; a->fD = 0x29; a->fE = 0xF9; a->f27 = arg2; a->f28 = arg3; if (arg4) { a->f26 = 0; } else { a->f26 = 0; } a->f24 = 2;
- } else if (arg5 == 0x23) {
- a->f24 = 1; a->fC = 0xDB; a->fD = 0xDB; a->fE = 0; a->f27 = arg2; a->f28 = arg3; if (arg4) { a->f26 = 0; } else { a->f26 = 0; } a->f24 = 2;
- } else if (arg5 == 0x22) {
- a->f24 = 1; a->fC = 0; a->fD = 0xFF; a->fE = 0xFF; a->f27 = arg2; a->f28 = arg3; if (arg4) { a->f26 = 0; } else { a->f26 = 0; } a->f24 = 2;
- } else if (arg5 == 0xF || arg5 == 0x14) {
- a->f24 = 1; a->fC = 0xFF; a->fD = 0; a->fE = 0; a->f27 = arg3; a->f28 = arg3; a->f26 = arg4 - 1;
- } else {
- a->f24 = 0; a->fC = 0; a->fD = 0; a->fE = 0; a->f27 = arg3; a->f28 = 1;
-}
-    a->f10 = getFrameCount();
-    if (arg5 == 0xA || arg5 == 0xB) {
-        s16 ib;
-        Slot *b;
+    slot->p0.x = src->a.x;
+    slot->p1.x = src->b.x;
+    slot->p0.y = src->a.y;
+    slot->p1.y = src->b.y;
+    slot->p0.z = src->a.z;
+    slot->p1.z = src->b.z;
+    slot->f14 = param1;
+    slot->u.h.f20 = 0;
+    slot->u.h.f22 = 0;
+    slot->f26 = 1;
+    slot->f1C = 0;
+    if (kind == 0x28) {
+        slot->f24 = 1; slot->fC = 0xFF; slot->fD = 0; slot->fE = 0; slot->f27 = param2; slot->f28 = param3; if (param4) { slot->f26 = 0; } else { slot->f26 = 0; } slot->f24 = 2;
+    } else if (kind == 0x21) {
+        slot->f24 = 1; slot->fC = 0xFF; slot->fD = 0; slot->fE = 0; slot->f27 = param2; slot->f28 = param3; if (param4) { slot->f26 = 0; } else { slot->f26 = 0; } slot->f24 = 2;
+    } else if (kind == 0x2D || kind == 0x1F) {
+        slot->f24 = 1; slot->fC = 0xFF; slot->fD = 0xFF; slot->fE = 0xFF; slot->f27 = param2; slot->f28 = param3; if (param4) { slot->f26 = 0; } else { slot->f26 = 0; } slot->f24 = 2;
+    } else if (kind == 0x20) {
+        slot->f24 = 1; slot->fC = 7; slot->fD = 0x29; slot->fE = 0xF9; slot->f27 = param2; slot->f28 = param3; if (param4) { slot->f26 = 0; } else { slot->f26 = 0; } slot->f24 = 2;
+    } else if (kind == 0x23) {
+        slot->f24 = 1; slot->fC = 0xDB; slot->fD = 0xDB; slot->fE = 0; slot->f27 = param2; slot->f28 = param3; if (param4) { slot->f26 = 0; } else { slot->f26 = 0; } slot->f24 = 2;
+    } else if (kind == 0x22) {
+        slot->f24 = 1; slot->fC = 0; slot->fD = 0xFF; slot->fE = 0xFF; slot->f27 = param2; slot->f28 = param3; if (param4) { slot->f26 = 0; } else { slot->f26 = 0; } slot->f24 = 2;
+    } else if (kind == 0xF || kind == 0x14) {
+        slot->f24 = 1; slot->fC = 0xFF; slot->fD = 0; slot->fE = 0; slot->f27 = param3; slot->f28 = param3; slot->f26 = param4 - 1;
+    } else {
+        slot->f24 = 0; slot->fC = 0; slot->fD = 0; slot->fE = 0; slot->f27 = param3; slot->f28 = 1;
+    }
+    slot->f10 = getFrameCount();
+    if (kind == 0xA || kind == 0xB) {
+        s16 pairIndex;
+        Slot *pair;
 
-        a->f1D = 0xA;
-        b = getFree(&ib);
-        if (b == NULL) {
-            a->f29 = 0;
+        slot->f1D = 0xA;
+        pair = getFree(&pairIndex);
+        if (pair == NULL) {
+            slot->f29 = 0;
             return -1;
         }
-        a->f1E = ib;
-        b->f1D = 0xA;
-        b->p0 = a->p0;
-        b->p1 = a->p1;
-        if (a->p0.x == a->p1.x) {
-            b->p0.x -= 10;
-            b->p1.x -= 10;
+        slot->f1E = pairIndex;
+        pair->f1D = 0xA;
+        pair->p0 = slot->p0;
+        pair->p1 = slot->p1;
+        if (slot->p0.x == slot->p1.x) {
+            pair->p0.x -= 10;
+            pair->p1.x -= 10;
         } else {
-            b->p0.z -= 10;
-            b->p1.z -= 10;
+            pair->p0.z -= 10;
+            pair->p1.z -= 10;
         }
-        b->f14 = arg2;
-        b->f28 = -1;
-        b->f24 = 0;
-        b->u.h.f20 = 0;
-        b->u.h.f22 = 0;
-        b->f26 = 0;
-        b->f1C = 0;
-        b->f27 = arg4;
-        b->fC = 0;
-        b->fD = 0;
-        b->fE = 0;
-        b->f29 = 1;
-        b->f10 = getFrameCount();
+        pair->f14 = param2;
+        pair->f28 = -1;
+        pair->f24 = 0;
+        pair->u.h.f20 = 0;
+        pair->u.h.f22 = 0;
+        pair->f26 = 0;
+        pair->f1C = 0;
+        pair->f27 = param4;
+        pair->fC = 0;
+        pair->fD = 0;
+        pair->fE = 0;
+        pair->f29 = 1;
+        pair->f10 = getFrameCount();
     }
-    if (arg5 == 0x14) {
+    if (kind == 0x14) {
         V3s v;
-        f32 *step = &a->u.f;
+        f32 *step = &slot->u.f;
 
-        if (arg2 == -2) {
-            a->f26 = a->p1.x;
-            a->f1C = 0;
-            a->u.f = 0.0f;
-            v = a->p0;
-            v.y = a->p0.y + ((a->p0.y - a->p1.y >= 0) ? (a->p0.y - a->p1.y) / 2 : (a->p1.y - a->p0.y) / 2);
+        if (param2 == -2) {
+            slot->f26 = slot->p1.x;
+            slot->f1C = 0;
+            slot->u.f = 0.0f;
+            v = slot->p0;
+            v.y = slot->p0.y + ((slot->p0.y - slot->p1.y >= 0) ? (slot->p0.y - slot->p1.y) / 2 : (slot->p1.y - slot->p0.y) / 2);
             v.z += 0x32;
-            a->f18 = NULL;
+            slot->f18 = NULL;
         } else {
-s32 k;            a->f26 = a->p1.x;
-            a->f1C = 0;
-k = arg3; *step = (f32)(a->p1.x - a->p0.x) / (f32)(osTvType ? k * 6 : k * 5);
-            v = a->p0;
-            v.y = (a->p0.y + a->p1.y) / 2;
+            s32 k;
+            slot->f26 = slot->p1.x;
+            slot->f1C = 0;
+            k = param3;
+            *step = (f32)(slot->p1.x - slot->p0.x) / (f32)(osTvType ? k * 6 : k * 5);
+            v = slot->p0;
+            v.y = (slot->p0.y + slot->p1.y) / 2;
             v.z += 5;
-            a->f18 = spawnParticle(0xDF, 0xEC, &v, NULL, 0xFF, 200.0f, 0, 32000, 10);
+            slot->f18 = spawnParticle(0xDF, 0xEC, &v, NULL, 0xFF, 200.0f, 0, 32000, 10);
         }
     }
-    return ia;
+    return slotIndex;
 }

@@ -27,117 +27,118 @@ f32 wrapAngleDeg(f32);
 s32 getFrameCount(void);
 s32 guRandom(void);
 extern s32 osTvType;
-extern Puff *partDlBuf;
-extern s32 D_800862F4;
-extern s32 partCount;
+extern Puff *puffPool;
+extern s32 puffNextIdx;
+extern s32 puffPoolCount;
 
-#define NEXT() if (++D_800862F4 > partCount - 1) { D_800862F4 = 0; }
+#define ADVANCE_PUFF_SLOT() if (++puffNextIdx > puffPoolCount - 1) { puffNextIdx = 0; }
 
-void spawnPuff(Pt3s *arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5) {
-    s16 flags = arg5;
-    Puff *p = &partDlBuf[D_800862F4];
-    f32 n, w, h;
-    s16 a, b;
+/* Fills the next free puff slot at origin. angle < 0 scatters it at random; flagBits picks its size and shape, and bit 1 spawns a group of four. */
+void spawnPuff(Pt3s *origin, f32 angle, f32 radius, s16 size, s16 delay, s32 flagBits) {
+    s16 flags = flagBits;
+    Puff *p = &puffPool[puffNextIdx];
+    f32 frameCount, riseDist, heightDist;
+    s16 randA, randB;
     s32 i;
 
     p->flags = flags;
-    p->radius = arg2;
-    p->pos = *arg0;
-    p->size = arg3;
+    p->radius = radius;
+    p->pos = *origin;
+    p->size = size;
     p->start = getFrameCount();
     p->used = 1;
     if (flags & 0x20) {
         p->life = 100;
-        p->radius = arg1;
-        p->dist = arg2;
+        p->radius = angle;
+        p->dist = radius;
         p->off[0] = 0xFF;
-        NEXT();
+        ADVANCE_PUFF_SLOT();
         return;
     }
     if (flags & 4) {
-        n = guRandom() % 10 + 10;
-        h = arg3 + guRandom() % arg3 * 10;
-        a = guRandom() % 35;
-        b = guRandom() % 35;
-        w = 1.0f;
+        frameCount = guRandom() % 10 + 10;
+        heightDist = size + guRandom() % size * 10;
+        randA = guRandom() % 35;
+        randB = guRandom() % 35;
+        riseDist = 1.0f;
     } else if (flags & 0x40) {
-        n = guRandom() % 20 + 5;
-        w = arg3 * 2 + guRandom() % arg3 * 20;
-        h = arg3 + guRandom() % arg3 * 10;
-        a = guRandom() % 45;
-        b = guRandom() % 45;
+        frameCount = guRandom() % 20 + 5;
+        riseDist = size * 2 + guRandom() % size * 20;
+        heightDist = size + guRandom() % size * 10;
+        randA = guRandom() % 45;
+        randB = guRandom() % 45;
     } else if (flags & 0x80) {
-        n = guRandom() % 10 + 2;
-        w = arg3 * 2 + guRandom() % arg3 * 20;
-        h = arg3 + guRandom() % arg3 * 10;
-        a = guRandom() % 45;
-        b = guRandom() % 45;
+        frameCount = guRandom() % 10 + 2;
+        riseDist = size * 2 + guRandom() % size * 20;
+        heightDist = size + guRandom() % size * 10;
+        randA = guRandom() % 45;
+        randB = guRandom() % 45;
     } else if (flags & 0x100) {
-        n = guRandom() % 5 + 20;
-        w = arg3 + guRandom() % arg3 * 10;
-        h = arg3 + guRandom() % arg3 * 10;
-        a = guRandom() % 45;
-        b = guRandom() % 45;
+        frameCount = guRandom() % 5 + 20;
+        riseDist = size + guRandom() % size * 10;
+        heightDist = size + guRandom() % size * 10;
+        randA = guRandom() % 45;
+        randB = guRandom() % 45;
     } else if (flags != 2) {
-        n = guRandom() % 10 + 5;
-        w = arg3 + guRandom() % arg3 * 10;
-        h = arg3 + guRandom() % arg3 * 10;
-        a = guRandom() % 15;
-        b = guRandom() % 15;
+        frameCount = guRandom() % 10 + 5;
+        riseDist = size + guRandom() % size * 10;
+        heightDist = size + guRandom() % size * 10;
+        randA = guRandom() % 15;
+        randB = guRandom() % 15;
     } else if (flags & 0x400) {
-        n = guRandom() % 50 + 50;
-        w = arg3 + guRandom() % arg3 * 10;
-        h = arg3 + guRandom() % arg3 * 10;
-        a = guRandom() % 35;
-        b = guRandom() % 35;
+        frameCount = guRandom() % 50 + 50;
+        riseDist = size + guRandom() % size * 10;
+        heightDist = size + guRandom() % size * 10;
+        randA = guRandom() % 35;
+        randB = guRandom() % 35;
     } else {
-        n = guRandom() % 10 + 50;
-        w = (arg3 + guRandom() % arg3) * 10;
-        h = (arg3 + guRandom() % arg3) * 10;
-        a = guRandom() % 35;
-        b = guRandom() % 35;
+        frameCount = guRandom() % 10 + 50;
+        riseDist = (size + guRandom() % size) * 10;
+        heightDist = (size + guRandom() % size) * 10;
+        randA = guRandom() % 35;
+        randB = guRandom() % 35;
     }
     for (i = 0; i < 8; i++) {
-        p->off[i] = -(guRandom() % (s32) arg2);
+        p->off[i] = -(guRandom() % (s32) radius);
     }
-    if (arg1 < 0.0f) {
+    if (angle < 0.0f) {
         p->angle = guRandom() % 360;
     } else {
-        f32 r = guRandom() % 90;
+        f32 jitter = guRandom() % 90;
 
-        if (r > 45.0f) {
-            p->angle = wrapAngleDeg(arg1 + 90.0f + r);
+        if (jitter > 45.0f) {
+            p->angle = wrapAngleDeg(angle + 90.0f + jitter);
         } else {
-            p->angle = wrapAngleDeg(arg1 + 90.0f - r);
+            p->angle = wrapAngleDeg(angle + 90.0f - jitter);
         }
     }
-    p->rand1 = a;
-    p->rand2 = b;
+    p->rand1 = randA;
+    p->rand2 = randB;
     p->frame = 0;
-    p->delay = arg4;
-    p->frames = n;
+    p->delay = delay;
+    p->frames = frameCount;
     p->active = 1;
     p->dist = p->height = 0.0f;
-    p->rise = w / n;
-    p->speed = n / 2.0;
-    p->accel = h * 8.0 / (n * n);
+    p->rise = riseDist / frameCount;
+    p->speed = frameCount / 2.0;
+    p->accel = heightDist * 8.0 / (frameCount * frameCount);
     if (flags & 2) {
-        s32 k = arg4 + 1;
-        s32 t = guRandom() % 10 + 1;
-        s32 old;
+        s32 nextDelay = delay + 1;
+        s32 lifeTicks = guRandom() % 10 + 1;
+        s32 firstIdx;
         s32 j;
 
-        p->life = osTvType ? t * 6000 : t * 5000;
-        old = D_800862F4;
+        p->life = osTvType ? lifeTicks * 6000 : lifeTicks * 5000;
+        firstIdx = puffNextIdx;
         for (j = 0; j < 4; j++) {
-            NEXT();
-            p = &partDlBuf[D_800862F4];
-            *p = partDlBuf[old];
-            p->delay = k++;
+            ADVANCE_PUFF_SLOT();
+            p = &puffPool[puffNextIdx];
+            *p = puffPool[firstIdx];
+            p->delay = nextDelay++;
             p->flags |= 0x10;
         }
         return;
     }
     p->life = -1;
-    NEXT();
+    ADVANCE_PUFF_SLOT();
 }

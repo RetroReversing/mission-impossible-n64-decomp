@@ -22,7 +22,7 @@ static inline void toCell(Cell *c) {
     c->y = c->x + c->z * pathGridOriginX.w;
 }
 
-void pathBoxSetBlocked(Box *arg0, u8 arg1) {
+/* Marks or clears the path-grid cells covered by a blocking box. The box's footprint is converted to grid cells, and for a rotated box each cell is tested against the box's half-extents. arg1 nonzero sets the blocked bit (2), zero clears it. */ void pathBoxSetBlocked(Box *arg0, u8 arg1) {
     Cell lo;
     Cell hi;
     V3 mid;

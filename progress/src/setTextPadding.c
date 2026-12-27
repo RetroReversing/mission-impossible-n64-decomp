@@ -4,12 +4,12 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s16 textPadLeft;
 extern s16 textPadRight;
-extern s16 D_8008E70E;
-extern s16 D_8008E710;
+extern s16 textPadTop;
+extern s16 textPadBottom;
 
-void setTextPadding(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    textPadLeft = arg0;
-    textPadRight = arg1;
-    D_8008E70E = arg2;
-    D_8008E710 = arg3;
+/* Sets the left, right, top and bottom padding used when drawing text. */ void setTextPadding(s16 left, s16 right, s16 top, s16 bottom) {
+    textPadLeft = left;
+    textPadRight = right;
+    textPadTop = top;
+    textPadBottom = bottom;
 }

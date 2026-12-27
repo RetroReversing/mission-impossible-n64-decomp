@@ -4,7 +4,7 @@ typedef struct { Vec3 a; Vec3 b; Vec3 best; Vec3 cur; Vec3 p30; u8 p3C[0x10]; Ve
 ActorObj **getActorList(void);
 s16 getActorCount(void);
 u8 isWithinAimCone(ActorObj *, AimState *, f32 *, s32);
-Vec3 func_800224A8(ActorObj *, AimState *, s32);
+Vec3 traceRayToBox(ActorObj *, AimState *, s32);
 f32 cosRad(f32);
 f32 sinRad(f32);
 
@@ -23,7 +23,7 @@ s32 snapAimToActor(AimState *r) {
     for (i = 0; i < getActorCount(); i++) {
         o = *list;
         if (o->kind == 1 && isWithinAimCone(o, r, &r->ang, 0)) {
-            r->cur = func_800224A8(o, r, 1);
+            r->cur = traceRayToBox(o, r, 1);
             if (r->cur.x != -1.0f && r->cur.x <= r->best.x && r->cur.z <= r->best.z) {
                 r->best.x = r->cur.x;
                 r->best.z = r->cur.z;

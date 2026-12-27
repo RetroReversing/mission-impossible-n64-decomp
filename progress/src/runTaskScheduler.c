@@ -10,7 +10,7 @@ unsigned int func_80062888(unsigned int);
 unsigned int func_80062898(unsigned int);
 void func_80062A40(void *);
 void debugPrint(char *);
-s32 func_80061314(s32, u32);
+s32 stepInteractorOpcode(s32, u32);
 void taskSetFlag(s32, s32, s32);
 void func_80062864(s32);
 int sprintf(char *, const char *, ...);
@@ -42,7 +42,7 @@ int sprintf(char *, const char *, ...);
             spinCount = 0;
             while ((actorTestState((void *)task, 2) << 0x18) == 0 &&
                    (((actorTestState((void *)task, 8) << 0x18) != 0 && spinCount < 0x32) || (actorTestState((void *)task, 4) << 0x18) != 0)) {
-                func_80061314(task, cost_a1);
+                stepInteractorOpcode(task, cost_a1);
                 if (spinCount > 0x1E8480) {
                     sprintf(msg, "SOOL Engine: Dynamic Warning : After a while, the task #%d is still locked. The scheduler decided to force unlocking.", taskIdOf((char *)task));
                     debugPrint(msg);
@@ -57,7 +57,7 @@ int sprintf(char *, const char *, ...);
         if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0) {
             if (func_80062854((void *)task) != 0xFFFF) {
                 cost = func_80062888(task);
-                while (func_80061314(task, cost) != 0) {
+                while (stepInteractorOpcode(task, cost) != 0) {
                 }
             }
         }

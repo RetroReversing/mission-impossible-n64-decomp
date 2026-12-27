@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setCurFont(s32);                         /* extern */
-extern s16 D_800862E0;
+extern s16 messageTimer;
 extern s8 subtitleShown;
 extern s32 subtitleNext;
 extern s32 debugFont;
@@ -42,5 +42,5 @@ void clearMessageState(void) {
     messageDeadline = 0;
     timedMessageExpire = 0;
     subtitleShown = 0;
-    D_800862E0 = -1;
+    messageTimer = -1;
 }

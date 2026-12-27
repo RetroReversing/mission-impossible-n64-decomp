@@ -4,7 +4,7 @@ extern u8 menuButtonLatch;
 extern s16 menuBlips[];
 void clearTimedEvents(void);
 void setTextAlpha(s32);
-void func_8006C9C8(s32, s32, s32, s32);
+void setTextColorRgba(s32, s32, s32, s32);
 void showMenuBlips(void *);
 void hideMenuBlips(void *);
 u8 getMenuMode(void);
@@ -36,7 +36,7 @@ void runItemMenu(void) {
 
     clearTimedEvents();
     setTextAlpha(0xFF);
-    func_8006C9C8(0xA, 0xA, 0xA, 1);
+    setTextColorRgba(0xA, 0xA, 0xA, 1);
     showMenuBlips(menuBlips);
     itemCount = 0;
     while (menuItemTable[itemCount].id) {

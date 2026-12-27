@@ -9,7 +9,7 @@ void func_8000DA50(u8);
 void func_80055228(s8);
 void func_8000E304(u8);
 s8 getSoundSetting(void);
-void toggleMirrorFlag(s32);
+void toggleSoundSetting(s32);
 void setAspectRatio(u8);
 
 /* Push the current slot's saved options to audio, display and menu state, then clear the low 3 flag bits on every menu item and sub-item. */
@@ -24,7 +24,7 @@ void applySettingsSlot(void) {
     func_80055228(*(s8 *)(settings + 0xA));
     func_8000E304(settings[0x11]);
     if (settings[0x10] != getSoundSetting()) {
-        toggleMirrorFlag(0);
+        toggleSoundSetting(0);
     }
     setAspectRatio(settings[0xE]);
     for (itemIdx = 0; menuItems[itemIdx].key != 0; itemIdx++) {

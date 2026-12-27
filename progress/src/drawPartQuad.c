@@ -46,8 +46,8 @@ extern u32 D_80087CE8[];
 extern MtxL D_80093B00[];
 extern LookAt D_80093B80[];
 extern Hilite D_80093BC0[];
-extern s8 partDlState;
-extern u8 partMtxSlot;
+extern s8 puffDlState;
+extern u8 puffMtxSlot;
 extern Vert *vertBuf;
 extern s32 vertBufUsed;
 
@@ -77,71 +77,71 @@ static inline void rotate(f32 m[4][4], f32 a, f32 b) {
     m[2][2] = ca;
 }
 
-void drawPartQuad(Cmd **arg0, Part *arg1) {
+void drawPartQuad(Cmd **dlPtr, Part *part) {
     f32 tmp[4][4];
     f32 yaw[4][4];
     f32 rot[4][4];
     f32 pos[4][4];
     f32 m[4][4];
-    Cmd *g = *arg0;
-    Vert *start = &vertBuf[vertBufUsed];
-    Vert *v;
-    s32 t;
-    u16 *c;
+    Cmd *dl = *dlPtr;
+    Vert *vertStart = &vertBuf[vertBufUsed];
+    Vert *firstVert;
+    s32 tick;
+    u16 *src;
     s16 size;
-    s16 neg;
-    s16 dx;
-    s16 dy;
-    f32 a, b;
+    s16 negSize;
+    s16 offX;
+    s16 offY;
+    f32 rxRad, ryRad;
 
-    lookAtHilite(&D_80093B00[partMtxSlot], &D_80093B80[partMtxSlot], &D_80093BC0[partMtxSlot], 0, 0, 1.0f, 0, 0, 0, 0, 1.0f, 0, 0, 0, 1.0f, 0, 0, 1.0f, 0x20, 0x20);
-    { Cmd *p = g++; p->w0 = 0xBC003806; p->w1 = (u32) &D_80093B80[partMtxSlot]; }
-    { Cmd *p = g++; p->w0 = 0x03840010; p->w1 = (u32) &D_80093B80[partMtxSlot]; }
-    { Cmd *p = g++; p->w0 = 0x03820010; p->w1 = (u32) ((u8 *) &D_80093B80[partMtxSlot] + 0x10); }
-    { Cmd *p = g++; p->w0 = 0xF2000000 | ((D_80093BC0 + partMtxSlot)->x1 & 0xFFF) << 12 | ((D_80093BC0 + partMtxSlot)->y1 & 0xFFF); p->w1 = (((D_80093BC0 + partMtxSlot)->x1 + 0x7C) & 0xFFF) << 12 | (((D_80093BC0 + partMtxSlot)->y1 + 0x7C) & 0xFFF); }
-    partDlState = 1;
-    { Cmd *p = g++; p->w0 = 0x06000000; p->w1 = (u32) D_80087CE8; }
-    { Cmd *p = g++; p->w0 = 0x06000000; p->w1 = (u32) D_80087CC8; }
-    t = arg1->tick;
-    arg1->tick += arg1->step;
-    dx = arg1->vx * t;
-    dy = arg1->vz * t * (arg1->vy - t * 0.5);
-    c = (u16 *) &arg1->x0;
-    v = start;
-    size = arg1->size;
-    neg = -size;
-    { Vert *w = start;
-    w->x = *c++ + neg; w->y = *c++ + neg; w->z = 0; w->r = 0x7F; w->g = 0; w->b = 0; w++; vertBufUsed++;
-    w->x = size + *c++; w->y = *c++ + neg; w->z = 0; w->r = 0x7F; w->g = 0; w->b = 0; w++; vertBufUsed++;
-    w->x = *c++ + neg; w->y = size + *c++; w->z = 0; w->r = 0x7F; w->g = 0; w->b = 0; w++; vertBufUsed++;
+    lookAtHilite(&D_80093B00[puffMtxSlot], &D_80093B80[puffMtxSlot], &D_80093BC0[puffMtxSlot], 0, 0, 1.0f, 0, 0, 0, 0, 1.0f, 0, 0, 0, 1.0f, 0, 0, 1.0f, 0x20, 0x20);
+    { Cmd *p = dl++; p->w0 = 0xBC003806; p->w1 = (u32) &D_80093B80[puffMtxSlot]; }
+    { Cmd *p = dl++; p->w0 = 0x03840010; p->w1 = (u32) &D_80093B80[puffMtxSlot]; }
+    { Cmd *p = dl++; p->w0 = 0x03820010; p->w1 = (u32) ((u8 *) &D_80093B80[puffMtxSlot] + 0x10); }
+    { Cmd *p = dl++; p->w0 = 0xF2000000 | ((D_80093BC0 + puffMtxSlot)->x1 & 0xFFF) << 12 | ((D_80093BC0 + puffMtxSlot)->y1 & 0xFFF); p->w1 = (((D_80093BC0 + puffMtxSlot)->x1 + 0x7C) & 0xFFF) << 12 | (((D_80093BC0 + puffMtxSlot)->y1 + 0x7C) & 0xFFF); }
+    puffDlState = 1;
+    { Cmd *p = dl++; p->w0 = 0x06000000; p->w1 = (u32) D_80087CE8; }
+    { Cmd *p = dl++; p->w0 = 0x06000000; p->w1 = (u32) D_80087CC8; }
+    tick = part->tick;
+    part->tick += part->step;
+    offX = part->vx * tick;
+    offY = part->vz * tick * (part->vy - tick * 0.5);
+    src = (u16 *) &part->x0;
+    firstVert = vertStart;
+    size = part->size;
+    negSize = -size;
+    { Vert *w = vertStart;
+    w->x = *src++ + negSize; w->y = *src++ + negSize; w->z = 0; w->r = 0x7F; w->g = 0; w->b = 0; w++; vertBufUsed++;
+    w->x = size + *src++; w->y = *src++ + negSize; w->z = 0; w->r = 0x7F; w->g = 0; w->b = 0; w++; vertBufUsed++;
+    w->x = *src++ + negSize; w->y = size + *src++; w->z = 0; w->r = 0x7F; w->g = 0; w->b = 0; w++; vertBufUsed++;
     }
-    a = arg1->rx * 3.14159265358979323846 / 180.0;
-    b = arg1->ry * 3.14159265358979323846 / 180.0;
-    rotate(rot, a, b);
-    arg1->rx = wrapAngleDeg(arg1->rx + arg1->dx);
-    arg1->ry = wrapAngleDeg(arg1->ry + arg1->dy);
-    guTranslateF(m, dx, dy, 0.0f);
-    guTranslateF(pos, arg1->x, arg1->y, arg1->z);
-    makeRotYMtxF(yaw, arg1->yaw);
+    rxRad = part->rx * 3.14159265358979323846 / 180.0;
+    ryRad = part->ry * 3.14159265358979323846 / 180.0;
+    rotate(rot, rxRad, ryRad);
+    part->rx = wrapAngleDeg(part->rx + part->dx);
+    part->ry = wrapAngleDeg(part->ry + part->dy);
+    guTranslateF(m, offX, offY, 0.0f);
+    guTranslateF(pos, part->x, part->y, part->z);
+    makeRotYMtxF(yaw, part->yaw);
     guMtxCatF(m, yaw, tmp);
     guMtxCatF(rot, tmp, m);
     guMtxCatF(m, pos, tmp);
-    guMtxF2L(tmp, &arg1->mtx[partMtxSlot]);
-    osWritebackDCache(&arg1->mtx[partMtxSlot], 0x40);
-    { Cmd *p = g++; p->w0 = 0x01040040; p->w1 = (u32) &arg1->mtx[partMtxSlot] - 0x80000000; }
-    { Cmd *p = g++; p->w0 = 0x0400103F; p->w1 = (u32) v; }
-    { Cmd *p = g++; p->w0 = 0xBF000000; p->w1 = 0x204; }
-    { Cmd *p = g++; p->w0 = 0xBD000000; p->w1 = 0; }
-    if (arg1->life > 0) {
-        arg1->life -= getFrameCount() - arg1->time;
+    guMtxF2L(tmp, &part->mtx[puffMtxSlot]);
+    osWritebackDCache(&part->mtx[puffMtxSlot], 0x40);
+    { Cmd *p = dl++; p->w0 = 0x01040040; p->w1 = (u32) &part->mtx[puffMtxSlot] - 0x80000000; }
+    { Cmd *p = dl++; p->w0 = 0x0400103F; p->w1 = (u32) firstVert; }
+    { Cmd *p = dl++; p->w0 = 0xBF000000; p->w1 = 0x204; }
+    { Cmd *p = dl++; p->w0 = 0xBD000000; p->w1 = 0; }
+    if (part->life > 0) {
+        part->life -= getFrameCount() - part->time;
     }
-    if (dy < 0) {
-        arg1->step++;
+    if (offY < 0) {
+        part->step++;
     }
-    if (areaHeightAt(arg1->x, arg1->z) > dy + arg1->y || arg1->life == 0) {
-        arg1->alive = 0;
+    if (areaHeightAt(part->x, part->z) > offY + part->y || part->life == 0) {
+        part->alive = 0;
     }
-    osWritebackDCache(v, 0x30);
-    { Cmd *p = g++; p->w0 = 0xB6000000; p->w1 = 0x60000; }
-    *arg0 = g;
+    osWritebackDCache(firstVert, 0x30);
+    { Cmd *p = dl++; p->w0 = 0xB6000000; p->w1 = 0x60000; }
+    *dlPtr = dl;
 }

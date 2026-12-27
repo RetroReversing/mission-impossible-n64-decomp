@@ -8,7 +8,7 @@ extern s8 D_800BA8FA;
 extern s8 mainThreadStack;
 extern s32 D_800A9844;
 extern s32 D_800A9200;
-extern f32 D_800BA978;
+extern f32 aimRange;
 
 /* Loads collision bank 9 for the current area and rebases its internal offsets: the area box list pointers and the
  * box table pointer are turned into real addresses. Also resets the collision state and the timing constants. */
@@ -39,5 +39,5 @@ void loadCollisionArea(s32 arg0) {
     mainThreadStack = 0;
     D_800A9844 = 0xF4240;
     D_800A9200 = 0x3D090;
-    D_800BA978 = 3000.0f;
+    aimRange = 3000.0f;
 }

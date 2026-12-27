@@ -15,7 +15,7 @@ void setAspectRatio(u8);
 u8 getAspectRatioIdx(void);
 void func_8000E304(u8);
 s8 getSoundSetting(void);
-void toggleMirrorFlag(s32);
+void toggleSoundSetting(s32);
 
 typedef struct B4 { u16 a; u16 b; } B4;
 extern B4 D_80092124;
@@ -50,7 +50,7 @@ extern B4 D_80092124;
     }
     menuState[0x11] = 0;
     if (getSoundSetting() != 1) {
-        toggleMirrorFlag(0);
+        toggleSoundSetting(0);
     }
     menuState[0x10] = getSoundSetting();
     *(B4 *)(menuState + 0x12) = D_80092124;

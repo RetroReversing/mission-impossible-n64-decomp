@@ -19,7 +19,7 @@ void setMessageExpireFrame(void);
 void setMenuPendingFlag4(s32);
 s32 playSoundAt(s32, s32, s32);
 s32 strlen(s8 *);
-extern s16 D_800862E0;
+extern s16 messageTimer;
 extern s16 D_800A9648;
 extern s8 *messageSrc;
 
@@ -55,5 +55,5 @@ void setMessage(s8 *text, s16 duration) {
         D_800A9648 = duration;
         playSoundAt(5, 0, 2);
     }
-    D_800862E0 = -1;
+    messageTimer = -1;
 }

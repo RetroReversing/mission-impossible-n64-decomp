@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 u16 findAreaHeight(s32, s32, s32, s32);          /* extern */
 u16 floorHeightAt(s32, s32, s32);                   /* extern */
 extern void *shooterObj;
-extern void *D_80093D5C;
+extern void *shooterModel;
 extern u16 equippedWeaponId;
 extern s32 playerFlags;
 extern u16 savedShooterY;
 
-/* While the shooter is active, updates savedShooterY from its linked object, the floor, or the area height, and stores the height change in the state at D_80093D5C + 0x82. */ void updateShooterHeight(void) {
+/* While the shooter is active, updates savedShooterY from its linked object, the floor, or the area height, and stores the height change in the state at shooterModel + 0x82. */ void updateShooterHeight(void) {
     u16 prevHeight;
     u16 newHeight;
     void *linkedObj;
 
-    if (((*(u16 *)((s8 *)D_80093D5C + 0x6C)) == equippedWeaponId) && ((*(u8 *)((s8 *)D_80093D5C + 0x6E)) != 0)) {
+    if (((*(u16 *)((s8 *)shooterModel + 0x6C)) == equippedWeaponId) && ((*(u8 *)((s8 *)shooterModel + 0x6E)) != 0)) {
         linkedObj = (*(s32 **)((s8 *)shooterObj + 0x60));
         playerFlags &= 0xFF7FFFFF;
         prevHeight = savedShooterY;
@@ -43,6 +43,6 @@ extern u16 savedShooterY;
             savedShooterY = newHeight;
         } } while (0);
         prevHeight -= savedShooterY;
-        (*(s16 *)((s8 *)D_80093D5C + 0x82)) = prevHeight;
+        (*(s16 *)((s8 *)shooterModel + 0x82)) = prevHeight;
     }
 }

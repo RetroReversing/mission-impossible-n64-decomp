@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80004080(void *, s32); /* matched callee */
+void setObjAnimField1E(void *, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
 void *findInteractor(s32, s16);                      /* extern */
@@ -30,6 +30,6 @@ s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
     actor = getActor(findInteractor(interactorList, scriptStackTop(scriptStack, 2)));
     if (M2C_FIELD(actor, u8 *, 0x12) == 1) {
         M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 4), s32 *, 0x20) = 0;
-        func_80004080(actor, scriptStackTop(scriptStack, 3) & 0xFFFF);
+        setObjAnimField1E(actor, scriptStackTop(scriptStack, 3) & 0xFFFF);
     }
 }

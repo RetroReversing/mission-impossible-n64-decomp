@@ -26,12 +26,12 @@ void pollPadButtons(void);
 void pollMenuButtons(void);
 u16 getButtonsPressed(void);
 void setScriptValue(s16);
-u16 func_8000EB20(void);
+u16 getCamMode(void);
 void freeCamData(void);
 void cameraReset(void);
 void cameraSetTarget(Obj *, f32, f32, f32);
 void loadCamPathBank(s32);
-void func_80014080(void);
+void updateCameraLookInput(void);
 void updateCameraMatrices(Cmd **);
 void loadCollisionArea(s32);
 void freeCollisionBank(void);
@@ -44,7 +44,7 @@ void drawHud(Cmd **);
 void clearMessageState(void);
 void setDebugFontWhite(void);
 void func_80027EE8(void);
-u8 func_80027EFC(void);
+u8 getSubtitleShown(void);
 void drawTimedHudMessages(Cmd **);
 void flushBankCache(void);
 void initItemBounds(void);
@@ -71,13 +71,13 @@ void showImageScreen(s16, s16, u8, s16, s32);
 void disableStageTimer(void);
 u8 testPlayerFlag(s32);
 void setSelectedSlot(s16);
-u8 func_8003D0F4(void);
+u8 getGameLockFlag(void);
 Obj *getPlayer(void);
 void func_8003EC10(s16);
 void setStageByte(s8);
 void menuResetSlots(s32);
 void updateRadarSlots(void);
-void func_800438F0(void);
+void resetBoxEntries(void);
 void sceneRelocateSplitTree(void);
 void drawWorldScene(Cmd **);
 void setMenuButtonLatch(s8);
@@ -86,7 +86,7 @@ u8 runEntryMenu(void);
 void clearBankSlotTableCache(void);
 void clearAnimCache(void);
 void clearBankSlotsCache(void);
-void func_800551E0(s32);
+void loadMenuEntries(s32);
 void freeMenuEntries(void);
 s8 checkMenuEntries(void);
 void radarSetCenterBody(Obj *);
@@ -109,7 +109,7 @@ void setGfxClearColor(s32);
 Cmd *beginFrameDl(void);
 void submitGfxTask(Cmd *);
 void waitGfxTaskAcks(void);
-void func_8006C31C(void);
+void waitForNextFrame(void);
 s32 getFrameCount(void);
 void func_8006C370(void);
 void func_8006C384(void);
@@ -192,11 +192,12 @@ static inline void drawFps(Cmd **gfx, s32 frames) {
     drawText(gfx, 0x20, 0x10, buf, 0);
 }
 
-s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
-    s32 last;
+/* Runs one stage from load to exit: sets up its banks, scene, fog and radar, then loops drawing frames until the player leaves or the menu takes over. */
+s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
+    s32 lastFrame;
     s32 frame;
-    s16 ret;
-    Cmd *gfx;
+    s16 exitCode;
+    Cmd *dl;
 
     D_800BAF80 = 1;
     D_8009600C = 10;
@@ -209,13 +210,13 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     flushBankCache();
     clearBankSlotTableCache();
     setDrawDistSq(3000);
-    func_800438F0();
+    resetBoxEntries();
     menuResetSlots(D_80089929);
     setSceneByte(1);
     setTextColor(0xFF, 0xFF, 0xFF);
-    loadedArchive = loadArchive(arg0->rom, arg0->size);
-    func_800551E0(loadedArchive);
-    if (arg2 & 2) {
+    loadedArchive = loadArchive(stageRef->rom, stageRef->size);
+    loadMenuEntries(loadedArchive);
+    if (stageFlags & 2) {
         runOptionMenu(20);
     } else {
         freeMenuDataBlock();
@@ -246,30 +247,30 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
         bankParamA = 996;
         bankParamB = 1000;
     } else {
-        FogInfo *info;
+        FogInfo *fogInfo;
 
         D_80096008 = 1;
-        info = loadBank(loadedArchive, 10);
-        if (info->near != 0) {
-            bankParamA = info->near;
+        fogInfo = loadBank(loadedArchive, 10);
+        if (fogInfo->near != 0) {
+            bankParamA = fogInfo->near;
         } else {
             bankParamA = 996;
         }
-        if (info->far != 0) {
-            bankParamB = info->far;
+        if (fogInfo->far != 0) {
+            bankParamB = fogInfo->far;
         } else {
             bankParamB = 1000;
         }
-        taskPoolFree(info);
+        taskPoolFree(fogInfo);
     }
     {
-        u8 r = sceneBase->fog.c.r;
-        u8 g = sceneBase->fog.c.g;
-        u8 b = sceneBase->fog.c.b;
+        u8 fogR = sceneBase->fog.c.r;
+        u8 fogG = sceneBase->fog.c.g;
+        u8 fogB = sceneBase->fog.c.b;
 
-        entryInitial0 = r;
-        entryInitial1 = g;
-        entryInitial2 = b;
+        entryInitial0 = fogR;
+        entryInitial1 = fogG;
+        entryInitial2 = fogB;
     }
     pollMenuButtons();
     menuResetFadeWithFlags(0);
@@ -282,14 +283,14 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     runStageTaskSlot();
     updateRoomVisibility((s32) getPlayer()->x, (s32) getPlayer()->z);
     setScriptValue(5);
-    if (func_8000EB20() == 0) {
+    if (getCamMode() == 0) {
         cameraSetTarget(getPlayer(), 0.0f, 180.0f, 200.0f);
     }
     drawBlank();
     runStageTaskSlot();
     drawBlank();
     D_80089928 = 0;
-    last = getFrameCount() - 1;
+    lastFrame = getFrameCount() - 1;
     radarSetCenterBody(getPlayer());
     while (1) {
         pollMenuButtons();
@@ -297,64 +298,64 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
         updateSoundVolumeAndPan();
         expireRadarBlips();
         setGfxClearColor(((entryInitial0 << 8) & 0xF800) | ((entryInitial1 << 3) & 0x7C0) | ((entryInitial2 >> 2) & 0x3E) | 1);
-        gfx = beginFrameDl();
+        dl = beginFrameDl();
         frame = getFrameCount();
-        while (last + 1 >= frame) {
-            func_8006C31C();
+        while (lastFrame + 1 >= frame) {
+            waitForNextFrame();
             frame++;
         }
-        gfxClearZBuffer(&gfx);
-        gfxClearColorBuffer(&gfx);
-        CMD(gfx, 0xB7000000, 0x20000);
+        gfxClearZBuffer(&dl);
+        gfxClearColorBuffer(&dl);
+        CMD(dl, 0xB7000000, 0x20000);
         switch (func_8003A60C()) {
         case 0:
-            CMD(gfx, 0xBC000002, 0x80000040);
-            CMD(gfx, 0x03860010, &ambientLight.l[0]);
-            CMD(gfx, 0x03880010, &ambientLight.a);
+            CMD(dl, 0xBC000002, 0x80000040);
+            CMD(dl, 0x03860010, &ambientLight.l[0]);
+            CMD(dl, 0x03880010, &ambientLight.a);
             break;
         case 1:
-            CMD(gfx, 0xBC000002, 0x80000040);
-            CMD(gfx, 0x03860010, &D_80089910.l[0]);
-            CMD(gfx, 0x03880010, &D_80089910.a);
+            CMD(dl, 0xBC000002, 0x80000040);
+            CMD(dl, 0x03860010, &D_80089910.l[0]);
+            CMD(dl, 0x03880010, &D_80089910.a);
             break;
         }
-        CMD(gfx, 0xB6000000, 0x20000);
-        CMD(gfx, 0xBC001006, (u32) sceneBase - 0x80000000);
+        CMD(dl, 0xB6000000, 0x20000);
+        CMD(dl, 0xBC001006, (u32) sceneBase - 0x80000000);
         if (D_80096008 != 0) {
-            CMD(gfx, 0xF8000000, (entryInitial0 << 24) | (entryInitial1 << 16) | (entryInitial2 << 8) | 0xFF);
-            CMD(gfx, 0xBC000008, ((128000 / (bankParamB - bankParamA)) << 16) | (((500 - bankParamA) * 256 / (bankParamB - bankParamA)) & 0xFFFF));
+            CMD(dl, 0xF8000000, (entryInitial0 << 24) | (entryInitial1 << 16) | (entryInitial2 << 8) | 0xFF);
+            CMD(dl, 0xBC000008, ((128000 / (bankParamB - bankParamA)) << 16) | (((500 - bankParamA) * 256 / (bankParamB - bankParamA)) & 0xFFFF));
         }
         queueRumble(0);
         if (D_8009C464 != 0) {
             startRumble(0);
         }
         D_8009C464 = 0;
-        if (!func_8003D0F4() && getMenuCursor()) {
-            func_8003EC10(func_8000EB20());
+        if (!getGameLockFlag() && getMenuCursor()) {
+            func_8003EC10(getCamMode());
         }
-        if (func_80027EFC() && (getButtonsPressed() & 0x8000)) {
+        if (getSubtitleShown() && (getButtonsPressed() & 0x8000)) {
             func_80027EE8();
         }
-        drawWorldScene(&gfx);
+        drawWorldScene(&dl);
         runStageTaskSlot();
         if (!(func_8003A6DC() & 1)) {
-            if ((((testPlayerFlag(4) && testPlayerFlag(2)) || testPlayerFlag(0x80000)) && !func_8003D0F4())
-                || ((func_8000EB20() & 0x40) && func_8000EB20() < 0x80)) {
-                drawCurrentAreaBlip(&gfx);
+            if ((((testPlayerFlag(4) && testPlayerFlag(2)) || testPlayerFlag(0x80000)) && !getGameLockFlag())
+                || ((getCamMode() & 0x40) && getCamMode() < 0x80)) {
+                drawCurrentAreaBlip(&dl);
             }
         }
-        updateMenuScreen(&gfx);
-        if (arg2 & 1) {
-            drawHud(&gfx);
+        updateMenuScreen(&dl);
+        if (stageFlags & 1) {
+            drawHud(&dl);
         }
-        drawTimedHudMessages(&gfx);
-        updateFade(&gfx);
+        drawTimedHudMessages(&dl);
+        updateFade(&dl);
         if (sfxToggleFlag != 0) {
-            drawFps(&gfx, frame - last);
+            drawFps(&dl, frame - lastFrame);
         }
-        last = frame;
-        submitGfxTask(gfx);
-        func_80014080();
+        lastFrame = frame;
+        submitGfxTask(dl);
+        updateCameraLookInput();
         if (D_800A98C8 != 0) {
             waitGfxTaskAcks();
             func_8006C370();
@@ -367,8 +368,8 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
         if (!menuInputReady()) {
             continue;
         }
-        if ((menuActiveFlag != 0 ? arg2 == 0 : 1) && (getButtonsPressed() & 0x1000)
-            && ((func_8000EB20() & 0x4000) == 0 | arg2 == 0)) {
+        if ((menuActiveFlag != 0 ? stageFlags == 0 : 1) && (getButtonsPressed() & 0x1000)
+            && ((getCamMode() & 0x4000) == 0 | stageFlags == 0)) {
             initRumblePak(0);
             waitGfxTaskAcks();
             releaseRadarBlips();
@@ -385,7 +386,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
                 }
             }
             setGfxClearColor(1);
-            if (arg2 == 0) {
+            if (stageFlags == 0) {
                 break;
             }
             func_8006C370();
@@ -429,16 +430,16 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     freeCollisionBank();
     freeObjBuffers(loadedArchive);
     setGfxClearColor(1);
-    if (arg2 == 0) {
-        ret = 2;
+    if (stageFlags == 0) {
+        exitCode = 2;
     } else if (D_80089928 == 0) {
-        ret = 0;
+        exitCode = 0;
     } else if (getMenuCursor() == 0) {
-        ret = 1;
+        exitCode = 1;
     } else if (checkMenuEntries() == 1) {
-        ret = 2;
+        exitCode = 2;
     } else {
-        ret = 1;
+        exitCode = 1;
     }
     releaseRadarAndParticles();
     freeMenuEntries();
@@ -446,5 +447,5 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     freeSlotPools();
     freeParticleBuffers();
     setMenuButtonLatch(1);
-    return ret;
+    return exitCode;
 }
