@@ -20,7 +20,7 @@
 /* identical to func_8006A400 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80007550 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alSynSetVol in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-void *__allocParam();
+void *allocSynParam();
 s32 timeUsToSamples(void *, s32, s32);
 
 /* Queues a set-volume parameter (type 0xB) on the voice's unit, timed from
@@ -37,7 +37,7 @@ s32 timeUsToSamples(void *, s32, s32);
     void (*handler)(void *, s32, void *);
 
     if (*(char **)((char *)voice + 8) != NULL) {
-        param = __allocParam();
+        param = allocSynParam();
         if (param != NULL) {
             unit = *(char **)((char *)voice + 8);
             synthTime = *(s32 *)((char *)synth + 0x1C);

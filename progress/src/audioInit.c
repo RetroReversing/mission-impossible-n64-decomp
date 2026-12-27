@@ -12,10 +12,10 @@ typedef struct { u8 p0[0xC1]; u8 fC1; u8 pC2[0x130 - 0xC2]; } Chan;
 void alHeapInit(void *, void *, s32);
 void alSynAddPlayer(void *, void *);
 s32 alSynAllocVoice(void *, void *, void *);
-void setPairChannels(s32, s16);
+void setPairChannelMasks(s32, s16);
 void relocateSoundBank(void *, void *);
 void resetVoice(Chan *);
-void func_8007160C(void *, s32, s32);
+void memsetBytes(void *, s32, s32);
 void *alHeapDBAlloc(u8 *, s32, Heap *, s32, s32);
 s32 amInit(void *, SynConfig *, s32, AmConfig *, s32, s32, s32);
 extern s32 osTvType;
@@ -53,12 +53,12 @@ s32 audioInit(Config *config) {
         audioFrameRate = 60;
     }
     audioFrameUsec = 1000000 / audioFrameRate;
-    func_8007160C(config->heap, 0, config->heapLength);
+    memsetBytes(config->heap, 0, config->heapLength);
     alHeapInit(&audioHeap, config->heap, config->heapLength);
     audioVoices = alHeapDBAlloc(0, 0, &audioHeap, 1, audioVoiceCount * sizeof(Voice));
     audioChans = alHeapDBAlloc(0, 0, &audioHeap, 1, audioVoiceCount * sizeof(Chan));
-    func_8007160C(audioVoices, 0, audioVoiceCount * sizeof(Voice));
-    func_8007160C(audioChans, 0, audioVoiceCount * sizeof(Chan));
+    memsetBytes(audioVoices, 0, audioVoiceCount * sizeof(Voice));
+    memsetBytes(audioChans, 0, audioVoiceCount * sizeof(Chan));
     if (config->ptr != 0) {
         relocateSoundBank(config->ptr, config->wbk);
         D_800A3184 = voiceDefaultParam = config->ptr;
@@ -76,7 +76,7 @@ s32 audioInit(Config *config) {
     amc.framesPerField = config->frames;
     amc.maxACMDSize = config->acmd;
     amInit(config->sched, &c, config->priority, &amc, config->f38, config->f3C, audioFrameRate);
-    setPairChannels(3, 0x7FFF);
+    setPairChannelMasks(3, 0x7FFF);
     nextVoiceId = 1;
     randSeed = 0x12345678;
     audioPlayer.next = 0;

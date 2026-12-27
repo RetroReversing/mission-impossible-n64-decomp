@@ -8120,7 +8120,7 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocSynParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
@@ -8167,14 +8167,14 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
             pvoice->offset = 512;
             pvoice->vvoice->pvoice = 0;
 
-            param = __allocParam();
+            param = allocSynParam();
             param->delta = synth->paramSamples;
             param->type = AL_FILTER_SET_VOLUME;
             param->data.i = 0;
             param->moredata.i = pvoice->offset - 64;
             (*filter->setParam)(filter, AL_FILTER_ADD_UPDATE, param);
 
-            param = __allocParam();
+            param = allocSynParam();
             if (param) {
                 param->delta = synth->paramSamples + pvoice->offset;
                 param->type = AL_FILTER_STOP_VOICE;

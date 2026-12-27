@@ -1,6 +1,6 @@
 s32 osVirtualToPhysical();
 s32 debugAssertFail();
-s32 func_80081740();
+s32 spIsBusy();
 extern char D_800936B0[];
 extern char D_800936B4[];
 
@@ -17,7 +17,7 @@ s32 __osSpRawStartDma(s32 direction, s32 spMemAddr, s32 dramAddr, s32 length) {
     if (length & 7) {
         debugAssertFail(D_800936B0, D_800936B4, 0x3C);
     }
-    if (func_80081740() != 0) {
+    if (spIsBusy() != 0) {
         return -1;
     }
     *(vs32 *)0xA4040000 = spMemAddr;

@@ -25,7 +25,7 @@ typedef struct PosStreamObj {
     s16 dirty_y;
     s16 dirty_z;
 } PosStreamObj;
-void *__allocParam();
+void *allocSynParam();
 
 /* Queues a pitch change on a voice's effect: a VRALParam of type 7 carrying the float pitch, timed at the
  * synth clock (+0x1C) plus the effect's time offset (+0xD8), and sent to the effect's handler as type 3. */
@@ -36,7 +36,7 @@ void alSynSetPitch(void *synth, void *voice, f32 pitch) {
     s32 time;
 
     if (*(void **)((u8 *)voice + 8) != NULL) {
-        evt = __allocParam(synth, voice);
+        evt = allocSynParam(synth, voice);
         if (evt != NULL) {
             time = *(s32 *)((u8 *)synth + 0x1C) + *(s32 *)((u8 *)*(void **)((u8 *)voice + 8) + 0xD8);
             evt->type = 7;

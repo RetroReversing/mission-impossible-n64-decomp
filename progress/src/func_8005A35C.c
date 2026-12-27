@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80006F98(s32); /* matched callee */
-M2C_UNK func_8005B78C(s32);                         /* extern */
+M2C_UNK runTaskSlot(s32);                         /* extern */
 extern s32 stageSlotTable;
 
 void func_8005A35C(void) {
     func_80006F98(0);
-    func_8005B78C(stageSlotTable);
+    runTaskSlot(stageSlotTable);
 }

@@ -1,5 +1,5 @@
 /* identical to func_80057074 in Milos_Astro_Lanes (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007160C in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
+/* identical to memsetBytes in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007C8A4 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091144 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008A7A4 in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -20,14 +20,14 @@
 /* identical to func_8008C648 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019B604 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s16 D_800A3174;
-extern s16 D_800A3176;
+extern s16 pairMaskFirst;
+extern s16 pairMaskSecond;
 
-void setPairChannels(s32 arg0, s16 arg1) {
-    if (arg0 & 1) {
-        D_800A3174 = arg1;
+/* Stores a channel mask for pair channel 1 (bit 0 of channels) and/or pair channel 2 (bit 1). */ void setPairChannelMasks(s32 channels, s16 mask) {
+    if (channels & 1) {
+        pairMaskFirst = mask;
     }
-    if (arg0 & 2) {
-        D_800A3176 = arg1;
+    if (channels & 2) {
+        pairMaskSecond = mask;
     }
 }

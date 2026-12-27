@@ -1,4 +1,4 @@
-void *__allocParam();
+void *allocSynParam();
 /* Queues a pan change for a voice. If the voice has a handler and a parameter block can be
  * allocated, the block gets type 0xC, the pan value (low byte), a time of the synth's time
  * (+0x1C) plus the voice object's +0xD8 field, and no next link. The voice's object at +0xC
@@ -19,7 +19,7 @@ void alSynSetPan(void *synth, void *voice, s32 pan)
   panValue = pan;
   if (handler != NULL)
   {
-    msg = __allocParam();
+    msg = allocSynParam();
     if (msg != NULL)
     {
       handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));

@@ -25,7 +25,7 @@ void stopSoundSlots(void);
 void pollPadButtons(void);
 void pollMenuButtons(void);
 u16 getButtonsPressed(void);
-void func_8000EAF0(s16);
+void setScriptValue(s16);
 u16 func_8000EB20(void);
 void freeCamData(void);
 void cameraReset(void);
@@ -281,7 +281,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     cameraReset();
     func_8005A35C();
     updateRoomVisibility((s32) getPlayer()->x, (s32) getPlayer()->z);
-    func_8000EAF0(5);
+    setScriptValue(5);
     if (func_8000EB20() == 0) {
         cameraSetTarget(getPlayer(), 0.0f, 180.0f, 200.0f);
     }

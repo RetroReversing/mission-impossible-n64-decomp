@@ -1,4 +1,4 @@
-void setPairChannels(s32, s16);
+void setPairChannelMasks(s32, s16);
 extern s8 pairFirstSetting;
 extern s8 pairSecondSetting;
 
@@ -12,7 +12,7 @@ extern s8 pairSecondSetting;
     if (channelBits != 0) {
         channelBits = ((channelBits & 7) << 0xC) | 0xFFF;
     }
-    setPairChannels(1, channelBits);
+    setPairChannelMasks(1, channelBits);
     secondByte = secondLevel;
     secondVal = secondByte & 0xFF;
     pairSecondSetting = secondVal;
@@ -20,5 +20,5 @@ extern s8 pairSecondSetting;
     if (channelBits != 0) {
         channelBits = ((channelBits & 7) << 0xB) | 0x7FF;
     }
-    setPairChannels(2, channelBits);
+    setPairChannelMasks(2, channelBits);
 }

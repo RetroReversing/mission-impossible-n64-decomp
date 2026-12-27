@@ -4,8 +4,8 @@ extern void alSynSetPan(void *, Voice *, u8);
 extern void alSynSetVol(void *, Voice *, s16, s32);
 extern Voice * audioVoices;
 extern s32 audioFrameUsec;
-extern u16 D_800A3174;
-extern u16 D_800A3176;
+extern u16 pairMaskFirst;
+extern u16 pairMaskSecond;
 extern u8 audioSynth[];
 
 /* Recomputes the output volume and pan of sequence channel p (voice index voiceIdx) from its volume, expression,
@@ -20,9 +20,9 @@ void seqUpdateVolPan(Chan *p, s32 voiceIdx) {
         vol = 0x7FFF;
     }
     if (p->m9E == 0) {
-        scale = D_800A3176;
+        scale = pairMaskSecond;
     } else {
-        scale = D_800A3174;
+        scale = pairMaskFirst;
     }
     vol = vol * scale;
     t = p->mC;

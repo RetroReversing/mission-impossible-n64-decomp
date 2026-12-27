@@ -1,4 +1,4 @@
-void *__allocParam();
+void *allocSynParam();
 /* Queues an FX mix change for a voice, the same way as alSynSetPan: if the voice has a handler
  * and a parameter block can be allocated, the block gets type 0x10, the mix value (low byte),
  * a time of the synth's time (+0x1C) plus the voice object's +0xD8 field, and no next link.
@@ -19,7 +19,7 @@ void alSynSetFXMix(void *synth, void *voice, s32 pan)
   panValue = pan;
   if (handler != NULL)
   {
-    msg = __allocParam();
+    msg = allocSynParam();
     if (msg != NULL)
     {
       handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));

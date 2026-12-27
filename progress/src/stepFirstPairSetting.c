@@ -1,9 +1,9 @@
-void setPairChannels(s32, u16);
+void setPairChannelMasks(s32, u16);
 extern u8 pairFirstSetting;
 extern u8 pairSecondSetting;
 
 /* Sets both pair settings. Non-zero values are mapped to channel masks before being
- * sent to setPairChannels (channel 1 takes the first value, channel 2 the second). */
+ * sent to setPairChannelMasks (channel 1 takes the first value, channel 2 the second). */
 static inline void setPairSettings(u8 first, u8 second) {
     u16 v;
     v = first;
@@ -11,13 +11,13 @@ static inline void setPairSettings(u8 first, u8 second) {
     if (v != 0) {
         v = ((v & 7) << 0xC) | 0xFFF;
     }
-    setPairChannels(1, v);
+    setPairChannelMasks(1, v);
     v = second;
     pairSecondSetting = v;
     if (v != 0) {
         v = ((v & 7) << 0xB) | 0x7FF;
     }
-    setPairChannels(2, v);
+    setPairChannelMasks(2, v);
 }
 
 /* Steps the first pair setting by delta (+1 or -1) within 0..7, then reapplies both settings. */

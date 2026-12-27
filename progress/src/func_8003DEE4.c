@@ -17,7 +17,7 @@ typedef struct { s16 x; s16 y; s16 z; } SVec;
 void setObjLinkedSlot(void *, s32);
 u16 getButtonsPressed(void);
 u16 func_8000E2EC(void);
-void func_80015814(s16);
+void storeScriptFloat(s16);
 void updateShooterAim(u8);
 void playAnim(Model *, s32, u8, u16);
 f32 sinRad(f32);
@@ -84,7 +84,7 @@ void func_8003DEE4(s8 arg0, s8 arg1, u32 arg2) {
                     aimAngle = 85.0f;
                 }
                 setObjLinkedSlot(shooterObj, 0x64);
-                func_80015814(0x32);
+                storeScriptFloat(0x32);
                 updateShooterAim(1);
             } else {
                 if (pad & 0x202) {
@@ -106,7 +106,7 @@ void func_8003DEE4(s8 arg0, s8 arg1, u32 arg2) {
                     }
                 }
                 setObjLinkedSlot(shooterObj, 0xFF);
-                func_80015814(0x50);
+                storeScriptFloat(0x50);
                 updateShooterAim(0);
             }
         }

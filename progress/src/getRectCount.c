@@ -16,6 +16,6 @@ typedef s32 M2C_UNK32;
 s16 rectListCount(s32);                             /* extern */
 extern s32 rectList;
 
-s16 getRectCount(void) {
+/* Returns the number of entries in the global rect list. */ s16 getRectCount(void) {
     return rectListCount(rectList);
 }

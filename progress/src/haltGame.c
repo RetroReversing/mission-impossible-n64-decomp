@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setPairChannels(s32, s16); /* matched callee */
+void setPairChannelMasks(s32, s16); /* matched callee */
 void osViBlack(s32); /* matched callee */
 M2C_UNK stopSoundSlots();                            /* extern */
 M2C_UNK silenceIdleVoices();                            /* extern */
@@ -24,7 +24,7 @@ M2C_UNK initRumblePak(M2C_UNK);                     /* extern */
 
 /* Final halt: blacks out video, silences sound and rumble, then spins forever. Installed as a callback by gameMain. */ void haltGame(void) {
     osViBlack(1);
-    setPairChannels(0, 3);
+    setPairChannelMasks(0, 3);
     silenceIdleVoices();
     stopSoundSlots();
     initRumblePak(0);

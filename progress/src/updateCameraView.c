@@ -20,7 +20,7 @@ extern s32 D_800BAB30;
 extern s32 D_800BAB34;
 extern s32 D_800BAB38;
 extern f32 camYaw;
-extern s16 D_800BAB58;
+extern s16 scriptValue;
 extern u16 camMode;
 extern u8 camMtxSide;
 extern u8 D_800BAB8B;
@@ -59,7 +59,7 @@ block_7:
         } else {
             if (camMode == 0) {
                 if (D_800BAB8B != 0) {
-                    updateObjCam(D_800BAB58, D_800BAB30, D_800BAB34, D_800BAB38);
+                    updateObjCam(scriptValue, D_800BAB30, D_800BAB34, D_800BAB38);
                     moved = 1;
                 }
             }

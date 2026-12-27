@@ -581,7 +581,7 @@
 <g><title>func_8000EAE4: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EAF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setScriptValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000EAFC: {&#x27;matched&#x27;: 1}</title>
@@ -788,7 +788,7 @@
 <g><title>func_80015048: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80015814: {&#x27;matched&#x27;: 1}</title>
+<g><title>storeScriptFloat: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>snapCameraToTarget: {&#x27;matched&#x27;: 1}</title>
@@ -2993,7 +2993,7 @@
 <g><title>runTaskSlotOp: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B78C: {&#x27;matched&#x27;: 1}</title>
+<g><title>runTaskSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005B7C0: {&#x27;matched&#x27;: 1}</title>
@@ -3122,13 +3122,13 @@
 <g><title>scriptSetCameraTargets: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E014: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetCamLimitRecs: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E0B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetFloatReg: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptCamTransition: {&#x27;matched&#x27;: 1}</title>
@@ -3137,7 +3137,7 @@
 <g><title>scriptSetViewOrigin: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E360: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetCamOverride: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptStartActorPairCam: {&#x27;matched&#x27;: 1}</title>
@@ -3185,7 +3185,7 @@
 <g><title>scriptSetObjMoveProgress: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005EEF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetCameraPathActive: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetInteractorTargetValue: {&#x27;matched&#x27;: 1}</title>
@@ -4010,7 +4010,7 @@
 <g><title>audioInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>setPairChannels: {&#x27;matched&#x27;: 1}</title>
+<g><title>setPairChannelMasks: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startSongVoices: {&#x27;matched&#x27;: 1}</title>
@@ -4118,7 +4118,7 @@
 <g><title>pickVoiceSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007160C: {&#x27;matched&#x27;: 1}</title>
+<g><title>memsetBytes: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>relocateOffsetTable: {&#x27;matched&#x27;: 1}</title>
@@ -4295,7 +4295,7 @@
 <g><title>alAudioFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>__allocParam: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocSynParam: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800731D8: {&#x27;matched&#x27;: 1}</title>
@@ -4979,13 +4979,13 @@
 <g><title>func_80081720: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80081740: {&#x27;matched&#x27;: 1}</title>
+<g><title>spIsBusy: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__osSpGetStatus: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80081770: {&#x27;matched&#x27;: 1}</title>
+<g><title>spWriteStatus: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__osSpSetPc: {&#x27;matched&#x27;: 1}</title>

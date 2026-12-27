@@ -30,7 +30,7 @@ extern f32 camPosY;
 extern f32 camPosZ;
 extern f32 camYaw;
 extern char viewFovDeg[];
-extern f32 D_800BAB6C;
+extern f32 scriptFloatReg;
 extern f32 D_800BAB70;
 extern f32 viewOrigin;
 extern f32 viewOriginY;
@@ -48,11 +48,11 @@ extern f32 camTargetHi;
     if (!(testPlayerFlag(0x100000) & 0xFF)) {
         setObjLinkedSlot(getPlayer(), 0xFF);
     }
-    M2C_FIELD(viewFovDeg, f32 *, 0) = (f32) D_800BAB6C;
+    M2C_FIELD(viewFovDeg, f32 *, 0) = (f32) scriptFloatReg;
     M2C_FIELD(viewFovDeg, f32 *, -0x54) = (f32) camTargetLo;
     camPosY = camTargetType;
     M2C_FIELD(viewFovDeg, f32 *, -0x4C) = (f32) camTargetHi;
-    D_800BAB70 = (D_800BAB6C + 7.0f) / 62.0f;
+    D_800BAB70 = (scriptFloatReg + 7.0f) / 62.0f;
     rotateVec2Deg(M2C_FIELD(camTargetObj, f32 *, 0x44), viewFovDeg - 0x54, viewFovDeg - 0x4C);
     M2C_FIELD(viewFovDeg, f32 *, -0x54) += M2C_FIELD(camTargetObj, f32 *, 0x18);
     camPosY += M2C_FIELD(camTargetObj, f32 *, 0x1C);

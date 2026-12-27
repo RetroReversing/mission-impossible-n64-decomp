@@ -20,6 +20,6 @@ s32 getTaskEntry(void *, s32); /* matched callee */
 M2C_UNK runTaskScheduler(s32);                         /* extern */
 extern M2C_UNK taskSlots;
 
-void func_8005B78C(s32 arg0) {
-    runTaskScheduler(getTaskEntry(&taskSlots, arg0 - 1));
+/* Runs one scheduler pass for the task in slot number slot (1-based) of taskSlots. */ void runTaskSlot(s32 slot) {
+    runTaskScheduler(getTaskEntry(&taskSlots, slot - 1));
 }

@@ -1,12 +1,12 @@
-/* identical to __allocParam in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSynParam in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C2CC in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80017DFC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSynParam in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008B7DC in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSynParam in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSynParam in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009514C in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSynParam in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A0F8C in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80146590 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800991CC in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -22,14 +22,14 @@
 /* identical to func_8007A1CC in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A1148 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80065ABC in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in Starshot (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSynParam in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800475BC in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in Supercross (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSynParam in Supercross (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSynParam in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EFB8 in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSynParam in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007675C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSynParam in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800242CC in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80069D0C in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802B3B28 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
@@ -53,16 +53,16 @@ typedef s32 M2C_UNK32;
 
 extern void *audioInitialized;
 
-M2C_UNK *__allocParam(void) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *var_v1;
+/* Pops the first parameter block off the free list at audioInitialized+0x2C and returns it, or NULL if the list is empty. */ M2C_UNK *allocSynParam(void) {
+    M2C_UNK *head;
+    M2C_UNK *param;
 
-    temp_v0 = M2C_FIELD(audioInitialized, M2C_UNK **, 0x2C);
-    var_v1 = NULL;
-    if (temp_v0 != NULL) {
-        var_v1 = temp_v0;
-        M2C_FIELD(audioInitialized, M2C_UNK **, 0x2C) = (M2C_UNK *) *var_v1;
-        *var_v1 = NULL;
+    head = M2C_FIELD(audioInitialized, M2C_UNK **, 0x2C);
+    param = NULL;
+    if (head != NULL) {
+        param = head;
+        M2C_FIELD(audioInitialized, M2C_UNK **, 0x2C) = (M2C_UNK *) *param;
+        *param = NULL;
     }
-    return var_v1;
+    return param;
 }

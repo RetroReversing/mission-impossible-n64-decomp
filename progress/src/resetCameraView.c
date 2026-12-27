@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x18]; s16 x; s16 pad1A; s16 z; u8 pad1E[0x2A]; f32 h; 
 extern f32 viewFovDeg, D_800BAB70;
 extern u16 camMode;
 extern u8 D_800BAB8A;
-extern s16 D_800BAB58;
+extern s16 scriptValue;
 extern f32 savedViewX, savedViewY, savedViewZ, D_800BAB30, D_800BAB34, D_800BAB38;
 extern f32 viewOrigin, viewOriginY, viewOriginZ, camSnapX, camRailParam, camSnapZ, D_800BABBC, D_800BABC0, D_800BABC4;
 extern Pos7C *camTarget;
@@ -20,7 +20,7 @@ void updateObjCam(s16, f32, f32, f32);
         } else {
             camEaseToTarget(0, D_800BAB80->x, camTarget->y + D_800BAB80->h + 70.0f, D_800BAB80->z);
         }
-        updateObjCam(D_800BAB58, D_800BAB30, D_800BAB34, D_800BAB38);
+        updateObjCam(scriptValue, D_800BAB30, D_800BAB34, D_800BAB38);
         viewOrigin = camSnapX = D_800BABBC;
         viewOriginY = camRailParam = D_800BABC0;
         viewOriginZ = camSnapZ = D_800BABC4;

@@ -56,9 +56,9 @@ M2C_UNK scriptStartCameraMove(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStorePoint(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStorePoint2(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetCameraTargets(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005E014(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetValue(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetCamLimitRecs(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005E0B8(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetFloatReg(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCamTransition(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetViewOrigin(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E360(s32, s32, M2C_UNK);           /* extern */
@@ -311,7 +311,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005EEF8(arg0, arg1, arg2);
         return;
     case 0x92:
-        func_8005E014(arg0, arg1, arg2);
+        scriptSetValue(arg0, arg1, arg2);
         return;
     case 0x93:
         scriptSetInteractorTargetValue(arg0, arg1, arg2);
@@ -515,7 +515,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptStartCameraPath(arg0, arg1, arg2);
         return;
     case 0xD5:
-        func_8005E0B8(arg0, arg1, arg2);
+        scriptSetFloatReg(arg0, arg1, arg2);
         return;
     case 0xD6:
         scriptApplyMenuFlags(arg0, arg1, arg2);
