@@ -70,7 +70,7 @@ static inline u8 load(PakTable *t, u32 i, s32 dst) {
     return 0;
 }
 
-/* Finds the pak entry with the given name and loads it into dst, returning 1 on success or 0 if it is missing or fails. */ s32 loadPakEntryByName(PakTable *pak, s32 arg1, s32 arg2) {
+/* Finds the pak entry with the given name and DMAs it to the destination address arg2, returning 1 on success or 0 if it is missing or fails. */ /* Finds the pak entry with the given name and loads it into dst, returning 1 on success or 0 if it is missing or fails. */ s32 loadPakEntryByName(PakTable *pak, s32 arg1, s32 arg2) {
     s32 idx = find(pak, arg1);
 
     if (idx != -1) {

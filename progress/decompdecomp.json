@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337972.457789,
- "revision": 2108,
+ "saved_at": 1798338045.809991,
+ "revision": 2112,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "356560:2147837136": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "drawMenuBox",
-   "vram": 2147837136
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "func_80000450": {
@@ -4288,10 +4274,10 @@
    "readable": false,
    "build": "src/main/func_80049074.c"
   },
-  "func_800490AC": {
+  "runItemMenu": {
    "vram": 2147782828,
    "matched_by": "manual-f81325a9520a48cf",
-   "readable": false
+   "readable": true
   },
   "runMenuLoop": {
    "vram": 2147783284,
@@ -8337,14 +8323,12 @@
   "amInit": {
    "vram": 2147950976,
    "matched_by": "manual-a11267a5507342b0",
-   "readable": true,
-   "build": "src/audio/amInit.c"
+   "readable": true
   },
   "__amMain": {
    "vram": 2147952036,
    "matched_by": "manual-63b055f33b5c4323",
-   "readable": false,
-   "build": "src/main/__amMain.c"
+   "readable": false
   },
   "func_800726E4": {
    "vram": 2147952356,
@@ -8358,23 +8342,20 @@
    "readable": false,
    "build": "src/main/handleAudioUnderrun.c"
   },
-  "func_800728E8": {
+  "amDmaGetPhysAddr": {
    "vram": 2147952872,
    "matched_by": "manual-a11267a5507342b0",
-   "readable": false,
-   "build": "src/main/func_800728E8.c"
+   "readable": true
   },
   "initAudioDriveAndGetLoader": {
    "vram": 2147953328,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/initAudioDriveAndGetLoader.c"
+   "readable": false
   },
   "__clearAudioDMA": {
    "vram": 2147953392,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__clearAudioDMA.c"
+   "readable": false
   },
   "alInit": {
    "vram": 2147953648,
@@ -8650,8 +8631,7 @@
   "osEPiRawStartDma": {
    "vram": 2147967232,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osEPiRawStartDma.c"
+   "readable": true
   },
   "__osDevMgrMain": {
    "vram": 2147967696,
@@ -13831,7 +13811,7 @@
    "status": "open"
   },
   {
-   "name": "func_800490AC",
+   "name": "runItemMenu",
    "vram": 2147782828,
    "size": 456,
    "status": "open"
@@ -18109,7 +18089,7 @@
    "status": "open"
   },
   {
-   "name": "func_800728E8",
+   "name": "amDmaGetPhysAddr",
    "vram": 2147952872,
    "size": 456,
    "status": "open"
@@ -20961,6 +20941,12 @@
    "kind": "func"
   },
   {
+   "name": "runItemMenu",
+   "address": 2147782828,
+   "size": 456,
+   "kind": "func"
+  },
+  {
    "name": "runMenuLoop",
    "address": 2147783284,
    "size": 1532,
@@ -21741,9 +21727,21 @@
    "kind": "func"
   },
   {
+   "name": "amBuildFrame",
+   "address": 2147952356,
+   "size": 452,
+   "kind": "func"
+  },
+  {
    "name": "handleAudioUnderrun",
    "address": 2147952808,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "amDmaGetPhysAddr",
+   "address": 2147952872,
+   "size": 456,
    "kind": "func"
   },
   {
@@ -23397,6 +23395,12 @@
    "kind": "data"
   },
   {
+   "name": "menuItemTable",
+   "address": 2148048992,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "menuOptions",
    "address": 2148048996,
    "size": 8,
@@ -23622,6 +23626,18 @@
    "name": "numControllers",
    "address": 2148067105,
    "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "amFrameCount",
+   "address": 2148067296,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "amDmaMesgIndex",
+   "address": 2148067300,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -24375,6 +24391,12 @@
    "kind": "bss"
   },
   {
+   "name": "amDmaMesgQueue",
+   "address": 2148159920,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
    "name": "amSched",
    "address": 2148159944,
    "size": 4,
@@ -24383,6 +24405,12 @@
   {
    "name": "amDmaBufs",
    "address": 2148159948,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "amDmaMesgs",
+   "address": 2148159952,
    "size": 4,
    "kind": "bss"
   },
@@ -24660,6 +24688,12 @@
    "name": "animBankArchive",
    "address": 2148247780,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "amDmaDisabled",
+   "address": 2148247788,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -25687,7 +25721,7 @@
   },
   {
    "address": 2148048036,
-   "type": "Tri[]",
+   "type": "s16[]",
    "source": "match"
   },
   {
@@ -25812,7 +25846,7 @@
   },
   {
    "address": 2148048992,
-   "type": "Item[]",
+   "type": "MenuItem[]",
    "source": "match"
   },
   {
@@ -25902,7 +25936,7 @@
   },
   {
    "address": 2148052010,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -28682,7 +28716,7 @@
   },
   {
    "address": 2148159920,
-   "type": "Queue_",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -29903,6 +29937,7 @@
   "alRaw16Pull": "audio",
   "alResamplePull": "audio",
   "alSynNew": "audio",
+  "amDmaGetPhysAddr": "audio",
   "amInit": "audio",
   "applyWeaponSettings": "collision",
   "atan2Rad": "ai",
@@ -29991,6 +30026,7 @@
   "nudgePathTarget": "ai",
   "nudgeRoutePoints": "ai",
   "objHitsArea": "collision",
+  "osEPiRawStartDma": "disk",
   "osSpTaskLoad": "gfx",
   "pathCellCost": "ai",
   "placeTwoShotCamera": "camera",
@@ -30006,6 +30042,7 @@
   "romDmaRead": "disk",
   "rotateVec2Deg": "camera",
   "runEntryMenu": "menu",
+  "runItemMenu": "menu",
   "runKeyPromptPage": "menu",
   "runMainMenu": "menu",
   "runMenuChoice": "menu",

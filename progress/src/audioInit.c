@@ -33,7 +33,7 @@ extern s32 D_800A317C;
 extern void *D_800A3180;
 extern void *D_800A3184;
 extern u8 audioSynth[];
-extern s32 D_800BA8EC;
+extern s32 amDmaDisabled;
 extern void updateAudioVoices();
 
 /* Sets up the audio system from a Config: picks the frame rate from the TV type, carves voice and channel tables out of the heap, starts the synth and allocates every voice. Returns the heap bytes used. */
@@ -43,7 +43,7 @@ s32 audioInit(Config *config) {
     SynConfig c;
     AmConfig amc;
 
-    D_800BA8EC = config->f0;
+    amDmaDisabled = config->f0;
     audioVoiceCount = config->channels;
     D_800A3164 = config->f20;
     D_800A3168 = config->f24;

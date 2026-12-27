@@ -1,5 +1,5 @@
-typedef struct { void (*fn)(void); u16 id; u16 pad; } Item;
-extern Item D_8008A060[];
+typedef struct { void (*fn)(void); u16 id; u16 pad; } MenuItem;
+extern MenuItem menuItemTable[];
 extern u8 menuButtonLatch;
 extern s16 menuBlips[];
 void func_80041740(void);
@@ -17,7 +17,7 @@ void playSoundAt(s32, s32, s32);
 void refreshMenuUnlocks(void);
 void drawTwoChoiceMenu(u16);
 
-static inline u8 released(void) {
+static inline u8 menuInputReleased(void) {
     if (menuButtonLatch) {
         if (func_8006E530() & 0xD000) {
             return 0;
@@ -27,41 +27,36 @@ static inline u8 released(void) {
     return 1;
 }
 
-static inline s16 wrap(s16 v, u16 n) {
-    if (v < 0) {
-        return n - 1;
-    }
-    return v < n ? v : 0;
-}
-
-void func_800490AC(void) {
-    u16 n;
-    s16 cur;
-    void (*fn)(void);
+/* Runs a menu of menuItemTable entries (ended by an id of 0). The stick moves the cursor, A or
+ * Start runs the selected item's handler, and B backs out. */
+void runItemMenu(void) {
+    u16 itemCount;
+    s16 cursor;
+    void (*itemFn)(void);
 
     func_80041740();
     setTextAlpha(0xFF);
     func_8006C9C8(0xA, 0xA, 0xA, 1);
     showMenuBlips(menuBlips);
-    n = 0;
-    while (D_8008A060[n].id) {
-        n++;
+    itemCount = 0;
+    while (menuItemTable[itemCount].id) {
+        itemCount++;
     }
-    cur = func_80055234();
+    cursor = func_80055234();
     for (;;) {
-        cur += func_800508B8(0);
-        if (cur < 0) { cur = n - 1; } else if (cur >= n) { cur = 0; }
-        if (released()) {
+        cursor += func_800508B8(0);
+        if (cursor < 0) { cursor = itemCount - 1; } else if (cursor >= itemCount) { cursor = 0; }
+        if (menuInputReleased()) {
             if (getButtonsPressed() & 0x9000) {
-                func_80055228(cur);
+                func_80055228(cursor);
                 playSoundAt(7, 0, 0);
                 func_8006C2F0();
-                fn = D_8008A060[cur].fn;
+                itemFn = menuItemTable[cursor].fn;
                 hideMenuBlips(menuBlips);
                 refreshMenuUnlocks();
                 menuButtonLatch = 1;
-                if (fn) {
-                    fn();
+                if (itemFn) {
+                    itemFn();
                 }
             } else if (getButtonsPressed() & 0x4000) {
                 func_8006C2F0();
@@ -70,6 +65,6 @@ void func_800490AC(void) {
                 return;
             }
         }
-        drawTwoChoiceMenu(cur);
+        drawTwoChoiceMenu(cursor);
     }
 }

@@ -3339,7 +3339,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce21601e21a6f150102ea376afbee7abb70a264198a07990472f8d762537481f"
  },
  {
-  "function": "func_800490AC",
+  "function": "runItemMenu",
   "text": "Clean rewrite of the m2c draft as a for(;;) loop with flag/fn locals, a do-while style table scan from s2=1 over D_8008A064 (stride 4 u16), func_8006C9BC(0xFF), s32 prototype for func_8000D014, and an early return on the 0x4000 path. Scores 6771, 6621 - both worse than the draft (5407).\nTarget frame is 0x28 saving s0-s3 and ra; each rewrite allocates s4 and puts ra at 0x24, so register pressure from the extra locals is the blocker, not the call logic. Why stopping here: the remaining differences need a structural restart from the draft, which is out of scope for this claim's budget.",
   "by": "claude-haiku-78",
   "created_at": 1797204036.4351108,
@@ -3373,6 +3373,15 @@
   "score_before": 10095,
   "score_after": 6965,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d9b3074425853134e12524988ecd85206e6836fd91525ddb9211429aecc263fa"
+ },
+ {
+  "function": "drawMenuBox",
+  "text": "Best revision 7f15a8fbe337371a9769 (score 1836, 113 vs 117 insns). Display-list writer: gDPSetCombine/gRawWords packets, gfx pointer loaded from *arg0, eight 8-byte words. Changing arg1/arg2 from s16 to s32 helped (2236 -> 1836). Remaining diff: target has sll/sra 16 pairs on the arg1/arg2 clamp terms (suggests the original applies (s16) casts there) and a different register allocation for the gfx cursor (target loads it into t0 and copies to v0/v1/t1/t3/...; ours keeps it in v1). Next step: write the clamp terms with explicit (s16) casts, e.g. ((s16)arg1 & ((s16)~(s16)arg1 >> 15)) style, and check the t0 cursor by declaring gfx after the first gRawWords.",
+  "by": "claude-haiku-79",
+  "created_at": 1797204505.979863,
+  "score_before": 2236,
+  "score_after": 1836,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:463c9c25e52accb67bd9a9d885acbcd00a3cbe96cb1fa87c1b3a4ea5ae7ba3dc"
  },
  {
   "function": "updateClipModes",
@@ -6771,6 +6780,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:73459fbf40f5c68d3082b678a0e8dc9a4d30182ec799f971e771005fb6f9449e"
  },
  {
+  "function": "drawMenuBox",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 15382 under its own settings (the saved C: 1836); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797703417.433265,
+  "score_before": 1836,
+  "score_after": 12700,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:463c9c25e52accb67bd9a9d885acbcd00a3cbe96cb1fa87c1b3a4ea5ae7ba3dc"
+ },
+ {
   "function": "snapCameraToTarget",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8205 under its own settings (the saved C: 450); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7418,23 +7436,5 @@
   "created_at": 1798337313.351552,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "drawMenuBox",
-  "text": "Best revision 7f15a8fbe337371a9769 (score 1836, 113 vs 117 insns). Display-list writer: gDPSetCombine/gRawWords packets, gfx pointer loaded from *arg0, eight 8-byte words. Changing arg1/arg2 from s16 to s32 helped (2236 -> 1836). Remaining diff: target has sll/sra 16 pairs on the arg1/arg2 clamp terms (suggests the original applies (s16) casts there) and a different register allocation for the gfx cursor (target loads it into t0 and copies to v0/v1/t1/t3/...; ours keeps it in v1). Next step: write the clamp terms with explicit (s16) casts, e.g. ((s16)arg1 & ((s16)~(s16)arg1 >> 15)) style, and check the t0 cursor by declaring gfx after the first gRawWords.",
-  "by": "claude-haiku-79",
-  "created_at": 1797204505.979863,
-  "score_before": 2236,
-  "score_after": 1836,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:463c9c25e52accb67bd9a9d885acbcd00a3cbe96cb1fa87c1b3a4ea5ae7ba3dc"
- },
- {
-  "function": "drawMenuBox",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 15382 under its own settings (the saved C: 1836); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797703417.433265,
-  "score_before": 1836,
-  "score_after": 12700,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:463c9c25e52accb67bd9a9d885acbcd00a3cbe96cb1fa87c1b3a4ea5ae7ba3dc"
  }
 ]
