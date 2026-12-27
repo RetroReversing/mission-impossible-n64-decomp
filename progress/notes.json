@@ -3384,7 +3384,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:463c9c25e52accb67bd9a9d885acbcd00a3cbe96cb1fa87c1b3a4ea5ae7ba3dc"
  },
  {
-  "function": "func_8004717C",
+  "function": "updateClipModes",
   "text": "Float range-test function: calls func_80067D04(f32) with cvt.s.d, then four tests of the form x = t + K; if (HI <= x) x -= HI; in = (x >= 0) && (x <= LIM), storing 0/1/2 bytes to D_80096015 / D_80096016. Best is the machine draft (saved best 780); my rewrite with && and ternary folding scored 6555 (control flow wrong: target uses bc1t/bc1tl chains with 'addiu v0,1' materialisation per compare, not short-circuit). Next step: keep the m2c draft's explicit if/else flags (var_v0 = 1; if (!(cond)) var_v0 = 0; then and) and only fix the constant register order (target loads D_80092070 into $f10 and reuses it; D_80092078 into $f2).",
   "by": "claude-haiku-79",
   "created_at": 1797204535.6833642,
@@ -3393,7 +3393,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3deeb9109f6ad6452ee2a2b6a1c9c21571fbb9813801d43806dab8c2e5853aa3"
  },
  {
-  "function": "func_8005E0E4",
+  "function": "scriptCamTransition",
   "text": "Best 3330 (71.7%) at revision 9897bb77599f34cc82ea: hand rewrite with s16 casts on the func_800629E0 results, var_s7 select, and unset_v0 passed to func_80062718 as in the m2c draft. Remaining diff: target keeps arg1 in $s6 from the delay slot of the first jal (move $s6,$a1 before the call), and gcc hoists the var_s7=-1 and the arg copies differently. try_local_repairs branch_orientation variant scored worse (3705). Not tried: a volatile-free split of the D_80000300 branch, or an explicit local copy of arg1 before the first call.\ns16 casts on helper results; branch_orientation repair on the D_80000300 test\nNo improvement; the orientation variant scored 3705 (worse).",
   "by": "claude-haiku-78",
   "created_at": 1797204556.317146,
@@ -3884,7 +3884,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:89079bd0a7b8c9f120d3e890f7b2729cdb237a0f9b7015558dfaf010e6b7734f"
  },
  {
-  "function": "func_8000FB64",
+  "function": "startCameraPathTo",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile, because the session is being closed. Its head is the same flag-guarded block_10 copy as func_8000FD40 and func_8000F7A0 (goto skip form works there, scores 1290 and 1980). The tail stores arg1..arg3 as float to D_800BACA8/AC/B0, sets D_800BAB5C |= 0x200, computes the scaled arg0 value, calls func_800672E0 and func_800671E0, and stores the results to D_800BACB4/B8/BC. Next step: start from the func_8000F7A0 goto structure and fix the tail call order.",
   "by": "claude-haiku-78",
   "created_at": 1797207658.450646,
@@ -3901,7 +3901,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:aba3da75427ef46a8c954b08f1b32b073c09eaa85a90d95b2b6941e5e3da6cf9"
  },
  {
-  "function": "func_80010710",
+  "function": "beginCameraTransition",
   "text": "Best so far 5870 (51%): pointer flag = &D_800BAC98 (forces s0), split path A/B on flag&4 with the common tail after. Remaining: target reloads D_800BAB5C (lui/lhu) for the 0x8/0x10 test instead of reusing the loaded value; the else block is placed far after path A's tail (bnez to 0xc4). Tried, not better: static helper for the tail (link error, unknown symbol), macro-inlined tail per branch (5870 again), volatile reads of D_800BAB5C (5915).\n(The best attempt is now C that does what the game does, score 5870: the lower-scoring C before it doesn't.)\nsplit branches with tail copies; volatile reads of D_800BAB5C in the 0x8/0x10 test\ntail copies 5870 unchanged; volatile 5915",
   "by": "claude-haiku-78",
   "created_at": 1797207783.8497338,
@@ -5904,7 +5904,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e60763c4c9e7cdd12a0ee532fe0e31b721574f45751f8fd6f9ea8f1578b0ab3a"
  },
  {
-  "function": "func_8000FB64",
+  "function": "startCameraPathTo",
   "text": "Best remains saved 2155 (81.8%). The flattened single-|| condition with inline block copy scored 2370 (worse). The target loads arg4 from the stack (lhu $a0,0x4A($sp)) before the flag tests, and reloads D_800BAB5C for the 0x8 / <0x10 / D_800BAD1A test. The candidate reloads D_800BAB5C into $t0 and uses a different register set. The saved-best goto form is still closest. Next step (untested): restore saved_best, declare the arg4 << 16 value before the first if so it is computed at entry, then check whether the second D_800BAB5C load stays separate.",
   "by": "claude-haiku-79",
   "created_at": 1797230340.34814,

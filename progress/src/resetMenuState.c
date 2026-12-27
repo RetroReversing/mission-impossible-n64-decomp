@@ -19,12 +19,12 @@ void func_8003C2F0(s32);
 
 typedef struct B4 { u16 a; u16 b; } B4;
 extern B4 D_80092124;
-void resetMenuState(void) {
-    u8 *p;
+/* Clears the flags on every menu item and sub-item, then resets the menu state block to its defaults. */ void resetMenuState(void) {
+    u8 *menuState;
     s16 i;
     s16 j;
 
-    p = func_8004634C();
+    menuState = func_8004634C();
     for (i = 0; menuItems[i].key != 0; i++) {
         menuItems[i].flags &= 0xF8;
         for (j = 0; menuItems[i].subs[j].key != 0; j++) {
@@ -33,25 +33,25 @@ void resetMenuState(void) {
     }
     func_8000D9E0(7, 7);
     func_8000DA50(0);
-    p[0xB] = func_8000DA5C();
-    p[0xD] = func_8000E000();
-    p[0xC] = func_8000E00C();
+    menuState[0xB] = func_8000DA5C();
+    menuState[0xD] = func_8000E000();
+    menuState[0xC] = func_8000E00C();
     func_80055228(1);
-    p[5] = 0;
-    p[8] = 0;
+    menuState[5] = 0;
+    menuState[8] = 0;
     func_80055228(0);
-    p[4] = 0;
-    p[7] = 0;
-    p[0xA] = func_80055234();
+    menuState[4] = 0;
+    menuState[7] = 0;
+    menuState[0xA] = func_80055234();
     func_8000EAB4(0);
-    p[0xE] = func_8000EAC0();
-    if (p[0x11]) {
+    menuState[0xE] = func_8000EAC0();
+    if (menuState[0x11]) {
         func_8000E304(0);
     }
-    p[0x11] = 0;
+    menuState[0x11] = 0;
     if (func_8003C2E4() != 1) {
         func_8003C2F0(0);
     }
-    p[0x10] = func_8003C2E4();
-    *(B4 *)(p + 0x12) = D_80092124;
+    menuState[0x10] = func_8003C2E4();
+    *(B4 *)(menuState + 0x12) = D_80092124;
 }

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337747.658839,
- "revision": 2096,
+ "saved_at": 1798337860.124819,
+ "revision": 2102,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -437,14 +437,12 @@
   "func_80002634": {
    "vram": 2147493428,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80002634.c"
+   "readable": false
   },
   "func_80002640": {
    "vram": 2147493440,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80002640.c"
+   "readable": false
   },
   "func_8000264C": {
    "vram": 2147493452,
@@ -509,10 +507,10 @@
    "readable": false,
    "build": "src/main/func_8000375C.c"
   },
-  "func_8000382C": {
+  "spawnTask": {
    "vram": 2147498028,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_80003A04": {
    "vram": 2147498500,
@@ -1549,10 +1547,10 @@
    "matched_by": "manual-61e8314da5584e9b",
    "readable": true
   },
-  "func_8000FB64": {
+  "startCameraPathTo": {
    "vram": 2147548004,
    "matched_by": "manual-61e8314da5584e9b",
-   "readable": false
+   "readable": true
   },
   "func_8000FD40": {
    "vram": 2147548480,
@@ -1585,10 +1583,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_80010710": {
+  "beginCameraTransition": {
    "vram": 2147550992,
    "matched_by": "manual-ae9450643a7a4629",
-   "readable": false
+   "readable": true
   },
   "setCameraTargets": {
    "vram": 2147551472,
@@ -4161,11 +4159,10 @@
    "readable": false,
    "build": "src/main/func_800470A4.c"
   },
-  "func_8004717C": {
+  "updateClipModes": {
    "vram": 2147774844,
    "matched_by": "manual-63b055f33b5c4323",
-   "readable": false,
-   "build": "src/main/func_8004717C.c"
+   "readable": true
   },
   "func_80047358": {
    "vram": 2147775320,
@@ -4393,7 +4390,7 @@
   "resetMenuState": {
    "vram": 2147808692,
    "matched_by": "manual-1019a79247104ea2",
-   "readable": false
+   "readable": true
   },
   "func_8004F794": {
    "vram": 2147809172,
@@ -5923,8 +5920,7 @@
   "func_8005C684": {
    "vram": 2147862148,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8005C684.c"
+   "readable": false
   },
   "func_8005C704": {
    "vram": 2147862276,
@@ -6106,8 +6102,7 @@
   "func_8005DB14": {
    "vram": 2147867412,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8005DB14.c"
+   "readable": false
   },
   "func_8005DBC8": {
    "vram": 2147867592,
@@ -6165,11 +6160,10 @@
    "readable": false,
    "build": "src/main/func_8005E0B8.c"
   },
-  "func_8005E0E4": {
+  "scriptCamTransition": {
    "vram": 2147868900,
    "matched_by": "manual-fe3a218a71c445da",
-   "readable": false,
-   "build": "src/main/func_8005E0E4.c"
+   "readable": true
   },
   "func_8005E2BC": {
    "vram": 2147869372,
@@ -7311,20 +7305,17 @@
   "func_80068580": {
    "vram": 2147911040,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80068580.c"
+   "readable": false
   },
   "func_8006858C": {
    "vram": 2147911052,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006858C.c"
+   "readable": false
   },
   "func_800685A4": {
    "vram": 2147911076,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800685A4.c"
+   "readable": false
   },
   "func_80068614": {
    "vram": 2147911188,
@@ -7335,8 +7326,7 @@
   "romDmaRead": {
    "vram": 2147911224,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/romDmaRead.c"
+   "readable": true
   },
   "func_80068820": {
    "vram": 2147911712,
@@ -9828,7 +9818,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000382C",
+   "name": "spawnTask",
    "vram": 2147498028,
    "size": 472,
    "status": "open"
@@ -10920,7 +10910,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000FB64",
+   "name": "startCameraPathTo",
    "vram": 2147548004,
    "size": 476,
    "status": "open"
@@ -10962,7 +10952,7 @@
    "status": "open"
   },
   {
-   "name": "func_80010710",
+   "name": "beginCameraTransition",
    "vram": 2147550992,
    "size": 480,
    "status": "open"
@@ -13704,7 +13694,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004717C",
+   "name": "updateClipModes",
    "vram": 2147774844,
    "size": 476,
    "status": "open"
@@ -15846,7 +15836,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005E0E4",
+   "name": "scriptCamTransition",
    "vram": 2147868900,
    "size": 472,
    "status": "open"
@@ -19886,6 +19876,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnTask",
+   "address": 2147498028,
+   "size": 472,
+   "kind": "func"
+  },
+  {
    "name": "getObjX",
    "address": 2147498516,
    "size": 8,
@@ -20210,6 +20206,12 @@
    "kind": "func"
   },
   {
+   "name": "startCameraPathTo",
+   "address": 2147548004,
+   "size": 476,
+   "kind": "func"
+  },
+  {
    "name": "addCamAngleLimit",
    "address": 2147548912,
    "size": 648,
@@ -20225,6 +20227,12 @@
    "name": "updateCameraOcclusion",
    "address": 2147550232,
    "size": 596,
+   "kind": "func"
+  },
+  {
+   "name": "beginCameraTransition",
+   "address": 2147550992,
+   "size": 480,
    "kind": "func"
   },
   {
@@ -20297,6 +20305,12 @@
    "name": "updateFollowCam",
    "address": 2147567480,
    "size": 1788,
+   "kind": "func"
+  },
+  {
+   "name": "updateCameraShake",
+   "address": 2147569268,
+   "size": 468,
    "kind": "func"
   },
   {
@@ -20888,6 +20902,12 @@
    "kind": "func"
   },
   {
+   "name": "updateClipModes",
+   "address": 2147774844,
+   "size": 476,
+   "kind": "func"
+  },
+  {
    "name": "drawSplitModel",
    "address": 2147775652,
    "size": 716,
@@ -21233,6 +21253,12 @@
    "name": "runTaskScheduler",
    "address": 2147855736,
    "size": 660,
+   "kind": "func"
+  },
+  {
+   "name": "scriptCamTransition",
+   "address": 2147868900,
+   "size": 472,
    "kind": "func"
   },
   {
@@ -23048,6 +23074,12 @@
    "kind": "data"
   },
   {
+   "name": "taskPool",
+   "address": 2148032912,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "actorList",
    "address": 2148032916,
    "size": 4,
@@ -23104,6 +23136,12 @@
   {
    "name": "camTrackState",
    "address": 2148033152,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "cameraShakeFrames",
+   "address": 2148033156,
    "size": 4,
    "kind": "data"
   },
@@ -23664,6 +23702,12 @@
    "address": 2148087704,
    "size": 8,
    "kind": "data"
+  },
+  {
+   "name": "taskCount",
+   "address": 2148087872,
+   "size": 2,
+   "kind": "bss"
   },
   {
    "name": "actorCount",
@@ -24949,7 +24993,7 @@
   },
   {
    "address": 2148032912,
-   "type": "Ent *",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -28034,12 +28078,12 @@
   },
   {
    "address": 2148098069,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
    "address": 2148098070,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -29835,6 +29879,7 @@
   "atan2Rad": "ai",
   "audioInit": "audio",
   "audioSystemInit": "audio",
+  "beginCameraTransition": "camera",
   "blastNearbyActors": "ai",
   "boxInViewCone": "collision",
   "buildCameraMatrices": "gfx",
@@ -29922,8 +29967,10 @@
   "refreshMenuUnlocks": "menu",
   "requestBank": "disk",
   "resetCameraView": "camera",
+  "resetMenuState": "menu",
   "resetPlayerShooter": "ai",
   "resolveSweepPosition": "collision",
+  "romDmaRead": "disk",
   "rotateVec2Deg": "camera",
   "runEntryMenu": "menu",
   "runKeyPromptPage": "menu",
@@ -29946,6 +29993,7 @@
   "runTaskScheduler": "ai",
   "saveMenuCursor": "menu",
   "screenToRay": "camera",
+  "scriptCamTransition": "camera",
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
   "selectMenuSubItem": "menu",
@@ -29962,10 +30010,12 @@
   "snapCameraToRail": "camera",
   "snapCameraToTarget": "camera",
   "spawnParticle": "gfx",
+  "spawnTask": "ai",
   "sqrt": "ai",
   "startActorPairCam": "camera",
   "startCamPathSegment": "camera",
   "startCameraPath": "camera",
+  "startCameraPathTo": "camera",
   "startEntityMove": "camera",
   "startSfxVoices": "audio",
   "stepAnim": "ai",
@@ -29985,6 +30035,7 @@
   "updateCameraMode": "camera",
   "updateCameraOcclusion": "camera",
   "updateCameraView": "camera",
+  "updateClipModes": "camera",
   "updateEntityPath": "ai",
   "updateMenuInput": "menu",
   "updateMenuScreen": "menu",

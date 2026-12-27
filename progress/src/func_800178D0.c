@@ -75,7 +75,7 @@ extern s32 osTvType;
 void func_800040A0(Obj *, s32);
 s32 func_800040FC(Obj *);
 void clearCameraMode(u16);
-void func_80010710(void);
+void beginCameraTransition(void);
 s32 func_8001259C(void);
 s32 snapCameraToRail(void);
 void func_80013AD8(void);
@@ -220,7 +220,7 @@ void func_800178D0(void) {
         func_800040A0(R[0].obj, 0xAA);
         set_yaw();
     } else if (C.mode & 0x400) {
-        func_80010710();
+        beginCameraTransition();
         move_eye(5, C.eyeTo.x, C.eyeTo.y, C.eyeTo.z);
         moveCameraAlongPath(0x1E);
         set_yaw();

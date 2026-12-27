@@ -18,25 +18,25 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8000375C(s32);                         /* extern */
 M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 D_80086190;
+extern s32 taskPool;
 extern s32 actorList;
-extern s16 D_80093840;
+extern s16 taskCount;
 
 void func_800036B4(void) {
     s16 temp_v0;
     s16 var_s0;
 
-    if (D_80086190 != 0) {
+    if (taskPool != 0) {
         var_s0 = 0;
-        if (D_80093840 > 0) {
+        if (taskCount > 0) {
             do {
-                func_8000375C(D_80086190 + ((s32) (var_s0 << 0x10) >> 9));
+                func_8000375C(taskPool + ((s32) (var_s0 << 0x10) >> 9));
                 temp_v0 = var_s0 + 1;
                 var_s0 = temp_v0;
-            } while (temp_v0 < D_80093840);
+            } while (temp_v0 < taskCount);
         }
-        taskPoolFree(D_80086190);
-        D_80086190 = 0;
+        taskPoolFree(taskPool);
+        taskPool = 0;
     }
     if (actorList != 0) {
         taskPoolFree(actorList);

@@ -68,7 +68,7 @@ s16 getActorCount(void);
 s32 objHasFlagBits(Obj *, s32);
 void func_800040A0(Obj *, s32);
 Obj *getPlayer(void);
-void func_80010710(void);
+void beginCameraTransition(void);
 void updateCameraOcclusion(void);
 void snapCameraToTarget(void);
 void updateCamera(u8, s16);
@@ -221,7 +221,7 @@ void func_800166C4(void) {
         set_yaw();
     } else if (C.mode & 0x400) {
         C.b85 = 0;
-        func_80010710();
+        beginCameraTransition();
         C.flags = R[1].flags;
         if (!(C.flags & 2)) {
             set_look(C.lookTo.x, C.lookTo.y, C.lookTo.z);

@@ -23,12 +23,12 @@ D_800BAC68 = arg1;
 D_800BAC6A = 1;
     func_800166C4();
 }
-void func_80010710(void) {
-    s32 *q = &camTransMode;
-    if (!(*q & 4)) {
-        D_800BAC94 = *q;
+/* Starts a camera transition: tries the two-shot camera first, otherwise switches to the target camera and marks the transition as in progress. */ void beginCameraTransition(void) {
+    s32 *transMode = &camTransMode;
+    if (!(*transMode & 4)) {
+        D_800BAC94 = *transMode;
         if (placeTwoShotCamera()) { return; }
-        *q = 4;
+        *transMode = 4;
         if (func_80011810()) { return; }
         clearCameraMode(0x400); start(camTargets, 0);
     } else {

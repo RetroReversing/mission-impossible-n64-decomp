@@ -25,13 +25,13 @@ u8 func_800344B8(s16, s16, s16, s16);
 Ent *getPlayer(void);
 u8 func_80026874(Ent *);
 u8 boxInViewCone(s32, V3 *, V3 *, Dir *);
-extern Ent *D_80086190;
+extern Ent *taskPool;
 extern Ent *menuObjA;
 extern Ent *menuObjB;
-extern s16 D_80093840;
+extern s16 taskCount;
 extern u16 actorCount;
 #define ABS(x) ((x) < 0 ? -(x) : (x))
-static inline s16 count(void) { return D_80093840; }
+static inline s16 count(void) { return taskCount; }
 static inline void clr(Ent *o, s32 m) { o->flags &= ~m; }
 static inline u8 flag(Ent *o, u16 m) { if (o->flags & m) { return 1; } return 0; }
 static inline u8 flag2(Ent *o, u16 m) { if (o->flags2 & m) { return 1; } return 0; }
@@ -56,7 +56,7 @@ void func_80002750(void) {
 
     getViewOrigin(&cam.x, &cam.y, &cam.z);
     func_80012D2C(&dir);
-    base = D_80086190;
+    base = taskPool;
     out = getActorList();
     ids = func_80056A50();
     actorCount = 0;

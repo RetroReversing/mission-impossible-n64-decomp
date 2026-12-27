@@ -15,7 +15,7 @@ s32 func_80033F54();
 s32 func_800360B8();
 s32 drawEntryBoxes();
 s32 drawEntryBoxGroup();
-s32 func_8004717C(f64);                         /* extern */
+s32 updateClipModes(f64);                         /* extern */
 s32 walkSplitTree();
 s32 makeRotYMtxF(f32 *, f32);                  /* extern */
 extern char D_800898F0[];
@@ -37,7 +37,7 @@ void func_80047B04(s32 arg0) {
     updateCameraMatrices();
     getViewOrigin(&sp18, &sp1C, &sp20);
     temp_fv0 = func_8000EC98();
-    func_8004717C((f64) temp_fv0);
+    updateClipModes((f64) temp_fv0);
     D_800898F1 = (u8) (D_800898F1 ^ 1);
     makeRotYMtxF(&modelMtx, temp_fv0 - 180.0f);
     var_v1 = D_80096060;

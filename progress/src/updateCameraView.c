@@ -2,7 +2,7 @@ void func_800040A0();
 void func_80014E74();
 s32 getPlayer();
 f32 wrapAngleDeg(f32);
-s32 func_80010710();
+s32 beginCameraTransition();
 s32 updateFollowCam();
 s32 snapCameraToTarget();
 s32 updateObjCam();
@@ -35,7 +35,7 @@ extern s32 camFollowObj;
     u8 *sidePtr;
 
     if ((camMode & 0x400) && ((u16) camMode < 0x800U)) {
-        func_80010710();
+        beginCameraTransition();
         camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - D_800BAB14, camState - viewOrigin) * 180.0f) / D_80091538) + D_80091540));
         moved = 1;
     } else if (camMode & 0x100) {

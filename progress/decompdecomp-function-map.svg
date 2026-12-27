@@ -122,7 +122,7 @@
 <g><title>func_8000375C: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000382C: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80003A04: {&#x27;matched&#x27;: 1}</title>
@@ -668,7 +668,7 @@
 <g><title>startCamPathSegment: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FB64: {&#x27;matched&#x27;: 1}</title>
+<g><title>startCameraPathTo: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000FD40: {&#x27;matched&#x27;: 1}</title>
@@ -689,7 +689,7 @@
 <g><title>func_8001066C: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010710: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginCameraTransition: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setCameraTargets: {&#x27;matched&#x27;: 1}</title>
@@ -782,7 +782,7 @@
 <g><title>updateFollowCam: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80014E74: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCameraShake: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80015048: {&#x27;matched&#x27;: 1}</title>
@@ -2060,7 +2060,7 @@
 <g><title>func_800470A4: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004717C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateClipModes: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80047358: {&#x27;matched&#x27;: 1}</title>
@@ -3131,7 +3131,7 @@
 <g><title>func_8005E0B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E0E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptCamTransition: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005E2BC: {&#x27;matched&#x27;: 1}</title>

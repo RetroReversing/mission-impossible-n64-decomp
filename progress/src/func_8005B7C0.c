@@ -59,7 +59,7 @@ M2C_UNK func_8005DF50(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E014(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E040(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E0B8(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005E0E4(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptCamTransition(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E2BC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E360(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E38C(s32, s32, M2C_UNK);           /* extern */
@@ -317,7 +317,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005EF24(arg0, arg1, arg2);
         return;
     case 0x94:
-        func_8005E0E4(arg0, arg1, arg2);
+        scriptCamTransition(arg0, arg1, arg2);
         return;
     case 0x95:
         func_8005F048(arg0, arg1, arg2);

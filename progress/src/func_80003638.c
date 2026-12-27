@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 s32 taskAlloc(s32);                             /* extern */
 M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
-extern s32 D_80086190;
+extern s32 taskPool;
 extern s32 actorList;
-extern s16 D_80093840;
+extern s16 taskCount;
 extern s16 D_80093842;
 extern s16 actorCount;
 
@@ -28,10 +28,10 @@ void func_80003638(s16 arg0) {
     s32 temp_s0;
 
     temp_s0 = (s32) (arg0 << 0x10) >> 9;
-    D_80086190 = taskAlloc(temp_s0);
+    taskPool = taskAlloc(temp_s0);
     actorList = taskAlloc(0x2A8);
-    memset(D_80086190, 0, temp_s0);
-    D_80093840 = 0;
+    memset(taskPool, 0, temp_s0);
+    taskCount = 0;
     actorCount = 0;
     D_80093842 = arg0;
 }

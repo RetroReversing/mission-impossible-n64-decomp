@@ -1,0 +1,80 @@
+void func_80003B3C(void *, s32);
+void func_8001D9F0(void *);
+void func_8005509C(void *);
+void taskDeinit(void *);
+s32 func_80029284(void *, s32);
+s32 resetPlayerShooter(void *);
+s32 taskSetFlag(void *, s32, s32);
+s32 memset(void *, s32, s32);
+extern u8 *D_800861A0;
+extern u8 *taskPool;
+extern s16 taskCount;
+
+/* Spawns a task of the given kind from taskPool (or, for kind 3/4, tears one down), linking it to its parent task. */ void spawnTask(u8 *parent, s32 kindIn, s32 subKindIn) {
+    u8 *task;
+    s32 v;
+    s16 kind;
+    s16 subKind;
+    s32 taskFlags;
+
+    kind = (s16)kindIn;
+    subKind = (s16)subKindIn;
+    if (*(u8 **)(parent + 4) == NULL) {
+        if (D_800861A0 != NULL) {
+            taskDeinit(D_800861A0);
+            D_800861A0 = NULL;
+        }
+        task = taskPool + (taskCount << 7);
+        taskCount += 1;
+        *(u16 *)(task + 0x68) = 0xFFFF;
+        *(u16 *)(task + 0x6A) = 0xFFFF;
+        *(s32 *)(task + 0x54) = -1;
+        *(u8 **)(task + 0) = parent;
+        *(s8 *)(task + 0x12) = kind;
+        *(s8 *)(task + 0x13) = subKind;
+        taskFlags = 0x3D0900;
+        *(s32 *)(task + 0x58) = taskFlags;
+        *(s32 *)(task + 0xC) = 0;
+        if ((kind == 0) && (subKind == 0)) {
+          s32 v_1;
+            v_1 = 0xC4;
+          *(s32 *)(task + 0x74) = v_1;
+        } else {
+          s32 v_2;
+            v_2 = 0x3D090;
+          *(s32 *)(task + 0x74) = v_2;
+        }
+        
+        if (parent != NULL) {
+            *(u8 **)(parent + 4) = task;
+        }
+        switch (kind) {
+        case 0:
+            func_8001D9F0(task);
+            func_80003B3C(task, 1);
+            if (subKind == 0) {
+                resetPlayerShooter(task);
+            }
+            *(s32 *)(task + 0x60) = 0;
+            return;
+        case 1:
+            func_80029284(task, taskFlags);
+            func_80003B3C(task, 1);
+            return;
+        case 2:
+            func_8005509C(task);
+            func_80003B3C(task, 1);
+            return;
+        case 3:
+            taskSetFlag(*(void **)task, 1, 1);
+            D_800861A0 = *(u8 **)task;
+            memset(task, 0, 0x80);
+            taskCount -= 1;
+            return;
+        case 4:
+            *(s32 *)(task + 4) = 0;
+            *(s8 *)(task + 0x13) = 0;
+            return;
+        }
+    }
+}
