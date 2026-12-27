@@ -1,6 +1,6 @@
 typedef struct { u8 pad0[0x18]; f32 x; f32 y; f32 z; } Pos7C;
 typedef struct { u8 pad0[0x18]; s16 x; s16 pad1A; s16 z; u8 pad1E[0x2A]; f32 h; } Obj80;
-extern f32 D_800BAB60, D_800BAB70;
+extern f32 viewFovDeg, D_800BAB70;
 extern u16 camMode;
 extern u8 D_800BAB8A;
 extern s16 D_800BAB58;
@@ -12,7 +12,7 @@ s32 findAreaHeight(s32, s32, s32, s32);
 void func_80013478(s32, f32, f32, f32);
 void updateObjCam(s16, f32, f32, f32);
 /* Resets the camera: in mode 0 it places the camera above the target (clear of the terrain height in the auto-follow case) and snaps to the default view; otherwise it restores the saved view. */ void resetCameraView(void) {
-    D_800BAB60 = 55.0f;
+    viewFovDeg = 55.0f;
     D_800BAB70 = 1.0f;
     if (camMode == 0) {
         if (D_800BAB8A != 0) {

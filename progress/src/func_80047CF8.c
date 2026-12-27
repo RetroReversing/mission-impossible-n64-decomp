@@ -47,7 +47,7 @@ void func_80027EE8(void);
 u8 func_80027EFC(void);
 void drawTimedHudMessages(Cmd **);
 void func_80028CEC(void);
-void func_8002913C(void);
+void initItemBounds(void);
 void func_80029454(void);
 void func_80029974(s32);
 void func_80029B20(void);
@@ -78,7 +78,7 @@ void func_80041878(s8);
 void menuResetSlots(s32);
 void func_80041FD8(void);
 void func_800438F0(void);
-void func_80046DF4(void);
+void sceneRelocateSplitTree(void);
 void drawWorldScene(Cmd **);
 void setMenuButtonLatch(s8);
 u8 menuInputReady(void);
@@ -132,7 +132,7 @@ extern Lights1C D_80089910;
 extern u8 D_80089928;
 extern u8 D_80089929;
 extern char D_80092010[];
-extern Scene *D_80096000;
+extern Scene *sceneBase;
 extern s32 sceneSplitTree;
 extern u8 D_80096008;
 extern s16 splitTolerance;
@@ -225,14 +225,14 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_8001DA88(D_800A9654);
     loadPathGrid(D_800A9654);
     func_80029974(D_800A9654);
-    D_80096000 = loadBank(D_800A9840, (u8) stageNumber());
-    if (D_80096000 != NULL) {
-        func_80046DF4();
+    sceneBase = loadBank(D_800A9840, (u8) stageNumber());
+    if (sceneBase != NULL) {
+        sceneRelocateSplitTree();
         if (sceneSplitTree != 0) {
             func_800343F0(sceneSplitTree);
         }
     }
-    func_8002913C();
+    initItemBounds();
     func_8003A618(0);
     func_80026980();
     func_8005A384(D_800A9654);
@@ -241,7 +241,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_8000C694(0);
     func_8003C3B0(0);
     func_80041878(0);
-    if ((D_80096000->fog.w & ~0xFF) == 0) {
+    if ((sceneBase->fog.w & ~0xFF) == 0) {
         D_80096008 = 0;
         D_80096010 = 996;
         D_8009600E = 1000;
@@ -263,9 +263,9 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         taskPoolFree(info);
     }
     {
-        u8 r = D_80096000->fog.c.r;
-        u8 g = D_80096000->fog.c.g;
-        u8 b = D_80096000->fog.c.b;
+        u8 r = sceneBase->fog.c.r;
+        u8 g = sceneBase->fog.c.g;
+        u8 b = sceneBase->fog.c.b;
 
         D_80096012 = r;
         D_80096013 = g;
@@ -319,7 +319,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             break;
         }
         CMD(gfx, 0xB6000000, 0x20000);
-        CMD(gfx, 0xBC001006, (u32) D_80096000 - 0x80000000);
+        CMD(gfx, 0xBC001006, (u32) sceneBase - 0x80000000);
         if (D_80096008 != 0) {
             CMD(gfx, 0xF8000000, (D_80096012 << 24) | (D_80096013 << 16) | (D_80096014 << 8) | 0xFF);
             CMD(gfx, 0xBC000008, ((128000 / (D_8009600E - D_80096010)) << 16) | (((500 - D_80096010) * 256 / (D_8009600E - D_80096010)) & 0xFFFF));
@@ -421,7 +421,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_80055BD0();
     func_800036B4();
     func_8005A44C();
-    taskPoolFree(D_80096000);
+    taskPoolFree(sceneBase);
     func_80029454();
     func_80007140();
     func_800334A8();

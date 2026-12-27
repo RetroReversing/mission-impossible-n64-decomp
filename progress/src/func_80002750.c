@@ -7,7 +7,7 @@ typedef struct Ent {
 } Ent;
 typedef V3 Dir;
 void getViewOrigin(f32 *, f32 *, f32 *);
-void func_80012D2C(Dir *);
+void cameraUpdateView(Dir *);
 Ent **getActorList(void);
 s16 *func_80056A50(void);
 void setMenuFlagA(s32);
@@ -55,7 +55,7 @@ void func_80002750(void) {
     s16 m;
 
     getViewOrigin(&cam.x, &cam.y, &cam.z);
-    func_80012D2C(&dir);
+    cameraUpdateView(&dir);
     base = taskPool;
     out = getActorList();
     ids = func_80056A50();

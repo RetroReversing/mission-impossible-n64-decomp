@@ -16,7 +16,7 @@ void setObjHeading(void *, f32);
 void func_80004244(void *, u16);
 void func_80005FCC(void *, V3 *);
 s32 func_80006D10(void *, s32);
-u16 func_8000C090(V3 *);
+u16 pathCellIndexAt(V3 *);
 u8 func_8001DE74(SV3 *);
 s8 func_8001DF60(void *, V3 *);
 void getActorBounds(void *, V3 *, f32 *, f32);
@@ -64,7 +64,7 @@ void func_800007BC(Actor *a) {
 
     body = a->body;
     if (a->active != 0) {
-        pathCellFlagGrid.cells[func_8000C090(&a->pos)] &= 0xFB;
+        pathCellFlagGrid.cells[pathCellIndexAt(&a->pos)] &= 0xFB;
     }
     advanceAnimTracks(body);
     func_80006D10(body, objFrameTime);
@@ -314,7 +314,7 @@ void func_800007BC(Actor *a) {
         } else {
             v.y += h;
         }
-        pathCellFlagGrid.cells[func_8000C090(&v)] |= 4;
+        pathCellFlagGrid.cells[pathCellIndexAt(&v)] |= 4;
     }
     if (!objHasFlags(a, 2)) {
         syncObjBoxToBody(body, &v);

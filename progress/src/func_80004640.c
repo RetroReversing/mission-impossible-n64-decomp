@@ -4,7 +4,7 @@ typedef struct { u8 p0[0x36]; s16 x0; s16 y0; s16 z0; s16 x1; s16 y1; s16 z1; s1
 typedef struct { s32 unk0; Anim *anim; u8 pad8[0xA]; u8 type; u8 pad13[5]; V3 pos; u8 pad24[0x30]; s32 range; } Ent;
 f32 sqrtf(f32);
 u8 moveBlocked(V3 *, V3 *, s32);
-u16 func_8000C090(V3 *);
+u16 pathCellIndexAt(V3 *);
 void syncObjBoxToBody(Anim *, V3 *);
 void updateObjBounds(Anim *);
 void objSetPosition(void *, V3 *);
@@ -50,7 +50,7 @@ void func_80004640(Ent *a, Ent *b, s16 r) {
         if (!moveBlocked(&a->pos, &p, 1) && !moveBlocked(&c1, &e1, 1) && !moveBlocked(&c2, &e2, 1)
             && !moveBlocked(&c3, &e3, 1) && !moveBlocked(&c4, &e4, 1)) {
             if (a->type == 0) {
-                pathCellFlagGrid[func_8000C090(&a->pos)] &= ~4;
+                pathCellFlagGrid[pathCellIndexAt(&a->pos)] &= ~4;
                 syncObjBoxToBody(a->anim, &p);
                 a->pos.x = p.x; a->pos.y = p.y; a->pos.z = p.z;
             } else {
@@ -85,7 +85,7 @@ void func_80004640(Ent *a, Ent *b, s16 r) {
         if (!moveBlocked(&b->pos, &p, 1) && !moveBlocked(&c1, &e1, 1) && !moveBlocked(&c2, &e2, 1)
             && !moveBlocked(&c3, &e3, 1) && !moveBlocked(&c4, &e4, 1)) {
             if (b->type == 0) {
-                pathCellFlagGrid[func_8000C090(&b->pos)] &= ~4;
+                pathCellFlagGrid[pathCellIndexAt(&b->pos)] &= ~4;
                 syncObjBoxToBody(b->anim, &p);
                 b->pos.x = p.x; b->pos.y = p.y; b->pos.z = p.z;
             } else {

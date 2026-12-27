@@ -1,7 +1,7 @@
 void objSetFlags(void *, s32);
 s32 objHasFlags(void *, s32);
 s32 objClearFlags(s32, s32);
-s32 func_8000C090(s32);
+s32 pathCellIndexAt(s32);
 s32 func_80021B54(s32, s32);
 s32 findInteractor(s32, s32);
 s32 getActor(s32);
@@ -20,7 +20,7 @@ void func_8005D2F0(void *arg0, s32 arg1) {
     if ((temp_v0 != 0) && !(objHasFlags((void *) temp_v0, 0x20) & 0xFF)) {
         temp_v1 = *(u8 *)(temp_v0 + 0x12);
         if (temp_v1 == 0) {
-            temp_v1_2 = pathCellFlagGrid + (func_8000C090(temp_v0 + 0x18) & 0xFFFF);
+            temp_v1_2 = pathCellFlagGrid + (pathCellIndexAt(temp_v0 + 0x18) & 0xFFFF);
             *temp_v1_2 &= 0xFB;
         } else if (temp_v1 == 1) {
             func_80021B54(*(s32 *)(temp_v0 + 4), 0);

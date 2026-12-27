@@ -1,5 +1,5 @@
 void applyCameraMode(void);
-extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
+extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, viewFovDeg;
 extern u16 camMode;
 extern u8 camUseOverride;
 static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
@@ -12,7 +12,7 @@ extern CamTrack camTracks[];
 
 /* Starts camera track trackId (offset by 5 in camTracks): points the radar at the track's
  * x/z, saves the current view origin when the mode allows it, sets camMode bit 0x40, loads
- * the track's fixed-point value into D_800BAB60, then updates the camera. */
+ * the track's fixed-point value into viewFovDeg, then updates the camera. */
 void setCameraTrack(s16 trackId) {
     camTrackIdx = trackId + 5;
     if (trackId == 6) {
@@ -32,7 +32,7 @@ void setCameraTrack(s16 trackId) {
         }
         *p |= 0x40;
     }
-    (*(CamFrac *)&D_800BAB60).value = camTracks[camTrackIdx].w >> 16;
-    (*(CamFrac *)&D_800BAB60).value = ((*(CamFrac *)&D_800BAB60).value - (camTracks[camTrackIdx].w - ((s32) (*(CamFrac *)&D_800BAB60).value << 16))) / 2.0f;
+    (*(CamFrac *)&viewFovDeg).value = camTracks[camTrackIdx].w >> 16;
+    (*(CamFrac *)&viewFovDeg).value = ((*(CamFrac *)&viewFovDeg).value - (camTracks[camTrackIdx].w - ((s32) (*(CamFrac *)&viewFovDeg).value << 16))) / 2.0f;
     applyCameraMode();
 }

@@ -1,0 +1,57 @@
+int func_80068B50(char *);
+s32 func_8000E8F4(u16, s32);
+void *func_80046C6C(void);
+s32 func_80068A50(s8 *, void *);
+s32 loadBank(s8 *, s32);
+s32 taskAlloc(s32);
+extern s8 *bankArchive;
+extern u16 itemCount;
+extern s32 itemBoundsIdx;
+extern s32 bankCache;
+extern s32 objBoundsTable;
+struct __rows_D_80093AC8_4
+{
+  struct 
+  {
+    s32 m0;
+  } e[1];
+};
+
+/* Loads the item bounds for the current menu: counts its items (0x2C bytes each), loads the bounds
+   bank, and allocates and fills one bounds entry per item. */
+void initItemBounds(void)
+{
+  s32 idx;
+  s32 i;
+  u16 count;
+  u8 *items;
+  items = *((u8 **) (((u8 *) func_80046C6C()) + 4));
+  itemCount = 0;
+  if ((*items) != 0)
+  {
+    do
+    {
+      count = itemCount + 1;
+      itemCount = count;
+    }
+    while ((*(items + ((count & 0xFFFF) * 0x2C))) != 0);
+  }
+  if (itemCount != 0)
+  {
+    bankCache = func_8000E8F4(itemCount, 0);
+    i = 0;
+    objBoundsTable = loadBank(bankArchive, func_80068B50(bankArchive) - 1);
+    itemBoundsIdx = taskAlloc(itemCount * 4);
+    if (itemCount != 0)
+    {
+      do
+      {
+        idx = i & 0xFFFF;
+        ;
+        (&((struct __rows_D_80093AC8_4 *) itemBoundsIdx)->e[idx])->m0 = func_80068A50(bankArchive, items + (idx * 0x2C));
+        i += 1;
+      }
+      while (((u32) (i & 0xFFFF)) < ((u16) itemCount));
+    }
+  }
+}

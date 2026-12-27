@@ -37,7 +37,7 @@ s32 findPathRoute(Path *);
 s32 pathCellContains(V3f *, u16);
 void clearPathGrid(s32);
 void stopPathing(void *, void *);
-s32 func_8000C090(void *);
+s32 pathCellIndexAt(void *);
 s32 worldToCellX(f32);
 s32 worldToCellZ(f32);
 s32 pathCellIndex(u16, u16);
@@ -129,7 +129,7 @@ void func_8000AC90(Ent *e) {
         stopPathing(e, p);
         return;
     }
-    cell = func_8000C090(&e->pos);
+    cell = pathCellIndexAt(&e->pos);
     if (blockedMask & 0x20) {
         dir = -1;
     } else {

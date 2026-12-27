@@ -1,4 +1,4 @@
-/* adapted from similar verified C in func_8000C090 in MISSION IMPOSSIBLE (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in pathCellIndexAt in MISSION IMPOSSIBLE (matched), with its names changed by decompdecomp */
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
 extern f32 pathGridOriginX;

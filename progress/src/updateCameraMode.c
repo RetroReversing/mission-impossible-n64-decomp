@@ -15,7 +15,7 @@ extern f32 savedViewY;
 extern f32 savedViewZ;
 extern f32 D_800BAB50;
 extern u16 camMode;
-extern f32 D_800BAB60;
+extern f32 viewFovDeg;
 extern s8 D_800BAB85;
 extern u8 D_800BAB88;
 extern u8 D_800BAB89;
@@ -61,7 +61,7 @@ static inline void startCamMode(s16 arg0) {
     p = &camMode;
     *p |= arg0;
     camFlags |= 3;
-    D_800BAB60 = 55.0f;
+    viewFovDeg = 55.0f;
     if (arg0 == 0x20 || arg0 == 0x100) {
         func_8003C314(4);
         D_800BAB50 = 10.0f;

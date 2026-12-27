@@ -10,9 +10,9 @@ void handleAudioUnderrun();
 void alClose();
 extern void *amSched;
 extern u32 amFrameCount;
-extern void *D_8008E7F0;
+extern void *amLastInfo;
 
-void __amMain(void *arg) {
+void audioThreadMain(void *arg) {
     s32 done = 0;
     AudioMsg_ *msg;
     s32 client[2];
@@ -22,10 +22,10 @@ void __amMain(void *arg) {
         osRecvMesg(&D_800A9288.frameQ, &msg, 1);
         switch (msg->gen.type) {
         case 1:
-            if (amBuildFrame(D_800A9288.info[amFrameCount % 3], D_8008E7F0)) {
+            if (amBuildFrame(D_800A9288.info[amFrameCount % 3], amLastInfo)) {
                 osRecvMesg(&D_800A9288.replyQ, &msg, 1);
                 handleAudioUnderrun(msg->done.info);
-                D_8008E7F0 = msg->done.info;
+                amLastInfo = msg->done.info;
             }
             break;
         case 4:

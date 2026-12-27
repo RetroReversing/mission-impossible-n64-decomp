@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } V;
 typedef struct { s32 unk0; s32 unk4; } Act;
 typedef struct { u8 p0[0x14]; s16 *paths[1]; } PathSet;
 extern s16 *camRail; extern f32 D_800939E4, D_800939E8, D_800939EC; extern s16 D_800939F0;
-extern u16 camMode; extern f32 D_800BAB60; extern Act *camTarget; extern s32 D_800BAB80; extern PathSet *camPathTable;
+extern u16 camMode; extern f32 viewFovDeg; extern Act *camTarget; extern s32 D_800BAB80; extern PathSet *camPathTable;
 extern V viewOrigin, camSnapX;
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 /* Points the camera at a target along a rail path: stores the rail's first segment, its slope and the nearer end point as the snap position. */
@@ -14,7 +14,7 @@ void setCameraRail(Act *target, s16 pathIndex) {
     p = *(s16 **)((s8 *)&camPathTable->paths[pathIndex] + 0);
     camTarget = target;
     D_800BAB80 = *(s32 *)((s8 *)target + 4);
-    D_800BAB60 = 55.0f;
+    viewFovDeg = 55.0f;
     D_800939E4 = *p;
     p += 2;
     camRail = p;

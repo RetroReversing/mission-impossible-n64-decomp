@@ -3062,7 +3062,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:52b92831266057842dad62509f37ec5490e184abd0f1637618873c7d3c12d278"
  },
  {
-  "function": "__amMain",
+  "function": "audioThreadMain",
   "text": "Best measured 1270 at revision 68d2bc15b875bbffe7b3: if/else chain instead of switch, `extern u8 D_8008E7E0`, sp18 as void*, osRecvMesg/osScAddClient prototypes with D_800A9448 as array. Remaining: branch layout (target beql v0 -> 0x88, beq v1,s4(1) -> 0x98, case-1 block placed after the >=5 path), and the modulo-3 is lw + multu 0xAAAAAAAB (needs D_8008E7E0 u32, but changing it to s32 or u32 produced worse scores 2222/1672 because the magic was hoisted into the loop). Tried: extern s32 (2222), extern u32 (1672). Next step: keep the u8 version as base, and restructure the case-1 branch so the D_8008E7E0 % 3 is computed inside the case-1 block with u32 type local copy.\nu8 vs s32 vs u32 type for D_8008E7E0 with if/else chain\nu8 1270; s32 2222; u32 1672 (magic hoisted, extra instructions)",
   "by": "claude-haiku-78",
   "created_at": 1797198734.061143,
@@ -3071,7 +3071,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:827840c3f4698c0b8917dd0dc9887466a90ee80bab1dee7352bb8170d44fd8aa"
  },
  {
-  "function": "func_80046DF4",
+  "function": "sceneRelocateSplitTree",
   "text": "Current best 840 (89.6%, revision 8be44509f11818a5a755); historical saved best 800. Structure matches: relative-pointer fixups (base + (x & 0xFFFFFF)) on D_80096000, D_80096004 stores, two func_80046C84 / func_80046D04 calls. The first m2c draft (global D_80096000 re-read at every use) scored 2100; using a local base pointer with the reload before the second block fixed the order. Remaining diff is register-only: target keeps base in $v1 and the 0xFFFFFF mask in $a0/$a2, ours puts base in $a1 and the mask in $v1/$a3. Next step: try local-base register swap with try_local_repairs on revision 8be44509f11818a5a755.\nlocal base pointer u8 *base reloaded from D_80096000 before the second block, with inline 0xFFFFFF masks\nscore 840 (from 2100 without the local); register allocation differs: base in $a1 not $v1, mask in $v1 not $a0",
   "by": "claude-haiku-79",
   "created_at": 1797198769.958061,
@@ -3080,7 +3080,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:424c17a8830e7a21fcb4b475351d3866cd78e96d3469c562ec7b5b1de8b503d8"
  },
  {
-  "function": "func_8005D3C0",
+  "function": "scriptAimActorAtActor",
   "text": "Best score 10 (99.8%) at revision cdf0fd37773c243c6961 (func_80062718(NULL) form). Only 2 register differences remain: target does `move $a0,$v0` before both calls to func_80062718 (arg is the v0 value left by the preceding call sequence), while we emit `move $a0,$zero` (NULL) or `move $a0,$s0` (temp_s0). Variants tried: NULL 10; (void*)temp_s0 10 (same score, different source); do-while wrapper 30; split func_80062734 arg 20; single temp for both func_80062734 calls 620; double literal and struct field access equal or worse. Next step: find which expression yields v0 as the argument to func_80062718, e.g. pass the result of func_80062734 directly as the func_80062718 argument (a call-return that is not stored in a local) for the first call.\nfunc_80062718 argument as NULL, (void*)temp_s0, do-while wrapper, split func_80062734 argument, single shared temp\nNULL 10; (void*)temp_s0 10 with move a0,s0 instead; wrapper 30; split 20; shared temp 620",
   "by": "claude-haiku-78",
   "created_at": 1797198840.178625,
@@ -3570,7 +3570,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d83200ef0c6b7926acf9e7c933f814c2ee8a98d1c805bf7a2453f0b70fc754bb"
  },
  {
-  "function": "func_8000C090",
+  "function": "pathCellIndexAt",
   "text": "Best 390 at revision 8f997987638c69cd9936 (plain-C draft; both float-to-u32 conversions collapsed to (u32)temp, which removed the sub.s/0x80000000 arms). Remaining diffs: the first conversion's mfc1 lands in $a1 where target uses $v1, the or into $a1 vs $v1, and the sub.s for the second arm is placed later in the target. Tried: the original two if/else arms (965), collapsing only the first (400), collapsing only the second (760), temp_v1 rename variants (2225, 2930-ish). Next step: keep the two-arm form for the first conversion but with the target's order (trunc before sub.s), or try var_v1 declared as u32.",
   "by": "claude-haiku-78",
   "created_at": 1797206169.7470899,
@@ -3579,7 +3579,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9857a5304c1b517e0b595d8c9f96931452c94a6c96fa12d6b978d6c32ea8a03f"
  },
  {
-  "function": "func_8002913C",
+  "function": "initItemBounds",
   "text": "Best 525 (saved in revision d6c84f6ac09b031e6207). Fixed the byte-load loop test (725 -> 525). Remaining: target builds the entry address as subu a1,a1,s0; sll a1,a1,2; addu a1,s2,a1 before jal func_80068A50; my pointer arithmetic (temp_s2 + index*0x2C, with or without `- 0` and u8/void temp types, and var_s1 vs temp_s0 increments) always emits a plain sll/addu without the subu. Five variants gave the same output, so this is not an expression-order problem. Next step: the subu suggests the index is (var_s1 - D_80093AC4) or a loop counted down from D_80093AC4 (e.g. `for (i = count; i != 0; i--)` with entries indexed from the end); test a countdown loop form.\nu8* temp type, increment placement, (temp_s0 - 0) address form\nunchanged: 525 with same subu/sll/addu gap",
   "by": "claude-haiku-79",
   "created_at": 1797206212.288739,
@@ -3588,7 +3588,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4a79d8878fd06d9926f72b1fb90ddc596c1b55e47b281e5915a36e3ca684f239"
  },
  {
-  "function": "func_800299D8",
+  "function": "partInit",
   "text": "Saved best is 1719 (the m2c draft with goto/do-while repair form); my plain-C rewrite scored 3114 at revision a6dd3a45c164b86d10b2 and is worse. Key target facts: frame is addiu sp,-0x28 with sw ra at 0x20(sp), which our versions do not reproduce (we get -0x18). Target loads D_80093AE8 into $a2 and D_80093AF8 into $v1 before the loops, uses move $a0,$zero for the loop counter, and the 0x7D fill value sits in $a1/$a3 for the stores. Only the first loop's pointer base is D_80093AE8; second loop uses D_80093AEC. Next step: find the 8 extra frame bytes (a second local or an outgoing 16-byte area) before tuning the loop shapes.\nplain-C rewrite with pointer loops and s8 offsets\n3114, worse than saved 1719",
   "by": "claude-haiku-78",
   "created_at": 1797206229.2100322,

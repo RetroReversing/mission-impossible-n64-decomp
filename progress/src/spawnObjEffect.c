@@ -21,7 +21,7 @@ s32 func_80082E90(void);
 void guNormalize(f32 *, f32 *, f32 *);
 s32 guRandom(void);
 extern s32 osTvType;
-extern s32 D_80093AF8;
+extern s32 partCount;
 
 #define TV(a, b) (osTvType ? (a) : (b))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -64,8 +64,8 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     if (arg4 == 8) {
         n = func_80082E90() % 5 + 1;
-        if (n > D_80093AF8) {
-            n = D_80093AF8;
+        if (n > partCount) {
+            n = partCount;
         }
         for (i = 0; i < n; i++) {
             spawnPuff(&pos, -1.0f, (s16) (arg2 / 50), arg2 / 10, 10, 0x80);
@@ -105,8 +105,8 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     if (arg4 == 9) {
         n = func_80082E90() % 20 + 10;
-        if (n > D_80093AF8) {
-            n = D_80093AF8;
+        if (n > partCount) {
+            n = partCount;
         }
         for (i = 0; i < n; i++) {
             spawnPuff(&pos, -1.0f, (s16) (arg2 / 80), arg2 / 10, 0, 0x200);
@@ -139,8 +139,8 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         } else if (arg4 == 12) {
             func_8002D100(&pos, arg2, 2);
             n = func_80082E90() % 10 + 3;
-            if (n > D_80093AF8) {
-                n = D_80093AF8;
+            if (n > partCount) {
+                n = partCount;
             }
             for (i = 0; i < n; i++) {
                 p2.x = pos.x + guRandom() % 50;
@@ -251,8 +251,8 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     if (arg2 > 500) {
         n = func_80082E90() % 10 + 3;
-        if (n > D_80093AF8) {
-            n = D_80093AF8;
+        if (n > partCount) {
+            n = partCount;
         }
         for (i = 0; i < n; i++) {
             if (guRandom() % 10 > 8) {

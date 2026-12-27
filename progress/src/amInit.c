@@ -16,7 +16,7 @@ extern void osStartThread();
 extern void *alHeapDBAlloc();
 extern void alLink();
 extern void osCreateThread();
-extern s32 __amMain();
+extern s32 audioThreadMain();
 extern s32 initAudioDriveAndGetLoader();
 extern s32 amInitialized;
 extern AMDMAState_ amDma;
@@ -80,7 +80,7 @@ void amInit(void *sched, SynConfig_ *c, s32 pri, AMConfig_ *amc, s32 numBufs, s3
     osCreateMesgQueue(&amMgr.audioFrameMsgQ, amMgr.audioFrameMsgBuf, 8);
     osCreateMesgQueue(&amDmaMesgQueue, D_800A51D4, numBufs * 2);
     if (amInitialized == 0) {
-        osCreateThread(amMgr.thread, 3, __amMain, 0, &amDma, pri);
+        osCreateThread(amMgr.thread, 3, audioThreadMain, 0, &amDma, pri);
     }
     osStartThread(amMgr.thread);
     amInitialized = 1;

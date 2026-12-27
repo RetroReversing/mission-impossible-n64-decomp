@@ -1,10 +1,10 @@
 void func_800343F0(s32);
-void func_80046DF4(void);
+void sceneRelocateSplitTree(void);
 void *loadBank();
 s32 taskPoolFree(void *);
 s32 func_80082BDC(u8 *);
 
-extern void *D_80096000;
+extern void *sceneBase;
 extern s32 sceneSplitTree;
 extern s32 D_800A9840;
 
@@ -21,9 +21,9 @@ void func_80046F38(s32 arg0) {
     temp_s0 = func_80082BDC(sp10);
     taskPoolFree(temp_v0);
     temp_v0_2 = loadBank(D_800A9840, temp_s0 & 0xFF);
-    D_80096000 = temp_v0_2;
+    sceneBase = temp_v0_2;
     if (temp_v0_2 != NULL) {
-        func_80046DF4();
+        sceneRelocateSplitTree();
         if (sceneSplitTree != 0) {
             func_800343F0(sceneSplitTree);
         }

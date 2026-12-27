@@ -1,5 +1,5 @@
 void applyCameraMode(void);
-extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
+extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, viewFovDeg;
 extern u16 camMode;
 extern u8 camUseOverride;
 static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
@@ -32,7 +32,7 @@ void setCamFollowGoal(void *target, s16 goalX, s16 goalY, s16 goalZ, s16 flags) 
         camSnapFlag = 0;
     }
     if (!((camMode & 0x20) && camMode < 0x40 && camFollowObj == getPlayer())) {
-        D_800BAB60 = 55.0f;
+        viewFovDeg = 55.0f;
     }
     applyCameraMode();
 }

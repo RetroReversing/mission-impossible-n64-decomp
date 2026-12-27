@@ -9,36 +9,36 @@ typedef struct {
     u8 length[3];
 } SeqEnvelope;
 
-u8 *seqReadEnvelope(SeqEnvelope *env, u8 *bytes) {
-    s8 count;
+/* Reads one envelope record from the sequence data: a step divisor, then level and length for three segments. Sets each segment's level and per-step slope, and returns the byte after the record. */ u8 *seqReadEnvelope(SeqEnvelope *env, u8 *data) {
+    s8 value;
     s32 level;
 
-    count = *bytes;
-    bytes++;
-    if (count == 0) {
-        count = 1;
+    value = *data;
+    data++;
+    if (value == 0) {
+        value = 1;
     }
-    env->divisor = count;
-    env->stepTicks = 0x400 / count;
-    env->level[0] = *bytes;
-    bytes++;
-    count = *bytes;
-    bytes++;
-    env->length[0] = count;
-    level = *bytes;
-    bytes++;
+    env->divisor = value;
+    env->stepTicks = 0x400 / value;
+    env->level[0] = *data;
+    data++;
+    value = *data;
+    data++;
+    env->length[0] = value;
+    level = *data;
+    data++;
     env->level[1] = level;
-    env->slope[0] = (1.0 / (f64)(f32)count) * (f64)(f32)(level - env->level[0]);
-    count = *bytes;
-    bytes++;
-    env->length[1] = count;
-    level = *bytes;
-    bytes++;
+    env->slope[0] = (1.0 / (f64)(f32)value) * (f64)(f32)(level - env->level[0]);
+    value = *data;
+    data++;
+    env->length[1] = value;
+    level = *data;
+    data++;
     env->level[2] = level;
-    env->slope[1] = (1.0 / (f64)(f32)count) * (f64)(f32)((s32)level - env->level[1]);
-    count = *bytes;
-    bytes++;
-    env->length[2] = count;
-    env->slope[2] = 1.0 / (f64)(f32)count;
-    return bytes;
+    env->slope[1] = (1.0 / (f64)(f32)value) * (f64)(f32)((s32)level - env->level[1]);
+    value = *data;
+    data++;
+    env->length[2] = value;
+    env->slope[2] = 1.0 / (f64)(f32)value;
+    return data;
 }

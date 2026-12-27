@@ -27,15 +27,15 @@ f32 wrapAngleDeg(f32);
 s32 getFrameCount(void);
 s32 guRandom(void);
 extern s32 osTvType;
-extern Puff *D_800862F0;
+extern Puff *partDlBuf;
 extern s32 D_800862F4;
-extern s32 D_80093AF8;
+extern s32 partCount;
 
-#define NEXT() if (++D_800862F4 > D_80093AF8 - 1) { D_800862F4 = 0; }
+#define NEXT() if (++D_800862F4 > partCount - 1) { D_800862F4 = 0; }
 
 void spawnPuff(Pt3s *arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5) {
     s16 flags = arg5;
-    Puff *p = &D_800862F0[D_800862F4];
+    Puff *p = &partDlBuf[D_800862F4];
     f32 n, w, h;
     s16 a, b;
     s32 i;
@@ -131,8 +131,8 @@ void spawnPuff(Pt3s *arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5) {
         old = D_800862F4;
         for (j = 0; j < 4; j++) {
             NEXT();
-            p = &D_800862F0[D_800862F4];
-            *p = D_800862F0[old];
+            p = &partDlBuf[D_800862F4];
+            *p = partDlBuf[old];
             p->delay = k++;
             p->flags |= 0x10;
         }

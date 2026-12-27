@@ -365,7 +365,7 @@
 <g><title>stopPathing: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C090: {&#x27;matched&#x27;: 1}</title>
+<g><title>pathCellIndexAt: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000C1D8: {&#x27;matched&#x27;: 1}</title>
@@ -737,7 +737,7 @@
 <g><title>resetCameraView: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012D2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>cameraUpdateView: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>boxInViewCone: {&#x27;matched&#x27;: 1}</title>
@@ -1226,7 +1226,7 @@
 <g><title>func_80029110: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002913C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initItemBounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initObjShape: {&#x27;matched&#x27;: 1}</title>
@@ -1277,7 +1277,7 @@
 <g><title>func_80029974: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800299D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>partInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80029B20: {&#x27;matched&#x27;: 1}</title>
@@ -2048,7 +2048,7 @@
 <g><title>func_80046D04: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046DF4: {&#x27;matched&#x27;: 1}</title>
+<g><title>sceneRelocateSplitTree: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046F38: {&#x27;matched&#x27;: 1}</title>
@@ -3062,7 +3062,7 @@
 <g><title>func_8005D2F0: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D3C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptAimActorAtActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005D504: {&#x27;matched&#x27;: 1}</title>
@@ -4253,7 +4253,7 @@
 <g><title>amInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>__amMain: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioThreadMain: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>amBuildFrame: {&#x27;matched&#x27;: 1}</title>

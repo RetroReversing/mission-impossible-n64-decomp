@@ -2,45 +2,42 @@ extern s32 osTvType;
 
 typedef struct {
     char pad0[0x14];
-    u16 m14;
+    u16 flags;
     char pad16[0x2];
-    f32 m18;
-    f32 m1C;
-    f32 m20;
-    f32 m24;
-    f32 m28;
-    f32 m2C;
-    u16 m30;
+    f32 curPos[3];
+    f32 targetPos[3];
+    u16 frames;
     char pad32[0x2];
-    f32 m34;
-    f32 m38;
-    f32 m3C;
-} Rec_func_80003E4C_arg0;
+    f32 step[3];
+} MoveTarget;
+
 typedef struct {
-    s16 m0;
-    s16 m2;
-    s16 m4;
-} Rec_func_80003E4C_arg1;
+    s16 x;
+    s16 y;
+    s16 z;
+} MoveVec3;
 
-void objSetMoveTarget(void *arg0, void *arg1, s16 arg2) {
-    Rec_func_80003E4C_arg0 *a = (Rec_func_80003E4C_arg0 *)arg0;
-    Rec_func_80003E4C_arg1 *b = (Rec_func_80003E4C_arg1 *)arg1;
+/* Sets an object's move target: the destination point and a per-frame step toward it, over a
+   number of frames that depends on the duration and the TV standard. A zero duration sets nothing. */
+void objSetMoveTarget(void *obj, void *dest, s16 duration) {
+    MoveTarget *a = (MoveTarget *)obj;
+    MoveVec3 *b = (MoveVec3 *)dest;
 
-    if (arg2 != 0) {
-        a->m24 = (f32) b->m0;
-        a->m28 = (f32) b->m2;
-        a->m2C = (f32) b->m4;
+    if (duration != 0) {
+        a->targetPos[0] = (f32) b->x;
+        a->targetPos[1] = (f32) b->y;
+        a->targetPos[2] = (f32) b->z;
         if (osTvType != 0) {
-            a->m30 = (arg2 * 0x3C) / 100;
+            a->frames = (duration * 0x3C) / 100;
         } else {
-            a->m30 = arg2 / 2;
+            a->frames = duration / 2;
         }
-        if (a->m30 == 0) {
-            a->m30 = 1;
+        if (a->frames == 0) {
+            a->frames = 1;
         }
-        a->m34 = ((f32) b->m0 - a->m18) / (f32) a->m30;
-        a->m38 = ((f32) b->m2 - a->m1C) / (f32) a->m30;
-        a->m3C = ((f32) b->m4 - a->m20) / (f32) a->m30;
-        a->m14 |= 8;
+        a->step[0] = ((f32) b->x - a->curPos[0]) / (f32) a->frames;
+        a->step[1] = ((f32) b->y - a->curPos[1]) / (f32) a->frames;
+        a->step[2] = ((f32) b->z - a->curPos[2]) / (f32) a->frames;
+        a->flags |= 8;
     }
 }

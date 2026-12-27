@@ -1,5 +1,5 @@
 void applyCameraMode(void);
-extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
+extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, viewFovDeg;
 extern u16 camMode;
 extern u8 camUseOverride;
 static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
@@ -29,6 +29,6 @@ void startCamPathSegment(s16 pathTime, s16 fromIndex, s16 toIndex) {
     camToZ = *(s16 *) ((s8 *) toPt + 6);
     camPathTime = pathTime;
     camPathArmed = 1;
-    D_800BAB60 = 55.0f;
+    viewFovDeg = 55.0f;
     applyCameraMode();
 }
