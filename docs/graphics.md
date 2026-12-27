@@ -44,7 +44,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | Address | Function | What it does | Why it's here | Based on |
 | --- | --- | --- | --- | --- |
 | `0x80001DD0` | `func_80001DD0` |  | Calls guMtxF2L | Matched C |
-| `0x80001F70` | [func\_80001F70](../src/main/func_80001F70.c "[[func_80001F70]]") |  | Calls guMtxF2L | Matched C |
+| `0x80001F70` | `func_80001F70` |  | Calls guMtxF2L | Matched C |
 | `0x800060E8` | `func_800060E8` |  | Calls guMtxF2L | Matched C |
 | `0x80019198` | `func_80019198` |  | Calls guLookAtF, guMtxF2L | Matched C |
 | `0x8001941C` | `func_8001941C` |  | Calls guLookAtF, guMtxF2L, guPerspectiveF | Matched C |

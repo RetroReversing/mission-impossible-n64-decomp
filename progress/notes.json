@@ -1254,7 +1254,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ba30dfe58578e0689d8c649a354d08a210d1ba5d68f94b67ebc64f5908fb5c48"
  },
  {
-  "function": "_decodeChunk",
+  "function": "decodeChunk",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 376-byte function fingerprint 9bcc493cfdc339b97f15a8385841b45f2cdf9edf; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795875430.812211,
@@ -3213,7 +3213,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3855e29b20217f52efb5f1c10348337a0fb20768e4612797cdedc41b9e7754b3"
  },
  {
-  "function": "func_80066CB0",
+  "function": "fastArccos",
   "text": "Best 2000 (78.7%): clamp as if(x<-1)x=-1; else if(x>1)x=1; then if(x<0){t=-x*4095.0f; idx=(t>=2147483648.0f)? ((s32)(t-2147483648.0f)|0x80000000)&0xFFFF : (s32)t&0xFFFF; r=D_80092B28-(D_8008C530[idx]*D_80092B20);} else {t=x*4095.0f; ... r=D_8008C530[idx]*D_80092B30;} return (f32)r; with D_8008C530 as u16 array (lhu). Target has no stack frame; every variant I tried gets addiu sp,-0x10 (f64 r or the temp idx) \u2014 the frame is the first thing to remove. Also target uses bc1tl (likely) branches where gcc puts mov.s in the delay slot, and its second wrap uses the 0x80000000 OR on v1 before andi. Tried: f32 t declared at top (2015), ternary idx with u32 and no r (4120, much worse). Next step: try the clamp as two independent ifs and the wrap via a separate (u32) temp to kill the frame; try compiler_experiments for branch shape.",
   "by": "claude-haiku-79",
   "created_at": 1797199675.1221042,
@@ -3222,7 +3222,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f618b73501d53a31eea4ead8f321e7599189c4638beb055727c6dbc1ef409280"
  },
  {
-  "function": "func_8006F0A0",
+  "function": "seqLoadEnvelope",
   "text": "Best 1305 (86%): k = D_80092F60 as a local f64 (hoisted load, also seems to matter for the 'addiu sp,-8' frame the target has); a2 = arg1[0]; a1 = arg1+1; if (a2&0x80) {a2 = ((a2&0x7F)<<8)|*a1; a1++;}; e = *(u8**)(*(u8**)(arg0+0x70)+0x10) + a2*7; first=e[0] (1 if (s8)e[0]==0); stores to 0xB7, 0x60 (0x400/(s8)first), 0xB8, 0xBE, 0xB9, f32 0x54, 0xBF, 0xBA, f32 0x58, 0xC0, f32 0x5C; returns a1. Remaining: target has stack frame addiu sp,-8 and loads the constant after the flag test; candidate hoists lui/ldc1 first and has a3 pointer temps. Tried, worse: arg1++ style (1685), no local k (3000). Next step: try a 'f64 k' declared after a 4-byte local to force the 8-byte frame, and keep the flag branch reading via a1 without a separate a3.\nf64 local k hoisted, a1 pointer with flag branch\nscore 1305 (86.1%); stack frame and constant-load placement differ",
   "by": "claude-haiku-78",
   "created_at": 1797199711.398433,
@@ -3642,7 +3642,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:99320c94a81abbd339cf8f813b702cbf3bafc61f084468291a944731fc7e2ffc"
  },
  {
-  "function": "func_80001F70",
+  "function": "appendObjDisplayList",
   "text": "Best 3020 (saved draft with s8* pointer arithmetic and 0x40 sp10 array). Target is an N64 display-list builder: Gfx-style 8-byte writes (sw at (ptr), (ptr+4)) with ptr advanced by 8 after each command, and s0 holds the output pointer throughout. Our versions do not reproduce the pointer advances (target has addiu s0,s0,8 six times, move a0,s0 before each store). The Gfx-struct rewrite scored 3265 at revision 1e65308fda291ab65761, worse; in that draft the second w1 store was a leftover duplicate. Also the register assignment is off: target keeps arg1 in s1 and arg0-derived output in s0, we swap them. Next step: write it as a sequence of `Gfx *gp = *arg0; gp->w0 = ...; gp->w1 = ...; gp++;` lines so each store reads the current pointer, and keep arg1 in a named s32 * local so it lands in $s1.\nGfx struct pointer rewrite\n3265, worse than saved 3020",
   "by": "claude-haiku-78",
   "created_at": 1797206502.162126,
@@ -7434,6 +7434,14 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted for readability. Unknowns: func_800025A8/func_800025C0 (current item lookup, +0x6A is an id field), D_800862B0 bit meanings (4, 2, 1), and the sound-id switch (0x7D/0x7E/0x5F). Needs those named first.",
   "by": "claude-haiku-262",
   "created_at": 1798337313.351552,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "decodeChunk",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Readable pass not started: the body is SDK Acmd bit-packing macros (_a->words.w0/w1 with shifts and masks, plus #ifdef PORT pointer casts). Naming those needs the Acmd macro names, which were not found in this file; left for a helper who knows the audio SDK macros.\n\n[Released without compiling it once; notes not checked by a compile.] Same as the previous release: claim_readable keeps returning this function. Needs the audio SDK's Acmd macro names before a readable pass.",
+  "by": "claude-haiku-262",
+  "created_at": 1798339439.147927,
   "score_before": 0,
   "score_after": 0
  }

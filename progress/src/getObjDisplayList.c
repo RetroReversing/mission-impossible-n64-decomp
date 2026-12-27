@@ -2,7 +2,7 @@
 s32 loadCachedBank();
 extern s32 *bankSlots;
 
-s32 func_80054F14(void) {
+s32 getObjDisplayList(void) {
     s32 temp_a0;
     s32 var_v0;
     s32 var_v02;

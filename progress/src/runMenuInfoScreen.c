@@ -25,7 +25,7 @@ void func_8006C3A4(Cmd **);
 void emitCameraMatrices(Cmd **, s32, s32, f32 *, s32, s32, f32);
 void drawBlip(Cmd **, s16, u8);
 void func_80051DD8(Cmd **, s16, s16, s16, s16);
-void func_80001F70(Cmd **, Obj *);
+void appendObjDisplayList(Cmd **, Obj *);
 void drawMenuBox(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 s32 func_80028820(s32, u16);
 s32 getString(u16);
@@ -106,7 +106,7 @@ s32 runMenuInfoScreen(s16 index) {
             drawBlip(&g, menuInfoIcons[2].id, 0xFF);
             func_80051DD8(&g, menuInfoIcons[3].id, count, menuInfoIcons[4].id, index);
             PKT(0xED0A8164, 0x1C02E8);
-            func_80001F70(&g, &obj);
+            appendObjDisplayList(&g, &obj);
             if (alpha >= 0xA) {
                 alpha -= 0xA;
                 drawMenuBox(&g, 0x2A, 0x59, 0x70, 0xBA, 0x1E, 0x1E, 0xFF, alpha / 2);

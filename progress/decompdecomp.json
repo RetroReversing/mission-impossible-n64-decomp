@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798339397.3682392,
- "revision": 2162,
+ "saved_at": 1798339552.4328508,
+ "revision": 2167,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -364,10 +364,10 @@
    "matched_by": "manual-bf9adbf044bb4eee",
    "readable": true
   },
-  "func_80001F70": {
+  "appendObjDisplayList": {
    "vram": 2147491696,
    "matched_by": "manual-7367f20ce22a4541",
-   "readable": false
+   "readable": true
   },
   "updateObjects": {
    "vram": 2147492072,
@@ -4825,7 +4825,7 @@
    "matched_by": "manual-7571884291e14a5f",
    "readable": true
   },
-  "func_80054F14": {
+  "getObjDisplayList": {
    "vram": 2147831572,
    "matched_by": "autopilot",
    "readable": false
@@ -7100,10 +7100,10 @@
    "readable": false,
    "build": "src/main/func_80066C80.c"
   },
-  "func_80066CB0": {
+  "fastArccos": {
    "vram": 2147904688,
    "matched_by": "manual-4dd7b9b7afdf4f0c",
-   "readable": false
+   "readable": true
   },
   "approxAsin": {
    "vram": 2147905064,
@@ -7745,11 +7745,10 @@
    "matched_by": "claude-haiku-78",
    "readable": false
   },
-  "func_8006F0A0": {
+  "seqLoadEnvelope": {
    "vram": 2147938464,
    "matched_by": "manual-6b5749ca41dd4588",
-   "readable": false,
-   "build": "src/main/func_8006F0A0.c"
+   "readable": true
   },
   "audioInit": {
    "vram": 2147938840,
@@ -8932,25 +8931,22 @@
   "alAdpcmPull": {
    "vram": 2147987776,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/audio/alAdpcmPull.c"
+   "readable": true
   },
   "alRaw16Pull": {
    "vram": 2147988868,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/audio/alRaw16Pull.c"
+   "readable": true
   },
   "alLoadParam": {
    "vram": 2147989792,
    "matched_by": "autopilot",
    "readable": true
   },
-  "_decodeChunk": {
+  "decodeChunk": {
    "vram": 2147990220,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/_decodeChunk.c"
+   "readable": true
   },
   "func_8007BD2C": {
    "vram": 2147990828,
@@ -9532,7 +9528,7 @@
    "status": "open"
   },
   {
-   "name": "func_80001F70",
+   "name": "appendObjDisplayList",
    "vram": 2147491696,
    "size": 376,
    "status": "open"
@@ -14392,7 +14388,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054F14",
+   "name": "getObjDisplayList",
    "vram": 2147831572,
    "size": 68,
    "status": "open"
@@ -16756,7 +16752,7 @@
    "status": "open"
   },
   {
-   "name": "func_80066CB0",
+   "name": "fastArccos",
    "vram": 2147904688,
    "size": 376,
    "status": "open"
@@ -17458,7 +17454,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006F0A0",
+   "name": "seqLoadEnvelope",
    "vram": 2147938464,
    "size": 376,
    "status": "open"
@@ -18916,7 +18912,7 @@
    "status": "open"
   },
   {
-   "name": "_decodeChunk",
+   "name": "decodeChunk",
    "vram": 2147990220,
    "size": 376,
    "status": "open"
@@ -19683,6 +19679,12 @@
    "name": "drawModelObj",
    "address": 2147491280,
    "size": 416,
+   "kind": "func"
+  },
+  {
+   "name": "appendObjDisplayList",
+   "address": 2147491696,
+   "size": 376,
    "kind": "func"
   },
   {
@@ -21264,6 +21266,12 @@
    "kind": "func"
   },
   {
+   "name": "getObjDisplayList",
+   "address": 2147831572,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "drawOptionMenu",
    "address": 2147833148,
    "size": 968,
@@ -21495,6 +21503,12 @@
    "name": "drawSpriteRect",
    "address": 2147895576,
    "size": 4576,
+   "kind": "func"
+  },
+  {
+   "name": "fastArccos",
+   "address": 2147904688,
+   "size": 376,
    "kind": "func"
   },
   {
@@ -21759,6 +21773,12 @@
    "name": "getEepromMq",
    "address": 2147938320,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "seqLoadEnvelope",
+   "address": 2147938464,
+   "size": 376,
    "kind": "func"
   },
   {
@@ -22782,7 +22802,7 @@
    "kind": "func"
   },
   {
-   "name": "_decodeChunk",
+   "name": "decodeChunk",
    "address": 2147990220,
    "size": 376,
    "kind": "func"
@@ -24008,6 +24028,24 @@
   {
    "name": "farDepth",
    "address": 2148084296,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "arccosScaleNegSide",
+   "address": 2148084512,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "mathPi",
+   "address": 2148084520,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "arccosScale",
+   "address": 2148084528,
    "size": 8,
    "kind": "data"
   },
@@ -30522,6 +30560,7 @@
   "amBuildFrame": "audio",
   "amDmaGetPhysAddr": "audio",
   "amInit": "audio",
+  "appendObjDisplayList": "gfx",
   "applyWeaponSettings": "collision",
   "approxAsin": "math",
   "approxSpecialFunc": "audio",
@@ -30555,6 +30594,7 @@
   "computeRampRate": "audio",
   "cordicAtanVectoring": "math",
   "cordicSinCos": "audio",
+  "decodeChunk": "audio",
   "drawAnimatedObj": "gfx",
   "drawBoxQuad": "gfx",
   "drawChoiceMenu": "menu",
@@ -30586,6 +30626,7 @@
   "emitCameraMatrices": "camera",
   "engineTaskOp": "ai",
   "envStepRamp": "audio",
+  "fastArccos": "math",
   "findAreaHeight": "collision",
   "findPathAStar": "ai",
   "findSweepHit": "collision",
@@ -30683,6 +30724,7 @@
   "scriptSpawnShot": "ai",
   "scriptStartActorPairCam": "camera",
   "selectMenuSubItem": "menu",
+  "seqLoadEnvelope": "audio",
   "setCamFollowGoal": "camera",
   "setCameraPathActive": "camera",
   "setCameraRail": "camera",

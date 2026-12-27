@@ -41,7 +41,7 @@
 <g><title>drawModelObj: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80001F70: {&#x27;matched&#x27;: 1}</title>
+<g><title>appendObjDisplayList: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateObjects: {&#x27;matched&#x27;: 1}</title>
@@ -2471,7 +2471,7 @@
 <g><title>loadCachedBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054F14: {&#x27;matched&#x27;: 1}</title>
+<g><title>getObjDisplayList: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80054F58: {&#x27;matched&#x27;: 1}</title>
@@ -3653,7 +3653,7 @@
 <g><title>func_80066C80: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066CB0: {&#x27;matched&#x27;: 1}</title>
+<g><title>fastArccos: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>approxAsin: {&#x27;matched&#x27;: 1}</title>
@@ -4004,7 +4004,7 @@
 <g><title>func_8006F060: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006F0A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>seqLoadEnvelope: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioInit: {&#x27;matched&#x27;: 1}</title>
@@ -4733,7 +4733,7 @@
 <g><title>alLoadParam: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>_decodeChunk: {&#x27;matched&#x27;: 1}</title>
+<g><title>decodeChunk: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alAuxBusPull: {&#x27;aside&#x27;: 1}</title>

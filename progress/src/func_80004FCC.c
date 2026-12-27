@@ -58,7 +58,7 @@ static inline void quatRotZ(Quat *out, f32 angle) {
     out->z = s * q.w + c * q.z;
 }
 
-f32 func_80066CB0(f32);
+f32 fastArccos(f32);
 extern f64 D_800911C8;
 
 void func_80004FCC(s32 arg0, s32 arg1, u16 arg2, f32 arg3, Quat *arg4) {
@@ -103,7 +103,7 @@ void func_80004FCC(s32 arg0, s32 arg1, u16 arg2, f32 arg3, Quat *arg4) {
         dot = -dot;
     }
     if (__builtin_fabs(dot - 1.0f) > D_800911C8) {
-        theta = func_80066CB0(dot);
+        theta = fastArccos(dot);
         inv = 1.0f / sinf(theta);
         s1 = arg3;
         s0 = sinf((1.0f - s1) * theta) * inv;

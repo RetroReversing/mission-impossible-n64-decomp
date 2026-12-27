@@ -5,7 +5,7 @@ s32 shellSort(void *, s32, s32, void *);
 s32 compareDepthZ();
 void drawAnimatedObj(PGfx **, PObj *);
 void drawModelObj(PGfx **, PObj *);
-void func_80001F70(PGfx **, PObj *);
+void appendObjDisplayList(PGfx **, PObj *);
 void drawSplitModel(PGfx **, PObj *);
 void func_80030978(PGfx **, PObj *);
 void func_800378B8(PGfx **, PObj *);
@@ -28,7 +28,7 @@ void drawDepthSorted(PGfx **gfx) {
                 switch (e->obj->type) {
                 case 0: drawAnimatedObj(gfx, e->obj); break;
                 case 1: drawModelObj(gfx, e->obj); break;
-                case 2: func_80001F70(gfx, e->obj); break;
+                case 2: appendObjDisplayList(gfx, e->obj); break;
                 }
                 break;
             case 1: drawSplitModel(gfx, e->obj); break;
