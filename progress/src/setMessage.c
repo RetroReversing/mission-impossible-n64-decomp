@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 void func_80026A24(void);
-void func_8002727C(s32);
+void setMenuPendingFlag4(s32);
 s32 playSoundAt(s32, s32, s32);
 s32 strlen(s8 *);
 extern s16 D_800862E0;
@@ -45,11 +45,11 @@ void setMessage(s8 *text, s16 duration) {
         }
     }
     if ((strlen(text) == 1) && (*(u8 *) text == 0xA)) {
-        func_8002727C(0);
+        setMenuPendingFlag4(0);
         messageSrc = NULL;
         D_800A9648 = -1;
     } else {
-        func_8002727C(1);
+        setMenuPendingFlag4(1);
         messageSrc = text;
         func_80026A24();
         D_800A9648 = duration;

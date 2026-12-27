@@ -10470,12 +10470,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1795877145.303244,
-   "attempt_id": 1267015354112,
-   "source_sha256": "cd1f23d8956182d1c30414c5d89b86f43796e8c7af0af67f2d3e1b15c7324a49",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "36b36332ccfdb3cc93b5303e7f48e2a324ff8dceeacb82921b8b92bdae59970f",
+   "recorded_at": 1798352342.4132931,
+   "attempt_id": 1267015363505,
+   "source_sha256": "63e7e1644406faa40724be2039fe45a0aebd1fb52a233041d901012e87916536",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -10489,7 +10489,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -10511,7 +10511,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -10520,24 +10520,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "fb424797f773976c0b2916a7a961322308b96e18f9d449e362bd74af9cd45b7b",
    "relocations_sha256": "7bf8ee11904de93f26c6f32cc1f1320c1dd4541cb8ad225c5b21f64f0b1c174c",
@@ -10840,7 +10825,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8000D4B4": {
+  "silenceIdleVoices": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -10850,12 +10835,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1795876863.169986,
-   "attempt_id": 1267015353987,
-   "source_sha256": "743921ffc749fbd89175f09b890b381746eb0c8b72d1179c48be788888ae358b",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "bccc648c0adb0838a2584d3281742a663d60482786968c6fa3782120e017bbcb",
+   "recorded_at": 1798352474.324084,
+   "attempt_id": 1267015363513,
+   "source_sha256": "237843de424e1d8318650a934e68e9bd04371eab3ad63c6f001917b420a57d6d",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -10869,7 +10854,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -10891,7 +10876,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -10900,24 +10885,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "d9faa2aa46c3a9d4990eb0e247462646e5b48f1be1d037793fa742c56fefa797",
    "relocations_sha256": "736c0368f614a6f9c17a3b749b222bd006f986d2294855fde9ef06c485305aa5",
@@ -18945,12 +18915,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1797181949.214905,
-   "attempt_id": 1267015357683,
-   "source_sha256": "0a51ecb249622c640fcb41e0e05d9ac7c616e1afff111e1427e50ae2b85ac040",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "ef10d2a2725b2076d2a02988a2b76aac0ffa8d45d6f3852d04a034c435075a4e",
+   "recorded_at": 1798352378.027807,
+   "attempt_id": 1267015363508,
+   "source_sha256": "3612960386e0a29a7539a24b76744f88dd0b81a88fe74db0f2f1afdb3f6c5fa2",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -18964,7 +18934,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -18986,7 +18956,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -18995,24 +18965,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "a63f838d570e62cf8f65bd1d27b776f14133746ca2e495996b5c576d0b9add46",
    "relocations_sha256": "18eff19fc265c793e4c8d62445b45b91a5a312c660d3b06d966286d1567a0796",
@@ -26120,7 +26075,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8002727C": {
+  "setMenuPendingFlag4": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -29050,12 +29005,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1797195157.389316,
-   "attempt_id": 1267015358745,
-   "source_sha256": "1c8032832480766a4bce2a372ec9d47f621c676361273eb2515335ad8bfde9c9",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "59ed82d18cea846b3f615cc3174ef1a671831b5bf5d2c32f328e6022c20f3f63",
+   "recorded_at": 1798352417.883378,
+   "attempt_id": 1267015363510,
+   "source_sha256": "6004d4097de4ca7ca737f90975ea3a6bd926ff42edc8d3b6ec39d61cdc3aabfb",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -29069,7 +29024,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -29091,7 +29046,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -29100,24 +29055,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "44f6eb96e63b3c5affa6bb46677b3067bff75802b63c8b787a2787982af31aa3",
    "relocations_sha256": "8b520588d724a1178d24404029d3bd1f0984efff378781e58d1099ce5c23a6a7",
@@ -48295,12 +48235,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "2e06a91866a4883afc7b869624d43a2d798cb053fa13ff7362157944e4e402d4",
-   "recorded_at": 1798251348.935872,
-   "attempt_id": 1267015362168,
-   "source_sha256": "7acac97c5dcc6bc71e97b67ba77ff0fa8986366ceca7e2e64d151f3994bde181",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "59ed82d18cea846b3f615cc3174ef1a671831b5bf5d2c32f328e6022c20f3f63",
+   "recorded_at": 1798352437.8205812,
+   "attempt_id": 1267015363511,
+   "source_sha256": "6176b2ded2ddce560cd584bdeb0a5f02c97e329370dda952eb72a164e3652c37",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -48336,7 +48276,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -48345,24 +48285,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "3699655fed1f068dd03abfacddda17620d4a0fd4ef5e481d0c3eb02bb58a308a",
    "relocations_sha256": "3d4ed58274826e92187ef951af2ab94ef1ec73bde2db948876cc0dcc25346b93",
@@ -71000,7 +70925,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80058FC4": {
+  "scriptGetInteractorLinkField6C": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -71010,12 +70935,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1795876863.4878259,
-   "attempt_id": 1267015353994,
-   "source_sha256": "c729d13bf1a8a01225e33ced0cb03383c9bef7ec4315724ecc4983e3155a6c69",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "83d378fbb63b7f0821d605dbd3ff78e4f30fa98a7f0a5d145a4d645da08c1891",
+   "recorded_at": 1798352500.100799,
+   "attempt_id": 1267015363514,
+   "source_sha256": "5a2f2903c95e2780e8c54ed439ee9c80fee508c6beda2e3f10de3537d4f56b50",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -71029,7 +70954,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -71051,7 +70976,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -71060,24 +70985,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "6a71779bd49623e4b6fb9fd6067f35e68a2e4335bf6d7d648804df4af1d4fe8a",
    "relocations_sha256": "575548c58509959908d70186b1236a859c40bb004d63c9b60096aa8d7907fa44",
@@ -76505,7 +76415,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8005B500": {
+  "freeAllTaskSlots": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -76515,12 +76425,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1797186139.261481,
-   "attempt_id": 1267015358038,
-   "source_sha256": "478abf93e245be53ddd245988d6524569ffdefde633a7689d11990a5523406bf",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "ef10d2a2725b2076d2a02988a2b76aac0ffa8d45d6f3852d04a034c435075a4e",
+   "recorded_at": 1798352375.142025,
+   "attempt_id": 1267015363506,
+   "source_sha256": "2d412bc2853eb32057f60fd6c711e3e0d725aba9e973a13bcb87f9dfe88cc1cc",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -76534,7 +76444,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -76556,7 +76466,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -76565,24 +76475,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "c27f02ed87ee52955d414f76e8466985fa9cc90d9d973227c11d5e7b08baedf4",
    "relocations_sha256": "0f26e6728f94023305eb8b8ce5a5979f2988e5d3fdb433a19d6efc45176e42e9",
@@ -78120,7 +78015,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8005D118": {
+  "scriptOtherActorUpdateMotion": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -78130,12 +78025,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1795876869.6846678,
-   "attempt_id": 1267015354000,
-   "source_sha256": "5968606d780b8d2bbdf680103efb7a5715494edad9a7924cdf9c470b1fd15bd3",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "33d3c2511a88f69ca559fbe004d0c923573397f397f8f0eec1b0cb9cf7c4b645",
+   "recorded_at": 1798352544.186344,
+   "attempt_id": 1267015363516,
+   "source_sha256": "3b8f9f2b875cd256838686e79a74f7485b917ee6965f8c39ffb12333c3072b5c",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -78149,7 +78044,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -78171,7 +78066,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -78180,24 +78075,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "f2e33d258bbe037205aa36c977ad57e5b1350e143f13909eb985ec6d2f649d99",
    "relocations_sha256": "b45446d085ca412d82a3943b658691df3796feb905d368e123e3c4491032511d",
@@ -78990,7 +78870,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8005D8A4": {
+  "scriptAddInteractorRadarBody": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -79000,12 +78880,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1795876872.260277,
-   "attempt_id": 1267015354010,
-   "source_sha256": "3bad51dc1a3b0123b84b6e1be447bdbf537ce7340f18682d0a567a73ef8ca5d1",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "33d3c2511a88f69ca559fbe004d0c923573397f397f8f0eec1b0cb9cf7c4b645",
+   "recorded_at": 1798352544.067986,
+   "attempt_id": 1267015363515,
+   "source_sha256": "3fe26db46e27efad4c2f2f657d8930eac25e4bc2f0a2a616c7aba56fe76555ce",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -79019,7 +78899,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -79041,7 +78921,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -79050,24 +78930,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "e068d01dabe44466d80771f9a114d7bcb487d68edb6eedc006730659762eb503",
    "relocations_sha256": "75f55d15c264538c11f45c3036b9918b6c8548bcfca8128492f13f93f31f848a",
@@ -79075,7 +78940,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8005D8FC": {
+  "scriptOtherActorRemoveFromRadar": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -91155,7 +91020,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80062924": {
+  "scriptPopValue": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -91165,12 +91030,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "2e06a91866a4883afc7b869624d43a2d798cb053fa13ff7362157944e4e402d4",
-   "recorded_at": 1798251050.73295,
-   "attempt_id": 1267015362161,
-   "source_sha256": "f8a27a8d17916b48dca25ec8a4fe5adbcd6a061daac5180809dc4c45b5cdf056",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "59ed82d18cea846b3f615cc3174ef1a671831b5bf5d2c32f328e6022c20f3f63",
+   "recorded_at": 1798352414.1915,
+   "attempt_id": 1267015363509,
+   "source_sha256": "db9b380e264849e02bb9694cc9ceaac97328df47374c699b0fd45e47f7e2a600",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -91206,7 +91071,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -91215,24 +91080,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "f392a30c8cee6b297f25496074747bac16537a7e66ec78db629168d751d4e842",
    "relocations_sha256": "d193b5a8f31fffbc8d16fd2ad098a6e324d6877a3373f892caabaae5cb0fba95",
@@ -104310,7 +104160,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8006FF10": {
+  "getChannelIdByKey": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -104320,12 +104170,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1797188508.514923,
-   "attempt_id": 1267015358220,
-   "source_sha256": "cb8700f5939323286253834bfc575712f41fef836955e0a7f7e5441ecc4034e4",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "f82d0cc0795f9bab7650eafac34bb3b183bd1a841e50340a1d808ff41cdf31b1",
+   "recorded_at": 1798352450.45742,
+   "attempt_id": 1267015363512,
+   "source_sha256": "dd5365eeed8b5bc9967f735c60310d24a38eccd8c0875aaabc43ad1ba35b5411",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -104339,7 +104189,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -104361,7 +104211,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -104370,24 +104220,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "7e8f4ce8d5ba20a599208561479e5e9ed5c79433401a155b327a46fb07f0dac9",
    "relocations_sha256": "82ee0f94b9a605bd3364fa251820c7d1b8c9231afbb24d354bfcce95bf57279c",
@@ -123746,12 +123581,12 @@
   "296b0b649f91683a437bc95174421d043bd3b3cbc8ffddbff2d59f6356036eb2": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 objHasFlags(void *, s32); /* matched callee */\nM2C_UNK getSoundVolumeAndPan(void *, u8 *, u8 *);          /* extern */\nM2C_UNK func_8006FA68(s32, u8);                     /* extern */\nM2C_UNK func_8006FAC8(s32, u8);                     /* extern */\nextern u16 D_80086232;\nextern u8 D_80086235;\nextern s32 soundHandle;\nextern void *soundSourceObj;\n\n/* Updates the playing sound's volume and pan from its source object, or centers it at full volume when there is no source. */ void updateSoundVolumeAndPan(void) {\n    u8 volume;\n    u8 pan;\n\n    if ((D_80086232 != 0xFFFF) && (soundHandle != 0)) {\n        if ((soundSourceObj != NULL) && !(objHasFlags(soundSourceObj, 0x20) & 0xFF)) {\n            getSoundVolumeAndPan(soundSourceObj, &volume, &pan);\n        } else {\n            pan = 0x80;\n            volume = D_80086235;\n        }\n        func_8006FA68(soundHandle, volume);\n        func_8006FAC8(soundHandle, pan);\n    }\n}\n",
   "7f8243287e9dd2f122422ea734aebb8e05c6d75a3d46b4c846f5a8900bafed3d": "typedef struct { s32 id; void *pos; u16 sound; u16 delay; } Slot;\nextern Slot soundSlots[];\nextern u8 soundReverb;\nu8 objHasFlags(void *, s32);\nvoid stopSoundSlot(u16);\ns32 func_8006F79C(s32, s32, s32, s32, s32);\ns32 func_8006FA10(s32);\nvoid getSoundVolumeAndPan(void *, u8 *, u8 *);\nvoid func_8006FA68(s32, u8);\nvoid func_8006FAC8(s32, u8);\nvoid setVoiceReverb(s32, u8);\n\n/* Per frame, updates the 8 sound slots: restarts a slot's sound after its delay while its object is audible, stops sounds that are silent or flagged 0x20, and applies volume, pan and reverb to playing voices. */ /* Per frame, updates the 8 sound slots: restarts a slot's sound while its object is still audible, stops it when the object is silent or out of range, and applies volume, pan and reverb to the playing voice. */ void updateSoundSlots(void) {\n    u8 volume;\n    u8 pan;\n    u16 slot;\n\n    for (slot = 0; slot < 8; slot++) {\n        if (soundSlots[slot].id != 0) {\n            if (func_8006FA10(soundSlots[slot].id) != 0) {\n                if (soundSlots[slot].pos != NULL) {\n                    if (objHasFlags(soundSlots[slot].pos, 0x20)) {\n                        stopSoundSlot(slot);\n                    } else {\n                        getSoundVolumeAndPan(soundSlots[slot].pos, &volume, &pan);\n                        if (volume != 0) {\nfunc_8006FA68(soundSlots[slot].id, volume);\n                        func_8006FAC8(soundSlots[slot].id, pan);\n                        if (soundReverb != 0) {\n                            setVoiceReverb(soundSlots[slot].id, soundReverb);\n                        }\n                        } else {\n                            stopSoundSlot(slot);\n                        }\n                    }\n                }\n            } else if (soundSlots[slot].delay == 0) {\n                soundSlots[slot].id = 0;\n            } else if (soundSlots[slot].delay != 0xFFFF) {\n                soundSlots[slot].delay--;\n                if (soundSlots[slot].pos != NULL) {\n                    getSoundVolumeAndPan(soundSlots[slot].pos, &volume, &pan);\n                } else {\n                    volume = 0x80; pan = 0x80;\n                }\n                if (volume != 0) {\n                    soundSlots[slot].id = func_8006F79C(soundSlots[slot].sound, volume, pan, 0, -1);\n                    if (soundReverb != 0 && soundSlots[slot].pos != NULL) {\n                        setVoiceReverb(soundSlots[slot].id, soundReverb);\n                    }\n                } else {\n                    soundSlots[slot].id = 0;\n                }\n            }\n        }\n    }\n}\n",
   "51a3575f82bc3ac81fcd22f7139506a0e24c6396bd4e6aa72b5f8693b342e473": "typedef struct { s32 id; void *pos; u16 sound; u16 delay; } Slot;\nextern Slot D_80093900[];\nextern u8 D_80086237;\nvoid *getPlayer(void);\ns32 func_8006F79C(s32, s32, s32, s32, s16);\nvoid getSoundVolumeAndPan(void *, u8 *, u8 *);\nvoid func_8006F9A0(s32, s32);\nvoid func_8006FC34(s32, u8);\n\nstatic inline u16 find_slot(u16 sound) {\n    u16 oldest = 0xFFFF;\n    u16 same = 0xFFFF;\n    u32 min = -1;\n    u16 i;\n    u16 r;\n\n    for (i = 0; i < 8; i++) {\n        if (D_80093900[i].id == 0) {\n            break;\n        }\n        if (D_80093900[i].delay != 0xFFFF) {\n            if (D_80093900[i].sound == sound) {\n                same = i;\n            }\n            if ((u32) D_80093900[i].id < min) {\n                oldest = i;\n                min = D_80093900[i].id;\n            }\n        }\n    }\n    if (i < 8) {\n        r = i;\n    } else {\n        r = oldest;\n        if (same != 0xFFFF) {\n            r = same;\n        }\n        if (r != 0xFFFF) {\n            func_8006F9A0(D_80093900[r].id, 0);\n        }\n    }\n    return r;\n}\n\nstatic inline s16 prio(void *pos, u16 delay) {\n    if (delay == 0xFFFF || pos == getPlayer() || pos == NULL) {\n        return 0xFF;\n    }\n    return -1;\n}\n\nstatic inline u16 play(u16 slot, u16 snd, void *pos, u16 delay, u8 vol, u8 pan) {\n    s32 id;\n\n    id = func_8006F79C(snd, vol, pan, 0, prio(pos, delay));\n    D_80093900[slot].id = id;\n    if (id != 0) {\n        if (pos != NULL && D_80086237 != 0) {\n            func_8006FC34(id, D_80086237);\n        }\n        return slot;\n    }\n    return 0xFFFF;\n}\n\n/* Plays a sound from a source position (NULL for no position), using the volume and pan from that position; reuses a slot already playing the same sound, else the oldest one. Returns the slot, or 0xFFFF if it is silent or no slot is free. */ u16 playSoundAt(u16 soundId, void *srcPos, u16 startDelay) {\n    u8 vol;\n    u8 pan;\n    u16 slot;\n\n    if (srcPos != NULL) {\n        getSoundVolumeAndPan(srcPos, &vol, &pan);\n    } else {\n        vol = 0x80;\n        pan = 0x80;\n    }\n    if (vol != 0) {\n        slot = find_slot(soundId);\n\n        if (slot != 0xFFFF) {\n            D_80093900[slot].sound = soundId;\n            D_80093900[slot].pos = srcPos;\n            D_80093900[slot].delay = startDelay;\n            slot = play(slot, soundId, srcPos, startDelay, vol, pan);\n        }\n    } else {\n        slot = 0xFFFF;\n    }\n    return slot;\n}\n",
-  "cd1f23d8956182d1c30414c5d89b86f43796e8c7af0af67f2d3e1b15c7324a49": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8006F9A0(s32, M2C_UNK);                /* extern */\nextern M2C_UNK D_80093900;\n\nvoid func_8000D254(s32 arg0) {\n    s32 temp_a0;\n    s32 temp_a0_2;\n    s32 temp_s0;\n\n    temp_a0 = arg0 & 0xFFFF;\n    if (temp_a0 != 0xFFFF) {\n        temp_s0 = temp_a0 * 0xC;\n        temp_a0_2 = *((M2C_UNK *)((s8 *)&D_80093900 + temp_s0));\n        if (temp_a0_2 != 0) {\n            func_8006F9A0(temp_a0_2, 0);\n            *((M2C_UNK *)((s8 *)&D_80093900 + temp_s0)) = 0;\n        }\n    }\n}\n",
+  "63e7e1644406faa40724be2039fe45a0aebd1fb52a233041d901012e87916536": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK setSoundHandleSpeed(s32, M2C_UNK);\nextern M2C_UNK soundSlots;\n\n/* Stops the sound in a slot (12-byte entries, handle at offset 0) and clears the slot. Slot 0xFFFF means none. */\nvoid stopSoundSlot(s32 slot) {\n    s32 index;\n    s32 handle;\n    s32 offset;\n\n    index = slot & 0xFFFF;\n    if (index != 0xFFFF) {\n        offset = index * 0xC;\n        handle = *((M2C_UNK *)((s8 *)&soundSlots + offset));\n        if (handle != 0) {\n            setSoundHandleSpeed(handle, 0);\n            *((M2C_UNK *)((s8 *)&soundSlots + offset)) = 0;\n        }\n    }\n}",
   "fb8d0ac7bb986d947ed1fed185fde6e338f048012ab2bb16382f2815b416f461": "typedef s32 M2C_UNK;\ntypedef struct { void *p0; void *p4; u16 p8; u16 pA; } Ent;\nextern Ent soundSlots[];\nM2C_UNK func_8006F9A0(s32, M2C_UNK, M2C_UNK);\n\n/* Sets the sound id stored at obj+0x7A. If a sound slot already plays this object's old id, it stops that sound first. */ void objSetSoundId(void *obj, u16 soundId) {\n    u16 slot;\n    u16 noSlot;\n\n    noSlot = 0xFFFF;\n    if (*(u16 *)((s8 *)obj + 0x7A) != 0) {\n        slot = 0;\n        do {\n            if (soundSlots[slot].p4 == obj) {\n                if (soundSlots[slot].p8 == *(u16 *)((s8 *)obj + 0x7A)) {\n                    if (slot != noSlot) {\n                        if (soundSlots[slot].p0 != 0) {\n                            func_8006F9A0((s32)soundSlots[slot].p0, 0, noSlot);\n                            soundSlots[slot].p0 = 0;\n                        }\n                    }\n                    break;\n                }\n            }\n            slot++;\n        } while (slot < 8);\n    }\n    *(u16 *)((s8 *)obj + 0x7A) = soundId;\n}\n",
   "4eef1aa590456b93a8668d7ed1d4f03e7487a6861c49bd1fd00a759bb33d4c54": "typedef struct { s32 h; s32 b; s32 c; } Slot;\nextern Slot soundSlots[];\ns32 setSoundHandleSpeed(s32, s32);\n\n/* Stops every sound slot that holds a handle: sets the handle's speed to 0, then clears the slot. */\nvoid stopSoundSlots(void) {\n    u16 i;\n\n    for (i = 0; i < 8; i++) {\n        if (i != 0xFFFF) {\n            if (soundSlots[i].h != 0) {\n                setSoundHandleSpeed(soundSlots[i].h, 0);\n                soundSlots[i].h = 0;\n            }\n        }\n    }\n}",
   "8b9dcf3ad5f1b9740e17ccb50a610853c80e7365df21215ab338d5364da66284": "extern s32 soundSlots;\nvoid setChannelValueByOwner(s32, s16);\nvoid setVoiceChannelsByOwner(s32, s32);\n\n/* Applies new values to the voice channels of a sound slot's owner; a value of -1 leaves that parameter unchanged. */ void setSoundSlotParams(s32 slotId, s16 primaryValue, s32 secondaryValue) {\n    s32 slotIdx;\n    s32 ownerId;\n    s32 secondaryS16;\n    s32 slotOffset;\n    s32 unusedV0;\n\n    slotIdx = slotId & 0xFFFF;\n    if (slotIdx != 0xFFFF) {\n        slotOffset = (slotIdx * 3) << 2;\n        ownerId = *((s32 *)((s8 *)&soundSlots + slotOffset));\n        if (ownerId != 0) {\n            if (primaryValue != -1) {\n                setChannelValueByOwner(ownerId, primaryValue);\n            }\n            secondaryS16 = secondaryValue << 0x10 >> 0x10;\n            if (secondaryS16 != -1) {\n                setVoiceChannelsByOwner(*((s32 *)((s8 *)&soundSlots + slotOffset)), secondaryS16);\n            }\n        }\n    }\n}\n",
   "2d1cefe408baf4acac54e02b75acf893d629c6e64c2cc2c3060a032f929aabd3": "/* adapted from similar verified C in func_80275690_code_8026FBC8 in TOP GEAR RALLY 2 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8006F924(M2C_UNK);                         /* extern */\n\ns32 func_8000D494(void) {\n    return func_8006F924(2) & 65535;\n}\n",
-  "743921ffc749fbd89175f09b890b381746eb0c8b72d1179c48be788888ae358b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8006F924(s32); /* matched callee */\nM2C_UNK func_8006F8A4(M2C_UNK, M2C_UNK);            /* extern */\nextern s32 D_800938E8;\nextern s32 D_800938F0;\n\nvoid func_8000D4B4(void) {\n    if (func_8006F924(2) & 0xFFFF) {\n        func_8006F8A4(2, 0);\n        do {\n\n        } while (func_8006F924(2) & 0xFFFF);\n    }\n    D_800938E8 = 0;\n    D_800938F0 = 0;\n}\n",
+  "237843de424e1d8318650a934e68e9bd04371eab3ad63c6f001917b420a57d6d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 countVoicesMatching(s32); /* matched callee */\nM2C_UNK setVoiceFade(M2C_UNK, M2C_UNK);            /* extern */\nextern s32 D_800938E8;\nextern s32 soundHandle;\n\n/* Fades out all idle audio voices and waits until none are left, then clears the sound handle and the D_800938E8 value. */ void silenceIdleVoices(void) {\n    if (countVoicesMatching(2) & 0xFFFF) {\n        setVoiceFade(2, 0);\n        do {\n\n        } while (countVoicesMatching(2) & 0xFFFF);\n    }\n    D_800938E8 = 0;\n    soundHandle = 0;\n}\n",
   "e11be7b0dd00ccca96039f493107f45cdce50d5807f87d1e3edfa8ef3687630f": "s32 countVoicesMatching(s32);\nvoid setVoiceFade(s32, s32);\nextern u16 D_80086230;\nextern u16 D_80086232;\nextern s32 D_800938E4;\nextern s32 D_800938E8;\nextern s32 D_800938EC;\nextern s32 soundHandle;\nextern u16 D_800938F8;\nextern u16 D_800938FA;\nextern u8 D_800938FC;\n\n/* Fades out the voices in group 2, waits until none are left, then resets the sound state globals. */\nvoid resetSoundState(void) {\n    if (countVoicesMatching(2) & 0xFFFF) {\n        setVoiceFade(2, 0);\n        do {\n        } while (countVoicesMatching(2) & 0xFFFF);\n    }\n    D_800938E8 = 0;\n    soundHandle = 0;\n    D_800938E4 = 0;\n    D_80086230 = 0xFFFF;\n    D_800938E8 = 0;\n    D_800938F8 = 0xFFFF;\n    D_800938FC = 0x80;\n    D_800938EC = 0;\n    D_80086232 = 0xFFFF;\n    soundHandle = 0;\n    D_800938FA = 0xFFFF;\n}\n",
   "f7802d7f3ff78635c972c2d3719901cb3aae05a963fcf73a2126ef68cd7a186c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8006F924(s32); /* matched callee */\ns32 MusBankStartSong(void *, s32); /* matched callee */\ns32 func_80068BB4(s32, s32, s32);                   /* extern */\nM2C_UNK func_8006F8A4(M2C_UNK, M2C_UNK);            /* extern */\nM2C_UNK func_8006FAC8(s32, M2C_UNK);                /* extern */\nM2C_UNK func_8006FBA8(s32, M2C_UNK);                /* extern */\nextern u16 D_80086230;\nextern u16 D_80086232;\nextern s8 D_80086234;\nextern u8 D_800899C8;\nextern void *D_800938D4;\nextern s32 sfxBank;\nextern s32 D_800938E0;\nextern s32 D_800938E4;\nextern s32 D_800938E8;\nextern s32 D_800938EC;\nextern s32 D_800938F0;\n\n/* Switches the music to trackId. Stops the playing song first, and starts the new one once its bank is loaded. Does nothing if the track is already set. */ void setMusicTrack(u16 trackId) {\n    s32 songHandle;\n\n    (*(u8 *)&D_80086234) = 0x80;\n    if (D_80086232 != 0xFFFF) {\n        if (func_8006F924(2) & 0xFFFF) {\n            func_8006F8A4(2, 0);\n            do {\n\n            } while (func_8006F924(2) & 0xFFFF);\n        }\n        D_800938E8 = 0;\n        D_800938F0 = 0;\n        D_80086232 = 0xFFFF;\n        D_800938EC = 0;\n    }\n    if (D_80086230 != (trackId & 0xFFFF)) {\n        if (func_8006F924(2) & 0xFFFF) {\n            func_8006F8A4(2, 0);\n            do {\n\n            } while (func_8006F924(2) & 0xFFFF);\n        }\n        D_800938E8 = 0;\n        D_800938F0 = 0;\n        D_80086230 = trackId;\n        D_800938E4 = D_800938E0;\n        if (!(func_80068BB4(sfxBank, trackId & 0xFFFF, D_800938E0) & 0xFF)) {\n            D_800938E8 = 0;\n            D_80086230 = 0xFFFF;\n            D_800938E4 = 0;\n            return;\n        }\n        goto block_11;\n    }\nblock_11:\n    if (D_800938E8 == 0) {\n        songHandle = MusBankStartSong(D_800938D4, D_800938E4);\n        D_800938E8 = songHandle;\n        func_8006FAC8(songHandle, 0x80);\n        if (D_800899C8 != 0) {\n            func_8006FBA8(D_800938E8, 0xC0);\n        }\n    }\n}\n",
   "ee5edd50b7b7d6adb97b204069d70177c794b72f48291b863a3cf04a5864c88b": "void func_8000D5B0(s32);\nvoid func_8006FA68(s32, s32);\nextern s8 D_80086234;\nextern s32 D_800938E8;\n\nvoid func_8000D73C(s32 arg0, s32 arg1) {\n    func_8000D5B0(arg0 & 0xFFFF);\n    if (D_800938E8 != 0) {\n        func_8006FA68(D_800938E8, arg1 & 0xFF);\n    }\n    D_80086234 = arg1;\n}\n",
@@ -123857,7 +123692,7 @@
   "7b9e4d745f6e7cb1a4981f608c057c61dc069732f25196b4c31eb37e4691c92e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nf32 wrapAngleDeg(f32); /* matched callee */\nM2C_UNK rotateVec2Deg(f32, f32 *, f32 *);           /* extern */\nextern struct { f32 value; } camYaw;\nextern u16 camMode;\nextern void *camTarget;\nextern s16 D_800BAB9C;\n\n/* Writes (x, y) rotated by the camera yaw to outX/outY. In follow modes the yaw is first set from the target's heading. */ void cameraRotateXZ(f32 *outX, f32 *outY, f32 x, f32 y) {\n    f32 targetYaw;\n\n    if ((D_800BAB9C == 0) || ((camMode & 0x20) && ((u16) camMode < 0x40U)) || ((camMode & 0x100) && ((u16) camMode < 0x200U))) {\n        targetYaw = M2C_FIELD(camTarget, f32 *, 0x44) + 180.0f;\n        camYaw.value = targetYaw;\n        camYaw.value = wrapAngleDeg(targetYaw);\n    }\n    *outX = x;\n    *outY = y;\n    rotateVec2Deg(camYaw.value, outX, outY);\n}\n",
   "4601be5990dc801b50462eae708267158e23e450e2dc7dae2639fd33397dab4a": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nf32 wrapAngleDeg(f32); /* matched callee */\nM2C_UNK rotateVec2Deg(f32, f32 *, f32 *);           /* extern */\nextern struct { f32 value; } camYaw;\n\n/* Rotates the local offset (localX, localZ) by the heading plus 180 degrees, so it points behind the heading. */\nvoid offsetBehindHeading(f32 heading, f32 *outX, f32 *outZ, f32 localX, f32 localZ) {\n    f32 yaw;\n\n    yaw = heading + 180.0f;\n    camYaw.value = yaw;\n    camYaw.value = wrapAngleDeg(yaw);\n    *outX = localX;\n    *outZ = localZ;\n    rotateVec2Deg(camYaw.value, outX, outZ);\n}",
   "42b56d119a6b50272608a08bd8825788a979815ac8f0148df7a98a88d14ab28f": "void decayCamPointFlags(void);\ns32 loadBank(void *, u32);\ntypedef struct { s32 m0; s32 m4; s32 m8; s32 mC; s32 m10; s32 e[1]; } Bank;\ntypedef struct { Bank *p; } BankRef;\nextern BankRef camPathTable;\n\n/* Loads camera path bank 6 from the pak table, stores it in camPathTable, turns its stored offsets into pointers, then decays the point flags. */\nvoid loadCamPathBank(void *pak) {\n    s32 i;\n    s32 *entry;\n    s32 bank = loadBank(pak, 6);\n    BankRef *ref = &camPathTable;\n\n    ref->p = (Bank *)bank;\n    camPathTable.p->m4 = (s32)ref->p + camPathTable.p->m4;\n    camPathTable.p->mC = (s32)ref->p + camPathTable.p->mC;\n    entry = (s32 *)((s32)ref->p + 0x14);\n    for (i = 0; i < camPathTable.p->m10; i++) {\n        *entry = (s32)ref->p + *entry;\n        entry++;\n    }\n    decayCamPointFlags();\n}\n",
-  "0a51ecb249622c640fcb41e0e05d9ac7c616e1afff111e1427e50ae2b85ac040": "extern void *D_800BAB98;\ninline static int inline_fn(s32 *arg0, int arg1)\n{\n  return (*arg0) > arg1;\n}\n\nvoid func_80013778(void)\n{\n  char *var_a0;\n  s16 temp_v0;\n  s32 var_a1;\n  var_a0 = *((s16 **) (((char *) D_800BAB98) + 0xC));\n  var_a1 = 0;\n  if (inline_fn((s32 *) (((char *) D_800BAB98) + 8), 0))\n  {\n    do\n    {\n      temp_v0 = *((s16 *) var_a0);\n      if (temp_v0 >= 5)\n      {\n        *((s16 *) var_a0) = temp_v0 - 3;\n      }\n      var_a1 += 1;\n      var_a0 += 8;\n    }\n    while (var_a1 < (*((s32 *) (((char *) D_800BAB98) + 8))));\n  }\n}\n\n",
+  "3612960386e0a29a7539a24b76744f88dd0b81a88fe74db0f2f1afdb3f6c5fa2": "extern void *camPathTable;\ninline static int inline_fn(s32 *count, int limit)\n{\n  return (*count) > limit;\n}\n\n/* Lowers the 16-bit flag of each camera path point by 3 per frame while it is 5 or more. */\nvoid decayCamPointFlags(void)\n{\n  char *point;\n  s16 flag;\n  s32 i;\n  point = *((s16 **) (((char *) camPathTable) + 0xC));\n  i = 0;\n  if (inline_fn((s32 *) (((char *) camPathTable) + 8), 0))\n  {\n    do\n    {\n      flag = *((s16 *) point);\n      if (flag >= 5)\n      {\n        *((s16 *) point) = flag - 3;\n      }\n      i += 1;\n      point += 8;\n    }\n    while (i < (*((s32 *) (((char *) camPathTable) + 8))));\n  }\n}",
   "8e89217e33ec341099667bc38003ef2a76af3e8a0e77e53f1e5865a9d7e5dff9": "s32 getFrameCount(void);\nextern s32 osTvType;\nextern s32 D_800BAB90;\n\n/* Divides value by the frames elapsed since D_800BAB90 (PAL frames scaled by 1.2), with the divisor and result clamped to at least 1. */ s16 divideByFrameDelta(s16 value) {\n    u32 divisor;\n    u32 elapsed;\n    s16 result;\n    elapsed = getFrameCount() - D_800BAB90;\n    if (osTvType != 0) {\n        divisor = elapsed;\n    } else {\n        divisor = (f32) elapsed * 1.2;\n    }\n    if (divisor == 0) {\n        divisor = 1;\n    }\n    result = value / (f32) divisor;\n    if (result <= 0) {\n        result = 1;\n    }\n    return result;\n}\n",
   "b4707582abcf4a2087b153ee751423ee10b63203206699dfdfd861877ee66431": "#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\ns32 func_80002624(void *, s32);\ns32 getActorList(void);\ns16 getActorCount(void);\ns32 func_80003B2C(void *);\nvoid setObjHeading(void *, f32);\nf32 wrapAngleDeg(f32);\nf32 atan2Rad(f32, f32);\nextern f64 D_800913F0;\nextern void *camTarget;\n\n/* Turns the camera's follow target to face the nearest eligible actor within 200 units\n * of its height. Actors are ranked by the key at +0x54 (lower wins). Does nothing when no\n * actor qualifies or the best key is out of range. */\nvoid camFaceNearestTarget(void) {\n    void *best = NULL;\n    u32 bestKey = -1;\n    void **actorPtr;\n    s32 i;\n    void *actor;\n    f32 dy;\n    f32 heading;\n\n    actorPtr = (void **) getActorList();\n    for (i = 0; i < getActorCount(); i++) {\n        actor = *actorPtr;\n        if (M2C_FIELD(actor, u8 *, 0x12) == 0 && M2C_FIELD(actor, u8 *, 0x13) != 0 && (func_80003B2C(actor) & 0xFF) && !(func_80002624(actor, 1) & 0xFF) && (M2C_FIELD(actor, u32 *, 0x54) < bestKey)) {\n            dy = M2C_FIELD(actor, f32 *, 0x1C) - M2C_FIELD(camTarget, f32 *, 0x1C);\n            if (dy < 0.0f) {\n                if (-dy < 200.0f) {\n                    goto take;\n                }\n            } else if (dy < 200.0f) {\ntake:\n\n                if (!(func_80002624(actor, 2) & 0xFF)) {\n                    best = actor;\n                    bestKey = M2C_FIELD(actor, u32 *, 0x54);\n                }\n            }\n        }\n        actorPtr++;\n    }\n    if (best != NULL && (s32) bestKey <= 0x0134FD8F) {\n        heading = (f32) -((f64) (atan2Rad(M2C_FIELD(camTarget, f32 *, 0x20) - M2C_FIELD(best, f32 *, 0x20), M2C_FIELD(camTarget, f32 *, 0x18) - M2C_FIELD(best, f32 *, 0x18)) * 180.0f) / D_800913F0) - 85.0f;\n        wrapAngleDeg(heading);\n        setObjHeading(camTarget, heading);\n    }\n}\n",
   "d987ea8118304357675165e66b6c091fefa394330f1fbc00d0b26c37a906145b": "s32 getPlayer(void);\nvoid clearCameraMode(s32);\nvoid camSetPathPoint(s32, s16, s32, s32);\nvoid setCameraRail(void *, s16);\ntypedef struct CamRegion { s16 type; s16 param; s16 x0; s16 unk6; s16 z0; s16 x1; s16 unkC; s16 z1; } CamRegion;\ntypedef struct CamRegionTable { s32 count; CamRegion *list; } CamRegionTable;\ntypedef struct Obj { char pad0[0x18]; f32 x; f32 y; f32 z; } Obj;\ntypedef struct CamTargetState { Obj *obj; char pad[0x14]; s16 cur; } CamTargetState;\nextern CamTargetState camTarget;\nextern CamRegionTable *camPathTable;\n\n/* Finds the camera region the target object is in. Entering a type 1 region sets its path point, entering a type 2 region sets its rail. Leaving all regions clears the current region. */\nvoid updateCameraRegion(void) {\n    s32 i;\n    CamRegion *region = camPathTable->list;\n\n    for (i = 0; i < camPathTable->count; i++, region++) {\n        if (((f32) region->x0 < camTarget.obj->x) && (camTarget.obj->x < (f32) region->x1)\n            && ((f32) region->z0 < camTarget.obj->z) && (camTarget.obj->z < (f32) region->z1)) {\n            if (camTarget.cur != i) {\n                if (region->type == 1) {\n                    camTarget.cur = i;\n                    camSetPathPoint(getPlayer(), region->param, -1, 0);\n                    i = camPathTable->count;\n                }\n                if (region->type == 2) {\n                    camTarget.cur = i;\n                    setCameraRail(camTarget.obj, region->param);\n                }\n            }\n            return;\n        }\n        if (camTarget.cur == i) {\n            clearCameraMode(8);\n            clearCameraMode(4);\n        }\n    }\n    camTarget.cur = -1;\n}",
@@ -123987,7 +123822,7 @@
   "548bd0121d2c4553495da7e77267c7d18c4487e530f33879b8680cd9546aae5c": "extern s32 osTvType;\nextern s32 timedMessageBuf;\nextern s8 timedMessageActive;\nextern s32 timedMessageExpire;\n\ns32 getString(s32);\ns32 getFrameCount(void);\nvoid func_80083560(void *, const char *);\nvoid strcpy(void *, s32);\n\n/* Builds a message in timedMessageBuf from `text`, adds an optional \" : \" suffix\n * from the string table (flags 0x10 or 0x20), and shows it for about 5 seconds\n * (300 frames on NTSC, 250 on PAL). */\nvoid showTimedMessage(s32 text, s32 flags) {\n    s32 frames;\n    s32 strId;\n    s32 frameBase;\n    void *buf;\n\n    buf = &timedMessageBuf;\n    strcpy(buf, text);\n    if (flags & 0x10) {\n        func_80083560(buf, \" : \");\n        strId = 5;\n        goto block_4;\n    }\n    if (flags & 0x20) {\n        func_80083560(buf, \" : \");\n        strId = 0;\nblock_4:\n        func_80083560(buf, (void *)getString(strId));\n    }\n    frameBase = getFrameCount();\n    if (osTvType != 0) {\n        frames = frameBase + 0x12C;\n    } else {\n        frames = frameBase + 0xFA;\n    }\n    timedMessageExpire = frames;\n    timedMessageActive = 1;\n}",
   "617d20ae16663603245fc270200c336a2c160ceb57caab3454d2eb043b9ab1db": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s16 D_800862E0;\n\ns16 func_800283B4(void) {\n    return D_800862E0;\n}\n",
   "aef24acae23339f0e9393ae1b347b5e8dc7aeb0db0974576521cc6f1dc31cf9d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\nvoid func_80026A24(void);\nvoid func_8002727C(s32);\ns32 playSoundAt(s32, s32, s32);\ns32 strlen(s8 *);\nextern s16 D_800862E0;\nextern s16 D_800A9648;\nextern s8 *messageSrc;\n\n/* Prepares a message string: '~' starts and ends a markup span whose letters are shifted (uppercase by +0x4A, lowercase by +0x2A), '$' becomes a newline (0xA). A message that is only a newline clears the box; otherwise it is shown with a sound and the duration arg1. */\nvoid setMessage(s8 *text, s16 duration) {\n    s8 *p = text;\n    u8 markup = 0;\n    while (*p != 0) {\n        if (*p == '~') {\n            markup ^= 1;\n            *p++ = -1;\n            if (markup) {\n                while (*p != 0 && *p != 0x7E) {\n                    u8 c = *p;\n                    if (c >= 'A' && c <= 'Z') { *p = c + 0x4A; }\n                    else if (c >= 'a' && c <= 'z') { *p = c + 0x2A; }\n                    p++;\n                }\n            }\n        } else {\n            if (*p == '$') { *p = 0xA; }\n            p++;\n        }\n    }\n    if ((strlen(text) == 1) && (*(u8 *) text == 0xA)) {\n        func_8002727C(0);\n        messageSrc = NULL;\n        D_800A9648 = -1;\n    } else {\n        func_8002727C(1);\n        messageSrc = text;\n        func_80026A24();\n        D_800A9648 = duration;\n        playSoundAt(5, 0, 2);\n    }\n    D_800862E0 = -1;\n}",
-  "1c8032832480766a4bce2a372ec9d47f621c676361273eb2515335ad8bfde9c9": "void func_8002727C(s32);\ns32 func_8006C364(void);\nvoid func_8000D014(s32, s32, s32);\nextern s32 D_80000300;\nextern s32 D_800A964C;\nextern s32 D_800A9660;\nextern s32 D_800A9688;\n\nvoid func_80028528(void) {\n    s32 temp_v0;\n\n    func_8002727C(0);\n    D_800A9660 = D_800A9688;\n    temp_v0 = func_8006C364();\n    if (D_80000300 != 0) {\n        temp_v0 += 0x258;\n    } else {\n        temp_v0 += 0x1F4;\n    }\n    D_800A964C = temp_v0;\n    func_8000D014(0x15, 0, 0);\n}\n",
+  "6004d4097de4ca7ca737f90975ea3a6bd926ff42edc8d3b6ec39d61cdc3aabfb": "void setMenuPendingFlag4(s32);\ns32 getFrameCount(void);\nvoid playSoundAt(s32, s32, s32);\nextern s32 osTvType;\nextern s32 messageDeadline;\nextern s32 messageText;\nextern s32 messageSrc;\n\n/* Shows the pending message: clears the menu pending flag, copies the message source, sets its deadline 10 seconds ahead (600 frames at 60 Hz, 500 at 50 Hz), and plays the message sound. */ void showMessage(void) {\n    s32 deadlineFrame;\n\n    setMenuPendingFlag4(0);\n    messageText = messageSrc;\n    deadlineFrame = getFrameCount();\n    if (osTvType != 0) {\n        deadlineFrame += 0x258;\n    } else {\n        deadlineFrame += 0x1F4;\n    }\n    messageDeadline = deadlineFrame;\n    playSoundAt(0x15, 0, 0);\n}\n",
   "7f03c44bf634820625c6f3c2e580dd833fa936ed7f5bd3bbb3ab0d701b874f42": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s32 D_800A9660;\n\ns32 func_80028584(void) {\n    return D_800A9660 != 0;\n}\n",
   "ba49da77541298b7191d02cd8ef5bfb5bb4dfb8a820f6e48df39533370a98220": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s32 D_800A9660;\n\nvoid func_80028594(void) {\n    D_800A9660 = 0;\n}\n",
   "2857c97505a61e68534b43dafbf259a3a0d0c2c698e7b520d43f75873d3e14bd": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 strlen(s32);                                    /* extern */\nextern u16 D_800862E0;\nextern u16 D_800A9648;\nextern s32 messageText;\n\n/* Closes the current message: resets the message state, clears messageText, and returns 1 when the text ended with a newline. */\ns32 closeMessage(void) {\n    u8 endsWithNewline;\n\n    D_800862E0 = D_800A9648;\n    endsWithNewline = 0;\n    if (messageText != 0) {\n        endsWithNewline = M2C_FIELD((strlen(messageText) + messageText), u8 *, -1) == 0xA;\n    }\n    messageText = 0;\n    return endsWithNewline;\n}",
@@ -124233,7 +124068,7 @@
   "0337d908d6b67387f03fd225f851a33a614ecddb35e2a026de2f0200faf1f6bb": "void func_800456AC(void) {}",
   "ad42549aecd72fb70ba6198406bb6b2b6a717a1244abf3409ad387dcd155c954": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nu64 func_80083BD0(u64, u64);              /* extern */\nu64 osGetTime();                                 /* extern */\nextern u64 osClockRate;\nextern s32 D_8008F0E4;\n\n/* Busy-waits for ms milliseconds, measured against the OS clock in microseconds. */ void waitMilliseconds(s32 ms) {\n    s32 temp_t0;\n    s32 temp_t0_2;\n    u32 temp_a1;\n    u32 temp_a1_2;\n    u32 temp_t1;\n    u32 temp_t1_2;\n    u64 temp_v0;\n    u64 temp_v0_2;\n\n    do {\n        u64 startUs = func_80083BD0(osGetTime() * 1000000ULL, osClockRate);\n\n        ms *= 0x3E8;\n        while (startUs + ms > func_80083BD0(osGetTime() * 1000000ULL, osClockRate)) {\n        }\n    } while (0);\n}\n",
   "b63a5485675e5c3a7ad7b62741f245cca897c5aa66083a1292c32a0af25ec19c": "extern char gameCharToAscii[];\n\n/* Copies length bytes of game-encoded text from src to dst as ASCII, using gameCharToAscii; codes past the table become '?'. dst is terminated with 0. */\nvoid convertGameString(u8 *src, u8 *dst, s32 length) {\n    s32 i;\n    u32 maxLen;\n    char *srcPtr;\n    char *dstPtr;\n    u8 ch;\n\n    srcPtr = src;\n    dstPtr = dst;\n    maxLen = length & 0xFFFF;\n    i = 0;\n    if (maxLen != 0) {\n        do {\n            ch = *(u8 *)srcPtr;\n            if (ch < 0x42U) {\n                srcPtr += 1;\n                *(u8 *)dstPtr = *(gameCharToAscii + ch);\n                dstPtr += 1;\n            } else {\n                *(u8 *)dstPtr = 0x3F;\n                dstPtr += 1;\n                srcPtr += 1;\n            }\n            i += 1;\n        } while ((u32) (i & 0xFFFF) < maxLen);\n    }\n    *(u8 *)dstPtr = 0;\n}\n",
-  "7acac97c5dcc6bc71e97b67ba77ff0fa8986366ceca7e2e64d151f3994bde181": "typedef struct { s16 id; s16 y; } Item;\nvoid func_8004630C(s16);\nvoid func_800463CC(s32, s32, s32);\nvoid func_800277B4(s32, s32);\nextern s16 D_80095FE6;\nextern Item D_800A9870[];\n\nvoid func_800458C8(s32 arg0) {\ns16 i;\ns16 n;\nn = 0;\nif (arg0 != 0) {\nfor (i = 0; i < n; i++) { D_800A9870[i].id = 0; }\nif (n != 0) { D_800A9870[0].id = 0x314; D_80095FE6 = n; func_800463CC(1, 0, 0); return; }\nD_800A9870[n++].id = 0x314;\nD_800A9870[n++].id = 0x32A;\nD_800A9870[n++].id = 0x341;\nfunc_800463CC(n, 0, 0);\nfunc_8004630C(D_80095FE6);\n}\n}\n",
+  "6176b2ded2ddce560cd584bdeb0a5f02c97e329370dda952eb72a164e3652c37": "typedef struct { s16 id; s16 y; } Item;\nvoid clearSaveSlot(s16);\nvoid runSaveMenu(s32, s32, s32);\nvoid timerStart(s32, s32);\nextern s16 D_80095FE6;\nextern Item saveMenuItems[];\n\n/* Handles the EEPROM result: a failed read is cleared, then the save menu is built from the three option ids and run. */\nvoid handleEepromResult(s32 result) {\n    s16 i;\n    s16 count;\n\n    count = 0;\n    if (result != 0) {\n        for (i = 0; i < count; i++) {\n            saveMenuItems[i].id = 0;\n        }\n        if (count != 0) {\n            saveMenuItems[0].id = 0x314;\n            D_80095FE6 = count;\n            runSaveMenu(1, 0, 0);\n            return;\n        }\n        saveMenuItems[count++].id = 0x314;\n        saveMenuItems[count++].id = 0x32A;\n        saveMenuItems[count++].id = 0x341;\n        runSaveMenu(count, 0, 0);\n        clearSaveSlot(D_80095FE6);\n    }\n}",
   "94ff4df8e1563be60c1d89362a148910f769a1027640ee3ded9eadae644cc0a1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80046694();\n\ns32 func_80045924(void *arg0) {\n    return func_80046694(arg0, 0x20) == M2C_FIELD(arg0, s32 *, 0x1C);\n}\n",
   "000b4b557ea176be901778edfa06b446184135edac91e25c1bd84a531f5cffd8": "typedef struct { u8 b[4]; } Str4;\ntypedef struct { u8 pad[0x12]; Str4 id; u8 ver; u8 p2[5]; u32 crc; } Save;\ntypedef struct { s16 id; s16 y; } Item;\nextern Str4 saveGameId;\nextern Item saveMenuItems[];\nextern u64 osClockRate;\nextern u64 osGetTime(void);\nextern u64 func_80083BD0(u64 n, u64 d);\nextern u32 saveCrc(void *p, s32 n);\nextern void func_8006E6C8(void);\nextern void *getEepromMq(void);\nextern s32 eepromReadBlocks(void *a, u8 b, void *c, s32 d);\nextern void func_8006E6FC(void);\nextern void handleEepromResult(s32 a);\nextern s32 strCompare(void *, void *);\nextern s32 eepromWriteBlocks(void *a, u8 b, void *c, s32 d);\nextern s32 memCompare(void *, void *, u32);\nextern s32 writeSaveSlot(s32 arg0);\nextern void clearSaveSlot(s16);\nextern void runSaveMenu(s32, s32, s32);\n\nstatic inline void waitMs(s32 ms) {\n    u64 start = func_80083BD0(osGetTime() * 1000000ULL, osClockRate);\n\n    ms *= 1000;\n    while (start + ms > func_80083BD0(osGetTime() * 1000000ULL, osClockRate)) {\n    }\n}\n\nstatic inline u8 valid(Save *s) {\n    if (saveCrc(s, 0x20) == s->crc) {\n        return 1;\n    }\n    return 0;\n}\n\n/* Writes a save to EEPROM slot `slot`, reads it back and compares it. If the read fails or\n   the copy does not match, shows the save-error menu and clears the slot. */\ns32 writeAndVerifySave(s32 slot, Save *save) {\n    Save readBack;\n    s16 n;\n    s32 result;\n\n    n = 0;\n    save->ver = 0xAA;\n    save->crc = saveCrc(save, 0x20);\n    func_8006E6C8();\n    eepromWriteBlocks(getEepromMq(), slot * 4, save, 0x20);\n    func_8006E6FC();\n    waitMs(15);\n    func_8006E6C8();\n    result = eepromReadBlocks(getEepromMq(), slot * 4, &readBack, 0x20);\n    func_8006E6FC();\n    handleEepromResult(result);\n    if (result == 0) {\n        if (!valid(&readBack) || memCompare(&readBack, save, 0x20)) {\n            saveMenuItems[n++].id = 0x3E0;\n            saveMenuItems[n++].id = 0x3FE;\n            saveMenuItems[n++].id = 0x418;\n            saveMenuItems[n++].id = 0x3A4;\n            saveMenuItems[n++].id = 0x3C0;\n            runSaveMenu(n, 0, 0);\n            clearSaveSlot(slot);\n        }\n    } else {\n        clearSaveSlot(slot);\n    }\n    return result;\n}",
   "cc6d6c1b2155fb1184c12d09ca247551f50c021ce5ba723461f23430d4e679e1": "typedef struct { u8 b[4]; } Str4;\ntypedef struct { u8 pad[0x12]; Str4 id; u8 ver; u8 p2[5]; u32 crc; } Save;\ntypedef struct { s16 id; s16 y; } Item;\nextern Str4 saveGameId;\nextern Item saveMenuItems[];\nextern u64 osClockRate;\nextern u64 osGetTime(void);\nextern u64 func_80083BD0(u64 n, u64 d);\nextern u32 saveCrc(void *p, s32 n);\nextern void func_8006E6C8(void);\nextern void *getEepromMq(void);\nextern s32 eepromReadBlocks(void *a, u8 b, void *c, s32 d);\nextern void func_8006E6FC(void);\nextern void handleEepromResult(s32 a);\nextern s32 strCompare(void *, void *);\nextern s32 writeSaveSlot(s32 arg0);\nextern void clearSaveSlot(s16);\nextern void runSaveMenu(s32, s32, s32);\n\nstatic inline void wait_ms(s32 ms) {\n    u64 start = func_80083BD0(osGetTime() * 1000000ULL, osClockRate);\n\n    ms *= 1000;\n    while (start + ms > func_80083BD0(osGetTime() * 1000000ULL, osClockRate)) {\n    }\n}\n\nstatic inline u8 valid(Save *s) {\n    if (saveCrc(s, 0x20) == s->crc) {\n        return 1;\n    }\n    return 0;\n}\n\n/* Reads save slot `slot` from EEPROM into `dest`. A header with a bad CRC is rewritten\n * if it carries the \"IMF\" id, otherwise the menu runs and the slot is reset. Returns 0\n * on success, 1 if there is no usable save, or the EEPROM error code. */\ns32 loadSaveSlot(s32 slot, Save *dest) {\n    Save buf;\n    s16 itemCount;\n    s32 result;\n    Save *save;\n\n    itemCount = 0;\n    save = &buf;\n    func_8006E6C8();\n    result = eepromReadBlocks(getEepromMq(), slot * 4, save, 0x20);\n    func_8006E6FC();\n    wait_ms(15);\n    handleEepromResult(result);\n    if (result == 0) {\n        if (!valid(save)) {\n            if (strCompare(&save->id, &saveGameId)) {\n                writeSaveSlot(slot);\n            } else {\n                saveMenuItems[itemCount++].id = 0x355;\n                saveMenuItems[itemCount++].id = 0x373;\n                saveMenuItems[itemCount++].id = 0x38C;\n                saveMenuItems[itemCount++].id = 0x3A4;\n                saveMenuItems[itemCount++].id = 0x3C0;\n                runSaveMenu(itemCount, 0, 0);\n                clearSaveSlot(slot);\n            }\n            result = 1;\n        } else if (save->ver == 0xAA) {\n            *dest = buf;\n        } else {\n            result = 1;\n        }\n    } else {\n        clearSaveSlot(slot);\n    }\n    return result;\n}",
@@ -124523,7 +124358,7 @@
   "9bd8cd8134ea2c2a864fac5833df418676ccd7623233c793a55c0edf6338624a": "typedef struct { u8 pad0[0xC]; u16 type; } Info;\ntypedef struct { s32 id; Info *info; u8 pad8[0xA]; u8 kind; } Actor;\ntypedef struct { char *name; u8 pad4[0x60]; Actor *target; u16 sound; u8 pad6A[0x12]; s16 count; u8 flags; } Item;\nvoid objSetFlags(Actor *, s32);\ns32 getPlayer(void);\ns32 findInteractor(s32, s32);\ns16 taskIdOf(char *);\nActor *getActor(s32);\ns32 getInteractorList(char *);\ns32 func_80004244(Item *, u16);\ns32 playSoundAt(s32, Actor *, s32);\nItem *spawnShot(Actor *, s16);\ns16 scriptStackTop(s32, s32);\n\n/* Script op: spawns a shot on the actor found from the interactor list of obj (script arg 2).\n * The shot's count comes from script arg 4 (scaled by its flags), and the actor's type picks\n * the sound. Returns the shot's task id, or -1 if no shot was spawned. */\ns16 scriptSpawnShot(void *obj, s32 stack) {\n    Actor *actor;\n    Item *shot;\n    s32 sound;\n\n    actor = getActor(findInteractor(getInteractorList(*(char **)((u8 *)obj + 0xAC)), scriptStackTop(stack, 2)));\n    objSetFlags(actor, 0x200);\n    if (actor->kind == 0) {\n        switch (actor->info->type) {\n        case 0x18:\n        case 0x19:\n            sound = 0x16;\n            break;\n        default:\n            sound = 0xD;\n            break;\n        case 0x41:\n        case 0x57:\n        case 0x65:\n        case 0x9D:\n            sound = 0x18;\n            break;\n        case 0x4E:\n        case 0x9E:\n            sound = 0x39;\n            break;\n        case 0x14:\n            sound = 4;\n            break;\n        }\n        playSoundAt(sound, actor, 0);\n    }\n    shot = spawnShot(actor, scriptStackTop(stack, 3));\n    if (shot == NULL) {\n        return -1;\n    }\n    if (shot == (Item *)getPlayer()) {\n        shot->count = scriptStackTop(stack, 4);\n        if (shot->sound != 0xFFFF) {\n            func_80004244(shot, shot->sound);\n        }\n    } else {\n        shot->target = actor;\n        if (shot->flags & 1) {\n            shot->count = scriptStackTop(stack, 4) * 5;\n        } else if (shot->flags & 4) {\n            shot->count = scriptStackTop(stack, 4) / 2 + 1;\n        } else {\n            shot->count = scriptStackTop(stack, 4);\n        }\n        if (shot->sound != 0xFFFF) {\n            func_80004244(shot, shot->sound);\n        }\n    }\n    return taskIdOf(shot->name);\n}",
   "858ffb75744e4c4c7e07dcfd55bdc00478391e93a299b37d76c1335329608d4c": "s32 findInteractor(s32, s32);\ns32 getActor(s32);\nint getInteractorList(char *);\ns16 checkAttackHit(s32, s32, s32 *, s16);\ns16 scriptStackTop(s32, s32);\n\n/* Reads two interactor numbers and a hit parameter from the script stack, then checks whether the first interactor's attack hits the second. */ s16 scriptCheckAttackHit(void *owner, s32 stack) {\n    s32 hitOffset[4];\n    s32 target;\n    s32 attackerList;\n    s32 targetList;\n    s32 attacker;\n\n    hitOffset[0] = 0;\n    hitOffset[2] = 0;\n    attackerList = getInteractorList(*(s8 **)((s8 *)owner + 0xAC));\n    attacker = getActor(findInteractor(attackerList, (s32) scriptStackTop(stack, 2)));\n    targetList = getInteractorList(*(s8 **)((s8 *)owner + 0xAC));\n    target = getActor(findInteractor(targetList, (s32) scriptStackTop(stack, 3)));\n    return checkAttackHit(attacker, target, hitOffset, scriptStackTop(stack, 4));\n}\n",
   "71d5392903c31b6a9af8b4b3b0560ebf9289bb087a2cbefecafdef73c4dc3d86": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 objHasFlags(void *, s32); /* matched callee */\ns32 func_800040FC(void *); /* matched callee */\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\nvoid *findInteractor(s32, s16);                      /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\n\n/* Script query: finds the interactor numbered by the stack's top value. Returns the 0x80 flag for type-1 interactors and the generic status for the others. */\ns32 scriptGetInteractorFlag(void *owner, M2C_UNK stack) {\n    s32 interactorList;\n    void *actor;\n\n    interactorList = getInteractorList(M2C_FIELD(owner, s8 **, 0xAC));\n    actor = getActor(findInteractor(interactorList, scriptStackTop(stack, 2)));\n    if (M2C_FIELD(actor, u8 *, 0x12) == 1) {\n        return objHasFlags(actor, 0x80) & 0xFF;\n    }\n    return func_800040FC(actor) & 0xFF;\n}",
-  "c729d13bf1a8a01225e33ced0cb03383c9bef7ec4315724ecc4983e3155a6c69": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80062718(void *); /* matched callee */\nint func_80062734(char *); /* matched callee */\nvoid *func_8005A820(s32, s16);                      /* extern */\ns16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */\n\ns16 func_80058FC4(void *arg0, M2C_UNK arg1) {\n    s32 temp_s0;\n\n    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));\n    return M2C_FIELD(M2C_FIELD(func_80062718(func_8005A820(temp_s0, func_800629E0(arg1, 2))), M2C_UNK **, 4), s16 *, 0x6C);\n}\n",
+  "5a2f2903c95e2780e8c54ed439ee9c80fee508c6beda2e3f10de3537d4f56b50": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\nvoid *findInteractor(s32, s16);                      /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\n\n/* Script command: returns the s16 at +0x6C of the link record of the interactor whose id is on the script stack. Sibling of scriptGetInteractorLinkField4. */ s16 scriptGetInteractorLinkField6C(void *obj, M2C_UNK script) {\n    s32 interactors;\n\n    interactors = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));\n    return M2C_FIELD(M2C_FIELD(getActor(findInteractor(interactors, scriptStackTop(script, 2))), M2C_UNK **, 4), s16 *, 0x6C);\n}\n",
   "a5e55e4b2295800f6ff832b19335cd29b45a130a5684a73f88267912c9162ca3": "s32 findInteractor(s32, s16);\ns32 getActor(s32);\ns32 getInteractorList(void *);\ns32 playSoundAt(s32, s32, s32);\ns16 scriptStackTop(s32, s32);\n\n/* Script command: plays the sound in stack slot 3 from the actor in slot 2 (-1 for no position),\n * with the start delay in slot 4. obj is the actor whose interactor list is searched. */\ns16 scriptPlaySound(void *obj, s32 script) {\n    s32 srcActor;\n    s32 interactorList;\n    s32 soundId;\n\n    if (scriptStackTop(script, 2) == -1) {\n        srcActor = 0;\n    } else {\n        interactorList = getInteractorList(*(void **)((s8 *)obj + 0xAC));\n        srcActor = getActor(findInteractor(interactorList, scriptStackTop(script, 2)));\n    }\n    soundId = scriptStackTop(script, 3) & 0xFFFF;\n    return (s16)playSoundAt(soundId, srcActor, scriptStackTop(script, 4) & 0xFFFF);\n}\n",
   "e8f49900161851c64d6175d2c0b57c216f18f5353f26d90fe0d6f7881a50b00a": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getActor(void *);\nint getInteractorList(char *);\nvoid *findInteractor(s32, s16);\ns16 scriptStackTop(M2C_UNK, M2C_UNK);\ns32 isActorLinkUnset(void *);\n\n/* Script condition: 1 if the actor of the interactor at stack depth 2 has an unset link (see isActorLinkUnset). */\ns32 scriptIsInteractorLinkUnset(void *obj, M2C_UNK stack) {\n    s32 interactors;\n\n    interactors = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));\n    return isActorLinkUnset(getActor(findInteractor(interactors, scriptStackTop(stack, 2)))) & 0xFF;\n}",
   "49f79ac9dd0bd14312b362cae20d814a7e77e66be48d5b01d11c651ebc76fe04": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\ns16 getObjAgeSeconds(s32);                             /* extern */\nvoid *findInteractor(s32, s16);                      /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\n\n/* Script op: returns the age in seconds of the actor of the interactor whose id is in stack slot 2, searched in the interactor list of obj's target. */\ns16 scriptGetInteractorAge(void *obj, M2C_UNK script) {\n    s32 temp_s0;\n\n    temp_s0 = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));\n    return getObjAgeSeconds(getActor(findInteractor(temp_s0, scriptStackTop(script, 2))));\n}\n",
@@ -124595,7 +124430,7 @@
   "637089d3fadbba7e8a7fecda1f38d75d96babf43726434b7e80262210ec161ff": "s32 listGet(void *, s32);\nint listCount(char *);\nint taskIdOf(s32);\ns32 interactorVarAddr(void *, s32);\nvoid engineError(char *);\nvoid checkInteractorVarIndex(s32, s32);\n/* Reads the s16 variable varIndex of the interactor numbered interactorNum, found in the list at owner+0x24. Reports an engine error if the interactor is missing or the index is out of range. */\ns16 getInteractorVar(s32 owner, u16 interactorNum, s32 varIndex) {\n    s32 i;\n    s32 id;\n    char *list;\n\n    id = interactorNum & 0xFFFF;\n    list = (char *)(owner + 0x24);\n    i = 0;\n    while (i < listCount(list) && (listGet(list, i) == 0 || taskIdOf(listGet(list, i)) != id)) {\n        i++;\n    }\n    if (i == listCount(list)) {\n        engineError(\"SOOL Engine: impossible to access an interactor with an incorrect interactor number.\");\n    }\n    checkInteractorVarIndex(listGet(list, i), varIndex & 0xFFFF);\n    id = interactorNum & 0xFFFF;\n    list = (char *)(owner + 0x24);\n    i = 0;\n    while (i < listCount(list) && (listGet(list, i) == 0 || taskIdOf(listGet(list, i)) != id)) {\n        i++;\n    }\n    if (i == listCount(list)) {\n        engineError(\"SOOL Engine: impossible to access an interactor with an incorrect interactor number.\");\n    }\n    return *(s16 *)interactorVarAddr(listGet(list, i), varIndex & 0xFFFF);\n}\n",
   "00be6e0f411bdb0aa4a05f84a2522151813716665c3eeaa0cb2984d753d74418": "s32 listGet(void *, s32);\nint listCount(char *);\nint taskIdOf(char *);\ns32 findVirtualElement(s32, s32);\n\n/* Finds the first entry in obj's task list whose task id is taskId, then returns the value stored\n * under valueKey in that entry's virtual element table (low 16 bits). If no task matches, the\n * lookup falls back to entry -1, which is what the original code does. */\ns32 findTaskVirtualValue(s8 *obj, s32 taskId, s32 valueKey) {\n    s32 taskKey;\n    s32 i;\n    s32 entryIdx;\n    s8 *taskList;\n\n    taskKey = taskId & 0xFFFF;\n    taskList = obj + 0x24;\n    i = 0;\n    for (;;) {\n        if (!(i < listCount(taskList))) {\n            break;\n        }\n        if (listGet(taskList, i) == 0) {\n            i += 1;\n            continue;\n        }\n        if (taskIdOf((char *) listGet(taskList, i)) == taskKey) {\n            break;\n        }\n        i += 1;\n    }\n    if (i != listCount(taskList)) {\n        entryIdx = i + 1;\n    } else {\n        entryIdx = 0;\n    }\n    return findVirtualElement(listGet(obj + 0x24, entryIdx - 1), valueKey & 0xFFFF) & 0xFFFF;\n}\n",
   "726aa5ca99eecf1012ce73c13cc4e5b0f0337b18e492fed723c7893b08e66870": "/* identical to func_800912B0 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8009410C in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80053FC8 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80006720 in I.S.S.98 (matched), with its names changed by decompdecomp */\n/* identical to func_800D7644 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to itemUpdateAll in TWINE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002A0A0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80056F1C(M2C_UNK *);                   /* extern */\nextern M2C_UNK D_800A9658;\n\nvoid func_8005B4E0(void) {\n    func_80056F1C(&D_800A9658);\n}\n",
-  "478abf93e245be53ddd245988d6524569ffdefde633a7689d11990a5523406bf": "void func_80056F60(void *);\nint func_80056FC0(char *);\nvoid func_8005B6D0(s32);\nextern s8 D_800A9658;\n\nvoid func_8005B500(void) {\n    s32 i;\n    char *p;\n\n    i = 0;\n    p = &D_800A9658;\n    while (i < func_80056FC0(p)) {\n        i++;\n        func_8005B6D0(i);\n    }\n    func_80056F60(p);\n}\n",
+  "2d412bc2853eb32057f60fd6c711e3e0d725aba9e973a13bcb87f9dfe88cc1cc": "void func_80056F60(void *);\nint func_80056FC0(char *);\nvoid freeTaskSlot(s32);\nextern s8 taskSlots;\n\n/* Frees every task slot in the table, then finishes the table with func_80056F60. */ void freeAllTaskSlots(void) {\n    s32 slot;\n    char *table;\n\n    slot = 0;\n    table = &taskSlots;\n    while (slot < func_80056FC0(table)) {\n        slot++;\n        freeTaskSlot(slot);\n    }\n    func_80056F60(table);\n}\n",
   "6e0c7ed7706391ee6b0342da03fd5ce013516d8f1c8ff4566963ca58439fe3e5": "s32 func_80056F28(void *, s32);\nvoid func_80056FAC(void *, s32, s32);\ns32 func_80056FC0(char *);\nextern s32 D_8008C510;\nextern s32 D_8008C514;\nextern s32 resourceReadFn;\nextern s8 taskSlots;\n\n/* Starts a stage load: checks that the task slots can take the load (returns 0 if not),\n * clears every task slot, stores the two load values and the read callback, and returns 1. */\ns32 stageBeginLoad(s32 handle, s32 loadValue1, s32 loadValue2, s32 readFn)\n{\n    s32 i;\n\n    if (func_80056F28(&taskSlots, handle) == 0) return 0;\n    {\n        i = 0;\n        while (i < func_80056FC0(&taskSlots)) {\n            func_80056FAC(&taskSlots, i, 0);\n            i += 1;\n        }\n        D_8008C510 = loadValue1;\n        D_8008C514 = loadValue2;\n        resourceReadFn = readFn;\n        return 1;\n    }\n    return 0;\n}",
   "b3f7c2f086c731d9653ffba8b6b0fc225d08a0e16d91e7ebe468b07d790ef169": "s32 func_80056F98(void *, s32);\nvoid func_80056FAC(void *, s32, s32);\nint func_80056FC0(char *);\nvoid func_8005A510(s32, s32, s32);\nvoid func_8005A5C8(s32);\ns32 taskAlloc(s32);\nvoid taskPoolFree(s32);\nextern s8 taskSlots;\n\n/* Allocates a 0x2C-byte stage task, initialises it from id and param, and stores it in the\n * first free slot. Returns slot + 1, or 0 when no slot is free (the task is then freed). */\ns32 addStageTask(s32 id, s32 param) {\n    s32 task;\n    s32 slot;\n\n    task = taskAlloc(0x2C);\n    if (task != 0) {\n        func_8005A510(task, id, param);\n        slot = 0;\nfor (;;)\n{\n        if (slot < func_80056FC0(&taskSlots)) {\n            if (func_80056F98(&taskSlots, slot) != 0) {\n                slot += 1;\n                continue;\n            }\n            func_80056FAC(&taskSlots, slot, task);\n        }\nbreak;\n}\n        if (slot != func_80056FC0(&taskSlots)) {\n            return slot + 1;\n        }\n        func_8005A5C8(task);\n        taskPoolFree(task);\n    }\n    return 0;\n}",
   "c05100d1eab7c8a7f2c02a8481f1e78c18a5380181ba218ecb93b87fbf1738bd": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getTaskEntry(void *, s32); /* matched callee */\nvoid setTaskEntry(void *, s32, s32); /* matched callee */\nM2C_UNK clearTaskList(s32);                         /* extern */\nM2C_UNK taskPoolFree(s32);                         /* extern */\nextern u8 taskSlots[];\n\n/* Frees the task block stored in taskSlots at slot (1-based), clears its task lists, and resets the slot to zero. */ void freeTaskSlot(s32 slot) {\n    s32 index;\n    s32 entry;\n\n    index = slot - 1;\n    entry = getTaskEntry(taskSlots, (slot - 1));\n    if (entry != 0) {\n        clearTaskList(entry);\n        taskPoolFree(entry);\n    }\n    setTaskEntry(taskSlots, (slot - 1), 0);\n}\n",
@@ -124617,7 +124452,7 @@
   "ddb8524687e2c98db07015dd1b12b14a474768e3597e66cda30fe5b4974734be": "s32 findInteractor(s32 a, s32 b);\ns32 getActor(s32 a);\ns32 getInteractorList(void *a);\ns16 scriptStackTop(s32 a, s32 b);\nvoid setObjHeading(void *a, f32 b);\nvoid objClearFlags(void *a, s32 b);\n\n/* Script command: finds the interactor numbered by the top stack value, and if it has an actor, clears its state and flag 4 and sets its heading from the next stack value. */ void scriptResetInteractorActor(void *owner, s32 scriptCtx) {\n    s32 interactorList;\n    s32 actor;\n\n    interactorList = getInteractorList(*(void **)((s8 *)owner + 0xAC));\n    actor = getActor(findInteractor(interactorList, (s32) scriptStackTop(scriptCtx, 2)));\n    if (actor != 0) {\n        *(s32 *)((s8 *)actor + 0x48) = 0;\n        *(s32 *)((s8 *)actor + 0x40) = 0;\n        *(s16 *)((s8 *)actor + 0x32) = 0;\n        objClearFlags((void *)actor, 4);\n        setObjHeading((void *)actor, (f32) scriptStackTop(scriptCtx, 3));\n    }\n}\n",
   "edab843e6561f22f4851124d70193071e4807b44a1624fb7d807c6962482660a": "s32 getActor(void *); int getInteractorList(char *); void turnToAngle(s32, s16, s16); void *findInteractor(s32, s16); s32 scriptStackTop(s32, s32);\n\n/* Script command: turns the actor named by the interactor's target id (script stack arg 2)\n * toward targetAngle (arg 3) over turnFrames frames (arg 4). */\nvoid scriptTurnToAngle(void *interactor, s32 script) {\n    s32 interactorList;\n    s32 actor;\n    s32 targetAngle;\n    s32 turnFrames;\n\n    interactorList = getInteractorList(*(char **)((u8 *)interactor + 0xAC));\n    actor = getActor(findInteractor(interactorList, (s16)scriptStackTop(script, 2)));\n    targetAngle = (s16)scriptStackTop(script, 3);\n    turnFrames = (s16)scriptStackTop(script, 4);\n    turnToAngle(actor, targetAngle, turnFrames);\n}",
   "84b2acbc158747cb987748fed912c86c9daf523ffededf24257036019ef41c23": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getSpot(void *, s32); /* matched callee */\ns32 func_80046764(s32, s32); /* matched callee */\ns32 findInteractor(s32, s32); /* matched callee */\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\nM2C_UNK planEntityPath(s32, s32, s16);               /* extern */\nM2C_UNK updateEntityPath(s32, s32, s16);               /* extern */\nM2C_UNK initEntityPath(s32, s32, s16);               /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\nextern void *spotList;\n\n/* Script op: moves an actor along an entity path. Mode 0 plans a path to a spot, mode 1 updates it to another actor, mode 2 initialises it to a spot. */ void scriptEntityPath(void *owner, M2C_UNK script) {\n    \n    s32 interactors;\n    s32 spot;\n    s32 targetInteractors;\n    s32 targetActor;\n    s32 targetSpot;\n    s32 actor;\n\n    interactors = getInteractorList(M2C_FIELD(owner, s8 **, 0xAC));\n    actor = getActor(findInteractor(interactors, (s32) scriptStackTop(script, 2)));\n    if ((scriptStackTop(script, 4) << 0x10) == 0) {\n        spot = getSpot(spotList, scriptStackTop(script, 3) & 0xFFFF);\n        planEntityPath(actor, spot, scriptStackTop(script, 5));\n        return;\n    }\n    if (scriptStackTop(script, 4) == 1) {\n        targetInteractors = getInteractorList(M2C_FIELD(owner, s8 **, 0xAC));\n        targetActor = getActor(findInteractor(targetInteractors, (s32) scriptStackTop(script, 3)));\n        updateEntityPath(actor, targetActor, scriptStackTop(script, 5));\n        return;\n    }\n    if (scriptStackTop(script, 4) == 2) {\n        targetSpot = func_80046764((s32) spotList, scriptStackTop(script, 3) & 0xFFFF);\n        initEntityPath(actor, targetSpot, scriptStackTop(script, 5));\n    }\n}\n",
-  "5968606d780b8d2bbdf680103efb7a5715494edad9a7924cdf9c470b1fd15bd3": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80062718(void *); /* matched callee */\nint func_80062734(char *); /* matched callee */\nM2C_UNK func_8000B7DC(s32);                         /* extern */\nvoid *func_8005A820(s32, s16);                      /* extern */\ns16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */\n\nvoid func_8005D118(void *arg0, M2C_UNK arg1) {\n    s32 temp_s0;\n\n    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));\n    func_8000B7DC(func_80062718(func_8005A820(temp_s0, func_800629E0(arg1, 2))));\n}\n",
+  "3b8f9f2b875cd256838686e79a74f7485b917ee6965f8c39ffb12333c3072b5c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\nM2C_UNK updateActorMotion(s32);                         /* extern */\nvoid *findInteractor(s32, s16);                      /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\n\n/* Script helper: looks up the interactor named by the stack top (2 deep) in the list of the interactor at +0xAC and advances that actor's motion. */ void scriptOtherActorUpdateMotion(void *interactor, M2C_UNK stack) {\n    s32 list;\n\n    list = getInteractorList(M2C_FIELD(interactor, s8 **, 0xAC));\n    updateActorMotion(getActor(findInteractor(list, scriptStackTop(stack, 2))));\n}\n",
   "6c4ae106ec443f0ab471342abbc444ea3d51fc4167a2eef6ec1c9893b7894b68": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\nvoid *findInteractor(s32, s16);                      /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\n\n/* Script command: stores script arg 3 as a byte in the actor of the interactor whose id is script arg 2. */\nvoid scriptSetInteractorByte(void *obj, M2C_UNK script) {\n    s32 interactors;\n    s32 actor;\n\n    interactors = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));\n    actor = getActor(findInteractor(interactors, scriptStackTop(script, 2)));\n    M2C_FIELD(actor, s8 *, 0x12) = scriptStackTop(script, 3);\n}",
   "6c6daa4847c258b26c1b39aad3a13f579d6a35236d15c07d7f5482732885cc28": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\nvoid *findInteractor(s32, s16);                      /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\n\n/* Script command: stores script arg 3 as a byte at offset 0x13 of the actor whose interactor id is script arg 2. */\nvoid scriptSetInteractorByte13(void *obj, M2C_UNK script) {\n    s32 interactors;\n    s32 actor;\n\n    interactors = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));\n    actor = getActor(findInteractor(interactors, scriptStackTop(script, 2)));\n    M2C_FIELD(actor, s8 *, 0x13) = scriptStackTop(script, 3);\n}",
   "08792f960c59146a70f8904a36148b945d63378dd2f2156c1e934e93585f544f": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_8005A1CC();\ns32 func_80027B8C();\ns16 func_800629E0();\n\nvoid func_8005D248(s32 arg0, s32 arg1) {\n    s32 temp_s0;\n\n    temp_s0 = func_8005A1CC();\n    func_80027B8C(temp_s0 + func_800629E0(arg1, 2));\n}\n",
@@ -124629,7 +124464,7 @@
   "eb73bf016c73d1b42f182b5bf7431137c3fd6d73b13cf3789d51e95d9bf15ca0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\nM2C_UNK collectVisibleActors(s32);                         /* extern */\nvoid *findInteractor(s32, s16);                      /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\n\n/* Script helper: finds the interactor named by the stack value in obj's interactor list, collects its visible actors, and clears its field at 0x10. */ void scriptCollectInteractor(void *obj, M2C_UNK stack) {\n    s32 list;\n    s32 actor;\n\n    list = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));\n    actor = getActor(findInteractor(list, scriptStackTop(stack, 2)));\n    collectVisibleActors(actor);\n    M2C_FIELD(actor, s16 *, 0x10) = 0;\n}\n",
   "432ea5ab023e4602b3b44f5ff48ba9c553c6beb8bc7c4620253825786655ac7f": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid setActorFlags(void *, s32); /* matched callee */\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\nvoid *findInteractor(s32, s16);                      /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\n\n/* Script command: finds the interactor with the id on the stack, then ORs the flag word from the stack into that interactor's actor. */ void scriptSetInteractorFlags(void *obj, M2C_UNK script) {\n    s32 interactorList;\n    s32 actor;\n\n    interactorList = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));\n    actor = getActor(findInteractor(interactorList, scriptStackTop(script, 2)));\n    setActorFlags((void *) actor, scriptStackTop(script, 3) & 0xFFFF);\n}\n",
   "d375612353c05af729dabea64fec7624fed6617812273821753684654785115d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\nM2C_UNK objClearFlagBits(s32, s32);                    /* extern */\nvoid *findInteractor(s32, s16);                      /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\n\n/* Script command: clears flag bits (stack arg 3) on the actor of the interactor named by stack arg 2. */ void scriptClearObjFlags(void *ctx, M2C_UNK stack) {\n    s32 interactors;\n    s32 actor;\n\n    interactors = getInteractorList(M2C_FIELD(ctx, s8 **, 0xAC));\n    actor = getActor(findInteractor(interactors, scriptStackTop(stack, 2)));\n    objClearFlagBits(actor, scriptStackTop(stack, 3) & 0xFFFF);\n}\n",
-  "3bad51dc1a3b0123b84b6e1be447bdbf537ce7340f18682d0a567a73ef8ca5d1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80062718(void *); /* matched callee */\nint func_80062734(char *); /* matched callee */\nM2C_UNK func_80055C08(s32);                         /* extern */\nvoid *func_8005A820(s32, s16);                      /* extern */\ns16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */\n\nvoid func_8005D8A4(void *arg0, M2C_UNK arg1) {\n    s32 temp_s0;\n\n    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));\n    func_80055C08(func_80062718(func_8005A820(temp_s0, func_800629E0(arg1, 2))));\n}\n",
+  "3fe26db46e27efad4c2f2f657d8930eac25e4bc2f0a2a616c7aba56fe76555ce": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\nM2C_UNK radarAddBody(s32);                         /* extern */\nvoid *findInteractor(s32, s16);                      /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\n\n/* Script command: adds the actor of the interactor whose id is on the script stack to the radar body list. */ void scriptAddInteractorRadarBody(void *obj, M2C_UNK script) {\n    s32 interactors;\n\n    interactors = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));\n    radarAddBody(getActor(findInteractor(interactors, scriptStackTop(script, 2))));\n}\n",
   "c16e855fe6cc5fdd465bedb53dd4dfc7370da97632aae788425241e08d455b7c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80062718(void *); /* matched callee */\nint func_80062734(char *); /* matched callee */\nM2C_UNK func_80055C90(s32);                         /* extern */\nvoid *func_8005A820(s32, s16);                      /* extern */\ns16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */\n\nvoid func_8005D8FC(void *arg0, M2C_UNK arg1) {\n    s32 temp_s0;\n\n    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));\n    func_80055C90(func_80062718(func_8005A820(temp_s0, func_800629E0(arg1, 2))));\n}\n",
   "93a7f79749686fc1055b8ac063ff2b88c570098edca77ebf105d7edce7c7300f": "void func_8005D954(void) {}",
   "3d12788eeafb7230431571ff60e29b70825306bbacceac359728377574d7e4f9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 camAddMode();\ns32 clearCameraMode();\ns16 scriptStackTop();\n\n/* Script command: when script arg 2 is nonzero, adds the camera mode given by arg 3 (camAddMode); otherwise clears that mode (clearCameraMode). */ /* Script command: adds camera mode 3 when script arg 2 is nonzero, otherwise clears it (camAddMode / clearCameraMode). */ void scriptToggleCameraMode(s32 obj, s32 script) {\n    if ((scriptStackTop(script, 2) << 0x10) != 0) {\n        camAddMode(scriptStackTop(script, 3));\n        return;\n    }\n    clearCameraMode(scriptStackTop(script, 3) & 0xFFFF);\n}\n",
@@ -124785,7 +124620,7 @@
   "221c4848041505c450a13ea982825ec83d1b259f07014fb8d2e6412c2fa90bbd": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_800628A8(void *arg0) {\n    return M2C_FIELD(arg0, s32 *, 0x98) == 0x4B;\n}\n",
   "8cc5969297326dcbd04df15f8f4c7333e59730075cb1061fb1591b4784162575": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_800628B8(void *arg0) {\n    return M2C_FIELD(arg0, s32 *, 0x98) < 1;\n}\n",
   "adcf186f341d5d56a5fc05f1034ad3fb3dea08bde0b7337f9743fed544d1ea6f": "extern void engineError(void *);\nextern int sScriptStackOverflowMsg;\n\n/* Pushes value onto a script stack (count at +0x98, 75 entries of s16). Fails with an engine error when full. */\ns32 scriptStackPush(void *stack, s16 value) {\n    s32 count;\n\n    if ((*(s32 *)((u8 *)stack + 0x98) ^ 0x4B) == 0) {\n        engineError(&sScriptStackOverflowMsg);\n    }\n    count = *(s32 *)((u8 *)stack + 0x98);\n    *(s32 *)((u8 *)stack + 0x98) = count + 1;\n    *(s16 *)((u8 *)stack + count * 2) = value;\n    return 1;\n}",
-  "f8a27a8d17916b48dca25ec8a4fe5adbcd6a061daac5180809dc4c45b5cdf056": "typedef struct { s16 v[0x4C]; s32 n; } Stk;\nextern void func_80057130(void *); extern char D_800929B8[];\nstatic inline s8 emp(Stk *p) { if (p->n <= 0) return 1; return 0; }\ns16 func_80062924(Stk *arg0) { s32 f; if (emp(arg0)) func_80057130(D_800929B8); arg0->n--; return arg0->v[arg0->n]; }\n",
+  "db9b380e264849e02bb9694cc9ceaac97328df47374c699b0fd45e47f7e2a600": "typedef struct { s16 v[0x4C]; s32 n; } ScriptStack;\nextern void engineError(void *);\nextern char D_800929B8[];\n\nstatic inline s8 scriptStackEmpty(ScriptStack *stack) {\n    if (stack->n <= 0) return 1;\n    return 0;\n}\n\n/* Pops and returns the top value of a script stack. Popping an empty stack is a fatal engine error. */\ns16 scriptPopValue(ScriptStack *stack) {\n    s32 f;\n\n    if (scriptStackEmpty(stack)) engineError(D_800929B8);\n    stack->n--;\n    return stack->v[stack->n];\n}",
   "fa1d69837b532a43904785ae51d2a364b520393582da4023da3ff1d3effac666": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK engineError(M2C_UNK *);                   /* extern */\n\nstatic inline s8 stack_is_empty(void *stack) {\n    if (M2C_FIELD(stack, s32 *, 0x98) <= 0) {\n        return 1;\n    }\n    return 0;\n}\n\n/* Pops count entries off a script stack. Stops with an engine error if the stack is already empty. */\nvoid scriptPopStack(void *stack, s32 count) {\n    if (stack_is_empty(stack)) {\n        engineError(\"SOOL Engine: Trying to Pop() an empty scenaric stack.\");\n    }\n    M2C_FIELD(stack, s32 *, 0x98) = (s32) (M2C_FIELD(stack, s32 *, 0x98) - count);\n}\n",
   "54b9bb23e4c822948393bf5e816c7ef55b0424c1565b5711e5b348fce09e2c11": "void engineError(const char *msg);\n\n/* Returns the value depth entries below the top of a script stack (depth 1 is the top entry). Stops with an engine error if depth is out of range. */ s16 scriptStackTop(void *stack, s32 depth) {\n    s32 index;\n\n    if (depth <= 0 || (*(s32 *)((u8 *)stack + 0x98) - depth) < 0) {\n        engineError(\"SOOL Engine: Invalid stack::Top(i) parameter on a scenaric stack.\");\n    }\n    index = *(s32 *)((u8 *)stack + 0x98) - depth;\n    return ((s16 *)stack)[index];\n}\n",
   "a96a4a4c06c03a803b4dfd4b317b5af1813a2e596a2ecc2e43f64355ea369e33": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80062A40(void *arg0) {\n    M2C_FIELD(arg0, s32 *, 0x98) = 0;\n}\n",
@@ -124956,7 +124791,7 @@
   "ae7ebbd5d92e4dd3c1c17efdeff918b1e3c4ed65c7052ee79ac8e726a9a28a71": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8006F594(s32);                             /* extern */\nextern void *D_800A3180;\nextern void *D_800A3184;\n\ns32 MusBankStartSong(void *arg0, s32 arg1) {\n    s32 temp_v0;\n\n    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x10) < 0)) {\n        D_800A3180 = arg0;\n    }\n    temp_v0 = func_8006F594(arg1);\n    D_800A3180 = D_800A3184;\n    return temp_v0;\n}\n",
   "f7ca66f68cf98f8d51371710acca864395b5317f67be59ffeb564192247e4041": "typedef struct { s32 f0; u8 p4[0xC]; s32 f10; u8 p14[0x30]; s32 f44; u8 p48[0x56]; u16 f9E; u8 pA0[0x90]; } V;\ns32 startVoice(V *, s32, s32, s32, s32);\nextern s32 audioVoiceCount;\nextern V *audioChans;\nextern s32 *D_800A3168;\nextern V *voiceDefaultParam;\nextern V *D_800A3184;\n\n/* Finds a voice for sound arg1: uses a free voice, or else steals the active voice with the lowest priority if it ranks below this sound. Returns the result of startVoice, or 0 if none was started. */\ns32 allocVoice(V *paramOverride, s32 soundId) {\n    V *voice; V *best; s32 i; s32 pri; s32 low; s32 r;\n    if (paramOverride != 0 && paramOverride->f10 < 0) { voiceDefaultParam = paramOverride; }\n    voice = audioChans; pri = D_800A3168[soundId]; low = pri + 1;\n    for (i = 0; i < audioVoiceCount; i++, voice++) {\n        if (voice->f0 == 0) { r = startVoice(voice, soundId, 0x80, 0x80, pri); goto out; }\n        if (voice->f9E != 0 && voice->f44 < low) { low = voice->f44; best = voice; }\n    }\n    if (low < pri) r = startVoice(best, soundId, 0x80, 0x80, pri); else r = 0;\nout:\n    voiceDefaultParam = D_800A3184; return r;\n}\n",
   "b1a31a5e3d1e3bc0b9a057511e491210a030192958bf358f2744245e3dc86451": "typedef struct { s32 f0; u8 p4[0xC]; s32 f10; u8 p14[0x30]; s32 f44; u8 p48[0x56]; u16 f9E; u8 pA0[0x90]; } AudioVoice;\ns32 startVoice(AudioVoice *, s32, s32, s32, s32);\nextern s32 audioVoiceCount;\nextern AudioVoice *audioChans;\nextern s32 *D_800A3168;\nextern AudioVoice *voiceDefaultParam;\nextern AudioVoice *D_800A3184;\n\n/* Starts sample sampleIndex on a voice: reuses a voice already playing it when reuse is set, otherwise\n * takes a free voice, or steals the lowest-priority voice if that is below the new priority. Returns the\n * new voice id, or 0 if no voice was available. A non-null newDefaults becomes the default voice parameters\n * for this call. */\ns32 allocAudioVoice(AudioVoice *newDefaults, s32 sampleIndex, s32 volume, s32 pan, s32 reuse, s32 priority) {\n    AudioVoice *voice;\n    AudioVoice *best;\n    s32 i;\n    s32 victimPriority;\n    s32 result;\n    s32 pri;\n\n    if (newDefaults != 0 && newDefaults->f10 < 0) {\n        voiceDefaultParam = newDefaults;\n    }\n    pri = priority;\n    if (pri == -1) {\n        pri = D_800A3168[sampleIndex];\n    }\n    if (reuse != 0) {\n        for (i = 0, voice = audioChans; i < audioVoiceCount; i++, voice++) {\n            if (voice->f9E == sampleIndex) {\n                result = startVoice(voice, sampleIndex, volume, pan, pri);\n                goto done;\n            }\n        }\n    }\n    victimPriority = pri + 1;\n    for (i = 0, voice = audioChans; i < audioVoiceCount; i++, voice++) {\n        if (voice->f0 == 0) {\n            result = startVoice(voice, sampleIndex, volume, pan, pri);\n            goto done;\n        }\n        if (voice->f9E != 0 && voice->f44 < victimPriority) {\n            victimPriority = voice->f44;\n            best = voice;\n        }\n    }\n    if (victimPriority < pri) {\n        result = startVoice(best, sampleIndex, volume, pan, pri);\n    } else {\n        result = 0;\n    }\ndone:\n    voiceDefaultParam = D_800A3184;\n    return result;\n}\n",
-  "cb8700f5939323286253834bfc575712f41fef836955e0a7f7e5441ecc4034e4": "typedef struct Chan {\n    u8 pad0[0x40];\n    s32 key;\n    u8 pad44[0x74 - 0x44];\n    s32 id;\n    u8 pad78[0x130 - 0x78];\n} Chan;\nextern s32 D_800A3158;\nextern Chan *D_800A3160;\n\ns32 func_8006FF10(s32 key) {\n    Chan *chan;\n    s32 i;\n    s32 n;\n\n    if (key == 0) {\n        return 0;\n    }\n    chan = D_800A3160;\n    for (i = 0; i < (n = D_800A3158); i++, chan++) {\n        if (chan->key == key) {\n            return chan->id;\n        }\n    }\n    return 0;\n}\n",
+  "dd5365eeed8b5bc9967f735c60310d24a38eccd8c0875aaabc43ad1ba35b5411": "typedef struct Chan {\n    u8 pad0[0x40];\n    s32 key;\n    u8 pad44[0x74 - 0x44];\n    s32 id;\n    u8 pad78[0x130 - 0x78];\n} Chan;\nextern s32 audioVoiceCount;\nextern Chan *audioChans;\n\n/* Returns the id of the first audio channel whose key matches, or 0 if the key is 0 or no channel matches. */ s32 getChannelIdByKey(s32 key) {\n    Chan *channel;\n    s32 i;\n    s32 voiceCount;\n\n    if (key == 0) {\n        return 0;\n    }\n    channel = audioChans;\n    for (i = 0; i < (voiceCount = audioVoiceCount); i++, channel++) {\n        if (channel->key == key) {\n            return channel->id;\n        }\n    }\n    return 0;\n}\n",
   "55f4a5d35b979b55602f6551a18c8af43393eb59abd3ad3b28105d989555ab62": "typedef struct Voice {\n    s32 active;\n    s32 f04;\n    u32 time;\n    s32 cnt;\n    u8 pad10[4];\n    u32 f14;\n    u8 pad18[0x14];\n    f32 f2c;\n    s32 f30;\n    s32 f34;\n    u32 f38;\n    u32 f3c;\n    s32 f40;\n    u8 pad44[0x2C];\n    s32 f70;\n    u8 pad74[0x18];\n    u32 f8c;\n    u8 pad90[2];\n    u16 f92;\n    u16 f94;\n    u8 pad96[8];\n    s16 f9e;\n    u8 padA0[2];\n    u16 fa2;\n    u8 padA4[0x17];\n    u8 fbb;\n    u8 padBC[5];\n    u8 fc1;\n    u8 padC2[4];\n    u8 fc6;\n    u8 padC7[5];\n    u8 fcc;\n    u8 fcd;\n    u8 padCE[0x130 - 0xCE];\n} Voice;\n\nvoid alSynStopVoice(void *, void *);\nvoid voice_slot_restart(Voice *, s32);\nvoid Env_Update(Voice *);\nvoid voiceVolumeRampStep(Voice *);\nf32 blinkTick(Voice *);\nf32 func_80070D64(Voice *);\nvoid cmdStreamStep(Voice *);\nvoid Envelope_Step(Voice *);\ns32 updateSeqChannel(Voice *, s32);\ns32 Seq_UpdateVolPan(Voice *, s32);\ns32 func_800708C8(Voice *, s32, f32);\nextern s32 audioVoiceCount;\ntypedef struct { u8 b[0x1C]; } ALV;\nextern ALV *audioVoices;\nextern Voice *audioChans;\nextern s32 audioFrameUsec;\nextern char audioSynth[];\n\n/* Advances every active voice by one audio frame: runs its sequence and envelope steps,\n * updates volume and pitch, and stops voices whose note count has run out. Returns the\n * frame length in microseconds. */\ns32 updateAudioVoices(void) {\n    Voice *voice;\n    s32 voiceIdx;\n    f32 pitch;\n\n    for (voiceIdx = 0, voice = audioChans; voiceIdx < audioVoiceCount; voiceIdx++, voice++) {\n        if (voice->active == 0) {\n            continue;\n        }\n        if (voice->f04 != 0) {\n            voice_slot_restart(voice, voiceIdx);\n        }\n        voice->time += voice->f94;\n        if (voice->f92 != 0x7FFF) {\n            while (voice->f38 < voice->time) {\n                if (voice->active == 0) {\n                    break;\n                }\n                updateSeqChannel(voice, voiceIdx);\n            }\n            if (voice->active == 0) {\n                continue;\n            }\n        }\n        if ((voice->f34 != 0) && (voice->f14 < voice->time)) {\n            cmdStreamStep(voice);\n        }\n        if ((voice->f30 != 0) && (voice->f14 < voice->time)) {\n            Envelope_Step(voice);\n        }\n        if (voice->cnt != -1) {\n            voice->cnt--;\n            if (voice->cnt == -1) {\n                voice->f34 = 0;\n                voice->f30 = 0;\n                voice->f70 = 0;\n                voice->f9e = 0;\n                voice->f40 = 0;\n                voice->active = 0;\n                if (voice->fc1 != 0) {\n                    voice->fc1 = 0;\n                    alSynStopVoice(audioSynth, &audioVoices[voiceIdx]);\n                }\n            }\n        }\n        if (voice->fc1 != 0) {\n            if (voice->fbb != 0) {\n                Env_Update(voice);\n            }\n            if ((voice->fcc != 0) && (voice->f8c < voice->time)) {\n                voiceVolumeRampStep(voice);\n            }\n            pitch = voice->f2c;\n            if (voice->fcd != 0) {\n                pitch += func_80070D64(voice);\n            }\n            if (voice->fc6 != 0) {\n                pitch += blinkTick(voice);\n            }\n            if (voice->f04 == 0) {\n                func_800708C8(voice, voiceIdx, pitch);\n                Seq_UpdateVolPan(voice, voiceIdx);\n            }\n        }\n        voice->fa2 = (voice->time - voice->f3c) >> 8;\n    }\n    return audioFrameUsec;\n}\n",
   "f0e8f6a27015d3f394f33ba480bd4c2edbd999a942b50485afbb1bf145ecb6c1": "typedef struct { u8 b[7]; } Ent;\ntypedef struct { u8 pad[0x10]; Ent *envs; } EnvBank;\ntypedef struct { u8 pad[0x28]; f32 *detune; void **waves; } WaveBank;\ntypedef struct { u8 wave; u8 env; u8 pan; u8 note; } Drum;\ntypedef struct { u8 b[0x1C]; } Voice;\ntypedef struct {\n    u8 * p;\n    void * f4;\n    s32 f8;\n    u8 padC[0x1C];\n    f32 f28;\n    u8 pad2C[0xC];\n    u32 f38;\n    u32 f3C;\n    u8 pad40[0x8];\n    f32 f48;\n    f32 f4C;\n    s32 f50;\n    f32 slope[3];\n    s32 stepTicks;\n    u8 pad64[0xC];\n    EnvBank * bank;\n    WaveBank * f74;\n    u8 pad78[0x4];\n    Drum * f7C;\n    u8 pad80[0x12];\n    u16 f92;\n    u8 pad94[0x4];\n    u16 f98;\n    u8 pad9A[0x8];\n    u16 fA2;\n    u16 fA4;\n    u16 fA6;\n    u8 padA8[0x7];\n    u8 fAF;\n    u8 padB0[0x1];\n    u8 fB1;\n    u8 fB2;\n    u8 fB3;\n    u8 padB4[0x1];\n    u8 fB5;\n    u8 padB6[0x1];\n    u8 fB7;\n    u8 level[3];\n    u8 fBB;\n    u8 fBC;\n    u8 fBD;\n    u8 length[3];\n    u8 fC1;\n    u8 fC2;\n    u8 fC3;\n    u8 fC4;\n    u8 fC5;\n    u8 padC6[0x1];\n    u8 fC7;\n    u8 fC8;\n    u8 fC9;\n    u8 fCA;\n    u8 fCB;\n    u8 fCC;\n    u8 padCD[0x1];\n    u8 fCE;\n    u8 fCF;\n    u8 padD0[0x60];\n} Chan;\ntypedef u8 *(*Cmd)(Chan *, u8 *);\nvoid func_800709DC(Chan *);\nvoid func_80070C38(Chan *);\nvoid func_800706D8(Chan *, s32);\nvoid func_800737B0(void *, Voice *, s16, s32);\nvoid func_80073600(void *, Voice *);\nvoid func_80073870(void *, Voice *, u8);\nextern Cmd D_8008E730[];\nextern Voice *D_800A315C;\nextern s32 D_800A3170;\nextern u8 D_800A94B8[];\n\nstatic inline u8 *setEnv(Chan *env, u8 *bytes) {\n    s8 count;\n    s32 level;\n\n    count = *bytes;\n    bytes++;\n    if (count == 0) {\n        count = 1;\n    }\n    env->fB7 = count;\n    env->stepTicks = 0x400 / count;\n    env->level[0] = *bytes;\n    bytes++;\n    count = *bytes;\n    bytes++;\n    env->length[0] = count;\n    level = *bytes;\n    bytes++;\n    env->level[1] = level;\n    env->slope[0] = (1.0 / (f64)(f32)count) * (f64)(f32)(level - env->level[0]);\n    count = *bytes;\n    bytes++;\n    env->length[1] = count;\n    level = *bytes;\n    bytes++;\n    env->level[2] = level;\n    env->slope[1] = (1.0 / (f64)(f32)count) * (f64)(f32)((s32)level - env->level[1]);\n    count = *bytes;\n    bytes++;\n    env->length[2] = count;\n    env->slope[2] = 1.0 / (f64)(f32)count;\n    return bytes;\n}\n\n/* Advances one sequence channel: runs any command bytes at the channel's read pointer, then reads a\n * note event and starts its voice (voice slot i) with the note's wave, envelope and pan. A rest\n * (note 0x60) only updates the envelope release; a channel with no pointer releases its voice. */\nvoid updateSeqChannel(Chan *chan, s32 i) {\n    u8 *seqPtr;\n    u8 byte;\n    s32 note;\n    s32 wave;\n    WaveBank *bank;\n\n    seqPtr = chan->p;\n    if (seqPtr != 0) {\nloop:\n        byte = *seqPtr;\n        if (byte >= 0x80) {\n            seqPtr = D_8008E730[byte & 0x7F](chan, seqPtr + 1);\n            if (seqPtr != 0) goto loop;\n        }\n    }\n    chan->p = seqPtr;\n    if (seqPtr != 0) {\n        chan->f48 = chan->f4C;\n        note = *chan->p++;\n        if (chan->fCA != 0) {\n            chan->fB3 = *chan->p++;\n        } else {\n            chan->fB3 = chan->fCB;\n        }\n        if (chan->fA4 != 0) {\n            if (chan->fAF != 0) {\n                chan->fAF = 0;\n                byte = *chan->p++;\n                if (byte < 0x80) {\n                    chan->f92 = byte;\n                } else {\n                    chan->f92 = ((byte & 0x7F) << 8) + *chan->p++;\n                }\n            } else {\n                chan->f92 = chan->fA4;\n            }\n        } else {\n            byte = *chan->p++;\n            if (byte < 0x80) {\n                chan->f92 = byte;\n            } else {\n                chan->f92 = ((byte & 0x7F) << 8) + *chan->p++;\n            }\n        }\n        chan->f3C = chan->f38;\n        chan->f38 += chan->f92 << 8;\n        chan->fA2 = 0;\n        chan->fC9 = 0;\n        chan->fC8 = chan->fC7;\n        if (note != 0x60) {\n            bank = chan->f74;\n            if (chan->f7C != 0) {\n                chan->fA6 = chan->f7C[note].wave;\n                chan->fB5 = chan->f7C[note].pan >> 1;\n                setEnv(chan, chan->bank->envs[chan->f7C[note].env].b);\n                note = chan->f7C[note].note;\n            }\n            if (chan->fCE == 0) {\n                func_800709DC(chan);\n            }\n            if (chan->fCC != 0) {\n                func_80070C38(chan);\n            }\n            wave = chan->fA6;\n            if (chan->fCF == 0) {\n                chan->f4 = bank->waves[wave];\n                if (chan->fC1 != 0 && chan->f98 != 0) {\n                    chan->f98 = 0;\n                    func_800737B0(D_800A94B8, &D_800A315C[i], 0, D_800A3170);\n                } else {\n                    func_800706D8(chan, i);\n                }\n            }\n            chan->f28 = (f32)note + bank->detune[wave];\n            byte = chan->fB1 * (1 - chan->fB2);\n            chan->f28 += (byte & 0x80) ? byte - 0x100 : byte;\n            {\n                u8 pan = chan->fC2;\n                if (pan != chan->fC4) {\n                    chan->fC4 = pan;\n                    func_80073870(D_800A94B8, &D_800A315C[i], chan->fC3 + (((0x80 - chan->fC3) * pan) >> 7));\n                }\n            }\n        } else if (chan->fBB < 4) {\n            chan->fBB = 4;\n            chan->fBD = 1;\n            chan->f50 = chan->f8;\n            chan->fC5 = chan->fBC;\n        }\n    } else if (chan->fC1 != 0) {\n        chan->fC1 = 0;\n        func_800737B0(D_800A94B8, &D_800A315C[i], 0, D_800A3170);\n        func_80073600(D_800A94B8, &D_800A315C[i]);\n    }\n}\n",
   "cd974bd2f3b0f7fffa97c48182f3b0f3e358afee0e092f4e80e71b409791f392": "/* identical to func_8008E3C4 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80054B04 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_80065B7C in Gex 3 Deep Cover Gec (matched), with its names changed by decompdecomp */\n/* identical to func_800987AC in CyberTiger (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80187B30 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK alSynStartVoice(M2C_UNK *, s32, s32);       /* extern */\nM2C_UNK alSynStopVoice(M2C_UNK *, s32);             /* extern */\nextern s32 audioVoices;\nextern M2C_UNK audioSynth;\n\n/**\n * Restarts a sequence channel's voice in a slot, using the channel's pending wave.\n */\nvoid restartVoiceSlot(void *chan, s32 slot) {\n    if (M2C_FIELD(chan, u8 *, 193) != 0) {\n        alSynStopVoice(&audioSynth, audioVoices + (slot * 0x1C));\n    }\n    M2C_FIELD(chan, u8 *, 193) = 1U;\n    alSynStartVoice(&audioSynth, audioVoices + (slot * 0x1C), M2C_FIELD(chan, s32 *, 4));\n    M2C_FIELD(chan, s32 *, 4) = 0;\n}\n",

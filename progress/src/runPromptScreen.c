@@ -1,4 +1,4 @@
-void func_8000D4B4();
+void silenceIdleVoices();
 s32 timerExpired();
 void resetMessageState();
 void func_80027B0C();
@@ -45,11 +45,11 @@ void runPromptScreen(void) {
     alpha = 0x50;
     runSlideInText();
     choice = 0;
-    func_8000D4B4();
+    silenceIdleVoices();
     resetMessageState();
     func_80047CF8(D_8008A880, 1, 0);
     func_80027B0C();
-    func_8000D4B4();
+    silenceIdleVoices();
     setTextAlpha(0xFF);
     func_8006C9C8(0xA, 0xA, 0xA, 1);
     timerStart(2, 0x1F4);
@@ -86,7 +86,7 @@ block_5:
             (*(s32 (**)())(D_8008A020 + choice))();
         }
         alpha = 0x50;
-        func_8000D4B4();
+        silenceIdleVoices();
         timerStart(2, 0x1F4);
         timerStart(1, 0xA);
         textVisible = 1;
@@ -110,7 +110,7 @@ block_5:
     func_80047CF8(D_8008A880, 1, 0);
     textVisible = 1;
     func_80027B0C();
-    func_8000D4B4();
+    silenceIdleVoices();
     timerStart(2, 0x1F4);
     timerStart(1, 0xA);
     goto loop_1;

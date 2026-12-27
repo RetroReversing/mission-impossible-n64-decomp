@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798352340.207415,
- "revision": 2503,
+ "saved_at": 1798352561.337971,
+ "revision": 2509,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1040,7 +1040,7 @@
   "stopSoundSlot": {
    "vram": 2147537492,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objSetSoundId": {
    "vram": 2147537584,
@@ -1062,10 +1062,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8000D4B4": {
+  "silenceIdleVoices": {
    "vram": 2147538100,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "resetSoundState": {
    "vram": 2147538188,
@@ -1617,7 +1617,7 @@
   "decayCamPointFlags": {
    "vram": 2147563384,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "divideByFrameDelta": {
    "vram": 2147563476,
@@ -2110,7 +2110,7 @@
    "matched_by": "manual-4057a474d8c84993",
    "readable": true
   },
-  "func_8002727C": {
+  "setMenuPendingFlag4": {
    "vram": 2147644028,
    "matched_by": "autopilot",
    "readable": false
@@ -2307,7 +2307,7 @@
   "showMessage": {
    "vram": 2147648808,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "hasMessage": {
    "vram": 2147648900,
@@ -3604,7 +3604,7 @@
   "handleEepromResult": {
    "vram": 2147768520,
    "matched_by": "manual-5ede55f767864e8d",
-   "readable": false
+   "readable": true
   },
   "func_80045924": {
    "vram": 2147768612,
@@ -5139,11 +5139,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80058FC4": {
+  "scriptGetInteractorLinkField6C": {
    "vram": 2147848132,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80058FC4.c"
+   "readable": true
   },
   "scriptPlaySound": {
    "vram": 2147848220,
@@ -5522,10 +5521,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005B500": {
+  "freeAllTaskSlots": {
    "vram": 2147857664,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "stageBeginLoad": {
    "vram": 2147857756,
@@ -5633,10 +5632,10 @@
    "matched_by": "manual-c0228fd937ad46d7",
    "readable": true
   },
-  "func_8005D118": {
+  "scriptOtherActorUpdateMotion": {
    "vram": 2147864856,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptSetInteractorByte": {
    "vram": 2147864944,
@@ -5693,10 +5692,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005D8A4": {
+  "scriptAddInteractorRadarBody": {
    "vram": 2147866788,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005D8FC": {
    "vram": 2147866876,
@@ -6023,8 +6022,7 @@
   "func_8005FB3C": {
    "vram": 2147875644,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005FB3C.c"
+   "readable": false
   },
   "scriptAdjustActorSlot": {
    "vram": 2147875672,
@@ -6535,10 +6533,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_80062924": {
+  "scriptPopValue": {
    "vram": 2147887396,
    "matched_by": "manual-ecde735958e84f61",
-   "readable": false
+   "readable": true
   },
   "scriptPopStack": {
    "vram": 2147887488,
@@ -7413,11 +7411,10 @@
    "matched_by": "manual-e9639d44530c4c80",
    "readable": true
   },
-  "func_8006FF10": {
+  "getChannelIdByKey": {
    "vram": 2147942160,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8006FF10.c"
+   "readable": true
   },
   "updateAudioVoices": {
    "vram": 2147942252,
@@ -9782,7 +9779,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000D4B4",
+   "name": "silenceIdleVoices",
    "vram": 2147538100,
    "size": 88,
    "status": "open"
@@ -10976,7 +10973,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002727C",
+   "name": "setMenuPendingFlag4",
    "vram": 2147644028,
    "size": 52,
    "status": "open"
@@ -14420,7 +14417,7 @@
    "status": "open"
   },
   {
-   "name": "func_80058FC4",
+   "name": "scriptGetInteractorLinkField6C",
    "vram": 2147848132,
    "size": 88,
    "status": "open"
@@ -14852,7 +14849,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005B500",
+   "name": "freeAllTaskSlots",
    "vram": 2147857664,
    "size": 92,
    "status": "open"
@@ -14984,7 +14981,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005D118",
+   "name": "scriptOtherActorUpdateMotion",
    "vram": 2147864856,
    "size": 88,
    "status": "open"
@@ -15056,7 +15053,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005D8A4",
+   "name": "scriptAddInteractorRadarBody",
    "vram": 2147866788,
    "size": 88,
    "status": "open"
@@ -15992,7 +15989,7 @@
    "status": "open"
   },
   {
-   "name": "func_80062924",
+   "name": "scriptPopValue",
    "vram": 2147887396,
    "size": 92,
    "status": "open"
@@ -17018,7 +17015,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006FF10",
+   "name": "getChannelIdByKey",
    "vram": 2147942160,
    "size": 92,
    "status": "open"
@@ -19768,6 +19765,12 @@
    "kind": "func"
   },
   {
+   "name": "silenceIdleVoices",
+   "address": 2147538100,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "resetSoundState",
    "address": 2147538188,
    "size": 164,
@@ -20515,6 +20518,12 @@
    "name": "updateMenuInput",
    "address": 2147643520,
    "size": 508,
+   "kind": "func"
+  },
+  {
+   "name": "setMenuPendingFlag4",
+   "address": 2147644028,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -22408,6 +22417,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptGetInteractorLinkField6C",
+   "address": 2147848132,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "scriptPlaySound",
    "address": 2147848220,
    "size": 192,
@@ -22672,6 +22687,12 @@
    "kind": "func"
   },
   {
+   "name": "freeAllTaskSlots",
+   "address": 2147857664,
+   "size": 92,
+   "kind": "func"
+  },
+  {
    "name": "stageBeginLoad",
    "address": 2147857756,
    "size": 180,
@@ -22774,6 +22795,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptOtherActorUpdateMotion",
+   "address": 2147864856,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "scriptSetInteractorByte",
    "address": 2147864944,
    "size": 108,
@@ -22831,6 +22858,18 @@
    "name": "scriptClearObjFlags",
    "address": 2147866672,
    "size": 116,
+   "kind": "func"
+  },
+  {
+   "name": "scriptAddInteractorRadarBody",
+   "address": 2147866788,
+   "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "scriptOtherActorRemoveFromRadar",
+   "address": 2147866876,
+   "size": 88,
    "kind": "func"
   },
   {
@@ -23317,6 +23356,12 @@
    "name": "scriptStackPush",
    "address": 2147887300,
    "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "scriptPopValue",
+   "address": 2147887396,
+   "size": 92,
    "kind": "func"
   },
   {
@@ -24037,6 +24082,12 @@
    "name": "allocAudioVoice",
    "address": 2147941872,
    "size": 288,
+   "kind": "func"
+  },
+  {
+   "name": "getChannelIdByKey",
+   "address": 2147942160,
+   "size": 92,
    "kind": "func"
   },
   {
@@ -30753,6 +30804,11 @@
    "source": "match"
   },
   {
+   "address": 2148084152,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2148084296,
    "type": "f32",
    "source": "match"
@@ -32584,7 +32640,7 @@
   },
   {
    "address": 2148151648,
-   "type": "E8D72C *",
+   "type": "Chan *",
    "source": "match"
   },
   {
@@ -32939,7 +32995,7 @@
   },
   {
    "address": 2148177496,
-   "type": "u8[]",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -33054,7 +33110,7 @@
   },
   {
    "address": 2148178032,
-   "type": "Ent[]",
+   "type": "Item[]",
    "source": "match"
   },
   {
@@ -34050,6 +34106,7 @@
   "countMenuEntriesForMode": "menu",
   "countTableEntries": "disk",
   "countVoicesMatching": "audio",
+  "decayCamPointFlags": "camera",
   "decodeChunk": "audio",
   "decodePosStream": "audio",
   "divideByFrameDelta": "math",
@@ -34075,6 +34132,7 @@
   "drawModelObj": "gfx",
   "drawObjShadow": "gfx",
   "drawOptionMenu": "menu",
+  "drawPartByFlags": "gfx",
   "drawParticle": "gfx",
   "drawRadar": "hud",
   "drawRadarBlips": "menu",
@@ -34124,6 +34182,7 @@
   "findWeaponRecord": "ai",
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
+  "freeAllTaskSlots": "ai",
   "freeCachesForHeap": "disk",
   "freeObjData": "ai",
   "freeRadarBlip": "hud",
@@ -34138,6 +34197,7 @@
   "getBoneEuler": "ai",
   "getCamLookVec": "camera",
   "getCamTrackDirection": "camera",
+  "getChannelIdByKey": "audio",
   "getControllerStick": "menu",
   "getElapsedTimerTicks": "os",
   "getFacingSector": "math",
@@ -34173,6 +34233,7 @@
   "guScale": "math",
   "guScaleF": "math",
   "guTranslate": "math",
+  "handleEepromResult": "save",
   "hasActiveSpecialSlot": "menu",
   "heapLargestFree": "disk",
   "heapTrimBlock": "disk",
@@ -34418,6 +34479,7 @@
   "scriptGetInteractorField44": "ai/script",
   "scriptGetInteractorFlag": "ai/script",
   "scriptGetInteractorLinkField4": "ai/script",
+  "scriptGetInteractorLinkField6C": "ai/script",
   "scriptGetInteractorLinkValue": "ai/script",
   "scriptGetInteractorValue": "ai/script",
   "scriptGetInteractorWeapon": "ai/script",
@@ -34441,6 +34503,7 @@
   "scriptNextActorTask": "ai",
   "scriptOtherActorHasTarget": "ai/script",
   "scriptOtherActorSetFlag800": "ai/script",
+  "scriptOtherActorUpdateMotion": "ai/script",
   "scriptOtherActorValueZero": "ai/script",
   "scriptPlaceAtSpawn": "ai",
   "scriptPlaceOnSurface": "ai",
@@ -34449,6 +34512,7 @@
   "scriptPlaySfx": "ai",
   "scriptPlaySound": "audio",
   "scriptPopStack": "ai/script",
+  "scriptPopValue": "ai/script",
   "scriptRandomInRange": "ai",
   "scriptRemoveInteractorWeapon": "ai/script",
   "scriptResetInteractorActor": "ai",
@@ -34573,10 +34637,12 @@
   "showActiveSlotSubtitle": "menu",
   "showImageScreen": "menu",
   "showMenuBlips": "menu",
+  "showMessage": "gfx",
   "showSubtitle": "gfx",
   "showTimedMessage": "hud",
   "siReadWordChecked": "os",
   "siWriteWordChecked": "os",
+  "silenceIdleVoices": "audio",
   "sinRad": "math",
   "sinf": "math",
   "smoothPathRoute": "ai",
@@ -34612,6 +34678,7 @@
   "stepMenuButtonMap": "menu",
   "stepPairSetting": "audio",
   "stopPathing": "ai",
+  "stopSoundSlot": "audio",
   "stopSoundSlots": "audio",
   "strCompare": "menu",
   "strToInt": "save",

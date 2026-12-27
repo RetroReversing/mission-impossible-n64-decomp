@@ -16,18 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 countVoicesMatching(s32); /* matched callee */
-M2C_UNK setVoiceFade(M2C_UNK, M2C_UNK);            /* extern */
-extern s32 D_800938E8;
-extern s32 soundHandle;
+M2C_UNK silenceIdleVoices();                            /* extern */
 
-void func_8000D4B4(void) {
-    if (countVoicesMatching(2) & 0xFFFF) {
-        setVoiceFade(2, 0);
-        do {
-
-        } while (countVoicesMatching(2) & 0xFFFF);
-    }
-    D_800938E8 = 0;
-    soundHandle = 0;
+void func_8005FB3C(void) {
+    silenceIdleVoices();
 }

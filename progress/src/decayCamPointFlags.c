@@ -1,29 +1,29 @@
 extern void *camPathTable;
-inline static int inline_fn(s32 *arg0, int arg1)
+inline static int inline_fn(s32 *count, int limit)
 {
-  return (*arg0) > arg1;
+  return (*count) > limit;
 }
 
+/* Lowers the 16-bit flag of each camera path point by 3 per frame while it is 5 or more. */
 void decayCamPointFlags(void)
 {
-  char *var_a0;
-  s16 temp_v0;
-  s32 var_a1;
-  var_a0 = *((s16 **) (((char *) camPathTable) + 0xC));
-  var_a1 = 0;
+  char *point;
+  s16 flag;
+  s32 i;
+  point = *((s16 **) (((char *) camPathTable) + 0xC));
+  i = 0;
   if (inline_fn((s32 *) (((char *) camPathTable) + 8), 0))
   {
     do
     {
-      temp_v0 = *((s16 *) var_a0);
-      if (temp_v0 >= 5)
+      flag = *((s16 *) point);
+      if (flag >= 5)
       {
-        *((s16 *) var_a0) = temp_v0 - 3;
+        *((s16 *) point) = flag - 3;
       }
-      var_a1 += 1;
-      var_a0 += 8;
+      i += 1;
+      point += 8;
     }
-    while (var_a1 < (*((s32 *) (((char *) camPathTable) + 8))));
+    while (i < (*((s32 *) (((char *) camPathTable) + 8))));
   }
 }
-

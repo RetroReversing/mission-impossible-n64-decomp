@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 void func_80056700(void); /* matched callee */
 void freeTaskSlot(s32); /* matched callee */
-M2C_UNK func_8005B500();                            /* extern */
+M2C_UNK freeAllTaskSlots();                            /* extern */
 M2C_UNK func_8005B740(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 stageTaskList;
@@ -33,7 +33,7 @@ void freeStageLists(void) {
     func_8005B740(stageSlotTable, 3, &isPrevRectId);
     func_8005B740(stageSlotTable, 1, &func_8005A29C);
     freeTaskSlot(stageSlotTable);
-    func_8005B500();
+    freeAllTaskSlots();
     func_80056700();
     if (stageTaskList != 0) {
         taskPoolFree(stageTaskList);

@@ -20,7 +20,7 @@ Interactor *findInteractor(s32, s32);
 u16 findTaskVirtualValue(s32, u16, u16);
 void taskSetFlag(Interactor *, s32, s32);
 ScriptStack *func_80062898(Interactor *);
-s16 func_80062924(ScriptStack *);
+s16 scriptPopValue(ScriptStack *);
 s32 scriptStackPush(ScriptStack *, s16);
 s16 scriptStackTop(ScriptStack *, s32);
 void scriptPopStack(ScriptStack *, s32);
@@ -38,7 +38,7 @@ extern void (*D_8008C514)(Interactor *, ScriptStack *, s32 *);
 #define CODE (arg0->target->code + *arg1)
 #define CODE16(n) (CODE[n] | (CODE[(n) + 1] << 8))
 #define STACK func_80062898(arg0)
-#define POP() func_80062924(stack)
+#define POP() scriptPopValue(stack)
 #define PUSH(x) scriptStackPush(stack, x)
 #define OTHER(id) findInteractor(getInteractorList(arg0), id)
 
@@ -59,7 +59,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         break;
     }
     case 3:
-        if (func_80062924(STACK) == 0) {
+        if (scriptPopValue(STACK) == 0) {
             *arg1 = CODE16(1);
         } else {
             *arg1 += 3;
@@ -491,7 +491,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
     }
     case 0x35: {
         Interactor *other;
-        other = OTHER(func_80062924(STACK));
+        other = OTHER(scriptPopValue(STACK));
         taskSetFlag(other, 1, 0);
         taskSetFlag(other, 2, 0);
         *arg1 += 1;
@@ -507,11 +507,11 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         *arg1 += 1;
         break;
     case 0x36:
-        taskSetFlag(OTHER(func_80062924(STACK)), 1, 1);
+        taskSetFlag(OTHER(scriptPopValue(STACK)), 1, 1);
         *arg1 += 1;
         break;
     case 0x37:
-        requestInteractorState(arg0->target, func_80062924(STACK));
+        requestInteractorState(arg0->target, scriptPopValue(STACK));
         if (func_8006260C(arg0->target)) {
             taskSetFlag(arg0->target, 8, 0);
         }
@@ -555,7 +555,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         break;
     }
     case 0x3B:
-        func_80062924(STACK);
+        scriptPopValue(STACK);
         *arg1 += 1;
         break;
     case 0x3c:

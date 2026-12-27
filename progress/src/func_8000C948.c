@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D4B4();                            /* extern */
+M2C_UNK silenceIdleVoices();                            /* extern */
 extern u16 D_80086230;
 extern u16 D_80086232;
 extern u8 D_80086234;
@@ -25,7 +25,7 @@ extern u16 pendingSoundParam;
 extern u8 pendingSoundVol;
 
 void func_8000C948(void) {
-    func_8000D4B4();
+    silenceIdleVoices();
     pendingSoundId = D_80086230;
     pendingSoundParam = D_80086232;
     pendingSoundVol = D_80086234;

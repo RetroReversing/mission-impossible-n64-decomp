@@ -33,7 +33,7 @@ M2C_UNK scriptSetInteractorState(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptResetInteractorActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptTurnToAngle(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptEntityPath(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005D118(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptOtherActorUpdateMotion(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorByte(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorByte13(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptDeactivateActor(s32, s32, M2C_UNK);           /* extern */
@@ -42,7 +42,7 @@ M2C_UNK scriptTurnActorToSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCollectInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorFlags(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptClearObjFlags(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005D8A4(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptAddInteractorRadarBody(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D8FC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D954(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptToggleCameraMode(s32, s32, M2C_UNK);           /* extern */
@@ -209,7 +209,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptEntityPath(arg0, arg1, arg2);
         return;
     case 0x79:
-        func_8005D118(arg0, arg1, arg2);
+        scriptOtherActorUpdateMotion(arg0, arg1, arg2);
         return;
     case 0x70:
         scriptSetInteractorByte(arg0, arg1, arg2);
@@ -236,7 +236,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptClearObjFlags(arg0, arg1, arg2);
         return;
     case 0x6E:
-        func_8005D8A4(arg0, arg1, arg2);
+        scriptAddInteractorRadarBody(arg0, arg1, arg2);
         return;
     case 0x6F:
         func_8005D8FC(arg0, arg1, arg2);

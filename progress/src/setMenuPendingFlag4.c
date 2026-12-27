@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern u8 menuPendingFlags;
 
-void func_8002727C(s32 arg0) {
+void setMenuPendingFlag4(s32 arg0) {
     u8 var_v0;
 
     if (arg0 & 0xFF) {

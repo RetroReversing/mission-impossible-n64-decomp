@@ -22,9 +22,9 @@ M2C_UNK updateActorMotion(s32);                         /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_8005D118(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
+/* Script helper: looks up the interactor named by the stack top (2 deep) in the list of the interactor at +0xAC and advances that actor's motion. */ void scriptOtherActorUpdateMotion(void *interactor, M2C_UNK stack) {
+    s32 list;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    updateActorMotion(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))));
+    list = getInteractorList(M2C_FIELD(interactor, s8 **, 0xAC));
+    updateActorMotion(getActor(findInteractor(list, scriptStackTop(stack, 2))));
 }

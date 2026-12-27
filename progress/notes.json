@@ -1893,7 +1893,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8d1fd0415e95f4d8c1ad56e04beb508d091b71e804a15c6fd4a94e442dfd7564"
  },
  {
-  "function": "func_80062924",
+  "function": "scriptPopValue",
   "text": "Best score 460 (revision e0ed19597426fc5ba3b3 or 4541cdb). Target: if (count<=0) call func_80057130(D_800929B8); then reload count, store count-1 at +0x98, return lh at arg0 + (count-1)*2. Remaining diff: compiler fuses the flag and reuses the first load, so the branch goes to the decrement (bgtz 0x30 + addiu -1) instead of target's move/addiu/beqz flag sequence with a reload after the call. Tried: flag var, flag-from-compare, var_v0 form, reloading count in the return: all 460.\nvar=0; if(cnt<=0) var=1; if(var) call; reload count (score 460)\ncompiler reuses first load for decrement; no reload after call",
   "by": "claude-haiku-79",
   "created_at": 1797186343.7547882,

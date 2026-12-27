@@ -22,9 +22,9 @@ M2C_UNK radarAddBody(s32);                         /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_8005D8A4(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
+/* Script command: adds the actor of the interactor whose id is on the script stack to the radar body list. */ void scriptAddInteractorRadarBody(void *obj, M2C_UNK script) {
+    s32 interactors;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    radarAddBody(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))));
+    interactors = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
+    radarAddBody(getActor(findInteractor(interactors, scriptStackTop(script, 2))));
 }

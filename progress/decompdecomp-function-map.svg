@@ -443,7 +443,7 @@
 <g><title>func_8000D494: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000D4B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>silenceIdleVoices: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetSoundState: {&#x27;matched&#x27;: 1}</title>
@@ -1040,7 +1040,7 @@
 <g><title>updateMenuInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002727C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMenuPendingFlag4: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setMenuFlagA: {&#x27;matched&#x27;: 1}</title>
@@ -2762,7 +2762,7 @@
 <g><title>scriptGetInteractorFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80058FC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptGetInteractorLinkField6C: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptPlaySound: {&#x27;matched&#x27;: 1}</title>
@@ -2978,7 +2978,7 @@
 <g><title>func_8005B4E0: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B500: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeAllTaskSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stageBeginLoad: {&#x27;matched&#x27;: 1}</title>
@@ -3044,7 +3044,7 @@
 <g><title>scriptEntityPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D118: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptOtherActorUpdateMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetInteractorByte: {&#x27;matched&#x27;: 1}</title>
@@ -3080,10 +3080,10 @@
 <g><title>scriptClearObjFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D8A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptAddInteractorRadarBody: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D8FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptOtherActorRemoveFromRadar: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005D954: {&#x27;matched&#x27;: 1}</title>
@@ -3548,7 +3548,7 @@
 <g><title>scriptStackPush: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062924: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptPopValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptPopStack: {&#x27;matched&#x27;: 1}</title>
@@ -4061,7 +4061,7 @@
 <g><title>allocAudioVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006FF10: {&#x27;matched&#x27;: 1}</title>
+<g><title>getChannelIdByKey: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateAudioVoices: {&#x27;matched&#x27;: 1}</title>

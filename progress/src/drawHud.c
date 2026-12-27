@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002727C(s32); /* matched callee */
+void setMenuPendingFlag4(s32); /* matched callee */
 void setMenuFlagA(s32); /* matched callee */
 void setMenuFlagB(s32); /* matched callee */
 s32 hasMessage(void); /* matched callee */
@@ -35,7 +35,7 @@ extern u8 D_80093A90;
 /* Draws the HUD for one view: runs the one-time reset when its pending flag is set, updates the blink and stage timers, then draws the meter, the message, the timer and the radar. */ void drawHud(s32 view) {
     if (D_800862C5 != 0) {
         D_800862C5 = 0;
-        func_8002727C(0);
+        setMenuPendingFlag4(0);
         setMenuFlagA(0);
         setMenuFlagB(0);
         func_800562E4(1);

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,21 +15,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setSoundHandleSpeed(s32, M2C_UNK);                /* extern */
+M2C_UNK setSoundHandleSpeed(s32, M2C_UNK);
 extern M2C_UNK soundSlots;
 
-void stopSoundSlot(s32 arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_s0;
+/* Stops the sound in a slot (12-byte entries, handle at offset 0) and clears the slot. Slot 0xFFFF means none. */
+void stopSoundSlot(s32 slot) {
+    s32 index;
+    s32 handle;
+    s32 offset;
 
-    temp_a0 = arg0 & 0xFFFF;
-    if (temp_a0 != 0xFFFF) {
-        temp_s0 = temp_a0 * 0xC;
-        temp_a0_2 = *((M2C_UNK *)((s8 *)&soundSlots + temp_s0));
-        if (temp_a0_2 != 0) {
-            setSoundHandleSpeed(temp_a0_2, 0);
-            *((M2C_UNK *)((s8 *)&soundSlots + temp_s0)) = 0;
+    index = slot & 0xFFFF;
+    if (index != 0xFFFF) {
+        offset = index * 0xC;
+        handle = *((M2C_UNK *)((s8 *)&soundSlots + offset));
+        if (handle != 0) {
+            setSoundHandleSpeed(handle, 0);
+            *((M2C_UNK *)((s8 *)&soundSlots + offset)) = 0;
         }
     }
 }
