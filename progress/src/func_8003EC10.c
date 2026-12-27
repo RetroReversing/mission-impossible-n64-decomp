@@ -49,7 +49,7 @@ u16 getButtonsPressed(void);
 u16 func_8000E2EC(void);
 f32 func_8000EAD8(void);
 u8 func_8000EAE4(void);
-f32 func_8000EC98(void);
+f32 getCamYaw(void);
 void func_8000EE24(f32);
 void func_80023690(s32);
 s8 updateMenuInput(void);
@@ -352,9 +352,9 @@ void func_8003EC10(s16 arg0) {
             sy /= 8;
             if (sx != 0 || sy != 0) {
                 D_80093D88 = D_80093D88 - (f32) dt * 0.08 * D_80093D88;
-                D_80093D88 += angleDiffDeg(func_8000EC98(), D_80093D84);
+                D_80093D88 += angleDiffDeg(getCamYaw(), D_80093D84);
                 ang = wrapAngleDeg(atan2Rad(sy, sx) * 180.0f / PI - 90.0);
-                ang = wrapAngleDeg(func_8000EC98() + ang - 540.0f);
+                ang = wrapAngleDeg(getCamYaw() + ang - 540.0f);
                 if (test(0x30000)) {
                     turn = turn * cosRad(angleDiffDeg(D_80093D7C, ang) * PI / 180.0);
                     if (turn < 0) {
@@ -373,7 +373,7 @@ void func_8003EC10(s16 arg0) {
             }
         }
     }
-    D_80093D84 = func_8000EC98();
+    D_80093D84 = getCamYaw();
     id0 = D_80093D5C->t[0].id;
     id1 = D_80093D5C->t[1].id;
     item = func_80043184()->id;

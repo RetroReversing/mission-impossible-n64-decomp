@@ -6,7 +6,7 @@ void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 void func_8006CA10(s16, s16, s16, s16);
 u8 **func_800286D4(u8 *, u16 *);
-void func_8003B590(s16, s16, s16);
+void runBlipScreen(s16, s16, s16);
 void taskPoolFree(u8 **);
 void func_8006BF10(s32);
 s32 beginFrameDl(void);
@@ -66,6 +66,6 @@ void runScrollingText(void) {
     } while (scrollY >= 0x23 - (lineCount + 1) * lineHeight);
     taskPoolFree(lines);
     func_80028804(textBuf);
-    func_8003B590(0x113, 0x1E, 0x46);
+    runBlipScreen(0x113, 0x1E, 0x46);
     menuButtonLatch = 1;
 }

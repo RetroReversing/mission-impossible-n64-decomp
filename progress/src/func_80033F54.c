@@ -1,4 +1,4 @@
-f32 func_8000EC98(void);
+f32 getCamYaw(void);
 f32 wrapAngleDeg(f32);
 extern f64 D_80091918;
 extern s8 roomVisibilityBit;
@@ -7,7 +7,7 @@ void func_80033F54(void) {
     f32 a;
     s32 r;
 
-    a = wrapAngleDeg(func_8000EC98()) + 90.0f;
+    a = wrapAngleDeg(getCamYaw()) + 90.0f;
     while (a > 360.0f) {
         a -= 360.0f;
     }

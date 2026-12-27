@@ -1,0 +1,66 @@
+typedef struct { u32 w0; u32 w1; } Gfx;
+extern unsigned char sceneBufFlip;
+void getViewOrigin();
+f32 getCamYaw();
+void resetDepthSort();
+void updateObjects();
+s32 func_80002750();
+s32 updateCameraView();
+s32 updateCameraMatrices();
+s32 func_8002BE60();
+s32 updateRoomVisibility();
+s32 func_80033F54();
+s32 func_800360B8();
+s32 drawEntryBoxes();
+s32 drawEntryBoxGroup();
+s32 updateClipModes(f64);
+s32 walkSplitTree();
+s32 makeRotYMtxF(f32 *, f32);
+extern s32 sceneSplitTree;
+extern f32 modelMtx;
+extern f32 D_80096058;
+extern f32 D_8009605C;
+extern f32 D_80096038;
+extern char modelMtxBuf[];
+extern s32 *modelMtxCursor;
+void func_80056A24();
+void func_80063038();
+
+/* Draws one frame of the 3D scene: updates the camera and room visibility from the view origin,
+ * then queues the level tree, entry boxes, particles and objects into the display list. */
+void drawWorldScene(Gfx **dl) {
+    f32 viewX;
+    f32 viewY;
+    f32 viewZ;
+    s32 *cursor;
+    f32 yaw;
+
+    updateCameraMatrices();
+    getViewOrigin(&viewX, &viewY, &viewZ);
+    yaw = getCamYaw();
+    updateClipModes((f64) yaw);
+    sceneBufFlip = (u8) (sceneBufFlip ^ 1);
+    makeRotYMtxF(&modelMtx, yaw - 180.0f);
+    cursor = (s32 *) modelMtxBuf;
+    D_80096058 = modelMtx;
+    D_8009605C = D_80096038;
+    if (sceneBufFlip != 0) {
+        cursor = (s32 *) (modelMtxBuf + 0x3200);
+    }
+    modelMtxCursor = cursor;
+    func_80033F54();
+    updateRoomVisibility((s16) (s32) viewX, (s16) (s32) viewZ);
+    func_80056A24();
+    func_80002750();
+    resetDepthSort();
+    func_80063038();
+    if (sceneSplitTree != 0) {
+        walkSplitTree(dl, sceneSplitTree, (s16) (s32) viewX, (s16) (s32) viewY, (s32) (s16) (s32) viewZ);
+    }
+    drawEntryBoxes(dl);
+    drawEntryBoxGroup(dl);
+    func_8002BE60(dl);
+    func_800360B8(dl);
+    updateObjects(dl);
+    updateCameraView();
+}

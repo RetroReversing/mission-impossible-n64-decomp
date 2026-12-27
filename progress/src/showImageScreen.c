@@ -19,7 +19,7 @@ s32 beginFrameDl(void);
 s32 submitGfxTask(s32);
 s32 func_8006C2F0(void);
 s32 func_8006C3A4(s32 *);
-void func_80047B04(s32);
+void drawWorldScene(s32);
 
 /* Shows image imageId at (x, y). Image 0xFA runs the image sequence 0xFA..0x112, two
  * frames each. Otherwise the image fades in, holds for waitSeconds or until START if
@@ -46,7 +46,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
             drawBlip(&dl, seqImageArg, 0xFF);
             drawFillRect(&dl, 0, 0, 0x140, 0x23, 0, 0, 0, 0xFF);
             drawFillRect(&dl, 0, 0xCD, 0x140, 0xF0, 0, 0, 0, 0xFF);
-            func_80047B04((s32) &dl);
+            drawWorldScene((s32) &dl);
             drawDepthSorted(&dl);
             submitGfxTask(dl);
             func_8006C2F0();

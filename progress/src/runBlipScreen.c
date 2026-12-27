@@ -35,22 +35,22 @@ M2C_UNK submitGfxTask(s32);                         /* extern */
 M2C_UNK func_8006C2F0();                            /* extern */
 M2C_UNK func_8006C3A4(s32 *);                       /* extern */
 
-void func_8003B590(s16 arg0, s16 arg1, s16 arg2) {
-    s32 sp10;
+/* Shows a blip screen until the minimum time has passed and a button is pressed, or the maximum time runs out, then fades it out. */ void runBlipScreen(s16 blipPos, s16 minFrames, s16 maxFrames) {
+    s32 dl;
 
-    func_80063480(arg0);
-    setBlipPos(arg0, 0, 0);
-    timerStart(0, arg1);
+    func_80063480(blipPos);
+    setBlipPos(blipPos, 0, 0);
+    timerStart(0, minFrames);
     startFadeIn(0xF);
     setMenuButtonLatch(1);
-    timerStart(2, arg2);
+    timerStart(2, maxFrames);
     for (;;) {
         func_8000E100();
-        sp10 = beginFrameDl();
-        func_8006C3A4(&sp10);
-        drawBlip(&sp10, arg0, 0xFF);
-        updateFade(&sp10);
-        submitGfxTask(sp10);
+        dl = beginFrameDl();
+        func_8006C3A4(&dl);
+        drawBlip(&dl, blipPos, 0xFF);
+        updateFade(&dl);
+        submitGfxTask(dl);
         if (!(timerExpired(2) & 0xFF)) {
             if (!(menuInputReady() & 0xFF) || !(timerExpired(0) & 0xFF) || !(getButtonsPressed() & 0x1000)) {
                 continue;
@@ -60,13 +60,13 @@ void func_8003B590(s16 arg0, s16 arg1, s16 arg2) {
     }
     startFadeOut(5);
     while (isFadeActive() & 0xFF) {
-        sp10 = beginFrameDl();
-        func_8006C3A4(&sp10);
-        drawBlip(&sp10, arg0, 0xFF);
-        updateFade(&sp10);
-        submitGfxTask(sp10);
+        dl = beginFrameDl();
+        func_8006C3A4(&dl);
+        drawBlip(&dl, blipPos, 0xFF);
+        updateFade(&dl);
+        submitGfxTask(dl);
     }
     func_8006C2F0();
-    func_80063520(arg0);
+    func_80063520(blipPos);
     setMenuButtonLatch(1);
 }

@@ -275,7 +275,7 @@
 <g><title>pathCellCost: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80007418: {&#x27;matched&#x27;: 1}</title>
+<g><title>pathCellsBlocked: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>cellDistSq: {&#x27;matched&#x27;: 1}</title>
@@ -611,7 +611,7 @@
 <g><title>func_8000EC70: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EC98: {&#x27;matched&#x27;: 1}</title>
+<g><title>getCamYaw: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000ECA4: {&#x27;matched&#x27;: 1}</title>
@@ -1562,7 +1562,7 @@
 <g><title>runOptionMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003B590: {&#x27;matched&#x27;: 1}</title>
+<g><title>runBlipScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>showImageScreen: {&#x27;matched&#x27;: 1}</title>
@@ -1886,7 +1886,7 @@
 <g><title>func_800456AC: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800456C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitMilliseconds: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80045868: {&#x27;matched&#x27;: 1}</title>
@@ -2072,7 +2072,7 @@
 <g><title>walkSplitTree: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047B04: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawWorldScene: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80047CAC: {&#x27;matched&#x27;: 1}</title>
@@ -3563,7 +3563,7 @@
 <g><title>func_80062A48: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062AC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetDepthSort: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>addDepthSortEntry: {&#x27;matched&#x27;: 1}</title>

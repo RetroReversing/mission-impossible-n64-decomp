@@ -79,7 +79,7 @@ void menuResetSlots(s32);
 void func_80041FD8(void);
 void func_800438F0(void);
 void func_80046DF4(void);
-void func_80047B04(Cmd **);
+void drawWorldScene(Cmd **);
 void setMenuButtonLatch(s8);
 u8 menuInputReady(void);
 u8 runEntryMenu(void);
@@ -133,7 +133,7 @@ extern u8 D_80089928;
 extern u8 D_80089929;
 extern char D_80092010[];
 extern Scene *D_80096000;
-extern s32 D_80096004;
+extern s32 sceneSplitTree;
 extern u8 D_80096008;
 extern s16 splitTolerance;
 extern s16 D_8009600C;
@@ -228,8 +228,8 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     D_80096000 = loadBank(D_800A9840, (u8) stageNumber());
     if (D_80096000 != NULL) {
         func_80046DF4();
-        if (D_80096004 != 0) {
-            func_800343F0(D_80096004);
+        if (sceneSplitTree != 0) {
+            func_800343F0(sceneSplitTree);
         }
     }
     func_8002913C();
@@ -335,7 +335,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         if (func_80027EFC() && (getButtonsPressed() & 0x8000)) {
             func_80027EE8();
         }
-        func_80047B04(&gfx);
+        drawWorldScene(&gfx);
         func_8005A35C();
         if (!(func_8003A6DC() & 1)) {
             if ((((func_8003C348(4) && func_8003C348(2)) || func_8003C348(0x80000)) && !func_8003D0F4())

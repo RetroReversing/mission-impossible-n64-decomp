@@ -2,7 +2,7 @@
 extern s32 depthSortCount;
 extern u16 lastDepthKind;
 
-void func_80062AC0(void) {
+void resetDepthSort(void) {
     depthSortCount = 0;
     lastDepthKind = 0xFFFF;
 }

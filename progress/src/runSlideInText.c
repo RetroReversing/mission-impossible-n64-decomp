@@ -9,7 +9,7 @@ void setTextAlpha(u8);
 u8 func_8006EFEC(void);
 u8 func_8006EFF8(void);
 void timerStart(s32, s32);
-void func_8003B590(s32, s32, s32);
+void runBlipScreen(s32, s32, s32);
 void runSaveMenu(s32, s32, s32);
 void func_80063480(s32);
 void initControllerPaks(void);
@@ -46,7 +46,7 @@ void runSlideInText(void) {
 
     if (func_8006EFEC() & 1) {
         s32 t_a1;
-        func_8003B590(0, 0x1E, 0x46);
+        runBlipScreen(0, 0x1E, 0x46);
         if (func_8006EFF8() & 1) {
             timerStart(0, 0xA);
             func_80063480(0xED);

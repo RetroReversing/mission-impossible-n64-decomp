@@ -1,4 +1,4 @@
-f32 func_8000EC98(void);
+f32 getCamYaw(void);
 s32 getPlayer(void);
 s32 getFrameCount(void);
 void objClearFlags(s32, s32);
@@ -77,7 +77,7 @@ void setCameraPathActive(s16 active) {
     playerFlags &= ~0x10000;
     playerFlags &= ~0x20000;
     playerFlags &= ~0x40000;
-    D_80093D84 = func_8000EC98();
+    D_80093D84 = getCamYaw();
     camPathStartFrame = getFrameCount();
     D_80093D6C = 1.0f;
 }

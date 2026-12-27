@@ -3303,7 +3303,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:73459fbf40f5c68d3082b678a0e8dc9a4d30182ec799f971e771005fb6f9449e"
  },
  {
-  "function": "func_800456C0",
+  "function": "waitMilliseconds",
   "text": "Timing spin-wait: t=osGetTime(); calls func_80083BD0(hi,lo,D_8008F0E0,D_8008F0E4) twice (once before the loop, once per iteration) and compares the u64 result with u64 target s0 = base + (arg0*1000 sign-extended) with carry; loops while (v < s0) or (v == s0 && lo(v) < s1). The 64-bit conversion of osGetTime() into the (hi,lo) argument is a long chain of shifts/subs by 31/15625/1984/1953 constants (0x1F, 0x3D09, 0x7C0, 0x7A1, 0xF4240) plus carry tests, which the machine draft reproduces literally; my simplified u64 C scored 9281 (12%) and does not reproduce it. Frame 0x28, saves s0-s5, ra. Next step: write the osGetTime->(hi,lo) conversion as the draft's literal expression tree (u32 temps for each half) and keep the loop as in the draft; do not simplify the carries.",
   "by": "claude-haiku-78",
   "created_at": 1797200067.525012,
@@ -3819,6 +3819,15 @@
   "score_before": 4335,
   "score_after": 3300,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0a6fa739a9e5e16cfbbe1705b57ebd7ccd8fae1812e13d5c3e6c601d7e621520"
+ },
+ {
+  "function": "emitBoxVertices",
+  "text": "Straight-line fill of 8 consecutive 16-byte entries from *arg0 with a counter D_80093D1C stored as cnt+1..cnt+8 interleaved (the stores come after entries 2, 3 region and after entries 6 and 8). Best 5675 (47%); the m2c draft was wrong about the field mapping. Correct mapping from the asm: entry = u16 array of 8 halfwords; entry j writes out[0] = in[?], out[1], out[2]=in[5] (offset 0xA) in most entries, with the 0x3E0 constant (a2) and zeros at halfword 3/4/5; the exact per-entry source/field table is in the target asm (lhu from 0,2,4,6,8,0xA of arg1). Next step: derive the per-entry table directly from get_assembly rather than from the draft, writing each entry as one block in asm order (load then store), and place the D_80093D1C stores exactly after the entry they follow.",
+  "by": "claude-haiku-78",
+  "created_at": 1797207539.533946,
+  "score_before": 10695,
+  "score_after": 5675,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3088d1f0beca05cb8da9ae3c1ad7734cad5414905bd534a95cb5089d6c902bab"
  },
  {
   "function": "updateAxisReversal",
@@ -7427,14 +7436,5 @@
   "created_at": 1798337313.351552,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "emitBoxVertices",
-  "text": "Straight-line fill of 8 consecutive 16-byte entries from *arg0 with a counter D_80093D1C stored as cnt+1..cnt+8 interleaved (the stores come after entries 2, 3 region and after entries 6 and 8). Best 5675 (47%); the m2c draft was wrong about the field mapping. Correct mapping from the asm: entry = u16 array of 8 halfwords; entry j writes out[0] = in[?], out[1], out[2]=in[5] (offset 0xA) in most entries, with the 0x3E0 constant (a2) and zeros at halfword 3/4/5; the exact per-entry source/field table is in the target asm (lhu from 0,2,4,6,8,0xA of arg1). Next step: derive the per-entry table directly from get_assembly rather than from the draft, writing each entry as one block in asm order (load then store), and place the D_80093D1C stores exactly after the entry they follow.",
-  "by": "claude-haiku-78",
-  "created_at": 1797207539.533946,
-  "score_before": 10695,
-  "score_after": 5675,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3088d1f0beca05cb8da9ae3c1ad7734cad5414905bd534a95cb5089d6c902bab"
  }
 ]
