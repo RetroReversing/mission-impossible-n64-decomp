@@ -4,24 +4,26 @@ typedef struct { s32 unk0; struct { s32 u; Box box; } *anim; u8 p8[0xB]; u8 kind
 typedef struct { Box box; u8 pC[4]; u16 flags; u8 p12[2]; S3 pos; } PA;
 typedef struct { Box box; u8 pC[0x11]; u8 type; } PB;
 typedef struct { u8 p0[0x80]; S3 pos; } PC;
-typedef struct { void *obj; f32 z; u16 kind; } PEnt;
+typedef struct { void *obj; f32 z; u16 kind; } DepthSortEntry;
 void func_8000EC48(f32 *, f32 *, f32 *);
 u8 func_8003C348(s32);
 void *getPlayer(void);
-extern PEnt depthSortList[];
+extern DepthSortEntry depthSortList[];
 extern u32 depthSortCount;
 extern f32 farDepth;
-void addDepthSortEntry(void *arg0, u16 arg1) {
-    f32 cx, cy, cz;
-    f32 x, y, z, d;
+
+/* Queues one object for depth sorting: stores its squared distance from the camera (or farDepth if it has no position) in depthSortList. */
+void addDepthSortEntry(void *obj, u16 kind) {
+    f32 camX, camY, camZ;
+    f32 x, y, z, dist2;
     if (depthSortCount < 0x15E) {
-        func_8000EC48(&cx, &cy, &cz);
-        switch (arg1) {
+        func_8000EC48(&camX, &camY, &camZ);
+        switch (kind) {
         case 0: {
-            PObj *o = arg0;
+            PObj *o = obj;
             if (o->kind != 1) {
                 if (o == getPlayer() && func_8003C348(4)) {
-                    x = cx; y = cy; z = cz;
+                    x = camX; y = camY; z = camZ;
                 } else {
                     x = o->x; y = o->y; z = o->z;
                 }
@@ -33,7 +35,7 @@ void addDepthSortEntry(void *arg0, u16 arg1) {
             break;
         }
         case 1: {
-            PA *o = arg0;
+            PA *o = obj;
             if (o->flags & 2) {
                 x = o->pos.x; y = o->pos.y; z = o->pos.z;
             } else {
@@ -44,12 +46,12 @@ void addDepthSortEntry(void *arg0, u16 arg1) {
             break;
         }
         case 2: {
-            S3 *o = arg0;
+            S3 *o = obj;
             x = o->x; y = o->y; z = o->z;
             break;
         }
         case 3: {
-            PB *o = arg0;
+            PB *o = obj;
             switch (o->type) {
             case 1: case 5: case 6: case 13: case 40:
                 y = 32766.0f; x = 32766.0f; z = 32766.0f;
@@ -63,20 +65,20 @@ void addDepthSortEntry(void *arg0, u16 arg1) {
             break;
         }
         case 4: {
-            PC *o = arg0;
+            PC *o = obj;
             x = o->pos.x; y = o->pos.y; z = o->pos.z;
             break;
         }
         }
         if (x != 32766.0f && y != 32766.0f && z != 32766.0f) {
-            x -= cx; y -= cy; z -= cz;
-            d = x * x + y * y + z * z;
+            x -= camX; y -= camY; z -= camZ;
+            dist2 = x * x + y * y + z * z;
         } else {
-            d = farDepth;
+            dist2 = farDepth;
         }
-        depthSortList[depthSortCount].obj = arg0;
-        depthSortList[depthSortCount].z = d;
-        depthSortList[depthSortCount].kind = arg1;
+        depthSortList[depthSortCount].obj = obj;
+        depthSortList[depthSortCount].z = dist2;
+        depthSortList[depthSortCount].kind = kind;
         depthSortCount++;
     }
 }

@@ -1,4 +1,4 @@
-void *func_80068CF0(s32, s32);
+void *loadBank(s32, s32);
 s32 taskAlloc(s32, s32, s32);
 extern void *D_80093CD0;
 extern void *areaOctantMasks;
@@ -16,7 +16,7 @@ void func_80033430(s32 arg0) {
     s32 temp_v1;
     void *temp_v0;
 
-    temp_v0 = func_80068CF0(arg0, 4);
+    temp_v0 = loadBank(arg0, 4);
     areaTable = (s8 *)temp_v0 + 0x14;
     temp_v1 = *(s32 *)temp_v0;
     temp_a0 = *(s32 *)((s8 *)temp_v0 + 8);

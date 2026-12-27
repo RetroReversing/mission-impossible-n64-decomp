@@ -1,4 +1,4 @@
-void *func_80068CF0(s32, s32);
+void *loadBank(s32, s32);
 extern s32 D_800A9684;
 extern s16 D_800A984A;
 extern s32 D_800B9934;
@@ -19,7 +19,7 @@ void func_8001DA88(s32 arg0) {
 
     D_800A9684 = -1;
     D_800A984A = 4;
-    temp = func_80068CF0(arg0, 9);
+    temp = loadBank(arg0, 9);
     p = &D_800B9934;
     *p = (s32) temp;
     areaBoxLists = temp + 3;

@@ -1,7 +1,7 @@
 typedef struct { u16 id; u8 b2; u8 b3; u32 time; void *ptr; s32 fC; } Ent;
 typedef struct { u16 n; u32 t; Ent *e; } Tab;
 s32 getFrameCount(void);
-s32 func_8000E498(Tab *t, u16 id) {
+s32 cacheFindSlot(Tab *t, u16 id) {
     u16 best = 0xFFFF;
     u32 min = -1;
     u8 empty = 0;

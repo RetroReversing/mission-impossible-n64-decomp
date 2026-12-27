@@ -1,4 +1,4 @@
-s32 *func_800689E0(void *, u32);
+s32 *getBankInfo(void *, u32);
 u8 **taskAlloc(s32);
 extern void *D_80093AB0;
 
@@ -11,7 +11,7 @@ u8 **func_800286D4(u8 *arg0, s16 *arg1) {
     
     u16 i;
 
-    r = func_800689E0(D_80093AB0, 4);
+    r = getBankInfo(D_80093AB0, 4);
     p = arg0;
     end = p + *r;
     count = 0;

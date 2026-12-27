@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_800299D8();
 s32 func_800303AC();
 s32 func_80035F80();
-void *func_80068CF0();
+void *loadBank();
 s32 taskPoolFree();
 extern s32 D_800A98C0;
 
@@ -27,7 +27,7 @@ void func_80029974(s32 arg0) {
     u16 temp_v0_2;
     void *temp_v0;
 
-    temp_v0 = func_80068CF0(arg0, 0xA);
+    temp_v0 = loadBank(arg0, 0xA);
     func_800299D8(M2C_FIELD(temp_v0, u16 *, 0));
     func_80035F80(M2C_FIELD(temp_v0, u16 *, 4));
     func_800303AC(M2C_FIELD(temp_v0, u16 *, 2));

@@ -19,76 +19,77 @@ void func_8007160C(void *, s32, s32);
 void *alHeapDBAlloc(u8 *, s32, Heap *, s32, s32);
 s32 amInit(void *, SynConfig *, s32, AmConfig *, s32, s32, s32);
 extern s32 osTvType;
-extern Player D_800A3130;
-extern Heap D_800A3148;
-extern s32 D_800A3158;
-extern Voice *D_800A315C;
-extern Chan *D_800A3160;
+extern Player audioPlayer;
+extern Heap audioHeap;
+extern s32 audioVoiceCount;
+extern Voice *audioVoices;
+extern Chan *audioChans;
 extern s32 D_800A3164;
 extern s32 D_800A3168;
-extern s32 D_800A316C;
-extern s32 D_800A3170;
+extern s32 audioFrameRate;
+extern s32 audioFrameUsec;
 extern s32 D_800A3178;
 extern s32 D_800A317C;
 extern void *D_800A3180;
 extern void *D_800A3184;
-extern u8 D_800A94B8[];
+extern u8 audioSynth[];
 extern s32 D_800BA8EC;
 extern void func_8006FF6C();
 
-s32 func_8006F218(Config *config) {
+/* Sets up the audio system from a Config: picks the frame rate from the TV type, carves voice and channel tables out of the heap, starts the synth and allocates every voice. Returns the heap bytes used. */
+s32 audioInit(Config *config) {
     s32 i;
     VoiceConfig vc;
     SynConfig c;
     AmConfig amc;
 
     D_800BA8EC = config->f0;
-    D_800A3158 = config->channels;
+    audioVoiceCount = config->channels;
     D_800A3164 = config->f20;
     D_800A3168 = config->f24;
     if (osTvType == 0) {
-        D_800A316C = 50;
+        audioFrameRate = 50;
     } else {
-        D_800A316C = 60;
+        audioFrameRate = 60;
     }
-    D_800A3170 = 1000000 / D_800A316C;
+    audioFrameUsec = 1000000 / audioFrameRate;
     func_8007160C(config->heap, 0, config->heapLength);
-    alHeapInit(&D_800A3148, config->heap, config->heapLength);
-    D_800A315C = alHeapDBAlloc(0, 0, &D_800A3148, 1, D_800A3158 * sizeof(Voice));
-    D_800A3160 = alHeapDBAlloc(0, 0, &D_800A3148, 1, D_800A3158 * sizeof(Chan));
-    func_8007160C(D_800A315C, 0, D_800A3158 * sizeof(Voice));
-    func_8007160C(D_800A3160, 0, D_800A3158 * sizeof(Chan));
+    alHeapInit(&audioHeap, config->heap, config->heapLength);
+    audioVoices = alHeapDBAlloc(0, 0, &audioHeap, 1, audioVoiceCount * sizeof(Voice));
+    audioChans = alHeapDBAlloc(0, 0, &audioHeap, 1, audioVoiceCount * sizeof(Chan));
+    func_8007160C(audioVoices, 0, audioVoiceCount * sizeof(Voice));
+    func_8007160C(audioChans, 0, audioVoiceCount * sizeof(Chan));
     if (config->ptr != 0) {
         func_8007112C(config->ptr, config->wbk);
         D_800A3184 = D_800A3180 = config->ptr;
     } else {
         D_800A3184 = 0;
     }
-    c.maxVVoices = D_800A3158;
-    c.maxPVoices = D_800A3158;
+    c.maxVVoices = audioVoiceCount;
+    c.maxPVoices = audioVoiceCount;
     c.maxUpdates = config->updates;
     c.dmaproc = 0;
     c.fxType = 2;
     c.outputRate = 0;
-    c.heap = &D_800A3148;
+    c.heap = &audioHeap;
     amc.outputRate = config->rate;
     amc.framesPerField = config->frames;
     amc.maxACMDSize = config->acmd;
-    amInit(config->sched, &c, config->priority, &amc, config->f38, config->f3C, D_800A316C);
+    amInit(config->sched, &c, config->priority, &amc, config->f38, config->f3C, audioFrameRate);
     func_8006F568(3, 0x7FFF);
     D_800A3178 = 1;
     D_800A317C = 0x12345678;
-    D_800A3130.next = 0;
-    D_800A3130.handler = func_8006FF6C;
-    D_800A3130.clientData = &D_800A3130;
-    alSynAddPlayer(D_800A94B8, &D_800A3130);
-for (i = 0; i < D_800A3158; i++) {
-D_800A3160[i].fC1 = 0;
- func_80071358(&D_800A3160[i]);
-vc.unityPitch = 0;
-vc.priority = config->priority;
-vc.fxBus = 0;
-alSynAllocVoice(D_800A94B8, &D_800A315C[i], &vc);
-}
-    return D_800A3148.cur - D_800A3148.base;
+    audioPlayer.next = 0;
+    audioPlayer.handler = func_8006FF6C;
+    audioPlayer.clientData = &audioPlayer;
+    alSynAddPlayer(audioSynth, &audioPlayer);
+    for (i = 0; i < audioVoiceCount; i++) {
+        audioChans[i].fC1 = 0;
+        func_80071358(&audioChans[i]);
+        vc.unityPitch = 0;
+        vc.priority = config->priority;
+        vc.fxBus = 0;
+        alSynAllocVoice(audioSynth, &audioVoices[i], &vc);
+    }
+    return audioHeap.cur - audioHeap.base;
 }

@@ -20,12 +20,12 @@ M2C_UNK func_8000E818(s32);                         /* extern */
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern u16 D_80093AC4;
 extern s32 D_80093AC8;
-extern s32 D_80093ACC;
+extern s32 bankCache;
 extern s32 D_80093AD0;
 
 void func_80029454(void) {
     if (D_80093AC4 != 0) {
-        func_8000E818(D_80093ACC);
+        func_8000E818(bankCache);
         taskPoolFree(D_80093AC8);
         taskPoolFree(D_80093AD0);
         D_80093AC4 = 0;

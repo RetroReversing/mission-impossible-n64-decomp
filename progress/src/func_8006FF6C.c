@@ -46,19 +46,19 @@ void Envelope_Step(Voice *);
 s32 updateSeqChannel(Voice *, s32);
 s32 Seq_UpdateVolPan(Voice *, s32);
 s32 func_800708C8(Voice *, s32, f32);
-extern s32 D_800A3158;
+extern s32 audioVoiceCount;
 typedef struct { u8 b[0x1C]; } ALV;
-extern ALV *D_800A315C;
-extern Voice *D_800A3160;
-extern s32 D_800A3170;
-extern char D_800A94B8[];
+extern ALV *audioVoices;
+extern Voice *audioChans;
+extern s32 audioFrameUsec;
+extern char audioSynth[];
 
 s32 func_8006FF6C(void) {
     Voice *v;
     s32 i;
     f32 pitch;
 
-    for (i = 0, v = D_800A3160; i < D_800A3158; i++, v++) {
+    for (i = 0, v = audioChans; i < audioVoiceCount; i++, v++) {
         if (v->active == 0) {
             continue;
         }
@@ -94,7 +94,7 @@ s32 func_8006FF6C(void) {
                 v->active = 0;
                 if (v->fc1 != 0) {
                     v->fc1 = 0;
-                    alSynStopVoice(D_800A94B8, &D_800A315C[i]);
+                    alSynStopVoice(audioSynth, &audioVoices[i]);
                 }
             }
         }
@@ -119,5 +119,5 @@ s32 func_8006FF6C(void) {
         }
         v->fa2 = (v->time - v->f3c) >> 8;
     }
-    return D_800A3170;
+    return audioFrameUsec;
 }

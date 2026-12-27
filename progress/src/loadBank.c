@@ -50,7 +50,7 @@ static inline u8 load(PakTable *t, u32 i, s32 dst) {
     return 0;
 }
 
-s32 func_80068CF0(PakTable *arg0, u32 arg1) {
+s32 loadBank(PakTable *arg0, u32 arg1) {
     s32 buf = 0;
     PakEntry *e = entry_at(arg0, arg1);
 

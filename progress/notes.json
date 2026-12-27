@@ -1758,7 +1758,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:352ac96e7115c4c7f186037f3d7d27c4034871b381279400f3538336f6c972b6"
  },
  {
-  "function": "func_8000E580",
+  "function": "cacheEvictOldest",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 905 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1165 under its own settings (the saved C: 395); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797184232.261454,
@@ -2747,7 +2747,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2beb4eb224ddcd0ef01817584c997170079d960342962ba5869a297bb5ed787a"
  },
  {
-  "function": "func_8000E580",
+  "function": "cacheEvictOldest",
   "text": "Best score 255 (revision b09059535826ae56e632, 93.4%): func_8000E580(void *arg0); arg1/arg2 are dead (a1, a2 overwritten at entry). Body: count=*(u16*)arg0; base=*(void**)(arg0+8) loaded before the count!=0 test; limit=count; loop pointer p=base+4 stepping 0x10, test (u32)p[+4]!=0 && p[-2]==0, value *(u32*)p as min with index a3; loop while (u16)a3 < limit; after loop s0=a1&0xFFFF, if s0!=0xFFFF call func_8000E6B8(arg0, s0, p, a3); return s0. Remaining diff is registers/branch shape: target tests the 4-offset field via a2 (lw 4(a2)) and the loop pointer is kept in a2 unchanged. Tried worse: test at p+4 with loop pointer base+4 (855, gcc folds to base+2 and renames), arg1-based draft (1305). Next step: keep p=base+4 and write the +4 test via a separate typed pointer (u8 *q = p; *(s32*)(q+4)) to stop the -2/+4 folding; then try the t0 copy (move t1,v0) placement.",
   "by": "claude-haiku-79",
   "created_at": 1797196297.095243,
@@ -2837,7 +2837,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:426464bf0074e9ac29dc450799159ecd185870d14fdcbde400f206ff896cfad7"
  },
  {
-  "function": "func_8000E498",
+  "function": "cacheFindSlot",
   "text": "Stalled at score 970 (saved_best, m2c-style draft, var_* names with goto loop_2). Two later hand rewrites scored 1475 and 1280, both worse; move-on fired after 4 compiles. Remaining difference: target loop loads the cost/flag fields through a pointer a2 = t0+4 (lw 4(a2), lw 0(a2), lbu -2(a2)), and the first-branch flag test is a beql (branch-likely) so the res=i assignment sits in its delay slot. My rewrites used t0+8 / t0+4 offsets directly, which makes the compiler use a0/a2 differently. Also the bnel for flag!=0 jumps to the i++ label, so the continue path is shared. Environment note: a build reported \"No space left on device\" writing func.o; disk space may affect compiles.\nhand rewrite with u32 flag, u8 lbu at t0+2, direct t0+offsets, i counter\nscore 1280 (worse than saved 970)",
   "by": "claude-haiku-78",
   "created_at": 1797197556.961047,
@@ -3312,7 +3312,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:65eb6e2a40d4351268c2897e08f6bfe72ca81e9665ed6446e8cc08699b418a1c"
  },
  {
-  "function": "func_80068CF0",
+  "function": "loadBank",
   "text": "Best 2046 (80.6%). Tbl {u32 count @0; Ent *base @4}; Ent stride 20: w0@0 (passed to func_8006B790), w4@4, w12@0xC, b10@0x10 (flag). Flow: e=GET(arg0,arg1); s3=e?func_8006B790(e->w0):0; if !s3 return 0. e2=GET; if e2 && e2->b10==0: e3=GET; if e3 {func_80068638(e3->w12,s3,e3->w4); ok=1}. else if e2 (b10!=0): t=func_8006BD28(); if t>0x8800: sz=(t-0x8000) adjusted to (w4+1)&~1 when w4<sz; r=func_8006B790(sz); if r: func_8006B5FC(e2->w12,s3,e2->w4,r,sz) (sz as 5th stack arg); ok=func_8006B8F8(r)&0xFF. if ok return s3 else func_8006B8F8(s3), return 0. Remaining diff: register allocation - target keeps arg0 in s1 and reuses it for the func_8006B790 result (no s4 needed); candidate needs s4. Tried: return s3 vs 0 (2046), reuse arg0 as result (2046). Next step: compute e2/e3 with a single GET and reorder ok-test so only s0-s3 are live.\nGET macro structure with e/e2/e3, ok flag, arg0 reuse for alloc result\nscore 2046 (80.6%); extra saved register s4 and branch layout differ",
   "by": "claude-haiku-78",
   "created_at": 1797200256.361727,
@@ -4804,7 +4804,7 @@
   "score_after": 8711
  },
  {
-  "function": "func_80044D98",
+  "function": "setEntryBounds",
   "text": "Best revision 5f380dd5e4b193533cab, score 15045 (29%). The hand-written version with LH/LHU/LF/SH macros compiles and matches the control flow and float chain. Main mismatch: the target frame is 0x38 with s0, s1, ra saved, and it keeps the angle x in a stack slot (sp+0x1C), reloading it with lwc1 before each use instead of holding it in an fp register. The candidate instead keeps x in $f20 and saves it with sdc1, which is why the frame is 0x28. Also the target saves s1 for arg1 and the candidate uses s2. Next step: force the angle through memory, for example by making sp1C a volatile local, or by writing the sin/cos results and x into locals in the same order as the asm, so the compiler spills x instead of keeping it in a saved fp register.",
   "by": "claude-haiku-78",
   "created_at": 1797219405.3650482,
@@ -4846,7 +4846,15 @@
   "score_after": 9311
  },
  {
-  "function": "func_8006F218",
+  "function": "runSlideInText",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Ending the session. The draft's control flow has `goto block_13` and `loop_11` / `loop_5` / `loop_15` labels with an empty `if` body, which needs checking against get_assembly before it is trusted. Next step: rewrite from the assembly. The top-level branch is func_8006EFEC() & 1 with a 0x1E/0x46 call, then func_8006EFF8 selects the two loops. The final loop_15 has no exit and calls func_8002882C with 0x204 and 0x229.",
+  "by": "claude-haiku-78",
+  "created_at": 1797219505.9462972,
+  "score_before": 3995,
+  "score_after": 3995
+ },
+ {
+  "function": "audioInit",
   "text": "Best 3125 (from 3978) at revision e5001709149550078d02: local structs for the two func_80072180 arg blocks. Frame -0x70 vs target -0x80; saved regs at 0x58-0x68 vs target 0x68-0x78. Adding a 4-word pad array sp60 gives frame -0x80 and matching saved regs, but score 3254 because local blocks shift (sb at 0x4c vs target 0x44). Reordering the pad did not help. Next step: keep the 0x80 frame and move the 0x20 block to 0x28 with the pad placed after the 0x50 block.",
   "by": "claude-haiku-79",
   "created_at": 1797219643.068893,
@@ -5994,6 +6002,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:99c60023ca65428436c558aba607b622e17f0ad8e9bf804c3d0fad7b7756b9e1"
  },
  {
+  "function": "runSlideInText",
+  "text": "Result casts (u16 cast vs mask), temporaries, u8 prototypes (kept), signed-char prototypes (worse), block_13 duplication, t_2 split.\nScore 1125 unchanged; diff is one constant-load placement and register choice.",
+  "by": "claude-haiku-79",
+  "created_at": 1797269180.029359,
+  "score_before": 3995,
+  "score_after": 1125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:271d07b57fd5794ccfcb60a26d71fb173a5cb400cc470e856b550e0e56b203b9"
+ },
+ {
   "function": "updateCameraMode",
   "text": "Stalled at 7972 (saved best, revision 5e567a3668a08c658559). Four compiles tried, none better: (1) plain locals and a simplified range check, 8717; (2) flags held in a local u16, 9172; (3) the local-repair pass found no improving patch. The target keeps D_800BAB5C's address in $s0 (lui $s0 reloaded 4 times) with a 0x18 frame (sw $s0 at 0x10, sw $ra at 0x14). Every candidate puts $ra at 0x10 and never saves $s0, so the stack layout and the address-register choice are the open problem. Next step: write the first if-chain using a single `u16 *` pointer to D_800BAB5C so the compiler keeps it in $s0, then check the frame before touching constants.",
   "by": "claude-haiku-79",
@@ -6637,7 +6654,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:696c5e9fcce0b4e1902cb4f68b5a14dd6ce6997aeb4c183c725917bbecdae367"
  },
  {
-  "function": "func_8000E580",
+  "function": "cacheEvictOldest",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 685 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1270 under its own settings (the saved C: 255); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703392.7440739,
@@ -7316,7 +7333,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5575a75ef889e82a27853bcbc8463e727ae5ebfb802cbb57d8353058c831f610"
  },
  {
-  "function": "func_8000E580",
+  "function": "cacheEvictOldest",
   "text": "Matched (255 -> 0): the shape of its sibling func_8000E61C, `for (i = 0; i < t->n; i++, e++)` over 0x10-byte records with u16 i and u16 best. The old saved best tested offset 4 where the target tests offset 8 (it was a wrong program). From the m2c draft the library reaches 0 in two steps: m2c_member_cursor_masked_counter_tail_step_for (extended in this run) then narrow_masked_local.",
   "by": "manual-7de69d21578a425c",
   "created_at": 1798250928.202879,
@@ -7395,23 +7412,6 @@
   "score_before": 31121,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9b87e6b672aeed22d41bca6a5ebb540000ffd3123a971161f90068a9c16f0c24"
- },
- {
-  "function": "runSlideInText",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Ending the session. The draft's control flow has `goto block_13` and `loop_11` / `loop_5` / `loop_15` labels with an empty `if` body, which needs checking against get_assembly before it is trusted. Next step: rewrite from the assembly. The top-level branch is func_8006EFEC() & 1 with a 0x1E/0x46 call, then func_8006EFF8 selects the two loops. The final loop_15 has no exit and calls func_8002882C with 0x204 and 0x229.",
-  "by": "claude-haiku-78",
-  "created_at": 1797219505.9462972,
-  "score_before": 3995,
-  "score_after": 3995
- },
- {
-  "function": "runSlideInText",
-  "text": "Result casts (u16 cast vs mask), temporaries, u8 prototypes (kept), signed-char prototypes (worse), block_13 duplication, t_2 split.\nScore 1125 unchanged; diff is one constant-load placement and register choice.",
-  "by": "claude-haiku-79",
-  "created_at": 1797269180.029359,
-  "score_before": 3995,
-  "score_after": 1125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:271d07b57fd5794ccfcb60a26d71fb173a5cb400cc470e856b550e0e56b203b9"
  },
  {
   "function": "runSlideInText",

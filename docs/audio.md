@@ -35,7 +35,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 
 | Address | Function | What it does | Why it's here | Based on |
 | --- | --- | --- | --- | --- |
-| `0x8006F218` | [func\_8006F218](../src/main/func_8006F218.c "[[func_8006F218]]") |  | Calls alHeapDBAlloc, alHeapInit, alSynAddPlayer and 1 more | Matched C |
+| `0x8006F218` | `func_8006F218` |  | Calls alHeapDBAlloc, alHeapInit, alSynAddPlayer and 1 more | Matched C |
 | `0x8006FCD8` | [MusBankStartSong](../src/main/MusBankStartSong.c "[[MusBankStartSong]]") |  | Its name | Matched C |
 | `0x8006FF6C` | [func\_8006FF6C](../src/main/func_8006FF6C.c "[[func_8006FF6C]]") |  | Calls alSynStopVoice | Matched C |
 | `0x800701D4` | `func_800701D4` |  | Calls alSynSetFXMix, alSynSetVol, alSynStopVoice | Matched C |

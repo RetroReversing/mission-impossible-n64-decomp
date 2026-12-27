@@ -533,16 +533,16 @@
 <g><title>func_8000E388: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E498: {&#x27;matched&#x27;: 1}</title>
+<g><title>cacheFindSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E580: {&#x27;matched&#x27;: 1}</title>
+<g><title>cacheEvictOldest: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000E61C: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E6B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>cacheFreeSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000E74C: {&#x27;matched&#x27;: 1}</title>
@@ -1217,7 +1217,7 @@
 <g><title>func_80028D40: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80028D84: {&#x27;matched&#x27;: 1}</title>
+<g><title>requestBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800290CC: {&#x27;matched&#x27;: 1}</title>
@@ -1871,7 +1871,7 @@
 <g><title>func_80044CC4: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044D98: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEntryBounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800450E8: {&#x27;matched&#x27;: 1}</title>
@@ -3737,7 +3737,7 @@
 <g><title>func_80068990: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800689E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getBankInfo: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068A10: {&#x27;matched&#x27;: 1}</title>
@@ -3758,7 +3758,7 @@
 <g><title>func_80068BB4: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068CF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068E98: {&#x27;matched&#x27;: 1}</title>
@@ -4007,7 +4007,7 @@
 <g><title>func_8006F0A0: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006F218: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006F568: {&#x27;matched&#x27;: 1}</title>

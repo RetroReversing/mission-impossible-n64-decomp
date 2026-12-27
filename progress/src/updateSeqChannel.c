@@ -71,9 +71,9 @@ void func_800737B0(void *, Voice *, s16, s32);
 void func_80073600(void *, Voice *);
 void func_80073870(void *, Voice *, u8);
 extern Cmd D_8008E730[];
-extern Voice *D_800A315C;
-extern s32 D_800A3170;
-extern u8 D_800A94B8[];
+extern Voice *audioVoices;
+extern s32 audioFrameUsec;
+extern u8 audioSynth[];
 
 static inline u8 *setEnv(Chan *env, u8 *bytes) {
     s8 count;
@@ -181,7 +181,7 @@ loop:
                 chan->f4 = bank->waves[wave];
                 if (chan->fC1 != 0 && chan->f98 != 0) {
                     chan->f98 = 0;
-                    func_800737B0(D_800A94B8, &D_800A315C[i], 0, D_800A3170);
+                    func_800737B0(audioSynth, &audioVoices[i], 0, audioFrameUsec);
                 } else {
                     func_800706D8(chan, i);
                 }
@@ -193,7 +193,7 @@ loop:
                 u8 pan = chan->fC2;
                 if (pan != chan->fC4) {
                     chan->fC4 = pan;
-                    func_80073870(D_800A94B8, &D_800A315C[i], chan->fC3 + (((0x80 - chan->fC3) * pan) >> 7));
+                    func_80073870(audioSynth, &audioVoices[i], chan->fC3 + (((0x80 - chan->fC3) * pan) >> 7));
                 }
             }
         } else if (chan->fBB < 4) {
@@ -204,7 +204,7 @@ loop:
         }
     } else if (chan->fC1 != 0) {
         chan->fC1 = 0;
-        func_800737B0(D_800A94B8, &D_800A315C[i], 0, D_800A3170);
-        func_80073600(D_800A94B8, &D_800A315C[i]);
+        func_800737B0(audioSynth, &audioVoices[i], 0, audioFrameUsec);
+        func_80073600(audioSynth, &audioVoices[i]);
     }
 }

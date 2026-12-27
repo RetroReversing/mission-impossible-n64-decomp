@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80068CF0(s32, M2C_UNK);                       /* extern */
+void *loadBank(s32, M2C_UNK);                       /* extern */
 M2C_UNK taskPoolFree(void *);                      /* extern */
 extern u16 D_8009600E;
 extern u16 D_80096010;
@@ -26,7 +26,7 @@ void func_80047CAC(s32 arg0) {
     u16 var_v0_2;
     void *temp_v0;
 
-    temp_v0 = func_80068CF0(arg0, 0xA);
+    temp_v0 = loadBank(arg0, 0xA);
     var_v0 = M2C_FIELD(temp_v0, u16 *, 6);
     if (var_v0 == 0) { D_80096010 = (u16) (0x3E4); } else { D_80096010 = var_v0; }
     var_v0_2 = M2C_FIELD(temp_v0, u16 *, 8);

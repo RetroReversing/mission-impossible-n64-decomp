@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK taskPoolFree(s32, s32);                    /* extern */
 
-void func_8000E6B8(void *arg0, s32 arg1) {
+void cacheFreeSlot(void *arg0, s32 arg1) {
     s32 temp_a0;
     s32 temp_a1;
     s32 temp_s0;

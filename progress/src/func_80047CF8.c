@@ -101,7 +101,7 @@ void func_80063324(void);
 void func_800633E4(void);
 s32 func_80068820(s32, s32);
 void func_80068990(s32);
-void *func_80068CF0(s32, u32);
+void *loadBank(s32, u32);
 void taskPoolFree(void *);
 u32 func_8006BD28(void);
 s32 func_8006BDEC(void);
@@ -167,7 +167,7 @@ static inline s32 stageNumber(void) {
     char *text;
     s32 index;
 
-    text = func_80068CF0(D_800A9654, 0);
+    text = loadBank(D_800A9654, 0);
     num[0] = text[0];
     num[1] = text[1];
     num[2] = 0;
@@ -225,7 +225,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_8001DA88(D_800A9654);
     func_80006FB0(D_800A9654);
     func_80029974(D_800A9654);
-    D_80096000 = func_80068CF0(D_800A9840, (u8) stageNumber());
+    D_80096000 = loadBank(D_800A9840, (u8) stageNumber());
     if (D_80096000 != NULL) {
         func_80046DF4();
         if (D_80096004 != 0) {
@@ -249,7 +249,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         FogInfo *info;
 
         D_80096008 = 1;
-        info = func_80068CF0(D_800A9654, 10);
+        info = loadBank(D_800A9654, 10);
         if (info->near != 0) {
             D_80096010 = info->near;
         } else {

@@ -4,11 +4,11 @@ typedef struct {
     u8 *unk20; u8 *unk24; s32 unk28; s32 unk2C; s32 unk30; s32 unk34; s32 unk38; s32 unk3C;
 } Config;
 void *func_80068820(void *, void *);
-s32 func_80068CF0(void *, u32);
-Rec *func_800689E0(void *, u32);
+s32 loadBank(void *, u32);
+Rec *getBankInfo(void *, u32);
 s32 taskAlloc(u32);
 void func_8006BB88(s32, u32);
-s32 func_8006F218(Config *);
+s32 audioInit(Config *);
 void func_80082DC0(s32, s32, s32);
 s32 func_8006BE40(void);
 u32 func_80068B50(void *);
@@ -58,10 +58,10 @@ void func_8000DAA0(void) {
 
     D_800938C8 = func_80068820(D_94440, D_94440 + 0x269E60);
     D_800938DC = func_80068820(D_2FE2A0, D_30D890);
-    D_800938D4 = func_80068CF0(D_800938C8, 3);
-    D_800938D8 = func_800689E0(D_800938C8, 2)->unkC;
-    D_800938CC = func_80068CF0(D_800938C8, 1);
-    D_800938D0 = func_800689E0(D_800938C8, 0)->unkC;
+    D_800938D4 = loadBank(D_800938C8, 3);
+    D_800938D8 = getBankInfo(D_800938C8, 2)->unkC;
+    D_800938CC = loadBank(D_800938C8, 1);
+    D_800938D0 = getBankInfo(D_800938C8, 0)->unkC;
     D_80093880 = taskAlloc(0x493E0);
     func_80082DC0(D_80093880, 0, 0x493E0);
     D_80093888.unk0 = 0;
@@ -80,7 +80,7 @@ void func_8000DAA0(void) {
     D_80093888.unk10 = D_80093880;
     D_80093888.unk18 = D_800938CC;
     D_80093888.unk1C = D_800938D0;
-    size = func_8006F218(&D_80093888) + 0x40;
+    size = audioInit(&D_80093888) + 0x40;
     if (size < 0x493E0) {
         func_8006BB88(D_80093880, size);
     }
@@ -91,13 +91,13 @@ void func_8000DAA0(void) {
     set_pair(7, 7);
     D_800939C4 = 9000000.0f;
     for (i = 0; i < func_80068B50(D_800938DC); i++) {
-        n = func_800689E0(D_800938DC, i)->unk0;
+        n = getBankInfo(D_800938DC, i)->unk0;
         if (max < n) {
             max = n;
         }
     }
-    n = func_800689E0(D_800938DC, 5)->unk0 + 0x20;
-    n += func_800689E0(D_800938DC, 6)->unk0;
+    n = getBankInfo(D_800938DC, 5)->unk0 + 0x20;
+    n += getBankInfo(D_800938DC, 6)->unk0;
     if (max < n) {
         max = n;
     }
