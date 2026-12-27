@@ -1,5 +1,5 @@
 s32 listGet(void *, s32);
-s8 func_800625DC(void *, s32);
+s8 actorTestState(void *, s32);
 void func_800625F8(void *, u16);
 int func_80062604(char *);
 int func_8006260C(char *);
@@ -26,7 +26,7 @@ int sprintf(char *, const char *, ...);
     taskList = (u8 *)sched + 0x24;
     for (i = 0; i < *(s32 *)((u8 *)sched + 4); i++) {
         task = listGet(taskList, i);
-        if (task != 0 && (func_800625DC((void *)task, 1) << 0x18) == 0 && func_8006260C((char *)task) != 0) {
+        if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0 && func_8006260C((char *)task) != 0) {
             func_800625F8((void *)task, func_80062604((char *)task) & 0xFFFF);
             func_80062864(task);
             func_80062A40((void *)func_80062898(task));
@@ -35,13 +35,13 @@ int sprintf(char *, const char *, ...);
     }
     for (i = 0; i < *(s32 *)((u8 *)sched + 4); i++) {
         task = listGet(taskList, i);
-        if (task != 0 && (func_800625DC((void *)task, 1) << 0x18) == 0 && (func_800625DC((void *)task, 2) << 0x18) == 0) {
+        if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0 && (actorTestState((void *)task, 2) << 0x18) == 0) {
             u32 cost_a1;
             cost_a1 = func_80062880(task);
             taskSetFlag(task, 8, 1);
             spinCount = 0;
-            while ((func_800625DC((void *)task, 2) << 0x18) == 0 &&
-                   (((func_800625DC((void *)task, 8) << 0x18) != 0 && spinCount < 0x32) || (func_800625DC((void *)task, 4) << 0x18) != 0)) {
+            while ((actorTestState((void *)task, 2) << 0x18) == 0 &&
+                   (((actorTestState((void *)task, 8) << 0x18) != 0 && spinCount < 0x32) || (actorTestState((void *)task, 4) << 0x18) != 0)) {
                 func_80061314(task, cost_a1);
                 if (spinCount > 0x1E8480) {
                     sprintf(msg, "SOOL Engine: Dynamic Warning : After a while, the task #%d is still locked. The scheduler decided to force unlocking.", taskIdOf((char *)task));
@@ -54,7 +54,7 @@ int sprintf(char *, const char *, ...);
     }
     for (i = 0; i < *(s32 *)((u8 *)sched + 4); i++) {
         task = listGet(taskList, i);
-        if (task != 0 && (func_800625DC((void *)task, 1) << 0x18) == 0) {
+        if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0) {
             if (func_80062854((void *)task) != 0xFFFF) {
                 cost = func_80062888(task);
                 while (func_80061314(task, cost) != 0) {

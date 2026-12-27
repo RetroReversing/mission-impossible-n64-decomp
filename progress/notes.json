@@ -2442,7 +2442,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a1f87e181dc7ddacb0d4f51e55cf9f86a2c2201f22fab4acbac624f24b858686"
  },
  {
-  "function": "func_8005A638",
+  "function": "taskListSpawn",
   "text": "Still 604 at rev 9647fc68d2e23841df92 (no-op edit tried). Blocked on frame: target 0x30 frame, s0=arg1, s1=arg3, s2=arg0, s3=temp, s4=arg2; ours allocates 0x38 frame with s1=arg0. Needs a source where arg2 is held across the first call in s4 without an extra spill. Not resolved in this session.",
   "by": "claude-haiku-79",
   "created_at": 1797193355.0966332,
@@ -2756,7 +2756,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c92dee4422e5ceaed46beeff34381eee878b78dd2e2a1af0ad15d89a5d356d1c"
  },
  {
-  "function": "func_80010FF0",
+  "function": "cameraSetTarget",
   "text": "Best score 1285 (revision be184a50729ec1e83a29, 67%). Target starts with the read-modify copy of D_800BAB5C through v0 (lui v0 / addiu / lhu v1 / sh v1), then stores arg0 to D_800BAB7C, then lw v1,4(a0) feeds D_800BAB80. The volatile-pointer form emits the copy (the plain self-assign is optimised away, scores 1895). Remaining diff: ordering and registers (ours uses a3/t0 for the copy, the target uses v0/v1), and the target's D_800BAB08 |= 2 sequence and the float tail (div.s, 55.0f) are scheduled differently. Tried worse: draft with no copy (1895). Next step: move the volatile copy to after the D_800BAB7C store and use a v0 temporary for the copy, then reorder the D_800BAB08 |= 2 after the D_800BAB80 store.",
   "by": "claude-haiku-79",
   "created_at": 1797196340.1368709,
@@ -7145,7 +7145,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b855cfc9dcd140295e783d4f25dfc633dca3c4b86c8f747a9cbceff0b488f1ec"
  },
  {
-  "function": "func_8005A638",
+  "function": "taskListSpawn",
   "text": "Reordered counter and pointer initialization (305); register temp_v0 (110).\nRemaining 19 mismatches primarily register allocation.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798044800.4610791,

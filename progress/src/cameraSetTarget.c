@@ -9,7 +9,7 @@ extern f32 viewFovDeg;
 extern f32 D_800BAB4C;
 extern u16 camMode;
 extern Obj * camTarget;
-void func_80010FF0(Obj *arg0, f32 arg1, f32 arg2, f32 arg3) {
+void cameraSetTarget(Obj *arg0, f32 arg1, f32 arg2, f32 arg3) {
  u16 *p = &camMode;
  s32 t;
  s32 *q = &arg0->p4;

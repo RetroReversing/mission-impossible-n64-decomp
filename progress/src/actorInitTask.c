@@ -1,7 +1,7 @@
 s32 objHasFlags(void *, s32);
 extern u8 D_800899C8;
 
-void func_800536B0(void *arg0, s16 arg1, s8 arg2) {
+void actorInitTask(void *arg0, s16 arg1, s8 arg2) {
     f32 f;
     u16 k;
 

@@ -701,7 +701,7 @@
 <g><title>startCameraPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010FF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>cameraSetTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startActorPairCam: {&#x27;matched&#x27;: 1}</title>
@@ -2942,7 +2942,7 @@
 <g><title>func_8005A5C8: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A638: {&#x27;matched&#x27;: 1}</title>
+<g><title>taskListSpawn: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005A71C: {&#x27;matched&#x27;: 1}</title>
@@ -3092,7 +3092,7 @@
 <g><title>func_8005D95C: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D9C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptCameraFollowInteractor: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005DAA4: {&#x27;matched&#x27;: 1}</title>
@@ -4142,7 +4142,7 @@
 <g><title>seqReadEnvelope: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800719B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioApplyGroupParam: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80071A98: {&#x27;matched&#x27;: 1}</title>

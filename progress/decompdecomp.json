@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798343233.4650161,
- "revision": 2257,
+ "saved_at": 1798343448.971894,
+ "revision": 2262,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -549,7 +549,7 @@
   "objSetPosition": {
    "vram": 2147498568,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_80003B2C": {
    "vram": 2147498796,
@@ -1559,7 +1559,7 @@
    "matched_by": "manual-d2c207aabaec4285",
    "readable": true
   },
-  "func_80010FF0": {
+  "cameraSetTarget": {
    "vram": 2147553264,
    "matched_by": "manual-b80d8c3624044b80",
    "readable": false
@@ -4454,7 +4454,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800536B0": {
+  "actorInitTask": {
    "vram": 2147825328,
    "matched_by": "claude-haiku-78",
    "readable": false
@@ -5637,11 +5637,10 @@
    "readable": false,
    "build": "src/main/func_8005A5C8.c"
   },
-  "func_8005A638": {
+  "taskListSpawn": {
    "vram": 2147853880,
    "matched_by": "manual-f1a19b78d3cd40d3",
-   "readable": false,
-   "build": "src/main/func_8005A638.c"
+   "readable": true
   },
   "func_8005A71C": {
    "vram": 2147854108,
@@ -5800,10 +5799,10 @@
    "readable": false,
    "build": "src/main/func_8005CC50.c"
   },
-  "func_8005CCD4": {
+  "scriptStartActorTask": {
    "vram": 2147863764,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_8005CDB8": {
    "vram": 2147863992,
@@ -5913,11 +5912,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005D9C0": {
+  "scriptCameraFollowInteractor": {
    "vram": 2147867072,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8005D9C0.c"
+   "readable": true
   },
   "func_8005DAA4": {
    "vram": 2147867300,
@@ -6627,11 +6625,10 @@
    "matched_by": "manual-4067f11aac76482c",
    "readable": false
   },
-  "func_800625DC": {
+  "actorTestState": {
    "vram": 2147886556,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800625DC.c"
+   "readable": false
   },
   "func_800625F0": {
    "vram": 2147886576,
@@ -7848,11 +7845,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_800719B4": {
+  "audioApplyGroupParam": {
    "vram": 2147948980,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800719B4.c"
+   "readable": true
   },
   "func_80071A98": {
    "vram": 2147949208,
@@ -8799,8 +8795,7 @@
   "_frexpf": {
    "vram": 2147993216,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/_frexpf.c"
+   "readable": true
   },
   "computeRampRate": {
    "vram": 2147993476,
@@ -10661,7 +10656,7 @@
    "status": "open"
   },
   {
-   "name": "func_80010FF0",
+   "name": "cameraSetTarget",
    "vram": 2147553264,
    "size": 156,
    "status": "open"
@@ -13883,7 +13878,7 @@
    "status": "open"
   },
   {
-   "name": "func_800536B0",
+   "name": "actorInitTask",
    "vram": 2147825328,
    "size": 180,
    "status": "open"
@@ -15143,7 +15138,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A638",
+   "name": "taskListSpawn",
    "vram": 2147853880,
    "size": 228,
    "status": "open"
@@ -15317,7 +15312,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005CCD4",
+   "name": "scriptStartActorTask",
    "vram": 2147863764,
    "size": 228,
    "status": "open"
@@ -15443,7 +15438,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005D9C0",
+   "name": "scriptCameraFollowInteractor",
    "vram": 2147867072,
    "size": 228,
    "status": "open"
@@ -16199,7 +16194,7 @@
    "status": "open"
   },
   {
-   "name": "func_800625DC",
+   "name": "actorTestState",
    "vram": 2147886556,
    "size": 20,
    "status": "open"
@@ -17543,7 +17538,7 @@
    "status": "open"
   },
   {
-   "name": "func_800719B4",
+   "name": "audioApplyGroupParam",
    "vram": 2147948980,
    "size": 228,
    "status": "open"
@@ -20119,6 +20114,12 @@
    "kind": "func"
   },
   {
+   "name": "cameraSetTarget",
+   "address": 2147553264,
+   "size": 156,
+   "kind": "func"
+  },
+  {
    "name": "startActorPairCam",
    "address": 2147553420,
    "size": 684,
@@ -21661,6 +21662,12 @@
    "kind": "func"
   },
   {
+   "name": "taskListSpawn",
+   "address": 2147853880,
+   "size": 228,
+   "kind": "func"
+  },
+  {
    "name": "findInteractor",
    "address": 2147854368,
    "size": 164,
@@ -21736,6 +21743,12 @@
    "name": "scriptTurnActorToPoint",
    "address": 2147866156,
    "size": 304,
+   "kind": "func"
+  },
+  {
+   "name": "scriptCameraFollowInteractor",
+   "address": 2147867072,
+   "size": 228,
    "kind": "func"
   },
   {
@@ -22432,6 +22445,12 @@
    "name": "seqReadEnvelope",
    "address": 2147948652,
    "size": 328,
+   "kind": "func"
+  },
+  {
+   "name": "audioApplyGroupParam",
+   "address": 2147948980,
+   "size": 228,
    "kind": "func"
   },
   {
@@ -30152,7 +30171,7 @@
   },
   {
    "address": 2148151648,
-   "type": "u8 *",
+   "type": "AudioParamVoice *",
    "source": "match"
   },
   {
@@ -30427,7 +30446,7 @@
   },
   {
    "address": 2148176440,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -31444,6 +31463,7 @@
   "__scHandleRetrace": "gfx",
   "__scMain": "gfx",
   "__scSchedule": "gfx",
+  "_frexpf": "math",
   "_loadBuffer": "audio",
   "_loadOutputBuffer": "audio",
   "_pullSubFrame": "audio",
@@ -31486,6 +31506,7 @@
   "atan2": "math",
   "atan2Rad": "ai",
   "attachObjBoundsTask": "disk",
+  "audioApplyGroupParam": "audio",
   "audioInit": "audio",
   "audioSystemInit": "audio",
   "audioThreadMain": "audio",
@@ -31642,6 +31663,7 @@
   "objHitsArea": "collision",
   "objPlaceAtSpawn": "collision",
   "objSetMoveTarget": "ai",
+  "objSetPosition": "ai",
   "osAiSetFrequency": "audio",
   "osCreateScheduler": "gfx",
   "osCreateViManager": "gfx",
@@ -31722,6 +31744,7 @@
   "scriptAngleBetween": "ai",
   "scriptAttachActor": "ai",
   "scriptCamTransition": "camera",
+  "scriptCameraFollowInteractor": "ai",
   "scriptEntityPath": "ai",
   "scriptFindActorTask": "ai",
   "scriptMoveActorToSpot": "ai",
@@ -31732,6 +31755,7 @@
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
   "scriptStartActorPairCam": "camera",
+  "scriptStartActorTask": "ai",
   "scriptTurnActorToPoint": "ai",
   "scriptTurnActorToSpot": "ai",
   "scrollTextBox": "menu",
@@ -31795,6 +31819,7 @@
   "syncObjBoxToBody": "collision",
   "tanRadians": "math",
   "taskAlloc": "disk",
+  "taskListSpawn": "ai",
   "taskPoolFree": "disk",
   "taskRealloc": "disk",
   "traceGridLine": "ai",

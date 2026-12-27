@@ -1,4 +1,4 @@
-void func_800536B0(s32, s32, s32);
+void actorInitTask(s32, s32, s32);
 void memset(s16 *, s32, s32, u16);
 extern void *shooterObj;
 extern s32 D_80093D5C;
@@ -85,6 +85,6 @@ extern s16 savedShooterY;
   D_80093E3C = (*((u16 *) (((u8 *) target) + 4))) - 1;
   D_80093E4C = (*((u16 *) (((u8 *) target) + 4))) - 1;
   D_80093E5C = (*((u16 *) (((u8 *) target) + 4))) + 1;
-  func_800536B0(D_80093D5C, 0x3E, 1);
+  actorInitTask(D_80093D5C, 0x3E, 1);
 }
 

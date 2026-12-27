@@ -1,7 +1,7 @@
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
 int getInteractorList(char *);
-s8 func_800625DC(void *, s32);
+s8 actorTestState(void *, s32);
 s32 objHasFlags(void *, s32);
 void objSetFlags(void *, s32);
 void playAnim(s32, s16, s32, s32);
@@ -17,7 +17,7 @@ void scriptPlayObjAnim(void *owner, s32 scriptStack) {
     interactorList = getInteractorList(*(char **)((u8 *)owner + 0xAC));
     obj = (s32 *)getActor((void *)findInteractor(interactorList, (s16)scriptStackTop(scriptStack, 2)));
     if (obj[1] != 0) {
-        if (obj[0] != 0 && (func_800625DC((void *)obj[0], 1) << 24) == 0 && !(objHasFlags(obj, 1) & 0xFF)) {
+        if (obj[0] != 0 && (actorTestState((void *)obj[0], 1) << 24) == 0 && !(objHasFlags(obj, 1) & 0xFF)) {
             playAnim(obj[1], (s16)scriptStackTop(scriptStack, 3), 4, 10);
             taskSetFlag((void *)obj[0], 8, 0);
             objSetFlags(obj, 1);

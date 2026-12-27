@@ -29,7 +29,7 @@ void func_8000EAF0(s16);
 u16 func_8000EB20(void);
 void func_8000EDDC(void);
 void cameraReset(void);
-void func_80010FF0(Obj *, f32, f32, f32);
+void cameraSetTarget(Obj *, f32, f32, f32);
 void func_800136D4(s32);
 void func_80014080(void);
 void updateCameraMatrices(Cmd **);
@@ -283,7 +283,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     updateRoomVisibility((s32) getPlayer()->x, (s32) getPlayer()->z);
     func_8000EAF0(5);
     if (func_8000EB20() == 0) {
-        func_80010FF0(getPlayer(), 0.0f, 180.0f, 200.0f);
+        cameraSetTarget(getPlayer(), 0.0f, 180.0f, 200.0f);
     }
     drawBlank();
     func_8005A35C();

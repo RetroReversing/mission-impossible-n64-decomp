@@ -61,7 +61,7 @@ void func_8003DEE4(s8, s8, u32);
 void fireWeapon(u16);
 u8 getMenuState(void);
 Item *func_80043184(void);
-void func_800536B0(Model *, s16, s8);
+void actorInitTask(Model *, s16, s8);
 void playAnim(Model *, s32, u8, u16);
 void func_800539E4(Model *, f32);
 void func_80053A0C(Model *, f32);
@@ -403,7 +403,7 @@ void func_8003EC10(s16 arg0) {
         switch (id0) {
         case 0x25:
             if (D_80093D5C->t[0].f6 != 0) {
-                func_800536B0(D_80093D5C, 0x23, 0);
+                actorInitTask(D_80093D5C, 0x23, 0);
             }
             return;
         case 0x23:
@@ -484,7 +484,7 @@ void func_8003EC10(s16 arg0) {
             playerFlags &= ~0x20000;
             playerFlags &= ~8;
             id = (id0 == 0xAE || id0 == 0xAF) ? 0xB1 : 0xE0;
-            func_800536B0(D_80093D5C, id, 0);
+            actorInitTask(D_80093D5C, id, 0);
             startRumble(0);
             playSoundAt(0x2D, shooterObj, 0);
             return;
@@ -517,7 +517,7 @@ void func_8003EC10(s16 arg0) {
             if (!test(0x20000) && D_80093D5C->t[0].f6 != 0) {
                 playerFlags |= 0x20000;
                 anim = id0 == 0xAF ? 0xAE : 0xDB;
-                func_800536B0(D_80093D5C, anim, 0);
+                actorInitTask(D_80093D5C, anim, 0);
             }
             if (!test(0x20000) && D_80093D80 == 0xDF && func_80053C0C(D_80093D5C, 0xDF) < 0x19) {
                 D_80093D70.x = D_80093D70.z = 0.0f;
@@ -613,7 +613,7 @@ void func_8003EC10(s16 arg0) {
             playerFlags &= ~0x40000;
             D_80093ED8 = anim;
             if (id0 == D_80093ED8) {
-                func_800536B0(D_80093D5C, D_80093ED8, 0);
+                actorInitTask(D_80093D5C, D_80093ED8, 0);
                 func_800539E4(D_80093D5C, 1.5f);
             } else {
                 playAnim(D_80093D5C, D_80093ED8, 0, 0xA);

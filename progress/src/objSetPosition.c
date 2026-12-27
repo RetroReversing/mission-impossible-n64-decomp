@@ -4,31 +4,34 @@ void updateObjBounds(void *);
 void syncObjBoxToBody(void *, void *);
 extern s32 pathCellFlagGrid;
 
-void objSetPosition(void *arg0, void *arg1) {
-    u8 *temp_v1;
-    u8 st;
-    void *temp_a0;
+/* Moves obj to pos (x, y, z at 0x18/0x1C/0x20). A static object (state 0) first clears its old path
+ * cell flag and resyncs its box. State 1 also updates the parent's bounds and moves the child, and
+ * state 2 calls func_80054FE8 on the parent. */
+void objSetPosition(void *obj, void *pos) {
+    u8 *cellFlag;
+    u8 state;
+    void *child;
 
-    if (*(u8 *)((s8 *)arg0 + 0x12) == 0) {
-        temp_v1 = (u8 *)(pathCellFlagGrid + (pathCellIndexAt((s8 *)arg0 + 0x18) & 0xFFFF));
-        *temp_v1 &= 0xFB;
-        syncObjBoxToBody(*(void **)((s8 *)arg0 + 4), arg1);
-        *(f32 *)((s8 *)arg0 + 0x18) = *(f32 *)arg1;
-        *(f32 *)((s8 *)arg0 + 0x1C) = *(f32 *)((s8 *)arg1 + 4);
-        *(f32 *)((s8 *)arg0 + 0x20) = *(f32 *)((s8 *)arg1 + 8);
+    if (*(u8 *)((s8 *)obj + 0x12) == 0) {
+        cellFlag = (u8 *)(pathCellFlagGrid + (pathCellIndexAt((s8 *)obj + 0x18) & 0xFFFF));
+        *cellFlag &= 0xFB;
+        syncObjBoxToBody(*(void **)((s8 *)obj + 4), pos);
+        *(f32 *)((s8 *)obj + 0x18) = *(f32 *)pos;
+        *(f32 *)((s8 *)obj + 0x1C) = *(f32 *)((s8 *)pos + 4);
+        *(f32 *)((s8 *)obj + 0x20) = *(f32 *)((s8 *)pos + 8);
         return;
     }
-    *(f32 *)((s8 *)arg0 + 0x18) = *(f32 *)arg1;
-    *(f32 *)((s8 *)arg0 + 0x1C) = *(f32 *)((s8 *)arg1 + 4);
-    *(f32 *)((s8 *)arg0 + 0x20) = *(f32 *)((s8 *)arg1 + 8);
-    st = *(u8 *)((s8 *)arg0 + 0x12);
-    if (st == 1) {
-        updateObjBounds(*(void **)((s8 *)arg0 + 4));
-        temp_a0 = *(void **)((s8 *)(*(void **)((s8 *)arg0 + 4)) + 0xAC);
-        if (temp_a0 != 0) {
-            objSetPosition(temp_a0, arg1);
+    *(f32 *)((s8 *)obj + 0x18) = *(f32 *)pos;
+    *(f32 *)((s8 *)obj + 0x1C) = *(f32 *)((s8 *)pos + 4);
+    *(f32 *)((s8 *)obj + 0x20) = *(f32 *)((s8 *)pos + 8);
+    state = *(u8 *)((s8 *)obj + 0x12);
+    if (state == 1) {
+        updateObjBounds(*(void **)((s8 *)obj + 4));
+        child = *(void **)((s8 *)(*(void **)((s8 *)obj + 4)) + 0xAC);
+        if (child != 0) {
+            objSetPosition(child, pos);
         }
-    } else if (st == 2) {
-        func_80054FE8(*(void **)((s8 *)arg0 + 4));
+    } else if (state == 2) {
+        func_80054FE8(*(void **)((s8 *)obj + 4));
     }
 }

@@ -29,3 +29,26 @@ typedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;
 
 /* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */
 typedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;
+
+/* Audio parameter target: voices whose groupId matches its id belong to it. */
+typedef struct AudioParamGroup {
+    u8 pad0[0x70];
+    s32 id;
+    u8 pad74[0x1C];
+    s16 scale;
+    u8 pad92[2];
+    s16 level;
+    u8 pad96[8];
+    u16 flags;
+} AudioParamGroup;
+
+/* One voice entry of audioChans (304 bytes each). */
+typedef struct AudioParamVoice {
+    u8 pad0[0x70];
+    s32 groupId;
+    u8 pad74[0x20];
+    s16 scaledLevel;
+    u8 pad96[0xA];
+    s16 level;
+    u8 padA2[304 - 0xA2];
+} AudioParamVoice;

@@ -8,7 +8,7 @@ void func_80023684(f32);
 void func_8000EA90(f32);
 void *getPlayer(void);
 void func_80053B1C(void *, s32);
-void func_800536B0(void *, s32, s32);
+void actorInitTask(void *, s32, s32);
 
 /* Script command: turns the gadget weapon on (equipping it and its settings) or off. */
 void setGadgetActive(s32 active) {
@@ -30,7 +30,7 @@ void setGadgetActive(s32 active) {
             func_80053B1C(playerAnim, 0x32);
         }
         *(u16 *)(playerAnim + 0xC) = 0xFFFF;
-        func_800536B0(playerAnim, 0x9D, 0);
+        actorInitTask(playerAnim, 0x9D, 0);
         return;
     }
     playerFlags &= 0xFFF7FFFF;
