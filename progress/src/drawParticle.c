@@ -28,7 +28,7 @@ typedef struct {
 } Part;
 typedef struct { u16 w; u16 h; u32 pad4; u8 data[1]; } Tex;
 
-s32 *func_80066BEC(u32);
+s32 *getParticleModel(u32);
 void func_80066C80(void);
 void guScaleF(void *, f32, f32, f32);
 void mtxSetTranslate(void *, f32, f32, f32);
@@ -64,7 +64,7 @@ void drawParticle(Cmd **cmdPtr, Part *part) {
             return;
         }
     }
-    model = func_80066BEC(0x83);
+    model = getParticleModel(0x83);
     dl = *(s32 *) *model;
     PKT(0xBC003406, (u32) model - 0x80000000);
     guScaleF(m, part->size, part->size, part->size);

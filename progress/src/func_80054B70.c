@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 int getBankEntryCount(char *); /* matched callee */
-s32 func_8000E8F4(M2C_UNK, M2C_UNK);                /* extern */
+s32 cacheCreateTable(M2C_UNK, M2C_UNK);                /* extern */
 s8 *loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
 extern s32 osTvType;
 extern s32 bankSlots;
@@ -37,5 +37,5 @@ void func_80054B70(void) {
     if (osTvType != 0) {
         var_a1 = 0xE10;
     }
-    bankSlots = func_8000E8F4(0xA, var_a1);
+    bankSlots = cacheCreateTable(0xA, var_a1);
 }

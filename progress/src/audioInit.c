@@ -29,7 +29,7 @@ extern s32 D_800A3168;
 extern s32 audioFrameRate;
 extern s32 audioFrameUsec;
 extern s32 nextVoiceId;
-extern s32 D_800A317C;
+extern s32 randSeed;
 extern void *voiceDefaultParam;
 extern void *D_800A3184;
 extern u8 audioSynth[];
@@ -78,7 +78,7 @@ s32 audioInit(Config *config) {
     amInit(config->sched, &c, config->priority, &amc, config->f38, config->f3C, audioFrameRate);
     setPairChannels(3, 0x7FFF);
     nextVoiceId = 1;
-    D_800A317C = 0x12345678;
+    randSeed = 0x12345678;
     audioPlayer.next = 0;
     audioPlayer.handler = updateAudioVoices;
     audioPlayer.clientData = &audioPlayer;

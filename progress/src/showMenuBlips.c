@@ -1,21 +1,23 @@
+/* One radar blip of a menu. An entry with id 0 ends the list. */
 typedef struct {
-    s16 a;
-    s16 b;
-    s16 c;
-} Ent;
+    s16 id;
+    s16 x;
+    s16 y;
+} MenuBlip;
 
 void radarLoadBlip(s16);
 void setBlipPos(s16, s16, s16);
 
-void showMenuBlips(Ent *arg0) {
+/* Loads each blip in the list and places it on the radar at its position. */
+void showMenuBlips(MenuBlip *blips) {
     s16 i;
 
     i = 0;
-    if (arg0[0].a != 0) {
+    if (blips[0].id != 0) {
         do {
-            radarLoadBlip(arg0[i].a);
-            setBlipPos(arg0[i].a, arg0[i].b, arg0[i].c);
+            radarLoadBlip(blips[i].id);
+            setBlipPos(blips[i].id, blips[i].x, blips[i].y);
             i++;
-        } while (arg0[i].a != 0);
+        } while (blips[i].id != 0);
     }
 }

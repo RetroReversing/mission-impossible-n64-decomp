@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000E8F4(M2C_UNK, M2C_UNK);                /* extern */
+s32 cacheCreateTable(M2C_UNK, M2C_UNK);                /* extern */
 s32 loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
 extern M2C_UNK D_487550;
 extern M2C_UNK D_63E510;
@@ -25,5 +25,5 @@ extern s32 bankArchiveBase;
 
 void func_80053310(void) {
     bankArchiveBase = loadArchive(&D_487550, &D_63E510);
-    bankSlotTable = func_8000E8F4(0x1E, 0);
+    bankSlotTable = cacheCreateTable(0x1E, 0);
 }

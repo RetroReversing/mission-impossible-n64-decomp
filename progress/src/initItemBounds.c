@@ -1,5 +1,5 @@
 int getBankEntryCount(char *);
-s32 func_8000E8F4(u16, s32);
+s32 cacheCreateTable(u16, s32);
 void *func_80046C6C(void);
 s32 findNamedEntry(s8 *, void *);
 s32 loadBank(s8 *, s32);
@@ -38,7 +38,7 @@ void initItemBounds(void)
   }
   if (itemCount != 0)
   {
-    bankCache = func_8000E8F4(itemCount, 0);
+    bankCache = cacheCreateTable(itemCount, 0);
     i = 0;
     objBoundsTable = loadBank(bankArchive, getBankEntryCount(bankArchive) - 1);
     itemBoundsIdx = taskAlloc(itemCount * 4);

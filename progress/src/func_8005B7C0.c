@@ -74,7 +74,7 @@ M2C_UNK scriptSetActorHeight(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorZ(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAttachActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAddRadarBlip(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005ED38(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetActorImpulse(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EE80(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EEF8(s32, s32, M2C_UNK);           /* extern */
@@ -299,7 +299,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptAddRadarBlip(arg0, arg1, arg2);
         return;
     case 0x8E:
-        func_8005ED38(arg0, arg1, arg2);
+        scriptSetActorImpulse(arg0, arg1, arg2);
         return;
     case 0x8F:
         scriptSetInteractor(arg0, arg1, arg2);

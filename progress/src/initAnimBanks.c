@@ -1,7 +1,7 @@
 typedef struct { s16 a; s16 b; s16 val; } Item;
 typedef struct { u16 a; u16 count; Item *list; u32 c; } Entry;
 s32 loadArchive(void *, void *);
-void *func_8000E8F4(u16, s32);
+void *cacheCreateTable(u16, s32);
 s32 getBankEntryCount(s32);
 Entry *loadBank(s32, u32);
 void *taskAlloc(s32);
@@ -36,7 +36,7 @@ void initAnimBanks(void) {
     u32 i;
 
     animBankArchive = loadArchive(D_63E510, D_785160);
-    animCache = func_8000E8F4(0xC, osTvType ? 0x2A30 : 0x2328);
+    animCache = cacheCreateTable(0xC, osTvType ? 0x2A30 : 0x2328);
     n = getBankEntryCount(animBankArchive);
     animInfos = loadBank(animBankArchive, n - 1);
     animAverages = taskAlloc((n - 1) * 4);

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006E3C8(s32); /* matched callee */
+s32 loadFont(s32); /* matched callee */
 M2C_UNK setCurFont(s32);                         /* extern */
 extern s16 D_800862E0;
 extern s8 D_800862E2;
@@ -26,15 +26,15 @@ extern s32 messageDeadline;
 extern s32 messageText;
 extern s32 messageSrc;
 extern s8 timedMessageActive;
-extern s32 D_800A9858;
+extern s32 subtitleFont;
 extern s32 subtitleExpireFrame;
 extern s32 timedMessageExpire;
-extern s32 D_800BA8F4;
+extern s32 messageFont;
 extern s32 subtitleText;
 
-void func_80027A78(void) {
-    D_800A9858 = func_8006E3C8(5);
-    D_800BA8F4 = func_8006E3C8(6);
+/* Reloads the subtitle and message fonts, then clears the subtitle and timed-message state. */ void resetMessageState(void) {
+    subtitleFont = loadFont(5);
+    messageFont = loadFont(6);
     setCurFont(debugFont);
     messageSrc = 0;
     subtitleText = 0;

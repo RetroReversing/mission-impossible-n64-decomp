@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006E3C8(s32); /* matched callee */
+s32 loadFont(s32); /* matched callee */
 M2C_UNK setCurFont(s32);                         /* extern */
 extern s16 D_800862E0;
 extern s8 D_800862E2;
@@ -33,7 +33,7 @@ extern s32 subtitleText;
 void func_800279F8(void) {
     s32 temp_v0;
 
-    temp_v0 = func_8006E3C8(0);
+    temp_v0 = loadFont(0);
     debugFont = temp_v0;
     setCurFont(temp_v0);
     messageSrc = 0;

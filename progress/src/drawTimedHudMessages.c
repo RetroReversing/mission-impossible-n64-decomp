@@ -27,10 +27,10 @@ extern u32 messageDeadline;
 extern u16 subtitleHeight;
 extern M2C_UNK *messageText;
 extern u8 timedMessageActive;
-extern s32 D_800A9858;
+extern s32 subtitleFont;
 extern u32 subtitleExpireFrame;
 extern u32 timedMessageExpire;
-extern s32 D_800BA8F4;
+extern s32 messageFont;
 extern M2C_UNK *subtitleText;
 extern s8 subtitleFlags;
 extern M2C_UNK subtitleLine;
@@ -99,7 +99,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             subtitleNext = NULL;
             return;
         }
-        setCurFont(D_800A9858);
+        setCurFont(subtitleFont);
         setTextColor(0xF0, 0x10, 0x10);
         setTextAlpha(0xFF);
         if (subtitleFlags != 0) {
@@ -113,7 +113,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
         setTextBoxRect(boxX, 0x28, boxW, 0x64);}
         func_8006C9C8(0xA, 0xA, 0xA, 1);
         drawWrappedText(dlPtr, 0, 0, &subtitleLine);
-        setCurFont(D_800BA8F4);
+        setCurFont(messageFont);
         setTextColor(0xFF, 0xFF, 0xFF);
         setTextAlpha(0xFF);
         boxX2 = 0xB4;

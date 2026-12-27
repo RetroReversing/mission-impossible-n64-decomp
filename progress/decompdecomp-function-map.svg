@@ -551,7 +551,7 @@
 <g><title>cacheTableFree: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E8F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>cacheCreateTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>countTableEntries: {&#x27;matched&#x27;: 1}</title>
@@ -1112,7 +1112,7 @@
 <g><title>func_800279F8: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027A78: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetMessageState: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80027B0C: {&#x27;matched&#x27;: 1}</title>
@@ -3176,7 +3176,7 @@
 <g><title>scriptAddRadarBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005ED38: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetActorImpulse: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetInteractor: {&#x27;matched&#x27;: 1}</title>
@@ -3647,7 +3647,7 @@
 <g><title>func_80065AF8: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066BEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>getParticleModel: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80066C80: {&#x27;matched&#x27;: 1}</title>
@@ -3932,7 +3932,7 @@
 <g><title>setCurFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E3C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006E41C: {&#x27;matched&#x27;: 1}</title>
@@ -4034,7 +4034,7 @@
 <g><title>func_8006FA10: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006FA68: {&#x27;matched&#x27;: 1}</title>
+<g><title>setChannelValueByOwner: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006FAC8: {&#x27;matched&#x27;: 1}</title>
@@ -4109,7 +4109,7 @@
 <g><title>relocateSoundBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800712C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>randomUpTo: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetVoice: {&#x27;matched&#x27;: 1}</title>

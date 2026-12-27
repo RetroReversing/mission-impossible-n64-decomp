@@ -1,6 +1,6 @@
 void func_8000D4B4();
 s32 timerExpired();
-void func_80027A78();
+void resetMessageState();
 void func_80027B0C();
 s32 getString();
 s32 getDefaultFont();
@@ -46,7 +46,7 @@ void runPromptScreen(void) {
     runSlideInText();
     choice = 0;
     func_8000D4B4();
-    func_80027A78();
+    resetMessageState();
     func_80047CF8(D_8008A880, 1, 0);
     func_80027B0C();
     func_8000D4B4();
@@ -106,7 +106,7 @@ block_5:
         goto loop_1;
     }
     alpha = 0x50;
-    func_80027A78();
+    resetMessageState();
     func_80047CF8(D_8008A880, 1, 0);
     textVisible = 1;
     func_80027B0C();

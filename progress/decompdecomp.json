@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798347166.230474,
- "revision": 2370,
+ "saved_at": 1798347307.0074959,
+ "revision": 2374,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1266,11 +1266,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_8000E8F4": {
+  "cacheCreateTable": {
    "vram": 2147543284,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/main/func_8000E8F4.c"
+   "readable": true
   },
   "countTableEntries": {
    "vram": 2147543432,
@@ -2270,16 +2269,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80027A78": {
+  "resetMessageState": {
    "vram": 2147646072,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80027B0C": {
    "vram": 2147646220,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80027B0C.c"
+   "readable": false
   },
   "func_80027B5C": {
    "vram": 2147646300,
@@ -2823,14 +2821,12 @@
   "func_80035CFC": {
    "vram": 2147704060,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80035CFC.c"
+   "readable": false
   },
   "func_80035D64": {
    "vram": 2147704164,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80035D64.c"
+   "readable": false
   },
   "func_80035D9C": {
    "vram": 2147704220,
@@ -2863,8 +2859,7 @@
   "func_80035E9C": {
    "vram": 2147704476,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80035E9C.c"
+   "readable": false
   },
   "func_80035ED4": {
    "vram": 2147704532,
@@ -4079,8 +4074,7 @@
   "func_80049074": {
    "vram": 2147782772,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80049074.c"
+   "readable": false
   },
   "runItemMenu": {
    "vram": 2147782828,
@@ -4335,7 +4329,7 @@
   "showMenuBlips": {
    "vram": 2147821080,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "hideMenuBlips": {
    "vram": 2147821228,
@@ -5971,11 +5965,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_8005ED38": {
+  "scriptSetActorImpulse": {
    "vram": 2147872056,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005ED38.c"
+   "readable": true
   },
   "scriptSetInteractor": {
    "vram": 2147872204,
@@ -6838,16 +6831,15 @@
    "matched_by": "manual-11e4df73ac724b42",
    "readable": false
   },
-  "func_80066BEC": {
+  "getParticleModel": {
    "vram": 2147904492,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_80066C80": {
    "vram": 2147904640,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80066C80.c"
+   "readable": false
   },
   "fastArccos": {
    "vram": 2147904688,
@@ -7336,11 +7328,10 @@
    "matched_by": "manual-5f8ae2b05add4175",
    "readable": false
   },
-  "func_8006E3C8": {
+  "loadFont": {
    "vram": 2147935176,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006E3C8.c"
+   "readable": false
   },
   "func_8006E41C": {
    "vram": 2147935260,
@@ -7646,11 +7637,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800712C4": {
+  "randomUpTo": {
    "vram": 2147947204,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800712C4.c"
+   "readable": true
   },
   "resetVoice": {
    "vram": 2147947352,
@@ -7881,20 +7871,17 @@
   "func_80071F60": {
    "vram": 2147950432,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071F60.c"
+   "readable": false
   },
   "func_80071FB0": {
    "vram": 2147950512,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071FB0.c"
+   "readable": false
   },
   "func_80072000": {
    "vram": 2147950592,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80072000.c"
+   "readable": false
   },
   "func_80072050": {
    "vram": 2147950672,
@@ -8055,8 +8042,7 @@
   "alSynStartVoice": {
    "vram": 2147956352,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alSynStartVoice.c"
+   "readable": true
   },
   "alSynSetPitch": {
    "vram": 2147956512,
@@ -8084,8 +8070,7 @@
   "alSynAllocFX": {
    "vram": 2147957136,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alSynAllocFX.c"
+   "readable": true
   },
   "func_80073A30": {
    "vram": 2147957296,
@@ -8319,8 +8304,7 @@
   "osSetTimer": {
    "vram": 2147971840,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osSetTimer.c"
+   "readable": true
   },
   "osStartThread": {
    "vram": 2147972000,
@@ -8873,7 +8857,7 @@
   "osPiRawReadIo": {
    "vram": 2148007232,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "piRawStartDma": {
    "vram": 2148007392,
@@ -10176,7 +10160,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000E8F4",
+   "name": "cacheCreateTable",
    "vram": 2147543284,
    "size": 148,
    "status": "open"
@@ -11298,7 +11282,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027A78",
+   "name": "resetMessageState",
    "vram": 2147646072,
    "size": 148,
    "status": "open"
@@ -15426,7 +15410,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005ED38",
+   "name": "scriptSetActorImpulse",
    "vram": 2147872056,
    "size": 148,
    "status": "open"
@@ -16368,7 +16352,7 @@
    "status": "open"
   },
   {
-   "name": "func_80066BEC",
+   "name": "getParticleModel",
    "vram": 2147904492,
    "size": 148,
    "status": "open"
@@ -16938,7 +16922,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006E3C8",
+   "name": "loadFont",
    "vram": 2147935176,
    "size": 84,
    "status": "open"
@@ -17292,7 +17276,7 @@
    "status": "open"
   },
   {
-   "name": "func_800712C4",
+   "name": "randomUpTo",
    "vram": 2147947204,
    "size": 148,
    "status": "open"
@@ -19922,6 +19906,12 @@
    "kind": "func"
   },
   {
+   "name": "cacheCreateTable",
+   "address": 2147543284,
+   "size": 148,
+   "kind": "func"
+  },
+  {
    "name": "countTableEntries",
    "address": 2147543432,
    "size": 164,
@@ -20531,6 +20521,12 @@
    "name": "encodeFontText",
    "address": 2147645552,
    "size": 220,
+   "kind": "func"
+  },
+  {
+   "name": "resetMessageState",
+   "address": 2147646072,
+   "size": 148,
    "kind": "func"
   },
   {
@@ -22262,6 +22258,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetActorImpulse",
+   "address": 2147872056,
+   "size": 148,
+   "kind": "func"
+  },
+  {
    "name": "scriptSetInteractor",
    "address": 2147872204,
    "size": 180,
@@ -22565,6 +22567,12 @@
    "name": "drawSpriteRect",
    "address": 2147895576,
    "size": 4576,
+   "kind": "func"
+  },
+  {
+   "name": "getParticleModel",
+   "address": 2147904492,
+   "size": 148,
    "kind": "func"
   },
   {
@@ -22940,6 +22948,12 @@
    "kind": "func"
   },
   {
+   "name": "loadFont",
+   "address": 2147935176,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "getControllerStick",
    "address": 2147935360,
    "size": 176,
@@ -23147,6 +23161,12 @@
    "name": "relocateSoundBank",
    "address": 2147946796,
    "size": 408,
+   "kind": "func"
+  },
+  {
+   "name": "randomUpTo",
+   "address": 2147947204,
+   "size": 148,
    "kind": "func"
   },
   {
@@ -25244,6 +25264,12 @@
    "kind": "data"
   },
   {
+   "name": "particleModelCache",
+   "address": 2148058412,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "arccosTable",
    "address": 2148058416,
    "size": 8192,
@@ -26642,6 +26668,12 @@
    "kind": "bss"
   },
   {
+   "name": "randSeed",
+   "address": 2148151676,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "voiceDefaultParam",
    "address": 2148151680,
    "size": 4,
@@ -26942,6 +26974,12 @@
    "kind": "bss"
   },
   {
+   "name": "subtitleFont",
+   "address": 2148178008,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
    "name": "__osCurrentTime",
    "address": 2148178016,
    "size": 4,
@@ -27107,6 +27145,12 @@
    "name": "amDmaDisabled",
    "address": 2148247788,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "messageFont",
+   "address": 2148247796,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -31440,7 +31484,7 @@
   },
   {
    "address": 2148176304,
-   "type": "s8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -31560,7 +31604,7 @@
   },
   {
    "address": 2148177484,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -31610,7 +31654,7 @@
   },
   {
    "address": 2148177544,
-   "type": "s8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32320,7 +32364,7 @@
   },
   {
    "address": 2148249044,
-   "type": "s8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32564,9 +32608,11 @@
   "alRaw16Pull": "audio",
   "alResampleParam": "audio",
   "alResamplePull": "audio",
+  "alSynAllocFX": "audio",
   "alSynAllocVoice": "audio",
   "alSynNew": "audio",
   "alSynSetVol": "audio",
+  "alSynStartVoice": "audio",
   "allocActor": "ai",
   "allocAudioVoice": "audio",
   "allocVoice": "audio",
@@ -32602,6 +32648,7 @@
   "buildNodeAreaLists": "collision",
   "cacheAcquireBank": "audio",
   "cacheClearEntries": "disk",
+  "cacheCreateTable": "disk",
   "cacheEvictOldest": "disk",
   "cacheEvictStale": "disk",
   "cacheFindSlot": "disk",
@@ -32735,6 +32782,7 @@
   "getInteractorVar": "ai",
   "getMenuDirection": "menu",
   "getPadStick": "menu",
+  "getParticleModel": "gfx",
   "getPathNeighbor": "ai",
   "getRefDistance": "ai",
   "getSideSector": "gfx",
@@ -32787,6 +32835,7 @@
   "makeShotRay": "collision",
   "makeYRotMatrix": "gfx",
   "markVisibleRooms": "camera",
+  "mathCos": "math",
   "mathSin": "math",
   "mathTan": "math",
   "memCompare": "save",
@@ -32823,10 +32872,12 @@
   "osEepromRead": "save",
   "osJamMesg": "disk",
   "osLeoDiskInit": "disk",
+  "osPiRawReadIo": "disk",
   "osPiStartDma": "os",
   "osRecvMesg": "disk",
   "osSendMesg": "os",
   "osSetThreadPri": "os",
+  "osSetTimer": "os",
   "osSpTaskLoad": "gfx",
   "osStartThread": "os",
   "osViSetSpecialFeatures": "gfx",
@@ -32867,6 +32918,7 @@
   "radarRemoveBody": "hud",
   "radarTouchBlip": "hud",
   "radarUpdateBlip": "gfx",
+  "randomUpTo": "math",
   "readSoolHeader": "disk",
   "rebuildSlotRings": "menu",
   "refreshMenuUnlocks": "menu",
@@ -32878,6 +32930,7 @@
   "resetCameraView": "camera",
   "resetIdleActors": "ai",
   "resetMenuState": "menu",
+  "resetMessageState": "gfx",
   "resetPlayerShooter": "ai",
   "resetSoundState": "audio",
   "resetVoice": "audio",
@@ -32943,6 +32996,7 @@
   "scriptRandomInRange": "ai",
   "scriptResetInteractorActor": "ai",
   "scriptSetActorHeight": "ai",
+  "scriptSetActorImpulse": "ai",
   "scriptSetActorTargetPos": "ai",
   "scriptSetActorWait": "ai",
   "scriptSetCamPathPoint": "camera",
@@ -33007,6 +33061,7 @@
   "shooterTryAltAnim": "ai",
   "showActiveSlotSubtitle": "menu",
   "showImageScreen": "menu",
+  "showMenuBlips": "menu",
   "showSubtitle": "gfx",
   "showTimedMessage": "hud",
   "sinRad": "math",

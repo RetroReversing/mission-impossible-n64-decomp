@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006E3C8(M2C_UNK);                         /* extern */
+s32 loadFont(M2C_UNK);                         /* extern */
 extern s32 D_80088DBC;
 
 s32 getTitleFont(void) {
     if (D_80088DBC == 0) {
-        D_80088DBC = func_8006E3C8(3);
+        D_80088DBC = loadFont(3);
     }
     return D_80088DBC;
 }
