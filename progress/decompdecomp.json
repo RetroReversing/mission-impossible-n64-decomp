@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798345223.637486,
- "revision": 2309,
+ "saved_at": 1798345309.143799,
+ "revision": 2311,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -329,6 +329,19 @@
    "timeout": 20,
    "function": "alEnvmixerNew",
    "vram": 2147987020
+  },
+  "476080:2147956656": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "alSynSetVol",
+   "vram": 2147956656
   }
  },
  "instructions": "",
@@ -8164,8 +8177,7 @@
   "alSynSetVol": {
    "vram": 2147956656,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alSynSetVol.c"
+   "readable": true
   },
   "alSynSetFXMix": {
    "vram": 2147956848,
@@ -22009,6 +22021,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetInteractorVelocity",
+   "address": 2147875220,
+   "size": 184,
+   "kind": "func"
+  },
+  {
    "name": "scriptSnapActorHeight",
    "address": 2147877368,
    "size": 292,
@@ -31961,6 +31979,7 @@
   "__osLeoInterrupt": "disk",
   "__osPackRequestData": "os",
   "__osPfsGetStatus": "os",
+  "__osSiRawStartDma": "os",
   "__osSpRawStartDma": "os",
   "__osTimerInterrupt": "gfx",
   "__osViInit": "os",
@@ -31969,6 +31988,7 @@
   "__scHandleRetrace": "gfx",
   "__scMain": "gfx",
   "__scSchedule": "gfx",
+  "_allocatePVoice": "audio",
   "_frexpf": "math",
   "_loadBuffer": "audio",
   "_loadOutputBuffer": "audio",
