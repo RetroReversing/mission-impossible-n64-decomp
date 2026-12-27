@@ -1,4 +1,4 @@
-/* identical to releaseActorResource (matched), with its names changed by decompdecomp */
+/* identical to func_80004284 (matched), with its names changed by decompdecomp */
 void requestItemBank(s32); void func_800541F8(s32); void func_80054FA4(s32);
 /* Loads the bank for an actor according to its load mode at offset 0x12: a bank from the actor's data, an item bank by slot, or the cached bank. */ void loadActorBank(void *actor) {
  switch (*(u8 *)((s8 *)actor + 0x12)) {

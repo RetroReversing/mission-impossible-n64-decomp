@@ -5931,15 +5931,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ed27b1e9d2bf0efa336ac70faac30627a9d89e40a2b21f0ec197f141c44ae7bb"
  },
  {
-  "function": "loadActorBank",
-  "text": "Best 1450 (51.6%). The target is a switch on the byte at arg0+0x12 (case 1 calls func_80029670 with the byte at +0x13; case 2 calls func_80054FA4; case 0 calls func_800541F8; other values return). The target uses a signed slti for the value >= 2 test and a beql (branch-likely) for it. The candidate tests with bnez and bne instead, so the branch order differs. Tried: u8 local (1650), s32 local with signed >= (1450, better). Next step (untested): write it as an explicit switch with case 2 first (so the beq against 2 comes first, matching the target's first beq to the FA4 call), and let the compiler pick the slti/beql form.",
-  "by": "claude-haiku-79",
-  "created_at": 1797230655.0038972,
-  "score_before": 1650,
-  "score_after": 1450,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:12a93b51da89e7a0d5c4d25995e3f2d9d4ad52c419fcf7274894f2003ccc19bb"
- },
- {
   "function": "atan2",
   "text": "Matched with atan2 in CruisnExotica's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -ffast-math (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
@@ -7460,5 +7451,14 @@
   "created_at": 1798342089.1842828,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "loadActorBank",
+  "text": "Best 1450 (51.6%). The target is a switch on the byte at arg0+0x12 (case 1 calls func_80029670 with the byte at +0x13; case 2 calls func_80054FA4; case 0 calls func_800541F8; other values return). The target uses a signed slti for the value >= 2 test and a beql (branch-likely) for it. The candidate tests with bnez and bne instead, so the branch order differs. Tried: u8 local (1650), s32 local with signed >= (1450, better). Next step (untested): write it as an explicit switch with case 2 first (so the beq against 2 comes first, matching the target's first beq to the FA4 call), and let the compiler pick the slti/beql form.",
+  "by": "claude-haiku-79",
+  "created_at": 1797230655.0038972,
+  "score_before": 1650,
+  "score_after": 1450,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:12a93b51da89e7a0d5c4d25995e3f2d9d4ad52c419fcf7274894f2003ccc19bb"
  }
 ]
