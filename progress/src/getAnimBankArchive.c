@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 animBankArchive;
 
-s32 func_80054800(void) {
+/* Returns the handle of the animation bank archive. */ s32 getAnimBankArchive(void) {
     return animBankArchive;
 }

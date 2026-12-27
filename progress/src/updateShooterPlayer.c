@@ -99,7 +99,7 @@ extern u16 D_80093D60;
 extern u16 curWeaponId;
 extern u32 camPathStartFrame;
 extern f32 D_80093D6C;
-extern Vec D_80093D70;
+extern Vec gShooterVelocity;
 extern f32 D_80093D7C;
 extern u16 D_80093D80;
 extern f32 D_80093D84;
@@ -186,9 +186,9 @@ static inline void launch(s16 dir, s16 turnLevel) {
             break;
         }
     }
-    D_80093D70.x = 0.0f;
-    D_80093D70.z = getAnimSpeed(animId);
-    rotateVec2Deg(D_80093D7C, &D_80093D70.x, &D_80093D70.z);
+    gShooterVelocity.x = 0.0f;
+    gShooterVelocity.z = getAnimSpeed(animId);
+    rotateVec2Deg(D_80093D7C, &gShooterVelocity.x, &gShooterVelocity.z);
 }
 
 static inline u16 idle(u16 animId, u16 cur, u32 frames, u8 *animFlags) {
@@ -512,7 +512,7 @@ void updateShooterPlayer(s16 arg0) {
         }
         playerFlags &= ~1;
         playerFlags &= ~0x10000;
-        if (curAnim != 0xAE && blendAnim != 0xAE && shooterModel->y > savedShooterY + 0x96 && D_80093D70.y <= -6.0f) {
+        if (curAnim != 0xAE && blendAnim != 0xAE && shooterModel->y > savedShooterY + 0x96 && gShooterVelocity.y <= -6.0f) {
             playAnim(shooterModel, 0xDC, 0, 5);
         }
         launch(speed, turnLevel);
@@ -526,7 +526,7 @@ void updateShooterPlayer(s16 arg0) {
                 actorInitTask(shooterModel, anim, 0);
             }
             if (!test(0x20000) && launchAnimId == 0xDF && getSlotAnimPercent(shooterModel, 0xDF) < 0x19) {
-                D_80093D70.x = D_80093D70.z = 0.0f;
+                gShooterVelocity.x = gShooterVelocity.z = 0.0f;
             } else {
                 launch(speed, turnLevel);
             }
@@ -594,7 +594,7 @@ void updateShooterPlayer(s16 arg0) {
             launch(speed, turnLevel);
         } else {
             launchAnimId = 0xDF;
-            D_80093D70.x = D_80093D70.z = 0.0f;
+            gShooterVelocity.x = gShooterVelocity.z = 0.0f;
         }
         playAnim(shooterModel, launchAnimId, 0, 5);
         if (shooterObj->stand != NULL) {

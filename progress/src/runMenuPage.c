@@ -15,8 +15,8 @@ extern Msg D_8008A894;
 extern Msg menuItems[];
 extern s16 D_8008AC28;
 extern u8 menuButtonLatch;
-extern u8 lastMenuPart;
-extern u8 lastMenuSel;
+extern u8 menuPartIndex;
+extern u8 menuSelIndex;
 void resetMenuCursor(void);
 u16 getMenuCursor(void);
 void setMenuCursor(s16);
@@ -34,8 +34,8 @@ void runMenuTitleScreen(s16, s16);
 /* Runs the sub-items of the current menu entry in turn, dispatching each one to
  * its handler, until the player leaves the page. */
 u8 runMenuPage(s32 unused, u8 inputMode, s16 *stepCount) {
-    s16 sub = lastMenuPart;
-    u8 item = lastMenuSel;
+    s16 sub = menuPartIndex;
+    u8 item = menuSelIndex;
     u8 sfxPlayed = 0;
     s16 result;
     s32 pairIdx;
@@ -111,8 +111,8 @@ loop:
                 if (result & 2) {
                     runMenuTitleScreen(2, item);
                     func_80046A34(1);
-                    lastMenuSel = item + 1;
-                    lastMenuPart = 0;
+                    menuSelIndex = item + 1;
+                    menuPartIndex = 0;
                     menuButtonLatch = 1;
                     return *stepCount == sub;
                 }
@@ -122,7 +122,7 @@ loop:
         (*stepCount)++;
         sub++;
         if (!(menuItems[item].u.subs[sub].flags & 0xE0)) {
-            lastMenuPart = sub;
+            menuPartIndex = sub;
         }
         func_80046A34(0);
         goto loop;

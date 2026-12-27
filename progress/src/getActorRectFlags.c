@@ -3,7 +3,7 @@ s32 rectListEntry(void *, s32);
 s32 getPlayer();
 s32 pointInRect(s16, s16, s32);
 extern s8 *rectList;
-extern u16 activeRectFlags;
+extern u16 activeRectFlagsWord;
 
 /* Returns the OR of the flags of every rect in rectList that contains the actor's x/z position. The player uses the flags collected by collectActiveRects instead. */ u16 getActorRectFlags(void *actor) {
     s16 i;
@@ -11,7 +11,7 @@ extern u16 activeRectFlags;
     u16 flags;
 
     if (actor == (void *) getPlayer()) {
-        return activeRectFlags;
+        return activeRectFlagsWord;
     }
     flags = 0;
     i = 0;

@@ -4,7 +4,7 @@ typedef struct { Mesh *body; u8 pad4[4]; Mesh *extra; u16 extraId; u8 padE[2]; M
 typedef struct { s32 unk0; Anim *anim; u8 pad8[0xB]; u8 unk13; } Obj;
 void func_80076B40(void *, s32);
 u8 isDrawEnabled(void);
-void func_80053BA0(void *, u16);
+void resetAnimTrack(void *, u16);
 u8 isAnimSlotUnset(void *);
 u8 testPlayerFlag(s32);
 void drawShooterSight(Cmd **);
@@ -43,7 +43,7 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
             EMIT(0xFB000000, 0xFF);
             EMIT(0xBC000406, anim->flash);
             EMIT(0x06000000, anim->flash->dl);
-            func_80053BA0(anim, 0xFFFF);
+            resetAnimTrack(anim, 0xFFFF);
         }
         EMIT(0xBC000406, anim->body);
         if (!isDrawEnabled()) {

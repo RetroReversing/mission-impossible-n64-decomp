@@ -15,7 +15,7 @@ s16 collectNearbyObjs(Actor *);
 u8 checkActorBoxHits(Actor *, V3 *, V3 *, f32, s16, u8);
 void updateActorProximity(Actor *, V3 *);
 u8 moveBlocked(V3 *, V3 *, u8);
-s16 func_8003C234(void);
+s16 getSavedShooterY(void);
 u8 testPlayerFlag(s32);
 Actor *getPlayer(void);
 u8 shooterIsFarAboveFloor(void);
@@ -203,7 +203,7 @@ extern u8 D_800BA8FA;
             } else if (collisionBoxes.walls[*list].flags & 2) {
                 if (actor == getPlayer() && (testPlayerFlag(0x10000) || testPlayerFlag(0x20000))) {
                     if (pts[0].y < collisionBoxes.walls[*list].y0) {
-                        d = move->y + func_8003C234() - actor->pos.y;
+                        d = move->y + getSavedShooterY() - actor->pos.y;
                         if (pts[2].y + d >= collisionBoxes.walls[*list].y0 - 10 && pts[2].y <= collisionBoxes.walls[*list].y0) {
                             if (boxOverlapsXZ(pts, &collisionBoxes.walls[*list], move)) {
                                 d = pts[2].y + d - (collisionBoxes.walls[*list].y0 - 10);

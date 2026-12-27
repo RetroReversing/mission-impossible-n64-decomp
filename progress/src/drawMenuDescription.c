@@ -3,8 +3,8 @@ typedef struct { Item *items; s32 pad4[4]; } Menu;
 typedef struct { u16 title; u16 pad2[2]; } Title;
 extern Menu menuDefs[];
 extern Title menuTitles[];
-extern u8 lastMenuPart;
-extern u8 lastMenuSel;
+extern u8 menuPartIndex;
+extern u8 menuSelIndex;
 s32 addMenuOffset(s32, s32);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
@@ -31,12 +31,12 @@ static inline u8 hasText(u8 menu, u8 item) {
     s32 menu;
     s32 item;
 
-    drawMenuHeading(posX, addMenuOffset(textBase, menuTitles[lastMenuSel].title));
+    drawMenuHeading(posX, addMenuOffset(textBase, menuTitles[menuSelIndex].title));
     setTextColor(0x86, 0x9A, 0xFE);
     setTextAlpha(alpha);
-    encodeFontText(addMenuOffset(textBase, itemText(lastMenuSel, lastMenuPart)));
-    menu = lastMenuSel;
-    item = lastMenuPart;
+    encodeFontText(addMenuOffset(textBase, itemText(menuSelIndex, menuPartIndex)));
+    menu = menuSelIndex;
+    item = menuPartIndex;
     if (hasText(menu, item)) {
         text = addMenuOffset(textBase, itemText(menu, item));
         getPadStick(&stickX, &stickY);

@@ -2,7 +2,7 @@ typedef struct { s16 id; s16 a; s16 b; } Model;
 typedef struct { u16 title; u16 pad2[2]; } Title;
 extern Model menuScreenModels[];
 extern Title menuTitles[];
-extern u8 lastMenuSel;
+extern u8 menuSelIndex;
 s32 loadMenuTextBank(void);
 void radarLoadBlip(s16);
 void setBlipPos(s16, s16, s16);
@@ -80,7 +80,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         setCurFont(getTitleFont());
         setTextAlpha(0xC8);
         setTextColor(0x37, 0x58, 0xF9);
-        drawTitle(&dl, addMenuOffset(textTable, menuTitles[lastMenuSel].title));
+        drawTitle(&dl, addMenuOffset(textTable, menuTitles[menuSelIndex].title));
         setCurFont(getDefaultFont());
         updateFade(&dl);
         submitGfxTask(dl);
@@ -95,7 +95,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         drawBlip(&dl, menuScreenModels[6].id, 0xFF);
         drawBlip(&dl, menuScreenModels[slot].id, 0xFF);
         drawBlip(&dl, menuScreenModels[variant + 7].id, 0xFF);
-        drawTitle(&dl, addMenuOffset(textTable, menuTitles[lastMenuSel].title));
+        drawTitle(&dl, addMenuOffset(textTable, menuTitles[menuSelIndex].title));
         updateFade(&dl);
         submitGfxTask(dl);
     } while (!timerExpired(0) && !(getButtonsPressed() & 0x1000));
@@ -107,7 +107,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         drawBlip(&dl, menuScreenModels[6].id, 0xFF);
         drawBlip(&dl, menuScreenModels[slot].id, 0xFF);
         drawBlip(&dl, menuScreenModels[variant + 7].id, 0xFF);
-        drawTitle(&dl, addMenuOffset(textTable, menuTitles[lastMenuSel].title));
+        drawTitle(&dl, addMenuOffset(textTable, menuTitles[menuSelIndex].title));
         updateFade(&dl);
         submitGfxTask(dl);
     }

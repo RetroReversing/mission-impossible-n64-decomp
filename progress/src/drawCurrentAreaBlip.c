@@ -4,7 +4,7 @@ typedef s32 M2C_UNK;
 #endif
 
 s32 testPlayerFlag(s32);
-u16 func_8003C71C(void);
+u16 getCurWeaponId(void);
 void setBlipPos(s16, s16, s16);
 void radarGetBlipPos(s16, u16 *, u16 *);
 void getAimOffset(u16 *);
@@ -19,7 +19,7 @@ void drawBlip(s32, s16, s32);
     u32 areaCode;
 
     blipId = -1;
-    areaCode = func_8003C71C() & 0xFFFF;
+    areaCode = getCurWeaponId() & 0xFFFF;
     switch (areaCode) {
     case 0xB:
     case 0xC:

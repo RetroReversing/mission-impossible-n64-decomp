@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK prevRectIds;
 
-M2C_UNK *getPrevRectIds(void) {
+/* Returns the start of the previous-frame rect id table (prevRectIds). */ M2C_UNK *getPrevRectIds(void) {
     return &prevRectIds;
 }

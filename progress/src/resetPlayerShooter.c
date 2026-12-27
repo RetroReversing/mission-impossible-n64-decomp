@@ -16,7 +16,7 @@ extern u16 lastWeaponId;
 extern u16 curWeaponId;
 extern s16 weaponPower;
 extern s32 camPathStartFrame;
-extern s32 D_80093D70;
+extern s32 gShooterVelocity;
 extern s32 D_80093D74;
 extern s32 D_80093D78;
 extern s32 D_80093D90;
@@ -83,7 +83,7 @@ void resetPlayerShooter(Rec_func_8003D100_arg0 *shooter) {
     D_80093D98 = 0;
     shooterPitch = 0;
     D_80093EE4 = 0x78;
-    D_80093D70 = 0;
+    gShooterVelocity = 0;
     D_80093D74 = 0;
     D_80093D78 = 0;
     savedMoveVec = 0;

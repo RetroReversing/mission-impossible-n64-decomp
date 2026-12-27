@@ -17,7 +17,7 @@ void setObjHeading(void *, f32);
 void updateObjMove(Obj *);
 void updateObjPhysics(Obj *);
 u8 objHasStatusBit1(void *);
-void func_80053BA0(void *, u16);
+void resetAnimTrack(void *, u16);
 void resolveDispBanks(Anim *);
 void updateBoneTree(Anim *, s32, V3 *);
 Obj *func_8003D330(void);
@@ -116,7 +116,7 @@ void updateObjects(void *arg0) {
                             break;
                         }
                     }
-                    func_80053BA0(anim, nextAnim);
+                    resetAnimTrack(anim, nextAnim);
                     objClearFlags(o, 0x200);
                 }
                 updateObjPhysics(o);

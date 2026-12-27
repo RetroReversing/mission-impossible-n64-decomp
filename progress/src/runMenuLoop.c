@@ -13,8 +13,8 @@ extern Icon menuHeaderIcon[];
 extern Icon *menuItemIcons[];
 extern Msg menuItems[];
 extern u8 menuButtonLatch;
-extern u8 lastMenuPart;
-extern u8 lastMenuSel;
+extern u8 menuPartIndex;
+extern u8 menuSelIndex;
 void playSoundAt(s32, s32, s32);
 void setMusicTrack(u16);
 s32 getDefaultFont(void);
@@ -156,8 +156,8 @@ void runMenuLoop(void) {
         for (i = 0; i < 5; i++) {
             hideMenuBlips(menuItemIcons[i]);
         }
-        lastMenuSel = sel;
-        lastMenuPart = part;
+        menuSelIndex = sel;
+        menuPartIndex = part;
         freeMenuTaskHandle();
         freeMenuDataBlock();
         step = 0;
@@ -166,8 +166,8 @@ void runMenuLoop(void) {
             setCurFont(getDefaultFont());
             runKeyPromptPage(sel);
         }
-        sel = lastMenuSel;
-        part = lastMenuPart;
+        sel = menuSelIndex;
+        part = menuPartIndex;
         setMusicTrack(0);
         setCurFont(getTitleFont());
         setCurFont(getDefaultFont());

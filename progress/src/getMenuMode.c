@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern u8 menuMode;
 
-u8 getMenuMode(void) {
+/* Returns the current menu mode byte (menuMode). */ u8 getMenuMode(void) {
     return menuMode;
 }

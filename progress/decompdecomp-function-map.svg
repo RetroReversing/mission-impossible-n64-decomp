@@ -1532,7 +1532,7 @@
 <g><title>menuResetFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A6DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMenuFlagsWord: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateMenuScreen: {&#x27;matched&#x27;: 1}</title>
@@ -1598,10 +1598,10 @@
 <g><title>updateStageTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C1F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getPlayerFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C1FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setTableFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setInteractorParam: {&#x27;matched&#x27;: 1}</title>
@@ -1610,10 +1610,10 @@
 <g><title>cacheShooterField44: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C234: {&#x27;matched&#x27;: 1}</title>
+<g><title>getSavedShooterY: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C240: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSavedShooterY: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>probeObjFloor: {&#x27;matched&#x27;: 1}</title>
@@ -1634,31 +1634,31 @@
 <g><title>testPlayerFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C35C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getShooterPitch: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C368: {&#x27;matched&#x27;: 1}</title>
+<g><title>getTableFloat: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C374: {&#x27;matched&#x27;: 1}</title>
+<g><title>getLimbBendLoSetting: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C380: {&#x27;matched&#x27;: 1}</title>
+<g><title>getTiltAngleSetting: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C38C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setTableFloat: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C398: {&#x27;matched&#x27;: 1}</title>
+<g><title>setTableFloat2: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C3A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setTableFloat3: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setSelectedSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C3BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>getSelectedSlotId: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getAimOffset: {&#x27;matched&#x27;: 1}</title>
@@ -1673,7 +1673,7 @@
 <g><title>isPlayerFlag80Set: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C540: {&#x27;matched&#x27;: 1}</title>
+<g><title>getShooterVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setPlayerFlag100: {&#x27;matched&#x27;: 1}</title>
@@ -1700,7 +1700,7 @@
 <g><title>isPlayerFlag40Set: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C71C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getCurWeaponId: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setShooterAnimMask: {&#x27;matched&#x27;: 1}</title>
@@ -2105,16 +2105,16 @@
 <g><title>func_80048CB0: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048CBC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setLastMenuSel: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>getLastMenuSel: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMenuSelIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048CD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setLastMenuPart: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048CE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMenuPartIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runSlideInText: {&#x27;matched&#x27;: 1}</title>
@@ -2297,7 +2297,7 @@
 <g><title>initBankArchive: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053358: {&#x27;matched&#x27;: 1}</title>
+<g><title>getBankArchiveBase: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearBankSlotTableCache: {&#x27;matched&#x27;: 1}</title>
@@ -2363,7 +2363,7 @@
 <g><title>setObjAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053BA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetAnimTrack: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setShortVec3: {&#x27;matched&#x27;: 1}</title>
@@ -2426,7 +2426,7 @@
 <g><title>initAnimBanks: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054800: {&#x27;matched&#x27;: 1}</title>
+<g><title>getAnimBankArchive: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>acquireAnimBank: {&#x27;matched&#x27;: 1}</title>
@@ -2501,7 +2501,7 @@
 <g><title>freeMenuEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055228: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMenuMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getMenuMode: {&#x27;matched&#x27;: 1}</title>
@@ -2516,7 +2516,7 @@
 <g><title>clearMenuEntryBits: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055378: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMenuEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getMenuEntryPtr: {&#x27;matched&#x27;: 1}</title>
@@ -2546,7 +2546,7 @@
 <g><title>radarSetCenterBody: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055B88: {&#x27;matched&#x27;: 1}</title>
+<g><title>getRadarCenterBody: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setRadarOn: {&#x27;matched&#x27;: 1}</title>
@@ -2570,10 +2570,10 @@
 <g><title>drawRadar: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800562E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setHudFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800562F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getRadarVisible: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawFillRect: {&#x27;matched&#x27;: 1}</title>
@@ -2594,7 +2594,7 @@
 <g><title>getRectCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056798: {&#x27;matched&#x27;: 1}</title>
+<g><title>getActiveRectFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>collectActiveRects: {&#x27;matched&#x27;: 1}</title>
@@ -2621,7 +2621,7 @@
 <g><title>drawObjShadow: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056E70: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearStageHeader: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>allocTaskTable: {&#x27;matched&#x27;: 1}</title>
@@ -3476,7 +3476,7 @@
 <g><title>func_800625F0: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800625F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>latchTaskRequest: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80062604: {&#x27;matched&#x27;: 1}</title>
@@ -3542,7 +3542,7 @@
 <g><title>isTaskStateCode4B: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800628B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>isObjCounterLow: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptStackPush: {&#x27;matched&#x27;: 1}</title>
@@ -3575,7 +3575,7 @@
 <g><title>drawDepthSorted: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80063038: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetDepthEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>addNearDepthEntry: {&#x27;matched&#x27;: 1}</title>

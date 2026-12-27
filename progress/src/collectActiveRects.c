@@ -9,13 +9,13 @@ s32 rectListEntry(void *, u16);
 s16 getPrevRectCount(void);
 s32 pointInRect(s16, s16, void *);
 extern s8 *rectList;
-extern u16 activeRectFlags;
+extern u16 activeRectFlagsWord;
 
 static inline u16 *getRect(u16 i) {
     return (u16 *) rectListEntry(rectList, i);
 }
 
-/* Fills out with the indices of the rects in rectList that contain the view origin or the player's position, and ORs their flags into activeRectFlags. If none match, restores out and returns the previous count. */ u16 collectActiveRects(IdList *out) {
+/* Fills out with the indices of the rects in rectList that contain the view origin or the player's position, and ORs their flags into activeRectFlagsWord. If none match, restores out and returns the previous count. */ u16 collectActiveRects(IdList *out) {
     IdList savedIds;
     f32 viewX;
     f32 viewY;
@@ -28,7 +28,7 @@ static inline u16 *getRect(u16 i) {
 
     player = (f32 *) getPlayer();
     getViewOrigin(&viewX, &viewY, &viewZ);
-    activeRectFlags = 0;
+    activeRectFlagsWord = 0;
     savedIds = *out;
     count = 0;
     prevCount = getPrevRectCount();
@@ -37,7 +37,7 @@ static inline u16 *getRect(u16 i) {
         if ((u8) pointInRect(viewX, viewZ, entry) || (u8) pointInRect(player[6], player[8], entry)) {
             out->idx[count] = i;
             count++;
-            activeRectFlags |= *entry;
+            activeRectFlagsWord |= *entry;
         }
     }
     if (count == 0) {

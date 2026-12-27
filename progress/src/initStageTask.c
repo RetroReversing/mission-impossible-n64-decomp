@@ -1,4 +1,4 @@
-void func_80056E70(void *);
+void clearStageHeader(void *);
 s32 allocTaskTable(void *, s32);
 void listSet(void *, s32, s32);
 int listCount(char *);
@@ -17,7 +17,7 @@ void initStageTask(u8 *task, s32 handle, s32 maxEntries)
 
     *(s32 *)(task + 0) = handle;
     *(s32 *)(task + 4) = maxEntries;
-    func_80056E70(task + 0x24);
+    clearStageHeader(task + 0x24);
     clearStageState(task + 8);
     readSoolHeader(task + 8, *(s32 *)(task + 0));
     requested = *(s32 *)(task + 4);

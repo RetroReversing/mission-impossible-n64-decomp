@@ -26,10 +26,10 @@ typedef struct {
 } Model;
 float cosf(float);
 float sinf(float);
-f32 func_8003C368(void);
-f32 func_8003C374(void);
-f32 func_8003C380(void);
-f32 func_8003C35C(void);
+f32 getTableFloat(void);
+f32 getLimbBendLoSetting(void);
+f32 getTiltAngleSetting(void);
+f32 getShooterPitch(void);
 f32 getAnimBankScale(u16);
 f32 getAnimBankValue(u16);
 void slerpBoneRotation(void *, void *, u16, f32, Quat *);
@@ -138,10 +138,10 @@ void updateBoneTree(Model *model, u16 boneIdx, Vec *origin) {
         origin->z *= 20.0;
         model->tipCount = 0;
         if (!(*(Owner **)((u8 *)model + 0xBC8))->dead) {
-            limbBendHi = func_8003C368();
-            limbBendLo = func_8003C374();
-            tiltAngle = func_8003C380();
-            bodyPitch = func_8003C35C();
+            limbBendHi = getTableFloat();
+            limbBendLo = getLimbBendLoSetting();
+            tiltAngle = getTiltAngleSetting();
+            bodyPitch = getShooterPitch();
         } else {
             limbBendHi = 0.0f;
             limbBendLo = 0.0f;

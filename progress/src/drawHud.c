@@ -21,8 +21,8 @@ void setMenuPendingFlag2(s32); /* matched callee */
 void setMenuPendingFlag1(s32); /* matched callee */
 s32 hasMessage(void); /* matched callee */
 u8 isStageTimerEnabled(void); /* matched callee */
-void func_800562E4(s8); /* matched callee */
-u8 func_800562F0(void); /* matched callee */
+void setHudFlag(s8); /* matched callee */
+u8 getRadarVisible(void); /* matched callee */
 M2C_UNK drawHudMeter(s32);                         /* extern */
 M2C_UNK updateBlinkTimers();                            /* extern */
 M2C_UNK drawTimerHud(s32);                         /* extern */
@@ -38,7 +38,7 @@ extern u8 sceneState;
         setMenuPendingFlag4(0);
         setMenuPendingFlag2(0);
         setMenuPendingFlag1(0);
-        func_800562E4(1);
+        setHudFlag(1);
     }
     updateBlinkTimers();
     updateStageTimer();
@@ -49,7 +49,7 @@ extern u8 sceneState;
     if (isStageTimerEnabled() & 0xFF) {
         drawTimerHud(view);
     }
-    if (func_800562F0() & 0xFF) {
+    if (getRadarVisible() & 0xFF) {
         drawRadar(view);
     }
 }

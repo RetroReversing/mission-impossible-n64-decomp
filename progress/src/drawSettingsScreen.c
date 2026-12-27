@@ -15,8 +15,8 @@ extern Rect16 settingsRects[];
 extern Icon settingsIcons[];
 extern Ent8 settingsItems[];
 extern Msg menuItems[];
-extern u8 lastMenuPart;
-extern u8 lastMenuSel;
+extern u8 menuPartIndex;
+extern u8 menuSelIndex;
 void pollPadButtons(void);
 void pollMenuButtons(void);
 u16 getMenuDirsHeld(void);
@@ -43,8 +43,8 @@ static inline s32 center(s32 width, char *str) {
     return (width - textWidth(str)) / 2;
 }
 
-static inline u8 getMenu(void) { return lastMenuSel; }
-static inline u8 getItem(void) { return lastMenuPart; }
+static inline u8 getMenu(void) { return menuSelIndex; }
+static inline u8 getItem(void) { return menuPartIndex; }
 static inline u16 itemText(s32 menu, s32 item) { return menuItems[menu].subs[item].key; }
 #define KEY itemText(getMenu(), getItem())
 

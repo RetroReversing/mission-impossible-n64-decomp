@@ -1,4 +1,4 @@
-extern s16 *menuPartTable[]; extern s16 menuSelTable[][10]; extern u8 lastMenuPart, lastMenuSel;
+extern s16 *menuPartTable[]; extern s16 menuSelTable[][10]; extern u8 menuPartIndex, menuSelIndex;
 typedef struct { s16 v[10]; } Row;
 
 /* Returns the number of entries in the current menu list before its -1 terminator. With
@@ -8,9 +8,9 @@ s16 menuCountItems(u8 useSelTable) {
     s16 count = 0;
 
     if (useSelTable) {
-        while (menuSelTable[lastMenuSel][count++] != -1);
+        while (menuSelTable[menuSelIndex][count++] != -1);
         return count - 2;
     }
-    while (((s16 (**)[10])menuPartTable)[lastMenuSel][lastMenuPart][count++] != -1);
+    while (((s16 (**)[10])menuPartTable)[menuSelIndex][menuPartIndex][count++] != -1);
     return count - 2;
 }

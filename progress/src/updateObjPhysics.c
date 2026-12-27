@@ -27,13 +27,13 @@ u8 getActorPushOffset(void *, void *, V3 *);
 void updateArcProjectile(void *, f32);
 s32 floorHeightAt(s32, s32, s32);
 void cacheShooterField44(void);
-s16 func_8003C234(void);
-void func_8003C240(s16);
+s16 getSavedShooterY(void);
+void setSavedShooterY(s16);
 s32 probeObjFloor(V3 *);
 void setPlayerFlags(s32);
 void clearPlayerFlags(s32);
 u8 testPlayerFlag(s32);
-V3 *func_8003C540(void);
+V3 *getShooterVelocity(void);
 void setShooterAnimMask(u8);
 void updateShooterHeight(void);
 void applyDriftStep(V3 *, s32);
@@ -104,8 +104,8 @@ extern Slot *animInfos;
                 v.z += a->plat->vel.z * dt;
             }
         }
-        w = func_8003C540();
-        ground = func_8003C234();
+        w = getShooterVelocity();
+        ground = getSavedShooterY();
         if (testPlayerFlag(0x10000) || testPlayerFlag(0x20000) || testPlayerFlag(0x100000)) {
             f32 t = dt;
 
@@ -208,7 +208,7 @@ extern Slot *animInfos;
                 v.y += h;
             }
             if (!testPlayerFlag(0x10000)) {
-                func_8003C240(h);
+                setSavedShooterY(h);
             }
         } else {
             f32 y;

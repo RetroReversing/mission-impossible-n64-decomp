@@ -4,8 +4,8 @@ extern Info2 recordTable[];
 extern Info2 spawnTable[];
 extern s16 menuSelTable[][10];
 extern s16 (*menuPartTable[])[10];
-extern u8 lastMenuPart;
-extern u8 lastMenuSel;
+extern u8 menuPartIndex;
+extern u8 menuSelIndex;
 void pollPadButtons(void);
 void pollMenuDirections(void);
 u16 getButtonsPressed(void);
@@ -55,16 +55,16 @@ s32 moveMenuCursor(s16 *index, Info2 **outItem, u8 reset, u8 useTableA) {
     }
     if (step == 1) {
         if (useTableA) {
-            if (menuSelTable[lastMenuSel][*index + 1] != -1) {
+            if (menuSelTable[menuSelIndex][*index + 1] != -1) {
                 *index += 1;
-                *outItem = findA(menuSelTable[lastMenuSel][*index]);
+                *outItem = findA(menuSelTable[menuSelIndex][*index]);
                 return 1;
             }
         } else {
-            s32 k = lastMenuPart;
-            if (menuPartTable[lastMenuSel][k][*index + 1] != -1) {
+            s32 k = menuPartIndex;
+            if (menuPartTable[menuSelIndex][k][*index + 1] != -1) {
                 *index += 1;
-                *outItem = findB(menuPartTable[lastMenuSel][lastMenuPart][*index]);
+                *outItem = findB(menuPartTable[menuSelIndex][menuPartIndex][*index]);
                 return 1;
             }
         }
@@ -75,9 +75,9 @@ s32 moveMenuCursor(s16 *index, Info2 **outItem, u8 reset, u8 useTableA) {
             return 0;
         }
         if (useTableA) {
-            *outItem = findA(menuSelTable[lastMenuSel][*index]);
+            *outItem = findA(menuSelTable[menuSelIndex][*index]);
         } else {
-            *outItem = findB(menuPartTable[lastMenuSel][lastMenuPart][*index]);
+            *outItem = findB(menuPartTable[menuSelIndex][menuPartIndex][*index]);
         }
         return 1;
     }

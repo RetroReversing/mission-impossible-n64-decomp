@@ -9,7 +9,7 @@ extern s32 idleTimer;
 extern s16 idleStage;
 extern s32 camPathStartFrame;
 extern f32 D_80093D6C;
-extern s32 D_80093D70;
+extern s32 gShooterVelocity;
 extern s32 D_80093D74;
 extern s32 D_80093D78;
 extern f32 D_80093D84;
@@ -48,7 +48,7 @@ void setCameraPathActive(s16 active) {
         D_80093D94 = 0;
         D_80093D98 = 0;
         shooterPitch = 0;
-        D_80093D70 = 0;
+        gShooterVelocity = 0;
         D_80093D74 = 0;
         D_80093D78 = 0;
         playerFlags &= ~0x20;

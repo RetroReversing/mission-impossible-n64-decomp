@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s8 menuMode;
 
-void func_80055228(s8 arg0) {
-    menuMode = arg0;
+/* Sets the current menu mode. */ void setMenuMode(s8 mode) {
+    menuMode = mode;
 }

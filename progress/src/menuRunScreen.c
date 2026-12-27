@@ -1,8 +1,8 @@
 void silenceIdleVoices(void);
 void freeMenuDataBlock(void);
 void freeMenuTaskHandle(void);
-void func_80048CBC(s8);
-void func_80048CD4(s8);
+void setLastMenuSel(s8);
+void setLastMenuPart(s8);
 void runMenuStage(void);
 s32 resetMenuCursor(void);
 s32 runStage(s32, s32, s32);
@@ -19,8 +19,8 @@ void menuRunScreen(s16 menuIndex, s16 itemIndex) {
     s32 off0;
     s32 off1;
 
-    func_80048CBC((s8)menuIndex);
-    func_80048CD4((s8)itemIndex);
+    setLastMenuSel((s8)menuIndex);
+    setLastMenuPart((s8)itemIndex);
     i = 0;
     waitGfxTaskAcks();
     hideMenuBlips((s32)&menuHeaderIcon);

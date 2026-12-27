@@ -8,7 +8,7 @@ void setTextColorRgba(s32, s32, s32, s32);
 void showMenuBlips(void *);
 void hideMenuBlips(void *);
 u8 getMenuMode(void);
-void func_80055228(s8);
+void setMenuMode(s8);
 s8 getMenuDirection(u8);
 u16 getFirstPadButtons(void);
 u16 getButtonsPressed(void);
@@ -48,7 +48,7 @@ void runItemMenu(void) {
         if (cursor < 0) { cursor = itemCount - 1; } else if (cursor >= itemCount) { cursor = 0; }
         if (menuInputReleased()) {
             if (getButtonsPressed() & 0x9000) {
-                func_80055228(cursor);
+                setMenuMode(cursor);
                 playSoundAt(7, 0, 0);
                 waitGfxTaskAcks();
                 itemFn = menuItemTable[cursor].fn;

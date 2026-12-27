@@ -6,7 +6,7 @@ extern Ent menuItems[];
 void *getCurrentSlot(void);
 void setAudioLevels(u8, u8);
 void setMusicToggle(u8);
-void func_80055228(s8);
+void setMenuMode(s8);
 void setMenuButtonMapIndex(u8);
 s8 getSoundSetting(void);
 void toggleSoundSetting(s32);
@@ -21,7 +21,7 @@ void applySettingsSlot(void) {
     settings = getCurrentSlot();
     setAudioLevels(settings[0xC], settings[0xD]);
     setMusicToggle(settings[0xB]);
-    func_80055228(*(s8 *)(settings + 0xA));
+    setMenuMode(*(s8 *)(settings + 0xA));
     setMenuButtonMapIndex(settings[0x11]);
     if (settings[0x10] != getSoundSetting()) {
         toggleSoundSetting(0);

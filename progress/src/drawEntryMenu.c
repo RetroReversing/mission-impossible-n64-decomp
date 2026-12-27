@@ -23,7 +23,7 @@ extern s16 D_80089BC2;
 extern s16 D_80089BC8;
 extern s16 D_80089BCE;
 extern s32 menuTitles;
-extern u8 lastMenuSel;
+extern u8 menuSelIndex;
 
 /* Draws the entry menu: background blips, one text box per row (the selected row highlighted), an optional hint at hintY, and the title. */ void drawEntryMenu(u8 *labelIds, s16 selected, s32 showHint, s16 hintY, s32 titleId) {
     s32 dl;
@@ -64,6 +64,6 @@ extern u8 lastMenuSel;
     if (showHint & 0xFF) {
         drawChoiceMenu(&dl, hintY, 0x1FA);
     }
-    drawMenuHeading(&dl, addMenuOffset(titleId, *(u16 *)((u8 *)&menuTitles + (lastMenuSel * 6))));
+    drawMenuHeading(&dl, addMenuOffset(titleId, *(u16 *)((u8 *)&menuTitles + (menuSelIndex * 6))));
     submitGfxTask(dl);
 }

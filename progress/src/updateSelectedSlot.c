@@ -6,7 +6,7 @@ void setRangeSquared(s32);
 void setAimRange(f32);
 void setPlayerFlag80(s32);
 void radarSetCenterBody(s32);
-s32 func_80055B88(void);
+s32 getRadarCenterBody(void);
 void objClearFlags(Obj *, s32);
 void objClearFlagBits(Obj *, s32);
 void clearCameraMode(u16);
@@ -61,7 +61,7 @@ extern s32 savedCamState;
                 setRangeSquared(0);
                 setAimRange(16000.0f);
                 if (savedCamState == 0) {
-                    savedCamState = func_80055B88();
+                    savedCamState = getRadarCenterBody();
                 }
                 radarSetCenterBody(0);
                 setCameraTrack(1);
@@ -69,7 +69,7 @@ extern s32 savedCamState;
                 setRangeSquared(0);
                 setAimRange(16000.0f);
                 if (savedCamState == 0) {
-                    savedCamState = func_80055B88();
+                    savedCamState = getRadarCenterBody();
                 }
                 radarSetCenterBody(0);
                 setCameraTrack(2);

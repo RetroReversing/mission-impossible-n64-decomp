@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s16 menuFlags;
 
-s16 func_8003A6DC(void) {
+/* Returns the menu flags word. */ s16 getMenuFlagsWord(void) {
     return menuFlags;
 }

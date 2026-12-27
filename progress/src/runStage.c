@@ -63,7 +63,7 @@ void freeSlotPools(void);
 s32 getStageCounter(void);
 void setStageCounter(s32);
 void menuResetFadeWithFlags(s16);
-s16 func_8003A6DC(void);
+s16 getMenuFlagsWord(void);
 void updateMenuScreen(Cmd **);
 void clearRadarBlips(void);
 s32 runOptionMenu(s16);
@@ -338,7 +338,7 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
         }
         drawWorldScene(&dl);
         runStageTaskSlot();
-        if (!(func_8003A6DC() & 1)) {
+        if (!(getMenuFlagsWord() & 1)) {
             if ((((testPlayerFlag(4) && testPlayerFlag(2)) || testPlayerFlag(0x80000)) && !getGameLockFlag())
                 || ((getCamMode() & 0x40) && getCamMode() < 0x80)) {
                 drawCurrentAreaBlip(&dl);
