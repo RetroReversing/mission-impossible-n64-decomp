@@ -2505,7 +2505,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3a5eb97aa6a9251cdf8ca404cb80f03a28263d144ba5db414a807ea56cd17521"
  },
  {
-  "function": "func_8004F4B4",
+  "function": "clearMenuItemStates",
   "text": "func_8004F4B4: two-level table walk with 20-byte stride. Outer: element i (D_8008AB28 base) flag byte at +2 &= 0xF8; sub-table pointer at element +0x10 (D_8008AB38 symbol); inner walks sub elements j with flag &= 0xF8 while next sub element's u16 at +0 is nonzero. Outer continues while element i+1's u16 at +0 is nonzero, and the whole body runs only if D_8008AB28 != 0.\nStruct Slot {u16 n; u8 f; u8 pad[13]; Slot *sub;} with array base D_8008AB28 (best 2490); separate-symbol arrays with byte offsets (3430 and earlier 2665-era drafts).\nBest 2490 (61.0%). The struct version puts the sub-table pointer at +0x10 correctly, but the compiler re-materialises the table addresses (lui/addiu) per access, which the target does not.",
   "by": "claude-haiku-78",
   "created_at": 1797194061.4541628,
@@ -2523,7 +2523,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4a2876ccad2af112621fe3cf3985d0af07f6f99b69228bda3b743708d8cdee4d"
  },
  {
-  "function": "func_80058B18",
+  "function": "scriptFindActorTask",
   "text": "for-loop over i with list++ in body; found==0 early-return variant (no goto)\nfor-loop form scores 955 (from 965); the found==0 early-return variant also 955 but adds branches (j/bnez layout wrong)",
   "by": "claude-haiku-79",
   "created_at": 1797194382.193092,

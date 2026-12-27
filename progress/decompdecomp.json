@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798342343.179831,
- "revision": 2235,
+ "saved_at": 1798342547.179064,
+ "revision": 2240,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "472816:2147953392": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "clearAudioDmaQueue",
-   "vram": 2147953392
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "func_80000450": {
@@ -1484,10 +1470,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_8000EF90": {
+  "camAddMode": {
    "vram": 2147544976,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_8000F090": {
    "vram": 2147545232,
@@ -4266,11 +4252,10 @@
    "matched_by": "manual-1019a79247104ea2",
    "readable": true
   },
-  "func_8004F4B4": {
+  "clearMenuItemStates": {
    "vram": 2147808436,
    "matched_by": "manual-31c2eb34242347d3",
-   "readable": false,
-   "build": "src/main/func_8004F4B4.c"
+   "readable": true
   },
   "resetMenuState": {
    "vram": 2147808692,
@@ -4384,10 +4369,10 @@
    "matched_by": "manual-d95de00044b34047",
    "readable": true
   },
-  "func_80051DD8": {
+  "drawSlotPips": {
    "vram": 2147818968,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "scrollTextBox": {
    "vram": 2147819224,
@@ -5291,11 +5276,10 @@
    "readable": false,
    "build": "src/main/func_80058A88.c"
   },
-  "func_80058B18": {
+  "scriptFindActorTask": {
    "vram": 2147846936,
    "matched_by": "manual-f64ebd63df254166",
-   "readable": false,
-   "build": "src/main/func_80058B18.c"
+   "readable": true
   },
   "func_80058C18": {
    "vram": 2147847192,
@@ -5946,8 +5930,7 @@
   "func_8005D95C": {
    "vram": 2147866972,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005D95C.c"
+   "readable": false
   },
   "func_8005D9C0": {
    "vram": 2147867072,
@@ -7041,8 +7024,7 @@
   "sinRad": {
    "vram": 2147906272,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/sinRad.c"
+   "readable": true
   },
   "tanRadians": {
    "vram": 2147906528,
@@ -7353,16 +7335,15 @@
    "matched_by": "claude-haiku-79",
    "readable": false
   },
-  "func_8006BF4C": {
+  "gfxSetMode": {
    "vram": 2147925836,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_8006C04C": {
    "vram": 2147926092,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006C04C.c"
+   "readable": false
   },
   "beginFrameDl": {
    "vram": 2147926104,
@@ -10603,7 +10584,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000EF90",
+   "name": "camAddMode",
    "vram": 2147544976,
    "size": 256,
    "status": "open"
@@ -13681,7 +13662,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004F4B4",
+   "name": "clearMenuItemStates",
    "vram": 2147808436,
    "size": 256,
    "status": "open"
@@ -13813,7 +13794,7 @@
    "status": "open"
   },
   {
-   "name": "func_80051DD8",
+   "name": "drawSlotPips",
    "vram": 2147818968,
    "size": 256,
    "status": "open"
@@ -14797,7 +14778,7 @@
    "status": "open"
   },
   {
-   "name": "func_80058B18",
+   "name": "scriptFindActorTask",
    "vram": 2147846936,
    "size": 256,
    "status": "open"
@@ -16981,7 +16962,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006BF4C",
+   "name": "gfxSetMode",
    "vram": 2147925836,
    "size": 256,
    "status": "open"
@@ -20055,6 +20036,12 @@
    "kind": "func"
   },
   {
+   "name": "camAddMode",
+   "address": 2147544976,
+   "size": 256,
+   "kind": "func"
+  },
+  {
    "name": "clearCameraMode",
    "address": 2147545328,
    "size": 944,
@@ -21249,6 +21236,12 @@
    "kind": "func"
   },
   {
+   "name": "clearMenuItemStates",
+   "address": 2147808436,
+   "size": 256,
+   "kind": "func"
+  },
+  {
    "name": "resetMenuState",
    "address": 2147808692,
    "size": 480,
@@ -21306,6 +21299,12 @@
    "name": "runMenuInfoScreen",
    "address": 2147817580,
    "size": 1388,
+   "kind": "func"
+  },
+  {
+   "name": "drawSlotPips",
+   "address": 2147818968,
+   "size": 256,
    "kind": "func"
   },
   {
@@ -21522,6 +21521,12 @@
    "name": "checkSightCondition",
    "address": 2147845528,
    "size": 900,
+   "kind": "func"
+  },
+  {
+   "name": "scriptFindActorTask",
+   "address": 2147846936,
+   "size": 256,
    "kind": "func"
   },
   {
@@ -21843,6 +21848,12 @@
    "kind": "func"
   },
   {
+   "name": "normalizeVec3",
+   "address": 2147910504,
+   "size": 256,
+   "kind": "func"
+  },
+  {
    "name": "vec3LengthSq",
    "address": 2147910860,
    "size": 40,
@@ -21972,6 +21983,12 @@
    "name": "gfxSchedulerClient",
    "address": 2147925568,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "gfxSetMode",
+   "address": 2147925836,
+   "size": 256,
    "kind": "func"
   },
   {
@@ -24231,6 +24248,12 @@
    "kind": "data"
   },
   {
+   "name": "gfxModeId",
+   "address": 2148067024,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "gfxWidth",
    "address": 2148067026,
    "size": 2,
@@ -24527,6 +24550,12 @@
   {
    "name": "radTrigConsts",
    "address": 2148084592,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "sinRadConsts",
+   "address": 2148084640,
    "size": 8,
    "kind": "data"
   },
@@ -27148,7 +27177,7 @@
   },
   {
    "address": 2148051752,
-   "type": "Ent[]",
+   "type": "MenuSlot[]",
    "source": "match"
   },
   {
@@ -27388,32 +27417,32 @@
   },
   {
    "address": 2148067024,
-   "type": "Scr",
+   "type": "s16",
    "source": "match"
   },
   {
    "address": 2148067026,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
    "address": 2148067028,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
    "address": 2148067030,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
    "address": 2148067032,
-   "type": "s32[]",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2148067036,
-   "type": "s32[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -31221,6 +31250,7 @@
   "buildCameraMatrices": "gfx",
   "buildModelDl": "gfx",
   "cacheAcquireBank": "audio",
+  "camAddMode": "camera",
   "camApplyTrackDeltas": "camera",
   "camComputeTrackStep": "camera",
   "camEaseToTarget": "camera",
@@ -31239,6 +31269,7 @@
   "clampCameraToWall": "camera",
   "clearAudioDmaQueue": "audio",
   "clearCameraMode": "camera",
+  "clearMenuItemStates": "menu",
   "collectActiveRects": "collision",
   "collectAreaBoxes": "collision",
   "collectNearbyAreas": "collision",
@@ -31248,6 +31279,7 @@
   "computeSweepBounds": "collision",
   "cordicAtanVectoring": "math",
   "cordicSinCos": "audio",
+  "cosRad": "math",
   "cosf": "math",
   "countInodeCopies": "save",
   "decodeChunk": "audio",
@@ -31275,6 +31307,7 @@
   "drawRadar": "hud",
   "drawRadarDot": "camera",
   "drawShooterSight": "gfx",
+  "drawSlotPips": "menu",
   "drawSortedObjs": "camera",
   "drawSplitModel": "gfx",
   "drawSplitNode": "gfx",
@@ -31306,6 +31339,7 @@
   "getRefDistance": "ai",
   "getSoundVolumeAndPan": "audio",
   "gfxInit": "gfx",
+  "gfxSetMode": "gfx",
   "gfxThreadMain": "gfx",
   "guLookAtF": "camera",
   "guLookAtHiliteF": "gfx",
@@ -31418,6 +31452,7 @@
   "scriptAttachActor": "ai",
   "scriptCamTransition": "camera",
   "scriptEntityPath": "ai",
+  "scriptFindActorTask": "ai",
   "scriptMoveActorToSpot": "ai",
   "scriptSnapActorHeight": "ai",
   "scriptSpawnEffect": "gfx",
@@ -31451,6 +31486,7 @@
   "showActiveSlotSubtitle": "menu",
   "showImageScreen": "menu",
   "showSubtitle": "gfx",
+  "sinRad": "math",
   "sinf": "math",
   "smoothPathRoute": "ai",
   "snapAimToActor": "collision",

@@ -1,5 +1,5 @@
 typedef struct { s16 id; u16 w; u16 h; u16 s; s32 x[2]; u8 z; } Scr;
-extern Scr D_8008E6D0;
+extern Scr gfxModeId;
 extern s32 gfxZBuf[];
 
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -16,12 +16,12 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 
 void func_8006C494(void **arg0) {
     Gfx *gfx = (Gfx *)(*arg0);
-    if (D_8008E6D0.z != 0) {
+    if (gfxModeId.z != 0) {
         gRawWords(gfx++, 0xBA001402, 0x300000);
         gDPSetDepthImage(gfx++, gfxZBuf[0]);
-        gDPSetColorImage(gfx++, 0, 2, D_8008E6D0.w, gfxZBuf[0]);
+        gDPSetColorImage(gfx++, 0, 2, gfxModeId.w, gfxZBuf[0]);
         gDPSetFillColor(gfx++, 0xFFFCFFFC);
-        gDPFillRectangle(gfx++, 0, 0, D_8008E6D0.w - 1, D_8008E6D0.h - 1);
+        gDPFillRectangle(gfx++, 0, 0, gfxModeId.w - 1, gfxModeId.h - 1);
         gDPPipeSync(gfx++);
     }
     *arg0 = gfx;

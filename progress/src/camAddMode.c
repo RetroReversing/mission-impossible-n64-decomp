@@ -8,23 +8,23 @@ extern f32 viewFovDeg;
 extern s8 D_800BAB85;
 extern s8 D_800BAB88;
 
-void func_8000EF90(s16 arg0) {
-    u16 *p;
+/* Adds modeFlags to the camera mode, resetting the view to 55 degrees and reapplying the mode; some modes also set a 10-unit timer. */ void camAddMode(s16 modeFlags) {
+    u16 *modePtr;
 
     if ((camMode & 0x40) && (camMode < 0x80)) {
-        if (arg0 >= 0x41) {
+        if (modeFlags >= 0x41) {
             func_8003A688();
         }
     }
-    if (arg0 == 1 && camMode == 0) {
+    if (modeFlags == 1 && camMode == 0) {
         D_800BAB88 = 1;
     }
     D_800BAB85 = 0;
-    p = &camMode;
-    *p |= arg0;
+    modePtr = &camMode;
+    *modePtr |= modeFlags;
     camFlags |= 3;
     viewFovDeg = 55.0f;
-    if (arg0 == 0x20 || arg0 == 0x100) {
+    if (modeFlags == 0x20 || modeFlags == 0x100) {
         func_8003C314(4);
         D_800BAB50 = 10.0f;
     }

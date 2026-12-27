@@ -20,7 +20,7 @@ char *getString(s32);
 Save *getCurrentSlot(void);
 u8 func_800463AC(s16);
 void drawChoiceMenu(s32 *, s16, u16);
-void func_80051DD8(s32 *, s16, s16, s16, s16);
+void drawSlotPips(s32 *, s16, s16, s16, s16);
 void func_8005227C(s32 *, s16, s16, s16, s16, char *);
 void drawTitleText(s32 *, s32);
 void setBlipPos(s16, s16, s16);
@@ -48,7 +48,7 @@ void func_80049E30(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5) {
     drawBlip(&g, D_80089CFC[0].id, 0xFF);
     drawBlip(&g, D_80089CFC[1].id, 0xFF);
     drawBlip(&g, D_80089CFC[2].id, 0xFF);
-    func_80051DD8(&g, D_80089CFC[3].id, arg1 - 1, D_80089CFC[4].id, arg0);
+    drawSlotPips(&g, D_80089CFC[3].id, arg1 - 1, D_80089CFC[4].id, arg0);
     drawTitleText(&g, 0x289);
     setTextAlpha(0xFF);
     setTextColor(0x14, 0x14, 0x50);

@@ -1,4 +1,4 @@
-extern s16 D_8008E6D0;
+extern s16 gfxModeId;
 extern s16 gfxWidth;
 extern s16 gfxHeight;
 extern s16 gfxPixelMode;
@@ -6,9 +6,9 @@ extern s32 D_8008E6D8;
 extern s32 D_8008E6DC;
 extern s8 D_8008E6E0;
 
-void func_8006BF4C(s16 arg0, s8 arg1, s32 arg2, s32 arg3) {
-    if (arg0 != -1) {
-        D_8008E6D0 = arg0;
+/* Stores the mode arguments that are not -1, then sets gfxWidth, gfxHeight and gfxPixelMode from gfxModeId (320x240 or 640x480, two pixel modes). */ void gfxSetMode(s16 modeId, s8 arg1, s32 arg2, s32 arg3) {
+    if (modeId != -1) {
+        gfxModeId = modeId;
     }
     if (arg1 != -1) {
         D_8008E6E0 = arg1;
@@ -19,7 +19,7 @@ void func_8006BF4C(s16 arg0, s8 arg1, s32 arg2, s32 arg3) {
     if (arg2 != -1) {
         D_8008E6D8 = arg2;
     }
-    switch ((u16) D_8008E6D0) {
+    switch ((u16) gfxModeId) {
     case 0:
     case 1:
     case 2:

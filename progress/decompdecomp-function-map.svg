@@ -647,7 +647,7 @@
 <g><title>cameraReset: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EF90: {&#x27;matched&#x27;: 1}</title>
+<g><title>camAddMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000F090: {&#x27;matched&#x27;: 1}</title>
@@ -2186,7 +2186,7 @@
 <g><title>selectMenuSubItem: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004F4B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearMenuItemStates: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetMenuState: {&#x27;matched&#x27;: 1}</title>
@@ -2252,7 +2252,7 @@
 <g><title>runMenuInfoScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80051DD8: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawSlotPips: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scrollTextBox: {&#x27;matched&#x27;: 1}</title>
@@ -2744,7 +2744,7 @@
 <g><title>func_80058A88: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80058B18: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptFindActorTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80058C18: {&#x27;matched&#x27;: 1}</title>
@@ -3701,7 +3701,7 @@
 <g><title>mtxSetTranslate: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068368: {&#x27;matched&#x27;: 1}</title>
+<g><title>normalizeVec3: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068468: {&#x27;matched&#x27;: 1}</title>
@@ -3836,7 +3836,7 @@
 <g><title>func_8006BF10: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006BF4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>gfxSetMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006C04C: {&#x27;matched&#x27;: 1}</title>

@@ -20,7 +20,7 @@ extern Cam camDesiredX;
 extern u16 camFlags;
 void func_800040A0(void *, s32);
 void *getPlayer(void);
-void func_8000EF90(s16);
+void camAddMode(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
 f32 vec3LengthSq(f32, f32, f32);
 f32 sqrtf(f32);
@@ -64,7 +64,7 @@ void updateCamera(u8 wantTarget, s16 smoothing) {
             C.target.z = sweptTarget[2];
             if (C.kind == 1 && !MODE(0x20)) {
                 C.unk42 = 10;
-                func_8000EF90(2);
+                camAddMode(2);
             } else if (!MODE(0x800)) {
                 lookDist = vec3LengthSq(C.look.x - ((f32 *) C.unk64)[6], C.look.y - ((f32 *) C.unk64)[7], C.look.z - ((f32 *) C.unk64)[8]);
                 if (lookDist < 15000.0f) {
