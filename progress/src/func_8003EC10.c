@@ -64,7 +64,7 @@ Item *func_80043184(void);
 void actorInitTask(Model *, s16, s8);
 void playAnim(Model *, s32, u8, u16);
 void func_800539E4(Model *, f32);
-void func_80053A0C(Model *, f32);
+void setActorValue(Model *, f32);
 void func_80053A58(Model *, s32);
 void func_80053A60(Model *, s32);
 void setActorTargetPos(Model *, s16, s16, s16);
@@ -573,7 +573,7 @@ void func_8003EC10(s16 arg0) {
         playerFlags &= ~0x4000;
         playerFlags &= ~0x40000;
         playAnim(D_80093D5C, 0xD9, 0, 0xA);
-        func_80053A0C(D_80093D5C, 1.0f);
+        setActorValue(D_80093D5C, 1.0f);
         D_80093D60 = curWeaponId = item;
         return;
     }
@@ -617,7 +617,7 @@ void func_8003EC10(s16 arg0) {
                 func_800539E4(D_80093D5C, 1.5f);
             } else {
                 playAnim(D_80093D5C, D_80093ED8, 0, 0xA);
-                func_80053A0C(D_80093D5C, 1.5f);
+                setActorValue(D_80093D5C, 1.5f);
             }
             return;
         }
@@ -832,7 +832,7 @@ void func_8003EC10(s16 arg0) {
     }
     if (id != id0 && id1 != id) {
         playAnim(D_80093D5C, id, flags | kind, 0xA);
-        func_80053A0C(D_80093D5C, spd);
+        setActorValue(D_80093D5C, spd);
         if (id == 0xC7) {
             setActorTargetPos(D_80093D5C, 0, 5, 0);
         }
@@ -840,7 +840,7 @@ void func_8003EC10(s16 arg0) {
         func_800539E4(D_80093D5C, spd);
         func_80053A58(D_80093D5C, flags | kind);
     } else {
-        func_80053A0C(D_80093D5C, spd);
+        setActorValue(D_80093D5C, spd);
         func_80053A60(D_80093D5C, flags | kind);
     }
 }

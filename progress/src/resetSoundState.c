@@ -1,5 +1,5 @@
-s32 func_8006F924(s32);
-void func_8006F8A4(s32, s32);
+s32 countVoicesMatching(s32);
+void setVoiceFade(s32, s32);
 extern u16 D_80086230;
 extern u16 D_80086232;
 extern s32 D_800938E4;
@@ -10,11 +10,12 @@ extern u16 D_800938F8;
 extern u16 D_800938FA;
 extern u8 D_800938FC;
 
-void func_8000D50C(void) {
-    if (func_8006F924(2) & 0xFFFF) {
-        func_8006F8A4(2, 0);
+/* Fades out the voices in group 2, waits until none are left, then resets the sound state globals. */
+void resetSoundState(void) {
+    if (countVoicesMatching(2) & 0xFFFF) {
+        setVoiceFade(2, 0);
         do {
-        } while (func_8006F924(2) & 0xFFFF);
+        } while (countVoicesMatching(2) & 0xFFFF);
     }
     D_800938E8 = 0;
     soundHandle = 0;

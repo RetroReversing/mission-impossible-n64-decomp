@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006F924(s32); /* matched callee */
+s32 countVoicesMatching(s32); /* matched callee */
 s32 MusBankStartSong(void *, s32); /* matched callee */
 s32 archiveReadEntry(s32, s32, s32);                   /* extern */
-M2C_UNK func_8006F8A4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setVoiceFade(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8006FAC8(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8006FBA8(s32, M2C_UNK);                /* extern */
 extern u16 D_80086230;
@@ -39,11 +39,11 @@ extern s32 soundHandle;
 
     (*(u8 *)&D_80086234) = 0x80;
     if (D_80086232 != 0xFFFF) {
-        if (func_8006F924(2) & 0xFFFF) {
-            func_8006F8A4(2, 0);
+        if (countVoicesMatching(2) & 0xFFFF) {
+            setVoiceFade(2, 0);
             do {
 
-            } while (func_8006F924(2) & 0xFFFF);
+            } while (countVoicesMatching(2) & 0xFFFF);
         }
         D_800938E8 = 0;
         soundHandle = 0;
@@ -51,11 +51,11 @@ extern s32 soundHandle;
         D_800938EC = 0;
     }
     if (D_80086230 != (trackId & 0xFFFF)) {
-        if (func_8006F924(2) & 0xFFFF) {
-            func_8006F8A4(2, 0);
+        if (countVoicesMatching(2) & 0xFFFF) {
+            setVoiceFade(2, 0);
             do {
 
-            } while (func_8006F924(2) & 0xFFFF);
+            } while (countVoicesMatching(2) & 0xFFFF);
         }
         D_800938E8 = 0;
         soundHandle = 0;

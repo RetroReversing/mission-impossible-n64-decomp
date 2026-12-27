@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006F924(s32); /* matched callee */
-M2C_UNK func_8006F8A4(M2C_UNK, M2C_UNK);            /* extern */
+s32 countVoicesMatching(s32); /* matched callee */
+M2C_UNK setVoiceFade(M2C_UNK, M2C_UNK);            /* extern */
 extern s32 D_800938E8;
 extern s32 soundHandle;
 
 void func_8000D4B4(void) {
-    if (func_8006F924(2) & 0xFFFF) {
-        func_8006F8A4(2, 0);
+    if (countVoicesMatching(2) & 0xFFFF) {
+        setVoiceFade(2, 0);
         do {
 
-        } while (func_8006F924(2) & 0xFFFF);
+        } while (countVoicesMatching(2) & 0xFFFF);
     }
     D_800938E8 = 0;
     soundHandle = 0;

@@ -3,7 +3,7 @@ typedef struct { s16 id; s16 pad[2]; } Item;
 extern Entry entryMenuItems[];
 extern Item D_80089B98[];
 extern u8 menuButtonLatch;
-s32 func_80035E34(void);
+s32 getTitleFont(void);
 s32 getDefaultFont(void);
 void setCurFont(s32);
 void setTextAlpha(u8);
@@ -42,7 +42,7 @@ static inline u8 ready(void) {
     menuButtonLatch = 1;
     for (entryCount = 0; entryMenuItems[entryCount].text != 0; entryCount++) {
     }
-    subChoice = 1; setCurFont(func_80035E34());  setCurFont(getDefaultFont());
+    subChoice = 1; setCurFont(getTitleFont());  setCurFont(getDefaultFont());
     setTextAlpha(0xFF);
     func_8006C9C8(0xA, 0xA, 0xA, 1);
     showMenuBlips(D_80089B98);

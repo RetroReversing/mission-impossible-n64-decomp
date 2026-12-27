@@ -1,5 +1,5 @@
 typedef struct { s32 ptr; s32 time; s32 other; } RadarBlip;
-extern RadarBlip *radarBlips;
+extern RadarBlip *radarBlipSlots;
 extern u16 radarBlipCount;
 extern s32 osTvType;
 s32 getFrameCount(void);
@@ -8,7 +8,7 @@ void taskPoolFree(s32);
 /* Frees each radar blip whose age passes its limit (601 frames on NTSC, 501 on PAL)
  * and clears its slot. */
 void expireRadarBlips(void) {
-    RadarBlip *blip = radarBlips;
+    RadarBlip *blip = radarBlipSlots;
     s16 index = 0;
     s32 next;
     s32 now = getFrameCount();

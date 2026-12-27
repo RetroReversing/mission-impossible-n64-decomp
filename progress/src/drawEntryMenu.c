@@ -5,7 +5,7 @@ void setBlipPos(s16, s16, s16);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 s32 drawChoiceMenu(s32 *, s16, s32);
-s32 func_800527D4(s32 *, s32);
+s32 drawMenuHeading(s32 *, s32);
 s32 drawBlip(s32 *, s16, s32);
 s32 beginFrameDl();
 s32 submitGfxTask(s32);
@@ -64,6 +64,6 @@ extern u8 lastMenuSel;
     if (showHint & 0xFF) {
         drawChoiceMenu(&dl, hintY, 0x1FA);
     }
-    func_800527D4(&dl, func_80028820(titleId, *(u16 *)((u8 *)&menuTitles + (lastMenuSel * 6))));
+    drawMenuHeading(&dl, func_80028820(titleId, *(u16 *)((u8 *)&menuTitles + (lastMenuSel * 6))));
     submitGfxTask(dl);
 }

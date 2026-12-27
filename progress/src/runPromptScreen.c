@@ -4,7 +4,7 @@ void func_80027A78();
 void func_80027B0C();
 s32 getString();
 s32 getDefaultFont();
-s32 func_80035E34();
+s32 getTitleFont();
 void setTextColor();
 void setTextAlpha();
 void func_8006C9C8();
@@ -39,7 +39,7 @@ void runPromptScreen(void) {
     u32 temp_s0;
     u32 var_v0;
 
-    setCurFont(func_80035E34());
+    setCurFont(getTitleFont());
     textVisible = 1;
     setCurFont(getDefaultFont());
     alpha = 0x50;
@@ -56,7 +56,7 @@ void runPromptScreen(void) {
     timerStart(1, 5);
     showMenuBlips(D_80089C98);
 loop_1:
-    setCurFont(func_80035E34());
+    setCurFont(getTitleFont());
     setCurFont(getDefaultFont());
     if (timerExpired(1) & 0xFF) {
         temp_v0 = textVisible;

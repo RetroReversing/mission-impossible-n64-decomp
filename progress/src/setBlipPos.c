@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 radarBlips;
+extern s32 radarBlipSlots;
 
 void setBlipPos(s16 arg0, s16 arg1, s16 arg2) {
     void *temp_v1;
 
-    temp_v1 = radarBlips + (arg0 * 0xC);
+    temp_v1 = radarBlipSlots + (arg0 * 0xC);
     M2C_FIELD(temp_v1, s16 *, 8) = arg1;
     M2C_FIELD(temp_v1, s16 *, 0xA) = arg2;
 }

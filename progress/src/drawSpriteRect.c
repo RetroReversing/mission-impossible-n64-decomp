@@ -8,8 +8,8 @@ Hdr *loadBank(void *, s16);
 void osWritebackDCache(void *, s32);
 u16 radarTouchBlip(s16);
 void radarGetBlipEntry(s16, u16, Image **);
-extern void *radarBank;
-extern Rec *radarBlips;
+extern void *radarBlipBank;
+extern Rec *radarBlipSlots;
 
 #define PKT(p, a, b) { Gfx *_g = (p); _g->w0 = (a); _g->w1 = (b); }
 #define SHL(v, s, w) (((u32)(v) & ((1 << (w)) - 1)) << (s))
@@ -33,15 +33,15 @@ extern Rec *radarBlips;
     SETTILESIZE(p, w, h); }
 
 static inline void touch(s16 id) {
-    radarBlips[id].time = getFrameCount();
-    if (radarBlips[id].h == 0) {
-        radarBlips[id].h = loadBank(radarBank, id);
-        osWritebackDCache(radarBlips[id].h, *getBankInfo(radarBank, id));
+    radarBlipSlots[id].time = getFrameCount();
+    if (radarBlipSlots[id].h == 0) {
+        radarBlipSlots[id].h = loadBank(radarBlipBank, id);
+        osWritebackDCache(radarBlipSlots[id].h, *getBankInfo(radarBlipBank, id));
     }
 }
 static inline u16 getFlags(s16 id) {
     touch(id);
-    { Rec *r = &radarBlips[id]; return r->h->flags; }
+    { Rec *r = &radarBlipSlots[id]; return r->h->flags; }
 }
 static inline void getSize(s16 id, u16 *w, u16 *h) {
     Image *p;
@@ -57,18 +57,18 @@ static inline void getSize(s16 id, u16 *w, u16 *h) {
     }
 }
 static inline void getPos(s16 id, u16 *x, u16 *y) {
-    Rec *r = &radarBlips[id];
+    Rec *r = &radarBlipSlots[id];
     *x = r->x;
     *y = r->y;
 }
 static inline void getPalette(s16 id, Image **out) {
-    Rec *r = &radarBlips[id];
+    Rec *r = &radarBlipSlots[id];
     Hdr *h = r->h;
     *out = (Image *)((u8 *)h + h->off[0]);
 }
 static inline void getImage(s16 id, u16 i, Image **out) {
     Rec *r; Hdr *h; u16 n; s32 *t;
-    r = &radarBlips[id]; h = r->h;
+    r = &radarBlipSlots[id]; h = r->h;
     n = i;
     if (h->flags & 0x30) n++;
     t = h->off;

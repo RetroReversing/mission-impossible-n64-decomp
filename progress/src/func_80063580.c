@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 
 s32 taskAlloc(s32);                             /* extern */
 M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
-extern s32 radarBlips;
+extern s32 radarBlipSlots;
 extern u16 radarBlipCount;
 
 void func_80063580(void) {
     s32 temp_v0;
 
-    if (radarBlips == 0) {
+    if (radarBlipSlots == 0) {
         temp_v0 = taskAlloc(radarBlipCount * 0xC);
-        radarBlips = temp_v0;
+        radarBlipSlots = temp_v0;
         memset(temp_v0, 0, radarBlipCount * 0xC);
     }
 }

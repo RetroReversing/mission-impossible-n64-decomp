@@ -6,7 +6,7 @@ extern void (*D_8008A030)(void);
 extern u8 menuButtonLatch;
 u16 playSoundAt(u16, void *, u16);
 void setMusicTrack(u16);
-void func_80046184(void);
+void loadSaveSlots(void);
 s32 func_80046224(s16);
 s32 func_800462B8(void);
 void clearSaveSlot(s16);
@@ -65,7 +65,7 @@ void func_8004EAD0(void) {
     ask = 0;
     showMenuBlips(D_80089D2C);
     no = 1;
-    func_80046184();
+    loadSaveSlots();
     copying = 0;
     func_80046398(0);
     accept = 0;

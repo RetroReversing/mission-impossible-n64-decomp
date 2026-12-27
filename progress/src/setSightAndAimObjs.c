@@ -48,16 +48,16 @@ typedef struct {
     f32 m44;
 } Rec_func_8003D7C8_arg1;
 
-void func_8003D7C8(void *arg0, void *arg1) {
-    (((Rec_func_8003D7C8_arg0 *) arg0)->m44) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m44);
-    (((Rec_func_8003D7C8_arg0 *) arg0)->m18) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m18);
-    (((Rec_func_8003D7C8_arg0 *) arg0)->m20) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m20);
-    (((Rec_func_8003D7C8_arg1 *) arg1)->m44) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m44);
-    (((Rec_func_8003D7C8_arg1 *) arg1)->m18) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m18);
-    sightObj = arg0;
-    aimObj = arg1;
+/* Sets the sight and aim objects to the given actors, copies the shooter's position into both and resets their angles to 85 degrees. */ void setSightAndAimObjs(void *sight, void *aim) {
+    (((Rec_func_8003D7C8_arg0 *) sight)->m44) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m44);
+    (((Rec_func_8003D7C8_arg0 *) sight)->m18) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m18);
+    (((Rec_func_8003D7C8_arg0 *) sight)->m20) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m20);
+    (((Rec_func_8003D7C8_arg1 *) aim)->m44) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m44);
+    (((Rec_func_8003D7C8_arg1 *) aim)->m18) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m18);
+    sightObj = sight;
+    aimObj = aim;
     sightAngle = 85.0f;
     aimAngle = 85.0f;
-    (((Rec_func_8003D7C8_arg1 *) arg1)->m20) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m20);
+    (((Rec_func_8003D7C8_arg1 *) aim)->m20) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m20);
     updateShooterAim(0);
 }

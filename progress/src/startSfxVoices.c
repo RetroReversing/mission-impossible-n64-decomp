@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getBankInfo(void *, u32);
-s32 func_8006F924(s32);
+s32 countVoicesMatching(s32);
 s32 MusBankStartSong(void *, s32);
 M2C_UNK getSoundVolumeAndPan(s32, u8 *, u8 *);
 s32 archiveReadEntry(void *, s32, s32);
-M2C_UNK func_8006F8A4(M2C_UNK, M2C_UNK);
+M2C_UNK setVoiceFade(M2C_UNK, M2C_UNK);
 M2C_UNK func_8006FA68(s32, u8);
 M2C_UNK func_8006FAC8(s32, u8);
 M2C_UNK func_8006FBA8(s32, M2C_UNK);
@@ -48,11 +48,11 @@ void startSfxVoices(u16 arg0, s32 arg1, u16 arg2) {
 
     s32 temp_v0;
 
-    if (func_8006F924(2) & 0xFFFF) {
-        func_8006F8A4(2, 0);
+    if (countVoicesMatching(2) & 0xFFFF) {
+        setVoiceFade(2, 0);
         do {
 
-        } while (func_8006F924(2) & 0xFFFF);
+        } while (countVoicesMatching(2) & 0xFFFF);
     }
     D_800938E8 = 0;
     soundHandle = 0;

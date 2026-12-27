@@ -30,7 +30,7 @@ u16 func_8000EB20(void);
 void func_8000EDDC(void);
 void cameraReset(void);
 void cameraSetTarget(Obj *, f32, f32, f32);
-void func_800136D4(s32);
+void loadCamPathBank(s32);
 void func_80014080(void);
 void updateCameraMatrices(Cmd **);
 void loadCollisionArea(s32);
@@ -123,7 +123,7 @@ void setCurFont(s32);
 void startRumble(s8);
 void func_8006EBC8(s8);
 void initRumblePak(s32);
-s32 func_80082BDC(char *);
+s32 strToInt(char *);
 s32 func_800768C0(char *, char *, ...);
 extern u8 D_800898F0;
 extern u8 D_800898F2;
@@ -171,7 +171,7 @@ static inline s32 stageNumber(void) {
     num[0] = text[0];
     num[1] = text[1];
     num[2] = 0;
-    index = func_80082BDC(num);
+    index = strToInt(num);
     taskPoolFree(text);
     return index;
 }
@@ -221,7 +221,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         func_80035E04();
     }
     func_80033430(D_800A9654);
-    func_800136D4(D_800A9654);
+    loadCamPathBank(D_800A9654);
     loadCollisionArea(D_800A9654);
     loadPathGrid(D_800A9654);
     func_80029974(D_800A9654);

@@ -2,7 +2,7 @@ void buildNodeAreaLists(s32);
 void sceneRelocateSplitTree(void);
 void *loadBank();
 s32 taskPoolFree(void *);
-s32 func_80082BDC(u8 *);
+s32 strToInt(u8 *);
 
 extern void *sceneBase;
 extern s32 sceneSplitTree;
@@ -18,7 +18,7 @@ void func_80046F38(s32 arg0) {
     sp10[0] = *(u8 *)temp_v0;
     sp10[1] = *((u8 *)temp_v0 + 1);
     sp10[2] = 0;
-    temp_s0 = func_80082BDC(sp10);
+    temp_s0 = strToInt(sp10);
     taskPoolFree(temp_v0);
     temp_v0_2 = loadBank(D_800A9840, temp_s0 & 0xFF);
     sceneBase = temp_v0_2;

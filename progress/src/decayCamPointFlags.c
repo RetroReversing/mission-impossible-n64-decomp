@@ -4,7 +4,7 @@ inline static int inline_fn(s32 *arg0, int arg1)
   return (*arg0) > arg1;
 }
 
-void func_80013778(void)
+void decayCamPointFlags(void)
 {
   char *var_a0;
   s16 temp_v0;

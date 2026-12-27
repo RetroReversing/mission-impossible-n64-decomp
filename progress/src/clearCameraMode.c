@@ -19,7 +19,7 @@ extern Act *camTargets;
 extern Act *D_800BAC74;
 extern u8 camUseOverride;
 void func_800040A0(Act *, s32);
-void func_8001066C(void);
+void resetIdleActors(void);
 void camGetPathPoint(s32, s16, f32 *, f32 *, f32 *);
 void resetCameraView(void);
 void applyCameraMode(void);
@@ -59,7 +59,7 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
                 func_800040A0(camTargets, 0xFF);
                 func_800040A0(D_800BAC74, 0xFF);
             } else {
-                func_8001066C();
+                resetIdleActors();
             }
         }
         if (arg0 == 0x400 && !(camMode & 0x400)) {

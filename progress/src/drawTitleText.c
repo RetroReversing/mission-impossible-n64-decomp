@@ -1,6 +1,6 @@
 s32 getString(s32);
 s32 getDefaultFont(void);
-s32 func_80035E34(void);
+s32 getTitleFont(void);
 void setTextColor(s32, s32, s32);
 void setTextAlpha(s32);
 s32 textWidth(s32);
@@ -15,7 +15,7 @@ inline static s32 inline_fn(int arg0, s32 arg1)
 void drawTitleText(s32 gfxPtr, s32 stringId)
 {
   s32 titleStr;
-  setCurFont(func_80035E34());
+  setCurFont(getTitleFont());
   setTextAlpha(0xC8);
   setTextColor(0x37, 0x58, 0xF9);
   titleStr = getString(stringId & 0xFFFF);

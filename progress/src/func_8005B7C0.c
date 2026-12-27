@@ -53,14 +53,14 @@ M2C_UNK func_8005DBC8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCameraSetFollowGoal(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DD40(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DDB8(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005DE08(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005DEAC(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptStorePoint(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptStorePoint2(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetCameraTargets(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E014(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E040(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E0B8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCamTransition(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005E2BC(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetViewOrigin(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E360(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartActorPairCam(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E50C(s32, s32, M2C_UNK);           /* extern */
@@ -69,8 +69,8 @@ M2C_UNK func_8005E690(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorWait(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E7DC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorPos(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005E91C(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005E9B8(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractorX(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetActorHeight(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EA54(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAttachActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAddRadarBlip(s32, s32, M2C_UNK);           /* extern */
@@ -120,7 +120,7 @@ M2C_UNK func_8005FDE0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FE08(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FE30(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FE58(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005FEE0(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractorValue(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FF80(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FFE8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060040(s32, s32, M2C_UNK);           /* extern */
@@ -133,14 +133,14 @@ M2C_UNK func_80060428(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060450(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaceAtSpawn(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060590(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80060620(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetSightAndAim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800606C4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800606CC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060730(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800607A4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaySfx(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800608B4(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_800608DC(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetSoundSource(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060980(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800609A8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800609D4(s32, s32, M2C_UNK);           /* extern */
@@ -266,7 +266,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptCameraFollowInteractor(arg0, arg1, arg2);
         return;
     case 0x82:
-        func_8005DE08(arg0, arg1, arg2);
+        scriptStorePoint(arg0, arg1, arg2);
         return;
     case 0x84:
         scriptSetCameraTargets(arg0, arg1, arg2);
@@ -284,10 +284,10 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005E7DC(arg0, arg1, arg2);
         return;
     case 0x88:
-        func_8005E91C(arg0, arg1, arg2);
+        scriptSetInteractorX(arg0, arg1, arg2);
         return;
     case 0x89:
-        func_8005E9B8(arg0, arg1, arg2);
+        scriptSetActorHeight(arg0, arg1, arg2);
         return;
     case 0x8A:
         func_8005EA54(arg0, arg1, arg2);
@@ -422,7 +422,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005FC4C(arg0, arg1, arg2);
         return;
     case 0xB6:
-        func_8005E2BC(arg0, arg1, arg2);
+        scriptSetViewOrigin(arg0, arg1, arg2);
         return;
     case 0xB7:
         func_8005FCC0(arg0, arg1, arg2);
@@ -458,7 +458,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005FE58(arg0, arg1, arg2);
         return;
     case 0xC2:
-        func_8005FEE0(arg0, arg1, arg2);
+        scriptSetInteractorValue(arg0, arg1, arg2);
         return;
     case 0xC3:
         func_8005FF80(arg0, arg1, arg2);
@@ -506,7 +506,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_80060590(arg0, arg1, arg2);
         return;
     case 0xD2:
-        func_80060620(arg0, arg1, arg2);
+        scriptSetSightAndAim(arg0, arg1, arg2);
         return;
     case 0xD3:
         func_800606C4(arg0, arg1, arg2);
@@ -533,7 +533,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_800608B4(arg0, arg1, arg2);
         return;
     case 0xDB:
-        func_800608DC(arg0, arg1, arg2);
+        scriptSetSoundSource(arg0, arg1, arg2);
         return;
     case 0xDC:
         func_80060980(arg0, arg1, arg2);
@@ -629,7 +629,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_80061264(arg0, arg1, arg2);
         return;
     case 0xFC:
-        func_8005DEAC(arg0, arg1, arg2);
+        scriptStorePoint2(arg0, arg1, arg2);
         /* fallthrough */
     default:
         return;

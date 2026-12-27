@@ -1,15 +1,16 @@
-typedef struct { s32 m0; s32 m4; s32 m8; } Rec;
+typedef struct { s32 data; s32 lastFrame; s32 unk8; } RadarBlipSlot;
 s32 *getBankInfo(void *, u32);
 s32 getFrameCount(void);
 s32 loadBank(void *, s16);
 void osWritebackDCache(s32, s32);
-extern void *radarBank;
-extern Rec *radarBlips;
-void radarLoadBlip(s16 arg0) {
-    radarBlips[arg0].m4 = getFrameCount();
-    if (radarBlips[arg0].m0 == 0) {
-        radarBlips[arg0].m0 = loadBank(radarBank, arg0);
-        osWritebackDCache(radarBlips[arg0].m0, *getBankInfo(radarBank, arg0));
+extern void *radarBlipBank;
+extern RadarBlipSlot *radarBlipSlots;
+
+/* Marks the blip slot as used this frame and loads its bank buffer if it is not loaded yet. */
+void radarLoadBlip(s16 blipIndex) {
+    radarBlipSlots[blipIndex].lastFrame = getFrameCount();
+    if (radarBlipSlots[blipIndex].data == 0) {
+        radarBlipSlots[blipIndex].data = loadBank(radarBlipBank, blipIndex);
+        osWritebackDCache(radarBlipSlots[blipIndex].data, *getBankInfo(radarBlipBank, blipIndex));
     }
 }
-

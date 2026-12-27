@@ -10,7 +10,7 @@ void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 void setTextBoxRect(s16, s16, s16, s16);
 void encodeFontText(s32);
-void func_800527D4(s32, s32);
+void drawMenuHeading(s32, s32);
 s16 drawWrappedText(s32, s32, s16, s32);
 void getPadStick(s8 *, s8 *);
 
@@ -31,7 +31,7 @@ static inline u8 hasText(u8 menu, u8 item) {
     s32 menu;
     s32 item;
 
-    func_800527D4(posX, func_80028820(textBase, menuTitles[lastMenuSel].title));
+    drawMenuHeading(posX, func_80028820(textBase, menuTitles[lastMenuSel].title));
     setTextColor(0x86, 0x9A, 0xFE);
     setTextAlpha(alpha);
     encodeFontText(func_80028820(textBase, itemText(lastMenuSel, lastMenuPart)));

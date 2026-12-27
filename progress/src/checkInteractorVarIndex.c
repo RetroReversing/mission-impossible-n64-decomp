@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,32 +17,33 @@ extern f32 m2c_fbits;
 
 M2C_UNK engineError(M2C_UNK *);                   /* extern */
 
-void checkInteractorVarIndex(void *arg0, s32 arg1) {
-    s32 var_v0;
+/* Script check: aborts the engine if the interactor's variable table does not have the requested variable index. */
+void checkInteractorVarIndex(void *interactor, s32 varIndex) {
+    s32 inRange;
     u16 temp_v0;
-    u32 temp_s0;
-    void *temp_a0;
+    u32 index;
+    void *vars;
 
-    if (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xB8), u16 *, 0) == 0xFFFF)
+    if (M2C_FIELD(M2C_FIELD(interactor, M2C_UNK **, 0xB8), u16 *, 0) == 0xFFFF)
     {
         engineError("SOOL Engine: the interactor doesn't know the variable you want to read or write.");
     }
-    temp_s0 = arg1 & 0xFFFF;
-    if (temp_s0 < (u16) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xB8), u16 *, 0))
+    index = varIndex & 0xFFFF;
+    if (index < (u16) M2C_FIELD(M2C_FIELD(interactor, M2C_UNK **, 0xB8), u16 *, 0))
     {
         engineError("SOOL Engine: the interactor doesn't know the variable you want to read or write.");
     }
-    temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0xB8);
-    temp_v0 = M2C_FIELD(temp_a0, u16 *, 2);
+    vars = M2C_FIELD(interactor, M2C_UNK **, 0xB8);
+    temp_v0 = M2C_FIELD(vars, u16 *, 2);
     if (temp_v0 == 0xFFFF)
     {
-        var_v0 = temp_s0 < (u16) M2C_FIELD(temp_a0, u16 *, 0xC);
+        inRange = index < (u16) M2C_FIELD(vars, u16 *, 0xC);
     }
     else
     {
-      var_v0 = temp_s0 < temp_v0;
+      inRange = index < temp_v0;
     }
-    if (var_v0 == 0)
+    if (inRange == 0)
     {
         engineError("SOOL Engine: the interactor doesn't know the variable you want to read or write.");
     }

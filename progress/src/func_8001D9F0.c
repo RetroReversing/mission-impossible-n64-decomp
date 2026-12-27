@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800540A8(M2C_UNK);                       /* extern */
+void *allocActor(M2C_UNK);                       /* extern */
 M2C_UNK setObjBoxFromBody(void *);                      /* extern */
 
 void func_8001D9F0(void *arg0) {
     void *temp_v0;
 
-    temp_v0 = func_800540A8(0xFFFF);
+    temp_v0 = allocActor(0xFFFF);
     if (temp_v0 != NULL) {
         M2C_FIELD(arg0, M2C_UNK **, 4) = temp_v0;
         M2C_FIELD(temp_v0, M2C_UNK **, 0xBC8) = arg0;

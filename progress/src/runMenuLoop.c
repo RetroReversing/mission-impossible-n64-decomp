@@ -19,7 +19,7 @@ void playSoundAt(s32, s32, s32);
 void setMusicTrack(u16);
 s32 getDefaultFont(void);
 void func_80035E04(void);
-s32 func_80035E34(void);
+s32 getTitleFont(void);
 void func_80035E6C(void);
 u8 runMenuPage(u8, u8, s16 *);
 void func_8004B844(Msg *, s16, s16, u8, s8 *);
@@ -162,14 +162,14 @@ void runMenuLoop(void) {
         func_80035E04();
         step = 0;
         if (runMenuPage(level, 1, &step)) {
-            setCurFont(func_80035E34());
+            setCurFont(getTitleFont());
             setCurFont(getDefaultFont());
             runKeyPromptPage(sel);
         }
         sel = lastMenuSel;
         part = lastMenuPart;
         setMusicTrack(0);
-        setCurFont(func_80035E34());
+        setCurFont(getTitleFont());
         setCurFont(getDefaultFont());
     }
 }

@@ -1,5 +1,5 @@
 void taskPoolFree(s32);
-extern u8 *radarBlips;
+extern u8 *radarBlipSlots;
 extern u16 radarBlipCount;
 
 void func_800633E4(void) {
@@ -8,9 +8,9 @@ void func_800633E4(void) {
     i = 0;
     if (radarBlipCount != 0) {
         do {
-            if (*(s32 *)(radarBlips + ((s16)i * 12)) != 0) {
-                taskPoolFree(*(s32 *)(radarBlips + ((s16)i * 12)));
-                *(s32 *)(radarBlips + ((s16)i * 12)) = 0;
+            if (*(s32 *)(radarBlipSlots + ((s16)i * 12)) != 0) {
+                taskPoolFree(*(s32 *)(radarBlipSlots + ((s16)i * 12)));
+                *(s32 *)(radarBlipSlots + ((s16)i * 12)) = 0;
             }
             i++;
         } while (i < (s32)radarBlipCount);

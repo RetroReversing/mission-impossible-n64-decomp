@@ -3,7 +3,7 @@ extern f32 viewOrigin;
 extern f32 viewOriginY;
 extern s32 viewOriginZ;
 
-void func_8000EC2C(f32 arg0, f32 arg1, s32 arg2) {
+void setViewOrigin(f32 arg0, f32 arg1, s32 arg2) {
     viewOrigin = arg0;
     viewOriginY = arg1;
     viewOriginZ = arg2;

@@ -13,7 +13,7 @@ s32 beginFrameDl(void);
 void gfxClearColorBuffer(s32 *);
 void drawBlip(s32 *, s16, u8);
 s32 getDefaultFont(void);
-s32 func_80035E34(void);
+s32 getTitleFont(void);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 s32 func_80028820(s32, s32);
@@ -35,7 +35,7 @@ static inline void drawTitle(s32 *gfx, s32 text) {
     s32 width;
     s32 room;
 
-    setCurFont(func_80035E34());
+    setCurFont(getTitleFont());
     setTextAlpha(0xC8);
     setTextColor(0x37, 0x58, 0xF9);
     width = textWidth(text);
@@ -77,7 +77,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         drawBlip(&dl, menuScreenModels[5].id, 0xFF);
         drawBlip(&dl, menuScreenModels[6].id, 0xFF);
         drawBlip(&dl, menuScreenModels[slot].id, 0xFF);
-        setCurFont(func_80035E34());
+        setCurFont(getTitleFont());
         setTextAlpha(0xC8);
         setTextColor(0x37, 0x58, 0xF9);
         drawTitle(&dl, func_80028820(textTable, menuTitles[lastMenuSel].title));

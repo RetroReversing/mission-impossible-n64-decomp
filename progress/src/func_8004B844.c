@@ -22,7 +22,7 @@ void encodeFontText(char *);
 void drawMenuItems(Cmd **, Msg *, u8, s16);
 s16 func_8004F17C(Msg *);
 void drawTextInBox(Cmd **, s16, s16, s16, s16, char *);
-void func_800527D4(Cmd **, char *);
+void drawMenuHeading(Cmd **, char *);
 void setMenuItemTextStyle(s32, Cmd **);
 u8 func_80055234(void);
 void drawFillRect(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
@@ -120,9 +120,9 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
 
         strcpy(denied, "~ACCESS DENIED");
         encodeFontText(denied);
-        func_800527D4(&g, denied);
+        drawMenuHeading(&g, denied);
     } else {
-        func_800527D4(&g, getString(list[n].key));
+        drawMenuHeading(&g, getString(list[n].key));
     }
     if (D_8008AC34 >= 2 && n <= func_8004F17C(list) && list[n].subs != 0) {
         drawMenuItems(&g, list[n].subs, arg3, arg2);

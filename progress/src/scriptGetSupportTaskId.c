@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -23,20 +22,22 @@ s8 **findActorBelow(void *);                         /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-s16 func_800592E8(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
-    s8 **var_v0;
-    void *temp_v0;
+/* Script query: returns the task id of the actor that the interactor at script arg 2
+ * is standing on (the actor directly below it, or else the one stored at +0x60), or -1. */
+s16 scriptGetSupportTaskId(void *interactorObj, M2C_UNK stack) {
+    s32 interactorList;
+    s8 **supportActor;
+    void *actor;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_v0 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
-    if (M2C_FIELD(temp_v0, u8 *, 0x12) == 1) {
-        var_v0 = findActorBelow(temp_v0);
+    interactorList = getInteractorList(M2C_FIELD(interactorObj, s8 **, 0xAC));
+    actor = getActor(findInteractor(interactorList, scriptStackTop(stack, 2)));
+    if (M2C_FIELD(actor, u8 *, 0x12) == 1) {
+        supportActor = findActorBelow(actor);
     } else {
-        var_v0 = M2C_FIELD(temp_v0, s8 ***, 0x60);
+        supportActor = M2C_FIELD(actor, s8 ***, 0x60);
     }
-    if (var_v0 != NULL) {
-        return taskIdOf(*var_v0);
+    if (supportActor != NULL) {
+        return taskIdOf(*supportActor);
     }
     return -1;
 }
