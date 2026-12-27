@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798354345.324338,
- "revision": 2553,
+ "saved_at": 1798354377.993251,
+ "revision": 2554,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "507128:2147987704": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "alSaveNew",
+   "vram": 2147987704
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main": "common_main.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -34942,6 +34956,7 @@
   "initTaskPools": "ai",
   "isActorLinkUnset": "ai/script",
   "isActorTargetSet": "ai",
+  "isActorValueZero": "ai",
   "isCamSnapBlocked": "camera",
   "isCellBlockedAtAngle": "ai",
   "isDrawEnabled": "gfx",
@@ -35089,6 +35104,7 @@
   "radarTouchBlip": "hud",
   "radarUpdateBlip": "gfx",
   "rampVolume": "audio",
+  "randomU16": "math",
   "randomUpTo": "math",
   "readLfoParams": "audio",
   "readNoteRandomOffset": "audio",
