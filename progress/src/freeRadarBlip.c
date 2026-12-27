@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 radarBlipSlots;
 
-void freeRadarBlip(s16 arg0) {
-    s32 temp_a0;
-    s32 temp_s0;
+/* Frees the task held by radar blip slot blipIndex (12-byte entries in radarBlipSlots) and clears the slot's handle. */ void freeRadarBlip(s16 blipIndex) {
+    s32 taskId;
+    s32 entryOffset;
 
-    temp_s0 = arg0 * 0xC;
-    temp_a0 = *(s32 *)(temp_s0 + radarBlipSlots);
-    if (temp_a0 != 0) {
-        taskPoolFree(temp_a0);
-        *(s32 *)(temp_s0 + radarBlipSlots) = 0;
+    entryOffset = blipIndex * 0xC;
+    taskId = *(s32 *)(entryOffset + radarBlipSlots);
+    if (taskId != 0) {
+        taskPoolFree(taskId);
+        *(s32 *)(entryOffset + radarBlipSlots) = 0;
     }
 }

@@ -1,6 +1,6 @@
 extern u16 weaponCount;
 typedef struct { u16 f0; s16 f2; u8 pad[12]; } Slot800A8E94;
-extern Slot800A8E94 D_800A8E94[];
+extern Slot800A8E94 weaponTable[];
 
 /* Scans weaponTable for the entry whose id matches the weapon byte at actor+0x13 and returns its value, or -1 if none matches. */ s16 findWeaponForActor(void *actor) {
     u16 idx;
@@ -14,8 +14,8 @@ extern Slot800A8E94 D_800A8E94[];
     }
     weaponId = *(u8 *)((u8 *)actor + 0x13);
     do {
-        if (D_800A8E94[idx].f0 == weaponId) {
-            return D_800A8E94[idx].f2;
+        if (weaponTable[idx].f0 == weaponId) {
+            return weaponTable[idx].f2;
         }
         idx++;
     } while (idx < count);

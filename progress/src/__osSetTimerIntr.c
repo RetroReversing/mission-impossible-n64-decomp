@@ -69,14 +69,14 @@ extern u32 timerLastCount;
 
 /* Schedules the next timer interrupt: the compare value is the current count plus tim.
  * Interrupts are masked while the compare register is written. */
-void __osSetTimerIntr(OSTime tim)
+/* Schedules the next timer interrupt: the compare value is the current count plus interval. Interrupts are masked while the compare register is written. */ void __osSetTimerIntr(OSTime interval)
 {
     OSTime newCompare;
     u32 savedMask;
 
     savedMask = __osDisableInt();
     timerLastCount = osGetCount();
-    newCompare = timerLastCount + tim;
+    newCompare = timerLastCount + interval;
     __osSetCompare(newCompare);
     __osRestoreInt(savedMask);
 }

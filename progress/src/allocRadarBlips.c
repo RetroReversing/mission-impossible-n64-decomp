@@ -16,15 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 objHasFlags(void *, s32); /* matched callee */
-s32 getActor(void *); /* matched callee */
-int getInteractorList(char *); /* matched callee */
-void *findInteractor(s32, s16);                      /* extern */
-s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
+s32 taskAlloc(s32);                             /* extern */
+M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
+extern s32 radarBlipSlots;
+extern u16 radarBlipCount;
 
-s32 func_80059F20(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
+/* Allocates and zeroes the radar blip slot array (12 bytes per blip) the first time it is called. */ void allocRadarBlips(void) {
+    s32 blips;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    return objHasFlags(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))), 0x2000) & 0xFF;
+    if (radarBlipSlots == 0) {
+        blips = taskAlloc(radarBlipCount * 0xC);
+        radarBlipSlots = blips;
+        memset(blips, 0, radarBlipCount * 0xC);
+    }
 }

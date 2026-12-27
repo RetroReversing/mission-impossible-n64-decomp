@@ -3608,7 +3608,7 @@
 <g><title>freeRadarBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80063580: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocRadarBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>radarTouchBlip: {&#x27;matched&#x27;: 1}</title>

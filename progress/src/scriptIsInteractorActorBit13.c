@@ -16,17 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 taskAlloc(s32);                             /* extern */
-M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
-extern s32 radarBlipSlots;
-extern u16 radarBlipCount;
+s32 objHasFlags(void *, s32); /* matched callee */
+s32 getActor(void *); /* matched callee */
+int getInteractorList(char *); /* matched callee */
+void *findInteractor(s32, s16);                      /* extern */
+s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_80063580(void) {
-    s32 temp_v0;
+/* Script op: returns 1 if the actor of the interactor named by stack slot 2 has flag bit 13 (0x2000) set, else 0. */ s32 scriptIsInteractorActorBit13(void *obj, M2C_UNK script) {
+    s32 owner;
 
-    if (radarBlipSlots == 0) {
-        temp_v0 = taskAlloc(radarBlipCount * 0xC);
-        radarBlipSlots = temp_v0;
-        memset(temp_v0, 0, radarBlipCount * 0xC);
-    }
+    owner = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
+    return objHasFlags(getActor(findInteractor(owner, scriptStackTop(script, 2))), 0x2000) & 0xFF;
 }

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798351864.757258,
- "revision": 2488,
+ "saved_at": 1798351977.121475,
+ "revision": 2491,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -3518,7 +3518,7 @@
   "isWeaponActor": {
    "vram": 2147758620,
    "matched_by": "manual-25b90d90684442be",
-   "readable": false
+   "readable": true
   },
   "findWeaponRecord": {
    "vram": 2147758708,
@@ -5350,10 +5350,10 @@
    "readable": false,
    "build": "src/main/func_80059EEC.c"
   },
-  "func_80059F20": {
+  "scriptIsInteractorActorBit13": {
    "vram": 2147852064,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getInteractorPathFlags": {
    "vram": 2147852160,
@@ -6380,8 +6380,7 @@
   "taskInit": {
    "vram": 2147881600,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/taskInit.c"
+   "readable": true
   },
   "taskDeinit": {
    "vram": 2147881696,
@@ -6562,7 +6561,7 @@
   "scriptStackTop": {
    "vram": 2147887584,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_80062A40": {
    "vram": 2147887680,
@@ -6650,12 +6649,12 @@
   "freeRadarBlip": {
    "vram": 2147890464,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80063580": {
+  "allocRadarBlips": {
    "vram": 2147890560,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "radarTouchBlip": {
    "vram": 2147890656,
@@ -7986,8 +7985,7 @@
   "guScaleF": {
    "vram": 2147961616,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/guScaleF.c"
+   "readable": true
   },
   "guScale": {
    "vram": 2147961712,
@@ -8196,7 +8194,7 @@
   "__osSetTimerIntr": {
    "vram": 2147972752,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osInsertTimer": {
    "vram": 2147972848,
@@ -14661,7 +14659,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059F20",
+   "name": "scriptIsInteractorActorBit13",
    "vram": 2147852064,
    "size": 96,
    "status": "open"
@@ -16131,7 +16129,7 @@
    "status": "open"
   },
   {
-   "name": "func_80063580",
+   "name": "allocRadarBlips",
    "vram": 2147890560,
    "size": 96,
    "status": "open"
@@ -22487,6 +22485,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptIsInteractorActorBit13",
+   "address": 2147852064,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "getInteractorPathFlags",
    "address": 2147852160,
    "size": 160,
@@ -23311,6 +23315,12 @@
   {
    "name": "freeRadarBlip",
    "address": 2147890464,
+   "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "allocRadarBlips",
+   "address": 2147890560,
    "size": 96,
    "kind": "func"
   },
@@ -26601,6 +26611,12 @@
    "address": 2148082008,
    "size": 8,
    "kind": "data"
+  },
+  {
+   "name": "sScriptStackOverflowMsg",
+   "address": 2148084040,
+   "size": 112,
+   "kind": "string"
   },
   {
    "name": "farDepth",
@@ -29906,7 +29922,7 @@
   },
   {
    "address": 2148058404,
-   "type": "RadarBlipSlot *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -33771,6 +33787,7 @@
   "__osPfsGetOneChannelData": "os",
   "__osPfsGetStatus": "os",
   "__osPfsRequestOneChannel": "os",
+  "__osSetTimerIntr": "os",
   "__osSiGetAccess": "os",
   "__osSiRawStartDma": "os",
   "__osSpRawStartDma": "os",
@@ -33833,6 +33850,7 @@
   "allocActor": "ai",
   "allocAudioVoice": "audio",
   "allocMenuActor": "ai",
+  "allocRadarBlips": "hud",
   "allocVoice": "audio",
   "amBuildFrame": "audio",
   "amDmaGetPhysAddr": "audio",
@@ -34007,6 +34025,7 @@
   "floorHeightAt": "collision",
   "freeCachesForHeap": "disk",
   "freeObjData": "ai",
+  "freeRadarBlip": "hud",
   "freeStageLists": "ai",
   "freeTaskListSlot": "ai",
   "freeTaskPools": "ai",
@@ -34051,6 +34070,7 @@
   "guNormalize": "math",
   "guPerspectiveF": "gfx",
   "guScale": "math",
+  "guScaleF": "math",
   "guTranslate": "math",
   "hasActiveSpecialSlot": "menu",
   "heapLargestFree": "disk",
@@ -34089,6 +34109,7 @@
   "isSoundPlayingForObj": "audio",
   "isSpanInBox": "collision",
   "isSpecialSlotItem": "ai",
+  "isWeaponActor": "ai",
   "isWithinAimCone": "collision",
   "lerpObjMovePos": "ai",
   "loadActorBank": "ai",
@@ -34304,6 +34325,7 @@
   "scriptInteractorHasFlag4": "ai/script",
   "scriptInteractorHasWeapon": "ai/script",
   "scriptInteractorRectFlags": "ai/script",
+  "scriptIsInteractorActorBit13": "ai/script",
   "scriptIsInteractorActorBit8": "ai/script",
   "scriptIsInteractorActorFlagSet": "ai/script",
   "scriptIsInteractorInRect": "ai/script",
@@ -34491,6 +34513,7 @@
   "syncSlotSoundAndButtons": "save",
   "tanRadians": "math",
   "taskAlloc": "disk",
+  "taskInit": "ai",
   "taskListSpawn": "ai",
   "taskPoolFree": "disk",
   "taskRealloc": "disk",
