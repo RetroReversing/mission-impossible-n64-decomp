@@ -17,7 +17,7 @@ void drawBlip(s32 *, s16, u8);
 s32 beginFrameDl(void);
 void submitGfxTask(s32);
 void func_8006C2F0(void);
-void func_8006C3A4(s32 *);
+void gfxClearColorBuffer(s32 *);
 u16 textWidth(char *);
 u16 func_8006E530(void);
 char *func_80083560(char *, const char *);
@@ -66,7 +66,7 @@ void runKeyPromptPage(s16 page) {
         }
         i = 0;
         dl = beginFrameDl();
-        func_8006C3A4(&dl);
+        gfxClearColorBuffer(&dl);
         drawBlip(&dl, keyPageIcons[0].id, 0xFF);
         drawBlip(&dl, keyPageIcons[1].id, 0xFF);
         drawBlip(&dl, keyPageIcons[2].id, 0xFF);

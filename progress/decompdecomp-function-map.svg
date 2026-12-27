@@ -860,7 +860,7 @@
 <g><title>func_8001DA7C: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001DA88: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadCollisionArea: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001DB74: {&#x27;matched&#x27;: 1}</title>
@@ -1409,7 +1409,7 @@
 <g><title>func_800343F0: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800344B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>areaRectVisible: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800345A8: {&#x27;matched&#x27;: 1}</title>
@@ -2045,7 +2045,7 @@
 <g><title>func_80046C84: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046D04: {&#x27;matched&#x27;: 1}</title>
+<g><title>sceneFixupNode: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sceneRelocateSplitTree: {&#x27;matched&#x27;: 1}</title>
@@ -2129,7 +2129,7 @@
 <g><title>runMenuLoop: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049870: {&#x27;matched&#x27;: 1}</title>
+<g><title>runMenuSequence: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runMenuPage: {&#x27;matched&#x27;: 1}</title>
@@ -2777,7 +2777,7 @@
 <g><title>func_80059198: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800591F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptAngleBetween: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800592E8: {&#x27;matched&#x27;: 1}</title>
@@ -3335,7 +3335,7 @@
 <g><title>scriptSnapActorHeight: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006031C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptPlaceOnSurface: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006040C: {&#x27;matched&#x27;: 1}</title>
@@ -3872,7 +3872,7 @@
 <g><title>func_8006C398: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006C3A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>gfxClearColorBuffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>gfxClearZBuffer: {&#x27;matched&#x27;: 1}</title>

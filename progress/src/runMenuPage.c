@@ -24,7 +24,7 @@ s8 runMenuChoice(s32);
 void func_80046910(u8);
 void func_80046A34(s8);
 s8 func_80047CF8(Msg *, u8, s32);
-u8 func_80049870(void);
+u8 runMenuSequence(void);
 s8 selectMenuSubItem(s16);
 u8 saveMenuCursor(void);
 void func_80050E74(void);
@@ -45,7 +45,7 @@ u8 runMenuPage(s32 unused, u8 inputMode, s16 *stepCount) {
         func_80047CF8(&menuItems[item], 1, 0);
         func_80046A34(1);
     }
-    if (!func_80049870()) {
+    if (!runMenuSequence()) {
         return 0;
     }
     func_80027324();

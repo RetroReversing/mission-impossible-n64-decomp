@@ -15,7 +15,7 @@ void func_80063480(s32);
 void initControllerPaks(void);
 s32 func_8006F060(s32);
 s32 beginFrameDl(void);
-void func_8006C3A4(s32 *);
+void gfxClearColorBuffer(s32 *);
 void submitGfxTask(s32);
 void func_8006C2F0(void);
 s32 textWidth(s32);
@@ -55,7 +55,7 @@ void runSlideInText(void) {
 loop_5:
             func_8000E100();
             gfx = beginFrameDl();
-            func_8006C3A4(&gfx);
+            gfxClearColorBuffer(&gfx);
             setTextAlpha(0xFF);
             setTextColor(0xFE, 0x49, 0x22);
             drawBlip(&gfx, 0xED, 0xFF);
@@ -91,7 +91,7 @@ loop_5:
 loop_11:
         func_8000E100();
         gfx = beginFrameDl();
-        func_8006C3A4(&gfx);
+        gfxClearColorBuffer(&gfx);
         setTextAlpha(0xFF);
         setTextColor(0xFE, 0x49, 0x22);
         drawBlip(&gfx, 0xED, 0xFF);
@@ -113,7 +113,7 @@ block_13:
     rightEdge = 0x140;
     while (1) {
         gfx = beginFrameDl();
-        func_8006C3A4(&gfx);
+        gfxClearColorBuffer(&gfx);
         setTextColor(0xFF, 0xFF, 0xFF);
         offsetA = rightEdge - (textWidth(getString(0x204)) & 0xFFFF);
         slideA = ((s32)(offsetA + ((u32)offsetA >> 31)) << 15) >> 16;

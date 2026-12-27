@@ -13,7 +13,7 @@ s32 beginFrameDl(void);
 void submitGfxTask(s32);
 void func_8006C2F0(void);
 void func_8006C31C(void);
-void func_8006C3A4(s32 *);
+void gfxClearColorBuffer(s32 *);
 u16 textWidth(u8 *);
 void drawWrappedText(s32 *, s32, s32, u8 *);
 void drawText(s32 *, s16, s16, u8 *, s32);
@@ -44,7 +44,7 @@ void runScrollingText(void) {
     func_8006BF10(1);
     do {
         dlPtr = beginFrameDl();
-        func_8006C3A4(&dlPtr);
+        gfxClearColorBuffer(&dlPtr);
         drawWrappedText(&dlPtr, 0, 0, D_80092138);
         for (i = 0; i < lineCount; i++) {
             u8 *s = lines[i];

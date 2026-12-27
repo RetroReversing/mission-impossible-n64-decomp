@@ -24,7 +24,7 @@ void func_80053B7C(Disp *, u16);
 void func_80003B3C(Body *, s32);
 Cmd *beginFrameDl(void);
 void gfxClearZBuffer(Cmd **);
-void func_8006C3A4(Cmd **);
+void gfxClearColorBuffer(Cmd **);
 void emitCameraMatrices(Cmd **, s32, s32, f32 *, s32, s32, f32);
 void drawBlip(Cmd **, s16, u8);
 void drawSlotPips(Cmd **, s16, s16, s16, s16);
@@ -109,7 +109,7 @@ s32 runSelectMenu(s16 arg0) {
         while (1) {
             dl = beginFrameDl();
             gfxClearZBuffer(&dl);
-            func_8006C3A4(&dl);
+            gfxClearColorBuffer(&dl);
             emitCameraMatrices(&dl, 0, 0, &scale, 0, 0, 60.0f);
             drawBlip(&dl, selectMenuItems[0].id, 0xFF);
             drawBlip(&dl, selectMenuItems[1].id, 0xFF);

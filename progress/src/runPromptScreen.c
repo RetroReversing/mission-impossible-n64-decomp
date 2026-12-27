@@ -18,7 +18,7 @@ s32 drawBlip();
 s32 beginFrameDl();
 s32 submitGfxTask();
 s32 func_8006C2F0();
-s32 func_8006C3A4();
+s32 gfxClearColorBuffer();
 s32 textWidth();
 s32 drawText();
 s32 setCurFont();
@@ -92,7 +92,7 @@ block_5:
         textVisible = 1;
     }
     dl = beginFrameDl();
-    func_8006C3A4(&dl);
+    gfxClearColorBuffer(&dl);
     drawBlip(&dl, 0x34, 0xFF);
     setTextColor(0xFF, 0xFF, 0xFF);
     if (textVisible) {

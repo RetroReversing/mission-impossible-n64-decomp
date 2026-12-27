@@ -21,7 +21,7 @@ s16 func_8005A168(void *);
 void taskReset(void *);
 u32 getFrameCount(void);
 void updateArcProjectile(Ent *, f32);
-u8 func_800344B8(s16, s16, s16, s16);
+u8 areaRectVisible(s16, s16, s16, s16);
 Ent *getPlayer(void);
 u8 isObjInFrontOfPlayer(Ent *);
 u8 boxInViewCone(s32, V3 *, V3 *, Dir *);
@@ -145,7 +145,7 @@ void func_80002750(void) {
             if (o->type == 1 && flag(o, 0x400)) {
                 vis = 1;
             } else {
-                vis = func_800344B8(lo.x, lo.z, hi.x, hi.z);
+                vis = areaRectVisible(lo.x, lo.z, hi.x, hi.z);
             }
             if (vis) {
                 d.x = o->pos.x - cam.x;

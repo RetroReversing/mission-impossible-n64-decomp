@@ -14,7 +14,7 @@ void drawBlip(s32 *, s32, s32);
 s32 beginFrameDl(void);
 void submitGfxTask(s32);
 void func_8006C2F0(void);
-void func_8006C3A4(s32 *);
+void gfxClearColorBuffer(s32 *);
 u16 textWidth(void *);
 void drawText(s32 *, s16, s16, void *, s32);
 u16 func_8006E530(void);
@@ -40,7 +40,7 @@ u16 func_8006E530(void);
     for (;;) {
         pollMenuDirections();
         dl = beginFrameDl();
-        func_8006C3A4(&dl);
+        gfxClearColorBuffer(&dl);
         if (showBackground) {
             drawBlip(&dl, 0xED, 0xFF);
         }

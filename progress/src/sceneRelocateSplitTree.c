@@ -2,7 +2,7 @@ typedef struct SceneNode { s32 child0; s32 child1; s16 kind; s32 next; } SceneNo
 extern s32 sceneBase;
 extern SceneNode *sceneSplitTree;
 void func_80046C84(SceneNode *);
-void func_80046D04(SceneNode *);
+void sceneFixupNode(SceneNode *);
 
 /* Turns the segment-relative offsets in the scene split tree into pointers. Each offset word keeps its offset in the low 24 bits, and sceneBase is added to it. A child word whose top byte is already 0x80 has been fixed up, so it is skipped. */
 void sceneRelocateSplitTree(void) {
@@ -39,8 +39,8 @@ void sceneRelocateSplitTree(void) {
         } else {
             node->child0 = (node->child0 & 0xFFFFFF) + sceneBase;
             node->child1 = (node->child1 & 0xFFFFFF) + sceneBase;
-            func_80046D04((SceneNode *)node->child0);
-            func_80046D04((SceneNode *)node->child1);
+            sceneFixupNode((SceneNode *)node->child0);
+            sceneFixupNode((SceneNode *)node->child1);
         }
     }
 }

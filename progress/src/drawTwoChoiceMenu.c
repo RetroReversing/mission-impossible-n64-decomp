@@ -3,7 +3,7 @@ typedef struct { u16 id; u8 flags; u8 pad[5]; } Item;
 extern Tri menuBlips[];
 extern Item menuOptions[];
 s32 beginFrameDl(void);
-void func_8006C3A4(s32 *);
+void gfxClearColorBuffer(s32 *);
 void drawBlip(s32 *, s16, s32);
 void drawTitleText(s32 *, s32);
 s32 setBlipPos(s16, s16, s16);
@@ -19,7 +19,7 @@ void drawText(s32 *, s16, s16, s32, s32);
     s32 dl;
 
     dl = beginFrameDl();
-    func_8006C3A4(&dl);
+    gfxClearColorBuffer(&dl);
     drawBlip(&dl, menuBlips[0].a, 0xFF);
     drawBlip(&dl, menuBlips[1].a, 0xFF);
     drawBlip(&dl, menuBlips[2].a, 0xFF);

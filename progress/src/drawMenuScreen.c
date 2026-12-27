@@ -8,7 +8,7 @@ extern Tri D_80089C8C;
 extern Item D_8008A0B4[];
 s32 beginFrameDl(void);
 void gfxClearZBuffer(s32 *);
-void func_8006C3A4(s32 *);
+void gfxClearColorBuffer(s32 *);
 void drawBlip(s32 *, s16, s32);
 void drawTitleText(s32 *, s32);
 s32 setBlipPos(s16, s16, s16);
@@ -31,7 +31,7 @@ void drawMenuScreen(u16 selected) {
 
     dl = beginFrameDl();
     gfxClearZBuffer(&dl);
-    func_8006C3A4(&dl);
+    gfxClearColorBuffer(&dl);
     drawBlip(&dl, mainMenuState[0].a, 0xFF);
     drawBlip(&dl, mainMenuState[1].a, 0xFF);
     drawBlip(&dl, mainMenuState[2].a, 0xFF);

@@ -18,7 +18,7 @@ s32 func_8006BF10(s32);
 s32 beginFrameDl(void);
 s32 submitGfxTask(s32);
 s32 func_8006C2F0(void);
-s32 func_8006C3A4(s32 *);
+s32 gfxClearColorBuffer(s32 *);
 void drawWorldScene(s32);
 
 /* Shows image imageId at (x, y). Image 0xFA runs the image sequence 0xFA..0x112, two
@@ -42,7 +42,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
             setBlipPos((s16) seqImageArg, x, (s16) y);
             dl = beginFrameDl();
             func_8006BF10(5);
-            func_8006C3A4(&dl);
+            gfxClearColorBuffer(&dl);
             drawBlip(&dl, seqImageArg, 0xFF);
             drawFillRect(&dl, 0, 0, 0x140, 0x23, 0, 0, 0, 0xFF);
             drawFillRect(&dl, 0, 0xCD, 0x140, 0xF0, 0, 0, 0, 0xFF);
@@ -60,7 +60,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
         while (1) {
             if (isFadeActive() & 0xFF) {
                 dl = beginFrameDl();
-                func_8006C3A4(&dl);
+                gfxClearColorBuffer(&dl);
                 updateFade(&dl);
                 submitGfxTask(dl);
             } else {
@@ -76,7 +76,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
         for (;;) {
             func_8000E100();
             dl = beginFrameDl();
-            func_8006C3A4(&dl);
+            gfxClearColorBuffer(&dl);
             drawBlip(&dl, (s32) curImage, 0xFF);
             updateFade(&dl);
             submitGfxTask(dl);
@@ -91,7 +91,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
         while (1) {
             if (isFadeActive() & 0xFF) {
                 dl = beginFrameDl();
-                func_8006C3A4(&dl);
+                gfxClearColorBuffer(&dl);
                 drawBlip(&dl, (s32) curImage, 0xFF);
                 updateFade(&dl);
                 submitGfxTask(dl);

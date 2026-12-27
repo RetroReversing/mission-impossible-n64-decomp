@@ -32,7 +32,7 @@ void setBlipPos(s16, s16, s16);
 void drawBlip(Cmd **, s16, u8);
 Cmd *beginFrameDl(void);
 void submitGfxTask(Cmd *);
-void func_8006C3A4(Cmd **);
+void gfxClearColorBuffer(Cmd **);
 void gfxClearZBuffer(Cmd **);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
@@ -58,7 +58,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
     g = beginFrameDl();
     msg = -1;
     gfxClearZBuffer(&g);
-    func_8006C3A4(&g);
+    gfxClearColorBuffer(&g);
     drawBlip(&g, D_80089F6C[16].id, 0xFF);
     drawBlip(&g, D_80089F6C[17].id, 0xFF);
     drawBlip(&g, D_80089F6C[6].id, 0xFF);

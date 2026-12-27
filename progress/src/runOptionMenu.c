@@ -16,7 +16,7 @@ s32 drawBlip(s32 *, s16, s32);
 s32 beginFrameDl(void);
 s32 submitGfxTask(s32);
 s32 func_8006C2F0(void);
-s32 func_8006C3A4(s32 *);
+s32 gfxClearColorBuffer(s32 *);
 s32 setCurFont(s32);
 extern s16 optionBlips[];
 
@@ -43,7 +43,7 @@ s32 runOptionMenu(s16 timed) {
     while (1) {
         func_8000E100();
         frameDl = beginFrameDl();
-        func_8006C3A4(&frameDl);
+        gfxClearColorBuffer(&frameDl);
         drawBlip(&frameDl, optionBlips[0], 0xFF);
         drawBlip(&frameDl, optionBlips[3], 0xFF);
         drawBlip(&frameDl, optionBlips[6], 0xFF);

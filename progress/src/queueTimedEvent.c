@@ -1,25 +1,19 @@
-typedef struct Slot {
-    s16 id;
-    s16 val;
-    s16 timer;
-} Slot;
-
-extern Slot timedEvents[4];
+extern TimedEvent timedEvents[4];
 extern u16 timedEventNext;
 
-void queueTimedEvent(s16 arg0, s16 arg1) {
+/* Queues a timed event in the 4-entry ring. Ignores the event if that id is already queued; otherwise the
+ * oldest slot is overwritten. The timer depends on the id: 2 lasts 10 frames, 0x2D lasts 200, others 7. */
+void queueTimedEvent(s16 eventId, s16 eventVal) {
     u16 i;
-    u16 idx;
-    s16 t;
 
     for (i = 0; i < 4; i++) {
-        if (timedEvents[i].id == arg0) {
+        if (timedEvents[i].id == eventId) {
             return;
         }
     }
-    timedEvents[timedEventNext].id = arg0;
-    timedEvents[timedEventNext].val = arg1;
-    switch (arg0) {
+    timedEvents[timedEventNext].id = eventId;
+    timedEvents[timedEventNext].val = eventVal;
+    switch (eventId) {
     case 2:
         timedEvents[timedEventNext].timer = 10;
         break;

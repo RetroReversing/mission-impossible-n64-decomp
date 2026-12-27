@@ -31,7 +31,7 @@ s16 func_8005901C(s32, s32, s32);
 s16 func_800590DC(s32, s32, s32);
 s16 func_80059138(s32, s32, s32);
 s16 func_80059198(s32, s32, s32);
-s16 func_800591F8(s32, s32, s32);
+s16 scriptAngleBetween(s32, s32, s32);
 s16 func_800592E8(s32, s32, s32);
 s16 func_80059384(s32, s32, s32);
 s16 func_800593A4(s32, s32, s32);
@@ -103,7 +103,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x16: r = func_8005901C(arg0, arg1, arg2); break;
     case 0x17: r = func_800590DC(arg0, arg1, arg2); break;
     case 0x18: r = func_80059138(arg0, arg1, arg2); break;
-    case 0x19: r = func_800591F8(arg0, arg1, arg2); break;
+    case 0x19: r = scriptAngleBetween(arg0, arg1, arg2); break;
     case 0x1A: r = func_800592E8(arg0, arg1, arg2); break;
     case 0x1C: r = func_80059384(arg0, arg1, arg2); break;
     case 0x1D: r = func_800593A4(arg0, arg1, arg2); break;

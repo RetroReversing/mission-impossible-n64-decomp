@@ -7,7 +7,7 @@ typedef struct { s32 pad0; Box3s *box; u8 pad8[0xA]; u8 type; } Obj;
 typedef struct { Pt3s a; Pt3s b; Trio col; s32 time; u8 pad14[2]; s16 tex; Obj *obj; u8 pad1C; u8 kind; u8 sub; u8 pad1F[5]; s16 size; u8 pad26[3]; s8 state; u8 pad2A[2]; } Slot;
 
 void spawnParticle(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
-u8 func_800344B8(s16, s16, s16, s16);
+u8 areaRectVisible(s16, s16, s16, s16);
 u8 func_800345A8(s16, s16);
 void func_800378B8(Packet **, Slot *);
 void addDepthSortEntry(void *, u16);
@@ -276,7 +276,7 @@ void func_800360B8(Packet **arg0) {
             case 5:
             case 6:
             case 13:
-                if (func_800344B8(p->a.x, p->a.z, p->b.x, p->b.z)) {
+                if (areaRectVisible(p->a.x, p->a.z, p->b.x, p->b.z)) {
                     if ((func_8006395C(p->tex) & 8) || (func_8006395C(p->tex) & 2)) {
                         addDepthSortEntry(p, 3);
                     } else {
@@ -288,7 +288,7 @@ void func_800360B8(Packet **arg0) {
             case 15:
             case 20:
             case 40:
-                if (func_800344B8(p->a.x, p->a.z, p->b.x, p->b.z)) {
+                if (areaRectVisible(p->a.x, p->a.z, p->b.x, p->b.z)) {
                     addDepthSortEntry(p, 3);
                 }
                 break;

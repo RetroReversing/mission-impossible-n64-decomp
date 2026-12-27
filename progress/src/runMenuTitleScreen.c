@@ -10,7 +10,7 @@ void timerStart(s32, s32);
 void startFadeIn(s32);
 void func_8000E100(void);
 s32 beginFrameDl(void);
-void func_8006C3A4(s32 *);
+void gfxClearColorBuffer(s32 *);
 void drawBlip(s32 *, s16, u8);
 s32 getDefaultFont(void);
 s32 func_80035E34(void);
@@ -73,7 +73,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
     do {
         func_8000E100();
         dl = beginFrameDl();
-        func_8006C3A4(&dl);
+        gfxClearColorBuffer(&dl);
         drawBlip(&dl, menuScreenModels[5].id, 0xFF);
         drawBlip(&dl, menuScreenModels[6].id, 0xFF);
         drawBlip(&dl, menuScreenModels[slot].id, 0xFF);
@@ -90,7 +90,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
     do {
         func_8000E100();
         dl = beginFrameDl();
-        func_8006C3A4(&dl);
+        gfxClearColorBuffer(&dl);
         drawBlip(&dl, menuScreenModels[5].id, 0xFF);
         drawBlip(&dl, menuScreenModels[6].id, 0xFF);
         drawBlip(&dl, menuScreenModels[slot].id, 0xFF);
@@ -102,7 +102,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
     startFadeOut(5);
     while (isFadeActive()) {
         dl = beginFrameDl();
-        func_8006C3A4(&dl);
+        gfxClearColorBuffer(&dl);
         drawBlip(&dl, menuScreenModels[5].id, 0xFF);
         drawBlip(&dl, menuScreenModels[6].id, 0xFF);
         drawBlip(&dl, menuScreenModels[slot].id, 0xFF);

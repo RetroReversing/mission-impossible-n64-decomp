@@ -31,7 +31,7 @@ void drawBlip(Cmd **, s16, u8);
 Cmd *beginFrameDl(void);
 void submitGfxTask(Cmd *);
 u32 getFrameCount(void);
-void func_8006C3A4(Cmd **);
+void gfxClearColorBuffer(Cmd **);
 char *strcpy(char *, const char *);
 char *func_80083560(char *, const char *);
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (b); }
@@ -50,7 +50,7 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
     u8 ret = 1;
 
     g = beginFrameDl();
-    func_8006C3A4(&g);
+    gfxClearColorBuffer(&g);
     if (*first) {
         *first = 0;
         D_8008AC2C = 0;

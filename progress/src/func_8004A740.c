@@ -22,7 +22,7 @@ void setMenuItemTextStyle(s32, s32 *);
 void drawBlip(s32 *, s16, u8);
 s32 beginFrameDl(void);
 void submitGfxTask(s32);
-void func_8006C3A4(s32 *);
+void gfxClearColorBuffer(s32 *);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 u16 textWidth(char *);
@@ -38,7 +38,7 @@ void func_8004A740(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5, Sav
 
     save = getCurrentSlot();
     g = beginFrameDl();
-    func_8006C3A4(&g);
+    gfxClearColorBuffer(&g);
     drawBlip(&g, D_80089D2C[0].id, 0xFF);
     drawBlip(&g, D_80089D2C[1].id, 0xFF);
     drawBlip(&g, D_80089D2C[2].id, 0xFF);

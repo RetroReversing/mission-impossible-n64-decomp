@@ -33,7 +33,7 @@ M2C_UNK drawBlip(s32 *, s16, M2C_UNK);         /* extern */
 s32 beginFrameDl();                                /* extern */
 M2C_UNK submitGfxTask(s32);                         /* extern */
 M2C_UNK func_8006C2F0();                            /* extern */
-M2C_UNK func_8006C3A4(s32 *);                       /* extern */
+M2C_UNK gfxClearColorBuffer(s32 *);                       /* extern */
 
 /* Shows a blip screen until the minimum time has passed and a button is pressed, or the maximum time runs out, then fades it out. */ void runBlipScreen(s16 blipPos, s16 minFrames, s16 maxFrames) {
     s32 dl;
@@ -47,7 +47,7 @@ M2C_UNK func_8006C3A4(s32 *);                       /* extern */
     for (;;) {
         func_8000E100();
         dl = beginFrameDl();
-        func_8006C3A4(&dl);
+        gfxClearColorBuffer(&dl);
         drawBlip(&dl, blipPos, 0xFF);
         updateFade(&dl);
         submitGfxTask(dl);
@@ -61,7 +61,7 @@ M2C_UNK func_8006C3A4(s32 *);                       /* extern */
     startFadeOut(5);
     while (isFadeActive() & 0xFF) {
         dl = beginFrameDl();
-        func_8006C3A4(&dl);
+        gfxClearColorBuffer(&dl);
         drawBlip(&dl, blipPos, 0xFF);
         updateFade(&dl);
         submitGfxTask(dl);

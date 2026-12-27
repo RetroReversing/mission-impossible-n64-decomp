@@ -113,7 +113,7 @@ void func_8006C31C(void);
 s32 getFrameCount(void);
 void func_8006C370(void);
 void func_8006C384(void);
-void func_8006C3A4(Cmd **);
+void gfxClearColorBuffer(Cmd **);
 void gfxClearZBuffer(Cmd **);
 s32 func_8006C840(void);
 void setTextColor(u8, u8, u8);
@@ -157,7 +157,7 @@ static inline void drawBlank(void) {
     Cmd *gfx = beginFrameDl();
 
     gfxClearZBuffer(&gfx);
-    func_8006C3A4(&gfx);
+    gfxClearColorBuffer(&gfx);
     updateCameraMatrices(&gfx);
     submitGfxTask(gfx);
 }
@@ -304,7 +304,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             frame++;
         }
         gfxClearZBuffer(&gfx);
-        func_8006C3A4(&gfx);
+        gfxClearColorBuffer(&gfx);
         CMD(gfx, 0xB7000000, 0x20000);
         switch (func_8003A60C()) {
         case 0:

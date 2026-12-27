@@ -2451,7 +2451,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9353461e37791df4831b245931bb684d46dfd666c38f3d3b419c721ab09519de"
  },
  {
-  "function": "func_80046D04",
+  "function": "sceneFixupNode",
   "text": "Moving on: stack-frame and register structure of this recursive routine is not converging in this session (best saved draft 2057; my struct and param-reassign rewrites scored 2827-3940). Next agent should start from the saved draft, check frame (0x18, ra at 0x14, s0 only), and try compile_variants over the mask/base placement.",
   "by": "claude-haiku-79",
   "created_at": 1797193533.647285,
@@ -2460,7 +2460,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b0022d7c2b003a67073687f98bfc5362c11d67198de8d9d26d6640f19da14809"
  },
  {
-  "function": "func_800591F8",
+  "function": "scriptAngleBetween",
   "text": "Target: arg0 lives in s1 until the first lw of 0xAC; arg1 in s2. Both func_80062718 calls take v0 as argument (leftover from the previous call's sll/sra), which the candidate keeps in s3 via unset_v0. Freeing that register should drop frame 0x28 to 0x20.\ns16 casts on func_800629E0 results passed to func_8005A820; s32 temps with shifted-value arg to func_80062718; try_local_repairs call_argument_width_cast, entry_copy_cse_barrier.\nBest stays at 248 (frame 0x28 vs target 0x20; extra saved s3 holds the uninitialized unset_v0 argument). Shifted-temp variant worse (1388). arg1-copy variant unchanged 248.",
   "by": "claude-haiku-78",
   "created_at": 1797193704.5897222,
@@ -2485,6 +2485,15 @@
   "score_before": 2735,
   "score_after": 1880,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d1934a617386486bb9cf685eff3a8771f4afde82795fd59559ac140fa4ad9e42"
+ },
+ {
+  "function": "radarCenterBlip",
+  "text": "func_80063764 best 670 (89%): base = *(u8**)(D_8008C524 + arg0*12); count = u16 at base+0; flag = ((u16)(base+2) & 0x30) != 0 << 2; do/while over k with off = *(s32*)(tbl+k*4+flag), e = base+off; e->d==0 -> sum a; e->c==0 -> sum b; call func_800638FC(arg0, sum/2, sum/2) with s16 casts. Target: sums zeroed first (t0, a3), count kept in t1, k in a2.\nTable-driven do/while over u8 *base with flag = ((u16)(base+2) & 0x30) != 0 shifted by 2, entry = base + *(s32*)(tbl + k*4 + flag), d-check adds e->a, c-check adds e->b, loop compares k < count without a cast, call with (s16) sums / 2.\nScore 670 (89.0%). Remaining differences are register allocation of the two sums and k, and the order in which tbl+k*4 and flag are added; swapping sum names, operand order in the index, and adding the cast back were all no better.",
+  "by": "claude-haiku-78",
+  "created_at": 1797193980.348274,
+  "score_before": 3734,
+  "score_after": 670,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9a566ab6844d45d894987626d7756ac6277b30d15d6575984049f69cf34fbd72"
  },
  {
   "function": "getPadStick",
@@ -2846,7 +2855,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b5c8617a7a3d01a2c7cc0069a79e8629304f8f8e99348469995a15df95a69cb8"
  },
  {
-  "function": "func_800344B8",
+  "function": "areaRectVisible",
   "text": "Best so far 2390 (revision c72bee1d8fdf24d192b0): loop over D_800A9664 entries with flag bytes at D_800B9930 and 16-byte records at D_800B9944. Key facts: D_800B9944 and D_800A9664 and D_800B9930 are loaded as values (lw from the symbol), so declare them as pointers/u32 variables, not arrays; this gave 2585 to 2390. Index is (s32)(i<<16)>>12 (i*16). Remaining diff: target evaluates the four comparisons as early-exit branches that set a 0/1 value, and the loop counter is computed (i+1) before the flag test. Tried and worse: explicit ok variable with nested ifs (2625), next=i+1 with pointer decl (2545), and the m2c-style goto loop. try_local_repairs on the 2585 revision found nothing. Next step: write the four comparisons as an explicit ok value (if-chain setting ok=0 on each failure, ok=1 at the end) combined with the next=i+1 loop head and the pointer decl.\npointer-typed D_800B9944 with do/while and i++ after the flag test\nscore 2390, best so far",
   "by": "claude-haiku-78",
   "created_at": 1797197670.756795,
@@ -6690,7 +6699,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3669ea846118d4ead9eb0e643ad2016e4c8ea06d6ae8e644bac7ee68924c58c1"
  },
  {
-  "function": "func_8006C3A4",
+  "function": "gfxClearColorBuffer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4550 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5125 under its own settings (the saved C: 1245); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703399.64281,
@@ -7145,7 +7154,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9353461e37791df4831b245931bb684d46dfd666c38f3d3b419c721ab09519de"
  },
  {
-  "function": "func_80046D04",
+  "function": "sceneFixupNode",
   "text": "Goto/early return rewrite produced the same score 210 and identical diff. Local sum and merged temporary trials did not improve it.\nGoto and early return for outer branch\nUnchanged instruction diff, score 210",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798045324.92845,
@@ -7154,7 +7163,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b0022d7c2b003a67073687f98bfc5362c11d67198de8d9d26d6640f19da14809"
  },
  {
-  "function": "func_80049870",
+  "function": "runMenuSequence",
   "text": "Stalled after many entry scheduling trials: score 40 with four initialization-order differences. Shared return label improved 550 to 40; do-while initializer scored 270, and six other initialization forms failed to improve. Moving on after exhausting these alternatives.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798045583.856309,
@@ -7451,14 +7460,5 @@
   "created_at": 1798342089.1842828,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "radarCenterBlip",
-  "text": "func_80063764 best 670 (89%): base = *(u8**)(D_8008C524 + arg0*12); count = u16 at base+0; flag = ((u16)(base+2) & 0x30) != 0 << 2; do/while over k with off = *(s32*)(tbl+k*4+flag), e = base+off; e->d==0 -> sum a; e->c==0 -> sum b; call func_800638FC(arg0, sum/2, sum/2) with s16 casts. Target: sums zeroed first (t0, a3), count kept in t1, k in a2.\nTable-driven do/while over u8 *base with flag = ((u16)(base+2) & 0x30) != 0 shifted by 2, entry = base + *(s32*)(tbl + k*4 + flag), d-check adds e->a, c-check adds e->b, loop compares k < count without a cast, call with (s16) sums / 2.\nScore 670 (89.0%). Remaining differences are register allocation of the two sums and k, and the order in which tbl+k*4 and flag are added; swapping sum names, operand order in the index, and adding the cast back were all no better.",
-  "by": "claude-haiku-78",
-  "created_at": 1797193980.348274,
-  "score_before": 3734,
-  "score_after": 670,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9a566ab6844d45d894987626d7756ac6277b30d15d6575984049f69cf34fbd72"
  }
 ]

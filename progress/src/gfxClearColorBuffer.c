@@ -1,5 +1,5 @@
 extern u16 gfxWidth[3];
-extern s32 D_8008E6FC;
+extern s32 gfxClearColor;
 extern s32 gfxFb0[];
 extern u8 gfxTaskIdx;
 
@@ -14,12 +14,12 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gDPSetFillColor(pkt, d) gDPSetColor(pkt, 0xF7, d)
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 
-void func_8006C3A4(void **arg0) {
-    Gfx *gfx = (Gfx *)(*arg0);
-    gRawWords(gfx++, 0xBA001402, 0x300000);
-    gDPSetColorImage(gfx++, 0, gfxWidth[2], gfxWidth[0], gfxFb0[gfxTaskIdx]);
-    gDPSetFillColor(gfx++, D_8008E6FC);
-    gDPFillRectangle(gfx++, 0, 0, gfxWidth[0] - 1, gfxWidth[1] - 1);
-    gDPPipeSync(gfx++);
-    *arg0 = gfx;
+/* Queues RDP commands that fill the current colour buffer with the clear colour over the whole screen. */ void gfxClearColorBuffer(void **dlPtr) {
+    Gfx *dl = (Gfx *)(*dlPtr);
+    gRawWords(dl++, 0xBA001402, 0x300000);
+    gDPSetColorImage(dl++, 0, gfxWidth[2], gfxWidth[0], gfxFb0[gfxTaskIdx]);
+    gDPSetFillColor(dl++, gfxClearColor);
+    gDPFillRectangle(dl++, 0, 0, gfxWidth[0] - 1, gfxWidth[1] - 1);
+    gDPPipeSync(dl++);
+    *dlPtr = dl;
 }
