@@ -1,0 +1,6 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern s32 D_800A986C;
+
+/* Stores value in the path-grid word at D_800A986C. */ void setPathGridWord(s32 value) {
+    D_800A986C = value;
+}

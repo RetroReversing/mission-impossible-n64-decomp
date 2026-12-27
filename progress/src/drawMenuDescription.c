@@ -5,7 +5,7 @@ extern Menu menuDefs[];
 extern Title menuTitles[];
 extern u8 lastMenuPart;
 extern u8 lastMenuSel;
-s32 func_80028820(s32, s32);
+s32 addMenuOffset(s32, s32);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 void setTextBoxRect(s16, s16, s16, s16);
@@ -31,14 +31,14 @@ static inline u8 hasText(u8 menu, u8 item) {
     s32 menu;
     s32 item;
 
-    drawMenuHeading(posX, func_80028820(textBase, menuTitles[lastMenuSel].title));
+    drawMenuHeading(posX, addMenuOffset(textBase, menuTitles[lastMenuSel].title));
     setTextColor(0x86, 0x9A, 0xFE);
     setTextAlpha(alpha);
-    encodeFontText(func_80028820(textBase, itemText(lastMenuSel, lastMenuPart)));
+    encodeFontText(addMenuOffset(textBase, itemText(lastMenuSel, lastMenuPart)));
     menu = lastMenuSel;
     item = lastMenuPart;
     if (hasText(menu, item)) {
-        text = func_80028820(textBase, itemText(menu, item));
+        text = addMenuOffset(textBase, itemText(menu, item));
         getPadStick(&stickX, &stickY);
         setTextBoxRect(0x26, 0x44, 0xF6, 0x79);
         textHeight = drawWrappedText(posX, 0, -*scroll, text);

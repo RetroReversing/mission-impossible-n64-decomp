@@ -62,7 +62,7 @@ extern Cam camMtxBuf;
 #define C camMtxBuf
 #define R camMtxBuf.recs
 #define sqrtf __builtin_sqrtf
-u16 func_8000E2EC(void);
+u16 getMenuDirsHeld(void);
 Obj **getActorList(void);
 s16 getActorCount(void);
 s32 objHasFlagBits(Obj *, s32);
@@ -301,7 +301,7 @@ static inline void move_eye(s16 n, f32 x, f32 y, f32 z) {
             set_yaw();
         } else {
             if (C.mode & 0x20) {
-                if (func_8000E2EC() & 0x10) {
+                if (getMenuDirsHeld() & 0x10) {
                     if (!(C.mode & 8) || R[4].obj == getPlayer()) {
                         return;
                     }

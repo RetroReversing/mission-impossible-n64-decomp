@@ -50,9 +50,9 @@ u8 objHasFlagBits(void *, s32);
 u16 playSoundAt(u16, void *, u16);
 void objSetSoundId(void *, u16);
 u16 getButtonsPressed(void);
-u16 func_8000E2EC(void);
-f32 func_8000EAD8(void);
-u8 func_8000EAE4(void);
+u16 getMenuDirsHeld(void);
+f32 getViewFovDeg(void);
+u8 getStickAimMode(void);
 f32 getCamYaw(void);
 void setCountScale(f32);
 void setShooterValueSq(s32);
@@ -254,7 +254,7 @@ void updateShooterPlayer(s16 arg0) {
     if (test(0x80) && !test(0x800)) {
         getPadStick(&stickX, &stickY);
         heldButtons = getButtonsPressed();
-        pressedButtons = func_8000E2EC();
+        pressedButtons = getMenuDirsHeld();
     } else {
         pressedButtons = 0;
         heldButtons = 0;
@@ -289,7 +289,7 @@ void updateShooterPlayer(s16 arg0) {
             s8 k = stickX / 10;
 
             speed *= D_800893C0[k];
-            if (func_8000EAD8() < 55.0) {
+            if (getViewFovDeg() < 55.0) {
                 speed = speed / 16.0;
             } else {
                 speed = speed / 8.0f;
@@ -309,18 +309,18 @@ void updateShooterPlayer(s16 arg0) {
         } else {
             if (curWeaponId != 0xB) {
                 if (test(1)) {
-                    D_80093D94 = D_80093D90 = (D_80093EE2.y - (195.0f - func_8000EAD8())) * PI / 8.0 * (func_8000EAD8() + 5.0f) / 3600.0;
+                    D_80093D94 = D_80093D90 = (D_80093EE2.y - (195.0f - getViewFovDeg())) * PI / 8.0 * (getViewFovDeg() + 5.0f) / 3600.0;
                 } else {
-                    D_80093D90 = (D_80093EE2.y - 120) * PI / 8.0 * func_8000EAD8() / 3300.0;
+                    D_80093D90 = (D_80093EE2.y - 120) * PI / 8.0 * getViewFovDeg() / 3300.0;
                     D_80093D94 = 0.0f;
                 }
             }
-            if ((func_8000E2EC() & 2) && !getMenuState()) {
+            if ((getMenuDirsHeld() & 2) && !getMenuState()) {
                 driftStepX = 4.0f;
                 driftStepZ = 0.0f;
                 playerFlags |= 0x2000;
                 rotateVec2Deg(shooterObj->angle, &driftStepX, &driftStepZ);
-            } else if ((func_8000E2EC() & 1) && !getMenuState()) {
+            } else if ((getMenuDirsHeld() & 1) && !getMenuState()) {
                 driftStepX = -4.0f;
                 driftStepZ = 0.0f;
                 playerFlags |= 0x2000;
@@ -328,7 +328,7 @@ void updateShooterPlayer(s16 arg0) {
             }
         }
     } else {
-        if (func_8000EAE4() == 0) {
+        if (getStickAimMode() == 0) {
             D_80093EE2.x = 0xA0;
             D_80093EE2.y = 0x78;
             D_80093D90 = 0.0f;
@@ -684,7 +684,7 @@ void updateShooterPlayer(s16 arg0) {
         return;
     }
     playerFlags &= ~0x40000;
-    if ((func_8000EAE4() == 0 && speed < 0.0f) || test(0x4000) || test(8)) {
+    if ((getStickAimMode() == 0 && speed < 0.0f) || test(0x4000) || test(8)) {
         if (turnLevel >= 2) {
             turnLevel = 1;
         }

@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_8000DA5C(void); /* matched callee */
-u8 func_8000E000(void); /* matched callee */
-u8 func_8000E00C(void); /* matched callee */
+u8 getMusicToggle(void); /* matched callee */
+u8 getPairSecondSetting(void); /* matched callee */
+u8 getPairFirstSetting(void); /* matched callee */
 void * getCurrentSlot(void); /* matched callee */
 /**
  * Copies the live settings into the current slot when they have changed.
@@ -27,10 +27,10 @@ s32 syncSlotSettings(void) {
     void *slot;
 
     slot = getCurrentSlot();
-    if (M2C_FIELD(slot, u8 *, 0xB) != (func_8000DA5C() & 0xFF) || M2C_FIELD(slot, u8 *, 0xD) != (func_8000E000() & 0xFF) || M2C_FIELD(slot, u8 *, 0xC) != (func_8000E00C() & 0xFF)) {
-        M2C_FIELD(slot, u8 *, 0xB) = func_8000DA5C();
-        M2C_FIELD(slot, u8 *, 0xD) = func_8000E000();
-        M2C_FIELD(slot, u8 *, 0xC) = func_8000E00C();
+    if (M2C_FIELD(slot, u8 *, 0xB) != (getMusicToggle() & 0xFF) || M2C_FIELD(slot, u8 *, 0xD) != (getPairSecondSetting() & 0xFF) || M2C_FIELD(slot, u8 *, 0xC) != (getPairFirstSetting() & 0xFF)) {
+        M2C_FIELD(slot, u8 *, 0xB) = getMusicToggle();
+        M2C_FIELD(slot, u8 *, 0xD) = getPairSecondSetting();
+        M2C_FIELD(slot, u8 *, 0xC) = getPairFirstSetting();
         return 1;
     }
     return 0;

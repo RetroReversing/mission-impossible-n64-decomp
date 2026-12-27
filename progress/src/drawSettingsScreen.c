@@ -19,7 +19,7 @@ extern u8 lastMenuPart;
 extern u8 lastMenuSel;
 void pollPadButtons(void);
 void pollMenuButtons(void);
-u16 func_8000E2EC(void);
+u16 getMenuDirsHeld(void);
 u16 getButtonMapIndex(void);
 void timerStart(s16, s16);
 u8 timerExpired(s16);
@@ -65,7 +65,7 @@ static inline u16 itemText(s32 menu, s32 item) { return menuItems[menu].subs[ite
     setBlipPos(settingsIcons[7].id, settingsRects[selIndex].x0, settingsRects[selIndex].y0);
     drawBlip(&g, settingsIcons[7].id, 0xFF);
     pollPadButtons();
-    keys = func_8000E2EC();
+    keys = getMenuDirsHeld();
     if (keys & 0x10) {
         *iconPrimary = 0xCD;
         *iconSecondary = -1;
@@ -132,84 +132,84 @@ static inline u16 itemText(s32 menu, s32 item) { return menuItems[menu].subs[ite
         drawBlip(&g, *iconSecondary, 0xFF);
     }
     pollMenuButtons();
-    if (func_8000E2EC() && !(func_8000E2EC() & 0x1000)) {
+    if (getMenuDirsHeld() && !(getMenuDirsHeld() & 0x1000)) {
         msg = 0x566;
         switch (KEY) {
         case 0xC1:
-            if (func_8000E2EC() & 0x10) {
+            if (getMenuDirsHeld() & 0x10) {
                 msg = 0x52B;
-            } else if (func_8000E2EC() & 8) {
+            } else if (getMenuDirsHeld() & 8) {
                 msg = 0x555;
-            } else if (func_8000E2EC() & 4) {
+            } else if (getMenuDirsHeld() & 4) {
                 msg = 0x55D;
-            } else if (func_8000E2EC() & 0x2000) {
+            } else if (getMenuDirsHeld() & 0x2000) {
                 msg = 0x46B;
-            } else if (func_8000E2EC() & 0x8000) {
+            } else if (getMenuDirsHeld() & 0x8000) {
                 msg = 0x566;
-            } else if (func_8000E2EC() & 0x4000) {
+            } else if (getMenuDirsHeld() & 0x4000) {
                 msg = 0x535;
             }
             break;
         case 0xF9:
-            if (func_8000E2EC() & 0x10) {
+            if (getMenuDirsHeld() & 0x10) {
                 msg = 0x471;
-            } else if (func_8000E2EC() & 0x20) {
+            } else if (getMenuDirsHeld() & 0x20) {
                 msg = 0x471;
-            } else if (func_8000E2EC() & 1) {
+            } else if (getMenuDirsHeld() & 1) {
                 msg = 0x856;
-            } else if (func_8000E2EC() & 8) {
+            } else if (getMenuDirsHeld() & 8) {
                 msg = 0x4EA;
-            } else if (func_8000E2EC() & 4) {
+            } else if (getMenuDirsHeld() & 4) {
                 msg = 0x834;
-            } else if (func_8000E2EC() & 2) {
+            } else if (getMenuDirsHeld() & 2) {
                 msg = 0x845;
-            } else if (func_8000E2EC() & 0x800) {
+            } else if (getMenuDirsHeld() & 0x800) {
                 msg = 0x4EA;
-            } else if (func_8000E2EC() & 0x400) {
+            } else if (getMenuDirsHeld() & 0x400) {
                 msg = 0x834;
-            } else if (func_8000E2EC() & 0x200) {
+            } else if (getMenuDirsHeld() & 0x200) {
                 msg = 0x845;
-            } else if (func_8000E2EC() & 0x100) {
+            } else if (getMenuDirsHeld() & 0x100) {
                 msg = 0x856;
-            } else if (func_8000E2EC() & 0x8000) {
+            } else if (getMenuDirsHeld() & 0x8000) {
                 msg = 0x543;
-            } else if (func_8000E2EC() & 0x4000) {
+            } else if (getMenuDirsHeld() & 0x4000) {
                 msg = 0x54D;
             }
             break;
         case 0xB9:
-            if (func_8000E2EC() & 0x2000) {
+            if (getMenuDirsHeld() & 0x2000) {
                 msg = 0x46B;
             }
             break;
         default:
-            if ((func_8000E2EC() & 0x10) && (func_8000E2EC() & 8)) {
+            if ((getMenuDirsHeld() & 0x10) && (getMenuDirsHeld() & 8)) {
                 msg = 0x49C;
-            } else if ((func_8000E2EC() & 0x10) && (func_8000E2EC() & 1)) {
+            } else if ((getMenuDirsHeld() & 0x10) && (getMenuDirsHeld() & 1)) {
                 msg = 0x4DF;
-            } else if ((func_8000E2EC() & 0x10) && (func_8000E2EC() & 2)) {
+            } else if ((getMenuDirsHeld() & 0x10) && (getMenuDirsHeld() & 2)) {
                 msg = 0x4D5;
-            } else if (func_8000E2EC() & 0x10) {
+            } else if (getMenuDirsHeld() & 0x10) {
                 msg = 0x471;
-            } else if (func_8000E2EC() & 0x20) {
+            } else if (getMenuDirsHeld() & 0x20) {
                 msg = 0x483;
-            } else if (func_8000E2EC() & 4) {
+            } else if (getMenuDirsHeld() & 4) {
                 msg = 0x4A1;
-            } else if (func_8000E2EC() & 2) {
+            } else if (getMenuDirsHeld() & 2) {
                 msg = 0x4C5;
-            } else if (func_8000E2EC() & 0x2000) {
+            } else if (getMenuDirsHeld() & 0x2000) {
                 msg = 0x46B;
-            } else if (func_8000E2EC() & 0x800) {
+            } else if (getMenuDirsHeld() & 0x800) {
                 msg = 0x4EA;
-            } else if (func_8000E2EC() & 0x400) {
+            } else if (getMenuDirsHeld() & 0x400) {
                 msg = 0x834;
-            } else if (func_8000E2EC() & 0x200) {
+            } else if (getMenuDirsHeld() & 0x200) {
                 msg = 0x845;
-            } else if (func_8000E2EC() & 0x100) {
+            } else if (getMenuDirsHeld() & 0x100) {
                 msg = 0x856;
-            } else if (func_8000E2EC() & 0x8000) {
+            } else if (getMenuDirsHeld() & 0x8000) {
                 msg = 0x437;
-            } else if (func_8000E2EC() & 0x4000) {
+            } else if (getMenuDirsHeld() & 0x4000) {
                 msg = 0x44C;
             }
             break;

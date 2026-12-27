@@ -43,7 +43,7 @@ extern s32 camSnapFlag;
 #define C camState
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 u16 getButtonsPressed(void);
-u16 func_8000E2EC(void);
+u16 getMenuDirsHeld(void);
 u8 testPlayerFlag(s32);
 void updateCameraMode(void);
 void applyCameraMode(void);
@@ -160,7 +160,7 @@ static inline void start_mode(s16 arg0) {
                         C.look.z = C.lookTo.z = C.probe.z;
                     }
                 }
-                if (func_8000E2EC() & 0x200) {
+                if (getMenuDirsHeld() & 0x200) {
                     dx = C.look.x - C.eyeTo.x;
                     dz = C.look.z - C.eyeTo.z;
                     rotateVec2Deg(-10.0f, &dx, &dz);
@@ -174,7 +174,7 @@ static inline void start_mode(s16 arg0) {
                         start_mode(2);
                     }
                 }
-                if (func_8000E2EC() & 0x100) {
+                if (getMenuDirsHeld() & 0x100) {
                     dx = C.look.x - C.eyeTo.x;
                     dz = C.look.z - C.eyeTo.z;
                     rotateVec2Deg(10.0f, &dx, &dz);

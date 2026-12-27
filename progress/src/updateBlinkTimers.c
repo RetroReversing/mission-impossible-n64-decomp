@@ -2,9 +2,9 @@ s32 getFrameCount(void);
 extern s32 osTvType;
 extern u8 D_800862C0;
 extern s8 D_800862C1;
-extern u8 D_800862C2;
+extern u8 timerColonFlag0;
 extern s8 D_800862C3;
-extern s8 D_800862C4;
+extern s8 timerColonFlag1;
 extern u32 D_800862C8;
 extern u32 D_800862CC;
 extern u32 D_800862D0;
@@ -12,7 +12,7 @@ extern u32 D_800862D4;
 
 /* Advances four frame timers. Each timer's flag is 1 on the frame it fires and 0 otherwise; when a timer
  * fires, its next deadline is set a period ahead, shorter on PAL (osTvType 0) than on NTSC. The first two
- * timers also toggle a blink flag (D_800862C0, D_800862C2) each time they fire. */
+ * timers also toggle a blink flag (D_800862C0, timerColonFlag0) each time they fire. */
 void updateBlinkTimers(void) {
     s32 once_0, once_1, once_2, once_3;
     u32 temp_v0;
@@ -72,13 +72,13 @@ join_1:
         }
 join_2:
         D_800862D0 = var_v1_2;
-        if (D_800862C2 == 0)
+        if (timerColonFlag0 == 0)
         {
-            D_800862C2 = 1;
+            timerColonFlag0 = 1;
         }
         else
         {
-            D_800862C2 = 0;
+            timerColonFlag0 = 0;
         }
     do { once_2 = 0; } while (0); if (once_2) goto join_2;
     }
@@ -88,7 +88,7 @@ join_2:
     }
     if ((u32) D_800862D4 < temp_v0)
     {
-        D_800862C4 = 1;
+        timerColonFlag1 = 1;
         if (osTvType == 0)
         {
             var_v0_2 = temp_v0 + 0xC;
@@ -102,5 +102,5 @@ join_3:
         do { once_3 = 0; } while (0); if (once_3) goto join_3;
         return;
     }
-    D_800862C4 = 0;
+    timerColonFlag1 = 0;
 }

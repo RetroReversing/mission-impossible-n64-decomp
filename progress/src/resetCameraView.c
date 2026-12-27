@@ -1,6 +1,6 @@
 typedef struct { u8 pad0[0x18]; f32 x; f32 y; f32 z; } Pos7C;
 typedef struct { u8 pad0[0x18]; s16 x; s16 pad1A; s16 z; u8 pad1E[0x2A]; f32 h; } Obj80;
-extern f32 viewFovDeg, D_800BAB70;
+extern f32 viewFovDeg, viewDist;
 extern u16 camMode;
 extern u8 scriptByteVar;
 extern s16 scriptValue;
@@ -13,7 +13,7 @@ void camEaseToTarget(s32, f32, f32, f32);
 void updateObjCam(s16, f32, f32, f32);
 /* Resets the camera: in mode 0 it places the camera above the target (clear of the terrain height in the auto-follow case) and snaps to the default view; otherwise it restores the saved view. */ void resetCameraView(void) {
     viewFovDeg = 55.0f;
-    D_800BAB70 = 1.0f;
+    viewDist = 1.0f;
     if (camMode == 0) {
         if (scriptByteVar != 0) {
             camEaseToTarget(0, D_800BAB80->x, findAreaHeight(camTarget->x, camTarget->z, camTarget->y, 10) + D_800BAB80->h + 155.0f, D_800BAB80->z);

@@ -6,7 +6,7 @@ extern f32 scriptPointZ;
 extern s16 camModeId;
 extern s32 D_800BAB80;
 extern f32 viewFovDeg;
-extern f32 D_800BAB4C;
+extern f32 slideMargin;
 extern u16 camMode;
 extern Obj * camTarget;
 
@@ -27,5 +27,5 @@ void cameraSetTarget(Obj *target, f32 offsetX, f32 offsetY, f32 dist) {
  camModeId = -1;
  D_800BAB80 = savedField;
  viewFovDeg = 55.0f;
- D_800BAB4C = dist * 10.0f / 15.0f;
+ slideMargin = dist * 10.0f / 15.0f;
 }

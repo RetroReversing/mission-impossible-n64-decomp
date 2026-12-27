@@ -16,7 +16,7 @@ typedef struct { f32 x; f32 y; f32 z; } Vec;
 typedef struct { s16 x; s16 y; s16 z; } SVec;
 void setObjLinkedSlot(void *, s32);
 u16 getButtonsPressed(void);
-u16 func_8000E2EC(void);
+u16 getMenuDirsHeld(void);
 void storeScriptFloat(s16);
 void updateShooterAim(u8);
 void playAnim(Model *, s32, u8, u16);
@@ -75,7 +75,7 @@ void updateShooterControl(s8 stickX, s8 stickY, u32 frameDelta) {
         buttons = 0;
         if (aimHeld) {
             getButtonsPressed();
-            buttons = func_8000E2EC();
+            buttons = getMenuDirsHeld();
         }
         if (test(0x80)) {
             if (buttons & 0x30) {

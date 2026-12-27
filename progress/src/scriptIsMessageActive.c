@@ -25,6 +25,6 @@ typedef s32 M2C_UNK32;
 
 s32 isMessageActive();                                /* extern */
 
-/* Script op: nonzero while a message box is open (messageText is set). */ s32 scriptIsMessageActive(void) {
+/* Script op: nonzero while a message box is open (messageTextPtr is set). */ s32 scriptIsMessageActive(void) {
     return isMessageActive() & 255;
 }

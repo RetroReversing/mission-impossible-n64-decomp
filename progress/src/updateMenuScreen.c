@@ -23,7 +23,7 @@ s32 updateMenuFade();
 s32 runSelectMenuTitle(s32);
 M2C_UNK drawMenuFrame(s32);
 M2C_UNK drawFillRect(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32);
-extern u8 D_80093D30;
+extern u8 camPathResetFlag;
 extern u8 camPendingFlags;
 extern u16 menuFlags;
 
@@ -54,7 +54,7 @@ s32 updateMenuScreen(s32 ctx) {
         menuFlags &= 0x7F;
     } else if (menuFlags & 1) {
         drawMenuFrame(ctx);
-        if (D_80093D30 != 0) {
+        if (camPathResetFlag != 0) {
             menuFlags &= 0xFE;
         }
     } else if (menuFlags & 2) {
@@ -63,7 +63,7 @@ s32 updateMenuScreen(s32 ctx) {
     if (camPendingFlags != 0) {
         menuFlags |= 1;
     }
-    D_80093D30 = 0;
+    camPathResetFlag = 0;
     camPendingFlags = 0;
     return 0;
 }

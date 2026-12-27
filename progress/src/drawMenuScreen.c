@@ -18,10 +18,10 @@ void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 u16 textWidth(s32);
 void drawText(s32 *, s16, s16, s32, s32);
-u8 func_8000E000(void);
-u8 func_8000E00C(void);
+u8 getPairSecondSetting(void);
+u8 getPairFirstSetting(void);
 u8 getAspectRatioIdx(void);
-u8 func_8000DA5C(void);
+u8 getMusicToggle(void);
 
 /* Draws the menu screen: the fixed header and two option lists, then one row per menu item with the selected row highlighted (arg0 is the selected index). */
 void drawMenuScreen(u16 selected) {
@@ -36,11 +36,11 @@ void drawMenuScreen(u16 selected) {
     drawBlip(&dl, mainMenuState[1].a, 0xFF);
     drawBlip(&dl, mainMenuState[2].a, 0xFF);
     drawTitleText(&dl, 0x12B);
-    for (i = 1; i <= func_8000E000(); i++) {
+    for (i = 1; i <= getPairSecondSetting(); i++) {
         setBlipPos(D_80089BE0[i].a, D_80089BE0[i].b, D_80089BE0[i].c);
         drawBlip(&dl, D_80089BE0[i].a, 0xFF);
     }
-    for (i = 1; i <= func_8000E00C(); i++) {
+    for (i = 1; i <= getPairFirstSetting(); i++) {
         setBlipPos(D_80089C18[i].a, D_80089C18[i].b, D_80089C18[i].c);
         drawBlip(&dl, D_80089C18[i].a, 0xFF);
     }
@@ -67,7 +67,7 @@ void drawMenuScreen(u16 selected) {
             if (getAspectRatioIdx() == 1) { label = getString(0x1BB); } else { label = getString(0x1C0); } drawText(&dl, (0x99 - textWidth(label)) / 2 + 0x80, D_80089C50[i].c + 9, label, 0);
             break;
         case 0x197:
-            if (func_8000DA5C() == 0) { label = getString(0x1A7); } else { label = getString(0x1A2); } drawText(&dl, (0x99 - textWidth(label)) / 2 + 0x80, D_80089C50[i].c + 9, label, 0);
+            if (getMusicToggle() == 0) { label = getString(0x1A7); } else { label = getString(0x1A2); } drawText(&dl, (0x99 - textWidth(label)) / 2 + 0x80, D_80089C50[i].c + 9, label, 0);
             break;
         }
 

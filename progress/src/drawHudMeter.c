@@ -1,6 +1,6 @@
 u8 objHasFlagBits(void *, s32);
 u16 getMenuCursor(void);
-u8 func_80027778(void);
+u8 getTimerModeTwoFlag(void);
 u8 testPlayerFlag(s32);
 u8 getGameLockFlag(void);
 void *getPlayer(void);
@@ -42,7 +42,7 @@ void drawHudMeter(void *arg0) {
     setBlipPos(0x50, 0x1D, 0xAE);
     if (!getGameLockFlag() && testPlayerFlag(0x80)) {
         if (menuPendingFlags & 4) {
-            if (func_80027778()) {
+            if (getTimerModeTwoFlag()) {
                 icon = 0x3D;
                 if (getFrameCount() >= messageExpireFrame) {
                     playSoundAt(5, 0, 2);
@@ -56,13 +56,13 @@ void drawHudMeter(void *arg0) {
                 icon = 0x28;
             }
         } else if (menuPendingFlags & 2) {
-            if (func_80027778()) {
+            if (getTimerModeTwoFlag()) {
                 icon = 5;
             } else {
                 icon = 0x28;
             }
         } else if (menuPendingFlags & 1) {
-            if (func_80027778()) {
+            if (getTimerModeTwoFlag()) {
                 icon = 0x50;
             } else {
                 icon = 0x28;

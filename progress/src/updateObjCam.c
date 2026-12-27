@@ -44,7 +44,7 @@ extern Cam camFlags;
 extern s32 camSnapFlag;
 #define C camFlags
 #define sqrtf __builtin_sqrtf
-u16 func_8000E2EC(void);
+u16 getMenuDirsHeld(void);
 void applyCameraMode(void);
 void moveCameraAlongPath(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
@@ -102,7 +102,7 @@ static inline void move_eye(f32 x, f32 y, f32 z, s16 n) {
         h = findAreaHeight(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10);
     }
     C.probe.y = h + arg2;
-    if (!(func_8000E2EC() & 0x200) && !(func_8000E2EC() & 0x100)) {
+    if (!(getMenuDirsHeld() & 0x200) && !(getMenuDirsHeld() & 0x100)) {
         if (C.b8A != 0) {
             a = findAreaHeight(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + C.actor->height + 155.0f;
             b = C.obj->pos.y + C.actor->height + 70.0f;
@@ -124,11 +124,11 @@ static inline void move_eye(f32 x, f32 y, f32 z, s16 n) {
         f32 dx, dz;
 
         offset(&v[0], &v[1], arg1, arg3);
-        if (func_8000E2EC() & 0x200) {
+        if (getMenuDirsHeld() & 0x200) {
             C.probe.x = C.obj->pos.x - v[1];
             C.probe.z = C.obj->pos.z + v[0];
         }
-        if (func_8000E2EC() & 0x100) {
+        if (getMenuDirsHeld() & 0x100) {
             C.probe.x = C.obj->pos.x + v[1];
             C.probe.z = C.obj->pos.z - v[0];
         }

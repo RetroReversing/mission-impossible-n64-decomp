@@ -27,7 +27,7 @@ void drawBlip(Cmd **, s16, u8);
 void drawSlotPips(Cmd **, s16, s16, s16, s16);
 void appendObjDisplayList(Cmd **, Obj *);
 void drawMenuBox(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
-s32 func_80028820(s32, u16);
+s32 addMenuOffset(s32, u16);
 s32 getString(u16);
 void encodeFontText(s32);
 void drawTitleText(Cmd **, s32);
@@ -112,13 +112,13 @@ s32 runMenuInfoScreen(s16 index) {
                 drawMenuBox(&g, 0x2A, 0x59, 0x70, 0xBA, 0x1E, 0x1E, 0xFF, alpha / 2);
             }
             PKT(0xED000000, 0x5003C0);
-            encodeFontText(func_80028820(textTable, entry->m10));
+            encodeFontText(addMenuOffset(textTable, entry->m10));
             PKT(0xED000000, 0x5003C0);
             drawTitleText(&g, 0x170);
             drawText(&g, (0xA7 - textWidth(getString(entry->mE))) / 2 + 0x29, 0x52, getString(entry->mE), 0);
             setTextColor(0x54, 0x74, 0xFE);
             setTextAlpha(~alpha);
-            scrollTextBox(&g, func_80028820(textTable, entry->m10), &scroll, 0x79, 0x59, 0x99, 0x54);
+            scrollTextBox(&g, addMenuOffset(textTable, entry->m10), &scroll, 0x79, 0x59, 0x99, 0x54);
             submitGfxTask(g);
             if (ready()) {
                 if (getButtonsPressed() & 0x1000) {

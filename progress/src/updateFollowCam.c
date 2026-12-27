@@ -36,7 +36,7 @@ extern Cam camState;
 extern u16 D_800BAB0A;
 extern u8 camUseOverride;
 void setObjLinkedSlot(void *, s32);
-u16 func_8000E2EC(void);
+u16 getMenuDirsHeld(void);
 void *getPlayer(void);
 f32 wrapAngleDeg(f32);
 void clearCameraMode(u16);
@@ -125,7 +125,7 @@ void updateFollowCam(void) {
     }
     camState.b88 = 1;
     setYawFromLook();
-    if (func_8000E2EC() & 8) {
+    if (getMenuDirsHeld() & 8) {
         camState.fov += (camState.fovTo - camState.fov) / 7.0f;
     } else {
         camState.fov += (55.0f - camState.fov) / 7.0f;

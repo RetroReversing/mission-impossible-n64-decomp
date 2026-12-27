@@ -5,7 +5,7 @@ extern u16 camFlags;
 extern f32 countScale;
 extern u16 camMode;
 extern f32 viewFovDeg;
-extern s8 D_800BAB85;
+extern s8 stickAimMode;
 extern s8 D_800BAB88;
 
 /* Adds modeFlags to the camera mode, resetting the view to 55 degrees and reapplying the mode; some modes also set a 10-unit timer. */ void camAddMode(s16 modeFlags) {
@@ -19,7 +19,7 @@ extern s8 D_800BAB88;
     if (modeFlags == 1 && camMode == 0) {
         D_800BAB88 = 1;
     }
-    D_800BAB85 = 0;
+    stickAimMode = 0;
     modePtr = &camMode;
     *modePtr |= modeFlags;
     camFlags |= 3;

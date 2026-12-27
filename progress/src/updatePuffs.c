@@ -43,7 +43,7 @@ void osWritebackDCache(void *, s32);
 void addDepthSortEntry(void *, u16);
 void *spawnParticle(s16, s16, SV3 *, Trio *, s16, f32, u16, u16, s8);
 void buildCameraMatrices(Cmd **);
-s8 func_8003A560(void);
+s8 getWallSlotCount(void);
 void getWallSlotEndpoints(s32, SV3 *, SV3 *);
 void spawnObjParticle(void *, s16);
 extern s32 osTvType;
@@ -156,7 +156,7 @@ static inline void rotate(f32 m[4][4], f32 a, f32 b) {
             }
             h = areaHeightAt(tmp[3][0], tmp[3][0]);
             if (dy + p->y < h) {
-                for (wallIdx = 0; wallIdx < func_8003A560(); wallIdx++) {
+                for (wallIdx = 0; wallIdx < getWallSlotCount(); wallIdx++) {
                     getWallSlotEndpoints(wallIdx, &lo, &hi);
                     if (hi.y >= h && lo.x <= tmp[3][0] && hi.x >= tmp[3][0] && lo.z <= tmp[3][2] && hi.z >= tmp[3][2]) {
                         lo.x = tmp[3][0];
@@ -224,7 +224,7 @@ static inline void rotate(f32 m[4][4], f32 a, f32 b) {
             }
             h = floorHeightAt(tmp[3][0], tmp[3][2], tmp[3][1]);
             if (dy + p->y < h) {
-                for (wallIdx = 0; wallIdx < func_8003A560(); wallIdx++) {
+                for (wallIdx = 0; wallIdx < getWallSlotCount(); wallIdx++) {
                     getWallSlotEndpoints(wallIdx, &lo, &hi);
                     if (hi.y >= h && lo.x <= tmp[3][0] && hi.x >= tmp[3][0] && lo.z <= tmp[3][2] && hi.z >= tmp[3][2]) {
                         lo.x = tmp[3][0];

@@ -37,7 +37,7 @@ void loadCollisionArea(s32);
 void freeCollisionBank(void);
 void startTimer(void);
 u16 getMenuCursor(void);
-void setSceneByte(s8);
+void setSceneState(s8);
 void setStageReadyFlag(void);
 void drawCurrentAreaBlip(Cmd **);
 void drawHud(Cmd **);
@@ -60,7 +60,7 @@ void updateRoomVisibility(s32, s32);
 void buildNodeAreaLists(s32);
 void freeMenuDataBlock(void);
 void freeSlotPools(void);
-s32 func_8003A60C(void);
+s32 getStageCounter(void);
 void setStageCounter(s32);
 void menuResetFadeWithFlags(s16);
 s16 func_8003A6DC(void);
@@ -212,7 +212,7 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
     setDrawDistSq(3000);
     resetBoxEntries();
     menuResetSlots(D_80089929);
-    setSceneByte(1);
+    setSceneState(1);
     setTextColor(0xFF, 0xFF, 0xFF);
     loadedArchive = loadArchive(stageRef->rom, stageRef->size);
     loadMenuEntries(loadedArchive);
@@ -307,7 +307,7 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
         gfxClearZBuffer(&dl);
         gfxClearColorBuffer(&dl);
         CMD(dl, 0xB7000000, 0x20000);
-        switch (func_8003A60C()) {
+        switch (getStageCounter()) {
         case 0:
             CMD(dl, 0xBC000002, 0x80000040);
             CMD(dl, 0x03860010, &ambientLight.l[0]);

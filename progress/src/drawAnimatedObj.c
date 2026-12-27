@@ -5,7 +5,7 @@ typedef struct { s32 unk0; Anim *anim; u8 pad8[0xB]; u8 unk13; } Obj;
 void func_80076B40(void *, s32);
 u8 isDrawEnabled(void);
 void func_80053BA0(void *, u16);
-u8 func_80053AFC(void *);
+u8 isAnimSlotUnset(void *);
 u8 testPlayerFlag(s32);
 void drawShooterSight(Cmd **);
 void drawObjShadow(Cmd **, Anim *);
@@ -51,7 +51,7 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
             EMIT(0xB6000000, 0x30000);
             EMIT(0xE7000000, 0);
             EMIT(0xBA001402, 0);
-            if (func_80053AFC(anim)) {
+            if (isAnimSlotUnset(anim)) {
                 EMIT(0xBC002C06, D_8008AC48);
             } else {
                 EMIT(0xFB000000, anim->alpha);
@@ -62,7 +62,7 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
             EMIT(0xB6000000, 0x20000);
             EMIT(0xE7000000, 0);
             EMIT(0xBA001402, 0x100000);
-            if (func_80053AFC(anim)) {
+            if (isAnimSlotUnset(anim)) {
                 EMIT(0xBC002C06, D_8008AD38);
             } else {
                 EMIT(0xFB000000, anim->alpha);

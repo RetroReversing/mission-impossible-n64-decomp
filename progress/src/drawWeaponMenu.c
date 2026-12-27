@@ -5,7 +5,7 @@ void setCurFont(s32);
 void setTextAlpha(u8);
 void radarLoadBlip(s16);
 void setRangeSquared(s32);
-void func_80023684(f32);
+void setAimRange(f32);
 s32 func_80055B88(void);
 void radarSetCenterBody(s32);
 void setCameraTrack(s16);
@@ -99,7 +99,7 @@ void drawWeaponMenu(s32 dl) {
         if (D_80089422 == 0) {
             if (D_80089424 == 0) {
                 setRangeSquared(0);
-                func_80023684(16000.0f);
+                setAimRange(16000.0f);
                 if (savedCamState == 0) {
                     savedCamState = func_80055B88();
                 }
@@ -109,7 +109,7 @@ void drawWeaponMenu(s32 dl) {
             }
         } else if (D_80089424 == 0) {
             setRangeSquared(0);
-            func_80023684(16000.0f);
+            setAimRange(16000.0f);
             if (savedCamState == 0) {
                 savedCamState = func_80055B88();
             }
@@ -178,7 +178,7 @@ void drawWeaponMenu(s32 dl) {
                         menuState = 0;
                         if (weaponRecords[lastActiveSlot].kind == 0x19) {
                             setRangeSquared(0);
-                            func_80023684(16000.0f);
+                            setAimRange(16000.0f);
                             if (savedCamState == 0) {
                                 savedCamState = func_80055B88();
                             }
@@ -186,7 +186,7 @@ void drawWeaponMenu(s32 dl) {
                             setCameraTrack(1);
                         } else if (weaponRecords[lastActiveSlot].kind == 0x26) {
                             setRangeSquared(0);
-                            func_80023684(16000.0f);
+                            setAimRange(16000.0f);
                             if (savedCamState == 0) {
                                 savedCamState = func_80055B88();
                             }

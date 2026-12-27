@@ -5,9 +5,9 @@ extern Ent menuItems[];
 
 void *getCurrentSlot(void);
 void setAudioLevels(u8, u8);
-void func_8000DA50(u8);
+void setMusicToggle(u8);
 void func_80055228(s8);
-void func_8000E304(u8);
+void setMenuButtonMapIndex(u8);
 s8 getSoundSetting(void);
 void toggleSoundSetting(s32);
 void setAspectRatio(u8);
@@ -20,9 +20,9 @@ void applySettingsSlot(void) {
 
     settings = getCurrentSlot();
     setAudioLevels(settings[0xC], settings[0xD]);
-    func_8000DA50(settings[0xB]);
+    setMusicToggle(settings[0xB]);
     func_80055228(*(s8 *)(settings + 0xA));
-    func_8000E304(settings[0x11]);
+    setMenuButtonMapIndex(settings[0x11]);
     if (settings[0x10] != getSoundSetting()) {
         toggleSoundSetting(0);
     }

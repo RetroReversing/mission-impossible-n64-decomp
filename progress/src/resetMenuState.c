@@ -5,15 +5,15 @@ extern Ent menuItems[];
 
 void *getCurrentSlot(void);
 void setAudioLevels(u8, u8);
-void func_8000DA50(u8);
-u8 func_8000DA5C(void);
-u8 func_8000E000(void);
-u8 func_8000E00C(void);
+void setMusicToggle(u8);
+u8 getMusicToggle(void);
+u8 getPairSecondSetting(void);
+u8 getPairFirstSetting(void);
 void func_80055228(s8);
 u8 getMenuMode(void);
 void setAspectRatio(u8);
 u8 getAspectRatioIdx(void);
-void func_8000E304(u8);
+void setMenuButtonMapIndex(u8);
 s8 getSoundSetting(void);
 void toggleSoundSetting(s32);
 
@@ -32,10 +32,10 @@ extern B4 D_80092124;
         }
     }
     setAudioLevels(7, 7);
-    func_8000DA50(0);
-    menuState[0xB] = func_8000DA5C();
-    menuState[0xD] = func_8000E000();
-    menuState[0xC] = func_8000E00C();
+    setMusicToggle(0);
+    menuState[0xB] = getMusicToggle();
+    menuState[0xD] = getPairSecondSetting();
+    menuState[0xC] = getPairFirstSetting();
     func_80055228(1);
     menuState[5] = 0;
     menuState[8] = 0;
@@ -46,7 +46,7 @@ extern B4 D_80092124;
     setAspectRatio(0);
     menuState[0xE] = getAspectRatioIdx();
     if (menuState[0x11]) {
-        func_8000E304(0);
+        setMenuButtonMapIndex(0);
     }
     menuState[0x11] = 0;
     if (getSoundSetting() != 1) {

@@ -1,4 +1,4 @@
-s32 func_80028820(s32, s32);
+s32 addMenuOffset(s32, s32);
 s32 getString(s32);
 void drawTextInBox(s32, s32, s32, s16, s32, s32);
 void setBlipPos(s16, s16, s16);
@@ -64,6 +64,6 @@ extern u8 lastMenuSel;
     if (showHint & 0xFF) {
         drawChoiceMenu(&dl, hintY, 0x1FA);
     }
-    drawMenuHeading(&dl, func_80028820(titleId, *(u16 *)((u8 *)&menuTitles + (lastMenuSel * 6))));
+    drawMenuHeading(&dl, addMenuOffset(titleId, *(u16 *)((u8 *)&menuTitles + (lastMenuSel * 6))));
     submitGfxTask(dl);
 }

@@ -4,7 +4,7 @@ typedef struct { s16 *a[2]; s16 h8[2]; s16 hC[2]; s16 h10[2]; V v14; V v20; s8 b
 void applyCameraMode(void); void clearMenuFlagBit0(void); void setCameraPathActive(s16); void *taskAlloc(s32);
 void camComputeTrackStep(s16); void camGetPathPoint(s16, s16, f32 *, f32 *, f32 *);
 extern Cam *camTrackState; typedef struct { s16 **p; } PP; extern PP camPathTable;
-extern u16 camFlags, camMode; extern s8 D_800BAB85;
+extern u16 camFlags, camMode; extern s8 stickAimMode;
 extern f32 dummy; extern V camSnapX, camDesiredX;
 extern u8 viewFovDeg[];
 #define F60 (*(f32 *)viewFovDeg)
@@ -17,7 +17,7 @@ extern u8 viewFovDeg[];
     }
     camMode |= 0x4000;
     camFlags |= 3;
-    D_800BAB85 = 0;
+    stickAimMode = 0;
     F60 = 55.0f;
     applyCameraMode();
     setCameraPathActive(1);

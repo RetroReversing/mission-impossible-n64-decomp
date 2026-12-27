@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,6 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 interactorVarAddr(void *arg0, s32 arg1) {
-    return M2C_FIELD(arg0, s32 *, 0xB8) + (arg1 & 0xFFFF);
+/* Returns the address of the interactor variable at the given offset, which is the 16-bit part of offset added to the variable block pointer at +0xB8. */
+s32 interactorVarAddr(void *interactor, s32 offset) {
+    return M2C_FIELD(interactor, s32 *, 0xB8) + (offset & 0xFFFF);
 }

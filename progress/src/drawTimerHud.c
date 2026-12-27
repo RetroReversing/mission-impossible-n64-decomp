@@ -1,6 +1,6 @@
-u8 func_80027778();
-u8 func_80027790();
-u8 func_8002779C();
+u8 getTimerModeTwoFlag();
+u8 getTimerColonFlag0();
+u8 getTimerColonFlag1();
 s32 getHudFont();
 void setTextColor();
 void setTextAlpha();
@@ -23,7 +23,7 @@ void drawTimerHud(s32 gfxCtx) {
     setTextAlpha(0x80);
     memset(timeText, 0, 0xA);
     if (timerMinutes != 0) {
-        if (((timerMode == 1) && (func_8002779C() & 0xFF)) || ((func_80027790() & 0xFF) && (timerMode == 0)) || ((func_80027778() & 0xFF) && (timerMode == 2))) {
+        if (((timerMode == 1) && (getTimerColonFlag1() & 0xFF)) || ((getTimerColonFlag0() & 0xFF) && (timerMode == 0)) || ((getTimerModeTwoFlag() & 0xFF) && (timerMode == 2))) {
             sprintf(timeText, "%02d:%02d", timerMinutes, timerSeconds);
         } else {
             sprintf(timeText, "%02d %02d", timerMinutes, timerSeconds);
@@ -31,7 +31,7 @@ void drawTimerHud(s32 gfxCtx) {
         textR = 0;
         textG = 0xC8;
     } else {
-        if (((timerMode == 1) && (func_8002779C() & 0xFF)) || ((func_80027790() & 0xFF) && (timerMode == 0)) || ((func_80027778() & 0xFF) && (timerMode == 2))) {
+        if (((timerMode == 1) && (getTimerColonFlag1() & 0xFF)) || ((getTimerColonFlag0() & 0xFF) && (timerMode == 0)) || ((getTimerModeTwoFlag() & 0xFF) && (timerMode == 2))) {
             sprintf(timeText, "%02d:%02d", timerSeconds, timerSubTicks);
         } else {
             sprintf(timeText, "%02d %02d", timerSeconds, timerSubTicks);

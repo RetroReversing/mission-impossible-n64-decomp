@@ -25,7 +25,7 @@ extern s32 debugFont;
 extern u16 D_800A9648;
 extern u32 messageDeadline;
 extern u16 subtitleHeight;
-extern M2C_UNK *messageText;
+extern M2C_UNK *messageTextPtr;
 extern u8 timedMessageActive;
 extern s32 subtitleFont;
 extern u32 subtitleExpireFrame;
@@ -67,9 +67,9 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
                 (*(Gfx **) dlPtr) = gfx; }
         }
     }
-    if (messageText != NULL) {
+    if (messageTextPtr != NULL) {
         if ((u32) messageDeadline < getFrameCount()) {
-            messageText = NULL;
+            messageTextPtr = NULL;
             messageTimer = D_800A9648;
         } else {
             setCurFont(debugFont);
@@ -77,7 +77,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             setTextAlpha(0xFF);
             setTextBoxRect(0x3C, 0xA5, 0xEA, 0x2E);
             setTextColorRgba(5, 5, 5, 0x80);
-            drawWrappedText(dlPtr, 0, 0, messageText);
+            drawWrappedText(dlPtr, 0, 0, messageTextPtr);
             { gfx = (*(Gfx **) dlPtr);
                 gRawWords(gfx++, 0xED000000, 0x5003C0);
                 (*(Gfx **) dlPtr) = gfx; }

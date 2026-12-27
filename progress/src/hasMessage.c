@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 messageText;
+extern s32 messageTextPtr;
 
-s32 hasMessage(void) {
-    return messageText != 0;
+/* Returns 1 if a HUD message is currently set (messageTextPtr is non-null), else 0. */ s32 hasMessage(void) {
+    return messageTextPtr != 0;
 }

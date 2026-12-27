@@ -3,7 +3,7 @@ typedef struct { Obj *obj; u16 kind; u8 pad6[10]; } Slot;
 void resumeActiveInteractor(Obj *, u16);
 u16 getCamMode(void);
 void setRangeSquared(s32);
-void func_80023684(f32);
+void setAimRange(f32);
 void setPlayerFlag80(s32);
 void radarSetCenterBody(s32);
 s32 func_80055B88(void);
@@ -59,7 +59,7 @@ extern s32 savedCamState;
             activeWeaponSlot = lastActiveSlot = selectedSlot;
             if (weaponRecords[selectedSlot].kind == 0x19) {
                 setRangeSquared(0);
-                func_80023684(16000.0f);
+                setAimRange(16000.0f);
                 if (savedCamState == 0) {
                     savedCamState = func_80055B88();
                 }
@@ -67,7 +67,7 @@ extern s32 savedCamState;
                 setCameraTrack(1);
             } else if (weaponRecords[selectedSlot].kind == 0x26) {
                 setRangeSquared(0);
-                func_80023684(16000.0f);
+                setAimRange(16000.0f);
                 if (savedCamState == 0) {
                     savedCamState = func_80055B88();
                 }

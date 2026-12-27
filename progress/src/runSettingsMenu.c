@@ -1,6 +1,6 @@
 typedef struct { s32 (*fn)(s8); u16 flags; u16 pad; } SettingsItem;
 void pollPadButtons(void);
-u16 func_8000E2EC(void);
+u16 getMenuDirsHeld(void);
 u16 getButtonMapIndex(void);
 u8 timerExpired(s16);
 void timerStart(s16, s16);
@@ -124,13 +124,13 @@ u8 runSettingsMenu(void) {
         }
         if (buttonReleased()) {
             if (held) {
-                if (func_8000E2EC() & 0xC000) {
+                if (getMenuDirsHeld() & 0xC000) {
                     held = 0;
-                } else if (func_8000E2EC() & 0x1000) {
+                } else if (getMenuDirsHeld() & 0x1000) {
                     menuButtonLatch = 1;
                     held = 0;
                 }
-            } else if (func_8000E2EC() & 0x1000) {
+            } else if (getMenuDirsHeld() & 0x1000) {
                 menuButtonLatch = 1;
                 result = 0;
                 break;
@@ -142,7 +142,7 @@ u8 runSettingsMenu(void) {
         timerStart(1, 50);
         pollPadButtons();
         while (!timerExpired(1)) {
-            if (buttonReleased() && (func_8000E2EC() & 0x1000)) {
+            if (buttonReleased() && (getMenuDirsHeld() & 0x1000)) {
                 break;
             }
             drawSettingsScreen(sel, &a, &b, &c, &d, 1);

@@ -24,7 +24,7 @@ void applyRootMotion(Disp *, Vec *);
 u8 objHasStatusBit1(Body *);
 void updateBoneTree(Disp *, s32, Vec *);
 void osWritebackDCache(void *, s32);
-u8 func_80053AFC(Disp *);
+u8 isAnimSlotUnset(Disp *);
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (b); }
 
 /* Advances a model's animation, updates its bone matrices, then appends the display-list commands that draw it to *gfxp, including its second model when one is set. */ void buildModelDl(Cmd **gfxp, Disp *disp) {
@@ -49,7 +49,7 @@ u8 func_80053AFC(Disp *);
         PKT(0xB6000000, 0x30000);
         PKT(0xE7000000, 0);
         PKT(0xBA001402, 0);
-        if (func_80053AFC(disp)) {
+        if (isAnimSlotUnset(disp)) {
             PKT(0xBC002C06, (u32) D_8008AC48);
         } else {
             PKT(0xFB000000, disp->alpha);

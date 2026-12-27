@@ -16,7 +16,7 @@ s32 getDefaultFont(void);
 s32 getTitleFont(void);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
-s32 func_80028820(s32, s32);
+s32 addMenuOffset(s32, s32);
 s32 textWidth(s32);
 s32 drawText(s32 *, s16, s32, s32, s32);
 s32 setCurFont(s32);
@@ -80,7 +80,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         setCurFont(getTitleFont());
         setTextAlpha(0xC8);
         setTextColor(0x37, 0x58, 0xF9);
-        drawTitle(&dl, func_80028820(textTable, menuTitles[lastMenuSel].title));
+        drawTitle(&dl, addMenuOffset(textTable, menuTitles[lastMenuSel].title));
         setCurFont(getDefaultFont());
         updateFade(&dl);
         submitGfxTask(dl);
@@ -95,7 +95,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         drawBlip(&dl, menuScreenModels[6].id, 0xFF);
         drawBlip(&dl, menuScreenModels[slot].id, 0xFF);
         drawBlip(&dl, menuScreenModels[variant + 7].id, 0xFF);
-        drawTitle(&dl, func_80028820(textTable, menuTitles[lastMenuSel].title));
+        drawTitle(&dl, addMenuOffset(textTable, menuTitles[lastMenuSel].title));
         updateFade(&dl);
         submitGfxTask(dl);
     } while (!timerExpired(0) && !(getButtonsPressed() & 0x1000));
@@ -107,7 +107,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         drawBlip(&dl, menuScreenModels[6].id, 0xFF);
         drawBlip(&dl, menuScreenModels[slot].id, 0xFF);
         drawBlip(&dl, menuScreenModels[variant + 7].id, 0xFF);
-        drawTitle(&dl, func_80028820(textTable, menuTitles[lastMenuSel].title));
+        drawTitle(&dl, addMenuOffset(textTable, menuTitles[lastMenuSel].title));
         updateFade(&dl);
         submitGfxTask(dl);
     }

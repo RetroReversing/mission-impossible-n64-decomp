@@ -22,7 +22,7 @@ extern s8 subtitleShown;
 extern s32 subtitleNext;
 extern s32 debugFont;
 extern s32 messageDeadline;
-extern s32 messageText;
+extern s32 messageTextPtr;
 extern s32 messageSrc;
 extern s8 timedMessageActive;
 extern s32 subtitleExpireFrame;
@@ -38,7 +38,7 @@ void clearMessageState(void) {
     subtitleNext = 0;
     timedMessageActive = 0;
     subtitleExpireFrame = 0;
-    messageText = 0;
+    messageTextPtr = 0;
     messageDeadline = 0;
     timedMessageExpire = 0;
     subtitleShown = 0;

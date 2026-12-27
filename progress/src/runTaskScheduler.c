@@ -4,7 +4,7 @@ void func_800625F8(void *, u16);
 int func_80062604(char *);
 int func_8006260C(char *);
 int taskIdOf(char *);
-u16 func_80062854(void *);
+u16 updateTaskCounter(void *);
 unsigned int func_80062880(unsigned int);
 unsigned int func_80062888(unsigned int);
 unsigned int func_80062898(unsigned int);
@@ -55,7 +55,7 @@ int sprintf(char *, const char *, ...);
     for (i = 0; i < *(s32 *)((u8 *)sched + 4); i++) {
         task = listGet(taskList, i);
         if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0) {
-            if (func_80062854((void *)task) != 0xFFFF) {
+            if (updateTaskCounter((void *)task) != 0xFFFF) {
                 cost = func_80062888(task);
                 while (stepInteractorOpcode(task, cost) != 0) {
                 }

@@ -21,7 +21,7 @@ Vec3 traceRayToBox(Obj *, Ray *, s32);
 Vec3 sweepHitBodyCylinder(Obj *, Ray *);
 u8 findSweepHit(u8, Ray *, u8, u8);
 void makeShotRay(s16, s16 *, s16 *, Ray *, Obj *, s32);
-s8 func_8003A560(void);
+s8 getWallSlotCount(void);
 void getWallSlotEndpoints(u16, SVec3 *, SVec3 *);
 void getAimOffset(SVec2 *);
 Obj *getPlayer(void);
@@ -196,7 +196,7 @@ Obj *traceShot(Obj *shooter, s32 spread) {
     }
     applyShotHit(shooter, &hit, &ray, maxDist);
     if (ray.best.x >= maxDist) {
-        wallCount = func_8003A560();
+        wallCount = getWallSlotCount();
         if (wallCount != 0 && ray.dir.y != 0.0f) {
             for (wallIdx = 0; wallIdx < wallCount; wallIdx++) {
                 getWallSlotEndpoints(wallIdx, &wallA, &wallB);

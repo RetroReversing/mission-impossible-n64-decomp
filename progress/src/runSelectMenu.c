@@ -30,7 +30,7 @@ void drawBlip(Cmd **, s16, u8);
 void drawSlotPips(Cmd **, s16, s16, s16, s16);
 void buildModelDl(Cmd **, Disp *);
 void drawMenuBox(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
-s32 func_80028820(s32, u16);
+s32 addMenuOffset(s32, u16);
 void encodeFontText(s32);
 void drawTitleText(Cmd **, s32);
 u16 textWidth(s32);
@@ -121,20 +121,20 @@ s32 runSelectMenu(s16 arg0) {
                 fade -= 0xA;
                 drawMenuBox(&dl, 0x2A, 0x59, 0x70, 0xBA, 0x1E, 0x1E, 0xFF, fade / 2);
             }
-            encodeFontText(func_80028820(textHandle, item->m10));
+            encodeFontText(addMenuOffset(textHandle, item->m10));
             PKT(dl, 0xED000000, 0x5003C0);
             if (iconMode) {
                 drawTitleText(&dl, 0x819);
             } else {
                 drawTitleText(&dl, 0x16B);
             }
-            drawText(&dl, (0xA7 - textWidth(func_80028820(textHandle, item->mE))) / 2 + 0x29, 0x52, func_80028820(textHandle, item->mE), 0);
+            drawText(&dl, (0xA7 - textWidth(addMenuOffset(textHandle, item->mE))) / 2 + 0x29, 0x52, addMenuOffset(textHandle, item->mE), 0);
             setTextColor(0x54, 0x74, 0xFE);
             setTextAlpha(~fade);
             if (iconMode) {
                 drawBlip(&dl, D_80089DF2, 0xFF);
             } else {
-                scrollTextBox(&dl, func_80028820(textHandle, item->m10), &scrollPos, 0x79, 0x59, 0x99, 0x54);
+                scrollTextBox(&dl, addMenuOffset(textHandle, item->m10), &scrollPos, 0x79, 0x59, 0x99, 0x54);
                 PKT(dl, 0xED000000, 0x5003C0);
             }
             if (iconMode) {

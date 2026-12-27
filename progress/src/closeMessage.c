@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 s32 strlen(s32);                                    /* extern */
 extern u16 messageTimer;
 extern u16 D_800A9648;
-extern s32 messageText;
+extern s32 messageTextPtr;
 
-/* Closes the current message: resets the message state, clears messageText, and returns 1 when the text ended with a newline. */
+/* Closes the current message: resets the message state, clears messageTextPtr, and returns 1 when the text ended with a newline. */
 s32 closeMessage(void) {
     u8 endsWithNewline;
 
     messageTimer = D_800A9648;
     endsWithNewline = 0;
-    if (messageText != 0) {
-        endsWithNewline = M2C_FIELD((strlen(messageText) + messageText), u8 *, -1) == 0xA;
+    if (messageTextPtr != 0) {
+        endsWithNewline = M2C_FIELD((strlen(messageTextPtr) + messageTextPtr), u8 *, -1) == 0xA;
     }
-    messageText = 0;
+    messageTextPtr = 0;
     return endsWithNewline;
 }

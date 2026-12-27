@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80006F98(s32); /* matched callee */
+void setPathGridWord(s32); /* matched callee */
 M2C_UNK runTaskSlot(s32);                         /* extern */
 extern s32 stageSlotTable;
 
-/* Resets the cursor set by func_80006F98 to 0, then runs one scheduler pass on the stage task slot. */ void runStageTaskSlot(void) {
-    func_80006F98(0);
+/* Resets the cursor set by setPathGridWord to 0, then runs one scheduler pass on the stage task slot. */ void runStageTaskSlot(void) {
+    setPathGridWord(0);
     runTaskSlot(stageSlotTable);
 }

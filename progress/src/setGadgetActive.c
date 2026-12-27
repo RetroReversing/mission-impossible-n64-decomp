@@ -4,8 +4,8 @@ extern s32 D_80093EEC;
 extern s32 playerFlags;
 
 void setRangeSquared(s32);
-void func_80023684(f32);
-void func_8000EA90(f32);
+void setAimRange(f32);
+void setSecondaryRange(f32);
 void *getPlayer(void);
 void setActorPairValue(void *, s32);
 void actorInitTask(void *, s32, s32);
@@ -21,8 +21,8 @@ void setGadgetActive(s32 active) {
         playerFlags &= ~0x400;
         playerFlags |= 6;
         setRangeSquared(0x46);
-        func_80023684(5000.0f);
-        func_8000EA90(55.0f);
+        setAimRange(5000.0f);
+        setSecondaryRange(55.0f);
         weaponPower = 0x14;
         D_80093EEC = 0xE;
         playerAnim = *(u8 **)((u8 *)getPlayer() + 4);

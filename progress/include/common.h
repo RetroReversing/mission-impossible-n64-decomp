@@ -196,3 +196,6 @@ typedef struct SchedRspState {
 
 #define M_GFXTASK 1      /* OSScTask listType of a graphics task */
 #define OS_SC_YIELD 0x10 /* OSScTask state bit: the task asked to yield the RSP */
+
+/* 4x4 float matrix as stored by the projection and view code, row-major: m[row][col]. */
+typedef struct Mat4 { f32 m[4][4]; } Mat4;

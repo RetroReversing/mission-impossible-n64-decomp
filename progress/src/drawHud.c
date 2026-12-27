@@ -20,7 +20,7 @@ void setMenuPendingFlag4(s32); /* matched callee */
 void setMenuPendingFlag2(s32); /* matched callee */
 void setMenuPendingFlag1(s32); /* matched callee */
 s32 hasMessage(void); /* matched callee */
-u8 func_8003BE4C(void); /* matched callee */
+u8 isStageTimerEnabled(void); /* matched callee */
 void func_800562E4(s8); /* matched callee */
 u8 func_800562F0(void); /* matched callee */
 M2C_UNK drawHudMeter(s32);                         /* extern */
@@ -30,7 +30,7 @@ M2C_UNK updateStageTimer();                            /* extern */
 M2C_UNK drawWeaponMenu(s32);                         /* extern */
 M2C_UNK drawRadar(s32);                         /* extern */
 extern u8 stageReadyFlag;
-extern u8 sceneByte;
+extern u8 sceneState;
 
 /* Draws the HUD for one view: runs the one-time reset when its pending flag is set, updates the blink and stage timers, then draws the meter, the message, the timer and the radar. */ void drawHud(s32 view) {
     if (stageReadyFlag != 0) {
@@ -43,10 +43,10 @@ extern u8 sceneByte;
     updateBlinkTimers();
     updateStageTimer();
     drawHudMeter(view);
-    if ((sceneByte != 0) && !(hasMessage() & 0xFF)) {
+    if ((sceneState != 0) && !(hasMessage() & 0xFF)) {
         drawWeaponMenu(view);
     }
-    if (func_8003BE4C() & 0xFF) {
+    if (isStageTimerEnabled() & 0xFF) {
         drawTimerHud(view);
     }
     if (func_800562F0() & 0xFF) {

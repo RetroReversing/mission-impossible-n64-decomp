@@ -1,7 +1,7 @@
 typedef struct { f32 m0C; f32 m10; f32 m14; u8 p18[48]; f32 m48; u8 p4C[20]; f32 m60; u8 p64[4]; f32 m68; u8 p6C[4]; f32 m70; u8 p74[28]; s32 m90; u8 p94[2]; s16 m96; u8 p98[12]; f32 mA4; f32 mA8; f32 mAC; } Cam;
 typedef struct { f32 x, y, z; f32 lo; f32 type; f32 hi; s32 pad18; s32 w; u8 p20[0xC]; } T;
 u16 getButtonsPressed(void);
-u16 func_8000E2EC(void);
+u16 getMenuDirsHeld(void);
 s8 getSoundSetting(void);
 void setPlayerFlag80(s32);
 void fireWeapon(s32);
@@ -55,7 +55,7 @@ static inline void set_yaw(void) {
     camState.m0C -= camState.mA4;
     camState.m10 -= camState.mA8;
     camState.m14 -= camState.mAC;
-    if (func_8000E2EC() & 0x10) {
+    if (getMenuDirsHeld() & 0x10) {
         rate = frame_steps(300);
     } else {
         rate = frame_steps(150);
@@ -105,13 +105,13 @@ static inline void set_yaw(void) {
     camState.m0C += camState.mA4;
     camState.m10 += camState.mA8;
     camState.m14 += camState.mAC;
-    if (func_8000E2EC() & 0x10) {
+    if (getMenuDirsHeld() & 0x10) {
         rate = 1.0f;
     }
-    if (func_8000E2EC() & 8) {
+    if (getMenuDirsHeld() & 8) {
         camState.m68 -= rate;
     }
-    if (func_8000E2EC() & 4) {
+    if (getMenuDirsHeld() & 4) {
         camState.m68 += rate;
     }
     if (getButtonsPressed() & 0x2000) {

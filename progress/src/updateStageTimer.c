@@ -5,8 +5,8 @@ extern s16 timerMinutes;
 extern s16 timerSeconds;
 extern s16 timerSubTicks;
 extern s16 timerState;
-u8 func_80027784(void);
-u8 func_800277A8(void);
+u8 getStageTimerFlag(void);
+u8 getStageTimerFlag2(void);
 s32 randomU16(void);
 
 static inline u8 isZero(void) {
@@ -19,7 +19,7 @@ void updateStageTimer(void) {
     if (timerEnabled == 0) { return; }
     if (timerState == 2) {
         if (!isZero()) {
-            if ((timerMode == 1 && func_800277A8()) || (func_80027784() && timerMode != 1)) {
+            if ((timerMode == 1 && getStageTimerFlag2()) || (getStageTimerFlag() && timerMode != 1)) {
                 s16 *q = &timerMinutes;
                 if (*q > 0 && timerSeconds <= 0) {
                     timerSeconds = 0x3B;
@@ -51,7 +51,7 @@ void updateStageTimer(void) {
             timerSubTicks = 0;
         }
     } else if (timerState == 1) {
-        if (func_80027784()) {
+        if (getStageTimerFlag()) {
             timerSeconds++;
             if (timerSeconds >= 0x3C) {
                 timerSeconds = 0;
