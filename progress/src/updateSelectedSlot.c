@@ -4,7 +4,7 @@ void resumeActiveInteractor(Obj *, u16);
 u16 func_8000EB20(void);
 void func_80023670(s32);
 void func_80023684(f32);
-void func_8003C4EC(s32);
+void setPlayerFlag80(s32);
 void radarSetCenterBody(s32);
 s32 func_80055B88(void);
 void objClearFlags(Obj *, s32);
@@ -74,7 +74,7 @@ extern s32 savedCamState;
                 radarSetCenterBody(0);
                 setCameraTrack(2);
             } else if (func_8000EB20() & 0x40) {
-                func_8003C4EC(1);
+                setPlayerFlag80(1);
                 clearCameraMode(0x40);
                 radarSetCenterBody(savedCamState);
                 savedCamState = 0;

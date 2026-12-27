@@ -42,7 +42,7 @@ void func_8002742C(void);
 void drawCurrentAreaBlip(Cmd **);
 void drawHud(Cmd **);
 void clearMessageState(void);
-void func_800279C4(void);
+void setDebugFontWhite(void);
 void func_80027EE8(void);
 u8 func_80027EFC(void);
 void drawTimedHudMessages(Cmd **);
@@ -277,7 +277,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     clearMessageState();
     func_8002742C();
     func_8005A330();
-    func_800279C4();
+    setDebugFontWhite();
     cameraReset();
     func_8005A35C();
     updateRoomVisibility((s32) getPlayer()->x, (s32) getPlayer()->z);
@@ -397,7 +397,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
             }
             pollPadButtons();
             setMenuButtonLatch(1);
-            func_800279C4();
+            setDebugFontWhite();
             resumeSoundSlots();
             playPendingSound();
             func_8006C384();

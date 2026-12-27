@@ -3,7 +3,7 @@ typedef struct { f32 x, y, z; f32 lo; f32 type; f32 hi; s32 pad18; s32 w; u8 p20
 u16 getButtonsPressed(void);
 u16 func_8000E2EC(void);
 s8 getSoundSetting(void);
-void func_8003C4EC(s32);
+void setPlayerFlag80(s32);
 void fireWeapon(s32);
 f32 atan2Rad(f32, f32);
 f32 cosRad(f32);
@@ -49,7 +49,7 @@ void func_80015048(void) {
     f32 rate;
     f32 sign;
 
-    func_8003C4EC(0);
+    setPlayerFlag80(0);
     getPadStick(&stick_x, &stick_y);
     yaw = 0.0f;
     camState.m0C -= camState.mA4;

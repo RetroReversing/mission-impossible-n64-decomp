@@ -2,7 +2,7 @@
 extern u16 camMode;
 extern u8 camUseOverride;
 
-s32 func_8000EB40(void) {
+/* Returns 1 when the camera is in a bit-3 mode below 0x10 and no camera override is in use, else 0. */ s32 camIsBit3ModeFree(void) {
 
     if ((camMode & 8) && ((u16) camMode < 0x10U) && camUseOverride == 0) {
         return 1;

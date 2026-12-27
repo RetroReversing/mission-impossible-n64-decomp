@@ -13,7 +13,7 @@ void runBlipScreen(s32, s32, s32);
 void runSaveMenu(s32, s32, s32);
 void radarLoadBlip(s32);
 void initControllerPaks(void);
-s32 func_8006F060(s32);
+s32 getRumbleInitResult(s32);
 s32 beginFrameDl(void);
 void gfxClearColorBuffer(s32 *);
 void submitGfxTask(s32);
@@ -77,7 +77,7 @@ loop_5:
         D_800A987C = 0x2FE;
         runSaveMenu(4, 1, 0x64);
         initControllerPaks();
-        if (func_8006F060(0) != 2) {
+        if (getRumbleInitResult(0) != 2) {
             return;
         }
         initControllerPaks();

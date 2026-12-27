@@ -1,5 +1,5 @@
 extern u8 *menuEntries;
 
-s8 getMenuEntryFlags(s32 arg0) {
-    return (s8) (menuEntries[arg0] & 0xF0);
+/* Returns the high nibble of menuEntries[index], sign-extended. */ s8 getMenuEntryFlags(s32 index) {
+    return (s8) (menuEntries[index] & 0xF0);
 }

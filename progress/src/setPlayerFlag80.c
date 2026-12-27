@@ -1,0 +1,13 @@
+extern s32 playerFlags;
+
+/* Sets bit 0x80 of playerFlags when on is nonzero, clears it otherwise. */ void setPlayerFlag80(s32 on) {
+    s32 flags;
+    s32 mask = ~0x80;
+
+    if (on & 0xFF) {
+        flags = playerFlags | 0x80;
+    } else {
+        flags = playerFlags & mask;
+    }
+    playerFlags = flags;
+}

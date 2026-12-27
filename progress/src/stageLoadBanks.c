@@ -28,7 +28,7 @@ extern s32 spotList;
 extern s32 stageDataList;
 extern s32 stageSlotTable;
 extern M2C_UNK func_80057140;
-extern M2C_UNK func_8005A268;
+extern M2C_UNK stageReadChunk;
 extern M2C_UNK func_8005A29C;
 extern M2C_UNK func_8005B7C0;
 
@@ -38,7 +38,7 @@ extern M2C_UNK func_8005B7C0;
     s32 handle;
 
     func_8005B4E0();
-    stageBeginLoad(1, &func_80057140, &func_8005B7C0, &func_8005A268);
+    stageBeginLoad(1, &func_80057140, &func_8005B7C0, &stageReadChunk);
     mainBank = loadBank(archive, 1);
     stageTaskList = mainBank;
     if (mainBank != 0) {

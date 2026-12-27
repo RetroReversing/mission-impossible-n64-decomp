@@ -19,7 +19,7 @@ s8 updateMenuInput(void);
 void objClearFlags(Obj *, s32);
 void objClearFlagBits(Obj *, s32);
 void resumeActiveInteractor(Obj *, u16);
-void func_8003C4EC(s32);
+void setPlayerFlag80(s32);
 void clearCameraMode(u16);
 void setBlipPos(s16, s16, s16);
 void drawBlip(s32, s16, s16);
@@ -192,7 +192,7 @@ void func_800421BC(s32 arg0) {
                             radarSetCenterBody(0);
                             setCameraTrack(2);
                         } else if (func_8000EB20() & 0x40) {
-                            func_8003C4EC(1);
+                            setPlayerFlag80(1);
                             clearCameraMode(0x40);
                             radarSetCenterBody(savedCamState);
                             savedCamState = 0;

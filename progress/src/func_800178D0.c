@@ -88,7 +88,7 @@ void updateCamera(u8, s16);
 void moveCameraAlongPath(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
 s32 areaHeightAt(s32, s32);
-void func_8003C4EC(s32);
+void setPlayerFlag80(s32);
 Obj *getPlayer(void);
 f32 atan2Rad(f32, f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
@@ -235,7 +235,7 @@ void func_800178D0(void) {
     } else if (C.mode & 0x80) {
         if ((u32) R[3].w < getFrameCount() && R[3].w != -1) {
             clearCameraMode(0x80);
-            func_8003C4EC(1);
+            setPlayerFlag80(1);
         } else {
             snapCameraToTarget();
         }

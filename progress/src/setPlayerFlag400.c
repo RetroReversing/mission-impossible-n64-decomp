@@ -1,13 +1,13 @@
 extern s32 playerFlags;
 
-void setPlayerFlag400(s32 arg0) {
-    s32 var_v0;
+/* Sets or clears bit 0x400 of playerFlags, depending on whether enable's low byte is nonzero. */ void setPlayerFlag400(s32 enable) {
+    s32 newFlags;
     s32 mask = ~0x400;
 
-    if (arg0 & 0xFF) {
-        var_v0 = playerFlags | 0x400;
+    if (enable & 0xFF) {
+        newFlags = playerFlags | 0x400;
     } else {
-        var_v0 = playerFlags & mask;
+        newFlags = playerFlags & mask;
     }
-    playerFlags = var_v0;
+    playerFlags = newFlags;
 }

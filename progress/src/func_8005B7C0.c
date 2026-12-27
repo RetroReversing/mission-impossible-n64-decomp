@@ -111,7 +111,7 @@ M2C_UNK func_8005FBD0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FBFC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FC24(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetObjFlag400(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005FCC0(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetPlayerFlag200(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetPlayerFlagAndVar(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptOtherActorSetFlag800(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FD90(s32, s32, M2C_UNK);           /* extern */
@@ -425,7 +425,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetViewOrigin(arg0, arg1, arg2);
         return;
     case 0xB7:
-        func_8005FCC0(arg0, arg1, arg2);
+        scriptSetPlayerFlag200(arg0, arg1, arg2);
         return;
     case 0xB8:
         scriptSetPlayerFlagAndVar(arg0, arg1, arg2);

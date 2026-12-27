@@ -596,7 +596,7 @@
 <g><title>func_8000EB2C: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EB40: {&#x27;matched&#x27;: 1}</title>
+<g><title>camIsBit3ModeFree: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>camSaveViewOrigin: {&#x27;matched&#x27;: 1}</title>
@@ -1106,7 +1106,7 @@
 <g><title>clearMessageState: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800279C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setDebugFontWhite: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initMessageState: {&#x27;matched&#x27;: 1}</title>
@@ -1667,7 +1667,7 @@
 <g><title>setGadgetActive: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C4EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setPlayerFlag80: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C520: {&#x27;matched&#x27;: 1}</title>
@@ -1676,13 +1676,13 @@
 <g><title>func_8003C540: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C54C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setPlayerFlag100: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C580: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C5A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setPlayerFlag200: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C5D4: {&#x27;matched&#x27;: 1}</title>
@@ -1706,7 +1706,7 @@
 <g><title>func_8003C728: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C744: {&#x27;matched&#x27;: 1}</title>
+<g><title>setPlayerFlag1000: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>equipShooterWeapon: {&#x27;matched&#x27;: 1}</title>
@@ -2915,7 +2915,7 @@
 <g><title>loadStageBanks: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A268: {&#x27;matched&#x27;: 1}</title>
+<g><title>stageReadChunk: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005A29C: {&#x27;matched&#x27;: 1}</title>
@@ -3287,7 +3287,7 @@
 <g><title>scriptSetObjFlag400: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FCC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetPlayerFlag200: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetPlayerFlagAndVar: {&#x27;matched&#x27;: 1}</title>
@@ -3623,7 +3623,7 @@
 <g><title>radarGetBlipEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800638C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getRadarBlipSlotData: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setBlipPos: {&#x27;matched&#x27;: 1}</title>
@@ -4001,7 +4001,7 @@
 <g><title>getPadSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006F060: {&#x27;matched&#x27;: 1}</title>
+<g><title>getRumbleInitResult: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>seqLoadEnvelope: {&#x27;matched&#x27;: 1}</title>
@@ -5042,7 +5042,7 @@
 <g><title>func_80082E60: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80082E90: {&#x27;matched&#x27;: 1}</title>
+<g><title>randomNext: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80082EC4: {&#x27;matched&#x27;: 1}</title>

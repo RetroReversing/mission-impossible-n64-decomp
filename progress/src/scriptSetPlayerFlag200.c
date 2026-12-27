@@ -1,0 +1,7 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+s32 setPlayerFlag200();
+s32 scriptStackTop();
+
+/* Script command: sets or clears player flag 0x200 from script arg 2. */ void scriptSetPlayerFlag200(s32 ctx, s32 scriptArgs) {
+    setPlayerFlag200(scriptStackTop(scriptArgs, 2) & 0xFF);
+}
