@@ -22,7 +22,7 @@ M2C_UNK osMotorStop(void *);                        /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern u8 numControllers;
 extern u8 D_8008E722;
-extern M2C_UNK D_800A2B30;
+extern M2C_UNK padMsgQueue;
 extern M2C_UNK D_800A2B80;
 extern M2C_UNK D_800A2F58;
 extern u8 rumblePakMask;
@@ -39,7 +39,7 @@ void func_8006EC70(s32 arg0) {
             osRecvMesg(&D_800A2B80, &sp10, 1);
         }
         temp_s0 = (void *)((temp_s1 * 0x68)); temp_s0 = (void *)((char *)temp_s0 + (s32)(&D_800A2F58));
-        *(&D_800A3100 + temp_s1) = osMotorInit(&D_800A2B30, temp_s0, temp_s1);
+        *(&D_800A3100 + temp_s1) = osMotorInit(&padMsgQueue, temp_s0, temp_s1);
         osMotorStop(temp_s0);
         if (D_8008E722 != 0) {
             osSendMesg(&D_800A2B80, 0, 0);

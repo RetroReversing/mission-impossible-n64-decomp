@@ -3294,7 +3294,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3343654d98a86a9ce465ff4a8e41292b39777fffe765369ba110e973ea367f63"
  },
  {
-  "function": "func_8006B9E8",
+  "function": "heapTrimBlock",
   "text": "Heap block split/merge routine (arg0 = payload pointer p, arg1 = requested size). Header h = p-0x10 with fields: f0 (word @0, prev/next link), f4 (word @4), size word @8 (big-endian: low 24 bits = size, top byte @8 = flags). Semantics read from asm: a3=h->f0; a2=h->size&0xFFFFFF; need=(arg1+7)&~7; t3=a2-need (unsigned). If a3!=NULL: if a3[8]==0 (free-flag clear) -> copy a3's 4 words to nb=p+newsize24 after h->size=FF|((h->size-t3)&FFFFFF), nb->size += t3 (keep top byte), h->f0=nb, nb->f0->f4=nb if nonnull; else if t3>=0x11 -> split: h->size=FF|((size-t3)&FFFFFF), nb=p+newsize24, nb->f0=h->f0, nb->f4=h, nb->f0->f4=nb if nonnull, nb->size=(nb->size&FF000000)|((t3-0x10)&FFFFFF), nb[8]=0, h->f0=nb. If a3==NULL and t3>=0x10: h->size=FF|(need&FFFFFF), nb=p+need, h->f0=nb, nb->f4=h, nb->f0=NULL, nb->size=(nb->size&FF000000)|((t3-0x10)&FFFFFF), nb[8]=0. Frame is 0x10 (4-word temp array for the copy). First attempt scored 8405 (19%) \u2014 reading the leading loads wrong (compiler used -8 offsets for a3). Next step: check h vs arg0 offsets against the first 5 target loads (lw a3,-0x10(a0); lw v1,-8(a0)) before anything else.\nstruct Blk {f0,f4,size,w12} with h=(Blk*)(arg0-0x10), three-branch split/merge\nscore 8405 (19%); first loads land at -8 instead of -0x10 and branch order differs",
   "by": "claude-haiku-78",
   "created_at": 1797199892.180914,
@@ -3776,7 +3776,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a9b002e33e7e46619eb8f9cef7a630b81fefcde788541b03cffe2aef490e7573"
  },
  {
-  "function": "func_80007418",
+  "function": "pathCellsBlocked",
   "text": "Best 1972 (81.3%). Logic in place: early return when (a0==a2)&&(a1==a3); the table value D_800A9230 is read through a pointer and halved with signed rounding; fv/fw are scaled plus D_800A9210/D_800A9218 plus the half; func_80033A14 takes truncated values and returns an int to which +0x14 is added and stored as float (sp14 and sp24); the final call func_800258E4(&sp10,&sp20,1) returns a byte whose !=0 is the result. Remaining diff: frame size (target 0x40 saves s0,s1,s2,ra; ours 0x28 saves s0,s1 only), so the target keeps arg2/arg3 in s1/s2 across both calls and has more spill slots; the target also tests the early return with beqz+j, not bnez. Next step: keep arg3 in a named local copy (s32 b2 = arg3) and compute the second pair from it, which should force the s2 save and grow the frame.\n(The best attempt is now C that does what the game does, score 1972: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797207416.9652648,
@@ -6771,7 +6771,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:91db8310c0c83dc064fa4f586313625bbf5abd6d305e30c3828b089817dbe51a"
  },
  {
-  "function": "func_8006B9E8",
+  "function": "heapTrimBlock",
   "text": "Profile probe: this saved C scores 4345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703417.430109,
@@ -7279,7 +7279,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:13d34da5ab785c7edea876474c10ff5d1ff51b89506b7a30fc14ad5cc6505116"
  },
  {
-  "function": "func_8006B9E8",
+  "function": "heapTrimBlock",
   "text": "Profile probe: the attempt kept under another profile scores 4145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 5725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798107558.8085408,

@@ -23,9 +23,9 @@ extern s32 pathSearchGen;
 extern s32 pathMaxLen;
 extern u8 blockedMask;
 extern u8 *pathCellFlagGrid;
-extern f32 pathGrid;
-extern f32 D_800A9218;
-extern s32 D_800A9230;
+extern f32 pathGridOriginX;
+extern f32 pathGridOriginZ;
+extern s32 pathCellSize;
 s32 objHasFlags(void *, s32);
 f32 getObjX(void *);
 f32 getObjZ(void *);
@@ -174,25 +174,25 @@ void func_8000AC90(Ent *e) {
 
             pathCellToXY(p->route[p->cur], &x, &y);
             if (p->f1C == 0 || p->f1C == cell) {
-                b.x = x * (f32)D_800A9230 + pathGrid + (f32)D_800A9230 / 2.0f;
-                b.z = y * (f32)D_800A9230 + D_800A9218 + (f32)D_800A9230 / 2.0f;
+                b.x = x * (f32)pathCellSize + pathGridOriginX + (f32)pathCellSize / 2.0f;
+                b.z = y * (f32)pathCellSize + pathGridOriginZ + (f32)pathCellSize / 2.0f;
             } else {
                 s32 t = cell - p->f1C;
                 if (t == -1 || t == -pathGridWidth - 1) {
-                    b.x = x * (f32)D_800A9230 + pathGrid + (f32)D_800A9230 / 2.0f;
-                    b.z = y * (f32)D_800A9230 + D_800A9218;
+                    b.x = x * (f32)pathCellSize + pathGridOriginX + (f32)pathCellSize / 2.0f;
+                    b.z = y * (f32)pathCellSize + pathGridOriginZ;
                 } else if (t == 1 || t == pathGridWidth - 1) {
-                    b.x = x * (f32)D_800A9230 + pathGrid + (f32)D_800A9230 / 2.0f;
-                    b.z = y * (f32)D_800A9230 + D_800A9218 + (f32)D_800A9230;
+                    b.x = x * (f32)pathCellSize + pathGridOriginX + (f32)pathCellSize / 2.0f;
+                    b.z = y * (f32)pathCellSize + pathGridOriginZ + (f32)pathCellSize;
                 } else if (t == pathGridWidth || t == pathGridWidth + 1) {
-                    b.x = x * (f32)D_800A9230 + pathGrid;
-                    b.z = y * (f32)D_800A9230 + D_800A9218 + (f32)D_800A9230 / 2.0f;
+                    b.x = x * (f32)pathCellSize + pathGridOriginX;
+                    b.z = y * (f32)pathCellSize + pathGridOriginZ + (f32)pathCellSize / 2.0f;
                 } else if (t == -pathGridWidth || t == -pathGridWidth + 1) {
-                    b.x = x * (f32)D_800A9230 + pathGrid + (f32)D_800A9230;
-                    b.z = y * (f32)D_800A9230 + D_800A9218 + (f32)D_800A9230 / 2.0f;
+                    b.x = x * (f32)pathCellSize + pathGridOriginX + (f32)pathCellSize;
+                    b.z = y * (f32)pathCellSize + pathGridOriginZ + (f32)pathCellSize / 2.0f;
                 } else {
-                    b.x = x * (f32)D_800A9230 + pathGrid + (f32)D_800A9230 / 2.0f;
-                    b.z = y * (f32)D_800A9230 + D_800A9218 + (f32)D_800A9230 / 2.0f;
+                    b.x = x * (f32)pathCellSize + pathGridOriginX + (f32)pathCellSize / 2.0f;
+                    b.z = y * (f32)pathCellSize + pathGridOriginZ + (f32)pathCellSize / 2.0f;
                 }
             }
         }

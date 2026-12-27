@@ -9,7 +9,7 @@ s32 osPfsInitPak(void *, void *, s32);
 s32 osSendMesg(void *, void *, s32);
 extern u8 numControllers;
 extern u8 D_8008E722;
-extern u8 D_800A2B30[];
+extern u8 padMsgQueue[];
 extern PadRec D_800A2B68[];
 extern u8 D_800A2B80[];
 extern u8 D_800A2B98[];
@@ -41,13 +41,13 @@ extern void func_8006EA04(void *);
     badPakMask = 0;
     for (i = 0, padBit = 1; i < numControllers; i++, padBit <<= 1) {
         if (D_800A2B68[i].errno == 0) {
-            result = osPfsInitPak(D_800A2B30, &D_800A2F58[i], i);
+            result = osPfsInitPak(padMsgQueue, &D_800A2F58[i], i);
             D_800A3100[i] = result;
             if (result == 0 || (result != 1 && result != 0xA && result != 0xB)) {
                 badPakMask = padBit | badPakMask;
             } else {
                 prevErr = D_800A3100[i];
-                D_800A3100[i] = osMotorInit(D_800A2B30, &D_800A2F58[i], i);
+                D_800A3100[i] = osMotorInit(padMsgQueue, &D_800A2F58[i], i);
                 if (D_800A3100[i] == 0) {
                     rumblePakMask = padBit | rumblePakMask;
                 } else if (prevErr == 0xA) {

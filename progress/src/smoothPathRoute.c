@@ -1,6 +1,6 @@
 typedef struct { u8 pad0[0xC]; u16 *out; u16 n; u8 pad12[6]; s32 noSmooth; } Path;
 s32 traceGridLine(s32, s32, s32, s32, u8, s8);
-s32 func_80007418(s32, s32, s32, s32);
+s32 pathCellsBlocked(s32, s32, s32, s32);
 extern s32 pathGridWidth;
 extern u8 blockedMask;
 extern s32 pathMaxLen;
@@ -24,7 +24,7 @@ void smoothPathRoute(Path *route, u16 *waypoints) {
         for (i = 1; i < route->n - 1; i++) {
             y1 = waypoints[i] / pathGridWidth;
             x1 = waypoints[i] % pathGridWidth;
-            if (traceGridLine(x0, y0, x1, y1, blockedMask, 1) || func_80007418(x0, y0, x1, y1)) {
+            if (traceGridLine(x0, y0, x1, y1, blockedMask, 1) || pathCellsBlocked(x0, y0, x1, y1)) {
                 route->out[j++] = waypoints[i - 1];
                 route->out[j++] = waypoints[i];
                 if (j >= pathMaxLen - 2) {

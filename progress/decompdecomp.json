@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798338549.495726,
- "revision": 2129,
+ "saved_at": 1798338618.4549792,
+ "revision": 2132,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -776,8 +776,7 @@
   "func_80006FB0": {
    "vram": 2147512240,
    "matched_by": "manual-c854956e36c74aee",
-   "readable": false,
-   "build": "src/main/func_80006FB0.c"
+   "readable": false
   },
   "func_80007134": {
    "vram": 2147512628,
@@ -802,29 +801,25 @@
    "matched_by": "manual-9d0a77f336dc4c32",
    "readable": true
   },
-  "func_80007418": {
+  "pathCellsBlocked": {
    "vram": 2147513368,
    "matched_by": "manual-67d7c6dd79024127",
-   "readable": false,
-   "build": "src/main/func_80007418.c"
+   "readable": true
   },
   "cellDistSq": {
    "vram": 2147513792,
    "matched_by": "manual-67d7c6dd79024127",
-   "readable": false,
-   "build": "src/main/cellDistSq.c"
+   "readable": true
   },
   "nudgePathTarget": {
    "vram": 2147514216,
    "matched_by": "manual-39281c34cb1e4d03",
-   "readable": true,
-   "build": "src/ai/nudgePathTarget.c"
+   "readable": true
   },
   "findPathAStar": {
    "vram": 2147515272,
    "matched_by": "manual-39281c34cb1e4d03",
-   "readable": true,
-   "build": "src/ai/findPathAStar.c"
+   "readable": true
   },
   "func_8000817C": {
    "vram": 2147516796,
@@ -862,8 +857,7 @@
   "func_80008BE0": {
    "vram": 2147519456,
    "matched_by": "manual-2db655a900b34454",
-   "readable": false,
-   "build": "src/main/func_80008BE0.c"
+   "readable": false
   },
   "func_80008D5C": {
    "vram": 2147519836,
@@ -902,8 +896,7 @@
   "planEntityPath": {
    "vram": 2147522432,
    "matched_by": "manual-9d0a77f336dc4c32",
-   "readable": true,
-   "build": "src/ai/planEntityPath.c"
+   "readable": true
   },
   "updateEntityPath": {
    "vram": 2147523208,
@@ -974,26 +967,22 @@
   "func_8000C090": {
    "vram": 2147532944,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8000C090.c"
+   "readable": false
   },
   "func_8000C1D8": {
    "vram": 2147533272,
    "matched_by": "manual-224566795fea48f5",
-   "readable": false,
-   "build": "src/main/func_8000C1D8.c"
+   "readable": false
   },
   "worldToCellX": {
    "vram": 2147533588,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/worldToCellX.c"
+   "readable": false
   },
   "worldToCellZ": {
    "vram": 2147533732,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/worldToCellZ.c"
+   "readable": false
   },
   "pathCellIndex": {
    "vram": 2147533876,
@@ -1970,14 +1959,12 @@
   "worldToCell": {
    "vram": 2147611708,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/worldToCell.c"
+   "readable": false
   },
   "func_8001F594": {
    "vram": 2147612052,
    "matched_by": "manual-2f6059715cf24463",
-   "readable": false,
-   "build": "src/main/func_8001F594.c"
+   "readable": false
   },
   "func_8001F72C": {
    "vram": 2147612460,
@@ -2083,8 +2070,7 @@
   "func_80021B54": {
    "vram": 2147621716,
    "matched_by": "manual-b227fba303c243a9",
-   "readable": false,
-   "build": "src/main/func_80021B54.c"
+   "readable": false
   },
   "isWithinAimCone": {
    "vram": 2147623472,
@@ -7433,11 +7419,10 @@
    "readable": false,
    "build": "src/main/taskPoolFree.c"
   },
-  "func_8006B9E8": {
+  "heapTrimBlock": {
    "vram": 2147924456,
    "matched_by": "manual-67d7c6dd79024127",
-   "readable": false,
-   "build": "src/main/func_8006B9E8.c"
+   "readable": true
   },
   "func_8006BB88": {
    "vram": 2147924872,
@@ -7712,11 +7697,10 @@
    "readable": false,
    "build": "src/main/func_8006E6FC.c"
   },
-  "func_8006E730": {
+  "padThreadMain": {
    "vram": 2147936048,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8006E730.c"
+   "readable": false
   },
   "func_8006E810": {
    "vram": 2147936272,
@@ -7767,8 +7751,7 @@
   "func_8006EFEC": {
    "vram": 2147938284,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006EFEC.c"
+   "readable": false
   },
   "func_8006EFF8": {
    "vram": 2147938296,
@@ -7783,8 +7766,7 @@
   "getEepromMq": {
    "vram": 2147938320,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/getEepromMq.c"
+   "readable": false
   },
   "func_8006F01C": {
    "vram": 2147938332,
@@ -8515,8 +8497,7 @@
   "sinf": {
    "vram": 2147961840,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/sinf.c"
+   "readable": true
   },
   "sins": {
    "vram": 2147962256,
@@ -10074,7 +10055,7 @@
    "status": "open"
   },
   {
-   "name": "func_80007418",
+   "name": "pathCellsBlocked",
    "vram": 2147513368,
    "size": 424,
    "status": "open"
@@ -17136,7 +17117,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006B9E8",
+   "name": "heapTrimBlock",
    "vram": 2147924456,
    "size": 416,
    "status": "open"
@@ -17436,7 +17417,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006E730",
+   "name": "padThreadMain",
    "vram": 2147936048,
    "size": 224,
    "status": "open"
@@ -19916,6 +19897,12 @@
    "kind": "func"
   },
   {
+   "name": "pathCellsBlocked",
+   "address": 2147513368,
+   "size": 424,
+   "kind": "func"
+  },
+  {
    "name": "cellDistSq",
    "address": 2147513792,
    "size": 424,
@@ -21578,6 +21565,12 @@
    "kind": "func"
   },
   {
+   "name": "heapTrimBlock",
+   "address": 2147924456,
+   "size": 416,
+   "kind": "func"
+  },
+  {
    "name": "beginFrameDl",
    "address": 2147926104,
    "size": 128,
@@ -21641,6 +21634,12 @@
    "name": "drawText",
    "address": 2147933060,
    "size": 2008,
+   "kind": "func"
+  },
+  {
+   "name": "padThreadMain",
+   "address": 2147936048,
+   "size": 224,
    "kind": "func"
   },
   {
@@ -23708,6 +23707,12 @@
    "kind": "data"
   },
   {
+   "name": "connectedPadMask",
+   "address": 2148067104,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "numControllers",
    "address": 2148067105,
    "size": 1,
@@ -24437,6 +24442,36 @@
    "name": "curFont",
    "address": 2148149108,
    "size": 12,
+   "kind": "bss"
+  },
+  {
+   "name": "padThread",
+   "address": 2148149120,
+   "size": 944,
+   "kind": "bss"
+  },
+  {
+   "name": "padMsgQueue",
+   "address": 2148150064,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
+   "name": "padMsgBuf",
+   "address": 2148150088,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "padEventMsg",
+   "address": 2148150092,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "padStatus",
+   "address": 2148150104,
+   "size": 16,
    "kind": "bss"
   },
   {
@@ -29143,7 +29178,7 @@
   },
   {
    "address": 2148176400,
-   "type": "Grid",
+   "type": "f32",
    "source": "match"
   },
   {
@@ -30212,6 +30247,7 @@
   "camFaceNearestTarget": "camera",
   "camSetPathPoint": "camera",
   "camStepTracks": "camera",
+  "cellDistSq": "ai",
   "checkActorBoxHits": "collision",
   "checkActorSight": "ai",
   "checkAttackHit": "collision",
@@ -30297,6 +30333,7 @@
   "osEPiRawStartDma": "disk",
   "osSpTaskLoad": "gfx",
   "pathCellCost": "ai",
+  "pathCellsBlocked": "ai",
   "placeTwoShotCamera": "camera",
   "planEntityPath": "ai",
   "playAnim": "ai",
@@ -30349,6 +30386,7 @@
   "shooterTryAltAnim": "ai",
   "showImageScreen": "menu",
   "showSubtitle": "gfx",
+  "sinf": "math",
   "smoothPathRoute": "ai",
   "snapAimToActor": "collision",
   "snapCameraToRail": "camera",

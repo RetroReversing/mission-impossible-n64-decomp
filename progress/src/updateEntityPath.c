@@ -14,7 +14,7 @@ typedef struct {
 } Path;
 typedef struct { s32 f0; s32 f4; Path *path; s32 fC; s16 f10; u8 f12; } Ent;
 typedef struct { f32 ox; s32 p1; f32 oz; s32 p2[5]; s32 size; } Grid;
-extern Grid pathGrid;
+extern Grid pathGridOriginX;
 extern s32 pathGridWidth;
 extern s32 pathSearchGen;
 extern s32 pathMaxLen;
@@ -80,8 +80,8 @@ void updateEntityPath(Ent *ent, void *target, s32 arg2) {
         }
         if (path->n != 0) {
             pathCellToXY(path->route[1], &cellX, &cellY);
-            next.x = (f32)(cellX * pathGrid.size) + pathGrid.ox + (f32)(pathGrid.size / 2);
-            next.z = (f32)(cellY * pathGrid.size) + pathGrid.oz + (f32)(pathGrid.size / 2);
+            next.x = (f32)(cellX * pathGridOriginX.size) + pathGridOriginX.ox + (f32)(pathGridOriginX.size / 2);
+            next.z = (f32)(cellY * pathGridOriginX.size) + pathGridOriginX.oz + (f32)(pathGridOriginX.size / 2);
             turnToAngle(ent, wrapAngleDeg(-(atan2Rad(next.z - from.z, next.x - from.x) * 180.0f / 3.14159265358979323846) + 90.0), 0);
         } else {
             stopPathing(ent, path);

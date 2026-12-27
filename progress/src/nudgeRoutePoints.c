@@ -12,12 +12,12 @@ typedef struct {
     s32 f24;
 } Path;
 typedef struct { f32 ox; s32 p1; f32 oz; s32 p2[3]; s32 w; s32 h; s32 size; s32 count; u8 *cells; } Grid;
-extern Grid pathGrid;
+extern Grid pathGridOriginX;
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
 extern u8 blockedMask;
 static inline s32 blocked(u16 x, u16 y) {
-    return pathGrid.cells[x + y * pathGridWidth] & 0x1E;
+    return pathGridOriginX.cells[x + y * pathGridWidth] & 0x1E;
 }
 
 /* Nudges each route point one cell sideways or up/down when a wall sits on only one side and the cell two steps away is open, pulling the route off wall edges. */ void nudgeRoutePoints(Path *path, u16 *points) {
