@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x0; s16 y; s16 z0; s16 x1; s16 z1; u8 type; u8 pad; f32 slope; } Area;
 extern u32 areaCount;
 extern Area *areaTable;
@@ -35,3 +35,4 @@ s32 floorHeightAt(s32 arg0, s32 arg1, s32 arg2) {
     if (best[0] != -100000) { return best[0]; }
     return best[1];
 }
+

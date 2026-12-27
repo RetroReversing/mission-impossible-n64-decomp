@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -59,3 +59,4 @@ void func_8003C778(s16 arg0) {
     }
     do { playAnim(D_80093D5C, arg0 & 0xFFFF, 0, 0xA); } while (0);
 }
+

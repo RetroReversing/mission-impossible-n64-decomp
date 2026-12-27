@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -31,3 +31,4 @@ void func_80060D64(void *arg0, M2C_UNK arg1) {
     getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
     func_8003C208(scriptStackTop(arg1, 3));
 }
+

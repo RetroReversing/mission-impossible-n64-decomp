@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3F;
 typedef struct { Vec3F at; u8 pad0C[0x8C]; Vec3F eye; } CamView;
 typedef struct { u16 *a; u16 *b; } CamPath;
@@ -97,3 +97,4 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1
         }func_800166C4();
     }
 }
+

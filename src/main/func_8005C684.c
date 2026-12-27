@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 getActor(void *);
 s32 func_8000382C(void *, s16, s16);
 s16 func_8005A12C(void *);
@@ -15,3 +15,4 @@ void func_8005C684(void *arg0, s32 arg1) {
     temp_s0_2 = getActor(arg0);
     *(s32 *)(temp_s0_2 + 0x50) = (s32) func_8005A12C(arg0);
 }
+

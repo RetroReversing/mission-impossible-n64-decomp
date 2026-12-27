@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s32 (*fn)(s8); u16 flags; u16 pad; } SettingsItem;
 void func_8000E100(void);
 u16 func_8000E2EC(void);
@@ -156,3 +156,4 @@ u8 runSettingsMenu(void) {
     func_800526AC(&D_80089F6C);
     return result;
 }
+

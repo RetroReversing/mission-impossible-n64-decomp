@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_80046BA0(s16, s16, s16, s16);
 s16 scriptStackTop(s32, s32);
 

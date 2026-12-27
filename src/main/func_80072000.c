@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80071DD0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BC64 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008DA48 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
@@ -19,3 +19,4 @@ unsigned char *func_80072000(char *arg0, unsigned char *arg1) {
     arg0[181] = v;
     return arg1 + 1;
 }
+

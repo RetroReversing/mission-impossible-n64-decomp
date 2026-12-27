@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct {
     f32 x, y, z;
 } CamVec;
@@ -98,3 +98,4 @@ void moveCameraAlongPath(s16 speed) {
         }
     }
 }
+

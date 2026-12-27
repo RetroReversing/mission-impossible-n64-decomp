@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 findPathAStar(void *, s16, s16, s32 *, s32, u8 *);
-s32 func_80008F2C(void *, u8 *);
+s32 nudgeRoutePoints(void *, u8 *);
 s32 func_80009200(void *, u8 *);
 extern s32 pathGridWidth;
 extern s32 D_800B992C;
@@ -66,7 +66,7 @@ s32 findPathRoute(Arg0 *arg0) {
 block_10:
             arg0->m10 = (u16) var_v1;
         }
-        func_80008F2C(arg0, sp18);
+        nudgeRoutePoints(arg0, sp18);
         func_80009200(arg0, sp18);
         arg0->m12 = 1;
         temp_v1 = arg0->mC[arg0->m10 - 1];
@@ -80,3 +80,4 @@ block_10:
     }
     return var_v0;
 }
+

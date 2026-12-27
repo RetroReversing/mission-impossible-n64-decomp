@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 findInteractor(s32, s16);
 s32 getActor(s32);
 s32 getInteractorList(void *);

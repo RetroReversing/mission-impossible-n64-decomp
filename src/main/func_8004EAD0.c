@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 id; s16 x; s16 y; } Icon;
 typedef struct { s32 w[8]; } Save;
 extern Icon D_80089CFC[];
@@ -244,3 +244,4 @@ void func_8004EAD0(void) {
     }
     }
 }
+

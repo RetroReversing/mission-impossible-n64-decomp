@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; u8 unk4; u8 unk5; } Font_;
 u8 *func_800287E0(void);
 void func_80028804(u8 *);
@@ -68,3 +68,4 @@ void func_8005200C(void) {
     func_8003B590(0x113, 0x1E, 0x46);
     menuButtonLatch = 1;
 }
+

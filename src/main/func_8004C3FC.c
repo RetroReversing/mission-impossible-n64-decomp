@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 func_80028820(s32, s32);
 s32 func_8002882C(s32);
 void func_8005227C(s32, s32, s32, s16, s32, s32);
@@ -69,3 +69,4 @@ void func_8004C3FC(u8 *arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4) {
     func_800527D4(&sp18, func_80028820(arg4, *(u16 *)((u8 *)&menuTitles + (lastMenuSel * 6))));
     func_8006C0D8(sp18);
 }
+

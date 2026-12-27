@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80215D14 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800E6078 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8013A370_code_8011AD30 in PAPER MARIO (local match library) (matched), with its names changed by decompdecomp */
@@ -12,3 +12,4 @@ extern s16 activeSlot;
 void func_80043114(s16 arg0) {
     activeSlot = arg0;
 }
+

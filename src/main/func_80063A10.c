@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { u16 count; u16 flags; s32 off[1]; } Hdr;
 typedef struct { Hdr *h; s32 time; u16 x; u16 y; } Rec;
@@ -123,3 +123,4 @@ void func_80063A10(Gfx **gfxp, s16 id, s16 alpha) {
     PKT(gfx++, 0xBA000602, 0);
     *gfxp = gfx;
 }
+

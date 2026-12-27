@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct {
     u8 lo;
     u8 hi;
@@ -7,8 +7,8 @@ typedef struct {
     u8 *entries;
 } CharTable;
 
-extern u16 D_8008E708;
-extern CharTable *D_800A2774;
+extern u16 textSpacing;
+extern CharTable *curFont;
 
 s32 func_8006CA34(u8 *str) {
     s32 total = 0;
@@ -20,14 +20,14 @@ s32 func_8006CA34(u8 *str) {
     u16 bonus;
     u8 *p;
 
-    tbl = D_800A2774;
+    tbl = curFont;
     c = *str;
     entries = tbl->entries;
     p = str + 1;
     if (c != 0) {
         lut = tbl;
         lo = lut->lo;
-        bonus = D_8008E708;
+        bonus = textSpacing;
         do {
             u32 ch = c & 0xFF;
             if (ch >= lo && ch <= lut->hi) {
@@ -39,3 +39,4 @@ s32 func_8006CA34(u8 *str) {
     }
     return total & 0xFFFF;
 }
+

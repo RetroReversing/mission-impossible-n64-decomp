@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void objSetFlags(void *, s32);
 void func_800040A0(void *, s32);
 s32 findInteractor(s32, s32);
@@ -26,3 +26,4 @@ void func_8005EDCC(void *arg0, s32 arg1) {
     }
     func_800040A0(p, scriptStackTop(arg1, 3) & 0xFF);
 }
+

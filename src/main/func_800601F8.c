@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0xC]; s16 hC; } Sub;
 typedef struct { u8 pad0[4]; Sub *sub; u8 pad8[0xA]; u8 kind; u8 pad13[5]; f32 x, y, z; } Obj;
 s32 findInteractor(s32, s16);
@@ -26,3 +26,4 @@ void func_800601F8(u8 *arg0, s32 arg1) {
         func_80028934(a->sub);
     }
 }
+

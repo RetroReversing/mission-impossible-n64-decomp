@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct Interactor {
     s32 id;                 /* 0x00 */
     u8 pad4[0xA4 - 4];
@@ -616,3 +616,4 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
     }
     return 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 f64 func_800830F0(f64);
 f64 func_800831D0(f64);
 extern f64 D_80092CC0;
@@ -27,3 +27,4 @@ void rotateVecXZ(f32 arg0, f32 *arg1, f32 *arg2) {
     *arg1 = temp_fs1_2;
     *arg2 = (f32) temp_fs0_2;
 }
+

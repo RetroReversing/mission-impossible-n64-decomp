@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 f32 wrapAngleDeg(f32);
 extern s8 zClipMode;
 extern s8 xClipMode;
@@ -48,3 +48,4 @@ void func_8004717C(f64 arg0) {
     zClipMode = side1(t);
     xClipMode = side2(t);
 }
+

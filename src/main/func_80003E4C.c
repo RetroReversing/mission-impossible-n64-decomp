@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern s32 osTvType;
 
 typedef struct {
@@ -46,3 +46,4 @@ void func_80003E4C(void *arg0, void *arg1, s16 arg2) {
         a->m14 |= 8;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern u16 curWeaponId;
 extern s16 weaponPower;
 extern s32 D_80093EEC;
@@ -36,3 +36,4 @@ void func_8003C3F0(s32 arg0) {
     }
     playerFlags &= 0xFFF7FFFF;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 objClearFlags();
 s32 floorHeightAt();
 void func_80000724(void *arg0)
@@ -22,3 +22,4 @@ void func_80000724(void *arg0)
     *((s16 *) (((char *) temp_s2) + 0x82)) = var_s1;
   }
 }
+

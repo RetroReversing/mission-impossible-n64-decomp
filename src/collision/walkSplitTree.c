@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct Node { struct Node *a; struct Node *b; s16 axis; s16 limit; } Node;
 typedef struct { u8 pad0[0x10]; u16 flags; } Model;
 u8 func_800340F0(void *);

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8009AE8C in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B589C in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800483B0 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ void func_80063300(void) {
     func_800633E4();
     func_80066C80();
 }
+

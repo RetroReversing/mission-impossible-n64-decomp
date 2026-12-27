@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 b[4]; } Str4;
 typedef struct { u8 pad[0x12]; Str4 id; u8 p2[6]; u32 crc; } Save;
 extern Str4 saveGameId;
@@ -35,3 +35,4 @@ s32 writeSaveSlot(s16 arg0) {
     handleEepromResult(ret);
     return ret;
 }
+

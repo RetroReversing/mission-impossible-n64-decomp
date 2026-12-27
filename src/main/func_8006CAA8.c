@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx;
 #define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -30,3 +30,4 @@ void func_8006CAA8(Gfx **arg0, s16 x0, s16 y0, s16 x1, s16 y1) {
     gSPScisTextureRectangle(gfx++, x0 << 2, y0 << 2, x1 << 2, y1 << 2, 0, 0, 0, 0x400, 0x400);
     *arg0 = gfx;
 }
+

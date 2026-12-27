@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to osJamMesg in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007CBD0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -127,3 +127,4 @@ extern void osStartThread(OSThread *);
     __osRestoreInt(savedInterruptMask);
     return 0;
 }
+

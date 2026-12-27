@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 struct Actor;
 typedef struct {
@@ -135,3 +135,4 @@ V3 func_800224A8(Actor *arg0, Ray *ray, u8 arg2) {
     }
     return ret;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8007D420 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004948C in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80001764 in NBA IN THE ZONE 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -14,3 +14,4 @@ extern s8 D_800BAF80;
 void func_80046B24(void) {
     D_800BAF80 = 0;
 }
+

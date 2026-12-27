@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to _getRate in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E28C in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80019E2C in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -69,3 +69,4 @@ y=(tab[(s32)(mant*D_800933F8)-8]+(double)exp2)*D_80093400/D_80093408;z=D_8009341
 while(power){if(power&1)z*=y;power>>=1;y*=y;}
 z*=z;z*=z;z*=z;whole=(s16)(s32)z;*fracOut=(s16)(s32)((z-(double)(float)whole)*D_80093418);return whole;
 }
+

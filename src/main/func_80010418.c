@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0x12]; u8 a12; u8 a13; u8 p14[4]; V pos; } O;
 s32 func_80002624(void *, s32);
@@ -35,3 +35,4 @@ void func_80010418(void) {
     list++; i++;
     }
 }
+

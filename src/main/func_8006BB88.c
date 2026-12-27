@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct Blk { struct Blk *next; struct Blk *prev; unsigned used:8; unsigned size:24; u32 padding; } Blk;
 void *taskAlloc(s32);
 void *memcpy(void *, const void *, u32);
@@ -74,3 +74,4 @@ void *func_8006BB88(Blk *arg0, u32 arg1) {
     }
     return p;
 }
+

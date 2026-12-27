@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } CamVec;
 typedef struct { s16 x0, y, z0, x1, unk8, z1; } CamWall;
 typedef struct {
@@ -91,3 +91,4 @@ void clampCameraToWall(u8 mode, CamWall *w, CamVec *target) {
         cameraTrail.b[cameraTrail.n].y -= 10.0f;
     }
 }
+

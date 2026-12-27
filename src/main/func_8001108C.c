@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_800166C4(void);
 extern f32 viewOrigin, D_800BABA8, viewOriginZ, D_800BAB24, D_800BAB28, D_800BAB2C, D_800BAB60;
 extern u16 camMode;
@@ -42,3 +42,4 @@ void func_8001108C(s16 arg0, Act *arg1, Act *arg2, s16 arg3, s16 arg4, s16 arg5,
     playAnim(arg2->m4, 0x2E, 0, 10);
     func_800166C4();
 }
+

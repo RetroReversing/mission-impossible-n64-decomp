@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 func_8003C348(s32);
 s32 getPlayer(void);
 
@@ -69,3 +69,4 @@ void func_8001EBBC(void *arg0, void *arg1, f32 *arg2, f32 arg3) {
         *(f32 *)((u8 *)arg1 + 4) = (f32)*(s16 *)(temp_s1 + 0x3E);
     }
 }
+

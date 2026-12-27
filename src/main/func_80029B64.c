@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } Pt3s;
 typedef struct {
     s32 pad0[0x20];
@@ -143,3 +143,4 @@ void func_80029B64(Pt3s *arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5)
     p->life = -1;
     NEXT();
 }
+

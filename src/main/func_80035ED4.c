@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8005CBDC in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80023934 in Supercross (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8040E964 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ void func_80035ED4(void) {
         D_80088DC0 = 0;
     }
 }
+

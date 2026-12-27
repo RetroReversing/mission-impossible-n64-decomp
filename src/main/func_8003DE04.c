@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8001D410 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002FC54 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004186C in MS. PAC-MAN MM (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ extern M2C_UNK D_80093DA0;
 M2C_UNK *func_8003DE04(void) {
     return &D_80093DA0;
 }
+

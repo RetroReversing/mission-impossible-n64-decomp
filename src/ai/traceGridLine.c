@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 pathCellIndex(s32, s32);
 extern s32 pathGridWidth;
 extern u8 *pathCellFlagGrid;
@@ -79,3 +79,4 @@ s32 traceGridLine(s32 x0, s32 y0, s32 x1, s32 y1, u8 mask, s8 checkNeighbours) {
     }
     return 0;
 }
+

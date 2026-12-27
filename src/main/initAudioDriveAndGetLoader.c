@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80059580 in Milos_Astro_Lanes (local match library) (matched), with its names changed by decompdecomp */
 /* identical to initAudioDriveAndGetLoader in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005B6F0 in Supercross (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@ M2C_UNK *initAudioDriveAndGetLoader(u8 **arg0) {
     *arg0 = __base_D_8013D7E0;
     return &func_800728E8;
 }
+

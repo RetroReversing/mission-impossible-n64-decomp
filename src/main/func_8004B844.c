@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s16 id; s16 x; s16 y; } Icon;
 typedef struct Msg {
@@ -140,3 +140,4 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
     func_8006C0D8(g);
     return ret;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void memcpy(s32 *, void *, s32);
 extern s32 radarBodies;
 extern s16 radarBodyCount;
@@ -17,3 +17,4 @@ void func_80055C90(s32 arg0) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to _timeToSamples in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C3EC in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80017F1C in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -85,3 +85,4 @@ extern f64 D_80093068;
 s32 _timeToSamples(void *arg0, s32 arg1) {
     return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_80093060) + D_80093068) & ~0xF;
 }
+

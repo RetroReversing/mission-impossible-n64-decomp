@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0xC]; u16 type; } Info;
 typedef struct { s32 id; Info *info; u8 pad8[0xA]; u8 kind; } Actor;
 typedef struct { char *name; u8 pad4[0x60]; Actor *target; u16 sound; u8 pad6A[0x12]; s16 count; u8 flags; } Item;
@@ -70,3 +70,4 @@ s16 func_80058C5C(void *arg0, s32 arg1) {
     }
     return taskIdOf(q->name);
 }
+

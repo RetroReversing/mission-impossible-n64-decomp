@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80073D50 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004D750 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007EE30 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -75,3 +75,4 @@ void func_80071638(s32 *arg0, s32 arg1, s32 arg2) {
         } while (var_v1 < arg2);
     }
 }
+

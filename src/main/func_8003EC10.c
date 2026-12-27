@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct {
     s32 f0;
     u16 id;
@@ -846,3 +846,4 @@ void func_8003EC10(s16 arg0) {
         func_80053A60(D_80093D5C, flags | kind);
     }
 }
+

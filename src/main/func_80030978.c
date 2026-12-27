@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Packet;
 typedef struct { f32 m[4][4]; } FMtx;
 typedef struct { s32 m[16]; } MtxL;
@@ -47,7 +47,7 @@ u32 getFrameCount(void);
 extern u8 D_80093AE6;
 extern Vtx *D_80093BE8;
 extern s32 D_80093BF0;
-extern FMtx D_80093C78;
+extern FMtx camViewMtx;
 extern u16 D_800B994A;
 extern s16 D_800B994C;
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -131,9 +131,9 @@ void func_80030978(Packet **arg0, Rec *p) {
         rotate(p, &rot);
     }
     if (p->type < 11) {
-        guMtxCatF(&rot, &D_80093C78, &m);
+        guMtxCatF(&rot, &camViewMtx, &m);
     } else {
-        m = D_80093C78;
+        m = camViewMtx;
     }
     if (D_800B994A != 2) {
         PKT(0xBA001402, 0);
@@ -285,3 +285,4 @@ void func_80030978(Packet **arg0, Rec *p) {
     osWritebackDCache(v, (vp - v) * 0x40);
     *arg0 = gfx;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } V3f;
 typedef struct { f32 ox; s32 p1; f32 oz; s32 p2[5]; s32 size; } Grid;
 extern Grid pathGrid;
@@ -16,3 +16,4 @@ s32 func_80008BE0(V3f *p, u16 cell) {
     if (p->x > x0 && p->x < x1 && p->z > y0 && p->z < y1) return 1;
     return 0;
 }
+

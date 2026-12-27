@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef unsigned char uch;
 typedef unsigned short ush;
 typedef unsigned long ulg;
@@ -104,3 +104,4 @@ s32 func_80069954(struct huft *tl, struct huft *td, s32 bl, s32 bd) {
     infBitCount = k;
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 func_80071670(void *, s32, s32, s32, s32);
 extern s32 audioVoiceCount;
 extern void *audioChans;
@@ -39,3 +39,4 @@ s32 func_8006F6F0(s32 arg0) {
     }
     return 0;
 }
+

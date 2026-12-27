@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern unsigned char D_800898F1;
 void func_8000EC48();
@@ -65,3 +65,4 @@ void func_80047B04(s32 arg0) {
     updateObjects(arg0);
     func_80019198();
 }
+

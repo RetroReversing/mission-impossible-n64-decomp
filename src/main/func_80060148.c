@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80060098 (matched), with its names changed by decompdecomp */
 s16 scriptStackTop(s32, s32);
 s32 findInteractor(s32, s16);
@@ -19,3 +19,4 @@ void func_80060148(void *arg0, s32 arg1) {
     temp_s0_2 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
     func_80003E4C(temp_s0_2, sp10, scriptStackTop(arg1, 6));
 }
+

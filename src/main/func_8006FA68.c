@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct E8D72C {
     u8 pad0[0x40];
     s32 f40;
@@ -29,3 +29,4 @@ s32 func_8006FA68(s32 owner, s16 value) {
     }
     return matchCount;
 }
+

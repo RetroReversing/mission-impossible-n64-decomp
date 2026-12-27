@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void applyWeaponSettings(void);
 void func_800536B0(s32, u16, s32);
 void playAnim(s32, u16, s32, s32);
@@ -29,3 +29,4 @@ void func_8003CE08(u16 arg0, u8 arg1) {
         playAnim(D_80093D5C, arg0, 0, 0xA);
     }
 }
+

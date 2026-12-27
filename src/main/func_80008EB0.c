@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern s32 D_800861BC;
 extern s32 D_800861C0;
 extern s32 D_800A7A54;
-extern s32 D_800B9928;
+extern s32 pathMaxNodes;
 
 void *func_80008EB0(s32 arg0) {
     s32 temp_a1;
@@ -19,7 +19,7 @@ void *func_80008EB0(s32 arg0) {
         D_800A7A54 += 1;
     }
     temp_a1 = var_a2 & 0xFFFF;
-    if (temp_a1 < (D_800B9928 - 1)) {
+    if (temp_a1 < (pathMaxNodes - 1)) {
         base = base + (temp_a1 * 0x18);
         *(s16 *)(base + 8) = arg0;
         *temp_v1 = var_a2;
@@ -27,3 +27,4 @@ void *func_80008EB0(s32 arg0) {
     }
     return NULL;
 }
+

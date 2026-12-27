@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern s32 D_80086280;
 
 void func_80012520(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
@@ -14,3 +14,4 @@ void func_80012520(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
     *arg3 = (f32) *(s16 *)(temp_v1);
     *arg4 = (f32) *(s16 *)(temp_v1 + 2);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 getInteractorList(char *);
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
@@ -24,3 +24,4 @@ void func_8005D62C(void *arg0, s32 arg1) {
     wrapAngleDeg(temp_fs0);
     turnToAngle(temp_s0_2, (s16) (s32) temp_fs0, scriptStackTop(arg1, 5));
 }
+

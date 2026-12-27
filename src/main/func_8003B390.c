@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_8000E100(void);
 u16 func_8000E2E0(void);
 u8 func_80027828(s16);
 s32 func_80035DCC(void);
 void func_80035E04(void);
-void func_80048C1C(s8);
+void setMenuButtonLatch(s8);
 u8 func_80048C68(void);
 u8 func_80055524(void);
 void func_8006C9BC(u8);
@@ -32,7 +32,7 @@ s32 func_8003B390(s16 arg0) {
         if (arg0 != 0) {
             func_80035E04();
         }
-        func_80048C1C(1);
+        setMenuButtonLatch(1);
         return 0;
     }
     func_80052618(D_800892E8);
@@ -63,6 +63,7 @@ if (func_80048C68()) { if ((func_8000E2E0() & 0x8000) || (func_8000E2E0() & 0x40
     if (arg0 != 0) {
         func_80035E04();
     }
-    func_80048C1C(1);
+    setMenuButtonLatch(1);
     return ret;
 }
+

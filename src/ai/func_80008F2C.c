@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct {
     s16 x0, y0, x1, y1;
     u16 id;
@@ -22,26 +22,27 @@ static inline s32 blocked(u16 x, u16 y) {
     return pathGrid.cells[x + y * pathGridWidth] & 0x1E;
 }
 
-void func_80008F2C(Path *p, u16 *pt) {
+/* Nudges each route point one cell sideways or up/down when a wall sits on only one side and the cell two steps away is open, pulling the route off wall edges. */ void func_80008F2C(Path *path, u16 *points) {
     s32 i;
     s32 x, y;
 
-    for (i = 0; i < p->n; i++) {
-        y = pt[i] / pathGridWidth;
-        x = pt[i] % pathGridWidth;
+    for (i = 0; i < path->n; i++) {
+        y = points[i] / pathGridWidth;
+        x = points[i] % pathGridWidth;
         if (x + 1 < pathGridWidth && x - 1 >= 0 && y + 1 < pathGridHeight && y - 1 >= 0) {
             if (blocked(x + 1, y) && !blocked(x - 1, y) && x >= 3 && !blocked(x - 2, y)) {
-                pt[i] -= 1;
+                points[i] -= 1;
             }
             if (blocked(x - 1, y) && !blocked(x + 1, y) && x < pathGridWidth - 2 && !blocked(x + 2, y)) {
-                pt[i] += 1;
+                points[i] += 1;
             }
             if (blocked(x, y + 1) && !blocked(x, y - 1) && y >= 3 && !blocked(x, y - 2)) {
-                pt[i] -= pathGridWidth;
+                points[i] -= pathGridWidth;
             }
             if (blocked(x, y - 1) && !blocked(x, y + 1) && y < pathGridHeight - 2 && !blocked(x, y + 2)) {
-                pt[i] += pathGridWidth;
+                points[i] += pathGridWidth;
             }
         }
     }
 }
+

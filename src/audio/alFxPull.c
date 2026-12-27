@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alFxPull in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxPull in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009E160 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vert;
 typedef struct { s32 m[16]; } MtxL;
@@ -133,3 +133,4 @@ void updateAndDrawPart(Cmd **dlPtr, Part *part) {
     { Cmd *cmd = dl++; cmd->w0 = 0xB6000000; cmd->w1 = 0x60000; }
     *dlPtr = dl;
 }
+

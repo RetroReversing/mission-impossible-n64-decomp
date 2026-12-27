@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { u16 m0; u16 m2; u16 m4; s16 m6; s16 m8; s16 mA; s16 mC; u16 mE; u16 m10; } Info;
 typedef struct { s16 id; s16 pad[2]; } Item;
@@ -178,3 +178,4 @@ s32 runSelectMenu(s16 arg0) {
         }
     }
 }
+

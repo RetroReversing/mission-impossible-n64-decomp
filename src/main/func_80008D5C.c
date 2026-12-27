@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,12 +24,12 @@ s32 nudgePathTarget(void *, s32);                     /* extern */
 s32 findPathRoute(void *);                          /* extern */
 extern s32 pathGridWidth;
 extern s32 pathSearchGen;
-extern s32 D_800B9928;
+extern s32 pathMaxNodes;
 
 void func_80008D5C(void *arg0) {
     s32 temp_hi;
 
-    clearPathGrid(D_800B9928);
+    clearPathGrid(pathMaxNodes);
     temp_hi = (s32) M2C_FIELD(arg0, u16 *, 0xA) % (s32) pathGridWidth;
     M2C_FIELD(arg0, s16 *, 0x10) = 0;
     M2C_FIELD(arg0, u16 *, 4) = (u16) temp_hi;
@@ -42,3 +42,4 @@ void func_80008D5C(void *arg0) {
         }
     }
 }
+

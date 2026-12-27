@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to __osSpSetPc in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80085010 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSpSetPc in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -56,3 +56,4 @@ s32 __osSpSetPc(s32 pc) {
     }
     return ret;
 }
+

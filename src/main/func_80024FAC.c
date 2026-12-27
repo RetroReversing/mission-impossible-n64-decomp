@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } Box;
 typedef struct { V a; V b; V ab; V p24; V p30; V p3C; s16 face; s16 p4A; f32 p4C[3]; V hit; f32 dx, dy, dz; f32 p70; f32 slopeY; f32 p78; f32 p7C[3]; f32 ang; f32 len; } R;
@@ -25,3 +25,4 @@ V func_80024FAC(Box *box, R *r) {
     }
     return out;
 }
+

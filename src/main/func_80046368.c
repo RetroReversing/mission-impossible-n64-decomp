@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,9 +20,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern u8 D_80095FE0;
-extern M2C_UNK D_80095FE8;
+extern M2C_UNK saveSlotState;
 
 u8 func_80046368(void) {
-    memset(&D_80095FE8, -1, 0x10);
+    memset(&saveSlotState, -1, 0x10);
     return D_80095FE0;
 }
+

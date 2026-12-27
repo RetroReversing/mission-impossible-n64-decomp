@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80083D50 in TOM AND JERRY (matched), with its names changed by decompdecomp */
 /* identical to stringCompare in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004AB70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80083610 in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to strCompare in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Compares two NUL-terminated strings like strcmp, scanning a word at a time once aligned. */ s32 func_80083610(const u8 *lhs, const u8 *rhs)
 {
   s32 diff;
@@ -51,3 +51,4 @@
       return diff;
   }
 }
+

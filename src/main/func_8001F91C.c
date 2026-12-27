@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x1D]; u8 flags; u8 pad1E[0x8A]; void *owner; } Box;
 typedef struct { s32 unk0; Box *box; u8 pad8[0xA]; u8 type; } Obj;
 typedef struct { u8 pad0[0x5C]; Obj *hit; s32 unk60; } Actor;
@@ -45,3 +45,4 @@ u8 func_8001F91C(Actor *arg0, void *arg1, void *arg2, f32 arg3, s16 n, u8 arg5) 
     } while (again && tries < 11);
     return ret;
 }
+

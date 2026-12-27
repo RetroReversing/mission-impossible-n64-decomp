@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern u8 D_8008E721;
 extern u8 D_800A2B6A[];
 extern u8 D_800A2B6B[];
@@ -31,3 +31,4 @@ void func_8006E480(s32 arg0, s8 *arg1, s8 *arg2) {
     *arg2 = 0;
     *arg1 = 0;
 }
+

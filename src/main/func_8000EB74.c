@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern f32 D_800BAB24;
 extern f32 D_800BAB28;
 extern f32 D_800BAB2C;
@@ -21,3 +21,4 @@ void func_8000EB74(void) {
         D_800BAB2C = viewOriginZ;
     }
 }
+

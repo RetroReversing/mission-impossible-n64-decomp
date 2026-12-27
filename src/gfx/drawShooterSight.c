@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Packet;
 typedef struct { s16 x; s16 y; s16 z; u16 flag; s16 s; s16 t; u8 r; u8 g; u8 b; u8 a; } Vert;
 typedef struct { char pad0[0x18]; f32 x; f32 y; f32 z; } Obj;
@@ -48,3 +48,4 @@ void drawShooterSight(Packet **arg0) {
     PKT(0xB7000000, 0x1000);
     *arg0 = gfx;
 }
+

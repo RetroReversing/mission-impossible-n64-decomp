@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad0[0x12]; u8 type; u8 pad13[5]; Vec3 pos; } Body;
 typedef struct { s16 x; s16 scale; s16 z; } Map;
@@ -80,3 +80,4 @@ void drawRadar(s32 gfx) {
         }
     }
 }
+

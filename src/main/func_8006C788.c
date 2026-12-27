@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void taskPoolFree(s32);
 extern s32 D_8008E6E4;
 extern s32 D_8008E6EC;

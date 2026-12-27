@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern u8 *radarBlips;
 
 void func_800638C8(s16 arg0, void **arg1) {

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { s16 x, y, z; } S3;
 typedef struct { u8 r, g, b; } Trio;
@@ -233,3 +233,4 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
         ADD_DECAL(h)
     }
 }
+

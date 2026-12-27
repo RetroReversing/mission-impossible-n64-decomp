@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z, flag, s, t; u8 r, g, b, a; } Vertex;
 typedef struct { u32 w0, w1; } Cmd;
 typedef struct { s16 x, y, z; } Pos;
@@ -63,3 +63,4 @@ void func_80056C24(Cmd **arg0, Obj *arg1) {
     D_800B9954 = (v < D_800BA8B0) ? v : D_800BA8B0 - 0xF0;
     *arg0 = g;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 f32 func_8000EC98(void);
 f32 wrapAngleDeg(f32);
 extern f64 D_80091918;
@@ -32,3 +32,4 @@ void func_80033F54(void) {
     }
     D_800A9898 = r;
 }
+

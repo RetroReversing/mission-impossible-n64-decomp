@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern s32 playAnim(void *, s32, s32, s32);
 
 void stopPathing(void *arg0, void *arg1) {
@@ -27,3 +27,4 @@ void stopPathing(void *arg0, void *arg1) {
     *(u16 *)((u8 *)arg1 + 0x12) = 0xFFFF;
     *(u16 *)((u8 *)arg1 + 0x10) = 0xFFFF;
 }
+

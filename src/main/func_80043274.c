@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern u16 slotCount;
 extern u8 slotTable[];
 typedef struct { u16 f0; s16 f2; u8 pad[12]; } Slot800A8E94;
@@ -23,3 +23,4 @@ void *func_80043274(s32 arg0) {
     __shared_return_1n:
     return slotTable;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_800AA400 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800115B0 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80171790 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
@@ -87,3 +87,5 @@ s32 func_8007DC20(void)
 {
   return inline_fn(0 - 1);
 }
+
+

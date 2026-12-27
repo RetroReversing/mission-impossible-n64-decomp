@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_80013778(void);
 s32 loadBank(void *, u32);
 typedef struct { s32 m0; s32 m4; s32 m8; s32 mC; s32 m10; s32 e[1]; } Bank;
@@ -22,3 +22,4 @@ void func_800136D4(void *arg0) {
     }
     func_80013778();
 }
+

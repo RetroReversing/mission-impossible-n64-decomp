@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8001E9BC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005DB8C in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800129EC in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ void __osPfsSelectBank(void *arg0) {
     } while (__repair_fill_index < 32);
     __osContRamWrite(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1024, __repair_fill_buffer, 0);
 }
+

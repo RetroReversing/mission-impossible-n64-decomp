@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } FV3;
 typedef struct { u32 w0, w1; } Packet;
 typedef struct { f32 m[4][4]; } FMtx;
@@ -29,11 +29,14 @@ extern s32 D_80093BE4;
 extern s32 D_80093BE8;
 extern Rec *D_80093BEC;
 extern s32 D_80093BF0;
-extern FMtx D_80093BF8;
-extern FMtx D_80093C38;
-extern FMtx D_80093C78;
+extern FMtx lookAtMtx;
+extern FMtx tiltMtx;
+extern FMtx camViewMtx;
 extern s16 D_800B994C;
 
+/* Builds the camera view: a look-at matrix from the camera direction, a pitch (tilt) matrix,
+   and their product loaded into the display list. Then ticks the timers on the active
+   effect entries, dropping any that have run out. */
 void func_800306A4(Packet **arg0) {
     Packet *gfx = *arg0;
     FV3 dir;
@@ -55,21 +58,21 @@ void func_800306A4(Packet **arg0) {
         D_80093BE8 = D_80093BE4;
     }
     getCamLookVec(&dir);
-    guLookAtF(&D_80093BF8, 0.0f, 0.0f, 0.0f, -dir.x, 0.0f, dir.z, 0.0f, 1.0f, 0.0f);
+    guLookAtF(&lookAtMtx, 0.0f, 0.0f, 0.0f, -dir.x, 0.0f, dir.z, 0.0f, 1.0f, 0.0f);
     ang = wrapAngleDeg(atan2Rad(dir.y, __builtin_sqrtf(dir.x * dir.x + dir.z * dir.z)) * 180.0f / 3.14159265358979323846) * 3.14159265358979323846 / 180.0;
     s = sinRad(ang);
     c = cosRad(ang);
-    guMtxIdentF(&D_80093C38);
-    D_80093C38.m[0][0] = 1.0f;
-    D_80093C38.m[1][1] = c;
-    D_80093C38.m[1][2] = s;
-    D_80093C38.m[2][0] = 0.0f;
-    D_80093C38.m[0][2] = 0.0f;
-    D_80093C38.m[2][2] = c;
-    D_80093C38.m[1][0] = 0.0f;
-    D_80093C38.m[0][1] = 0.0f;
-    D_80093C38.m[2][1] = -s;
-    guMtxCatF(&D_80093C38, &D_80093BF8, &D_80093C78);
+    guMtxIdentF(&tiltMtx);
+    tiltMtx.m[0][0] = 1.0f;
+    tiltMtx.m[1][1] = c;
+    tiltMtx.m[1][2] = s;
+    tiltMtx.m[2][0] = 0.0f;
+    tiltMtx.m[0][2] = 0.0f;
+    tiltMtx.m[2][2] = c;
+    tiltMtx.m[1][0] = 0.0f;
+    tiltMtx.m[0][1] = 0.0f;
+    tiltMtx.m[2][1] = -s;
+    guMtxCatF(&tiltMtx, &lookAtMtx, &camViewMtx);
     p = D_80093BEC;
     D_800B994C = -1;
     for (i = 0; i < D_80093AE0; p++, i++) {

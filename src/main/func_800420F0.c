@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { char pad[0x6A]; u16 unk6A; } Obj;
 typedef struct { Obj *obj; char pad[12]; } Ent;
 extern u16 slotCount;
@@ -22,3 +22,4 @@ void func_800420F0(void) {
         }
     }
 }
+

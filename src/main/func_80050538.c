@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { f32 x, y, z; } Vec;
 typedef struct { u8 pad[0x18]; Vec pos; } Body;
@@ -18,7 +18,7 @@ typedef struct {
 } Disp;
 extern u8 D_8008AC48[];
 extern u8 D_8008ACC0[];
-void func_80053DB4(Disp *);
+void advanceAnimTracks(Disp *);
 void func_80053CDC(Disp *);
 s32 getFrameCount(void);
 s32 func_80006D10(Disp *, s32);
@@ -34,7 +34,7 @@ void func_80050538(Cmd **arg0, Disp *disp) {
     Vec v;
     u8 *base;
 
-    func_80053DB4(disp);
+    advanceAnimTracks(disp);
     func_80053CDC(disp);
     func_80006D10(disp, getFrameCount());
     func_80005FCC(disp, &v);
@@ -65,3 +65,4 @@ void func_80050538(Cmd **arg0, Disp *disp) {
     }
     *arg0 = g;
 }
+

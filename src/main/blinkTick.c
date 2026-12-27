@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8008E8BC in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80055164 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -32,3 +32,4 @@ f32 blinkTick(void *arg0) {
     }
     return (f32) M2C_FIELD(arg0, s8 *, 0xC9);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8007EA98 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80093374 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C984 in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@ s32 func_800712C4(s32 arg0) {
     } while (var_a2 < 8);
     return (s32) ((f32) arg0 * (((f32) D_800A317C / 65536.0f) / 65536.0f));
 }
+

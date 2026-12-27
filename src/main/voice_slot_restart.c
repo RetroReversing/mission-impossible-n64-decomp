@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8008E3C4 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80054B04 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80065B7C in Gex 3 Deep Cover Gec (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ void voice_slot_restart(void *arg0, s32 arg1) {
     alSynStartVoice(&audioSynth, audioVoices + (arg1 * 0x1C), M2C_FIELD(arg0, s32 *, 4));
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
+

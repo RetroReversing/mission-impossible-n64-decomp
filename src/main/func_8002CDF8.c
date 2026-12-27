@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } Pt3s;
 typedef struct { s16 pad0[2]; Pt3s a; Pt3s b; } Box3s;
 typedef struct { s32 pad0; Box3s *box; } BoxOwner;
@@ -41,3 +41,4 @@ void func_8002CDF8(BoxOwner *arg0) {
         }
     }
 }
+

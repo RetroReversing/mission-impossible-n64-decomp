@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alLoadParam in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D4A0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80018FE0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -8064,3 +8064,4 @@ alLoadParam(void *filter, s32 paramID, void *param)
             break;
     }
 }
+

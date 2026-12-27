@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } Wall;
@@ -246,3 +246,4 @@ list++;
     arg0->cell = cell.y;
     return ret;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void objSetFlags(void *, s32);
 s32 func_800025F0(void *, s32);
 s32 objClearFlags(s32, s32);
@@ -31,3 +31,4 @@ void func_8005D2F0(void *arg0, s32 arg1) {
         objSetFlags((void *) temp_v0, 0x20);
     }
 }
+

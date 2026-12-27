@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 getFrameCount(void);
 void func_8006CA10(s16, s16, s16, s16);
-s16 func_8006CCB8(s32, s8 *);
+s16 wrappedTextHeight(s32, s8 *);
 s32 func_8006E35C(s32);
 s32 strlen(s8 *);
 extern s32 osTvType;
@@ -38,7 +38,7 @@ void func_80027B8C(s8 *arg0) {
         D_800BADD4 = arg0;
         func_8006E35C(D_800A950C);
         func_8006CA10(0x1E, 0x28, 0x104, 0x64);
-        D_800A9650 = func_8006CCB8(0, arg0);
+        D_800A9650 = wrappedTextHeight(0, arg0);
         if (D_800A9650 == 0) {
             D_800BADD4 = NULL;
             D_800B9940 = 0;
@@ -48,3 +48,4 @@ void func_80027B8C(s8 *arg0) {
         }
     }
 }
+

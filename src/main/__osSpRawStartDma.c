@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8005C520 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSpRawStartDma in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011380 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -64,3 +64,4 @@ s32 __osSpRawStartDma(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 0;
 }
+

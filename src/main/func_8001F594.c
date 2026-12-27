@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { u8 pad0[0x18]; V3 pos; u8 pad24[0x54]; u16 cell; } Actor;
@@ -34,3 +34,4 @@ void func_8001F594(Actor *arg0) {
     pathCellFlagGrid[arg0->cell] &= ~0x10;
     arg0->cell = v.y;
 }
+

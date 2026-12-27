@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { u8 pad0[0xC]; s16 top; u8 padE[0x34]; s16 ground; u8 pad44[0x2A]; u8 f6E; u8 pad6F[0x13]; s16 f82; u8 pad84[0xB44]; void *owner; } Body;
@@ -44,7 +44,7 @@ Actor *getPlayer(void);
 Level *func_8003DE04(void);
 void func_8003DE10(V3 *);
 void func_8003E738(void);
-void func_80053DB4(void *);
+void advanceAnimTracks(void *);
 void func_80054268(void *, V3 *);
 void rotateVec2Deg(f32, f32 *, f32 *);
 extern s32 osTvType;
@@ -68,7 +68,7 @@ void func_800007BC(Actor *a) {
     if (a->active != 0) {
         pathCellFlagGrid.cells[func_8000C090(&a->pos)] &= 0xFB;
     }
-    func_80053DB4(body);
+    advanceAnimTracks(body);
     func_80006D10(body, objFrameTime);
     if (a == getPlayer() && func_8003C348(0x800000)) {
         func_8003C86C();
@@ -326,3 +326,4 @@ void func_800007BC(Actor *a) {
     a->pos.z = v.z;
     body->ground = h;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { u16 count; u16 flags; s32 off[1]; } Hdr;
 typedef struct { Hdr *h; s32 time; u16 x; u16 y; } RadarBlip;
@@ -60,3 +60,4 @@ extern u64 radarDotPool[];
     PKT(gfx++, 0xB3000000, 0x04000400);
     *gfxp = gfx;
 }
+

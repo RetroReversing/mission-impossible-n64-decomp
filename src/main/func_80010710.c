@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_800166C4(void);
 extern f32 viewOrigin, D_800BABA8, viewOriginZ, D_800BAB24, D_800BAB28, D_800BAB2C;
 extern u16 camMode;
@@ -39,3 +39,4 @@ void func_80010710(void) {
         clearCameraMode(0x400); start(D_800BAC70, 0);
     }
 }
+

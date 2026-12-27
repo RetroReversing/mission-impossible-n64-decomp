@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern s32 playerFlags;
 
 void func_8003C4EC(s32 arg0) {
@@ -13,3 +13,4 @@ void func_8003C4EC(s32 arg0) {
     }
     playerFlags = var_v0;
 }
+

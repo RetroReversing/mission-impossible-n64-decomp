@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } Pt3s;
 typedef struct { u32 w0, w1; } Packet;
 typedef struct { s16 pos[3]; u16 flag; s16 uv[2]; u8 color[4]; } Vertex;
@@ -493,3 +493,4 @@ void func_800378B8(Packet **arg0, Slot *p) {
         *arg0 = gfx;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8004D10C in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007E76C in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80093048 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -53,3 +53,4 @@ extern f64 D_80092FF0;
   return D_80092FA8 / (x * D_80092F88 + D_80092FA8 + xSq * D_80092F90 + (xSq * x) * D_80092F98
          + xQuad * D_80092FA0 + (xQuad * x) * D_80092FB0 + (xQuad * xSq) * D_80092FB8);
 }
+

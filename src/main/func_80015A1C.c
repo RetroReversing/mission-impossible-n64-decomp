@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0xC]; s16 y; } Floor;
 typedef struct { s32 p0; Floor *floor; } Stand;
@@ -189,3 +189,4 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
     C.time = getFrameCount();
     set_yaw();
 }
+

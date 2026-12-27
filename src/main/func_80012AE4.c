@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x18]; f32 x; f32 y; f32 z; } Pos7C;
 typedef struct { u8 pad0[0x18]; s16 x; s16 pad1A; s16 z; u8 pad1E[0x2A]; f32 h; } Obj80;
 extern f32 D_800BAB60, D_800BAB70;
@@ -33,3 +33,4 @@ void func_80012AE4(void) {
         func_80013478(0, D_800BAB80->x, *(f32 *)((s8 *)camTarget + 0x1C) + 70.0f, D_800BAB80->z);
     }
 }
+

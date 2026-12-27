@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void memset(void *, s32, u32);
 extern u8 *areaOctantMasks;
 extern u8 D_800A7BC6[];
@@ -21,3 +21,4 @@ void func_80033B60(void) {
         }
     }
 }
+

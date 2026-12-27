@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8008ED58 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001A948 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxParamHdl in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
@@ -94,3 +94,4 @@ s32 alFxParamHdl(AlFxBank *bank, s32 id, s32 *src) {
     }
     return 0;
 }
+

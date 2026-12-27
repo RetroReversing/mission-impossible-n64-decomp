@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x0, y0, z0, x1, y1, z1; } Box;
 typedef struct { s16 pos[3]; u16 flag; s16 uv[2]; u8 color[4]; } Vertex;
 extern s32 D_80093D1C;
@@ -80,3 +80,4 @@ void func_80037708(Vertex **arg0, Box *in) {
     v++;
 
 }
+

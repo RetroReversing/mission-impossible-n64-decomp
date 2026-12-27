@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } V3;
 typedef struct { u8 pad0[4]; u16 id; u8 pad6[6]; u16 kind; u8 padE[0x10]; u16 rate; f32 frame; u8 pad24[0x3A]; u8 busy; u8 pad5F[3]; u16 unk62; u8 pad64[4]; s32 unk68; u8 pad6C[0x1C]; s32 unk88; } Anim;
 typedef struct { s32 unk0; Anim *anim; u8 pad8[0xA]; u8 type; u8 pad13; u16 flags; u8 pad16[2]; V3 pos; u8 pad24[0xE]; u16 turnTime; u8 pad34[0xC]; f32 turnStep; f32 angle; f32 turnTo; u32 time; u8 pad50[0x1C]; u32 wake; u8 pad70[0xA]; u16 unk7A; } Obj;
@@ -158,3 +158,4 @@ void updateObjects(void *arg0) {
     func_80063134(arg0);
     func_80062E84(arg0);
 }
+

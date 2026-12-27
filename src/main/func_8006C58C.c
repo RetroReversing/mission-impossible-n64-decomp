@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void osCreateMesgQueue(void *, s32, s32);
 void osStartThread(void *);
 s32 taskAlloc();
@@ -80,3 +80,5 @@ void func_8006C58C(void) {
         D_8008E6F4 = 1;
     }
 }
+
+

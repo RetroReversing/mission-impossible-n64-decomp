@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } V3s;
 typedef struct {
     V3s p0; V3s p1;
@@ -97,3 +97,4 @@ s16 addWallPair(Src *src, s16 groupId, s16 attr1, s16 attr2, u16 attr3, u16 soli
     comp->f10 = getFrameCount();
     return wallIdx;
 }
+

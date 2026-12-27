@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to memcmp in Monaco Grand Prix (matched), with its names changed by decompdecomp */
 /* identical to func_80057E60 in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
 /* identical to compareMemory in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
-/* Compares count bytes at left and right like func_80082C80, returning the first difference or 0; compares whole words once both pointers are aligned. */ s32 func_80082C80(u8 *left, u8 *right, u32 count) {
+/* Compares count bytes at left and right like memCompare, returning the first difference or 0; compares whole words once both pointers are aligned. */ s32 func_80082C80(u8 *left, u8 *right, u32 count) {
     s32 diff;
     u32 remainder;
 
@@ -68,3 +68,4 @@
 
     return 0;
 }
+

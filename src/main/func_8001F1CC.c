@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 s16 findAreaAt(s32, s32, s32);
 
@@ -30,3 +30,4 @@ s16 func_8001F1CC(V3 *arg0, s16 *arg1, V3 *arg2) {
     }
     return n;
 }
+

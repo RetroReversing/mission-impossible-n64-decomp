@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -29,7 +29,7 @@ extern u16 D_80086232;
 extern s8 D_80086234;
 extern u8 D_800899C8;
 extern void *D_800938D4;
-extern s32 D_800938DC;
+extern s32 sfxBank;
 extern s32 D_800938E0;
 extern s32 D_800938E4;
 extern s32 D_800938E8;
@@ -63,7 +63,7 @@ void func_8000D5B0(u16 arg0) {
         D_800938F0 = 0;
         D_80086230 = arg0;
         D_800938E4 = D_800938E0;
-        if (!(func_80068BB4(D_800938DC, arg0 & 0xFFFF, D_800938E0) & 0xFF)) {
+        if (!(func_80068BB4(sfxBank, arg0 & 0xFFFF, D_800938E0) & 0xFF)) {
             D_800938E8 = 0;
             D_80086230 = 0xFFFF;
             D_800938E4 = 0;
@@ -81,3 +81,4 @@ block_11:
         }
     }
 }
+

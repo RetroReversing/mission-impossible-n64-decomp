@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct Slot {
     u8 pad0[0x18];
     void *p18;
@@ -39,3 +39,5 @@ void func_8003A358(s16 arg0) {
         slotPool[arg0].f29 = 0;
     }
 }
+
+

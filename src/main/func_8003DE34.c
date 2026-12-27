@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern void *shooterObj;
 extern s32 playerFlags;
 s16 floorHeightAt(s32, s32, s32);
@@ -19,3 +19,4 @@ s32 func_8003DE34(void) {
     }
     return 0;
 }
+

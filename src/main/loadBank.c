@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 romDmaRead(s32, s32, s32);
 s32 func_8006B5FC(s32, s32, u32, s32, u32);
 s32 taskAlloc(u32);
@@ -65,3 +65,4 @@ s32 loadBank(PakTable *arg0, u32 arg1) {
     }
     return buf;
 }
+

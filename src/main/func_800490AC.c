@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { void (*fn)(void); u16 id; u16 pad; } Item;
 extern Item D_8008A060[];
 extern u8 menuButtonLatch;
@@ -75,3 +75,4 @@ void func_800490AC(void) {
         func_8004B334(cur);
     }
 }
+

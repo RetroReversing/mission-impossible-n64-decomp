@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80056F20 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCartRomInit in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80008650 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -67,3 +67,4 @@ s32 func_8007E840(s32 arg0, s32 *arg1) {
     *arg1 = *(s32 *)(arg0 | 0xA0000000);
     return 0;
 }
+

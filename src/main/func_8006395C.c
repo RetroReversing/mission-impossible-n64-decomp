@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s32 m0; s32 m4; s32 m8; } Rec;
 s32 *getBankInfo(void *, u32);
 s32 getFrameCount(void);
@@ -15,3 +15,4 @@ u16 func_8006395C(s16 arg0) {
     }
     { Rec *r = &radarBlips[arg0]; return ((u16 *)r->m0)[1]; }
 }
+

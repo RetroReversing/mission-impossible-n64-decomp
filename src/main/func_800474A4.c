@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct Node { struct Node *a; struct Node *b; s16 axis; s16 limit; } Node;
 typedef struct { u8 pad0[0xC]; Node *root; u16 flags; u16 pad12; s16 x; s16 y; s16 z; } Model;
@@ -73,3 +73,4 @@ setm(&gfx, arg1);
     }
     *arg0 = gfx;
 }
+

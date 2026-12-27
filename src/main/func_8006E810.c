@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void osContSetCh(s32);
 extern u8 D_8008E721;
 
@@ -17,3 +17,4 @@ void func_8006E810(u8 arg0) {
     D_8008E721 = var_a0;
     osContSetCh(var_a0);
 }
+

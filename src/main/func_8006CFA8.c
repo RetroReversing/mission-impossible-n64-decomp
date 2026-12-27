@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx;
 #define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -64,16 +64,16 @@ extern u8 D_8008E700;
 extern u8 D_8008E701;
 extern u8 D_8008E702;
 extern u8 D_8008E703;
-extern u16 D_8008E708;
-extern u16 D_8008E70A;
-extern u16 D_8008E70C;
+extern u16 textSpacing;
+extern u16 textPadLeft;
+extern u16 textPadRight;
 extern u16 D_8008E70E;
 extern u16 D_8008E710;
-extern u16 D_8008E712;
+extern u16 textBoxX;
 extern u16 D_8008E714;
-extern u16 D_8008E716;
+extern u16 textBoxWidth;
 extern u16 D_8008E718;
-extern Font *D_800A2774;
+extern Font *curFont;
 
 void func_8006CAA8(Gfx **arg0, s16 x0, s16 y0, s16 x1, s16 y1);
 
@@ -93,9 +93,9 @@ static inline u8 *nextWord(u8 *str, u16 *width) {
             done = 1;
             break;
         default:
-            if (c >= D_800A2774->lo && c <= D_800A2774->hi) {
-                c -= D_800A2774->lo;
-                *width += D_800A2774->glyphs[c].width + D_8008E708;
+            if (c >= curFont->lo && c <= curFont->hi) {
+                c -= curFont->lo;
+                *width += curFont->glyphs[c].width + textSpacing;
             }
             str++;
             break;
@@ -127,13 +127,13 @@ s32 func_8006CFA8(Gfx **arg0, s16 x, s16 y, u8 *str) {
     Glyph *g;
     FontTex *t;
 
-    gDPSetScissor(gfx++, 0, D_8008E712, D_8008E714, D_8008E712 + D_8008E716, D_8008E714 + D_8008E718);
-    func_8006CAA8(&gfx, D_8008E712, D_8008E714, D_8008E712 + D_8008E716, D_8008E714 + D_8008E718);
-    gDPSetScissor(gfx++, 0, D_8008E712 + D_8008E70A - 1, D_8008E714 + D_8008E70E - 1, D_8008E712 + D_8008E716 - D_8008E70A + 1, D_8008E714 + D_8008E718 - D_8008E710 + 1);
+    gDPSetScissor(gfx++, 0, textBoxX, D_8008E714, textBoxX + textBoxWidth, D_8008E714 + D_8008E718);
+    func_8006CAA8(&gfx, textBoxX, D_8008E714, textBoxX + textBoxWidth, D_8008E714 + D_8008E718);
+    gDPSetScissor(gfx++, 0, textBoxX + textPadLeft - 1, D_8008E714 + D_8008E70E - 1, textBoxX + textBoxWidth - textPadLeft + 1, D_8008E714 + D_8008E718 - D_8008E710 + 1);
     PKT(gfx++, 0xBA001301, 0);
     PKT(gfx++, 0xBA000C02, 0);
-    x += D_8008E712 + D_8008E70A;
-    y += D_8008E714 + D_8008E70E + D_800A2774->ascent;
+    x += textBoxX + textPadLeft;
+    y += D_8008E714 + D_8008E70E + curFont->ascent;
     cy = y;
     while (!done) {
         end = nextWord(str, &width);
@@ -143,25 +143,25 @@ s32 func_8006CFA8(Gfx **arg0, s16 x, s16 y, u8 *str) {
                 done = 1;
                 break;
             case 10:
-                x = D_8008E712 + D_8008E70A;
-                cy += D_800A2774->ascent + D_800A2774->descent + 1;
+                x = textBoxX + textPadLeft;
+                cy += curFont->ascent + curFont->descent + 1;
                 break;
             case 32:
-                g = D_800A2774->glyphs + 32 - D_800A2774->lo;
-                x += g->width + D_8008E708;
-                if (x >= D_8008E712 + D_8008E716 - D_8008E70C) {
-                x = D_8008E712 + D_8008E70A;
-                cy += D_800A2774->ascent + D_800A2774->descent + 1;
+                g = curFont->glyphs + 32 - curFont->lo;
+                x += g->width + textSpacing;
+                if (x >= textBoxX + textBoxWidth - textPadRight) {
+                x = textBoxX + textPadLeft;
+                cy += curFont->ascent + curFont->descent + 1;
                 }
                 break;
             }
         } else {
-            if (x + width >= D_8008E712 + D_8008E716 - D_8008E70C) {
-                x = D_8008E712 + D_8008E70A;
-                cy += D_800A2774->ascent + D_800A2774->descent + 1;
+            if (x + width >= textBoxX + textBoxWidth - textPadRight) {
+                x = textBoxX + textPadLeft;
+                cy += curFont->ascent + curFont->descent + 1;
             }
-            if (cy <= D_8008E714 + D_8008E718 + D_800A2774->ascent + 1 && cy >= D_8008E714 - D_800A2774->descent - 1) {
-                drawBox(&gfx, x - 1, cy - D_800A2774->ascent - 1, x + width + 1, cy + D_800A2774->descent + 1);
+            if (cy <= D_8008E714 + D_8008E718 + curFont->ascent + 1 && cy >= D_8008E714 - curFont->descent - 1) {
+                drawBox(&gfx, x - 1, cy - curFont->ascent - 1, x + width + 1, cy + curFont->descent + 1);
                 PKT(gfx++, 0xB900031D, 0x00504240);
                 PKT(gfx++, 0xFC119623, 0xFF2FFFFF);
                 PKT(gfx++, 0xB9000002, 0);
@@ -169,23 +169,24 @@ s32 func_8006CFA8(Gfx **arg0, s16 x, s16 y, u8 *str) {
             }
             while (str < end) {
                 c = *str++;
-                if (c >= D_800A2774->lo && c <= D_800A2774->hi) {
-                    g = D_800A2774->glyphs + c - D_800A2774->lo;
-                    if (cy <= D_8008E714 + D_8008E718 + D_800A2774->ascent + 1 && cy >= D_8008E714 - D_800A2774->descent - 1 && g->tex != 0xFF) {
+                if (c >= curFont->lo && c <= curFont->hi) {
+                    g = curFont->glyphs + c - curFont->lo;
+                    if (cy <= D_8008E714 + D_8008E718 + curFont->ascent + 1 && cy >= D_8008E714 - curFont->descent - 1 && g->tex != 0xFF) {
                         if (g->tex != last) {
                             u32 addr;
-                            t = &D_800A2774->tex[g->tex];
+                            t = &curFont->tex[g->tex];
                             addr = t->addr;
                             last = g->tex;
-                            gDPLoadTextureBlock_4b(gfx++, addr, 3, t->w, D_800A2774->texH);
+                            gDPLoadTextureBlock_4b(gfx++, addr, 3, t->w, curFont->texH);
                         }
                         gSPScisTextureRectangle(gfx++, (x - g->xoff) << 2, (cy - g->yoff) << 2, (x - g->xoff + g->w) << 2, (cy - g->yoff + g->h) << 2, 0, g->s << 5, 0, 0x400, 0x400);
                     }
-                    x += g->width + D_8008E708;
+                    x += g->width + textSpacing;
                 }
             }
         }
     }
     *arg0 = gfx;
-    return (s16) ((cy + D_800A2774->ascent + D_800A2774->descent) - (s16) (y - 1));
+    return (s16) ((cy + curFont->ascent + curFont->descent) - (s16) (y - 1));
 }
+

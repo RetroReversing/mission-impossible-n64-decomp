@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_8000E100(void);
 u16 func_8000E2E0(void);
 s32 func_80027828(s32);
@@ -24,7 +24,7 @@ s32 func_8006CA34(s32);
 void func_80063A10(s32 *, s32, s32);
 void drawText(s32 *, s32, s32, s32, s32);
 extern s8 menuButtonLatch;
-extern s16 D_800A9870;
+extern s16 saveMenuItems;
 extern s16 D_800A9874;
 extern s16 D_800A9878;
 extern s16 D_800A987C;
@@ -73,7 +73,7 @@ loop_5:
             }
             goto block_13;
         }
-        D_800A9870 = 0x2BB;
+        saveMenuItems = 0x2BB;
         D_800A9874 = 0x2D1;
         D_800A9878 = 0x2E6;
         D_800A987C = 0x2FE;
@@ -126,3 +126,4 @@ block_13:
         func_8006C0D8(gfx);
     }
 }
+

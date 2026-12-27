@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_800427FC in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800C15D4 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -32,3 +32,4 @@ void func_80036070(void) {
     taskPoolFree(D_80093D10);
     taskPoolFree(D_80093D14);
 }
+

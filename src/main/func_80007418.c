@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } V3f;
 u8 moveBlocked(V3f *, V3f *, s32);
 s32 areaHeightAt(s32, s32);
@@ -26,3 +26,4 @@ s32 func_80007418(s32 x0, s32 y0, s32 x1, s32 y1) {
     if (moveBlocked(&a, &b, 1)) { return 1; }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to _frexpf in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E188 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80019D28 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -7646,3 +7646,4 @@ _frexpf(f64 value, s32 *eptr)
         --*eptr;
     return (value > 0.0 ? absvalue : -absvalue);
 }
+

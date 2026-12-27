@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -33,7 +33,7 @@ extern s8 D_80086234;
 extern u8 D_80086235;
 extern u8 D_800899C8;
 extern void *D_800938D4;
-extern void *D_800938DC;
+extern void *sfxBank;
 extern s32 D_800938E0;
 extern s32 D_800938E4;
 extern s32 D_800938E8;
@@ -61,13 +61,13 @@ void func_8000D798(u16 arg0, s32 arg1, u16 arg2) {
     if (D_80086230 != arg0) {
         D_80086230 = arg0;
         D_800938E4 = D_800938E0;
-        if ((func_80068BB4(D_800938DC, arg0, D_800938E0) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; D_800938F0 = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
+        if ((func_80068BB4(sfxBank, arg0, D_800938E0) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; D_800938F0 = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
     }
     if (D_80086232 != arg2) {
         D_80086232 = arg2;
-        temp_a2 = D_800938E0 + ((*(s32 *)getBankInfo(D_800938DC, arg0) + 0x10) & ~0xF);
+        temp_a2 = D_800938E0 + ((*(s32 *)getBankInfo(sfxBank, arg0) + 0x10) & ~0xF);
         D_800938EC = temp_a2;
-        if ((func_80068BB4(D_800938DC, arg2, temp_a2) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; D_800938F0 = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
+        if ((func_80068BB4(sfxBank, arg2, temp_a2) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; D_800938F0 = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
     }
     D_800938F4 = arg1;
     if (arg1 != 0) {
@@ -87,3 +87,4 @@ void func_8000D798(u16 arg0, s32 arg1, u16 arg2) {
         func_8006FBA8(D_800938F0, 0xC0);
     }
 }
+

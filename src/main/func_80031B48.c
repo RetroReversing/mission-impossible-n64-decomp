@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Packet;
 typedef struct { f32 m[4][4]; } FMtx;
 typedef struct { s32 m[16]; } MtxL;
@@ -184,3 +184,4 @@ void func_80031B48(Packet **arg0, Rec *p) {
     osWritebackDCache(v, (vp - v) * 0x40);
     *arg0 = gfx;
 }
+

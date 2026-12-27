@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to osViSwapBuffer in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007EB40 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSwapBuffer in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -71,3 +71,4 @@ extern void *D_8008F414;
     M2C_FIELD(D_8008F414, u16 *, 0) = (u16) (M2C_FIELD(D_8008F414, u16 *, 0) | 0x10);
     __osRestoreInt(int_state);
 }
+

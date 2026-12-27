@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { u32 unk0; u32 dl; } Mesh;
 typedef struct { Mesh *body; u8 pad4[4]; Mesh *extra; u16 extraId; u8 padE[2]; Mesh *flash; u16 flashId; u8 pad16[0x46]; u8 unk5C; u8 alpha; u8 ready; u8 cur; u8 pad60[0x68]; u8 buf[2][0x580]; } Anim;
@@ -87,3 +87,4 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
         *dlPtr = dl;
     }
 }
+

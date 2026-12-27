@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,3 +30,4 @@ s32 func_80059D50(void *arg0, M2C_UNK arg1) {
     temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
     return func_800025F0(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))), 4) & 0xFF;
 }
+

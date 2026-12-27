@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s32 f0; u8 p4[0xC]; s32 f10; u8 p14[0x30]; s32 f44; u8 p48[0x56]; u16 f9E; u8 pA0[0x90]; } V;
 s32 func_80071670(V *, s32, s32, s32, s32);
 extern s32 audioVoiceCount;
@@ -26,3 +26,4 @@ s32 func_8006FDF0(V *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 out:
     D_800A3180 = D_800A3184; return r;
 }
+

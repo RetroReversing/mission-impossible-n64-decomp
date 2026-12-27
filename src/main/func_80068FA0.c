@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 romDmaRead(s32, s32, s32);
 s32 func_8006B5FC(s32, s32, u32, s32, u32);
 s32 taskAlloc(u32);
 s32 taskPoolFree(s32);
 u32 func_8006BD28(void);
-s32 func_80083610(s32, s32);
+s32 strCompare(s32, s32);
 
 typedef struct { s32 m0; u32 size; s32 name; s32 data; u8 packed; } PakEntry;
 typedef struct { u32 count; PakEntry *entries; s32 named; } PakTable;
@@ -31,7 +31,7 @@ static inline s32 find(PakTable *t, s32 name) {
     u32 i;
 
     for (i = 0; i < t->count; i++) {
-        if (func_80083610(name, name_at(t, i)) == 0) {
+        if (strCompare(name, name_at(t, i)) == 0) {
             break;
         }
     }
@@ -80,3 +80,4 @@ s32 func_80068FA0(PakTable *arg0, s32 arg1, s32 arg2) {
     }
     return 0;
 }
+

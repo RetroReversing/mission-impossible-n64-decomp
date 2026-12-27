@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink_;
 typedef struct { ALLink_ node; u32 startAddr; u32 lastFrame; s8 *ptr; } AMDMABuffer_;
 typedef struct { s32 words[6]; } OSIoMesg_;
@@ -66,3 +66,4 @@ s32 func_800728E8(s32 addr, s32 len) {
     osPiStartDma(&D_800A51D0[D_8008E7E4++], 0, 0, addr, foundBuffer, amBufLen, D_800A51B0);
     return osVirtualToPhysical(foundBuffer) + delta;
 }
+

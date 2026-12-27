@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to __osResetGlobalIntMask in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800802C0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800849A0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -54,3 +54,4 @@ void __osResetGlobalIntMask(s32 mask) {
     leoIntrFlags &= ~mask | 0x401;
     __osRestoreInt(saved);
 }
+

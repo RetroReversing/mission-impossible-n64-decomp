@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_8003A688(void);
 void func_8003C314(s32);
 void func_800166C4(void);
@@ -32,3 +32,4 @@ void func_8000EF90(s16 arg0) {
     }
     func_800166C4();
 }
+

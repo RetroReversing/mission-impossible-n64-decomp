@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 requestBank();
 extern s32 *bankCache;
 
@@ -16,3 +16,4 @@ s32 func_800290CC(void) {
     }
     return var_v02;
 }
+

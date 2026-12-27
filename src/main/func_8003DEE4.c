@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0x18];
     f32 x;
@@ -20,7 +20,7 @@ void func_800040A0(void *, s32);
 u16 func_8000E2E0(void);
 u16 func_8000E2EC(void);
 void func_80015814(s16);
-void func_8003D4F8(u8);
+void updateShooterAim(u8);
 void playAnim(Model *, s32, u8, u16);
 f32 sinRad(f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
@@ -33,8 +33,8 @@ extern SVec D_80093DA0;
 extern Vec D_80093EAC;
 extern f32 D_80093EB8;
 extern Vec D_80093EBC;
-extern Obj *D_80093EC8;
-extern f32 D_80093ECC;
+extern Obj *sightObj;
+extern f32 sightAngle;
 extern Obj *D_80093ED0;
 extern f32 D_80093ED4;
 extern s32 playerFlags;
@@ -61,7 +61,7 @@ void func_8003DEE4(s8 arg0, s8 arg1, u32 arg2) {
     u16 id;
     u8 on;
 
-    if (D_80093EC8 != NULL && D_80093ED0 != NULL) {
+    if (sightObj != NULL && D_80093ED0 != NULL) {
         id0 = D_80093D5C->id0;
         id1 = D_80093D5C->id1;
         dt = arg2;
@@ -87,29 +87,29 @@ void func_8003DEE4(s8 arg0, s8 arg1, u32 arg2) {
                 }
                 func_800040A0(shooterObj, 0x64);
                 func_80015814(0x32);
-                func_8003D4F8(1);
+                updateShooterAim(1);
             } else {
                 if (pad & 0x202) {
-                    D_80093EC8->angle = wrapAngleDeg(D_80093EC8->angle - 2.0f * dt);
+                    sightObj->angle = wrapAngleDeg(sightObj->angle - 2.0f * dt);
                 }
                 if (pad & 0x101) {
-                    D_80093EC8->angle = wrapAngleDeg(D_80093EC8->angle + 2.0f * dt);
+                    sightObj->angle = wrapAngleDeg(sightObj->angle + 2.0f * dt);
                 }
                 if (pad & 0x404) {
-                    D_80093ECC -= 2.0f * dt;
-                    if (D_80093ECC < -85.0f) {
-                        D_80093ECC = -85.0f;
+                    sightAngle -= 2.0f * dt;
+                    if (sightAngle < -85.0f) {
+                        sightAngle = -85.0f;
                     }
                 }
                 if (pad & 0x808) {
-                    D_80093ECC += 2.0f * dt;
-                    if (D_80093ECC > 85.0f) {
-                        D_80093ECC = 85.0f;
+                    sightAngle += 2.0f * dt;
+                    if (sightAngle > 85.0f) {
+                        sightAngle = 85.0f;
                     }
                 }
                 func_800040A0(shooterObj, 0xFF);
                 func_80015814(0x50);
-                func_8003D4F8(0);
+                updateShooterAim(0);
             }
         }
         if (pad & 0x8000) {
@@ -191,3 +191,4 @@ void func_8003DEE4(s8 arg0, s8 arg1, u32 arg2) {
         }
     }
 }
+

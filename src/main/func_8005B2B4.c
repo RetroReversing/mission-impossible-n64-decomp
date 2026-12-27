@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 listGet(void *, s32);
 int listCount(char *);
 int taskIdOf(s32);
@@ -33,3 +33,5 @@ s16 func_8005B2B4(s32 arg0, u16 arg1, s32 arg2) {
     }
     return *(s16 *)func_800627DC(listGet(temp_s1, var_s0), arg2 & 0xFFFF);
 }
+
+

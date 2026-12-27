@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,7 +24,7 @@ s32 findInteractor(s32, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
 M2C_UNK planEntityPath(s32, s32, s16);               /* extern */
-M2C_UNK func_80009A88(s32, s32, s16);               /* extern */
+M2C_UNK updateEntityPath(s32, s32, s16);               /* extern */
 M2C_UNK initEntityPath(s32, s32, s16);               /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 extern void *spotList;
@@ -48,7 +48,7 @@ void func_8005CF78(void *arg0, M2C_UNK arg1) {
     if (scriptStackTop(arg1, 4) == 1) {
         temp_s0_3 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
         temp_s0_4 = getActor(findInteractor(temp_s0_3, (s32) scriptStackTop(arg1, 3)));
-        func_80009A88(temp_s2, temp_s0_4, scriptStackTop(arg1, 5));
+        updateEntityPath(temp_s2, temp_s0_4, scriptStackTop(arg1, 5));
         return;
     }
     if (scriptStackTop(arg1, 4) == 2) {
@@ -56,3 +56,4 @@ void func_8005CF78(void *arg0, M2C_UNK arg1) {
         initEntityPath(temp_s2, temp_s0_5, scriptStackTop(arg1, 5));
     }
 }
+

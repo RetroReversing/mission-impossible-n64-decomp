@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_8008BBC4 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D9A8 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005372C in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@ unsigned char *func_80071F60(char *arg0, unsigned char *arg1) {
     arg0[177] = v;
     return arg1 + 1;
 }
+

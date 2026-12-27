@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_800536B0(s32, s32, s32);
 void memset(s16 *, s32, s32, u16);
 extern void *shooterObj;
@@ -35,7 +35,7 @@ extern s32 D_80093EAC;
 extern s32 D_80093EB0;
 extern s32 D_80093EB4;
 extern s32 D_80093EB8;
-extern s32 D_80093EC8;
+extern s32 sightObj;
 extern s32 D_80093ED0;
 extern s32 playerFlags;
 extern s16 D_80093F0A;
@@ -55,7 +55,7 @@ void func_8003D844(void *arg0)
   D_80093DA2 = *((u16 *) (((u8 *) arg0) + 2));
   temp_a3 = *((u16 *) (((u8 *) arg0) + 4));
   playerFlags |= 0x100000;
-  D_80093EC8 = 0;
+  sightObj = 0;
   D_80093ED0 = 0;
   D_80093EB8 = 0;
   D_80093EAC = 0;
@@ -89,3 +89,5 @@ void func_8003D844(void *arg0)
   D_80093E5C = (*((u16 *) (((u8 *) arg0) + 4))) + 1;
   func_800536B0(D_80093D5C, 0x3E, 1);
 }
+
+

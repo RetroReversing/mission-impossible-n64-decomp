@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s16 coss(s32);
 s16 sins(s32);
 
@@ -51,3 +51,4 @@ void makeRotYMtxF(f32 *arg0, f32 arg1) {
     *arg0++ = 0.0f;
     *arg0++ = 1.0f;
 }
+

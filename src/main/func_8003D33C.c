@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x44]; f32 f44; } A;
 typedef struct { u8 pad[0x70]; f32 f70; } B;
 extern A *shooterObj;
@@ -30,3 +30,4 @@ playerFlags |= 0x800;
 return 1;}
  return 0;
 }
+

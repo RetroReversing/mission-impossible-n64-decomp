@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } V3f;
 s32 areaHeightAt(s32, s32);
 extern f32 pathGrid;  /* the grid's origin, x */
@@ -25,3 +25,4 @@ s32 cellDistSq(s32 x0, s32 y0, s32 x1, s32 y1) {
     dy = y0 - y1;
     return dx * dx + dy * dy;
 }
+

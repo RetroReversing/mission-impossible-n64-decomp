@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 int taskIdOf(char *p);
 
 s16 func_8005A12C(char *arg0) {

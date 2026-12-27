@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_800343F0(s32);
 void func_80046DF4(void);
 void *loadBank();
@@ -31,3 +31,4 @@ void func_80046F38(s32 arg0) {
         }
     }
 }
+

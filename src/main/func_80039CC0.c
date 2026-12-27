@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } V3s;
 typedef struct {
     V3s p0; V3s p1;
@@ -156,3 +156,4 @@ k = arg3; *step = (f32)(a->p1.x - a->p0.x) / (f32)(osTvType ? k * 6 : k * 5);
     }
     return ia;
 }
+

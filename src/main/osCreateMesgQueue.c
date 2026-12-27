@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to osCreateMesgQueue in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007CBA0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80083FF0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -99,3 +99,4 @@ void osCreateMesgQueue(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg2;
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
 }
+

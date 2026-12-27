@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 getFrameCount(void);
 extern s32 osTvType;
 extern s8 *D_800A91B0;
@@ -35,3 +35,4 @@ void func_80027D40(s8 *arg0, s8 arg1) {
     D_800A91B0 = arg0;
     D_800B9940 = getFrameCount() + ((osTvType != 0) ? 0x258 : 0x1F4);
 }
+

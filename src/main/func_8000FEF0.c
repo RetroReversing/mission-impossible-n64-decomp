@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; } Act;
 typedef struct { Act *act; s32 u4; s32 w8; f32 x, y, z; f32 lo, dir, hi; s16 h24; s8 b26; s32 w28; } Rec;
 extern Rec D_800BAC44[];
@@ -30,3 +30,4 @@ void func_8000FEF0(Act *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, 
     D_800BAC44[i].h24 = 0;
     D_800BAC44[i].b26 = 1;
 }
+

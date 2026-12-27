@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 getActorList(void);
 s16 getActorCount(void);
 s32 func_80003B2C(void *);

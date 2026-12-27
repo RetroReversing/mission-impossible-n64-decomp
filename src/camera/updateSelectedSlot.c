@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x6A]; u16 id; } Obj;
 typedef struct { Obj *obj; u16 kind; u8 pad6[10]; } Slot;
 void func_80004244(Obj *, u16);
@@ -84,3 +84,4 @@ extern s32 savedCamState;
         }
     }
 }
+

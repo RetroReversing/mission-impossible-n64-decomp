@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to osViSetMode in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007E980 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetMode in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -66,3 +66,4 @@ void osViSetMode(void *mode)
   *((s32 *) (ctx + 0xC)) = (s32) (*((s32 *) (((char *) (*modeSlot)) + 4)));
   __osRestoreInt(savedInt, modePtr);
 }
+

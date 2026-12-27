@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void taskSetFlag(void *arg0, s32 arg1, s32 arg2) {
     s32 mask;
     s32 var_v0;

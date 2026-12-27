@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec;
 typedef struct { f32 x, y, z, w; } Quat;
 typedef struct { s16 x, y, z; } SVec;
@@ -238,3 +238,4 @@ void func_800060E8(Model *arg0, u16 arg1, Vec *arg2) {
         }
     }
 }
+

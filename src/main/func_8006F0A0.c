@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 b[7]; } Ent;
 typedef struct {
     u8 pad0[0x54];
@@ -61,3 +61,4 @@ u8 *func_8006F0A0(SeqEnvelope *env, u8 *bytes) {
     setEnv(env, env->bank->envs[index].b);
     return bytes;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 getFrameCount(void);
 s32 cacheFreeSlot(void *, s32);
 typedef struct { u16 u0; u8 b2; u8 b3; u32 w4; s32 w8; s32 wC; } Ent;
@@ -27,3 +27,4 @@ void func_8000E388(void *arg0) {
         }
     }
 }
+

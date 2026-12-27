@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x40];
     u32 handle;
@@ -32,3 +32,4 @@ s32 func_8006FC34(u32 handle, s32 reverb) {
     }
     return count;
 }
+

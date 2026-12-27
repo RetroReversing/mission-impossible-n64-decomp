@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0xC]; u16 *out; u16 n; u8 pad12[6]; s32 f18; } Path;
 s32 traceGridLine(s32, s32, s32, s32, u8, s8);
 s32 func_80007418(s32, s32, s32, s32);
@@ -39,3 +39,4 @@ void func_80009200(Path *p, u16 *pts) {
         p->n = j;
     }
 }
+

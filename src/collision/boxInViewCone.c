@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3;
 f32 func_800684CC(f32, f32, f32);
 extern f32 viewConeThreshold;

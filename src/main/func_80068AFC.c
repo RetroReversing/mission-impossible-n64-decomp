@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s32 a, b, c, d, e; } Blk;
 
 s32 func_80068AFC(void *arg0, u32 arg1, void *arg2) {
@@ -12,3 +12,4 @@ s32 func_80068AFC(void *arg0, u32 arg1, void *arg2) {
     *(Blk *)arg2 = *var_a3;
     return 1;
 }
+

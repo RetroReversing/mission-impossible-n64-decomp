@@ -1,4 +1,5 @@
-#include "common.h"
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 
 s32 func_800470A4(f64 arg0) {
     f64 t;
@@ -20,3 +21,4 @@ s32 func_800470A4(f64 arg0) {
     }
     return (arg0 >= 0.0) & (arg0 <= 90.0);
 }
+

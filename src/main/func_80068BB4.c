@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 romDmaRead(s32, s32, s32);
 s32 func_8006B5FC(s32, s32, u32, s32, u32);
 s32 taskAlloc(s32);
@@ -58,3 +58,4 @@ temp_v0_2 -= 0x8000; if (temp_v1 >= temp_v0_2) temp_s0 = temp_v0_2; else temp_s0
   }
   return 0;
 }
+

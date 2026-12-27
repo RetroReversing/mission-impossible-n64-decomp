@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to __scHandleRSP in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRSP in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005155C in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
@@ -75,3 +75,4 @@ block_9:
         __scExec(arg0, sp10, sp14);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80005CCC in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F06C in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80005454 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
@@ -22,3 +22,4 @@ extern void *D_800B9934;
 void func_8001DB74(void) {
     taskPoolFree(D_800B9934);
 }
+

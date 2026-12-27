@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to _pullSubFrame in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _pullSubFrame in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009D2C0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
@@ -47,73 +47,75 @@ extern s16 D_8008F290[];
 extern u8 D_80093320[];
 extern u8 D_80093324[];
 
+/* Pulls one sub-frame of envelope-mixed audio from the source filter, then appends RSP
+   commands that set the left/right volume ramps and the wet/dry mix for this frame. */
 Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
-    ALEnvMixer *e = (ALEnvMixer *)filter;
-    ALFilter *source = e->filter.source;
-    Acmd *ptr = p;
+    ALEnvMixer *envMix = (ALEnvMixer *)filter;
+    ALFilter *source = envMix->filter.source;
+    Acmd *cmd = p;
 
-    if (e->motion != 1 || !outCount) {
-        return ptr;
+    if (envMix->motion != 1 || !outCount) {
+        return cmd;
     }
     if (!source) {
         func_800778B0(D_80093320, D_80093324, 368);
     }
-    ptr = (*(Acmd *(*)(void *, s16 *, s32, s32, Acmd *))source->handler)(source, inp, outCount, sampleOffset, ptr);
+    cmd = (*(Acmd *(*)(void *, s16 *, s32, s32, Acmd *))source->handler)(source, inp, outCount, sampleOffset, cmd);
 
     {
-        Acmd *c = ptr++;
+        Acmd *c = cmd++;
         c->w0 = 0x08000000 | (u16)*inp;
         c->w1 = ((u32)(*outp + 0x440) << 16) | ((outCount << 1) & 0xFFFF);
     }
     {
-        Acmd *c = ptr++;
+        Acmd *c = cmd++;
         c->w0 = 0x08080000 | ((*outp + 0x580) & 0xFFFF);
         c->w1 = ((u32)(*outp + 0x6C0) << 16) | ((*outp + 0x800) & 0xFFFF);
     }
 
-    if (e->first) {
-        e->first = 0;
-        e->ltgt = (e->volume * D_8008F290[e->pan]) >> 15;
-        e->lratm = _getRate((f64)e->cvolL, (f64)e->ltgt, e->segEnd, &e->lratl);
-        e->rtgt = (e->volume * D_8008F290[128 - e->pan - 1]) >> 15;
-        e->rratm = _getRate((f64)e->cvolR, (f64)e->rtgt, e->segEnd, &e->rratl);
+    if (envMix->first) {
+        envMix->first = 0;
+        envMix->ltgt = (envMix->volume * D_8008F290[envMix->pan]) >> 15;
+        envMix->lratm = _getRate((f64)envMix->cvolL, (f64)envMix->ltgt, envMix->segEnd, &envMix->lratl);
+        envMix->rtgt = (envMix->volume * D_8008F290[128 - envMix->pan - 1]) >> 15;
+        envMix->rratm = _getRate((f64)envMix->cvolR, (f64)envMix->rtgt, envMix->segEnd, &envMix->rratl);
         {
-            Acmd *c = ptr++;
-            c->w0 = 0x09060000 | (u16)e->cvolL;
+            Acmd *c = cmd++;
+            c->w0 = 0x09060000 | (u16)envMix->cvolL;
             c->w1 = 0;
         }
         {
-            Acmd *c = ptr++;
-            c->w0 = 0x09040000 | (u16)e->cvolR;
+            Acmd *c = cmd++;
+            c->w0 = 0x09040000 | (u16)envMix->cvolR;
             c->w1 = 0;
         }
         {
-            Acmd *c = ptr++;
-            c->w0 = 0x09020000 | (u16)e->ltgt;
-            c->w1 = ((u32)(u16)e->lratm << 16) | e->lratl;
+            Acmd *c = cmd++;
+            c->w0 = 0x09020000 | (u16)envMix->ltgt;
+            c->w1 = ((u32)(u16)envMix->lratm << 16) | envMix->lratl;
         }
         {
-            Acmd *c = ptr++;
-            c->w0 = 0x09000000 | (u16)e->rtgt;
-            c->w1 = ((u32)(u16)e->rratm << 16) | e->rratl;
+            Acmd *c = cmd++;
+            c->w0 = 0x09000000 | (u16)envMix->rtgt;
+            c->w1 = ((u32)(u16)envMix->rratm << 16) | envMix->rratl;
         }
         {
-            Acmd *c = ptr++;
-            c->w0 = 0x09080000 | (u16)e->dryamt;
-            c->w1 = (u16)e->wetamt;
+            Acmd *c = cmd++;
+            c->w0 = 0x09080000 | (u16)envMix->dryamt;
+            c->w1 = (u16)envMix->wetamt;
         }
         {
-            Acmd *c = ptr++;
+            Acmd *c = cmd++;
             c->w0 = 0x03090000;
-            c->w1 = osVirtualToPhysical(e->state);
+            c->w1 = osVirtualToPhysical(envMix->state);
         }
     } else {
-        Acmd *c = ptr++;
+        Acmd *c = cmd++;
         c->w0 = 0x03080000;
-        c->w1 = osVirtualToPhysical(e->state);
+        c->w1 = osVirtualToPhysical(envMix->state);
     }
     *inp += outCount << 1;
-    e->delta += outCount;
-    return ptr;
+    envMix->delta += outCount;
+    return cmd;
 }

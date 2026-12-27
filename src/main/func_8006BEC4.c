@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern u32 D_8008E6C0;
 
 s32 func_8006BEC4(void) {
@@ -21,3 +21,4 @@ s32 func_8006BEC4(void) {
     } while (var_a1 < 0x10U);
     return temp_a0 & 0xFFFF;
 }
+

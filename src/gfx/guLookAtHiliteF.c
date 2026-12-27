@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u8 col[3]; s8 pad1; u8 colc[3]; s8 pad2; s8 dir[3]; s8 pad3; s32 force[1]; } Light;
 typedef struct { Light l[2]; } LookAt;
 typedef struct { s32 x1, y1, x2, y2; } Hilite;
@@ -95,3 +95,4 @@ void guLookAtHiliteF(f32 mtx[4][4], LookAt *lights, Hilite *hilite, f32 xEye, f3
     mtx[2][3] = 0.0f;
     mtx[3][3] = 1.0f;
 }
+

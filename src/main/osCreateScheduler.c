@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to osCreateScheduler in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateScheduler in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80027D00 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */

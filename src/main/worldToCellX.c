@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to worldToCellZ (matched), with its names changed by decompdecomp */
 extern s32 pathGridWidth;
 extern f32 pathGrid;
@@ -20,3 +20,4 @@ s32 worldToCellX(f32 arg0) {
     }
     return var_v0;
 }
+

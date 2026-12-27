@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 getActor(void *);
 s32 getInteractorList(void *);
 void *findInteractor(s32, s16);
@@ -18,3 +18,4 @@ void func_8005FE58(s8 *arg0, s32 arg1) {
     }
     updateSelectedSlot(result);
 }
+

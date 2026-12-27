@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to resetGameStateEntry in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern char D_800A2A88[];
 void func_80056F98(char *state, int value);
@@ -9,3 +9,4 @@ void func_80056F98(char *state, int value);
 {
     func_80056F98(D_800A2A88 + 0x6BD0, 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 id; s16 x; s16 y; } Icon;
 typedef struct { u8 keys[10]; u16 title; s32 on; s32 pad; } Page;
 extern Icon keyPageIcons[];
@@ -109,3 +109,4 @@ void runKeyPromptPage(s16 page) {
     func_8006C2F0();
     func_800526AC(keyPageIcons);
 }
+

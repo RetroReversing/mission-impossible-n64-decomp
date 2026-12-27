@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Cmd;
 typedef struct { u8 col[3]; char pad1; u8 colc[3]; char pad2; } AmbientC;
 typedef struct { u8 col[3]; char pad1; u8 colc[3]; char pad2; s8 dir[3]; char pad3; } LightC;
@@ -55,7 +55,7 @@ void func_80029974(s32);
 void func_80029B20(void);
 void func_80030454(void);
 void func_800331E0(s32);
-void func_800332D4(Cmd **);
+void updateFade(Cmd **);
 void func_80033430(s32);
 void func_800334A8(void);
 void func_80033C6C(s32, s32);
@@ -69,7 +69,7 @@ s16 func_8003A6DC(void);
 void func_8003A6E8(Cmd **);
 void func_8003A91C(void);
 s32 func_8003B390(s16);
-void func_8003B738(s16, s16, u8, s16, s32);
+void showImageScreen(s16, s16, u8, s16, s32);
 void func_8003BE94(void);
 u8 func_8003C348(s32);
 void func_8003C3B0(s16);
@@ -82,7 +82,7 @@ void func_80041FD8(void);
 void func_800438F0(void);
 void func_80046DF4(void);
 void func_80047B04(Cmd **);
-void func_80048C1C(s8);
+void setMenuButtonLatch(s8);
 u8 func_80048C68(void);
 u8 runEntryMenu(void);
 void func_80053364(void);
@@ -350,7 +350,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             func_80027540(&gfx);
         }
         drawTimedHudMessages(&gfx);
-        func_800332D4(&gfx);
+        updateFade(&gfx);
         if (D_800898F0 != 0) {
             drawFps(&gfx, frame - last);
         }
@@ -361,7 +361,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             func_8006C2F0();
             func_8006C370();
             func_8006EC70(0);
-            func_8003B738(D_800BB064, D_800A7A52, 1, D_800BADC8, D_800B9948);
+            showImageScreen(D_800BB064, D_800A7A52, 1, D_800BADC8, D_800B9948);
             D_800A98C8 = 0;
             func_8000E13C();
             func_8006C384();
@@ -393,12 +393,12 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             func_8006C370();
             func_8000C764();
             func_8000C948();
-            func_80048C1C(1);
+            setMenuButtonLatch(1);
             if (runEntryMenu()) {
                 break;
             }
             func_8000E100();
-            func_80048C1C(1);
+            setMenuButtonLatch(1);
             func_800279C4();
             func_8000C860();
             func_8000C994();
@@ -447,6 +447,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_80029B20();
     func_80036070();
     func_80030454();
-    func_80048C1C(1);
+    setMenuButtonLatch(1);
     return ret;
 }
+

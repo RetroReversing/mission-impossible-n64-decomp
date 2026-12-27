@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,7 +32,7 @@ s32 func_800685A4(s32); /* matched callee */
 void func_8006C84C(s32, s32); /* matched callee */
 void func_8006C860(s32); /* matched callee */
 void osViSetSpecialFeatures(u32); /* matched callee */
-M2C_UNK func_8000DAA0();                            /* extern */
+M2C_UNK audioSystemInit();                            /* extern */
 M2C_UNK func_8004E47C();                            /* extern */
 M2C_UNK func_80054680();                            /* extern */
 M2C_UNK func_80056BC0();                            /* extern */
@@ -56,7 +56,7 @@ void func_80048988(void) {
     func_8006C58C();
     func_8006E85C(1);
     func_8006ED4C();
-    func_8000DAA0();
+    audioSystemInit();
     func_8006C860((s32) &func_80048AB4);
     func_80046BF8();
     func_80035CC0();
@@ -74,3 +74,4 @@ loop_1:
     func_8004E47C();
     goto loop_1;
 }
+

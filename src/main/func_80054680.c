@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 a; s16 b; s16 val; } Item;
 typedef struct { u16 a; u16 count; Item *list; u32 c; } Entry;
 s32 func_80068820(void *, void *);
@@ -45,3 +45,4 @@ void func_80054680(void) {
         avg(i);
     }
 }
+

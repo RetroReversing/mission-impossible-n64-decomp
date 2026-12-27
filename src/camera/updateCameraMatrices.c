@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Packet;
 typedef struct { s32 m[4][4]; } FixMtx;
 typedef struct { u16 perspNorm; u8 pad2[6]; FixMtx proj[2]; f32 projF[4][4]; f32 viewF[4][4]; FixMtx view[2]; u32 pad188; f32 lookX, lookY, lookZ; u8 p198[0x1E0-0x198]; f32 fovy; u8 p1E4[12]; f32 scale; u8 p1F4[0x10]; u8 idx; u8 p205[0x1F]; f32 eyeX, eyeY, eyeZ; } CamMtx;
@@ -52,3 +52,4 @@ void osWritebackDCache(void *, s32);
     PKT(0x01020040, PHYS(&T.view[T.idx]));
     *arg0 = gfx;
 }
+

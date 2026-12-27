@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80040E50 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802055F8_code_80202A00 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800865E0 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -14,3 +14,4 @@ extern s32 D_800A9854;
 void func_80041884(void) {
     D_800A9854 = getFrameCount();
 }
+

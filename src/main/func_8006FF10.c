@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct Chan {
     u8 pad0[0x40];
     s32 key;
@@ -26,3 +26,4 @@ s32 func_8006FF10(s32 key) {
     }
     return 0;
 }
+

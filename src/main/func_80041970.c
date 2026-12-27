@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s32 * obj; u16 id; s16 val; s32 w; u16 hC; s16 hE; } Slot;
 extern Slot slotTable[];
 extern u16 slotCount;
@@ -30,3 +30,4 @@ void func_80041970(u16 arg0, s32 * arg1, s16 arg2, u16 arg3, u16 arg4) {
     if (slotTable[i].val >= 100) slotTable[i].val = 99;
     func_800420F0();
 }
+

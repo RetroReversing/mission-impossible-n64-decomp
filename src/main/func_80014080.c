@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct {
     V eye;                  /* 0C */
@@ -194,3 +194,4 @@ void func_80014080(void) {
         }
     }
 }
+

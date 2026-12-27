@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to func_80055C70 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80075A30 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80051690 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
@@ -3564,3 +3564,4 @@ int	expBits;
 
 	return ( zero.f );
 }
+

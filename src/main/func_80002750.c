@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } V3;
 typedef struct { s16 x; s16 y; s16 z; } S3;
 typedef struct { s32 unk0; S3 bmin; S3 bmax; u8 p10[0x26]; S3 amin; S3 amax; u8 p42[0x46]; S3 cmin; S3 cmax; } Anim;
@@ -183,3 +183,4 @@ void func_80002750(void) {
         } else { clr(o, 2); }
     }
 }
+

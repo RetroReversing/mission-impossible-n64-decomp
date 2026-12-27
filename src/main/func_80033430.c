@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void *loadBank(s32, s32);
 s32 taskAlloc(s32, s32, s32);
 extern void *D_80093CD0;
@@ -32,3 +32,4 @@ void func_80033430(s32 arg0) {
     D_80093CE0 = temp_a2;
     D_800B9930 = taskAlloc(temp_a0, temp_a1, temp_a2);
 }
+

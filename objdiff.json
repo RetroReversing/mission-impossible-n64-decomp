@@ -907,9 +907,9 @@
       "target_path": "build/asm/nonmatchings/main/func_80008F2C.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_80008F2C.c"
+        "source_path": "src/ai/func_80008F2C.c"
       },
-      "base_path": "build/src/main/func_80008F2C.o"
+      "base_path": "build/src/ai/func_80008F2C.o"
     },
     {
       "name": "main/func_80009200",
@@ -934,18 +934,18 @@
       "target_path": "build/asm/nonmatchings/main/planEntityPath.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/planEntityPath.c"
+        "source_path": "src/ai/planEntityPath.c"
       },
-      "base_path": "build/src/main/planEntityPath.o"
+      "base_path": "build/src/ai/planEntityPath.o"
     },
     {
       "name": "main/func_80009A88",
       "target_path": "build/asm/nonmatchings/main/func_80009A88.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_80009A88.c"
+        "source_path": "src/ai/func_80009A88.c"
       },
-      "base_path": "build/src/main/func_80009A88.o"
+      "base_path": "build/src/ai/func_80009A88.o"
     },
     {
       "name": "main/func_80009D78",
@@ -1384,9 +1384,9 @@
       "target_path": "build/asm/nonmatchings/main/func_8000DAA0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_8000DAA0.c"
+        "source_path": "src/audio/func_8000DAA0.c"
       },
-      "base_path": "build/src/main/func_8000DAA0.o"
+      "base_path": "build/src/audio/func_8000DAA0.o"
     },
     {
       "name": "main/func_8000DD90",
@@ -2563,9 +2563,9 @@
       "target_path": "build/asm/nonmatchings/main/func_8001DBA0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_8001DBA0.c"
+        "source_path": "src/collision/func_8001DBA0.c"
       },
-      "base_path": "build/src/main/func_8001DBA0.o"
+      "base_path": "build/src/collision/func_8001DBA0.o"
     },
     {
       "name": "main/func_8001DE74",
@@ -2977,9 +2977,9 @@
       "target_path": "build/asm/nonmatchings/main/moveBlocked.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/moveBlocked.c"
+        "source_path": "src/collision/moveBlocked.c"
       },
-      "base_path": "build/src/main/moveBlocked.o"
+      "base_path": "build/src/collision/moveBlocked.o"
     },
     {
       "name": "main/resolveSweepPosition",
@@ -3966,9 +3966,9 @@
       "target_path": "build/asm/nonmatchings/main/func_800306A4.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_800306A4.c"
+        "source_path": "src/gfx/func_800306A4.c"
       },
-      "base_path": "build/src/main/func_800306A4.o"
+      "base_path": "build/src/gfx/func_800306A4.o"
     },
     {
       "name": "main/func_80030978",
@@ -4658,9 +4658,9 @@
       "target_path": "build/asm/nonmatchings/main/func_8003B738.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_8003B738.c"
+        "source_path": "src/menu/func_8003B738.c"
       },
-      "base_path": "build/src/main/func_8003B738.o"
+      "base_path": "build/src/menu/func_8003B738.o"
     },
     {
       "name": "main/func_8003BA38",
@@ -5657,18 +5657,18 @@
       "target_path": "build/asm/nonmatchings/main/func_80045958.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_80045958.c"
+        "source_path": "src/save/func_80045958.c"
       },
-      "base_path": "build/src/main/func_80045958.o"
+      "base_path": "build/src/save/func_80045958.o"
     },
     {
       "name": "main/loadSaveSlot",
       "target_path": "build/asm/nonmatchings/main/loadSaveSlot.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/loadSaveSlot.c"
+        "source_path": "src/save/loadSaveSlot.c"
       },
-      "base_path": "build/src/main/loadSaveSlot.o"
+      "base_path": "build/src/save/loadSaveSlot.o"
     },
     {
       "name": "main/writeSaveSlot",
@@ -6458,9 +6458,9 @@
       "target_path": "build/asm/nonmatchings/main/func_8004DD18.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_8004DD18.c"
+        "source_path": "src/menu/func_8004DD18.c"
       },
-      "base_path": "build/src/main/func_8004DD18.o"
+      "base_path": "build/src/menu/func_8004DD18.o"
     },
     {
       "name": "main/runKeyPromptPage",
@@ -7106,9 +7106,9 @@
       "target_path": "build/asm/nonmatchings/main/func_80053DB4.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_80053DB4.c"
+        "source_path": "src/audio/func_80053DB4.c"
       },
-      "base_path": "build/src/main/func_80053DB4.o"
+      "base_path": "build/src/audio/func_80053DB4.o"
     },
     {
       "name": "main/func_800540A8",
@@ -11723,9 +11723,9 @@
       "target_path": "build/asm/nonmatchings/main/func_8006CCB8.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_8006CCB8.c"
+        "source_path": "src/gfx/func_8006CCB8.c"
       },
-      "base_path": "build/src/main/func_8006CCB8.o"
+      "base_path": "build/src/gfx/func_8006CCB8.o"
     },
     {
       "name": "main/func_8006CFA8",
@@ -14154,9 +14154,9 @@
       "target_path": "build/asm/nonmatchings/main/_pullSubFrame.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/_pullSubFrame.c"
+        "source_path": "src/audio/_pullSubFrame.c"
       },
-      "base_path": "build/src/main/_pullSubFrame.o"
+      "base_path": "build/src/audio/_pullSubFrame.o"
     },
     {
       "name": "main/_frexpf",

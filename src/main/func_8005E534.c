@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
 int getInteractorList(char *);
@@ -27,3 +27,4 @@ void func_8005E534(void *arg0, s32 arg1) {
     temp_s0_2 = scriptStackTop(arg1, 9);
     func_8000FEF0(temp_fp, temp_s6, temp_s7, temp_s5, (s32) temp_s4, (s32) temp_s3, (s32) temp_s1, (s32) temp_s0_2, (s32) scriptStackTop(arg1, 0xA));
 }
+

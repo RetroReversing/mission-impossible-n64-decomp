@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } Pt3s;
 typedef struct { u8 r, g, b; } Trio;
 
@@ -125,3 +125,4 @@ void func_8002D100(Pt3s *arg0, s16 arg1, s16 arg2) {
         break;
     }
 }
+

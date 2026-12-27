@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } Box;
 typedef struct { V start; V target; V nearest; V hitDist; u8 p30[0x1C]; V stop; V hitPoint; u8 p64[0x18]; u16 area; u16 box; u16 side; } Sweep;
@@ -104,3 +104,4 @@ u8 findSweepHit(u8 anyHit, Sweep *sweep, u8 wideSearch, u8 checkSlopes) {
     }
     return hit;
 }
+

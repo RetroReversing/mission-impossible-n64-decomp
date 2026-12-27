@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef unsigned char uch;
 typedef unsigned short ush;
 struct huft {
@@ -155,3 +155,4 @@ s32 func_80069274(u32 *b, u32 n, u32 s, u16 *d, u16 *e, struct huft **t, s32 *m,
     *m = l[0];
     return y != 0 && g != 1;
 }
+

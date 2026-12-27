@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0x12]; u8 b12; u8 b13; u8 p14[4]; V pos; u8 p24[0x20]; f32 yaw; } Obj;
 typedef struct { u8 p0[0x18]; s16 x; s16 y; s16 z; } Actor;
@@ -333,3 +333,4 @@ void func_800166C4(void) {
         }
     }
 }
+

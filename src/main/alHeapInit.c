@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to alHeapInit in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80092130 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80014FC0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -60,3 +60,4 @@ void alHeapInit(ALHeap *heap, void *start, s32 len) {
     heap->count = 0;
     heap->cur = heap->base;
 }
+

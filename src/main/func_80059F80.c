@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -38,3 +38,4 @@ s16 func_80059F80(void *arg0, M2C_UNK arg1) {
     temp_s0 = worldToCellZ(M2C_FIELD(temp_v0, f32 *, 0x20)) & 0xFFFF;
     return pathCellFlags(temp_s1, temp_s0, scriptStackTop(arg1, 3) & 0xFF);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct {
     s16 f0;
     s16 f2;
@@ -19,3 +19,4 @@ void func_800526AC(Entry *arg0) {
         } while (arg0[i].f0 != 0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 extern s32 slotPoolCount;
 extern s8 *slotPool;
 
@@ -24,3 +24,4 @@ void *func_800392EC(s16 *arg0) {
     *arg0 = var_a1;
     return slotPool + (var_a1 * 0x2C);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } V3f;
 typedef struct {
     s16 x0, y0;
@@ -18,7 +18,7 @@ typedef struct {
 typedef struct { u8 pad0[0x62]; u16 f62; u8 pad64[8]; u16 f6C; u8 pad6E[0x1E]; u16 f8C; } Anim;
 typedef struct { s32 f0; Anim *anim; Path *path; s32 fC; s16 f10; u8 f12; u8 pad13[5]; V3f pos; u8 pad24[0x20]; f32 angle; } Ent;
 extern s32 aiSightRange;
-extern s32 D_800B9928;
+extern s32 pathMaxNodes;
 extern s32 pathGridWidth;
 extern s32 pathSearchGen;
 extern s32 pathMaxLen;
@@ -98,7 +98,7 @@ void func_8000A238(Ent *e) {
     p->y0 = worldToCellZ(a.z);
     if (p->n != 0) {
         if (func_80008BE0(&a, p->last)) {
-            clearPathGrid(D_800B9928);
+            clearPathGrid(pathMaxNodes);
             p->n = 0;
             p->x1 = p->cell % pathGridWidth;
             p->y1 = p->cell / pathGridWidth;
@@ -210,3 +210,4 @@ void func_8000A238(Ent *e) {
         }
     }
 }
+

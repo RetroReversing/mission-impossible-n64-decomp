@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x2C];
     f32 f2c;
@@ -31,3 +31,4 @@ s32 func_8006FB38(s32 owner, f32 value) {
     }
     return matchCount;
 }
+

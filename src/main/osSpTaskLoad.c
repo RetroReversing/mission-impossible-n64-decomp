@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to osSpTaskLoad in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80081940 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskLoad in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -131,3 +131,4 @@ s32 func_80081740(void);
     do {
     } while (__osSpRawStartDma(1, 0x04001000, (void *)task->boot, task->bootSize) == -1);
 }
+

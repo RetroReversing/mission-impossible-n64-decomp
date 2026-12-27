@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_80003B8C(void *, f32);
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
@@ -32,3 +32,4 @@ void func_8005D3C0(void *arg0, s32 arg1) {
     }
     turnToAngle(temp_s1, (s16) (s32) temp_fs0, temp_v0_2);
 }
+

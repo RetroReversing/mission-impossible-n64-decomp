@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 /* identical to viMgrMain in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007E780 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to viMgrMain in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -80,3 +80,4 @@ void viMgrMain(void *mgr_arg){
  __osViIntrCount++;if(first){first=0;count=osGetCount();__osCurrentTime=count;}
  count=__osBaseCounter;__osBaseCounter=osGetCount();count=__osBaseCounter-count;__osCurrentTime+=count;break;
  case 14:__osTimerInterrupt();break;}}}
+

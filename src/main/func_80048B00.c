@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
+#line 1 "func.c"
 void func_8000D4B4(void);
 void func_80035E04(void);
 void func_80035E6C(void);
@@ -38,3 +38,4 @@ loop_3:
     func_80047CF8(*(s32 *)((s8 *)&D_8008AB38 + off0) + off1, 1, 1);
     goto loop_3;
 }
+
