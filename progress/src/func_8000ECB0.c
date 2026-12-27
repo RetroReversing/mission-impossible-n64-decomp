@@ -4,11 +4,11 @@ f32 wrapAngleDeg(f32);                             /* extern */
 extern f64 D_80091340;
 extern f64 D_80091348;
 extern f32 camState;
-extern f32 D_800BAB14;
+extern f32 camPosZ;
 extern f32 camYaw;
 extern f32 viewOrigin;
 extern f32 viewOriginZ;
 
 void func_8000ECB0(void) {
-    camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - D_800BAB14, camState - viewOrigin) * 180.0f) / D_80091340) + D_80091348));
+    camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - camPosZ, camState - viewOrigin) * 180.0f) / D_80091340) + D_80091348));
 }

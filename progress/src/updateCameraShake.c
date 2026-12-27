@@ -21,11 +21,11 @@ s32 func_8006BEC4();                                /* extern */
 M2C_UNK startRumble(M2C_UNK);                     /* extern */
 extern s32 cameraShakeFrames;
 extern f32 camState;
-extern f32 D_800BAB10;
-extern f32 D_800BAB14;
-extern f32 cameraState;
-extern f32 D_800BAB1C;
-extern f32 D_800BAB20;
+extern f32 camPosY;
+extern f32 camPosZ;
+extern f32 camDesiredX;
+extern f32 camDesiredY;
+extern f32 camDesiredZ;
 extern u16 camMode;
 extern f32 viewOrigin;
 extern f32 viewOriginY;
@@ -43,9 +43,9 @@ void updateCameraShake(void) {
         viewOrigin = camSnapX + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         viewOriginY = camRailParam + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         viewOriginZ = camSnapZ + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        camState = cameraState + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        D_800BAB10 = D_800BAB1C + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        D_800BAB14 = D_800BAB20 + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        camState = camDesiredX + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        camPosY = camDesiredY + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        camPosZ = camDesiredZ + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         startRumble(0);
         frames = cameraShakeFrames + 1;
         cameraShakeFrames = frames;

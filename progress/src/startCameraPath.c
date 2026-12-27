@@ -5,7 +5,7 @@ void applyCameraMode(void); void func_8003A688(void); void setCameraPathActive(s
 void camComputeTrackStep(s16); void camGetPathPoint(s16, s16, f32 *, f32 *, f32 *);
 extern Cam *camTrackState; typedef struct { s16 **p; } PP; extern PP camPathTable;
 extern u16 camFlags, camMode; extern s8 D_800BAB85;
-extern f32 dummy; extern V camSnapX, cameraState;
+extern f32 dummy; extern V camSnapX, camDesiredX;
 extern u8 viewFovDeg[];
 #define F60 (*(f32 *)viewFovDeg)
 #define A (*(V *)(viewFovDeg + 0x44))
@@ -38,8 +38,8 @@ extern u8 viewFovDeg[];
     camSnapX.x = A.x + camTrackState->v14.x;
     camSnapX.y = A.y + camTrackState->v14.y;
     camSnapX.z = A.z + camTrackState->v14.z;
-    cameraState.x = B.x + camTrackState->v20.x;
-    cameraState.y = B.y + camTrackState->v20.y;
-    cameraState.z = B.z + camTrackState->v20.z;
+    camDesiredX.x = B.x + camTrackState->v20.x;
+    camDesiredX.y = B.y + camTrackState->v20.y;
+    camDesiredX.z = B.z + camTrackState->v20.z;
     applyCameraMode();
 }

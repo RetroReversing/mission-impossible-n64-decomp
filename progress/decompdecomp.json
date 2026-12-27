@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798341772.288794,
- "revision": 2222,
+ "saved_at": 1798341968.2324731,
+ "revision": 2227,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1402,8 +1402,7 @@
   "func_8000EC70": {
    "vram": 2147544176,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EC70.c"
+   "readable": false
   },
   "getCamYaw": {
    "vram": 2147544216,
@@ -1645,14 +1644,12 @@
   "func_8001345C": {
    "vram": 2147562588,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8001345C.c"
+   "readable": false
   },
-  "func_80013478": {
+  "camEaseToTarget": {
    "vram": 2147562616,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80013478.c"
+   "readable": true
   },
   "func_80013580": {
    "vram": 2147562880,
@@ -2143,11 +2140,10 @@
    "readable": true,
    "build": "src/collision/updateArcProjectile.c"
   },
-  "func_80026874": {
+  "isObjInFrontOfPlayer": {
    "vram": 2147641460,
    "matched_by": "manual-571636785e91480d",
-   "readable": false,
-   "build": "src/main/func_80026874.c"
+   "readable": true
   },
   "func_80026980": {
    "vram": 2147641728,
@@ -2774,10 +2770,10 @@
    "matched_by": "manual-a24fe910c30340d4",
    "readable": true
   },
-  "func_80033B60": {
+  "markVisibleRooms": {
    "vram": 2147695456,
    "matched_by": "manual-d394532b2c1a4463",
-   "readable": false
+   "readable": true
   },
   "updateRoomVisibility": {
    "vram": 2147695724,
@@ -4795,10 +4791,10 @@
    "readable": false,
    "build": "src/main/func_80054FE8.c"
   },
-  "func_8005509C": {
+  "attachObjBoundsTask": {
    "vram": 2147831964,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800551A4": {
    "vram": 2147832228,
@@ -5792,11 +5788,10 @@
    "matched_by": "manual-d9590317ff334746",
    "readable": true
   },
-  "func_8005C8C8": {
+  "scriptPlaceActorOnSpot": {
    "vram": 2147862728,
    "matched_by": "manual-31c2eb34242347d3",
-   "readable": false,
-   "build": "src/main/func_8005C8C8.c"
+   "readable": true
   },
   "func_8005C9D4": {
    "vram": 2147862996,
@@ -7210,11 +7205,10 @@
    "matched_by": "manual-4dd7b9b7afdf4f0c",
    "readable": true
   },
-  "func_80068E98": {
+  "dmaReadNamedEntry": {
    "vram": 2147913368,
    "matched_by": "manual-571636785e91480d",
-   "readable": false,
-   "build": "src/main/func_80068E98.c"
+   "readable": true
   },
   "loadPakEntryByName": {
    "vram": 2147913632,
@@ -7662,10 +7656,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_8006F79C": {
+  "pickVoiceAndStart": {
    "vram": 2147940252,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8006F8A4": {
    "vram": 2147940516,
@@ -8091,8 +8085,7 @@
   "func_80072060": {
    "vram": 2147950688,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_80072060.c"
+   "readable": false
   },
   "Fbendrange": {
    "vram": 2147950896,
@@ -8546,8 +8539,7 @@
   "__osInsertTimer": {
    "vram": 2147972848,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osInsertTimer.c"
+   "readable": true
   },
   "osVirtualToPhysical": {
    "vram": 2147973120,
@@ -10809,7 +10801,7 @@
    "status": "open"
   },
   {
-   "name": "func_80013478",
+   "name": "camEaseToTarget",
    "vram": 2147562616,
    "size": 264,
    "status": "open"
@@ -11355,7 +11347,7 @@
    "status": "open"
   },
   {
-   "name": "func_80026874",
+   "name": "isObjInFrontOfPlayer",
    "vram": 2147641460,
    "size": 264,
    "status": "open"
@@ -12063,7 +12055,7 @@
    "status": "open"
   },
   {
-   "name": "func_80033B60",
+   "name": "markVisibleRooms",
    "vram": 2147695456,
    "size": 268,
    "status": "open"
@@ -14289,7 +14281,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005509C",
+   "name": "attachObjBoundsTask",
    "vram": 2147831964,
    "size": 264,
    "status": "open"
@@ -15333,7 +15325,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005C8C8",
+   "name": "scriptPlaceActorOnSpot",
    "vram": 2147862728,
    "size": 268,
    "status": "open"
@@ -16833,7 +16825,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068E98",
+   "name": "dmaReadNamedEntry",
    "vram": 2147913368,
    "size": 264,
    "status": "open"
@@ -17349,7 +17341,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006F79C",
+   "name": "pickVoiceAndStart",
    "vram": 2147940252,
    "size": 264,
    "status": "open"
@@ -20195,6 +20187,12 @@
    "kind": "func"
   },
   {
+   "name": "camEaseToTarget",
+   "address": 2147562616,
+   "size": 264,
+   "kind": "func"
+  },
+  {
    "name": "divideByFrameDelta",
    "address": 2147563476,
    "size": 280,
@@ -20447,6 +20445,12 @@
    "kind": "func"
   },
   {
+   "name": "isObjInFrontOfPlayer",
+   "address": 2147641460,
+   "size": 264,
+   "kind": "func"
+  },
+  {
    "name": "drawHudMeter",
    "address": 2147641960,
    "size": 1560,
@@ -20690,6 +20694,12 @@
    "name": "areaHeightAt",
    "address": 2147695124,
    "size": 332,
+   "kind": "func"
+  },
+  {
+   "name": "markVisibleRooms",
+   "address": 2147695456,
+   "size": 268,
    "kind": "func"
   },
   {
@@ -21395,6 +21405,12 @@
    "kind": "func"
   },
   {
+   "name": "attachObjBoundsTask",
+   "address": 2147831964,
+   "size": 264,
+   "kind": "func"
+  },
+  {
    "name": "checkMenuEntries",
    "address": 2147832760,
    "size": 364,
@@ -21857,6 +21873,12 @@
    "kind": "func"
   },
   {
+   "name": "dmaReadNamedEntry",
+   "address": 2147913368,
+   "size": 264,
+   "kind": "func"
+  },
+  {
    "name": "loadPakEntryByName",
    "address": 2147913632,
    "size": 464,
@@ -22088,6 +22110,12 @@
    "name": "startSongVoices",
    "address": 2147939732,
    "size": 348,
+   "kind": "func"
+  },
+  {
+   "name": "pickVoiceAndStart",
+   "address": 2147940252,
+   "size": 264,
    "kind": "func"
   },
   {
@@ -24395,6 +24423,24 @@
    "kind": "data"
   },
   {
+   "name": "__osViContext",
+   "address": 2148070320,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "__osViCurr",
+   "address": 2148070416,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "__osViNext",
+   "address": 2148070420,
+   "size": 12,
+   "kind": "data"
+  },
+  {
    "name": "osViModeTable",
    "address": 2148070464,
    "size": 3360,
@@ -25793,8 +25839,32 @@
    "kind": "bss"
   },
   {
-   "name": "cameraState",
+   "name": "camPosY",
+   "address": 2148248336,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camPosZ",
+   "address": 2148248340,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camDesiredX",
    "address": 2148248344,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camDesiredY",
+   "address": 2148248348,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camDesiredZ",
+   "address": 2148248352,
    "size": 4,
    "kind": "bss"
   },
@@ -29790,7 +29860,7 @@
   },
   {
    "address": 2148151648,
-   "type": "AudioVoice *",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -30280,7 +30350,7 @@
   },
   {
    "address": 2148178072,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -30605,7 +30675,7 @@
   },
   {
    "address": 2148248412,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -30690,7 +30760,7 @@
   },
   {
    "address": 2148248459,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -31073,6 +31143,7 @@
  ],
  "source_folders": {
   "__osDevMgrMain": "disk",
+  "__osInsertTimer": "os",
   "__osLeoInterrupt": "disk",
   "__osTimerInterrupt": "gfx",
   "__scHandleRSP": "gfx",
@@ -31117,6 +31188,7 @@
   "atan": "math",
   "atan2": "math",
   "atan2Rad": "ai",
+  "attachObjBoundsTask": "disk",
   "audioInit": "audio",
   "audioSystemInit": "audio",
   "audioThreadMain": "audio",
@@ -31130,6 +31202,7 @@
   "cacheAcquireBank": "audio",
   "camApplyTrackDeltas": "camera",
   "camComputeTrackStep": "camera",
+  "camEaseToTarget": "camera",
   "camFaceNearestTarget": "camera",
   "camSetPathPoint": "camera",
   "camStepTracks": "camera",
@@ -31156,6 +31229,7 @@
   "countInodeCopies": "save",
   "decodeChunk": "audio",
   "divideByFrameDelta": "math",
+  "dmaReadNamedEntry": "disk",
   "drawAnimatedObj": "gfx",
   "drawBoxQuad": "gfx",
   "drawChoiceMenu": "menu",
@@ -31227,6 +31301,7 @@
   "initSegment": "collision",
   "isCellBlockedAtAngle": "ai",
   "isInCone": "camera",
+  "isObjInFrontOfPlayer": "camera",
   "isWithinAimCone": "collision",
   "lerpObjMovePos": "ai",
   "loadArchive": "disk",
@@ -31238,6 +31313,7 @@
   "makeRotYMtxF": "gfx",
   "makeShotRay": "collision",
   "makeYRotMatrix": "gfx",
+  "markVisibleRooms": "camera",
   "memCompare": "save",
   "menuResetSlots": "menu",
   "menuRunScreen": "menu",
@@ -31266,6 +31342,7 @@
   "pathCellIndexAt": "ai",
   "pathCellIndexXZ": "ai",
   "pathCellsBlocked": "ai",
+  "pickVoiceAndStart": "audio",
   "pickVoiceSlot": "audio",
   "placeTwoShotCamera": "camera",
   "planEntityPath": "ai",

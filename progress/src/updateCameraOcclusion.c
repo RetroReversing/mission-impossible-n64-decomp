@@ -4,10 +4,10 @@ s32 objHasFlagBits(void *, s32);
 O **getActorList(void);
 s16 getActorCount(void);
 void func_800040A0(void *, s32);
-typedef struct { u8 p0[0x74]; s8 flag; u8 p75[0x23]; V pos; u8 pa4[0xB4]; O *t[2]; } G; extern G cameraState;
-#define POS cameraState.pos
-#define T cameraState.t
-#define FLAG cameraState.flag
+typedef struct { u8 p0[0x74]; s8 flag; u8 p75[0x23]; V pos; u8 pa4[0xB4]; O *t[2]; } G; extern G camDesiredX;
+#define POS camDesiredX.pos
+#define T camDesiredX.t
+#define FLAG camDesiredX.flag
 #define ABSF(v) ((v) < 0.0f ? -(v) : (v))
 /* Hides actors that sit between the camera and its target by flagging them, and un-hides the rest; sets the camera flag when such an actor is found. */ void updateCameraOcclusion(void) {
     f32 dx; f32 dz; f32 dy; s32 maxDistSq; s32 i; O **actorList; O *actor;

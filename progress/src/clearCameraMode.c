@@ -7,8 +7,8 @@ extern f64 D_80091350;
 extern f64 D_80091358;
 extern u16 camFlags;
 extern u16 D_800BAB0A;
-extern f32 camState, D_800BAB10, D_800BAB14;
-extern CamView cameraState;
+extern f32 camState, camPosY, camPosZ;
+extern CamView camDesiredX;
 extern f32 camYaw;
 extern u16 camMode;
 extern u8 D_800BAB8C;
@@ -41,15 +41,15 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
         }
         if (arg0 == 0x4000) {
             if (camTrackState != NULL) {
-                camGetPathPoint(0, *camTrackState->a - 1, &cameraState.eye.x, &cameraState.eye.y, &cameraState.eye.z);
-                camGetPathPoint(1, *camTrackState->b - 1, &cameraState.at.x, &cameraState.at.y, &cameraState.at.z);
-                viewOrigin = cameraState.eye.x;
-                viewOriginY = cameraState.eye.y;
-                viewOriginZ = cameraState.eye.z;
-                camState = cameraState.at.x;
-                D_800BAB10 = cameraState.at.y;
-                D_800BAB14 = cameraState.at.z;
-                camYaw = wrapAngleDeg(atan2Rad(cameraState.eye.z - cameraState.at.z, cameraState.at.x - cameraState.eye.x) * 180.0f / D_80091350 + D_80091358);
+                camGetPathPoint(0, *camTrackState->a - 1, &camDesiredX.eye.x, &camDesiredX.eye.y, &camDesiredX.eye.z);
+                camGetPathPoint(1, *camTrackState->b - 1, &camDesiredX.at.x, &camDesiredX.at.y, &camDesiredX.at.z);
+                viewOrigin = camDesiredX.eye.x;
+                viewOriginY = camDesiredX.eye.y;
+                viewOriginZ = camDesiredX.eye.z;
+                camState = camDesiredX.at.x;
+                camPosY = camDesiredX.at.y;
+                camPosZ = camDesiredX.at.z;
+                camYaw = wrapAngleDeg(atan2Rad(camDesiredX.eye.z - camDesiredX.at.z, camDesiredX.at.x - camDesiredX.eye.x) * 180.0f / D_80091350 + D_80091358);
                 taskPoolFree(camTrackState);
             }
             camTrackState = NULL;

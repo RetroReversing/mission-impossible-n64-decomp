@@ -3,7 +3,7 @@ extern Slot soundSlots[];
 extern u8 soundReverb;
 u8 objHasFlags(void *, s32);
 void stopSoundSlot(u16);
-s32 func_8006F79C(s32, s32, s32, s32, s32);
+s32 pickVoiceAndStart(s32, s32, s32, s32, s32);
 s32 func_8006FA10(s32);
 void getSoundVolumeAndPan(void *, u8 *, u8 *);
 void func_8006FA68(s32, u8);
@@ -44,7 +44,7 @@ func_8006FA68(soundSlots[slot].id, volume);
                     volume = 0x80; pan = 0x80;
                 }
                 if (volume != 0) {
-                    soundSlots[slot].id = func_8006F79C(soundSlots[slot].sound, volume, pan, 0, -1);
+                    soundSlots[slot].id = pickVoiceAndStart(soundSlots[slot].sound, volume, pan, 0, -1);
                     if (soundReverb != 0 && soundSlots[slot].pos != NULL) {
                         setVoiceReverb(soundSlots[slot].id, soundReverb);
                     }

@@ -14,8 +14,8 @@ extern f64 D_80091538;
 extern f64 D_80091540;
 extern char camMtxBuf[];
 extern f32 camState;
-extern f32 D_800BAB10;
-extern f32 D_800BAB14;
+extern f32 camPosY;
+extern f32 camPosZ;
 extern s32 D_800BAB30;
 extern s32 D_800BAB34;
 extern s32 D_800BAB38;
@@ -36,7 +36,7 @@ extern s32 camFollowObj;
 
     if ((camMode & 0x400) && ((u16) camMode < 0x800U)) {
         beginCameraTransition();
-        camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - D_800BAB14, camState - viewOrigin) * 180.0f) / D_80091538) + D_80091540));
+        camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - camPosZ, camState - viewOrigin) * 180.0f) / D_80091538) + D_80091540));
         moved = 1;
     } else if (camMode & 0x100) {
         if ((u16) camMode < 0x200U) {
@@ -67,7 +67,7 @@ block_7:
     }
     if (moved) {
         updateCameraShake();
-        { const s32 *D_800BABA8_ptr = &viewOriginY; guLookAtF(camMtxBuf, *(s32 *) &viewOrigin, *D_800BABA8_ptr, *(s32 *) &viewOriginZ, camState, D_800BAB10, D_800BAB14, 0, 1.0f, 0); }
+        { const s32 *D_800BABA8_ptr = &viewOriginY; guLookAtF(camMtxBuf, *(s32 *) &viewOrigin, *D_800BABA8_ptr, *(s32 *) &viewOriginZ, camState, camPosY, camPosZ, 0, 1.0f, 0); }
         mtxBase = camMtxBuf + 0x40;
         guMtxF2L(camMtxBuf, (camMtxSide << 6) + mtxBase);
         osWritebackDCache((camMtxSide << 6) + mtxBase, 0x40);

@@ -749,7 +749,7 @@
 <g><title>func_8001345C: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80013478: {&#x27;matched&#x27;: 1}</title>
+<g><title>camEaseToTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80013580: {&#x27;matched&#x27;: 1}</title>
@@ -1022,7 +1022,7 @@
 <g><title>updateArcProjectile: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80026874: {&#x27;matched&#x27;: 1}</title>
+<g><title>isObjInFrontOfPlayer: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80026980: {&#x27;matched&#x27;: 1}</title>
@@ -2489,7 +2489,7 @@
 <g><title>func_80054FE8: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005509C: {&#x27;matched&#x27;: 1}</title>
+<g><title>attachObjBoundsTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800551A4: {&#x27;matched&#x27;: 1}</title>
@@ -3761,7 +3761,7 @@
 <g><title>loadBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068E98: {&#x27;matched&#x27;: 1}</title>
+<g><title>dmaReadNamedEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadPakEntryByName: {&#x27;matched&#x27;: 1}</title>
@@ -4019,7 +4019,7 @@
 <g><title>func_8006F6F0: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006F79C: {&#x27;matched&#x27;: 1}</title>
+<g><title>pickVoiceAndStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006F8A4: {&#x27;matched&#x27;: 1}</title>

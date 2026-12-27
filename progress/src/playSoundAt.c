@@ -2,7 +2,7 @@ typedef struct { s32 id; void *pos; u16 sound; u16 delay; } Slot;
 extern Slot soundSlots[];
 extern u8 soundReverb;
 void *getPlayer(void);
-s32 func_8006F79C(s32, s32, s32, s32, s16);
+s32 pickVoiceAndStart(s32, s32, s32, s32, s16);
 void getSoundVolumeAndPan(void *, u8 *, u8 *);
 void func_8006F9A0(s32, s32);
 void setVoiceReverb(s32, u8);
@@ -52,7 +52,7 @@ static inline s16 prio(void *pos, u16 delay) {
 static inline u16 play(u16 slot, u16 snd, void *pos, u16 delay, u8 vol, u8 pan) {
     s32 id;
 
-    id = func_8006F79C(snd, vol, pan, 0, prio(pos, delay));
+    id = pickVoiceAndStart(snd, vol, pan, 0, prio(pos, delay));
     soundSlots[slot].id = id;
     if (id != 0) {
         if (pos != NULL && soundReverb != 0) {

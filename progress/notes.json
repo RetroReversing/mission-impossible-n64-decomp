@@ -2936,7 +2936,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1d786eaa4bfff2ed66fd6cec102436b99f6f0b868279281045e1e772e4ed00aa"
  },
  {
-  "function": "func_80068E98",
+  "function": "dmaReadNamedEntry",
   "text": "for(;;) loop with i<count tests inside the body\nscored 2170, no change in the instruction diff",
   "by": "claude-haiku-79",
   "created_at": 1797198123.732646,
@@ -2945,7 +2945,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1f0a4ca9281a8437238d572a66fc060b1cd7e49fadfc13737d6b6f7f46662740"
  },
  {
-  "function": "func_8005C8C8",
+  "function": "scriptPlaceActorOnSpot",
   "text": "Best 655 (90%), revision 47ebfe3f868fcf060034. Source: temp_a0 loaded after the func_80046710 call; guard (temp_a0 == 0) || ((u32)(temp_a0-1) < 2U) with the sp10 block as then-branch. Remaining diff: target keeps temp_a0 in $a0 and copies the call result into $v1 after the lbu, so the candidate swaps those registers. Target branch order is (a-1<2u) first, then a!=0; writing it that way gives the sltiu/or value form (755). Tried: || operand order, u8 vs s32 temp_a0, temp for the call result, try_local_repairs (no gain). Next step: find a source form that gives branch-first order without the value form, then fix the $a0/$v1 swap.",
   "by": "claude-haiku-78",
   "created_at": 1797198199.231099,
@@ -3438,7 +3438,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:11082c20c014a2aaf5d2fc2b496eea1c9ec822de50882feda13f30697a4f5087"
  },
  {
-  "function": "func_80026874",
+  "function": "isObjInFrontOfPlayer",
   "text": "Best 770 at revision 8580d18b15ce627ea470 (88.3%). Fixes that helped: the machine draft called func_8003D330(temp_a0) but the callee takes no args; and sp10 = sp10 - f()->0x18 (instead of a temp_fv0 held across the call) removed the callee-saved $f20-$f22 spills. Remaining diff is the frame: target frame is 0x28 with sp10 at 0x10, sp18 at 0x18, s0 at 0x20, ra at 0x24. Ours is 0x20 with sp18 at 0x14. Adding an unused `f32 sp14` changed nothing (unused locals are dropped). `f32 sp10[2]` breaks the pointer uses. Tried: none of the stack-padding repairs were run yet.\nunused extra f32 local for padding; f32 array for sp10\nno change; compile error",
   "by": "claude-haiku-78",
   "created_at": 1797205248.9047701,
@@ -3465,7 +3465,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3669ea846118d4ead9eb0e643ad2016e4c8ea06d6ae8e644bac7ee68924c58c1"
  },
  {
-  "function": "func_80033B60",
+  "function": "markVisibleRooms",
   "text": "Best 425 (93.6%) at revision c972e784827417b1044d. Key changes from the draft: indices i and j are u16; the table and the flag arrays are u8 (sb stores, not sw); the table is `extern u8 D_800A7BC6[]`; the first check is `if (D_800A7BC6[0] != 0xFF)` followed by do/while. try_local_repairs (goto_loop_table_local, guard_symbol_pointer, loop_bound_named_global): all worse (890 to 2142). Remaining diff is register allocation only: target keeps the outer index in $a2 and the inner index in $a1/$a3, and has `move $a2,$zero` and `move $t2,$zero` before the loop. Ours uses $a3 for the outer index. Next step: try swapping the roles of i and j in declaration order (u16 j first), or write the outer index as an s32 loop counter with a u16 copy inside the body.",
   "by": "claude-haiku-78",
   "created_at": 1797205450.739954,

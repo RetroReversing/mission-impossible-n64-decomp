@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 
 void camComputeTrackStep(s16); /* matched callee */
 extern void *camTrackState;
-extern f32 cameraState[];
+extern f32 camDesiredX[];
 extern f32 camSnapX[];
 
 /* Advances the two camera tracks by one step each. Track 0 moves camSnapX and track 1
- * moves cameraState by their per-step deltas, until each reaches its end. Returns 1 when
+ * moves camDesiredX by their per-step deltas, until each reaches its end. Returns 1 when
  * both tracks have finished. */
 s32 camStepTracks(void) {
     s32 done;
@@ -59,9 +59,9 @@ s32 camStepTracks(void) {
             M2C_FIELD(camTrackState, s16 *, 0xE) = 1;
             M2C_FIELD(camTrackState, s16 *, 0xA) = (s16) ((u16) M2C_FIELD(camTrackState, s16 *, 0xA) + 1);
             camComputeTrackStep(1);
-            cameraState[0] += M2C_FIELD(camTrackState, f32 *, 0x20);
-            cameraState[1] += M2C_FIELD(camTrackState, f32 *, 0x24);
-            cameraState[2] += M2C_FIELD(camTrackState, f32 *, 0x28);
+            camDesiredX[0] += M2C_FIELD(camTrackState, f32 *, 0x20);
+            camDesiredX[1] += M2C_FIELD(camTrackState, f32 *, 0x24);
+            camDesiredX[2] += M2C_FIELD(camTrackState, f32 *, 0x28);
         }
     }
     if ((pos != (M2C_FIELD(camTrackState, s16 *, 0xA) + 2)) || (M2C_FIELD(camTrackState, s16 *, 0xE) != 0)) {

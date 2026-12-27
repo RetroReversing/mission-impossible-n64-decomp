@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 
 s32 camStepTracks(void *);                          /* extern */
 extern void *camTrackState;
-extern f32 cameraState;
-extern f32 D_800BAB1C;
-extern f32 D_800BAB20;
+extern f32 camDesiredX;
+extern f32 camDesiredY;
+extern f32 camDesiredZ;
 extern f32 camSnapX[3];
 
 /* Adds this frame's per-step deltas from the camera track state to the snap and camera
@@ -39,9 +39,9 @@ s32 camApplyTrackDeltas(void) {
     if (trackPosA != 0) {
         M2C_FIELD(camTrackState, s16 *, 0xC) = (s16) (trackPosA + 1);
     }
-    cameraState += M2C_FIELD(camTrackState, f32 *, 0x20);
-    D_800BAB1C += M2C_FIELD(camTrackState, f32 *, 0x24);
-    D_800BAB20 += M2C_FIELD(camTrackState, f32 *, 0x28);
+    camDesiredX += M2C_FIELD(camTrackState, f32 *, 0x20);
+    camDesiredY += M2C_FIELD(camTrackState, f32 *, 0x24);
+    camDesiredZ += M2C_FIELD(camTrackState, f32 *, 0x28);
     trackPosB = M2C_FIELD(camTrackState, s16 *, 0xE);
     if (trackPosB != 0) {
         M2C_FIELD(camTrackState, s16 *, 0xE) = (s16) (trackPosB + 1);

@@ -1,6 +1,6 @@
 void func_80003B3C(void *, s32);
 void func_8001D9F0(void *);
-void func_8005509C(void *);
+void attachObjBoundsTask(void *);
 void taskDeinit(void *);
 s32 initObjShape(void *, s32);
 s32 resetPlayerShooter(void *);
@@ -62,7 +62,7 @@ extern s16 taskCount;
             func_80003B3C(task, 1);
             return;
         case 2:
-            func_8005509C(task);
+            attachObjBoundsTask(task);
             func_80003B3C(task, 1);
             return;
         case 3:

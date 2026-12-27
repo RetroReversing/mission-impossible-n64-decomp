@@ -16,7 +16,7 @@ typedef struct {
     CamVec look;           /* A4 */
     CamVec target;         /* B0 */
 } Cam;
-extern Cam cameraState;
+extern Cam camDesiredX;
 extern u16 camFlags;
 void func_800040A0(void *, s32);
 void *getPlayer(void);
@@ -24,7 +24,7 @@ void func_8000EF90(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
 f32 vec3LengthSq(f32, f32, f32);
 f32 sqrtf(f32);
-#define C cameraState
+#define C camDesiredX
 #define MODE(b) ((C.mode & (b)) && C.mode < (b) * 2)
 
 /* Per-frame camera update: finds a collision-free target point (sweeping toward the player or a

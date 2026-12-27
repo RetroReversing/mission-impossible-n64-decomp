@@ -23,7 +23,7 @@ u32 getFrameCount(void);
 void updateArcProjectile(Ent *, f32);
 u8 func_800344B8(s16, s16, s16, s16);
 Ent *getPlayer(void);
-u8 func_80026874(Ent *);
+u8 isObjInFrontOfPlayer(Ent *);
 u8 boxInViewCone(s32, V3 *, V3 *, Dir *);
 extern Ent *taskPool;
 extern Ent *menuObjA;
@@ -154,14 +154,14 @@ void func_80002750(void) {
                 if (d.y < o->range) {
                     if (flag2(o, 0x100)) {
                         if ((o->type == 1 || o->type == 4) && o->dist < o->near) {
-                            if (ABS(getPlayer()->pos.y - o->pos.y) < 150.0f && func_80026874(o)) {
+                            if (ABS(getPlayer()->pos.y - o->pos.y) < 150.0f && isObjInFrontOfPlayer(o)) {
                                 setMenuFlagA(1);
                                 if (menuObjA == NULL || o->dist < menuObjA->dist) {
                                     menuObjA = o;
                                 }
                             }
                         }
-                        if (o->type == 0 && !flag2(o, 0x200) && o->dist < o->near && func_80026874(o)) {
+                        if (o->type == 0 && !flag2(o, 0x200) && o->dist < o->near && isObjInFrontOfPlayer(o)) {
                             setMenuFlagB(1);
                             if (menuObjB == NULL || o->dist < menuObjB->dist) {
                                 menuObjB = o;

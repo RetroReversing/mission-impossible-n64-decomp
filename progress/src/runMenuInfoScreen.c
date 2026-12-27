@@ -15,7 +15,7 @@ s16 func_80050950(u8);
 void func_8005368C(void);
 void func_80054A64(void);
 void func_80054F58(void);
-void func_8005509C(Obj *);
+void attachObjBoundsTask(Obj *);
 void func_800551A4(Obj *);
 void func_80054BD8(void);
 void func_80003B3C(Obj *, s32);
@@ -87,7 +87,7 @@ s32 runMenuInfoScreen(s16 index) {
         func_80054A64();
         func_80054F58();
         obj.id = entry->m0;
-        func_8005509C(&obj);
+        attachObjBoundsTask(&obj);
         func_80003B3C(&obj, 1);
         setA(0, entry->m8, entry->mA);
         setB(0, entry->mC, 0);
