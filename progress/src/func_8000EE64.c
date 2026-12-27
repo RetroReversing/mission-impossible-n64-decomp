@@ -1,5 +1,5 @@
 void func_8001940C(void);
-extern s32 D_80086280;
+extern s32 camTrackState;
 extern f32 D_800BAB3C;
 extern f32 D_800BAB40;
 extern f32 D_800BAB44;
@@ -39,7 +39,7 @@ void func_8000EE64(void) {
     D_800BAB58 = 8;
     D_800BAB8B = 0;
     D_800BAB8C = 0;
-    D_80086280 = 0;
+    camTrackState = 0;
     camSnapX = zero;
     viewOrigin = zero;
     camSnapZ = zero;

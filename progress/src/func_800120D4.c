@@ -1,4 +1,4 @@
-extern u8 *D_80086280;
+extern u8 *camTrackState;
 extern f32 viewOrigin;
 extern f32 viewOriginY;
 extern f32 viewOriginZ;
@@ -14,7 +14,7 @@ s32 func_800120D4(void) {
     s32 var_v1;
 
     dist = func_800684CC(viewOrigin - camSnapX, viewOriginY - camRailParam, viewOriginZ - camSnapZ);
-    temp = D_80086280;
+    temp = camTrackState;
     var_v0 = temp[0x2C] != 0;
     var_v1 = 1;
     if (!(dist < 2000.0f)) {

@@ -1317,6 +1317,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:67a307bae9113c05ce7497865a68c1a1e1e0f738083ce9f6ac192e4e79825d59"
  },
  {
+  "function": "alResamplePull",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 492-byte function fingerprint cde099432ba8e4b60a42c3da37149df5da063355; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795875431.694943,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:70c5fc06be94e245ade08855f78cd219db0155d4de749248923f34427322c887"
+ },
+ {
   "function": "alResampleParam",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 192-byte function fingerprint f1184c05be6c4180c14416e6cb68ffe10c5a1133; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -3919,7 +3928,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4ceeb3fd82e46353198a10cfdb90a02b86ad8747d9693c7b3ccd8aa115e1e28b"
  },
  {
-  "function": "func_80012334",
+  "function": "camStepTracks",
   "text": "Best remains the machine draft at 1090 (revision aed991c3773b2999c900). My clean rewrite with a typed Rec struct reached 3920: the logic (both halves, the 0x20 float block, the final fb/cb test) is right, but the target reloads D_80086280 into $v1 and uses $v0 as the address of D_800BABB0, which ours does not. Local repairs on either source did not beat 1090. Remaining is register and schedule choice in the accumulation blocks. Next step: try the accumulation as a pointer to D_800BABB0 base (lui/addiu into $v0 then lwc1 via $v0) in the first block only.",
   "by": "claude-haiku-78",
   "created_at": 1797207946.826713,
@@ -3937,7 +3946,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2c3bb223e676ad122e78213afb8692fc6c0ea59817a6b3fb5c949f17082a3f67"
  },
  {
-  "function": "func_8000F974",
+  "function": "startCamPathSegment",
   "text": "Unmatched. Best saved 2460 (m2c-structured draft, revision 84cad9939c7c3dc560d0). Tried: flat || condition with local u16 (5080), negated nested condition (5080), goto-nested condition matching the asm branch order (4870). In all, the compiler saves s0/s1/s2 for args arg1/arg2/arg0 in the wrong order (target: sw s2 first, move s2,a0 before the D_800BAB5C load, and the load is scheduled before the frame setup). Next step: find why target keeps arg0 in s2 before the first branch, e.g. declare arg0 used in an early expression (or pass through a temp) and keep D_800BACB0 = temp_v0[6] (not temp_a0_2).",
   "by": "claude-haiku-79",
   "created_at": 1797208096.003228,
@@ -4052,6 +4061,15 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:38820cd184a5f1221eb6e75d6d04e42bfb9bd691fa235586742a7748f87e6a51"
+ },
+ {
+  "function": "snapAimToActor",
+  "text": "Best 3575 (71%): struct fields via byte offsets, sp30 copied as s32 words into +0x24/+0x28/+0x2C, the sp10 and sp18 math as in the draft. Remaining: frame is 0x50 in ours vs 0x68 in the target. The target saves two doubles (fs0 = f20 via D_80091600, fs1 = f22 via D_800915F8) at 0x58/0x60 and keeps the list pointer in s4 and the counter in s3, found in s2. Swapping the list and counter variables made it worse (4682). Next step: keep the 0x68 frame by adding locals for the double temporaries (mul.d/div.d done in double, cvt.s.d) so the callers' f20/f22 use matches.",
+  "by": "claude-haiku-78",
+  "created_at": 1797208332.401099,
+  "score_before": 4204,
+  "score_after": 3575,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5d27f21352a5f3bf672c94093198184804b71d7615723a735a9742f0f8638007"
  },
  {
   "function": "updateMenuInput",
@@ -7418,23 +7436,5 @@
   "created_at": 1798337313.351552,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "snapAimToActor",
-  "text": "Best 3575 (71%): struct fields via byte offsets, sp30 copied as s32 words into +0x24/+0x28/+0x2C, the sp10 and sp18 math as in the draft. Remaining: frame is 0x50 in ours vs 0x68 in the target. The target saves two doubles (fs0 = f20 via D_80091600, fs1 = f22 via D_800915F8) at 0x58/0x60 and keeps the list pointer in s4 and the counter in s3, found in s2. Swapping the list and counter variables made it worse (4682). Next step: keep the 0x68 frame by adding locals for the double temporaries (mul.d/div.d done in double, cvt.s.d) so the callers' f20/f22 use matches.",
-  "by": "claude-haiku-78",
-  "created_at": 1797208332.401099,
-  "score_before": 4204,
-  "score_after": 3575,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5d27f21352a5f3bf672c94093198184804b71d7615723a735a9742f0f8638007"
- },
- {
-  "function": "alResamplePull",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 492-byte function fingerprint cde099432ba8e4b60a42c3da37149df5da063355; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795875431.694943,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:70c5fc06be94e245ade08855f78cd219db0155d4de749248923f34427322c887"
  }
 ]

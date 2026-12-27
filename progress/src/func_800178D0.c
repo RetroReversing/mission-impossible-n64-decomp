@@ -66,7 +66,7 @@ typedef struct { u8 p0[0x2C]; u8 b2C; } Path;
 typedef struct { void *path; f32 radius; f32 scale; f32 base; s16 mode; } Rail;
 extern Cam camMtxBuf;
 extern Rail camRail;
-extern Path *D_80086280;
+extern Path *camTrackState;
 extern s32 D_80086284;
 extern s32 osTvType;
 #define C camMtxBuf
@@ -177,8 +177,8 @@ void func_800178D0(void) {
         for (i = 0; i < n; i++) {
             move_eye(5, C.eyeTo.x, C.eyeTo.y, C.eyeTo.z);
             updateCamera(0, 5);
-            if (D_80086280->b2C == 0) {
-                D_80086280->b2C = func_8001259C();
+            if (camTrackState->b2C == 0) {
+                camTrackState->b2C = func_8001259C();
             }
         }
         set_yaw();

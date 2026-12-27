@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337472.1238852,
- "revision": 2084,
+ "saved_at": 1798337548.465507,
+ "revision": 2087,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,32 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "152308:2147632884": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "snapAimToActor",
-   "vram": 2147632884
-  },
-  "514080:2147994656": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "alResamplePull",
-   "vram": 2147994656
   }
  },
  "instructions": "",
@@ -345,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "func_80000450": {
@@ -1577,10 +1550,10 @@
    "matched_by": "manual-61e8314da5584e9b",
    "readable": false
   },
-  "func_8000F974": {
+  "startCamPathSegment": {
    "vram": 2147547508,
    "matched_by": "manual-61e8314da5584e9b",
-   "readable": false
+   "readable": true
   },
   "func_8000FB64": {
    "vram": 2147548004,
@@ -1675,26 +1648,22 @@
   "func_80012224": {
    "vram": 2147557924,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80012224.c"
+   "readable": false
   },
-  "func_80012334": {
+  "camStepTracks": {
    "vram": 2147558196,
    "matched_by": "manual-d1f49491be1d43e7",
-   "readable": false,
-   "build": "src/main/func_80012334.c"
+   "readable": true
   },
   "func_80012520": {
    "vram": 2147558688,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80012520.c"
+   "readable": false
   },
   "func_8001259C": {
    "vram": 2147558812,
    "matched_by": "manual-a713365c9d074a00",
-   "readable": false,
-   "build": "src/main/func_8001259C.c"
+   "readable": false
   },
   "snapCameraToRail": {
    "vram": 2147559096,
@@ -1762,10 +1731,10 @@
    "readable": false,
    "build": "src/main/func_800137D4.c"
   },
-  "func_800138EC": {
+  "camFaceNearestTarget": {
    "vram": 2147563756,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_80013AD8": {
    "vram": 2147564248,
@@ -6154,8 +6123,7 @@
   "func_8005DAA4": {
    "vram": 2147867300,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8005DAA4.c"
+   "readable": false
   },
   "func_8005DB14": {
    "vram": 2147867412,
@@ -10970,7 +10938,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000F974",
+   "name": "startCamPathSegment",
    "vram": 2147547508,
    "size": 496,
    "status": "open"
@@ -11084,7 +11052,7 @@
    "status": "open"
   },
   {
-   "name": "func_80012334",
+   "name": "camStepTracks",
    "vram": 2147558196,
    "size": 492,
    "status": "open"
@@ -11174,7 +11142,7 @@
    "status": "open"
   },
   {
-   "name": "func_800138EC",
+   "name": "camFaceNearestTarget",
    "vram": 2147563756,
    "size": 492,
    "status": "open"
@@ -20248,6 +20216,12 @@
    "kind": "func"
   },
   {
+   "name": "startCamPathSegment",
+   "address": 2147547508,
+   "size": 496,
+   "kind": "func"
+  },
+  {
    "name": "addCamAngleLimit",
    "address": 2147548912,
    "size": 648,
@@ -20296,6 +20270,12 @@
    "kind": "func"
   },
   {
+   "name": "camStepTracks",
+   "address": 2147558196,
+   "size": 492,
+   "kind": "func"
+  },
+  {
    "name": "snapCameraToRail",
    "address": 2147559096,
    "size": 1068,
@@ -20311,6 +20291,12 @@
    "name": "boxInViewCone",
    "address": 2147561076,
    "size": 1472,
+   "kind": "func"
+  },
+  {
+   "name": "camFaceNearestTarget",
+   "address": 2147563756,
+   "size": 492,
    "kind": "func"
   },
   {
@@ -21382,9 +21368,21 @@
    "kind": "func"
   },
   {
+   "name": "huftBuild",
+   "address": 2147914356,
+   "size": 1700,
+   "kind": "func"
+  },
+  {
    "name": "huft_free",
    "address": 2147916056,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "inflateCodes",
+   "address": 2147916116,
+   "size": 1988,
    "kind": "func"
   },
   {
@@ -23050,6 +23048,12 @@
    "kind": "data"
   },
   {
+   "name": "camTrackState",
+   "address": 2148033152,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "screenViewport",
    "address": 2148033160,
    "size": 16,
@@ -24628,9 +24632,51 @@
    "kind": "bss"
   },
   {
+   "name": "camFromX",
+   "address": 2148248744,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camFromY",
+   "address": 2148248748,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camFromZ",
+   "address": 2148248752,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camToX",
+   "address": 2148248756,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camToY",
+   "address": 2148248760,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camToZ",
+   "address": 2148248764,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "camPathTime",
    "address": 2148248768,
    "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "camPathArmed",
+   "address": 2148248770,
+   "size": 6,
    "kind": "bss"
   },
   {
@@ -29086,7 +29132,7 @@
   },
   {
    "address": 2148248344,
-   "type": "CamView",
+   "type": "f32[]",
    "source": "match"
   },
   {
@@ -29301,7 +29347,7 @@
   },
   {
    "address": 2148248496,
-   "type": "f32",
+   "type": "f32[]",
    "source": "match"
   },
   {
@@ -29650,6 +29696,7 @@
   "alFxParamHdl": "audio",
   "alFxPull": "audio",
   "alRaw16Pull": "audio",
+  "alResamplePull": "audio",
   "alSynNew": "audio",
   "amInit": "audio",
   "applyWeaponSettings": "collision",
@@ -29660,7 +29707,9 @@
   "buildCameraMatrices": "gfx",
   "buildModelDl": "gfx",
   "cacheAcquireBank": "audio",
+  "camFaceNearestTarget": "camera",
   "camSetPathPoint": "camera",
+  "camStepTracks": "camera",
   "checkActorSight": "ai",
   "checkAttackHit": "collision",
   "checkCheatInput": "menu",
@@ -29778,6 +29827,7 @@
   "spawnParticle": "gfx",
   "sqrt": "ai",
   "startActorPairCam": "camera",
+  "startCamPathSegment": "camera",
   "startCameraPath": "camera",
   "startEntityMove": "camera",
   "startSfxVoices": "audio",

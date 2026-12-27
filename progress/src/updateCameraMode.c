@@ -5,7 +5,7 @@ void func_8003C32C(s32);
 u8 func_8003C348(s32);
 u8 func_8003D0F4(void);
 void clearCameraMode(u16);
-void func_800138EC(void);
+void camFaceNearestTarget(void);
 void func_800166C4(void);
 void func_8003A688(void);
 extern u16 camFlags;
@@ -100,7 +100,7 @@ void updateCameraMode(void) {
             if (*p < 0x40) {
                 func_8003C314(4);
                 if ((*p == 1 || *p == 3) && func_8003C348(2) && D_800BAB89 == 0 && D_800BAB88 != 1) {
-                    func_800138EC();
+                    camFaceNearestTarget();
                 }
                 startCamMode(0x20);
             }

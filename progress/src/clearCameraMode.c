@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec3F;
 typedef struct { Vec3F at; u8 pad0C[0x8C]; Vec3F eye; } CamView;
 typedef struct { u16 *a; u16 *b; } CamPath;
 typedef struct { s32 unk0; s32 unk4; } Act;
-extern CamPath *D_80086280;
+extern CamPath *camTrackState;
 extern f64 D_80091350;
 extern f64 D_80091358;
 extern u16 camFlags;
@@ -40,9 +40,9 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
             }
         }
         if (arg0 == 0x4000) {
-            if (D_80086280 != NULL) {
-                func_80012520(0, *D_80086280->a - 1, &cameraState.eye.x, &cameraState.eye.y, &cameraState.eye.z);
-                func_80012520(1, *D_80086280->b - 1, &cameraState.at.x, &cameraState.at.y, &cameraState.at.z);
+            if (camTrackState != NULL) {
+                func_80012520(0, *camTrackState->a - 1, &cameraState.eye.x, &cameraState.eye.y, &cameraState.eye.z);
+                func_80012520(1, *camTrackState->b - 1, &cameraState.at.x, &cameraState.at.y, &cameraState.at.z);
                 viewOrigin = cameraState.eye.x;
                 viewOriginY = cameraState.eye.y;
                 viewOriginZ = cameraState.eye.z;
@@ -50,9 +50,9 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
                 D_800BAB10 = cameraState.at.y;
                 D_800BAB14 = cameraState.at.z;
                 camYaw = wrapAngleDeg(atan2Rad(cameraState.eye.z - cameraState.at.z, cameraState.at.x - cameraState.eye.x) * 180.0f / D_80091350 + D_80091358);
-                taskPoolFree(D_80086280);
+                taskPoolFree(camTrackState);
             }
-            D_80086280 = NULL;
+            camTrackState = NULL;
         }
         if (arg0 == 0x400) {
             if (D_800BAB8C == 0) {

@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 D_80086280;
+extern s32 camTrackState;
 extern s32 camPathTable;
 
 void func_8000EDDC(void) {
-    if (D_80086280 != 0) {
-        taskPoolFree(D_80086280);
+    if (camTrackState != 0) {
+        taskPoolFree(camTrackState);
     }
-    D_80086280 = 0;
+    camTrackState = 0;
     taskPoolFree(camPathTable);
 }

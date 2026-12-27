@@ -665,7 +665,7 @@
 <g><title>func_8000F7A0: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F974: {&#x27;matched&#x27;: 1}</title>
+<g><title>startCamPathSegment: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000FB64: {&#x27;matched&#x27;: 1}</title>
@@ -722,7 +722,7 @@
 <g><title>func_80012224: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012334: {&#x27;matched&#x27;: 1}</title>
+<g><title>camStepTracks: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80012520: {&#x27;matched&#x27;: 1}</title>
@@ -767,7 +767,7 @@
 <g><title>func_800137D4: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800138EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>camFaceNearestTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80013AD8: {&#x27;matched&#x27;: 1}</title>
@@ -3773,13 +3773,13 @@
 <g><title>func_80069250: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80069274: {&#x27;matched&#x27;: 1}</title>
+<g><title>huftBuild: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>huft_free: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80069954: {&#x27;matched&#x27;: 1}</title>
+<g><title>inflateCodes: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>inflateStored: {&#x27;matched&#x27;: 1}</title>
