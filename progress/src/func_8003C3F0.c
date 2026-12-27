@@ -1,4 +1,4 @@
-extern u16 D_80093D62;
+extern u16 curWeaponId;
 extern s16 weaponPower;
 extern s32 D_80093EEC;
 extern s32 playerFlags;
@@ -14,7 +14,7 @@ void func_8003C3F0(s32 arg0) {
     u8 *temp_s0;
 
     if (arg0 & 0xFF) {
-        D_80093D62 = 0x8000;
+        curWeaponId = 0x8000;
         playerFlags |= 0x80000;
         playerFlags &= ~0x200;
         playerFlags &= ~0x400;

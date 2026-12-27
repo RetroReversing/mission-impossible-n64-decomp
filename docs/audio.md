@@ -38,12 +38,12 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8006F218` | [func\_8006F218](../src/main/func_8006F218.c "[[func_8006F218]]") |  | Calls alHeapDBAlloc, alHeapInit, alSynAddPlayer and 1 more | Matched C |
 | `0x8006FCD8` | [MusBankStartSong](../src/main/MusBankStartSong.c "[[MusBankStartSong]]") |  | Its name | Matched C |
 | `0x8006FF6C` | [func\_8006FF6C](../src/main/func_8006FF6C.c "[[func_8006FF6C]]") |  | Calls alSynStopVoice | Matched C |
-| `0x800701D4` | [func\_800701D4](../src/main/func_800701D4.c "[[func_800701D4]]") |  | Calls alSynSetFXMix, alSynSetVol, alSynStopVoice | Matched C |
+| `0x800701D4` | `func_800701D4` |  | Calls alSynSetFXMix, alSynSetVol, alSynStopVoice | Matched C |
 | `0x800706D8` | [voice\_slot\_restart](../src/main/voice_slot_restart.c "[[voice_slot_restart]]") |  | Its name | Matched C |
 | `0x80070764` | [Seq\_UpdateVolPan](../src/main/Seq_UpdateVolPan.c "[[Seq_UpdateVolPan]]") |  | Calls alSynSetPan, alSynSetVol | Matched C |
 | `0x800708C8` | [func\_800708C8](../src/main/func_800708C8.c "[[func_800708C8]]") |  | Calls alSynSetPitch | Matched C |
 | `0x80070C54` | [voiceVolumeRampStep](../src/main/voiceVolumeRampStep.c "[[voiceVolumeRampStep]]") |  | Its name | Matched C |
-| `0x80072180` | [func\_80072180](../src/main/func_80072180.c "[[func_80072180]]") |  | Calls alHeapDBAlloc, alInit, alLink and 1 more | Matched C |
+| `0x80072180` | `func_80072180` |  | Calls alHeapDBAlloc, alInit, alLink and 1 more | Matched C |
 | `0x800725A4` | [\_\_amMain](../src/main/__amMain.c "[[__amMain]]") |  | Calls alClose | Matched C |
 | `0x800726E4` | [func\_800726E4](../src/main/func_800726E4.c "[[func_800726E4]]") |  | Calls alAudioFrame | Matched C |
 | `0x800728A8` | [handleAudioUnderrun](../src/main/handleAudioUnderrun.c "[[handleAudioUnderrun]]") |  | Its name | Matched C |

@@ -27,59 +27,62 @@ f32 sqrtf(f32);
 #define C cameraState
 #define MODE(b) ((C.mode & (b)) && C.mode < (b) * 2)
 
-void func_80019760(u8 arg0, s16 arg1) {
-    f32 out[3];
-    f32 pos[3];
-    void *box;
-    f32 d;
-    f32 dx, dy, dz;
-    f32 fade;
+/* Per-frame camera update: finds a collision-free target point (sweeping toward the player or a
+ * probe point), fades the player out as the camera gets close, and eases the look point toward
+ * the target. */
+void updateCamera(u8 wantTarget, s16 smoothing) {
+    f32 sweptTarget[3];
+    f32 probePos[3];
+    void *hitBox;
+    f32 lookDist;
+    f32 stepX, stepY, stepZ;
+    f32 fadeAmt;
 
     C.found = 0;
     if (!MODE(0x20) && !MODE(0x100)) {
         func_800040A0(getPlayer(), 0xFF);
     }
-    if (arg0) {
+    if (wantTarget) {
         if (MODE(0x20) || MODE(0x100)) {
-            pos[0] = C.unk68[12];
-            pos[1] = C.unk68[13];
-            pos[2] = C.unk68[14];
-            if ((u8) resolveSweepPosition(&C.kind, pos, &C.target.x, out, &box, 1)) {
+            probePos[0] = C.unk68[12];
+            probePos[1] = C.unk68[13];
+            probePos[2] = C.unk68[14];
+            if ((u8) resolveSweepPosition(&C.kind, probePos, &C.target.x, sweptTarget, &hitBox, 1)) {
                 C.found = 1;
             }
         } else if ((C.mode & 1) && C.unk70 == 0) {
-            if ((u8) resolveSweepPosition(&C.kind, &C.eye.x, &C.target.x, out, &box, 0)) {
+            if ((u8) resolveSweepPosition(&C.kind, &C.eye.x, &C.target.x, sweptTarget, &hitBox, 0)) {
                 C.found = 1;
             }
         } else {
-            if ((u8) resolveSweepPosition(&C.kind, &C.eye.x, &C.target.x, out, &box, 1)) {
+            if ((u8) resolveSweepPosition(&C.kind, &C.eye.x, &C.target.x, sweptTarget, &hitBox, 1)) {
                 C.found = 1;
             }
         }
         if (C.found) {
-            C.target.x = out[0];
-            C.target.z = out[2];
+            C.target.x = sweptTarget[0];
+            C.target.z = sweptTarget[2];
             if (C.kind == 1 && !MODE(0x20)) {
                 C.unk42 = 10;
                 func_8000EF90(2);
             } else if (!MODE(0x800)) {
-                d = func_800684CC(C.look.x - ((f32 *) C.unk64)[6], C.look.y - ((f32 *) C.unk64)[7], C.look.z - ((f32 *) C.unk64)[8]);
-                if (d < 15000.0f) {
-                    fade = sqrtf(d / 15000.0f);
+                lookDist = func_800684CC(C.look.x - ((f32 *) C.unk64)[6], C.look.y - ((f32 *) C.unk64)[7], C.look.z - ((f32 *) C.unk64)[8]);
+                if (lookDist < 15000.0f) {
+                    fadeAmt = sqrtf(lookDist / 15000.0f);
                     if (!MODE(0x20) && !MODE(0x100)) {
-                        func_800040A0(getPlayer(), (u8) ((s32) (fade * 355.0f) - 100));
+                        func_800040A0(getPlayer(), (u8) ((s32) (fadeAmt * 355.0f) - 100));
                     }
                 }
             }
         }
     }
     if (camFlags & 2) {
-        dx = (C.target.x - C.look.x) / arg1;
-        dy = (C.target.y - C.look.y) / arg1;
-        dz = (C.target.z - C.look.z) / arg1;
-        C.look.x += dx;
-        C.look.y += dy;
-        C.look.z += dz;
+        stepX = (C.target.x - C.look.x) / smoothing;
+        stepY = (C.target.y - C.look.y) / smoothing;
+        stepZ = (C.target.z - C.look.z) / smoothing;
+        C.look.x += stepX;
+        C.look.y += stepY;
+        C.look.z += stepZ;
     } else {
         C.look.x = C.target.x;
         C.look.y = C.target.y;

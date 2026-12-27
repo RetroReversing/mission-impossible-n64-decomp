@@ -10,7 +10,7 @@ extern u16 D_800BAB0A;
 extern f32 camState, D_800BAB10, D_800BAB14;
 extern CamView cameraState;
 extern f32 D_800BAB48;
-extern u16 D_800BAB5C;
+extern u16 camMode;
 extern u8 D_800BAB8C;
 extern s16 D_800BAB94;
 extern f32 viewOrigin, D_800BABA8, viewOriginZ;
@@ -28,11 +28,11 @@ void func_8003A688(void);
 f32 func_80066FAC(f32, f32);
 f32 wrapAngleDeg(f32);
 void taskPoolFree(CamPath *);
-static inline u8 pred_a(void) { if (D_800BAB5C >= 0x20 && D_800BAB5C < 0x22) { return 1; } return 0; }
-static inline u8 pred_b(void) { if ((D_800BAB5C & 8) && D_800BAB5C < 0x10 && D_800BAD1A == 0) { return 1; } return 0; }
+static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
+static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1A == 0) { return 1; } return 0; }
 
 void func_8000F0F0(u16 arg0) {
-    u16 *q = &D_800BAB5C;
+    u16 *q = &camMode;
     if ((*q & arg0) || (arg0 == 0x400 && (*(s32 *)q & 0x0C000000) == 0x08000000)) {
         if ((*q & 0x40) && *q < 0x80) {
             if (arg0 == 0x40) {
@@ -62,7 +62,7 @@ void func_8000F0F0(u16 arg0) {
                 func_8001066C();
             }
         }
-        if (arg0 == 0x400 && !(D_800BAB5C & 0x400)) {
+        if (arg0 == 0x400 && !(camMode & 0x400)) {
             func_8000F0F0(0x800);
             return;
         }
@@ -73,7 +73,7 @@ void func_8000F0F0(u16 arg0) {
             }
         }
         {
-            u16 *p = &D_800BAB5C;
+            u16 *p = &camMode;
             *p &= ~arg0;
             if ((*p & 0x40) && *p < 0x80) {
                 if (arg0 > 0x40) {
@@ -81,13 +81,13 @@ void func_8000F0F0(u16 arg0) {
                 }
             }
         }
-        if ((arg0 == 0x400 && D_800BAB5C < 0x800) || (arg0 == 0x200 && D_800BAB5C < 0x400)) {
+        if ((arg0 == 0x400 && camMode < 0x800) || (arg0 == 0x200 && camMode < 0x400)) {
             D_800BAB94 = -1;
         }
         if (arg0 == 0x800) {
             func_800040A0(D_800BAC44, 0xFF);
         }
-        { u16 *r = &D_800BAB5C; if (*r < 4 || pred_a() || pred_b()) {
+        { u16 *r = &camMode; if (*r < 4 || pred_a() || pred_b()) {
             if (!(camFlags & 1)) {
                 func_80012AE4();
             }

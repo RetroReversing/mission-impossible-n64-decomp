@@ -17,7 +17,7 @@ typedef struct {
 extern u32 areaCount;
 extern Area *areaTable;
 extern u8 *areaOctantMasks;
-u8 func_80034748(Area *r, Obj *o);
+u8 objHitsArea(Area *r, Obj *o);
 
 static inline s16 findArea(u8 arg0, s32 arg1, s32 arg2) {
     s16 best;

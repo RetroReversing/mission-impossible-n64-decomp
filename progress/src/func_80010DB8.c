@@ -4,7 +4,7 @@ typedef struct { s16 *a[2]; s16 h8[2]; s16 hC[2]; s16 h10[2]; V v14; V v20; s8 b
 void func_800166C4(void); void func_8003A688(void); void func_8003CF00(s16); void *taskAlloc(s32);
 void func_80012224(s16); void func_80012520(s16, s16, f32 *, f32 *, f32 *);
 extern Cam *D_80086280; typedef struct { s16 **p; } PP; extern PP D_800BAB98;
-extern u16 camFlags, D_800BAB5C; extern s8 D_800BAB85;
+extern u16 camFlags, camMode; extern s8 D_800BAB85;
 extern f32 dummy; extern V camSnapX, cameraState;
 extern u8 D_800BAB60[];
 #define F60 (*(f32 *)D_800BAB60)
@@ -12,10 +12,10 @@ extern u8 D_800BAB60[];
 #define B (*(V *)(D_800BAB60 - 0x54))
 #define PATH(i) (*(s16 **)((s8 *)&D_800BAB98.p[i] + 0x14))
 void func_80010DB8(s16 arg0, s16 arg1) {
-    if ((D_800BAB5C & 0x40) && D_800BAB5C < 0x80) {
+    if ((camMode & 0x40) && camMode < 0x80) {
         func_8003A688();
     }
-    D_800BAB5C |= 0x4000;
+    camMode |= 0x4000;
     camFlags |= 3;
     D_800BAB85 = 0;
     F60 = 55.0f;

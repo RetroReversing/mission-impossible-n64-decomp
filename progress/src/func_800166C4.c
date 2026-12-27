@@ -71,7 +71,7 @@ Obj *getPlayer(void);
 void func_80010710(void);
 void func_80010418(void);
 void func_80015834(void);
-void func_80019760(u8, s16);
+void updateCamera(u8, s16);
 void func_8000F0F0(u16);
 f32 func_80066FAC(f32, f32);
 f32 func_800673E0(f32);
@@ -215,7 +215,7 @@ void func_800166C4(void) {
             rotate(R[0].obj->yaw - 7.0f, &v[0], &v[1], 0.0f, 70.0f);
             move_eye(3, C.lookTo.x + v[0], C.lookTo.y, C.lookTo.z + v[1]);
         }
-        func_80019760(1, 3);
+        updateCamera(1, 3);
         C.b88 = 1;
         func_800040A0(R[0].obj, 0xAA);
         set_yaw();
@@ -234,7 +234,7 @@ void func_800166C4(void) {
         C.flags = R[2].flags;
         set_look_to(R[2].a.x, R[2].a.y, R[2].a.z);
         if (!(C.flags & 2)) {
-            func_80019760(0, 0x1E);
+            updateCamera(0, 0x1E);
             move_eye(0, R[2].lo, R[2].type, R[2].hi);
         }
         set_yaw();
@@ -314,7 +314,7 @@ void func_800166C4(void) {
                 C.flags = R[4].flags;
                 n = 5;
                 if (!(C.flags & 2)) {
-                    func_80019760(0, 0x1E);
+                    updateCamera(0, 0x1E);
                     n = 0;
                 }
                 if (R[4].obj->b12 == 0) {

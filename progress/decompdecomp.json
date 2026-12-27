@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798333082.632493,
- "revision": 1919,
+ "saved_at": 1798333315.498708,
+ "revision": 1926,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1373,20 +1373,17 @@
   "func_8000EB20": {
    "vram": 2147543840,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EB20.c"
+   "readable": false
   },
   "func_8000EB2C": {
    "vram": 2147543852,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EB2C.c"
+   "readable": false
   },
   "func_8000EB40": {
    "vram": 2147543872,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/main/func_8000EB40.c"
+   "readable": false
   },
   "func_8000EB74": {
    "vram": 2147543924,
@@ -1693,10 +1690,10 @@
    "matched_by": "manual-f64ebd63df254166",
    "readable": false
   },
-  "func_80013C74": {
+  "updateCameraMode": {
    "vram": 2147564660,
    "matched_by": "manual-8edecba93b904330",
-   "readable": false
+   "readable": true
   },
   "func_80014080": {
    "vram": 2147565696,
@@ -1766,10 +1763,10 @@
    "matched_by": "manual-bf7236205789401c",
    "readable": false
   },
-  "func_80019760": {
+  "updateCamera": {
    "vram": 2147587936,
    "matched_by": "manual-0b1849257b9a434b",
-   "readable": false
+   "readable": true
   },
   "clampCameraToWall": {
    "vram": 2147588916,
@@ -2357,11 +2354,10 @@
    "readable": false,
    "build": "src/main/func_80027F08.c"
   },
-  "func_80027F18": {
+  "drawTimedHudMessages": {
    "vram": 2147647256,
    "matched_by": "manual-db805b9372d84f3c",
-   "readable": false,
-   "build": "src/main/func_80027F18.c"
+   "readable": true
   },
   "func_800282F0": {
    "vram": 2147648240,
@@ -2863,11 +2859,10 @@
    "matched_by": "manual-82db537a7dd544b5",
    "readable": false
   },
-  "func_80034748": {
+  "objHitsArea": {
    "vram": 2147698504,
    "matched_by": "manual-912933cd6b45478d",
-   "readable": false,
-   "build": "src/main/func_80034748.c"
+   "readable": true
   },
   "collectAreaBoxes": {
    "vram": 2147699484,
@@ -3131,8 +3126,7 @@
   "func_8003B390": {
    "vram": 2147726224,
    "matched_by": "manual-d0ed06889fc44324",
-   "readable": false,
-   "build": "src/main/func_8003B390.c"
+   "readable": false
   },
   "func_8003B590": {
    "vram": 2147726736,
@@ -3396,8 +3390,7 @@
   "func_8003C71C": {
    "vram": 2147731228,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003C71C.c"
+   "readable": false
   },
   "func_8003C728": {
    "vram": 2147731240,
@@ -3431,10 +3424,10 @@
    "readable": false,
    "build": "src/main/func_8003C9C0.c"
   },
-  "func_8003CA34": {
+  "applyWeaponSettings": {
    "vram": 2147732020,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "func_8003CE08": {
    "vram": 2147733000,
@@ -4407,11 +4400,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80050EC4": {
+  "runSelectMenuIntro": {
    "vram": 2147815108,
    "matched_by": "manual-1a8d4e8f05c74a9f",
-   "readable": false,
-   "build": "src/main/func_80050EC4.c"
+   "readable": true
   },
   "runSelectMenu": {
    "vram": 2147816084,
@@ -4900,8 +4892,7 @@
   "func_800551E0": {
    "vram": 2147832288,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800551E0.c"
+   "readable": false
   },
   "func_80055204": {
    "vram": 2147832324,
@@ -4929,56 +4920,47 @@
   "func_80055288": {
    "vram": 2147832456,
    "matched_by": "manual-804a9e4211f844d0",
-   "readable": false,
-   "build": "src/main/func_80055288.c"
+   "readable": false
   },
   "func_80055358": {
    "vram": 2147832664,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80055358.c"
+   "readable": false
   },
   "func_80055378": {
    "vram": 2147832696,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80055378.c"
+   "readable": false
   },
   "func_80055384": {
    "vram": 2147832708,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80055384.c"
+   "readable": false
   },
   "func_80055398": {
    "vram": 2147832728,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80055398.c"
+   "readable": false
   },
   "func_800553B8": {
    "vram": 2147832760,
    "matched_by": "manual-cbff6ade6a474d5f",
-   "readable": false,
-   "build": "src/main/func_800553B8.c"
+   "readable": false
   },
   "func_80055524": {
    "vram": 2147833124,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80055524.c"
+   "readable": false
   },
-  "func_8005553C": {
+  "drawOptionMenu": {
    "vram": 2147833148,
    "matched_by": "manual-c367ee5b7c55457d",
-   "readable": false,
-   "build": "src/main/func_8005553C.c"
+   "readable": true
   },
   "func_80055904": {
    "vram": 2147834116,
    "matched_by": "manual-810902c197214951",
-   "readable": false,
-   "build": "src/main/func_80055904.c"
+   "readable": false
   },
   "func_800559F0": {
    "vram": 2147834352,
@@ -10982,7 +10964,7 @@
    "status": "open"
   },
   {
-   "name": "func_80013C74",
+   "name": "updateCameraMode",
    "vram": 2147564660,
    "size": 1036,
    "status": "open"
@@ -11066,7 +11048,7 @@
    "status": "open"
   },
   {
-   "name": "func_80019760",
+   "name": "updateCamera",
    "vram": 2147587936,
    "size": 980,
    "status": "open"
@@ -11714,7 +11696,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027F18",
+   "name": "drawTimedHudMessages",
    "vram": 2147647256,
    "size": 984,
    "status": "open"
@@ -12272,7 +12254,7 @@
    "status": "open"
   },
   {
-   "name": "func_80034748",
+   "name": "objHitsArea",
    "vram": 2147698504,
    "size": 980,
    "status": "open"
@@ -12878,7 +12860,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003CA34",
+   "name": "applyWeaponSettings",
    "vram": 2147732020,
    "size": 980,
    "status": "open"
@@ -13922,7 +13904,7 @@
    "status": "open"
   },
   {
-   "name": "func_80050EC4",
+   "name": "runSelectMenuIntro",
    "vram": 2147815108,
    "size": 976,
    "status": "open"
@@ -14498,7 +14480,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005553C",
+   "name": "drawOptionMenu",
    "vram": 2147833148,
    "size": 968,
    "status": "open"
@@ -19798,6 +19780,12 @@
    "kind": "func"
   },
   {
+   "name": "updateCamera",
+   "address": 2147587936,
+   "size": 980,
+   "kind": "func"
+  },
+  {
    "name": "clampCameraToWall",
    "address": 2147588916,
    "size": 1284,
@@ -19918,6 +19906,12 @@
    "kind": "func"
   },
   {
+   "name": "objHitsArea",
+   "address": 2147698504,
+   "size": 980,
+   "kind": "func"
+  },
+  {
    "name": "collectAreaBoxes",
    "address": 2147699484,
    "size": 1328,
@@ -19933,6 +19927,18 @@
    "name": "addCollisionSlots",
    "address": 2147718792,
    "size": 1592,
+   "kind": "func"
+  },
+  {
+   "name": "runSelectMenuTitle",
+   "address": 2147724100,
+   "size": 964,
+   "kind": "func"
+  },
+  {
+   "name": "applyWeaponSettings",
+   "address": 2147732020,
+   "size": 980,
    "kind": "func"
   },
   {
@@ -20002,6 +20008,12 @@
    "kind": "func"
   },
   {
+   "name": "runSelectMenuIntro",
+   "address": 2147815108,
+   "size": 976,
+   "kind": "func"
+  },
+  {
    "name": "runSelectMenu",
    "address": 2147816084,
    "size": 1496,
@@ -20023,6 +20035,12 @@
    "name": "playAnim",
    "address": 2147825508,
    "size": 640,
+   "kind": "func"
+  },
+  {
+   "name": "drawOptionMenu",
+   "address": 2147833148,
+   "size": 968,
    "kind": "func"
   },
   {
@@ -21616,6 +21634,12 @@
    "kind": "data"
   },
   {
+   "name": "titleAnimStep",
+   "address": 2148045536,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "ambientLight",
    "address": 2148047096,
    "size": 8,
@@ -21697,6 +21721,18 @@
    "name": "menuButtonLatch",
    "address": 2148052010,
    "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "selectMenuState",
+   "address": 2148052026,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "selectMenuSlide",
+   "address": 2148052027,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -21862,6 +21898,12 @@
    "kind": "bss"
   },
   {
+   "name": "curWeaponId",
+   "address": 2148089186,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "weaponPower",
    "address": 2148089188,
    "size": 4,
@@ -21895,6 +21937,12 @@
    "name": "infoPosB",
    "address": 2148123772,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "menuEntries",
+   "address": 2148124528,
+   "size": 16,
    "kind": "bss"
   },
   {
@@ -22440,7 +22488,7 @@
   },
   {
    "address": 2148033248,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -23116,6 +23164,16 @@
   {
    "address": 2148052024,
    "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2148052026,
+   "type": "s8",
+   "source": "match"
+  },
+  {
+   "address": 2148052027,
+   "type": "u8",
    "source": "match"
   },
   {
@@ -24770,7 +24828,7 @@
   },
   {
    "address": 2148089180,
-   "type": "Model *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -25085,7 +25143,7 @@
   },
   {
    "address": 2148089576,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -26120,7 +26178,7 @@
   },
   {
    "address": 2148177480,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -26345,7 +26403,7 @@
   },
   {
    "address": 2148243776,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
@@ -27067,13 +27125,16 @@
   "alAdpcmPull": "audio",
   "alEnvmixerPull": "audio",
   "amInit": "audio",
+  "applyWeaponSettings": "collision",
   "boxInViewCone": "collision",
   "clampCameraToWall": "camera",
   "collectAreaBoxes": "collision",
   "drawAnimatedObj": "gfx",
   "drawHudMeter": "hud",
   "drawMenuScreen": "menu",
+  "drawOptionMenu": "menu",
   "drawRadar": "hud",
+  "drawTimedHudMessages": "hud",
   "eepromWriteBlocks": "save",
   "emitCameraMatrices": "camera",
   "engineTaskOp": "ai",
@@ -27086,6 +27147,7 @@
   "moveCameraAlongPath": "camera",
   "moveMenuCursor": "menu",
   "nudgePathTarget": "ai",
+  "objHitsArea": "collision",
   "placeTwoShotCamera": "camera",
   "resolveSweepPosition": "collision",
   "rotateVec2Deg": "camera",
@@ -27095,6 +27157,7 @@
   "runMenuPage": "menu",
   "runMenuTitleScreen": "menu",
   "runSelectMenu": "menu",
+  "runSelectMenuIntro": "menu",
   "runSettingsMenu": "menu",
   "snapCameraToRail": "camera",
   "sweepHitBodyCylinder": "collision",
@@ -27102,6 +27165,8 @@
   "updateActorProximity": "collision",
   "updateAndDrawPart": "gfx",
   "updateArcProjectile": "collision",
+  "updateCamera": "camera",
+  "updateCameraMode": "camera",
   "updateObjects": "ai",
   "updatePathFollower": "ai",
   "updateSeqChannel": "audio"

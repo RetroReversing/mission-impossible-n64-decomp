@@ -17,7 +17,7 @@ typedef struct {
 extern u32 areaCount;
 extern Area *areaTable;
 extern u8 *areaOctantMasks;
-u8 func_80034748(Area *r, Obj *o);
+u8 objHitsArea(Area *r, Obj *o);
 
 static inline s16 findArea(u8 wantHighest, s32 x, s32 z) {
     s16 best;
@@ -82,7 +82,7 @@ u16 collectAreaBoxes(Obj *o, u16 *out, u8 tryPrevPos) {
     }
     p = &areaOctantMasks[areaCount * best];
     for (i = 0; i < areaCount; p++, r++, i++) {
-        if ((*p & mask) && func_80034748(r, o) && n < 20) {
+        if ((*p & mask) && objHitsArea(r, o) && n < 20) {
             out[n++] = i;
         }
     }

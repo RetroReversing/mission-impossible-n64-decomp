@@ -2,7 +2,7 @@ f32 func_8000EC98(void);
 s32 getPlayer(void);
 s32 getFrameCount(void);
 void objClearFlags(s32, s32);
-void func_8003CA34(void);
+void applyWeaponSettings(void);
 void func_8006EBC8(s32);
 extern s16 D_80089370;
 extern s32 D_80093D50;
@@ -39,7 +39,7 @@ void func_8003CF00(s16 arg0) {
     if (arg0 != 0) {
         s = getPlayer();
         if (hasFlag(0x10)) {
-            func_8003CA34();
+            applyWeaponSettings();
         }
         objClearFlags(s, 0x200);
         D_80093D90 = 0;

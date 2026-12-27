@@ -4879,7 +4879,7 @@
   "score_after": 3650
  },
  {
-  "function": "func_8005553C",
+  "function": "drawOptionMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted for session effort reasons. The m2c draft's control flow is loose (the var_a0 chain and the loop_21 goto), so it needs a from-assembly rewrite before compiling.",
   "by": "claude-haiku-79",
   "created_at": 1797219676.294029,
@@ -4887,7 +4887,7 @@
   "score_after": 11500
  },
  {
-  "function": "func_80050EC4",
+  "function": "runSelectMenuIntro",
   "text": "Best kept: revision 49d921b2c551264cfc5d, score 5410 (from 8095). Structure: dispatch on D_8008AC3A (state byte at AC38+2); state==1 -> goto case1 block at end of function (timer D_8008AC3B += 10, func_800564D0, 4x func_80063A10, state++ when timer>=0xF0); state<2 -> tail (state 0) or dflt (negative); state 2 and 3 blocks; tail = func_80027828 check then state++; dflt = func_80056300 + func_8003AB44 path setting state=0, timer=0x60, returning 1. Tried: case1 first (5475); nested else-if dispatch with case1 as if-body (9890, worse, discarded). Remaining diff is branch layout and arg-setup order: target has beqz 0x284 / beq 0x12c / beq 0x54 forward jumps, and the case1 and dflt argument setup is scheduled differently. Next step: reproduce the target's layout by putting dflt and the state-3 block before the state-2 block, then re-check the forward-branch orientation.\ndispatch with case1 as goto target at end; nested else-if dispatch\n5410 best; nested else-if worse at 9890",
   "by": "claude-haiku-79",
   "created_at": 1797219803.57155,
@@ -5022,7 +5022,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:cb06b28c3e9b1a27e7b087c0ebca84e981f03d55808283f306db0bfdd0505e3e"
  },
  {
-  "function": "func_80019760",
+  "function": "updateCamera",
   "text": "Best kept at score 4742 (revision 1ecccbf32bee6a07ad5a, the draft plus a permuter sqrtf-fallback repair; 99 displayed mismatch rows). Target is 266 insns with a 0x58 frame that saves $s0, $s1, $ra and $fs0 (sdc1 at 0x50): mine is 0x48 with no $fs0 save, so the function has float locals the draft lacks (the 0x28 block holds three floats from D_800BAB80 at offsets 0x18/0x1A/0x1C, and the 0x18 slot holds the sp18 out-param). The first instructions are `lui/lhu D_800BAB5C`, `sb zero, D_800BABA0`, then the 0x20/0x40 and 0x100/0x200 tests on the flags word; the draft's first condition is structurally right. Variants tried by try_local_repairs: callee width (s32 for func_8000EF90), global struct wrap, deep do-while fence, sp20 as u32, split var_ft0 lifetime: 4742 (equal), 5513, 6539, 7720 (worse). Next step: fix the frame first: add an f32 local next to sp28[3] so $fs0 is live across the sqrt/func_800684CC calls, then re-compare the prologue before touching the branch conditions.",
   "by": "claude-haiku-79",
   "created_at": 1797221620.047467,
@@ -5040,7 +5040,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7479f8825b3041edf97f878791d94d68abc672cb1eb76b2a2305a1a8493cefbb"
  },
  {
-  "function": "func_80034748",
+  "function": "objHitsArea",
   "text": "Best kept at score 4745 (revision 96cbd67ae6de505ab12f, 80.6% match, target 245 insns). Draft 85b9cb919a739a71ccf3 scored 5355. The fix that helped: the entry test is `if (A && B && C && D) return 1;` (four float compares: arg0[0] < arg1[0] <= arg0[6]; arg0[4] < arg1[8] <= arg0[8]), not the draft's negated || chain. Remaining differences: the target loads arg1[8] into $f2 after the first compare (`lwc1 $f2,8($a1)`), while mine reloads into $f4 earlier; branch polarity of the 0x88 tests (bc1t to the .L8003483C arm); the sp0/sp8 stores are placed differently (target stores via 8($sp) x5, mine via ($sp)); the `move $v0,$zero`/`addiu $v0,1` return values sit in different delay slots. try_local_repairs on 96cbd (took about 9 minutes): best variant 6 = equal, variant 4 (flatten the lh/lwc1 compares) 5150, others 4906-5345. Next step: write the 0x88 block as `if (v <= 90 || v > 270) {...} else {...}` exactly as the draft does, but move the lwc1 of arg1[8] to after the first compare so it reuses $f2; leave the return-value ordering until the branches match.",
   "by": "claude-haiku-79",
   "created_at": 1797222292.525194,
@@ -5049,7 +5049,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f1070081d13b826afe0af96ba685163a04d8701feaacf55a5428e74c92a088ab"
  },
  {
-  "function": "func_8003CA34",
+  "function": "applyWeaponSettings",
   "text": "Stalled at 685 (revision 119409083bc6d2cf2265). All instructions match in shape; the only diff is scheduling of the switch-variable load (target loads D_80093EF2 via lhu/xori before D_80093D62; candidate hoists the D_80093D62 load into $a1 at position 3). Tried without change: separate `u16 sel` local, inline switch on D_80093D62, moving the temp_a0 statement, u32 m8, func_80043274(int), and an `(var_s0 = 0x12, 55.0f)` variant (1100, worse). Next step: test whether the compiler's switch lowering depends on the case-body shape (e.g. put the temp_a0 use into each case body instead of a shared variable) rather than the declaration order.",
   "by": "claude-haiku-78",
   "created_at": 1797222337.289454,
@@ -5058,7 +5058,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8fc8236c4b35d9654fc46cb90addcd5fe2eed7e0cbde7fcaf77e9f32ba3eaa1b"
  },
  {
-  "function": "func_80027F18",
+  "function": "drawTimedHudMessages",
   "text": "Best kept at score 910 (revision fc8a8cce18e7800d64f0, 96.3% match, 246 target insns). What fixed the big gaps: the 0xFF literals (not -1) for the u8 params of func_8006C9A0/func_8006C9BC (prototypes now u8), and func_8006CA10 taking u16 args (the target masks the 4th with andi 0xffff). The remaining 33 rows are register choice and one branch polarity: in the first display-list block the target loads the gfx pointer into $a1 (lw $a1,($s0)) and builds the 0x50 word in $a0, then moves $v1 = $a1 and stores w0 then w1; mine loads into $v1 and builds 0x50 in $a1. The branch before the second call uses beqz where mine uses beql. Tried: rewriting the display-list write as gRawWords(gfx,...) with (*arg0)=gfx+1 (1600, worse); try_local_repairs branch_orientation variants 1-6 (930..1650, all worse). Next step: keep gfx++ and reorder the two Gfx blocks' declarations so the pointer is loaded into a1 first, or try the second display-list block's D_800A9660 test as `if (!(... < ...))` to flip the beql.\ngRawWords(gfx, ...) with (*arg0)=gfx+1; try_local_repairs branch_orientation variants\n1600 and 930..1650, worse than saved 910",
   "by": "claude-haiku-79",
   "created_at": 1797222565.7864,
@@ -5145,7 +5145,7 @@
   "score_after": 6465
  },
  {
-  "function": "func_80013C74",
+  "function": "updateCameraMode",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best 7972 (revision 5e567a3668a08c658559). Tried one try_local_repairs compare on the starting draft: signedness, declaration order and local width variants gave no gain. The target frame is 0x18 and saves s0 at 0x10. The candidate has frame 0x10 and no s0, so a value is kept live across the first call (func_8000E2EC) that the draft does not model. Next step (untested): read the asm from the start, find which value sits in s0 across that call, and add a local for it.",
   "by": "claude-haiku-78",
   "created_at": 1797223544.078391,
@@ -6011,7 +6011,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:271d07b57fd5794ccfcb60a26d71fb173a5cb400cc470e856b550e0e56b203b9"
  },
  {
-  "function": "func_80013C74",
+  "function": "updateCameraMode",
   "text": "Stalled at 7972 (saved best, revision 5e567a3668a08c658559). Four compiles tried, none better: (1) plain locals and a simplified range check, 8717; (2) flags held in a local u16, 9172; (3) the local-repair pass found no improving patch. The target keeps D_800BAB5C's address in $s0 (lui $s0 reloaded 4 times) with a 0x18 frame (sw $s0 at 0x10, sw $ra at 0x14). Every candidate puts $ra at 0x10 and never saves $s0, so the stack layout and the address-register choice are the open problem. Next step: write the first if-chain using a single `u16 *` pointer to D_800BAB5C so the compiler keeps it in $s0, then check the frame before touching constants.",
   "by": "claude-haiku-79",
   "created_at": 1797269257.641803,
@@ -6223,7 +6223,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1d26846f972b053ab5ffec3376267420d0ad6cd00394750d1edef6d773edd69f"
  },
  {
-  "function": "func_8005553C",
+  "function": "drawOptionMenu",
   "text": "Not matched. The saved m2c draft (11500) is still the best. My from-assembly rewrites score 14125 to 16805. The main gap is frame size and register pressure: the target uses a 0x48 frame with s0 = arg1 (sign-extended once), s1 = D_8009C770 pointer, s2 = count, s3 = arg0, s4 = step (10 or 12), s6 = arg2, and ra. My versions spill to fp/s7 and a 0x50 frame, and they recompute the sign-extension in $v0. Next step: keep the draft's control flow, but declare the pointer as s8 *p and the count as s32 n in the same scope, make step and arg1 sign-extended once up front, and reduce live locals before trying register-only changes.",
   "by": "claude-haiku-79",
   "created_at": 1797271244.5234072,

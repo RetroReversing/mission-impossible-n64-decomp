@@ -45,7 +45,7 @@ extern s32 D_800BAD1C;
 u16 func_8000E2E0(void);
 u16 func_8000E2EC(void);
 u8 func_8003C348(s32);
-void func_80013C74(void);
+void updateCameraMode(void);
 void func_800166C4(void);
 s32 moveBlocked(f32 *, f32 *, u8);
 void rotateVec2Deg(f32, f32 *, f32 *);
@@ -82,7 +82,7 @@ void func_80014080(void) {
     s16 i;
 
     if (!func_8003C348(0x100000)) {
-        func_80013C74();
+        updateCameraMode();
     }
     if (C.mode & 1) {
         if (C.b88 != 1 && (func_8000E2E0() & 0x20)) {

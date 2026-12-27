@@ -13,7 +13,7 @@ extern s16 D_80093D54;
 extern Rec_func_8003D100_arg0 *shooterObj;
 extern s32 D_80093D5C;
 extern u16 D_80093D60;
-extern u16 D_80093D62;
+extern u16 curWeaponId;
 extern s16 weaponPower;
 extern s32 D_80093D68;
 extern s32 D_80093D70;
@@ -70,7 +70,7 @@ void func_8003D100(Rec_func_8003D100_arg0 *arg0) {
     D_80093F0A = 0x7FFF;
     D_80093EE0 = 0;
     D_80093D60 = 0xFFFF;
-    D_80093D62 = 0xFFFF;
+    curWeaponId = 0xFFFF;
     playerFlags |= 0x1000;
     D_80093D68 = getFrameCount();
     D_80093EE2 = 0xA0;

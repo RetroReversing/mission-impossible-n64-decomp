@@ -84,7 +84,7 @@ void func_80015048(void);
 void func_80015834(void);
 void func_80015A1C(s16, f32, f32, f32);
 void func_800166C4(void);
-void func_80019760(u8, s16);
+void updateCamera(u8, s16);
 void moveCameraAlongPath(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
 s32 areaHeightAt(s32, s32);
@@ -176,7 +176,7 @@ void func_800178D0(void) {
 
         for (i = 0; i < n; i++) {
             move_eye(5, C.eyeTo.x, C.eyeTo.y, C.eyeTo.z);
-            func_80019760(0, 5);
+            updateCamera(0, 5);
             if (D_80086280->b2C == 0) {
                 D_80086280->b2C = func_8001259C();
             }
@@ -215,7 +215,7 @@ void func_800178D0(void) {
         C.lookTo.z = R[0].obj->pos.z + v[1];
         rotate(R[0].obj->yaw - 7.0f, &v[0], &v[1], 0.0f, 70.0f);
         move_eye(3, C.lookTo.x + v[0], C.lookTo.y, C.lookTo.z + v[1]);
-        func_80019760(1, 3);
+        updateCamera(1, 3);
         C.b88 = 1;
         func_800040A0(R[0].obj, 0xAA);
         set_yaw();
@@ -230,7 +230,7 @@ void func_800178D0(void) {
         return;
     } else if (C.mode & 0x200) {
         move_eye(5, R[2].lo, R[2].type, R[2].hi);
-        func_80019760(0, 0x1E);
+        updateCamera(0, 0x1E);
         set_yaw();
     } else if (C.mode & 0x80) {
         if ((u32) R[3].w < getFrameCount() && R[3].w != -1) {
@@ -261,7 +261,7 @@ void func_800178D0(void) {
         } else {
             move_eye(5, R[4].obj->pos.x, R[4].obj->pos.y, R[4].obj->pos.z);
         }
-        func_80019760(0, 0x1E);
+        updateCamera(0, 0x1E);
         set_yaw();
     } else if (C.mode & 4) {
         if (camRail.mode == 0) {
@@ -270,7 +270,7 @@ void func_800178D0(void) {
             move_eye(0, C.look.x, areaHeightAt(C.obj->pos.x, C.obj->pos.z) + 140, C.obj->pos.z);
         }
         snapCameraToRail();
-        func_80019760(0, 5);
+        updateCamera(0, 5);
         set_yaw();
     } else {
         f32 dist;
@@ -278,7 +278,7 @@ void func_800178D0(void) {
         if (C.mode & 2) {
             C.flags |= 1;
             move_eye(5, C.actor->x, C.obj->pos.y + 70.0f, C.actor->z);
-            func_80019760(1, C.steps2);
+            updateCamera(1, C.steps2);
             dist = sqrtf(func_800684CC(C.lookTo.x - C.eyeTo.x, 0.0f, C.lookTo.z - C.eyeTo.z));
             if (dist > C.near.z) {
                 f32 k = C.near.z / dist;
@@ -365,7 +365,7 @@ void func_800178D0(void) {
                 C.lookTo.x = C.obj->pos.x + k * (C.look.x - C.obj->pos.x);
                 C.lookTo.z = C.obj->pos.z + k * (C.look.z - C.obj->pos.z);
             }
-            func_80019760(1, C.steps);
+            updateCamera(1, C.steps);
             set_yaw();
             C.flags |= 1;
         } else {

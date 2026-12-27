@@ -45,7 +45,7 @@ void func_8002794C(void);
 void func_800279C4(void);
 void func_80027EE8(void);
 u8 func_80027EFC(void);
-void func_80027F18(Cmd **);
+void drawTimedHudMessages(Cmd **);
 void func_80028CEC(void);
 void func_8002913C(void);
 void func_80029454(void);
@@ -347,7 +347,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         if (arg2 & 1) {
             func_80027540(&gfx);
         }
-        func_80027F18(&gfx);
+        drawTimedHudMessages(&gfx);
         func_800332D4(&gfx);
         if (D_800898F0 != 0) {
             drawFps(&gfx, frame - last);

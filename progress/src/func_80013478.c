@@ -4,7 +4,7 @@ extern f32 D_800BAB14;
 extern f32 cameraState;
 extern f32 D_800BAB1C;
 extern f32 D_800BAB20;
-extern u16 D_800BAB5C;
+extern u16 camMode;
 extern u8 D_800BAB8B;
 
 void func_80013478(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
@@ -15,7 +15,7 @@ void func_80013478(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
     D_800BAB20 = arg3;
     if (arg0 != 0) {
         camState.value += (arg1 - camState.value) / (f32) arg0;
-        if ((D_800BAB5C == 0) && (D_800BAB8B != 0)) {
+        if ((camMode == 0) && (D_800BAB8B != 0)) {
             D_800BAB10 = arg2;
         } else {
             p = &D_800BAB10;

@@ -55,7 +55,7 @@ void func_80023690(s32);
 s8 func_80027080(void);
 s32 func_800334F8(s32, s32, s32, s32);
 s32 floorHeightAt(s32, s32, s32);
-void func_8003CA34(void);
+void applyWeaponSettings(void);
 u8 func_8003D33C(u16);
 void func_8003DEE4(s8, s8, u32);
 void fireWeapon(u16);
@@ -92,7 +92,7 @@ extern u16 D_80093D54;
 extern Actor *shooterObj;
 extern Model *D_80093D5C;
 extern u16 D_80093D60;
-extern u16 D_80093D62;
+extern u16 curWeaponId;
 extern u32 D_80093D68;
 extern f32 D_80093D6C;
 extern Vec D_80093D70;
@@ -301,7 +301,7 @@ void func_8003EC10(s16 arg0) {
             D_80093D94 = 0.0f;
             D_80093D90 = (D_80093EE2.y - 180) * PI / 8.0 * 0.011;
         } else {
-            if (D_80093D62 != 0xB) {
+            if (curWeaponId != 0xB) {
                 if (test(1)) {
                     D_80093D94 = D_80093D90 = (D_80093EE2.y - (195.0f - func_8000EAD8())) * PI / 8.0 * (func_8000EAD8() + 5.0f) / 3600.0;
                 } else {
@@ -502,7 +502,7 @@ void func_8003EC10(s16 arg0) {
     }
     if (test(0x20000)) {
         if (test(0x10)) {
-            func_8003CA34();
+            applyWeaponSettings();
         }
         playerFlags &= ~1;
         playerFlags &= ~0x10000;
@@ -565,7 +565,7 @@ void func_8003EC10(s16 arg0) {
             return;
         }
         D_80093D5C->t[0].f6 = 0;
-        func_8003CA34();
+        applyWeaponSettings();
     }
     if (!test(0x80000) && item != D_80093D60) {
         playerFlags |= 0x10;
@@ -574,7 +574,7 @@ void func_8003EC10(s16 arg0) {
         playerFlags &= ~0x40000;
         playAnim(D_80093D5C, 0xD9, 0, 0xA);
         func_80053A0C(D_80093D5C, 1.0f);
-        D_80093D60 = D_80093D62 = item;
+        D_80093D60 = curWeaponId = item;
         return;
     }
     D_80093D60 = item;
@@ -637,13 +637,13 @@ void func_8003EC10(s16 arg0) {
     if (test(2) && (pad & 0x2000) && getFrameCount() >= D_80093EE8) {
         playerFlags &= ~0x40000;
         D_80093EE8 = getFrameCount() + D_80093EEC;
-        fireWeapon(D_80093D62);
+        fireWeapon(curWeaponId);
         if (func_800025F0(shooterObj, 0x200)) {
             if (test(0x80000)) {
                 playAnim(D_80093D5C, 0x9E, 0, 0xA);
                 return;
             }
-            if (D_80093D62 != 0xB) {
+            if (curWeaponId != 0xB) {
                 if (test(4)) {
                     anim = test(1) ? 0x64 : 0x7B;
                     playAnim(D_80093D5C, anim, 0, 1);
@@ -709,7 +709,7 @@ void func_8003EC10(s16 arg0) {
                 if (!test(0x40)) {
                     if (test(0x4000)) {
                         id = 0x7D;
-                    } else if (!test(2) || D_80093D62 == 0xB) {
+                    } else if (!test(2) || curWeaponId == 0xB) {
                         if (test(0x400000)) {
                             id = 0xEF;
                         } else {
@@ -725,7 +725,7 @@ void func_8003EC10(s16 arg0) {
                 } else {
                     id = idle(0x22, id0, dt, &flags);
                 }
-            } else if (D_80093D62 != 0xB) {
+            } else if (curWeaponId != 0xB) {
                 if (test(4)) {
                     id = 0x7A;
                 } else if (!test(0x40)) {
@@ -751,7 +751,7 @@ void func_8003EC10(s16 arg0) {
                 } else {
                     id = 0x1D;
                 }
-            } else if (D_80093D62 != 0xB) {
+            } else if (curWeaponId != 0xB) {
                 if (test(4)) {
                     id = 0x62;
                 } else {
@@ -773,7 +773,7 @@ void func_8003EC10(s16 arg0) {
     case 1:
         func_80023690(shooterObj->noise);
         playerFlags &= ~1;
-        if (!test(2) || D_80093D62 == 0xB) {
+        if (!test(2) || curWeaponId == 0xB) {
             if (test(0x40)) {
                 id = 0x24;
             } else if (test(0x4000)) {
@@ -799,7 +799,7 @@ void func_8003EC10(s16 arg0) {
     case 2:
         func_80023690(D_8008940C / 2);
         playerFlags &= ~1;
-        if (!test(2) || D_80093D62 == 0xB) {
+        if (!test(2) || curWeaponId == 0xB) {
             if (!test(0x100)) {
                 id = 0xF7;
             } else {
@@ -822,7 +822,7 @@ void func_8003EC10(s16 arg0) {
         spd *= D_80093D6C;
         func_80023690(D_8008940C);
         playerFlags &= ~1;
-        if (!test(2) || D_80093D62 == 0xB) {
+        if (!test(2) || curWeaponId == 0xB) {
             id = 0xAD;
         } else {
             id = 0x77;

@@ -4,7 +4,7 @@ extern f32 D_800BAB3C;
 extern f32 D_800BAB40;
 extern f32 D_800BAB44;
 extern s16 D_800BAB58;
-extern s16 D_800BAB5C;
+extern s16 camMode;
 extern f32 D_800BAB60;
 extern f32 D_800BAB64;
 extern f32 D_800BAB68;
@@ -30,7 +30,7 @@ void func_8000EE64(void) {
     f32 zero = 0.0f;
 
     D_800BAB87 = 1;
-    D_800BAB5C = 0;
+    camMode = 0;
     D_800BAB84 = 0;
     D_800BAB88 = 0;
     D_800BAB86 = 0;

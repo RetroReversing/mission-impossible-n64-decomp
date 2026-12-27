@@ -21,7 +21,7 @@ extern s32 D_800BAB34;
 extern s32 D_800BAB38;
 extern f32 D_800BAB48;
 extern s16 D_800BAB58;
-extern u16 D_800BAB5C;
+extern u16 camMode;
 extern u8 D_800BAB84;
 extern u8 D_800BAB8B;
 extern f32 viewOrigin;
@@ -34,12 +34,12 @@ void func_80019198(void) {
     void *temp_s0;
     u8 *p;
 
-    if ((D_800BAB5C & 0x400) && ((u16) D_800BAB5C < 0x800U)) {
+    if ((camMode & 0x400) && ((u16) camMode < 0x800U)) {
         func_80010710();
         D_800BAB48 = wrapAngleDeg((f32) (((f64) (func_80066FAC(viewOriginZ - D_800BAB14, camState - viewOrigin) * 180.0f) / D_80091538) + D_80091540));
         flag = 1;
-    } else if (D_800BAB5C & 0x100) {
-        if ((u16) D_800BAB5C < 0x200U) {
+    } else if (camMode & 0x100) {
+        if ((u16) camMode < 0x200U) {
             func_80014778();
             func_800040A0(getPlayer(), 0xFF);
             flag = 1;
@@ -48,16 +48,16 @@ void func_80019198(void) {
         }
     } else {
 block_7:
-        if ((D_800BAB5C & 0x80) && ((u16) D_800BAB5C < 0x100U)) {
+        if ((camMode & 0x80) && ((u16) camMode < 0x100U)) {
             func_80015834();
             flag = 1;
-        } else if ((D_800BAB5C & 0x20) && ((u16) D_800BAB5C < 0x40U)) {
-            if (!(D_800BAB5C & 8) || (D_800BACF4 == getPlayer())) {
+        } else if ((camMode & 0x20) && ((u16) camMode < 0x40U)) {
+            if (!(camMode & 8) || (D_800BACF4 == getPlayer())) {
                 func_80014778();
                 flag = 1;
             }
         } else {
-            if (D_800BAB5C == 0) {
+            if (camMode == 0) {
                 if (D_800BAB8B != 0) {
                     func_80015A1C(D_800BAB58, D_800BAB30, D_800BAB34, D_800BAB38);
                     flag = 1;

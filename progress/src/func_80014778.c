@@ -41,7 +41,7 @@ u16 func_8000E2EC(void);
 void *getPlayer(void);
 f32 wrapAngleDeg(f32);
 void func_8000F0F0(u16);
-void func_80019760(u8, s16);
+void updateCamera(u8, s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
 f32 func_80066FAC(f32, f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
@@ -98,7 +98,7 @@ void func_80014778(void) {
     }
     offset(&v[0], &v[1], 0.0f, 100.0f);
     if (C.mode < 0x40 && !(D_800BAB0A & 1)) {
-        func_80019760(1, 1);
+        updateCamera(1, 1);
         move_eye(C.pos[12] - v[0], C.pos[13] + 10.0f - (C.height - 10.0f) * 5.0f / 3.0f, C.pos[14] - v[1], 1);
     } else {
         C.eye.x = C.eyeTo.x = C.pos[12] - v[0];

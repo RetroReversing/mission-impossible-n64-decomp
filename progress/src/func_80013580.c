@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 f32 wrapAngleDeg(f32); /* matched callee */
 M2C_UNK rotateVec2Deg(f32, f32 *, f32 *);           /* extern */
 extern struct { f32 value; } D_800BAB48;
-extern u16 D_800BAB5C;
+extern u16 camMode;
 extern void *camTarget;
 extern s16 D_800BAB9C;
 
 void func_80013580(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3) {
     f32 temp_fa0;
 
-    if ((D_800BAB9C == 0) || ((D_800BAB5C & 0x20) && ((u16) D_800BAB5C < 0x40U)) || ((D_800BAB5C & 0x100) && ((u16) D_800BAB5C < 0x200U))) {
+    if ((D_800BAB9C == 0) || ((camMode & 0x20) && ((u16) camMode < 0x40U)) || ((camMode & 0x100) && ((u16) camMode < 0x200U))) {
         temp_fa0 = M2C_FIELD(camTarget, f32 *, 0x44) + 180.0f;
         D_800BAB48.value = temp_fa0;
         D_800BAB48.value = wrapAngleDeg(temp_fa0);

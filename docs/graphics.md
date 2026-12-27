@@ -52,9 +52,9 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80029794` | [func\_80029794](../src/main/func_80029794.c "[[func_80029794]]") |  | Calls guMtxIdentF | Matched C |
 | `0x80029834` | [func\_80029834](../src/main/func_80029834.c "[[func_80029834]]") |  | Calls guMtxIdentF | Matched C |
 | `0x800298D8` | [func\_800298D8](../src/main/func_800298D8.c "[[func_800298D8]]") |  | Calls guMtxIdentF | Matched C |
-| `0x8002A904` | [func\_8002A904](../src/main/func_8002A904.c "[[func_8002A904]]") |  | Calls guMtxIdentF | Matched C |
+| `0x8002A904` | `func_8002A904` |  | Calls guMtxIdentF | Matched C |
 | `0x8002AF68` | [func\_8002AF68](../src/main/func_8002AF68.c "[[func_8002AF68]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |
-| `0x8002B5CC` | [func\_8002B5CC](../src/main/func_8002B5CC.c "[[func_8002B5CC]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |
+| `0x8002B5CC` | `func_8002B5CC` |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |
 | `0x8002BACC` | [func\_8002BACC](../src/main/func_8002BACC.c "[[func_8002BACC]]") |  | Calls guMtxF2L, guScaleF | Matched C |
 | `0x8002BE60` | [func\_8002BE60](../src/main/func_8002BE60.c "[[func_8002BE60]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |
 | `0x8002E4F8` | [func\_8002E4F8](../src/main/func_8002E4F8.c "[[func_8002E4F8]]") |  | Calls guNormalize | Matched C |
@@ -65,7 +65,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x800474A4` | [func\_800474A4](../src/main/func_800474A4.c "[[func_800474A4]]") |  | Calls guMtxF2L | Matched C |
 | `0x80048988` | [func\_80048988](../src/main/func_80048988.c "[[func_80048988]]") |  | Calls osViSetSpecialFeatures | Matched C |
 | `0x80048AB4` | [func\_80048AB4](../src/main/func_80048AB4.c "[[func_80048AB4]]") |  | Calls osViBlack | Matched C |
-| `0x8005010C` | [func\_8005010C](../src/main/func_8005010C.c "[[func_8005010C]]") |  | Calls guLookAtF, guMtxF2L, guPerspective | Matched C |
+| `0x8005010C` | `func_8005010C` |  | Calls guLookAtF, guMtxF2L, guPerspective | Matched C |
 
 ## Library functions
 

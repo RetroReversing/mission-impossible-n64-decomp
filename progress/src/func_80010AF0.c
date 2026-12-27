@@ -2,14 +2,14 @@ typedef struct { f32 x, y, z; } V;
 typedef struct { s32 unk0; s32 unk4; } Act;
 typedef struct { u8 p0[0x14]; s16 *paths[1]; } PathSet;
 extern s16 *camRail; extern f32 D_800939E4, D_800939E8, D_800939EC; extern s16 D_800939F0;
-extern u16 D_800BAB5C; extern f32 D_800BAB60; extern Act *camTarget; extern s32 D_800BAB80; extern PathSet *D_800BAB98;
+extern u16 camMode; extern f32 D_800BAB60; extern Act *camTarget; extern s32 D_800BAB80; extern PathSet *D_800BAB98;
 extern V viewOrigin, camSnapX;
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 void func_80010AF0(Act *arg0, s16 arg1) {
     s16 *p;
     s16 x0, y0, z0, x1, y1, z1;
     s16 d0, d1;
-    { u16 *q = &D_800BAB5C; *q |= 4; }
+    { u16 *q = &camMode; *q |= 4; }
     p = *(s16 **)((s8 *)&D_800BAB98->paths[arg1] + 0);
     camTarget = arg0;
     D_800BAB80 = *(s32 *)((s8 *)arg0 + 4);

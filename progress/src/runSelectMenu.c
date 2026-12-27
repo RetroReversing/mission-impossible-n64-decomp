@@ -38,7 +38,7 @@ void func_8006DB84(Cmd **, s16, s16, s32, s32);
 void func_8006C9A0(u8, u8, u8);
 void func_8006C9BC(u8);
 void func_80051ED8(Cmd **, s32, s16 *, u16, u16, u16, s16);
-u8 func_80050EC4(Cmd **);
+u8 runSelectMenuIntro(Cmd **);
 void func_8006C0D8(Cmd *);
 s32 func_8006E530(void);
 u16 func_8000E2E0(void);
@@ -138,7 +138,7 @@ s32 runSelectMenu(s16 arg0) {
                 PKT(dl, 0xED000000, 0x5003C0);
             }
             if (iconMode) {
-                finished = func_80050EC4(&dl);
+                finished = runSelectMenuIntro(&dl);
             }
             func_8006C0D8(dl);
             if (ready()) {

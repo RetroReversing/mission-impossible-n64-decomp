@@ -1,4 +1,4 @@
-void func_8003CA34(void);
+void applyWeaponSettings(void);
 void func_800536B0(s32, u16, s32);
 void playAnim(s32, u16, s32, s32);
 extern s32 D_80093D5C;
@@ -18,7 +18,7 @@ void func_8003CE08(u16 arg0, u8 arg1) {
     playerFlags &= ~0x40000;
     playerFlags &= ~8;
     if (hasFlag(0x10)) {
-        func_8003CA34();
+        applyWeaponSettings();
     }
     D_80093D8C = arg0;
     if (arg1) {

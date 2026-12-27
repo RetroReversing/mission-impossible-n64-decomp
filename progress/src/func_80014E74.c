@@ -26,7 +26,7 @@ extern f32 D_800BAB14;
 extern f32 cameraState;
 extern f32 D_800BAB1C;
 extern f32 D_800BAB20;
-extern u16 D_800BAB5C;
+extern u16 camMode;
 extern f32 viewOrigin;
 extern f32 D_800BABA8;
 extern f32 viewOriginZ;
@@ -37,7 +37,7 @@ extern f32 camSnapZ;
 void func_80014E74(void) {
     s32 temp_v0;
 
-    if (D_800BAB5C & 0x10) {
+    if (camMode & 0x10) {
         viewOrigin = camSnapX + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         D_800BABA8 = camRailParam + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         viewOriginZ = camSnapZ + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
