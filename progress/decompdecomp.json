@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798351756.843461,
- "revision": 2486,
+ "saved_at": 1798351864.757258,
+ "revision": 2488,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "456648:2147937224": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "queueRumble",
-   "vram": 2147937224
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -3524,10 +3510,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800431BC": {
+  "findWeaponForActor": {
    "vram": 2147758524,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "isWeaponActor": {
    "vram": 2147758620,
@@ -5310,10 +5296,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_80059BF0": {
+  "scriptInteractorHasFlag": {
    "vram": 2147851248,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80059C50": {
    "vram": 2147851344,
@@ -5333,31 +5319,30 @@
    "readable": false,
    "build": "src/main/func_80059CCC.c"
   },
-  "func_80059CF0": {
+  "scriptIsInteractorActorBit8": {
    "vram": 2147851504,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80059D50": {
+  "scriptInteractorHasFlag4": {
    "vram": 2147851600,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80059DB0": {
+  "scriptInteractorRectFlags": {
    "vram": 2147851696,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptActorInBox": {
    "vram": 2147851792,
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80059E8C": {
+  "scriptGetInteractorWeapon": {
    "vram": 2147851916,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80059E8C.c"
+   "readable": true
   },
   "func_80059EEC": {
    "vram": 2147852012,
@@ -5705,10 +5690,10 @@
    "matched_by": "manual-22c736a6790944a8",
    "readable": true
   },
-  "func_8005D75C": {
+  "scriptCollectInteractor": {
    "vram": 2147866460,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptSetInteractorFlags": {
    "vram": 2147866556,
@@ -12600,7 +12585,7 @@
    "status": "open"
   },
   {
-   "name": "func_800431BC",
+   "name": "findWeaponForActor",
    "vram": 2147758524,
    "size": 96,
    "status": "open"
@@ -14616,7 +14601,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059BF0",
+   "name": "scriptInteractorHasFlag",
    "vram": 2147851248,
    "size": 96,
    "status": "open"
@@ -14640,19 +14625,19 @@
    "status": "open"
   },
   {
-   "name": "func_80059CF0",
+   "name": "scriptIsInteractorActorBit8",
    "vram": 2147851504,
    "size": 96,
    "status": "open"
   },
   {
-   "name": "func_80059D50",
+   "name": "scriptInteractorHasFlag4",
    "vram": 2147851600,
    "size": 96,
    "status": "open"
   },
   {
-   "name": "func_80059DB0",
+   "name": "scriptInteractorRectFlags",
    "vram": 2147851696,
    "size": 96,
    "status": "open"
@@ -14664,7 +14649,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059E8C",
+   "name": "scriptGetInteractorWeapon",
    "vram": 2147851916,
    "size": 96,
    "status": "open"
@@ -15072,7 +15057,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005D75C",
+   "name": "scriptCollectInteractor",
    "vram": 2147866460,
    "size": 96,
    "status": "open"
@@ -21356,6 +21341,12 @@
    "kind": "func"
   },
   {
+   "name": "findWeaponForActor",
+   "address": 2147758524,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "isWeaponActor",
    "address": 2147758620,
    "size": 88,
@@ -22460,9 +22451,39 @@
    "kind": "func"
   },
   {
+   "name": "scriptInteractorHasFlag",
+   "address": 2147851248,
+   "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "scriptIsInteractorActorBit8",
+   "address": 2147851504,
+   "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "scriptInteractorHasFlag4",
+   "address": 2147851600,
+   "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "scriptInteractorRectFlags",
+   "address": 2147851696,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "scriptActorInBox",
    "address": 2147851792,
    "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "scriptGetInteractorWeapon",
+   "address": 2147851916,
+   "size": 96,
    "kind": "func"
   },
   {
@@ -22733,6 +22754,12 @@
    "name": "scriptTurnActorToPoint",
    "address": 2147866156,
    "size": 304,
+   "kind": "func"
+  },
+  {
+   "name": "scriptCollectInteractor",
+   "address": 2147866460,
+   "size": 96,
    "kind": "func"
   },
   {
@@ -27890,6 +27917,12 @@
    "kind": "bss"
   },
   {
+   "name": "weaponTable",
+   "address": 2148175508,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "slotState",
    "address": 2148175510,
    "size": 2,
@@ -32643,7 +32676,7 @@
   },
   {
    "address": 2148175508,
-   "type": "WeaponRecordSlot[]",
+   "type": "Slot800A8E94[]",
    "source": "match"
   },
   {
@@ -33968,6 +34001,7 @@
   "findTaskListIndex": "ai",
   "findTaskVirtualValue": "ai",
   "findVirtualElement": "ai",
+  "findWeaponForActor": "ai",
   "findWeaponRecord": "ai",
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
@@ -34247,6 +34281,7 @@
   "scriptCheckAttackHit": "ai",
   "scriptClearInteractorLink": "ai/script",
   "scriptClearObjFlags": "ai/script",
+  "scriptCollectInteractor": "ai/script",
   "scriptDeactivateActor": "ai",
   "scriptDumpStack": "ai/script",
   "scriptEntityPath": "ai",
@@ -34261,10 +34296,16 @@
   "scriptGetInteractorLinkField4": "ai/script",
   "scriptGetInteractorLinkValue": "ai/script",
   "scriptGetInteractorValue": "ai/script",
+  "scriptGetInteractorWeapon": "ai/script",
   "scriptGetObjFloorHeight": "ai/script",
   "scriptGetSupportTaskId": "ai",
   "scriptInitObjTask": "ai",
+  "scriptInteractorHasFlag": "ai/script",
+  "scriptInteractorHasFlag4": "ai/script",
   "scriptInteractorHasWeapon": "ai/script",
+  "scriptInteractorRectFlags": "ai/script",
+  "scriptIsInteractorActorBit8": "ai/script",
+  "scriptIsInteractorActorFlagSet": "ai/script",
   "scriptIsInteractorInRect": "ai/script",
   "scriptKeepInteractorsAtRange": "ai",
   "scriptMoveActorToPoint": "ai",

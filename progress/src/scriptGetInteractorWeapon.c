@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 objHasFlags(void *, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
+s16 findWeaponForActor(s32);                             /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-s32 func_80059CF0(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
+/* Returns the weapon of the actor behind the interactor named by stack slot 2 (the top entry is slot 1), searching obj's interactor list. */ s16 scriptGetInteractorWeapon(void *obj, M2C_UNK stack) {
+    s32 owner;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    return objHasFlags(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))), 8) & 0xFF;
+    owner = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
+    return findWeaponForActor(getActor(findInteractor(owner, scriptStackTop(stack, 2))));
 }

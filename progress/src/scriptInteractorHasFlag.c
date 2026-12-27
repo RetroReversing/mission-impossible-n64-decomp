@@ -22,9 +22,9 @@ int getInteractorList(char *); /* matched callee */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-s32 func_80059D50(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
+/* Script helper: finds the interactor named by the stack value in obj's interactor list and returns whether its actor has flag 0x40. */ s32 scriptInteractorHasFlag(void *obj, M2C_UNK stack) {
+    s32 list;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    return objHasFlags(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))), 4) & 0xFF;
+    list = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
+    return objHasFlags(getActor(findInteractor(list, scriptStackTop(stack, 2))), 0x40) & 0xFF;
 }

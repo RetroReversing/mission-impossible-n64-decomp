@@ -16,18 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+s32 objHasFlags(void *, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
-M2C_UNK collectVisibleActors(s32);                         /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_8005D75C(void *arg0, M2C_UNK arg1) {
+/* Script op: returns 1 if the actor of the interactor named by stack slot 2 has flag bit 8 set (objHasFlags), else 0. */
+s32 scriptIsInteractorActorBit8(void *obj, M2C_UNK script) {
     s32 temp_s0;
-    s32 temp_v0;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_v0 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
-    collectVisibleActors(temp_v0);
-    M2C_FIELD(temp_v0, s16 *, 0x10) = 0;
+    temp_s0 = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
+    return objHasFlags(getActor(findInteractor(temp_s0, scriptStackTop(script, 2))), 8) & 0xFF;
 }

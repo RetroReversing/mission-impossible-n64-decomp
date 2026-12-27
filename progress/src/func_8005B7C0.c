@@ -39,7 +39,7 @@ M2C_UNK scriptSetInteractorByte13(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptDeactivateActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAimActorAtActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptTurnActorToSpot(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005D75C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptCollectInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorFlags(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptClearObjFlags(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D8A4(s32, s32, M2C_UNK);           /* extern */
@@ -227,7 +227,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptAimActorAtActor(arg0, arg1, arg2);
         return;
     case 0x75:
-        func_8005D75C(arg0, arg1, arg2);
+        scriptCollectInteractor(arg0, arg1, arg2);
         return;
     case 0x76:
         scriptSetInteractorFlags(arg0, arg1, arg2);
