@@ -1,7 +1,7 @@
 s32 getFrameCount(void);
 extern s32 osTvType;
-extern s32 D_80093A98[];
+extern s32 timerDeadlines[];
 
-void timerStart(s16 arg0, s16 arg1) {
-    D_80093A98[arg0] = arg1 * (osTvType != 0 ? 6 : 5) + getFrameCount();
+/* Starts timer slot to expire after ticks ticks: stores the frame number it will reach, using 5 frames per tick on NTSC and 6 on PAL. */ void timerStart(s16 slot, s16 ticks) {
+    timerDeadlines[slot] = ticks * (osTvType != 0 ? 6 : 5) + getFrameCount();
 }

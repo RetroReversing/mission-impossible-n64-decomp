@@ -1947,7 +1947,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:61e2a2a8793eea06cc90acd2eff0da6bd310ed54d974e93b05aec528c3be8c10"
  },
  {
-  "function": "func_8006B720",
+  "function": "initHeap",
   "text": "Best 950 (revision 2cee86c2cd1e7903082f). Structure matches: globals/stores are in the right places, the byte store `*(u8*)(a0+8)=0` after the word store is needed. Remaining diff is the size mask: the target does `(x+7)&-8` then `&0xFFFFFF` in separate ANDs (lui 0xff / ori 0xffff, mask kept in a register), but gcc 2.7.2 folds `& -8 & 0xFFFFFF` into one 0xFFFFF8 constant. Splitting into a temp (t = x+7; t &= -8; t &= 0xFFFFFF) scored 1925 because the loads were reordered. Also target loads a0 from 0x80000000-based address with the stores after the lui for D_8008E6B0.\nmask folding variants (~7, -8, split temp)\n950 best; split temp 1925",
   "by": "claude-haiku-78",
   "created_at": 1797187520.430967,
@@ -6609,7 +6609,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:46ff50d56f05d7ff2314f92c2d54ed6ca68c049f92fb1da0d7ccbf43689d57da"
  },
  {
-  "function": "func_8006B720",
+  "function": "initHeap",
   "text": "Profile probe: this saved C scores 765 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703382.566856,
@@ -7207,7 +7207,7 @@
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:57df4d71ae92897c0b263ea54c8a0ab7a5580356df0a1770c233d874e5790b50"
  },
  {
-  "function": "func_8006B720",
+  "function": "initHeap",
   "text": "Profile probe: the attempt kept under another profile scores 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798107527.5549598,

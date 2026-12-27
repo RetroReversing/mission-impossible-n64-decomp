@@ -2,7 +2,7 @@ typedef struct Blk { struct Blk *a; struct Blk *b; u32 used:8; u32 size:24; s32 
 extern s32 osMemSize;
 extern Blk *heapHead;
 extern u8 heapArena[];
-void func_8006B720(void) {
+void initHeap(void) {
     Blk *p;
     s32 a;
 

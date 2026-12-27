@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798349664.872927,
- "revision": 2434,
+ "saved_at": 1798349744.9786701,
+ "revision": 2436,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "407112:2147887688": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "scriptDumpStack",
-   "vram": 2147887688
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -1172,16 +1158,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8000E020": {
+  "startGameThread": {
    "vram": 2147541024,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "main": {
    "vram": 2147541136,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/main.c"
+   "readable": false
   },
   "func_8000E100": {
    "vram": 2147541248,
@@ -2235,7 +2220,7 @@
   "timerStart": {
    "vram": 2147645364,
    "matched_by": "manual-02457493430c471f",
-   "readable": false
+   "readable": true
   },
   "timerExpired": {
    "vram": 2147645480,
@@ -3118,11 +3103,10 @@
    "readable": false,
    "build": "src/main/func_8003C1FC.c"
   },
-  "func_8003C208": {
+  "setInteractorParam": {
    "vram": 2147729928,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003C208.c"
+   "readable": false
   },
   "func_8003C21C": {
    "vram": 2147729948,
@@ -5523,19 +5507,17 @@
   "func_8005A5C8": {
    "vram": 2147853768,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_8005A5C8.c"
+   "readable": false
   },
   "taskListSpawn": {
    "vram": 2147853880,
    "matched_by": "manual-f1a19b78d3cd40d3",
    "readable": true
   },
-  "func_8005A71C": {
+  "freeTaskListSlot": {
    "vram": 2147854108,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005A71C.c"
+   "readable": true
   },
   "findTaskListIndex": {
    "vram": 2147854220,
@@ -6348,11 +6330,10 @@
    "readable": false,
    "build": "src/main/func_80060D48.c"
   },
-  "func_80060D64": {
+  "scriptSetInteractorParam": {
    "vram": 2147880292,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80060D64.c"
+   "readable": true
   },
   "func_80060DD4": {
    "vram": 2147880404,
@@ -7046,7 +7027,7 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8006B720": {
+  "initHeap": {
    "vram": 2147923744,
    "matched_by": "manual-82db537a7dd544b5",
    "readable": false
@@ -7249,7 +7230,7 @@
   "textWidth": {
    "vram": 2147928628,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "addTextBoxGfx": {
    "vram": 2147928744,
@@ -7664,11 +7645,10 @@
    "readable": false,
    "build": "src/main/func_80071AD0.c"
   },
-  "func_80071B40": {
+  "readLfoParams": {
    "vram": 2147949376,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_80071B40.c"
+   "readable": true
   },
   "func_80071BB4": {
    "vram": 2147949492,
@@ -9978,7 +9958,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000E020",
+   "name": "startGameThread",
    "vram": 2147541024,
    "size": 112,
    "status": "open"
@@ -12198,7 +12178,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C208",
+   "name": "setInteractorParam",
    "vram": 2147729928,
    "size": 20,
    "status": "open"
@@ -14880,7 +14860,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A71C",
+   "name": "freeTaskListSlot",
    "vram": 2147854108,
    "size": 112,
    "status": "open"
@@ -15810,7 +15790,7 @@
    "status": "open"
   },
   {
-   "name": "func_80060D64",
+   "name": "scriptSetInteractorParam",
    "vram": 2147880292,
    "size": 112,
    "status": "open"
@@ -16584,7 +16564,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006B720",
+   "name": "initHeap",
    "vram": 2147923744,
    "size": 112,
    "status": "open"
@@ -17298,7 +17278,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071B40",
+   "name": "readLfoParams",
    "vram": 2147949376,
    "size": 116,
    "status": "open"
@@ -19868,6 +19848,12 @@
    "kind": "func"
   },
   {
+   "name": "startGameThread",
+   "address": 2147541024,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "main",
    "address": 2147541136,
    "size": 104,
@@ -21146,6 +21132,12 @@
    "kind": "func"
   },
   {
+   "name": "setInteractorParam",
+   "address": 2147729928,
+   "size": 20,
+   "kind": "func"
+  },
+  {
    "name": "probeObjFloor",
    "address": 2147729996,
    "size": 152,
@@ -22340,6 +22332,12 @@
    "kind": "func"
   },
   {
+   "name": "freeTaskListSlot",
+   "address": 2147854108,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "findTaskListIndex",
    "address": 2147854220,
    "size": 148,
@@ -22844,6 +22842,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetInteractorParam",
+   "address": 2147880292,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "scriptSnapActorToFloor",
    "address": 2147880492,
    "size": 196,
@@ -23279,6 +23283,12 @@
    "name": "inflateFromSource",
    "address": 2147923452,
    "size": 280,
+   "kind": "func"
+  },
+  {
+   "name": "initHeap",
+   "address": 2147923744,
+   "size": 112,
    "kind": "func"
   },
   {
@@ -23729,6 +23739,12 @@
    "name": "read_be16_field_aa",
    "address": 2147949228,
    "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "readLfoParams",
+   "address": 2147949376,
+   "size": 116,
    "kind": "func"
   },
   {
@@ -25550,6 +25566,12 @@
    "kind": "data"
   },
   {
+   "name": "interactorParam",
+   "address": 2148045836,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "selectedSlot",
    "address": 2148045840,
    "size": 2,
@@ -26272,6 +26294,18 @@
   {
    "name": "musDetuneScale",
    "address": 2148085752,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "twoPi",
+   "address": 2148085784,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "lfoDepthScale",
+   "address": 2148085792,
    "size": 8,
    "kind": "data"
   },
@@ -28307,6 +28341,12 @@
    "name": "stageSlotTable",
    "address": 2148249704,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gameThread",
+   "address": 2148249712,
+   "size": 432,
    "kind": "bss"
   },
   {
@@ -31795,7 +31835,7 @@
   },
   {
    "address": 2148149108,
-   "type": "Font *",
+   "type": "FontTable *",
    "source": "match"
   },
   {
@@ -33465,6 +33505,7 @@
   "freeCachesForHeap": "disk",
   "freeObjData": "ai",
   "freeStageLists": "ai",
+  "freeTaskListSlot": "ai",
   "freeTaskPools": "ai",
   "getActorBounds": "collision",
   "getActorRectFlags": "collision",
@@ -33638,6 +33679,7 @@
   "radarUpdateBlip": "gfx",
   "rampVolume": "audio",
   "randomUpTo": "math",
+  "readLfoParams": "audio",
   "readSoolHeader": "disk",
   "rebuildSlotRings": "menu",
   "refreshMenuUnlocks": "menu",
@@ -33750,6 +33792,7 @@
   "scriptSetInteractorBounds": "ai",
   "scriptSetInteractorBoundsType": "ai/script",
   "scriptSetInteractorFlags": "ai/script",
+  "scriptSetInteractorParam": "ai/script",
   "scriptSetInteractorPos": "ai",
   "scriptSetInteractorState": "ai/script",
   "scriptSetInteractorTargetValue": "ai/script",
@@ -33851,6 +33894,7 @@
   "startCameraPath": "camera",
   "startCameraPathTo": "camera",
   "startEntityMove": "camera",
+  "startGameThread": "os",
   "startPathSearch": "ai",
   "startSfxVoices": "audio",
   "startSongVoices": "audio",
@@ -33879,6 +33923,8 @@
   "taskListSpawn": "ai",
   "taskPoolFree": "disk",
   "taskRealloc": "disk",
+  "textWidth": "gfx",
+  "timerStart": "os",
   "traceGridLine": "ai",
   "trailDropOldest": "camera",
   "turnToAngle": "ai",

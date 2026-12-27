@@ -152,7 +152,7 @@ M2C_UNK scriptStartMoveToSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060C40(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptMoveActorToSpotPos(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060D48(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80060D64(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractorParam(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060DD4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSnapActorToFloor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060EF0(s32, s32, M2C_UNK);           /* extern */
@@ -572,7 +572,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_80060D48(arg0, arg1, arg2);
         return;
     case 0xE9:
-        func_80060D64(arg0, arg1, arg2);
+        scriptSetInteractorParam(arg0, arg1, arg2);
         return;
     case 0xEA:
         func_80060DD4(arg0, arg1, arg2);

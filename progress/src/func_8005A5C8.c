@@ -16,19 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void osSetThreadPri(void *, s32); /* matched callee */
-void osStartThread(void *); /* matched callee */
-M2C_UNK func_8006B720();                            /* extern */
-M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
-extern M2C_UNK __osPiAccessQueue;
-extern M2C_UNK D_800BB070;
-extern M2C_UNK gameMain;
+void func_80056EB4(void *); /* matched callee */
+int listCount(char *); /* matched callee */
+void func_80056FFC(void *); /* matched callee */
+M2C_UNK freeTaskListSlot(s32, s32);                    /* extern */
 
-void func_8000E020(void) {
-    func_8006B720();
-    osCreateThread(&D_800BB070, 6, &gameMain, 0, &__osPiAccessQueue, 2);
-    osStartThread(&D_800BB070);
-    osSetThreadPri(NULL, 0);
+void func_8005A5C8(s32 arg0) {
+    s32 var_s0;
+    s8 *temp_s2;
+
+    var_s0 = 0;
+    temp_s2 = arg0 + 0x24;
 loop_1:
-    goto loop_1;
+    if (var_s0 < listCount(temp_s2)) {
+        freeTaskListSlot(arg0, var_s0 + 1);
+        var_s0++;
+        goto loop_1;
+    }
+    func_80056EB4(temp_s2);
+    func_80056FFC(arg0 + 8);
 }

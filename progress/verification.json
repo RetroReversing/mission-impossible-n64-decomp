@@ -12315,7 +12315,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8000E020": {
+  "startGameThread": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -12325,12 +12325,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1795877230.742604,
-   "attempt_id": 1267015354345,
-   "source_sha256": "584f8ac45e43065a62479e66958b9d5b43dbfd523044546d7bb9b19022743e62",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "681f2f246ae62eb10a1d8e8284a6bff999534d1600403d73b7c8a14e01adbe25",
+   "recorded_at": 1798349691.238236,
+   "attempt_id": 1267015363380,
+   "source_sha256": "aca9fefa2a42fadb96337debab61ec954e86a8e7801cd72726ee814a17c04898",
+   "header_sha256": "c62d00aaa2a8695e0959126bbe77c45a0f860043474fda0caa8418d69f87ea71",
+   "context_version": 21,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -12344,7 +12344,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -12366,7 +12366,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -12375,24 +12375,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "c62d00aaa2a8695e0959126bbe77c45a0f860043474fda0caa8418d69f87ea71"
    },
    "target_sha256": "1abcb1e2cad32c10d39e288ef956d8d85142a80b1994078b99ca9361af5130ed",
    "relocations_sha256": "010701118ee8768d0e1249b4464e6680463032377dd962e3c730e88ba61f5954",
@@ -27840,12 +27825,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "2e06a91866a4883afc7b869624d43a2d798cb053fa13ff7362157944e4e402d4",
-   "recorded_at": 1798249696.799995,
-   "attempt_id": 1267015362117,
-   "source_sha256": "2be9ca6f22303c28741eef2de61c724d86578fef34009c5d3b469420a4fade5d",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "6db40b3ce8dee36fa6e560306ebce1b7a2f99807009ee052fcb1815a332849d2",
+   "recorded_at": 1798349644.031264,
+   "attempt_id": 1267015363377,
+   "source_sha256": "52b42d15c7b51603003b0e611dd7c3bdfb69ff07af034ec2ddb2447bf3aa9372",
+   "header_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41",
+   "context_version": 20,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -27881,7 +27866,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -27890,24 +27875,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "f75a39ea5d5b51e309bf42cde837fdcd9427b235a2b78f3a404cc44d82499b41"
    },
    "target_sha256": "f936a44e24b3dcb5aa96632387551600d97145d40c915214199fac63054a095e",
    "relocations_sha256": "2a64456d0518cc196ea264e6aa74e3681fe3660a007b3d60d186f9d7a9ae6520",
@@ -41130,7 +41100,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8003C208": {
+  "setInteractorParam": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -76650,7 +76620,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8005A71C": {
+  "freeTaskListSlot": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -76660,12 +76630,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1795877235.390157,
-   "attempt_id": 1267015354350,
-   "source_sha256": "d6f7424fd43d8ea5084c52cc5d6e3ed76b471da5c618a322533e316ed108e3c7",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "9afa2794f7907f138012d827988f43d12a37ca09e944fccbdf3ebe9cf44eb859",
+   "recorded_at": 1798349738.794559,
+   "attempt_id": 1267015363383,
+   "source_sha256": "a7c077f604d39ea81dbf6e3752043a18e5c1115e289d85375cd465aeac47f9d8",
+   "header_sha256": "c62d00aaa2a8695e0959126bbe77c45a0f860043474fda0caa8418d69f87ea71",
+   "context_version": 21,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -76679,7 +76649,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -76701,7 +76671,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -76710,24 +76680,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "c62d00aaa2a8695e0959126bbe77c45a0f860043474fda0caa8418d69f87ea71"
    },
    "target_sha256": "cae79eef510d8d1dbbf268ec72813fef6831be6a3015524b4635a39ece92dc4f",
    "relocations_sha256": "52c695c3fcf6f2569d3bde70ff72e302161c0a0e94f46fdd18d321be000dcd34",
@@ -88565,7 +88520,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80060D64": {
+  "scriptSetInteractorParam": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -88575,12 +88530,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1795877235.8131158,
-   "attempt_id": 1267015354371,
-   "source_sha256": "1e9da4cab91a03491f649195e7f01b610d1a7b4b05bf41323735443e274f8a48",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "9afa2794f7907f138012d827988f43d12a37ca09e944fccbdf3ebe9cf44eb859",
+   "recorded_at": 1798349738.666212,
+   "attempt_id": 1267015363382,
+   "source_sha256": "e803872eefba0f78f7564649a90183fc1902f954f2d9c2957b7b91648252a3dc",
+   "header_sha256": "c62d00aaa2a8695e0959126bbe77c45a0f860043474fda0caa8418d69f87ea71",
+   "context_version": 21,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -88594,7 +88549,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -88616,7 +88571,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -88625,24 +88580,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "c62d00aaa2a8695e0959126bbe77c45a0f860043474fda0caa8418d69f87ea71"
    },
    "target_sha256": "7fbfe61ef4a5b7d763f812d26c2c9aab773b4b73535d723344161eff8b8dfaa1",
    "relocations_sha256": "ca2ebc2efe01d7afc6be1dc36a4a1ee665ceba8f37a05e37195ff0f7a8ef0459",
@@ -98855,7 +98795,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8006B720": {
+  "initHeap": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -101985,12 +101925,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1797187895.562975,
-   "attempt_id": 1267015358168,
-   "source_sha256": "1f11fe7e99941b41c2faae4875033f327e87944053b43d0086cdb0dd5593aec2",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "6db40b3ce8dee36fa6e560306ebce1b7a2f99807009ee052fcb1815a332849d2",
+   "recorded_at": 1798349672.444064,
+   "attempt_id": 1267015363378,
+   "source_sha256": "8ed8614434b9ad7946fbc041ae6227346f69dcb1f4c15ecd11708bb6af541430",
+   "header_sha256": "c62d00aaa2a8695e0959126bbe77c45a0f860043474fda0caa8418d69f87ea71",
+   "context_version": 21,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -102004,7 +101944,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -102026,7 +101966,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -102035,24 +101975,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "c62d00aaa2a8695e0959126bbe77c45a0f860043474fda0caa8418d69f87ea71"
    },
    "target_sha256": "77f7aa48dc10910f3c710e011a10643fa32a53bddce45f1d5e311d417492a666",
    "relocations_sha256": "1110018e60466b3666229f49a4e9af8ca2dfc3500678201995f418b2d0816f98",
@@ -108205,7 +108130,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80071B40": {
+  "readLfoParams": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -108215,12 +108140,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "10f3422e1c8b9795f6910d146dc8bd383a369dc9bdbfb2df2ec48c64a346a09f",
-   "recorded_at": 1797186894.177387,
-   "attempt_id": 1267015358098,
-   "source_sha256": "9d7a8ad8680bc8fe8a73b2a2f4cb05b30a1ed71c41cf01e12e20ded379661fb7",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "681f2f246ae62eb10a1d8e8284a6bff999534d1600403d73b7c8a14e01adbe25",
+   "recorded_at": 1798349695.606477,
+   "attempt_id": 1267015363381,
+   "source_sha256": "10f8dc59965cc0e4de3ec6320aa392c05a981153bcefaafb4e670db153ca26c3",
+   "header_sha256": "c62d00aaa2a8695e0959126bbe77c45a0f860043474fda0caa8418d69f87ea71",
+   "context_version": 21,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -108234,7 +108159,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -108256,7 +108181,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -108265,24 +108190,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "c62d00aaa2a8695e0959126bbe77c45a0f860043474fda0caa8418d69f87ea71"
    },
    "target_sha256": "9de1f0e6dd89acc2feb4e25b84fd19c8a1f350d201ce9af04161017c744dc9d2",
    "relocations_sha256": "b28076cb524a917c6e424df2a332a97fe9ad44ec242292753092f5f856a3ca48",
@@ -125512,7 +125422,7 @@
   "4ea819c0bd3370f59358d931dd9b3d08d3e242d6ebac65ad05da586d8ff7487c": "void setPairChannels(s32, u16);\nextern u8 pairFirstSetting;\nextern u8 pairSecondSetting;\n\n/* Sets both pair settings. Non-zero values are mapped to channel masks before being\n * sent to setPairChannels (channel 1 takes the first value, channel 2 the second). */\nstatic inline void setPairSettings(u8 first, u8 second) {\n    u16 v;\n    v = first;\n    pairFirstSetting = v;\n    if (v != 0) {\n        v = ((v & 7) << 0xC) | 0xFFF;\n    }\n    setPairChannels(1, v);\n    v = second;\n    pairSecondSetting = v;\n    if (v != 0) {\n        v = ((v & 7) << 0xB) | 0x7FF;\n    }\n    setPairChannels(2, v);\n}\n\n/* Steps the first pair setting by delta (+1 or -1) within 0..7, then reapplies both settings. */\nvoid stepFirstPairSetting(s8 delta) {\n    if (delta == 1 && pairFirstSetting < 7) {\n        pairFirstSetting = (pairFirstSetting + delta) & 7;\n        setPairSettings(pairFirstSetting, pairSecondSetting);\n    }\n    if (delta == -1 && pairFirstSetting != 0) {\n        pairFirstSetting = (pairFirstSetting + delta) & 7;\n        setPairSettings(pairFirstSetting, pairSecondSetting);\n    }\n}\n",
   "beafa25fc16b371148d901988e873e090a6a4e4daf8ab674ebef6d5992c5a540": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern u8 D_800939C2;\n\nu8 func_8000E000(void) {\n    return D_800939C2;\n}\n",
   "60a7298689ffa3e9638de737d32b16aa4021e788dd28dc383d120f3233aea1be": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern u8 D_800939C1;\n\nu8 func_8000E00C(void) {\n    return D_800939C1;\n}\n",
-  "584f8ac45e43065a62479e66958b9d5b43dbfd523044546d7bb9b19022743e62": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid osSetThreadPri(void *, s32); /* matched callee */\nvoid osStartThread(void *); /* matched callee */\nM2C_UNK func_8006B720();                            /* extern */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */\nextern M2C_UNK D_800B9910;\nextern M2C_UNK D_800BB070;\nextern M2C_UNK func_80048988;\n\nvoid func_8000E020(void) {\n    func_8006B720();\n    osCreateThread(&D_800BB070, 6, &func_80048988, 0, &D_800B9910, 2);\n    osStartThread(&D_800BB070);\n    osSetThreadPri(NULL, 0);\nloop_1:\n    goto loop_1;\n}\n",
+  "aca9fefa2a42fadb96337debab61ec954e86a8e7801cd72726ee814a17c04898": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid osSetThreadPri(void *, s32); /* matched callee */\nvoid osStartThread(void *); /* matched callee */\nM2C_UNK initHeap();                            /* extern */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */\nextern M2C_UNK __osPiAccessQueue;\nextern M2C_UNK gameThread;\nextern M2C_UNK gameMain;\n\n/* Sets up the heap, creates the game thread at priority 6 running gameMain, starts it, then drops this thread to priority 0 so it never runs again. */ void startGameThread(void) {\n    initHeap();\n    osCreateThread(&gameThread, 6, &gameMain, 0, &__osPiAccessQueue, 2);\n    osStartThread(&gameThread);\n    osSetThreadPri(NULL, 0);\nloop_1:\n    goto loop_1;\n}\n",
   "091ea5003f7731f84a073f7a50a8b1505a08530c82d3631958bb8a6cdcbe59a9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nvoid osStartThread(void *); /* matched callee */\ns32 osCreateThread();\ns32 osInitialize();\nextern char D_800A7A50[];\nextern char D_800A9690[];\nextern s32 func_8000E020;\n\nvoid main(s32 arg0) {\n    osInitialize();\n    osCreateThread(D_800A9690, 1, &func_8000E020, arg0, D_800A7A50, 1);\n    osStartThread(D_800A9690);\n}\n",
   "01282aa2a48185569569361e5a477200c76c2a60302ae396cedff0f689e898d8": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nu16 func_8006E530();                                /* extern */\nextern u16 D_800939D0;\nextern s16 D_800939D2;\n\nvoid func_8000E100(void) {\n    u16 temp_v0;\n    u16 temp_v1;\n\n    temp_v0 = func_8006E530();\n    temp_v1 = D_800939D0;\n    D_800939D0 = temp_v0;\n    D_800939D2 = temp_v0 & ~temp_v1;\n}\n",
   "b7afc60ca12478f978482964501713eeb35dc2621ad111ee2bc69b391d61a551": "s32 getFirstPadButtons();\nextern char menuButtonMaps[];\nextern u16 menuDirsHeld;\nextern s16 menuDirsPressed;\nextern u16 menuButtonMapIndex;\n\n/* Reads the pad buttons and maps each one through the active button layout (menuButtonMaps, row\n * menuButtonMapIndex) into menu button bits. Stores the mapped bits as held and the newly pressed ones as pressed. */\nvoid pollMenuButtons(void) {\n    char *mapBase;\n    s32 padButtons;\n    s32 bitMask;\n    s32 bitIndex;\n    u16 mapped;\n    char *row;\n    u16 prevHeld;\n\n    padButtons = getFirstPadButtons();\n    mapped = 0;\n    bitIndex = 0;\n    bitMask = 1;\n    mapBase = menuButtonMaps;\n    row = mapBase + (menuButtonMapIndex << 5);\n    do {\n        if (padButtons & bitMask & 0xFFFF) {\n            mapped |= *(u16 *)(row + ((bitIndex & 0xFFFF) * 2));\n        }\n        bitIndex += 1;\n        bitMask *= 2;\n    } while ((u32)(bitIndex & 0xFFFF) < 0x10U);\n    prevHeld = menuDirsHeld;\n    menuDirsHeld = mapped;\n    menuDirsPressed = mapped & ~prevHeld;\n}",
@@ -125712,7 +125622,7 @@
   "1e6bff8459d9351a88a14d22ceb022553712a9efddb16a44b422c5daea092c33": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern u8 D_800862C2;\n\nu8 func_80027790(void) {\n    return D_800862C2;\n}\n",
   "cf4210f9978c5091af079b134efb498f9d0c070a30a9913179efcb47a5ddf2fd": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern u8 D_800862C4;\n\nu8 func_8002779C(void) {\n    return D_800862C4;\n}\n",
   "f07c3b6101212819ca49a7c3f35c537e961dd252e6a0ccc9282c499e48f51cd7": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern u8 D_800862C3;\n\nu8 func_800277A8(void) {\n    return D_800862C3;\n}\n",
-  "2be9ca6f22303c28741eef2de61c724d86578fef34009c5d3b469420a4fade5d": "s32 func_8006C364(void);\nextern s32 D_80000300;\nextern s32 D_80093A98[];\n\nvoid func_800277B4(s16 arg0, s16 arg1) {\n    D_80093A98[arg0] = arg1 * (D_80000300 != 0 ? 6 : 5) + func_8006C364();\n}\n",
+  "52b42d15c7b51603003b0e611dd7c3bdfb69ff07af034ec2ddb2447bf3aa9372": "s32 getFrameCount(void);\nextern s32 osTvType;\nextern s32 timerDeadlines[];\n\n/* Starts timer slot to expire after ticks ticks: stores the frame number it will reach, using 5 frames per tick on NTSC and 6 on PAL. */ void timerStart(s16 slot, s16 ticks) {\n    timerDeadlines[slot] = ticks * (osTvType != 0 ? 6 : 5) + getFrameCount();\n}\n",
   "e0edf4b82b1aa559abc99e4a86456a49fe05210453445be25770b4740b6c4ee2": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8006C364(void); /* matched callee */\nextern M2C_UNK D_80093A98;\n\ns32 func_80027828(s32 arg0) {\n    return func_8006C364() >= (u32) *((M2C_UNK *)((s8 *)&D_80093A98 + ((s32) (arg0 << 0x10) >> 0xE)));\n}\n",
   "5974a3142bf4223ffaf587e568573ae29e5fd975a25bf02461ccd9303b081f17": "/* Converts text in place to the game's font codes. Text between ~ markers has letters mapped to glyph codes, the markers become -1, and $ becomes a newline. */\nvoid encodeFontText(s8 *text) {\n    s32 inQuote;\n    s8 *cursor;\n    s32 ch;\n    u8 nextCh;\n\n    inQuote = 0;\n    cursor = text;\n    nextCh = *(u8 *) cursor;\n    if (*cursor != 0) {\n        do {\n            ch = (s8) nextCh;\n            if (ch == 0x7E) {\n                u8 nextCh;\n                inQuote ^= 1;\n                *cursor = -1;\n                cursor++;\n                if (inQuote & 0xFF) {\n                    nextCh = *(u8 *) cursor;\n                    while ((s8) nextCh != 0 && (s8) nextCh != 0x7E) {\n                        if ((u8) (nextCh - 0x41) < 0x1A) {\n                            *cursor = nextCh + 0x4A;\n                        } else if ((u32) nextCh - 0x61 < 0x1A) {\n                            *cursor = nextCh + 0x2A;\n                        }\n                        cursor++;\n                        nextCh = *(u8 *) cursor;\n                    }\n                }\n            } else {\n                if (ch == 0x24) {\n                    *cursor = 0xA;\n                }\n                cursor++;\n            }\n            nextCh = *(u8 *) cursor;\n        } while (*cursor != 0);\n    }\n}\n",
   "ff5169b7e73d1ef27a09ef533493706047a9936c949304a766cc43c2e5563e86": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK setCurFont(s32);                         /* extern */\nextern s16 D_800862E0;\nextern s8 D_800862E2;\nextern s32 subtitleNext;\nextern s32 debugFont;\nextern s32 messageDeadline;\nextern s32 messageText;\nextern s32 messageSrc;\nextern s8 timedMessageActive;\nextern s32 subtitleExpireFrame;\nextern s32 timedMessageExpire;\nextern s32 subtitleText;\n\n/* Switches back to the debug font and clears the subtitle and message state. The\n * font data itself is left loaded (see resetMessageState). */\nvoid clearMessageState(void) {\n    setCurFont(debugFont);\n    messageSrc = 0;\n    subtitleText = 0;\n    subtitleNext = 0;\n    timedMessageActive = 0;\n    subtitleExpireFrame = 0;\n    messageText = 0;\n    messageDeadline = 0;\n    timedMessageExpire = 0;\n    D_800862E2 = 0;\n    D_800862E0 = -1;\n}",
@@ -126328,7 +126238,7 @@
   "9bda02b174f6729deb20d7d29a904079aaa2ab00e98481e776f5c8de25757d20": "void func_80056E70(void *);\ns32 func_80056E7C(void *, s32);\nvoid listSet(void *, s32, s32);\nint listCount(char *);\nvoid func_80056FD0(void *);\ns32 readSoolHeader(void *, s32);\n\n/* Sets up a stage task: stores its resource handle and entry limit, reads the SOOL header\n * into it, then sizes its entry list to the smaller of the limit and the header's count\n * (or the header's count when no limit is given) and clears every entry. */\nvoid initStageTask(u8 *task, s32 handle, s32 maxEntries)\n{\n    s32 requested;\n    s32 i;\n    s32 count;\n    u16 headerCount;\n\n    *(s32 *)(task + 0) = handle;\n    *(s32 *)(task + 4) = maxEntries;\n    func_80056E70(task + 0x24);\n    func_80056FD0(task + 8);\n    readSoolHeader(task + 8, *(s32 *)(task + 0));\n    requested = *(s32 *)(task + 4);\n    if (requested == 0) {\n        *(s32 *)(task + 4) = *(u16 *)(task + 0x10);\n    } else {\n        count = requested;\n        headerCount = *(u16 *)(task + 0x10);\n        if ((s32)headerCount < count) {\n            count = (s32)headerCount;\n        }\n        *(s32 *)(task + 4) = count;\n    }\n    func_80056E7C(task + 0x24, *(s32 *)(task + 4));\n    i = 0;\n    while (i < listCount(task + 0x24)) {\n        listSet(task + 0x24, i, 0);\n        i += 1;\n    }\n}",
   "113b4c090110cb5f162933fe071bd3e5a128f1abffc9fbc36ae6fb1fcd825158": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80056EB4(void *); /* matched callee */\nint func_80056F14(char *); /* matched callee */\nvoid func_80056FFC(void *); /* matched callee */\nM2C_UNK func_8005A71C(s32, s32);                    /* extern */\n\nvoid func_8005A5C8(s32 arg0) {\n    s32 var_s0;\n    s8 *temp_s2;\n\n    var_s0 = 0;\n    temp_s2 = arg0 + 0x24;\nloop_1:\n    if (var_s0 < func_80056F14(temp_s2)) {\n        func_8005A71C(arg0, var_s0 + 1);\n        var_s0++;\n        goto loop_1;\n    }\n    func_80056EB4(temp_s2);\n    func_80056FFC(arg0 + 8);\n}\n",
   "102ed4f95a4acf6a07766ffb2b771544fa98b53876cd9dc9aaa065251fd45e9b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 listGet(void *, s32); /* matched callee */\nvoid listSet(void *, s32, s32); /* matched callee */\nint listCount(char *); /* matched callee */\nvoid taskDeinit(void *); /* matched callee */\nM2C_UNK taskInit(s32, M2C_UNK, s32, M2C_UNK, s32, s32 *); /* extern */\ns32 taskAlloc(M2C_UNK);                         /* extern */\nM2C_UNK taskPoolFree(s32);                         /* extern */\n\n/* Allocates a task from the pool, initializes it and stores it in the first empty slot of the owner's\n * task list (at 0x24). Returns the 1-based slot, 0 if the pool is empty, or -1 if the list is full. */\ns32 taskListSpawn(s32 *owner, M2C_UNK kind, M2C_UNK param, s32 arg) {\n    s32 task;\n    s32 slot;\n\n    task = taskAlloc(0xCC);\n    if (task == 0) return 0;\n    taskInit(task, kind, *owner, param, arg, owner);\n    slot = 0;\n    for (slot = 0; slot < listCount((s8 *) owner + 0x24); slot++) {\n        if (listGet((s8 *) owner + 0x24, slot) == 0) {\n            listSet((s8 *) owner + 0x24, slot, task);\n            break;\n        }\n    }\n    if (slot == listCount((s8 *) owner + 0x24)) {\n        taskDeinit((void *) task);\n        taskPoolFree(task);\n        return -1;\n    }\n    return slot + 1;\n}\n",
-  "d6f7424fd43d8ea5084c52cc5d6e3ed76b471da5c618a322533e316ed108e3c7": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80056EEC(void *, s32); /* matched callee */\nvoid func_80056F00(void *, s32, s32); /* matched callee */\nvoid func_800612E0(void *); /* matched callee */\nM2C_UNK func_8006B8F8(s32);                         /* extern */\n\ns32 func_8005A71C(s32 arg0, s32 arg1) {\n    s32 temp_s1;\n    s32 temp_v0;\n    void *temp_s2;\n\n    temp_s2 = arg0 + 0x24;\n    temp_s1 = arg1 - 1;\n    temp_v0 = func_80056EEC(temp_s2, temp_s1);\n    if (temp_v0 != 0) {\n        func_800612E0((void *) temp_v0);\n        func_8006B8F8(temp_v0);\n        func_80056F00(temp_s2, temp_s1, 0);\n    }\n    return 1;\n}\n",
+  "a7c077f604d39ea81dbf6e3752043a18e5c1115e289d85375cd465aeac47f9d8": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 listGet(void *, s32); /* matched callee */\nvoid listSet(void *, s32, s32); /* matched callee */\nvoid taskDeinit(void *); /* matched callee */\nM2C_UNK taskPoolFree(s32);                         /* extern */\n\n/* Frees the task in a 1-based slot of the task list at owner + 0x24: deinitialises it, returns its memory to the pool and clears the slot. Always returns 1. */\ns32 freeTaskListSlot(s32 owner, s32 slot) {\n    void *list;\n    s32 index;\n    s32 task;\n\n    list = owner + 0x24;\n    index = slot - 1;\n    task = listGet(list, index);\n    if (task != 0) {\n        taskDeinit((void *) task);\n        taskPoolFree(task);\n        listSet(list, index, 0);\n    }\n    return 1;\n}",
   "e8d5b72d709fbe3b416cb545ee87ab1899762399f96aa966f673a8157552080f": "s32 listGet(void *, s32);\nint listCount(char *);\ns32 taskIdOf(void *);\n\n/* Returns 1 + the index of the first entry in owner's list (at +0x24) whose task id is taskId, or 0 if there is none. */ s32 findTaskListIndex(s32 owner, s32 taskId) {\n    s32 i;\n    s8 *list;\n\n    list = owner + 0x24;\n    i = 0;\n    while ((i < listCount(list)) && ((listGet(list, i) == 0) || (taskIdOf(listGet(list, i)) != taskId))) {\n        i += 1;\n    }\n    return (i == listCount(list)) ? 0 : i + 1;\n}\n",
   "c20528f6573cc2ee24598bf52d927f21b9c05639cc1c6f84f2f1620a3d66d8d6": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 listGet(void *, s32); /* matched callee */\nint listCount(char *); /* matched callee */\nint taskIdOf(char *); /* matched callee */\nM2C_UNK engineError(M2C_UNK *);                   /* extern */\n\n/* Returns the entry in obj's interactor list whose task id is interactorId; errors out if there is none. */ void findInteractor(s32 obj, s32 interactorId) {\n    s32 i;\n    s8 *list;\n\n    list = obj + 0x24;\n    i = 0;\nloop_1:\n    if ((i < listCount(list)) && ((listGet(list, i) == 0) || (taskIdOf(listGet(list, i)) != interactorId))) {\n        i += 1;\n        goto loop_1;\n    }\n    if (i == listCount(list)) {\n        engineError(\"SOOL Engine: impossible to access an interactor with an incorrect interactor number.\");\n    }\n    listGet(list, i);\n}\n",
   "0977921942fb8887f4b51306352bd3917d071cef6e44cc9e041b06a381288211": "typedef struct { s32 count; void **items; } List;\ntypedef struct {\n    s32 base;\n    s32 count;\n    s32 pad8;\n    s32 end;\n    u16 total;\n    s32 *offsets;\n    u16 *kinds;\n    u16 *values;\n    s32 pad20;\n    List list;\n} Engine;\nvoid *listGet(List *, s32);\nvoid listSet(List *, s32, void *);\ns32 listCount(List *);\nvoid taskInit(void *, s32, s32, s32, s32, Engine *);\nvoid taskDeinit(void *);\ns32 taskIdOf(void *);\nvoid taskSetFlag(void *, s32, s32);\nvoid taskReset(void *);\nvoid *taskAlloc(s32);\ns32 taskPoolFree(void *);\n\nstatic inline s32 findTask(Engine *e, s32 id) {\n    List *list = &e->list;\n    s32 i = 0;\n\n    while (i < listCount(list) && (listGet(list, i) == NULL || taskIdOf(listGet(list, i)) != id)) {\n        i++;\n    }\n    return (i == listCount(list)) ? 0 : i + 1;\n}\n\nstatic inline s32 createTask(Engine *e, s32 id, s32 offset, s32 size) {\n    void *p;\n    s32 i;\n\n    p = taskAlloc(0xCC);\n    if (p == NULL) {\n        return 0;\n    }\n    taskInit(p, id, e->base, offset, size, e);\n    for (i = 0; i < listCount(&e->list); i++) {\n        if (listGet(&e->list, i) == NULL) {\n            listSet(&e->list, i, p);\n            break;\n        }\n    }\n    if (i == listCount(&e->list)) {\n        taskDeinit(p);\n        taskPoolFree(p);\n        return -1;\n    }\n    return i + 1;\n}\n\nstatic inline s32 removeTask(Engine *e, s32 n) {\n    void *p;\n\n    n--;\n    p = listGet(&e->list, n);\n    if (p != NULL) {\n        taskDeinit(p);\n        taskPoolFree(p);\n        listSet(&e->list, n, NULL);\n    }\n    return 1;\n}\n\n/* Applies one batch operation to the engine's task list. Mode 0 spawns a task\n * for every free slot, 1 removes the tasks that pass test, 2 and 3 clear or set\n * their paused flag, and 4 resets them. Returns how many tasks were touched\n * (-1 if spawning failed), or 0 for an unknown mode. */\ns32 engineTaskOp(Engine *e, u32 mode, s32 (*test)(u16, u16)) {\n    List *list = &e->list;\n    s32 i;\n    s32 n;\n    s32 id;\n    s32 r;\n    s32 size;\n\n    switch (mode) {\n    case 0:\n        n = 0;\n        for (i = 0; i < e->total; i++) {\n            if (findTask(e, i) == 0) {\n                if (i != e->count - 1) {\n                    size = e->offsets[i + 1] - e->offsets[i];\n                } else {\n                    size = e->end - e->offsets[i];\n                }\n                r = createTask(e, i, e->offsets[i], size);\n                if (r == 0) {\n                    return -1;\n                }\n                if (r == -1) {\n                    return n;\n                }\n                n++;\n                taskReset(listGet(list, r - 1));\n                taskSetFlag(listGet(list, r - 1), 1, 1);\n            }\n        }\n        break;\n    case 1:\n        n = 0;\n        for (i = 0; i < e->count; i++) {\n            if (listGet(list, i) != NULL) {\n                id = taskIdOf(listGet(list, i));\n                if (test(e->kinds[id], e->values[id])) {\n                    n++;\n                    removeTask(e, i + 1);\n                }\n            }\n        }\n        break;\n    case 2:\n        n = 0;\n        for (i = 0; i < e->count; i++) {\n            if (listGet(list, i) != NULL) {\n                id = taskIdOf(listGet(list, i));\n                if (test(e->kinds[id], e->values[id])) {\n                    n++;\n                    taskSetFlag(listGet(list, i), 1, 0);\n                }\n            }\n        }\n        break;\n    case 3:\n        n = 0;\n        for (i = 0; i < e->count; i++) {\n            if (listGet(list, i) != NULL) {\n                id = taskIdOf(listGet(list, i));\n                if (test(e->kinds[id], e->values[id])) {\n                    n++;\n                    taskSetFlag(listGet(list, i), 1, 1);\n                }\n            }\n        }\n        break;\n    case 4:\n        n = 0;\n        for (i = 0; i < e->count; i++) {\n            if (listGet(list, i) != NULL) {\n                id = taskIdOf(listGet(list, i));\n                if (test(e->kinds[id], e->values[id])) {\n                    n++;\n                    taskReset(listGet(list, i));\n                }\n            }\n        }\n        break;\n    default:\n        return 0;\n    }\n    return n;\n}\n",
@@ -126483,7 +126393,7 @@
   "0a2368f1f8a6cf6d43bfe58cc53b99ca709bdfbfa588c6f9e58826dc4ea70c7d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8002081C(void *); /* matched callee */\ns32 func_80062718(void *); /* matched callee */\nint func_80062734(char *); /* matched callee */\nvoid *func_8005A820(s32, s16);                      /* extern */\ns16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */\n\nvoid func_80060C40(void *arg0, M2C_UNK arg1) {\n    s32 temp_s0;\n\n    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));\n    func_8002081C(func_80062718(func_8005A820(temp_s0, func_800629E0(arg1, 2))));\n}\n",
   "25bb6ac6cf0f77dabfd4c4bcc7b31edbffa5f40ef87795d890e3d6b08289419d": "s32 findInteractor(s32 a, s16 b);\ns32 getActor(s32 a);\ns32 getInteractorList(void *a);\ns16 scriptStackTop(s32 a, s32 b);\nvoid *getSpot(void *a, u16 b);\ns32 objSetMoveTarget(s32 a, u16 *b, s16 c);\nextern void *spotList;\n\n/* Script command: sets the move target of the actor found by the interactor id on the script stack to the position of the spot with the id on the stack, at the speed given by the last value. */ void scriptMoveActorToSpotPos(void *owner, s32 script) {\n    u16 targetPos[3];\n    s32 interactorList;\n    s32 actor;\n    u8 *spot;\n\n    interactorList = getInteractorList(*(void **)((s8 *)owner + 0xAC));\n    actor = getActor(findInteractor(interactorList, scriptStackTop(script, 2)));\n    spot = getSpot(spotList, scriptStackTop(script, 3));\n    targetPos[0] = *(u16 *)(spot + 2);\n    targetPos[1] = *(u16 *)(spot + 4);\n    targetPos[2] = *(u16 *)(spot + 6);\n    objSetMoveTarget(actor, targetPos, scriptStackTop(script, 4));\n}\n",
   "84500487ab4d838e76291212faa4f9be34df7a62ec12bcad927dfddf9effafff": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nvoid func_80046BE8(void); /* matched callee */\nvoid func_80060D48(void) {\n    func_80046BE8();\n}\n",
-  "1e9da4cab91a03491f649195e7f01b610d1a7b4b05bf41323735443e274f8a48": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8003C208(s16); /* matched callee */\ns32 func_80062718(void *); /* matched callee */\nint func_80062734(char *); /* matched callee */\nvoid *func_8005A820(s32, s16);                      /* extern */\ns16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */\n\nvoid func_80060D64(void *arg0, M2C_UNK arg1) {\n    s32 temp_s0;\n\n    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));\n    func_80062718(func_8005A820(temp_s0, func_800629E0(arg1, 2)));\n    func_8003C208(func_800629E0(arg1, 3));\n}\n",
+  "e803872eefba0f78f7564649a90183fc1902f954f2d9c2957b7b91648252a3dc": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid setInteractorParam(s16); /* matched callee */\ns32 getActor(void *); /* matched callee */\nint getInteractorList(char *); /* matched callee */\nvoid *findInteractor(s32, s16);                      /* extern */\ns16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */\n\n/* Script command: checks that the interactor with the id on the stack exists, then stores the value from the stack in interactorParam. */ void scriptSetInteractorParam(void *obj, M2C_UNK script) {\n    s32 interactorList;\n\n    interactorList = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));\n    getActor(findInteractor(interactorList, scriptStackTop(script, 2)));\n    setInteractorParam(scriptStackTop(script, 3));\n}\n",
   "c0cd74a7a053135885c0175b9b397d2f3bc6ce7c0f45628e7650e248c5764207": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80055B7C(s32); /* matched callee */\ns32 func_80062718(void *); /* matched callee */\nint func_80062734(char *); /* matched callee */\nvoid *func_8005A820(s32, s16);                      /* extern */\ns16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */\n\nvoid func_80060DD4(void *arg0, M2C_UNK arg1) {\n    s32 temp_s0;\n\n    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));\n    func_80055B7C(func_80062718(func_8005A820(temp_s0, func_800629E0(arg1, 2))));\n}\n",
   "b335611b6020b975eea55d3722f45d3bb5b622754565773d9362b7615be816dd": "void objSetFlags(void *, s32);\ns32 findInteractor(s32, s32);\ns32 getActor(void *);\nint getInteractorList(char *);\ns16 floorHeightAt(s32, s32, s32);\ns32 actorInitTask(void *, s16, s32);\ns16 scriptStackTop(s32, s32);\n\n/* Script command: moves the actor picked by stack value 2 onto the floor under itself,\n * flags it with 0x2000 and restarts its task with stack value 3. */\nvoid scriptSnapActorToFloor(s8 *obj, s32 stack) {\n    s32 interactors;\n    s8 *actor;\n    s8 *actorData;\n\n    interactors = getInteractorList(*(char **)(obj + 0xAC));\n    actor = (s8 *) getActor((void *) findInteractor(interactors, (s16) scriptStackTop(stack, 2)));\n    actorData = *(s8 **)(actor + 4);\n    objSetFlags(actor, 0x2000);\n    actorInitTask(actorData, (s16) scriptStackTop(stack, 3), 0);\n    *(s16 *)(actorData + 0x42) = floorHeightAt((s32) *(f32 *)(actor + 0x18), (s32) *(f32 *)(actor + 0x20), (s32) *(f32 *)(actor + 0x1C));\n}",
   "21ec56d408f0bd9835d8e64f6b1d5fbe04b83461ca2bbe62886ce8ec0316bc4a": "/* draft from the matched look-alike func_8005FE30 (100% similar), tried by autopilot */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_80041878();\ns32 func_800629E0();\n\nvoid func_80060EF0(s32 arg0, s32 arg1) {\n    func_80041878(func_800629E0(arg1, 2) & 0xFF);\n}\n",
@@ -126651,7 +126561,7 @@
   "36597e11c6efffdc60676463ed4d1b6065d178fb1a886447fd3538382e9e467b": "/* identical to func_801A6BD8 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern M2C_UNK D_8008C904;\n\nvoid func_8006C9C8(s8 arg0, s8 arg1, s8 arg2, s8 arg3) {\n    M2C_FIELD(&D_8008C904, s8 *, 0x1E00) = arg0;\n    M2C_FIELD(&D_8008C904, s8 *, 0x1E01) = arg1;\n    M2C_FIELD(&D_8008C904, s8 *, 0x1E02) = arg2;\n    M2C_FIELD(&D_8008C904, s8 *, 0x1E03) = arg3;\n}\n",
   "b06dfb5ad883d5fd3fc3679716ac9ef367a971b4a8a3cef2091b21381a2dadb9": "/* identical to func_800475E0 in Supercross (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8000BC5C in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8000F100 in FIGHTER DESTINY2 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s16 D_8008E70A;\nextern s16 D_8008E70C;\nextern s16 D_8008E70E;\nextern s16 D_8008E710;\n\nvoid func_8006C9EC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {\n    D_8008E70A = arg0;\n    D_8008E70C = arg1;\n    D_8008E70E = arg2;\n    D_8008E710 = arg3;\n}\n",
   "716cf19173753a14df5ce7e3e6d544507937ca970b92c58d82f988068bcab98e": "/* identical to func_800475E0 in Supercross (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8000BC5C in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8000F100 in FIGHTER DESTINY2 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s16 D_8008E712;\nextern s16 D_8008E714;\nextern s16 D_8008E716;\nextern s16 D_8008E718;\n\nvoid func_8006CA10(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {\n    D_8008E712 = arg0;\n    D_8008E714 = arg1;\n    D_8008E716 = arg2;\n    D_8008E718 = arg3;\n}\n",
-  "1f11fe7e99941b41c2faae4875033f327e87944053b43d0086cdb0dd5593aec2": "typedef struct {\n    u8 lo;\n    u8 hi;\n    u8 pad2[6];\n    u8 *entries;\n} CharTable;\n\nextern u16 D_8008E708;\nextern CharTable *D_800A2774;\n\ns32 func_8006CA34(u8 *str) {\n    s32 total = 0;\n    CharTable *tbl;\n    CharTable *lut;\n    u8 *entries;\n    s32 c;\n    u8 lo;\n    u16 bonus;\n    u8 *p;\n\n    tbl = D_800A2774;\n    c = *str;\n    entries = tbl->entries;\n    p = str + 1;\n    if (c != 0) {\n        lut = tbl;\n        lo = lut->lo;\n        bonus = D_8008E708;\n        do {\n            u32 ch = c & 0xFF;\n            if (ch >= lo && ch <= lut->hi) {\n                total += entries[(ch - lo) * 8 + 7] + bonus;\n            }\n            c = *p;\n            p++;\n        } while (c != 0);\n    }\n    return total & 0xFFFF;\n}\n",
+  "8ed8614434b9ad7946fbc041ae6227346f69dcb1f4c15ecd11708bb6af541430": "extern u16 textSpacing;\nextern FontTable *curFont;\n\n/* Returns the width in pixels of a string in curFont: each glyph's advance plus textSpacing, truncated to 16 bits. */\ns32 textWidth(u8 *str) {\n    s32 total = 0;\n    FontTable *font;\n    FontTable *lut;\n    u8 *glyphs;\n    s32 c;\n    u8 firstChar;\n    u16 spacing;\n    u8 *p;\n\n    font = curFont;\n    c = *str;\n    glyphs = font->glyphs;\n    p = str + 1;\n    if (c != 0) {\n        lut = font;\n        firstChar = lut->firstChar;\n        spacing = textSpacing;\n        do {\n            u32 ch = c & 0xFF;\n            if (ch >= firstChar && ch <= lut->lastChar) {\n                total += glyphs[(ch - firstChar) * 8 + 7] + spacing;\n            }\n            c = *p;\n            p++;\n        } while (c != 0);\n    }\n    return total & 0xFFFF;\n}",
   "8542e309db3c6b2dc2215d25b3f0681f7dbad905f78fadcc031f00097d723b15": "typedef struct { u32 w0, w1; } Gfx;\n#define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#define MIN(a, b) ((a) < (b) ? (a) : (b))\n#define PKT(pkt, a, b) { Gfx *_g = (Gfx *) (pkt); _g->w0 = (a); _g->w1 = (b); }\n#define gSPScisTextureRectangle(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \\\n{ \\\n    PKT(pkt, (_SHIFTL(0xE4, 24, 8) | _SHIFTL(MAX((s16) (xh), 0), 12, 12) | _SHIFTL(MAX((s16) (yh), 0), 0, 12)), \\\n        (_SHIFTL((tile), 24, 3) | _SHIFTL(MAX((s16) (xl), 0), 12, 12) | _SHIFTL(MAX((s16) (yl), 0), 0, 12))) \\\n    PKT(pkt, 0xB4000000, (_SHIFTL(((s) - (((s16) (xl) < 0) ? (((s16) (dsdx) < 0) ? (MAX((((s16) (xl) * (s16) (dsdx)) >> 7), 0)) : (MIN((((s16) (xl) * (s16) (dsdx)) >> 7), 0))) : 0)), 16, 16) | \\\n        _SHIFTL(((t) - (((yl) < 0) ? (((s16) (dtdy) < 0) ? (MAX((((s16) (yl) * (s16) (dtdy)) >> 7), 0)) : (MIN((((s16) (yl) * (s16) (dtdy)) >> 7), 0))) : 0)), 0, 16))) \\\n    PKT(pkt, 0xB3000000, (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16))) \\\n}\nextern u8 textColorR;\nextern u8 textColorG;\nextern u8 textColorB;\nextern u8 textColorA;\n\n/* Appends the display-list commands that draw a text box: mode setup, the text primitive colour, then a scissored texture rectangle clipped to the screen's top-left corner. */ void addTextBoxGfx(Gfx **gfxPos, s16 x0, s16 y0, s16 x1, s16 y1) {\n    Gfx *dl = *gfxPos;\n\n    PKT(dl++, 0xBA001402, 0);\n    PKT(dl++, 0xB900031D, 0x00504340);\n    PKT(dl++, 0xFCFFFFFF, 0xFFFDF6FB);\n    PKT(dl++, 0xFA000000, _SHIFTL(textColorR, 24, 8) | _SHIFTL(textColorG, 16, 8) | _SHIFTL(textColorB, 8, 8) | _SHIFTL(textColorA, 0, 8));\n    x0 = MAX(x0, 0);\n    y0 = MAX(y0, 0);\n    gSPScisTextureRectangle(dl++, x0 << 2, y0 << 2, x1 << 2, y1 << 2, 0, 0, 0, 0x400, 0x400);\n    *gfxPos = dl;\n}\n",
   "a756fbc60508e9cdb31ae795e4b37c16ba86707ea11112faedb3e65c7f705ea4": "typedef struct {\n    s8 x;\n    u8 pad1[6];\n    u8 width;\n} Glyph;\n\ntypedef struct {\n    u8 lo;\n    u8 hi;\n    u8 pad2[2];\n    u8 ascent;\n    u8 descent;\n    u8 pad6[2];\n    Glyph *glyphs;\n} Font;\n\nextern u16 textSpacing;\nextern u16 textPadLeft;\nextern u16 textPadRight;\nextern u16 textBoxX;\nextern u16 textBoxWidth;\nextern Font *curFont;\n\nstatic inline s32 lineHeight(void) {\n    return curFont->ascent + curFont->descent + 1;\n}\n\nstatic inline u8 *nextWord(u8 *text, u16 *width) {\n    u8 done = 0;\n    u8 c;\n\n    *width = 0;\n    do {\n        c = *text;\n        switch (c) {\n        case 0:\n        case 9:\n        case 10:\n        case 13:\n        case 32:\n            done = 1;\n            break;\n        default:\n            if (c >= curFont->lo && c <= curFont->hi) {\n                c -= curFont->lo;\n                *width += curFont->glyphs[c].width + textSpacing;\n            }\n            text++;\n            break;\n        }\n    } while (!done);\n    return text;\n}\n\n/* Lays out the NUL-terminated string `str` word by word inside the text box, starting at\n * `startX`, wrapping at the box edges and at newlines. Returns the total height of the\n * laid-out lines, or 0 if no visible glyph was printed. */\ns32 wrappedTextHeight(s16 startX, u8 *str) {\n    u16 width;\n    u8 done = 0;\n    u16 visibleWidth = 0;\n    s16 penX;\n    s16 penY;\n    u8 *wordEnd;\n    u8 c;\n    Glyph *g;\n\n    penX = startX + (textBoxX + textPadLeft);\n    penY = lineHeight();\n    do {\n        wordEnd = nextWord(str, &width);\n        if (width == 0) {\n            switch (*str++) {\n            case 0:\n                done = 1;\n                break;\n            case 10:\n                penX = textBoxX + textPadLeft;\n                penY += lineHeight();\n                break;\n            case 32:\n                g = curFont->glyphs + 32 - curFont->lo;\n                penX += g->width + textSpacing;\n                if (penX >= textBoxX + textBoxWidth - textPadRight) {\n                    penX = textBoxX + textPadLeft;\n                    penY += lineHeight();\n                }\n                break;\n            }\n        } else {\n            if (penX + width >= textBoxX + textBoxWidth - textPadRight) {\n                penX = textBoxX + textPadLeft;\n                penY += lineHeight();\n            }\n            while (str < wordEnd) {\n                c = *str++;\n                if (c >= curFont->lo && c <= curFont->hi) {\n                    g = curFont->glyphs + c - curFont->lo;\n                    penX += g->width + textSpacing;\n                    visibleWidth += g->width;\n                }\n            }\n        }\n    } while (!done);\n    if (visibleWidth != 0) {\n        return penY;\n    }\n    return 0;\n}",
   "ed7cf5f48b4ab180490a6e4642e4661f149e58aadec66c0373fddc1f0d92bc6c": "typedef struct { u32 w0, w1; } Gfx;\n#define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#define MIN(a, b) ((a) < (b) ? (a) : (b))\n#define PKT(pkt, a, b) { Gfx *_g = (Gfx *) (pkt); _g->w0 = (a); _g->w1 = (b); }\n#define gSPScisTextureRectangle(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \\\n{ \\\n    PKT(pkt, (_SHIFTL(0xE4, 24, 8) | _SHIFTL(MAX((s16) (xh), 0), 12, 12) | _SHIFTL(MAX((s16) (yh), 0), 0, 12)), \\\n        (_SHIFTL((tile), 24, 3) | _SHIFTL(MAX((s16) (xl), 0), 12, 12) | _SHIFTL(MAX((s16) (yl), 0), 0, 12))) \\\n    PKT(pkt, 0xB4000000, (_SHIFTL(((s) - (((s16) (xl) < 0) ? (((s16) (dsdx) < 0) ? (MAX((((s16) (xl) * (s16) (dsdx)) >> 7), 0)) : (MIN((((s16) (xl) * (s16) (dsdx)) >> 7), 0))) : 0)), 16, 16) | \\\n        _SHIFTL(((t) - (((yl) < 0) ? (((s16) (dtdy) < 0) ? (MAX((((s16) (yl) * (s16) (dtdy)) >> 7), 0)) : (MIN((((s16) (yl) * (s16) (dtdy)) >> 7), 0))) : 0)), 0, 16))) \\\n    PKT(pkt, 0xB3000000, (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16))) \\\n}\n#define TXL2WORDS_4b(w) MAX(1, ((w) / 16))\n#define CALC_DXT_4b(w) (((1 << 11) + TXL2WORDS_4b(w) - 1) / TXL2WORDS_4b(w))\n#define gDPSetTile(pkt, fmt, siz, line, tmem, tile) \\\n    PKT(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), _SHIFTL(tile, 24, 3))\n#define gDPLoadTextureBlock_4b(pkt, timg, fmt, w, h) \\\n{ \\\n    PKT(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(2, 19, 2), (u32) (timg)) \\\n    gDPSetTile(pkt, fmt, 2, 0, 0, 7) \\\n    PKT(pkt, 0xE6000000, 0) \\\n    PKT(pkt, 0xF3000000, _SHIFTL(7, 24, 3) | _SHIFTL(MIN(((((w) * (h)) + 3) >> 2) - 1, 2047), 12, 12) | _SHIFTL(CALC_DXT_4b(w), 0, 12)) \\\n    PKT(pkt, 0xE7000000, 0) \\\n    gDPSetTile(pkt, fmt, 0, ((((w) >> 1) + 7) >> 3), 0, 0) \\\n    PKT(pkt, 0xF2000000, _SHIFTL(((w) - 1) << 2, 12, 12) | _SHIFTL(((h) - 1) << 2, 0, 12)) \\\n}\n\n#define gDPSetScissor(pkt, mode, ulx, uly, lrx, lry) \\\n    PKT(pkt, _SHIFTL(0xED, 24, 8) | _SHIFTL((int) ((float) (ulx) * 4.0F), 12, 12) | _SHIFTL((int) ((float) (uly) * 4.0F), 0, 12), \\\n        _SHIFTL(mode, 24, 2) | _SHIFTL((int) ((float) (lrx) * 4.0F), 12, 12) | _SHIFTL((int) ((float) (lry) * 4.0F), 0, 12))\n\ntypedef struct {\n    u16 s;\n    u8 tex;\n    u8 w;\n    u8 h;\n    s8 xoff;\n    s8 yoff;\n    u8 width;\n} Glyph;\n\ntypedef struct {\n    u32 addr;\n    u16 w;\n    u16 pad;\n} FontTex;\n\ntypedef struct {\n    u8 lo;\n    u8 hi;\n    u8 numTex;\n    u8 texH;\n    u8 ascent;\n    u8 descent;\n    u8 pad6[2];\n    Glyph *glyphs;\n    FontTex *tex;\n} Font;\n\nextern u8 D_8008E700;\nextern u8 D_8008E701;\nextern u8 D_8008E702;\nextern u8 D_8008E703;\nextern u16 D_8008E708;\nextern u16 D_8008E70A;\nextern u16 D_8008E70C;\nextern u16 D_8008E70E;\nextern u16 D_8008E710;\nextern u16 D_8008E712;\nextern u16 D_8008E714;\nextern u16 D_8008E716;\nextern u16 D_8008E718;\nextern Font *D_800A2774;\n\nvoid func_8006CAA8(Gfx **arg0, s16 x0, s16 y0, s16 x1, s16 y1);\n\nstatic inline u8 *nextWord(u8 *str, u16 *width) {\n    u8 done = 0;\n    u8 c;\n\n    *width = 0;\n    do {\n        c = *str;\n        switch (c) {\n        case 0:\n        case 9:\n        case 10:\n        case 13:\n        case 32:\n            done = 1;\n            break;\n        default:\n            if (c >= D_800A2774->lo && c <= D_800A2774->hi) {\n                c -= D_800A2774->lo;\n                *width += D_800A2774->glyphs[c].width + D_8008E708;\n            }\n            str++;\n            break;\n        }\n    } while (!done);\n    return str;\n}\n\nstatic inline void drawBox(Gfx **arg0, s16 x0, s16 y0, s16 x1, s16 y1) {\n    Gfx *gfx = *arg0;\n\n    PKT(gfx++, 0xB900031D, 0x00504240);\n    PKT(gfx++, 0xFCFFFFFF, 0xFFFDF6FB);\n    PKT(gfx++, 0xFA000000, 0);\n    x0 = MAX(x0, 0);\n    y0 = MAX(y0, 0);\n    gSPScisTextureRectangle(gfx++, x0 << 2, y0 << 2, x1 << 2, y1 << 2, 0, 0, 0, 0x400, 0x400);\n    *arg0 = gfx;\n}\n\ns32 func_8006CFA8(Gfx **arg0, s16 x, s16 y, u8 *str) {\n    Gfx *gfx = *arg0;\n    u16 width;\n    u8 last = 0xFF;\n    u8 done = 0;\n    s16 cy;\n    u8 *end;\n    u8 c;\n    Glyph *g;\n    FontTex *t;\n\n    gDPSetScissor(gfx++, 0, D_8008E712, D_8008E714, D_8008E712 + D_8008E716, D_8008E714 + D_8008E718);\n    func_8006CAA8(&gfx, D_8008E712, D_8008E714, D_8008E712 + D_8008E716, D_8008E714 + D_8008E718);\n    gDPSetScissor(gfx++, 0, D_8008E712 + D_8008E70A - 1, D_8008E714 + D_8008E70E - 1, D_8008E712 + D_8008E716 - D_8008E70A + 1, D_8008E714 + D_8008E718 - D_8008E710 + 1);\n    PKT(gfx++, 0xBA001301, 0);\n    PKT(gfx++, 0xBA000C02, 0);\n    x += D_8008E712 + D_8008E70A;\n    y += D_8008E714 + D_8008E70E + D_800A2774->ascent;\n    cy = y;\n    while (!done) {\n        end = nextWord(str, &width);\n        if (width == 0) {\n            switch (*str++) {\n            case 0:\n                done = 1;\n                break;\n            case 10:\n                x = D_8008E712 + D_8008E70A;\n                cy += D_800A2774->ascent + D_800A2774->descent + 1;\n                break;\n            case 32:\n                g = D_800A2774->glyphs + 32 - D_800A2774->lo;\n                x += g->width + D_8008E708;\n                if (x >= D_8008E712 + D_8008E716 - D_8008E70C) {\n                x = D_8008E712 + D_8008E70A;\n                cy += D_800A2774->ascent + D_800A2774->descent + 1;\n                }\n                break;\n            }\n        } else {\n            if (x + width >= D_8008E712 + D_8008E716 - D_8008E70C) {\n                x = D_8008E712 + D_8008E70A;\n                cy += D_800A2774->ascent + D_800A2774->descent + 1;\n            }\n            if (cy <= D_8008E714 + D_8008E718 + D_800A2774->ascent + 1 && cy >= D_8008E714 - D_800A2774->descent - 1) {\n                drawBox(&gfx, x - 1, cy - D_800A2774->ascent - 1, x + width + 1, cy + D_800A2774->descent + 1);\n                PKT(gfx++, 0xB900031D, 0x00504240);\n                PKT(gfx++, 0xFC119623, 0xFF2FFFFF);\n                PKT(gfx++, 0xB9000002, 0);\n                PKT(gfx++, 0xFA000000, _SHIFTL(D_8008E700, 24, 8) | _SHIFTL(D_8008E701, 16, 8) | _SHIFTL(D_8008E702, 8, 8) | _SHIFTL(D_8008E703, 0, 8));\n            }\n            while (str < end) {\n                c = *str++;\n                if (c >= D_800A2774->lo && c <= D_800A2774->hi) {\n                    g = D_800A2774->glyphs + c - D_800A2774->lo;\n                    if (cy <= D_8008E714 + D_8008E718 + D_800A2774->ascent + 1 && cy >= D_8008E714 - D_800A2774->descent - 1 && g->tex != 0xFF) {\n                        if (g->tex != last) {\n                            u32 addr;\n                            t = &D_800A2774->tex[g->tex];\n                            addr = t->addr;\n                            last = g->tex;\n                            gDPLoadTextureBlock_4b(gfx++, addr, 3, t->w, D_800A2774->texH);\n                        }\n                        gSPScisTextureRectangle(gfx++, (x - g->xoff) << 2, (cy - g->yoff) << 2, (x - g->xoff + g->w) << 2, (cy - g->yoff + g->h) << 2, 0, g->s << 5, 0, 0x400, 0x400);\n                    }\n                    x += g->width + D_8008E708;\n                }\n            }\n        }\n    }\n    *arg0 = gfx;\n    return (s16) ((cy + D_800A2774->ascent + D_800A2774->descent) - (s16) (y - 1));\n}\n",
@@ -126731,7 +126641,7 @@
   "a99398e8b1c25892155cf74c3c4a35bfb943b3f4656fa2711a4ed8257bac60ae": "/* identical to func_8008B730 in Starshot (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80065014 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002CF94 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80053254 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8004E2F8 in Wetrix (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80059A14 in NITRO64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80072CD4 in Wipeout 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008BA54 in Virtual Pool 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008D4C8 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800AC764 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid *func_80071A98(void *arg0, const u8 *arg1) {\n    M2C_FIELD(arg0, s16 *, 0xAA) = 0;\n    M2C_FIELD(arg0, s16 *, 0xAC) = (s16) *arg1;\n    return arg1 + 1;\n}\n",
   "03ea30ab3f4da6307482d3341a4848c0ee85176bb1f22dbcb3125771617df4db": "/* identical to func_8004E30C in Wetrix (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008D4DC in V-RALLY (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80053268 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_8007FC2C in Army Men Sarge (matched), with its names changed by decompdecomp */\n/* identical to func_8009868C in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80067F18 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in read_be16_field_aa in V-RALLY-PAL (matched), with its names changed by decompdecomp */\n/* Reads a big-endian u16 from the stream into obj+0xAA, clears obj+0xAC, and returns the stream past the two bytes. */ /* identical to read_be16_field_aa in V-RALLY (matched), with its names changed by decompdecomp */\n/* identical to read_be16_field_aa in V-RALLY (matched), with its names changed by decompdecomp */\n\nunsigned char *read_be16_field_aa(char *obj, unsigned char *src) { unsigned int b0 = *src++; unsigned int b1 = *src; *(short *)(obj + 172) = 0; *(short *)(obj + 170) = b1 | (b0 << 8); return src + 1; }\n",
   "4bf83540d2db70749955e15cbafbba7d5ceaccc11e268e3a1c90ab39591879b8": "/* adapted from similar verified C in func_8008A62C in Tigger's Honey Hunt (matched), with its names changed by decompdecomp */\n/* identical to func_80068280 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8006FFFC in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8019E3DC in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800D0B6C in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80067F3C in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007FC50 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800986B0 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in readSpinEffectParams in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef struct {\n    u8 pad_0[0x20];\n    f32 f20;\n    u8 pad_24[0x92];\n    u8 fB6;\n    u8 pad_B7[0x1E];\n    u8 fD5;\n    u8 pad_D6[6];\n    f32 fDC;\n} Obj8C630;\n\n/* Reads the start step (+0xB6) and step count (+0xD5) from the script stream, sets the rate at +0x20 and the angle step 2*PI/count at +0xDC, and returns the cursor past the data. */ /* Reads two bytes from the script stream: a flag at +0xB6 and a segment count at +0xD5. Sets the rate at +0x20 and the angle step (2*PI / count) at +0xDC, then returns the cursor past the data. */ u8 *func_80071AD0(Obj8C630 *effect, u8 *cursor) {\n    (*(u8 *)((char *)effect + 0xAE)) = *cursor++;\n    (*(u8 *)((char *)effect + 0xCD)) = *cursor++;\n    (*(f32 *)((char *)effect + 0x1C)) = (f32)*cursor / 50.0;\n    (*(f32 *)((char *)effect + 0xD4)) = 6.2831852 / (f32)(*(u8 *)((char *)effect + 0xCD));\n    return cursor + 1;\n}\n",
-  "9d7a8ad8680bc8fe8a73b2a2f4cb05b30a1ed71c41cf01e12e20ded379661fb7": "/* adapted from similar verified C in func_8008A69C in Tigger's Honey Hunt (matched), with its names changed by decompdecomp */\n/* identical to func_800682F0 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007006C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002E354 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8019E44C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80067FAC in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\nextern f64 D_80093018;\nextern f64 D_80093020;\n\ntypedef struct {\n    u8 pad_0[0x20];\n    f32 f20;\n    u8 pad_24[0x92];\n    volatile u8 fB6;\n    u8 pad_B7[0x1E];\n    volatile u8 fD5;\n    u8 pad_D6[6];\n    f32 fDC;\n} Obj8C630;\n\nu8 *func_80071B40(Obj8C630 *effect_in, u8 *cursor) {\n  Obj8C630 * effect;\n    f64 seg;\n    f64 rate;\n\n    (*(u8 *)((char *)effect_in + 0xAE)) = *cursor++;\n    (*(u8 *)((char *)effect_in + 0xCD)) = *cursor;\n  effect = effect_in;\n  effect_in = 0;\n    seg = D_80093018 / (f64)(f32)(*(u8 *)((char *)effect + 0xCD));\n    cursor++;\n    rate = (f64)-(f32)*cursor / D_80093020;\n    (*(f32 *)((char *)effect + 0xD4)) = (f32)seg;\n    (*(f32 *)((char *)effect + 0x1C)) = (f32)rate;\n    return cursor + 1;\n}\n",
+  "10f8dc59965cc0e4de3ec6320aa392c05a981153bcefaafb4e670db153ca26c3": "/* adapted from similar verified C in func_8008A69C in Tigger's Honey Hunt (matched), with its names changed by decompdecomp */\n/* identical to func_800682F0 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007006C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002E354 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8019E44C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80067FAC in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\nextern f64 twoPi;\nextern f64 lfoDepthScale;\n\ntypedef struct {\n    u8 pad_0[0x20];\n    f32 f20;\n    u8 pad_24[0x92];\n    volatile u8 fB6;\n    u8 pad_B7[0x1E];\n    volatile u8 fD5;\n    u8 pad_D6[6];\n    f32 fDC;\n} Obj8C630;\n\n/* Reads three bytes of sound data into effectObj: a byte stored at +0xAE, a period (phase step = 2*pi / period) and a depth; returns the position after them. */ /* Reads two LFO parameter bytes from the sound data into effectObj: the period (phase step = 2*pi / period) and the depth, then returns the position after them. */ u8 *readLfoParams(Obj8C630 *effectObj, u8 *data) {\n  Obj8C630 * effect;\n    f64 phaseStep;\n    f64 depth;\n\n    (*(u8 *)((char *)effectObj + 0xAE)) = *data++;\n    (*(u8 *)((char *)effectObj + 0xCD)) = *data;\n  effect = effectObj;\n  effectObj = 0;\n    phaseStep = twoPi / (f64)(f32)(*(u8 *)((char *)effect + 0xCD));\n    data++;\n    depth = (f64)-(f32)*data / lfoDepthScale;\n    (*(f32 *)((char *)effect + 0xD4)) = (f32)phaseStep;\n    (*(f32 *)((char *)effect + 0x1C)) = (f32)depth;\n    return data + 1;\n}\n",
   "5965c83c24651b7bb09e2aefce1054386f6a77dc8af73d0b830fdb98cf4243e0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80071BB4(void *arg0, s32 arg1) {\n    M2C_FIELD(arg0, s8 *, 0xCD) = 0;\n    M2C_FIELD(arg0, s32 *, 0x64) = 0;\n    return arg1;\n}\n",
   "5f2427d15e40ba04c81e8a821c6c1ed390ea890287e38b35d2f9ac5ac3de18c6": "/* identical to func_8004E424 in Wetrix (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008D5A4 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80053330 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in decodeVarLenAndStore in V-RALLY-PAL (matched), with its names changed by decompdecomp */\n/* Reads a 1- or 2-byte packed value from src (a set high bit marks the two-byte form) and stores it at obj+0xA4. Returns the advanced src. */\nvoid *decodeVarLenAndStore(void *obj, u8 *src)\n{\n  u8 first;\n  s32 high;\n  s32 second;\n\n  first = *src++;\n  if (first < 0x80)\n  {\n    *(s16 *)((u8 *)obj + 0xA4) = first;\n  }\n  else\n  {\n    high = (first & 0x7F) << 8;\n    *(s16 *)((u8 *)obj + 0xA4) = high;\n    second = *src++;\n    *(s16 *)((u8 *)obj + 0xA4) = high + second;\n  }\n  return src;\n}\n",
   "26aa716c959de98d2a6922c3d7c6765ec19579f5cc66ef097779a996efb4c192": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80071C04(void *arg0, s32 arg1) {\n    M2C_FIELD(arg0, s8 *, 0xAF) = 1;\n    return arg1;\n}\n",
@@ -126965,6 +126875,7 @@
   "88c5a73e7a2f8f6cfca34a8d5fb8252beaed1bbd609fa372319823ea766a703c": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ntypedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;\ntypedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;\n\ntypedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;\n\n/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */\ntypedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;\n\n/* Audio parameter target: voices whose groupId matches its id belong to it. */\ntypedef struct AudioParamGroup {\n    u8 pad0[0x70];\n    s32 id;\n    u8 pad74[0x1C];\n    s16 scale;\n    u8 pad92[2];\n    s16 level;\n    u8 pad96[8];\n    u16 flags;\n} AudioParamGroup;\n\n/* One voice entry of audioChans (304 bytes each). */\ntypedef struct AudioParamVoice {\n    u8 pad0[0x70];\n    s32 groupId;\n    u8 pad74[0x20];\n    s16 scaledLevel;\n    u8 pad96[0xA];\n    s16 level;\n    u8 padA2[304 - 0xA2];\n} AudioParamVoice;\n",
   "b7b46138e50df5dd655850fe0adb752d18dacc7fcb056aff528faa4b1c9f78d3": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ntypedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;\ntypedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;\n\ntypedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;\n\n/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */\ntypedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;\n",
   "e8f107a81b578680a00a575f87ca58b939cd821d0bb8b17b7dd818697aca4e21": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ntypedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;\ntypedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;\n\ntypedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;\n\n/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */\ntypedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;\n\n/* Audio parameter target: voices whose groupId matches its id belong to it. */\ntypedef struct AudioParamGroup {\n    u8 pad0[0x70];\n    s32 id;\n    u8 pad74[0x1C];\n    s16 scale;\n    u8 pad92[2];\n    s16 level;\n    u8 pad96[8];\n    u16 flags;\n} AudioParamGroup;\n\n/* One voice entry of audioChans (304 bytes each). */\ntypedef struct AudioParamVoice {\n    u8 pad0[0x70];\n    s32 groupId;\n    u8 pad74[0x20];\n    s16 scaledLevel;\n    u8 pad96[0xA];\n    s16 level;\n    u8 padA2[304 - 0xA2];\n} AudioParamVoice;\n\n/* Node of the collision split tree. kind == 3 marks a leaf parent: left points to a leaf whose 0x12 field holds its area-list index. */\ntypedef struct SplitNode { void *left; void *right; s16 kind; } SplitNode;\n",
+  "c62d00aaa2a8695e0959126bbe77c45a0f860043474fda0caa8418d69f87ea71": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ntypedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;\ntypedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;\n\ntypedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;\n\n/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */\ntypedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;\n\n/* Audio parameter target: voices whose groupId matches its id belong to it. */\ntypedef struct AudioParamGroup {\n    u8 pad0[0x70];\n    s32 id;\n    u8 pad74[0x1C];\n    s16 scale;\n    u8 pad92[2];\n    s16 level;\n    u8 pad96[8];\n    u16 flags;\n} AudioParamGroup;\n\n/* One voice entry of audioChans (304 bytes each). */\ntypedef struct AudioParamVoice {\n    u8 pad0[0x70];\n    s32 groupId;\n    u8 pad74[0x20];\n    s16 scaledLevel;\n    u8 pad96[0xA];\n    s16 level;\n    u8 padA2[304 - 0xA2];\n} AudioParamVoice;\n\n/* Node of the collision split tree. kind == 3 marks a leaf parent: left points to a leaf whose 0x12 field holds its area-list index. */\ntypedef struct SplitNode { void *left; void *right; s16 kind; } SplitNode;\n\ntypedef struct AlEnvmix {\n    u8 pad0[0x14];\n    s32 voices;\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    u8 pad2A[4];\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmix;\n\n/* Synth voice pool: reserve and free lists are singly linked through each voice's first word; active is the list of voices in use. */\ntypedef struct SynVoicePool {\n    u8 pad0[4];\n    void *reserveVoices;\n    u8 pad8[4];\n    void *activeVoices;\n    u8 pad10[4];\n    void *freeVoices;\n} SynVoicePool;\n\n/* Synth voice. next links it into a pool list; wave is the sample it plays; idle is nonzero when it can be taken over. */\ntypedef struct SynVoice {\n    void *next;\n    u8 pad4[4];\n    void *wave;\n    u8 padC[0xD8 - 0xC];\n    s32 idle;\n} SynVoice;\n\n/* Volume ramp kept in a voice record: each pass adds step to accum, carrying whole 64-unit steps into level. */\ntypedef struct VolumeRamp {\n    u8 pad0[8];\n    u32 endTime;\n    u8 pad0C[0x8C - 0xC];\n    u32 time;\n    u8 pad90[0xB5 - 0x90];\n    u8 level;\n    u8 padB6[0xCC - 0xB6];\n    u8 step;\n    u8 padCD[0xD1 - 0xCD];\n    u8 accum;\n    u8 direction;\n} VolumeRamp;\n\n/* Scheduler task (libultra OSScTask). state and flags are bit masks; list.t.type is 1 for a graphics task. msgQ and msg are notified when the task completes. */\ntypedef struct OSScTask {\n    void *next;\n    u32 state;\n    u32 flags;\n    void *framebuffer;\n    s32 listType;\n    u8 pad14[0x50 - 0x14];\n    void *msgQ;\n    s32 msg;\n} OSScTask;\n\n/* One slot of the disk cache table. busy is nonzero while the slot is in use and must not be evicted; time is its last-use timestamp; ptr is the cached data, 0 when empty. */\ntypedef struct CacheEntry { u16 id; u8 busy; u8 b3; u32 time; s32 ptr; s32 c; } CacheEntry;\n\n/* Disk cache table: n slots starting at entries. */\ntypedef struct CacheTable { u16 n; s32 w4; CacheEntry *entries; } CacheTable;\n\n/* One 32-byte save slot. The current one is returned by getCurrentSlot. soundMode and buttonMap hold the live settings copied in by syncSlotSoundAndButtons. */\n/* Bitmap font: glyphs for firstChar..lastChar, 8 bytes each, with the advance width in byte 7. */\ntypedef struct FontTable { u8 firstChar; u8 lastChar; u8 pad2[6]; u8 *glyphs; } FontTable;\ntypedef struct SaveSlot { u8 pad0[0x10]; u8 soundMode; u8 buttonMap; u8 pad12[0x20 - 0x12]; } SaveSlot;\n",
   "a9c510078a7258fe25612fe48e7a3c93cd5ecaf1eeff52be0de16403e0abe185": "typedef unsigned char u8;\ntypedef unsigned short u16;\ntypedef signed int s32;\nextern u16 D_80037758;\nextern u16 D_80037754;\nextern void func_80028B10(void);\nextern s32 func_8002C0B0(void);\nextern void func_80028260(void *, s32, void (*)(void *), void *, void *, s32);\nextern void func_80034C90(void *);\nextern s32 D_80000300;\nextern u8 D_80057BD0[];\nextern u8 D_80059D80[];\nvoid func_80001124(void *arg0) ;",
   "39738423b911340937c89a79526cfbf21668de74ee6a68b8a693226755f0486a": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ntypedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;\ntypedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;\n\ntypedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;\n\n/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */\ntypedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;\n\n/* Audio parameter target: voices whose groupId matches its id belong to it. */\ntypedef struct AudioParamGroup {\n    u8 pad0[0x70];\n    s32 id;\n    u8 pad74[0x1C];\n    s16 scale;\n    u8 pad92[2];\n    s16 level;\n    u8 pad96[8];\n    u16 flags;\n} AudioParamGroup;\n\n/* One voice entry of audioChans (304 bytes each). */\ntypedef struct AudioParamVoice {\n    u8 pad0[0x70];\n    s32 groupId;\n    u8 pad74[0x20];\n    s16 scaledLevel;\n    u8 pad96[0xA];\n    s16 level;\n    u8 padA2[304 - 0xA2];\n} AudioParamVoice;\n\n/* Node of the collision split tree. kind == 3 marks a leaf parent: left points to a leaf whose 0x12 field holds its area-list index. */\ntypedef struct SplitNode { void *left; void *right; s16 kind; } SplitNode;\n\ntypedef struct AlEnvmix {\n    u8 pad0[0x14];\n    s32 voices;\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    u8 pad2A[4];\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmix;\n\n/* Synth voice pool: reserve and free lists are singly linked through each voice's first word; active is the list of voices in use. */\ntypedef struct SynVoicePool {\n    u8 pad0[4];\n    void *reserveVoices;\n    u8 pad8[4];\n    void *activeVoices;\n    u8 pad10[4];\n    void *freeVoices;\n} SynVoicePool;\n\n/* Synth voice. next links it into a pool list; wave is the sample it plays; idle is nonzero when it can be taken over. */\ntypedef struct SynVoice {\n    void *next;\n    u8 pad4[4];\n    void *wave;\n    u8 padC[0xD8 - 0xC];\n    s32 idle;\n} SynVoice;\n",
   "3441f43c02b8119191370e28fc585abbc91406a3c27b0a07befe2fe383b66985": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ntypedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;\ntypedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;\n\ntypedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;\n\n/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */\ntypedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;\n\n/* Audio parameter target: voices whose groupId matches its id belong to it. */\ntypedef struct AudioParamGroup {\n    u8 pad0[0x70];\n    s32 id;\n    u8 pad74[0x1C];\n    s16 scale;\n    u8 pad92[2];\n    s16 level;\n    u8 pad96[8];\n    u16 flags;\n} AudioParamGroup;\n\n/* One voice entry of audioChans (304 bytes each). */\ntypedef struct AudioParamVoice {\n    u8 pad0[0x70];\n    s32 groupId;\n    u8 pad74[0x20];\n    s16 scaledLevel;\n    u8 pad96[0xA];\n    s16 level;\n    u8 padA2[304 - 0xA2];\n} AudioParamVoice;\n\n/* Node of the collision split tree. kind == 3 marks a leaf parent: left points to a leaf whose 0x12 field holds its area-list index. */\ntypedef struct SplitNode { void *left; void *right; s16 kind; } SplitNode;\n\ntypedef struct AlEnvmix {\n    u8 pad0[0x14];\n    s32 voices;\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    u8 pad2A[4];\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmix;\n",

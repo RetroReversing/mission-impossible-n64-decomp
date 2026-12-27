@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getFrameCount(void); /* matched callee */
-extern M2C_UNK D_80093A98;
+extern M2C_UNK timerDeadlines;
 
 s32 timerExpired(s32 arg0) {
-    return getFrameCount() >= (u32) *((M2C_UNK *)((s8 *)&D_80093A98 + ((s32) (arg0 << 0x10) >> 0xE)));
+    return getFrameCount() >= (u32) *((M2C_UNK *)((s8 *)&timerDeadlines + ((s32) (arg0 << 0x10) >> 0xE)));
 }

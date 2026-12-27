@@ -1,35 +1,29 @@
-typedef struct {
-    u8 lo;
-    u8 hi;
-    u8 pad2[6];
-    u8 *entries;
-} CharTable;
-
 extern u16 textSpacing;
-extern CharTable *curFont;
+extern FontTable *curFont;
 
+/* Returns the width in pixels of a string in curFont: each glyph's advance plus textSpacing, truncated to 16 bits. */
 s32 textWidth(u8 *str) {
     s32 total = 0;
-    CharTable *tbl;
-    CharTable *lut;
-    u8 *entries;
+    FontTable *font;
+    FontTable *lut;
+    u8 *glyphs;
     s32 c;
-    u8 lo;
-    u16 bonus;
+    u8 firstChar;
+    u16 spacing;
     u8 *p;
 
-    tbl = curFont;
+    font = curFont;
     c = *str;
-    entries = tbl->entries;
+    glyphs = font->glyphs;
     p = str + 1;
     if (c != 0) {
-        lut = tbl;
-        lo = lut->lo;
-        bonus = textSpacing;
+        lut = font;
+        firstChar = lut->firstChar;
+        spacing = textSpacing;
         do {
             u32 ch = c & 0xFF;
-            if (ch >= lo && ch <= lut->hi) {
-                total += entries[(ch - lo) * 8 + 7] + bonus;
+            if (ch >= firstChar && ch <= lut->lastChar) {
+                total += glyphs[(ch - firstChar) * 8 + 7] + spacing;
             }
             c = *p;
             p++;

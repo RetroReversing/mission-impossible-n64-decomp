@@ -86,7 +86,7 @@ extern s8 soundSetting;
 extern f32 D_80089394[];
 extern s8 D_800893C0[];
 extern f32 D_800893CC[];
-extern s32 D_8008940C;
+extern s32 interactorParam;
 extern u32 D_80093D50;
 extern u16 D_80093D54;
 extern Actor *shooterObj;
@@ -797,7 +797,7 @@ void func_8003EC10(s16 arg0) {
         kind = 2;
         break;
     case 2:
-        func_80023690(D_8008940C / 2);
+        func_80023690(interactorParam / 2);
         playerFlags &= ~1;
         if (!test(2) || curWeaponId == 0xB) {
             if (!test(0x100)) {
@@ -820,7 +820,7 @@ void func_8003EC10(s16 arg0) {
         break;
     default:
         spd *= D_80093D6C;
-        func_80023690(D_8008940C);
+        func_80023690(interactorParam);
         playerFlags &= ~1;
         if (!test(2) || curWeaponId == 0xB) {
             id = 0xAD;
