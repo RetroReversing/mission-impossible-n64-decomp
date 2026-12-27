@@ -24,7 +24,7 @@ void startFadeOut(s32); /* matched callee */
 s32 isFadeActive(void); /* matched callee */
 void setMenuButtonLatch(s8); /* matched callee */
 s32 menuInputReady(void); /* matched callee */
-void func_80063520(s16); /* matched callee */
+void freeRadarBlip(s16); /* matched callee */
 void setBlipPos(s16, s16, s16); /* matched callee */
 M2C_UNK timerStart(M2C_UNK, s16);                /* extern */
 M2C_UNK updateFade(s32 *);                       /* extern */
@@ -67,6 +67,6 @@ M2C_UNK gfxClearColorBuffer(s32 *);                       /* extern */
         submitGfxTask(dl);
     }
     waitGfxTaskAcks();
-    func_80063520(blipPos);
+    freeRadarBlip(blipPos);
     setMenuButtonLatch(1);
 }

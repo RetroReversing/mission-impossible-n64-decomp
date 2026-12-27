@@ -1,14 +1,16 @@
 extern s32 camTrackState;
 
-void camGetPathPoint(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
-    s32 temp_v1;
+/* Reads point pointIndex of track trackIndex: its x, y and z as floats. Each track
+ * starts with a 2-byte header, and each point is three s16 values (6 bytes). */
+void camGetPathPoint(s16 trackIndex, s16 pointIndex, f32 *outX, f32 *outY, f32 *outZ) {
+    s32 pointAddr;
 
     {
-      s32 literalSum = *(s32 *)(camTrackState + arg0 * 4) + 2;
-      temp_v1 = literalSum + arg1 * 6;
+      s32 trackBase = *(s32 *)(camTrackState + trackIndex * 4) + 2;
+      pointAddr = trackBase + pointIndex * 6;
     }
-    *arg2 = (f32) *(s16 *)(temp_v1);
-    temp_v1 += 2;
-    *arg3 = (f32) *(s16 *)(temp_v1);
-    *arg4 = (f32) *(s16 *)(temp_v1 + 2);
+    *outX = (f32) *(s16 *)(pointAddr);
+    pointAddr += 2;
+    *outY = (f32) *(s16 *)(pointAddr);
+    *outZ = (f32) *(s16 *)(pointAddr + 2);
 }

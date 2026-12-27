@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798348792.079287,
- "revision": 2413,
+ "saved_at": 1798348890.494723,
+ "revision": 2416,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -447,7 +447,7 @@
    "matched_by": "claude-haiku-79",
    "readable": false
   },
-  "func_800026B0": {
+  "actorInBox": {
    "vram": 2147493552,
    "matched_by": "claude-haiku-79",
    "readable": false
@@ -1573,7 +1573,7 @@
   "camGetPathPoint": {
    "vram": 2147558688,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "camApplyTrackDeltas": {
    "vram": 2147558812,
@@ -4323,7 +4323,7 @@
   "hideMenuBlips": {
    "vram": 2147821228,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "drawTitleText": {
    "vram": 2147821352,
@@ -5392,11 +5392,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80059E10": {
+  "scriptActorInBox": {
    "vram": 2147851792,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80059E10.c"
+   "readable": true
   },
   "func_80059E8C": {
    "vram": 2147851916,
@@ -6731,7 +6730,7 @@
    "matched_by": "manual-5ede55f767864e8d",
    "readable": true
   },
-  "func_80063520": {
+  "freeRadarBlip": {
    "vram": 2147890464,
    "matched_by": "autopilot",
    "readable": false
@@ -7457,7 +7456,7 @@
   "countVoicesMatching": {
    "vram": 2147940644,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setSoundHandleSpeed": {
    "vram": 2147940768,
@@ -8001,8 +8000,7 @@
   "alSynStopVoice": {
    "vram": 2147956224,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alSynStopVoice.c"
+   "readable": true
   },
   "alSynStartVoice": {
    "vram": 2147956352,
@@ -8085,8 +8083,7 @@
   "guScale": {
    "vram": 2147961712,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/guScale.c"
+   "readable": true
   },
   "sinf": {
    "vram": 2147961840,
@@ -9191,7 +9188,7 @@
    "status": "open"
   },
   {
-   "name": "func_800026B0",
+   "name": "actorInBox",
    "vram": 2147493552,
    "size": 60,
    "status": "open"
@@ -14741,7 +14738,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059E10",
+   "name": "scriptActorInBox",
    "vram": 2147851792,
    "size": 124,
    "status": "open"
@@ -16223,7 +16220,7 @@
    "status": "open"
   },
   {
-   "name": "func_80063520",
+   "name": "freeRadarBlip",
    "vram": 2147890464,
    "size": 96,
    "status": "open"
@@ -22759,6 +22756,12 @@
    "kind": "func"
   },
   {
+   "name": "freeRadarBlip",
+   "address": 2147890464,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "radarTouchBlip",
    "address": 2147890656,
    "size": 196,
@@ -28120,7 +28123,7 @@
   },
   {
    "address": 2148033152,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -31615,7 +31618,7 @@
   },
   {
    "address": 2148151648,
-   "type": "Ent *",
+   "type": "AudioChan *",
    "source": "match"
   },
   {
@@ -32970,6 +32973,7 @@
   "alSynSetPitch": "audio",
   "alSynSetVol": "audio",
   "alSynStartVoice": "audio",
+  "alSynStopVoice": "audio",
   "allocActor": "ai",
   "allocAudioVoice": "audio",
   "allocVoice": "audio",
@@ -33019,6 +33023,7 @@
   "camComputeTrackStep": "camera",
   "camEaseToTarget": "camera",
   "camFaceNearestTarget": "camera",
+  "camGetPathPoint": "camera",
   "camSaveViewOrigin": "camera",
   "camSetLimitRecs": "camera",
   "camSetPathPoint": "camera",
@@ -33059,6 +33064,7 @@
   "countInodeCopies": "save",
   "countMenuEntriesForMode": "menu",
   "countTableEntries": "disk",
+  "countVoicesMatching": "audio",
   "decodeChunk": "audio",
   "divideByFrameDelta": "math",
   "dmaReadNamedEntry": "disk",
@@ -33164,9 +33170,11 @@
   "guLookAtHiliteF": "gfx",
   "guNormalize": "math",
   "guPerspectiveF": "gfx",
+  "guScale": "math",
   "hasActiveSpecialSlot": "menu",
   "heapLargestFree": "disk",
   "heapTrimBlock": "disk",
+  "hideMenuBlips": "menu",
   "inflateBlock": "disk",
   "inflateFixed": "disk",
   "inflateFromSource": "disk",
@@ -33347,6 +33355,7 @@
   "sceneFixupNode": "gfx",
   "sceneRelocateSplitTree": "gfx",
   "screenToRay": "camera",
+  "scriptActorInBox": "ai/script",
   "scriptActorInRect": "ai/script",
   "scriptAddCamAngleLimit": "camera",
   "scriptAddCollisionSlots": "collision",

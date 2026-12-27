@@ -2,7 +2,7 @@ void func_8000E100(void);
 u16 getButtonsPressed(void);
 s32 timerExpired(s32);
 s32 getString(s32);
-void func_80063520(s16);
+void freeRadarBlip(s16);
 void setBlipPos(s16, s16, s16);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
@@ -106,7 +106,7 @@ loop_11:
         }
 block_13:
         waitGfxTaskAcks();
-        func_80063520(0xED);
+        freeRadarBlip(0xED);
         menuButtonLatch = 1;
         return;
     }

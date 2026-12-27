@@ -29,7 +29,7 @@ void startFadeOut(s32);
 u8 isFadeActive(void);
 void waitGfxTaskAcks(void);
 void func_800286B8(s32);
-void func_80063520(s16);
+void freeRadarBlip(s16);
 
 static inline void drawTitle(s32 *gfx, s32 text) {
     s32 width;
@@ -57,7 +57,7 @@ static inline void freeModels(Model *list) {
     s16 i;
 
     for (i = 0; list[i].id != 0; i++) {
-        func_80063520(list[i].id);
+        freeRadarBlip(list[i].id);
     }
 }
 

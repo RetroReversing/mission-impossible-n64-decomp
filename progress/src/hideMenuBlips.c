@@ -1,19 +1,20 @@
 typedef struct {
-    s16 f0;
+    s16 blipId;
     s16 f2;
     s16 f4;
 } Entry;
 
-void func_80063520(s16 arg0);
+void freeRadarBlip(s16 slot);
 
-void hideMenuBlips(Entry *arg0) {
-    s16 i;
+/* Frees the radar blip of each entry in a zero-terminated list. */
+void hideMenuBlips(Entry *blips) {
+    s16 index;
 
-    i = 0;
-    if (arg0->f0 != 0) {
+    index = 0;
+    if (blips->blipId != 0) {
         do {
-            func_80063520(arg0[i].f0);
-            i = i + 1;
-        } while (arg0[i].f0 != 0);
+            freeRadarBlip(blips[index].blipId);
+            index = index + 1;
+        } while (blips[index].blipId != 0);
     }
 }

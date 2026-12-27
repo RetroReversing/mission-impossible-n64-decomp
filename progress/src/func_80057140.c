@@ -60,7 +60,7 @@ s16 func_80059CCC(s32, s32, s32);
 s16 func_80059CF0(s32, s32, s32);
 s16 func_80059D50(s32, s32, s32);
 s16 func_80059DB0(s32, s32, s32);
-s16 func_80059E10(s32, s32, s32);
+s16 scriptActorInBox(s32, s32, s32);
 s16 func_80059E8C(s32, s32, s32);
 s16 func_80059EEC(s32, s32, s32);
 s16 func_80059F20(s32, s32, s32);
@@ -137,7 +137,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x39: r = func_80059CF0(arg0, arg1, arg2); break;
     case 0x3A: r = func_80059D50(arg0, arg1, arg2); break;
     case 0x3B: r = func_80059DB0(arg0, arg1, arg2); break;
-    case 0x3C: r = func_80059E10(arg0, arg1, arg2); break;
+    case 0x3C: r = scriptActorInBox(arg0, arg1, arg2); break;
     case 0x3D: r = func_80059E8C(arg0, arg1, arg2); break;
     case 0x3E: r = func_80059EEC(arg0, arg1, arg2); break;
     case 0x3F: r = func_80059F20(arg0, arg1, arg2); break;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 radarBlipSlots;
 
-void func_80063520(s16 arg0) {
+void freeRadarBlip(s16 arg0) {
     s32 temp_a0;
     s32 temp_s0;
 

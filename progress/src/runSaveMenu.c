@@ -4,7 +4,7 @@ void pollMenuDirections(void);
 u16 getButtonsPressed(void);
 u8 timerExpired(s32);
 void *getString(u16);
-void func_80063520(s32);
+void freeRadarBlip(s32);
 void setBlipPos(s16, s16, s16);
 void setTextColor(s32, s32, s32);
 void setTextAlpha(s32);
@@ -58,6 +58,6 @@ u16 getFirstPadButtons(void);
     }
     waitGfxTaskAcks();
     if (showBackground) {
-        func_80063520(0xED);
+        freeRadarBlip(0xED);
     }
 }

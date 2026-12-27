@@ -6,7 +6,7 @@ void startFadeOut(s32);
 s32 isFadeActive(void);
 void setMenuButtonLatch(s8);
 s32 menuInputReady(void);
-void func_80063520(s16);
+void freeRadarBlip(s16);
 void setBlipPos(s16, s16, s16);
 s32 timerStart(s32, s16);
 s32 updateFade(s32 *);
@@ -100,7 +100,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
             }
         }
         waitGfxTaskAcks();
-        func_80063520(curImage);
+        freeRadarBlip(curImage);
         setMenuButtonLatch(1);
     }
 }

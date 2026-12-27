@@ -89,7 +89,7 @@
 <g><title>actorInRect: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800026B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorInBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>isObjInRect: {&#x27;matched&#x27;: 1}</title>
@@ -2864,7 +2864,7 @@
 <g><title>func_80059DB0: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059E10: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptActorInBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80059E8C: {&#x27;matched&#x27;: 1}</title>
@@ -3605,7 +3605,7 @@
 <g><title>radarLoadBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80063520: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeRadarBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80063580: {&#x27;matched&#x27;: 1}</title>
