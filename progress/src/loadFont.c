@@ -21,12 +21,12 @@ s32 loadBank(void *, u32);                     /* extern */
 M2C_UNK osWritebackDCache(s32, s32);                /* extern */
 extern void *D_800A2770;
 
-s32 loadFont(s32 arg0) {
-    s32 temp_s0;
-    u32 temp_s0_2;
+/* Loads font bank entry fontId into memory, writes back its data cache using the size from the bank info, and returns the loaded address. */ s32 loadFont(s32 fontId) {
+    s32 address;
+    u32 bankId;
 
-    temp_s0_2 = arg0 & 0xFFFF;
-    temp_s0 = loadBank(D_800A2770, temp_s0_2);
-    osWritebackDCache(temp_s0, *(s32 *)getBankInfo(D_800A2770, temp_s0_2));
-    return temp_s0;
+    bankId = fontId & 0xFFFF;
+    address = loadBank(D_800A2770, bankId);
+    osWritebackDCache(address, *(s32 *)getBankInfo(D_800A2770, bankId));
+    return address;
 }

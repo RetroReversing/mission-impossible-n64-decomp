@@ -86,12 +86,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 siAccessQueueInited;
-extern M2C_UNK __osSiAccessBuf;
-extern M2C_UNK __osSiAccessQueue;
+extern s32 __osPiAccessQueueEnabled;
+extern M2C_UNK D_800A63B0;
+extern M2C_UNK __osPiAccessQueue;
 
-void func_8007EA00(void) {
-    siAccessQueueInited = 1;
-    osCreateMesgQueue(&__osSiAccessQueue, &__osSiAccessBuf, 1);
-    osSendMesg(&__osSiAccessQueue, 0, 0);
+/* Enables PI access queueing and creates the queue holding one token, so the first acquirer can proceed. */ void initPiAccessQueue(void) {
+    __osPiAccessQueueEnabled = 1;
+    osCreateMesgQueue(&__osPiAccessQueue, &D_800A63B0, 1);
+    osSendMesg(&__osPiAccessQueue, 0, 0);
 }

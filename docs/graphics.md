@@ -53,7 +53,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80029834` | `func_80029834` |  | Calls guMtxIdentF | Matched C |
 | `0x800298D8` | `func_800298D8` |  | Calls guMtxIdentF | Matched C |
 | `0x8002A904` | `func_8002A904` |  | Calls guMtxIdentF | Matched C |
-| `0x8002AF68` | [func\_8002AF68](../src/main/func_8002AF68.c "[[func_8002AF68]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |
+| `0x8002AF68` | `func_8002AF68` |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |
 | `0x8002B5CC` | `func_8002B5CC` |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |
 | `0x8002BACC` | `func_8002BACC` |  | Calls guMtxF2L, guScaleF | Matched C |
 | `0x8002BE60` | [func\_8002BE60](../src/main/func_8002BE60.c "[[func_8002BE60]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |

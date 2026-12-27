@@ -81,7 +81,7 @@ None recognised.
 | `0x80074940` | `guPerspective` | `guPerspective` | libultra | Builds a fixed-point perspective projection matrix from field of view, aspect and clip planes, returning perspNorm. | Its name |
 | `0x80074B10` | [guScaleF](../src/main/guScaleF.c "[[guScaleF]]") | `guScaleF` | libultra | Builds a floating-point scale matrix. | Its name |
 | `0x80074B70` | [guScale](../src/main/guScale.c "[[guScale]]") | `guScale` | libultra | Builds a fixed-point scale matrix. | Its name |
-| `0x80074D90` | [sins](../src/main/sins.c "[[sins]]") | `sins` | libultra | Returns the sine of a 16-bit angle (0x10000 per turn) as a signed 1.15 fixed-point value, from a lookup table. | Its name |
+| `0x80074D90` | `sins` | `sins` | libultra | Returns the sine of a 16-bit angle (0x10000 per turn) as a signed 1.15 fixed-point value, from a lookup table. | Its name |
 | `0x80074DF0` | [guTranslateF](../src/main/guTranslateF.c "[[guTranslateF]]") | `guTranslateF` | libultra | Builds a floating-point translation matrix. | Its name |
 | `0x80074E44` | [guTranslate](../src/main/guTranslate.c "[[guTranslate]]") | `guTranslate` | libultra | Builds a fixed-point translation matrix. | Its name |
 | `0x80074EC0` | [guRandom](../src/main/guRandom.c "[[guRandom]]") | `guRandom` | libultra | Returns a pseudo-random 32-bit number. | Its name |

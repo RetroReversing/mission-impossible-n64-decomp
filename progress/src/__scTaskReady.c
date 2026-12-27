@@ -58,12 +58,12 @@ typedef s32 M2C_UNK32;
 s32 readViCurrCounter();                                /* extern */
 s32 readViNextCounter();                                /* extern */
 
-s32 __scTaskReady(s32 arg0) {
-    s32 temp_s0;
+/* Returns the task pointer/flag if it is nonzero and the VI current and next counters agree (no retrace in progress), else 0. */ s32 __scTaskReady(s32 task) {
+    s32 vsyncCurr;
 
-    if (arg0 != 0) {
-        temp_s0 = readViCurrCounter();
-        return arg0 & -(temp_s0 == readViNextCounter());
+    if (task != 0) {
+        vsyncCurr = readViCurrCounter();
+        return task & -(vsyncCurr == readViNextCounter());
     }
     return 0;
 }

@@ -40,7 +40,7 @@
 /* identical to alResamplePull in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007F7C0 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B7AA8 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
-/* identical to sins in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinAngle in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResamplePull in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResamplePull in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResamplePull in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */

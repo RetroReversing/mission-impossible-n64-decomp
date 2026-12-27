@@ -1,5 +1,5 @@
 s16 coss(s32);
-s16 sins(s32);
+s16 sinAngle(s32);
 
 static inline f32 cosine(f32 a) {
     u16 i;
@@ -24,7 +24,7 @@ static inline f32 sine(f32 a) {
         a -= 6.283185307179586;
     }
     i = a * 65535.0 * 0.15915494309189535;
-    return sins(i) * (1.0 / 32767.0);
+    return sinAngle(i) * (1.0 / 32767.0);
 }
 
 static inline void fillYRotMatrix(f32 *m, f32 degrees, f32 scale) {

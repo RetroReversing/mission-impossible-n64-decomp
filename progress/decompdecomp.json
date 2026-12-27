@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798352985.524412,
- "revision": 2522,
+ "saved_at": 1798353085.547481,
+ "revision": 2525,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -6719,8 +6719,7 @@
   "rotateVec2Deg": {
    "vram": 2147906816,
    "matched_by": "manual-1dcc30f10ca64344",
-   "readable": true,
-   "build": "src/camera/rotateVec2Deg.c"
+   "readable": true
   },
   "rotateVecXZ": {
    "vram": 2147907916,
@@ -7172,7 +7171,7 @@
   "loadFont": {
    "vram": 2147935176,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8006E41C": {
    "vram": 2147935260,
@@ -7811,8 +7810,7 @@
   "_collectPVoices": {
    "vram": 2147955184,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/_collectPVoices.c"
+   "readable": true
   },
   "_freePVoice": {
    "vram": 2147955268,
@@ -7907,8 +7905,7 @@
   "coss": {
    "vram": 2147957648,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/coss.c"
+   "readable": false
   },
   "guLookAtF": {
    "vram": 2147957696,
@@ -7951,17 +7948,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sins": {
+  "sinAngle": {
    "vram": 2147962256,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/sins.c"
+   "readable": true
   },
   "guTranslateF": {
    "vram": 2147962352,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/guTranslateF.c"
+   "readable": true
   },
   "guTranslate": {
    "vram": 2147962436,
@@ -8027,11 +8022,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80076690": {
+  "initPiAccessQueue": {
    "vram": 2147968656,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80076690.c"
+   "readable": true
   },
   "acquirePiAccess": {
    "vram": 2147968740,
@@ -8157,8 +8151,7 @@
   "osVirtualToPhysical": {
    "vram": 2147973120,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osVirtualToPhysical.c"
+   "readable": true
   },
   "osYieldThread": {
    "vram": 2147973216,
@@ -8214,7 +8207,7 @@
   "__scTaskReady": {
    "vram": 2147974892,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__scTaskComplete": {
    "vram": 2147974976,
@@ -8600,10 +8593,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8007EA00": {
+  "__osSiCreateAccessQueue": {
    "vram": 2148002304,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osSiGetAccess": {
    "vram": 2148002388,
@@ -17663,7 +17656,7 @@
    "status": "open"
   },
   {
-   "name": "sins",
+   "name": "sinAngle",
    "vram": 2147962256,
    "size": 84,
    "status": "open"
@@ -17783,7 +17776,7 @@
    "status": "open"
   },
   {
-   "name": "func_80076690",
+   "name": "initPiAccessQueue",
    "vram": 2147968656,
    "size": 84,
    "status": "open"
@@ -18593,7 +18586,7 @@
    "status": "open"
   },
   {
-   "name": "func_8007EA00",
+   "name": "__osSiCreateAccessQueue",
    "vram": 2148002304,
    "size": 84,
    "status": "open"
@@ -24721,7 +24714,7 @@
    "kind": "func"
   },
   {
-   "name": "sins",
+   "name": "sinAngle",
    "address": 2147962256,
    "size": 84,
    "kind": "func"
@@ -24832,6 +24825,12 @@
    "name": "__osDevMgrMain",
    "address": 2147967696,
    "size": 952,
+   "kind": "func"
+  },
+  {
+   "name": "initPiAccessQueue",
+   "address": 2147968656,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -25576,6 +25575,12 @@
    "name": "__osSiRawStartDma",
    "address": 2148002112,
    "size": 184,
+   "kind": "func"
+  },
+  {
+   "name": "__osSiCreateAccessQueue",
+   "address": 2148002304,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -26752,6 +26757,12 @@
    "name": "amLastInfo",
    "address": 2148067312,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sinTable",
+   "address": 2148067344,
+   "size": 2048,
    "kind": "data"
   },
   {
@@ -34091,6 +34102,7 @@
   "__osPfsGetStatus": "os",
   "__osPfsRequestOneChannel": "os",
   "__osSetTimerIntr": "os",
+  "__osSiCreateAccessQueue": "os",
   "__osSiGetAccess": "os",
   "__osSiRawStartDma": "os",
   "__osSpRawStartDma": "os",
@@ -34103,7 +34115,9 @@
   "__scMain": "gfx",
   "__scSchedule": "gfx",
   "__scTaskComplete": "gfx",
+  "__scTaskReady": "os",
   "_allocatePVoice": "audio",
+  "_collectPVoices": "audio",
   "_filterBuffer": "audio",
   "_frexpf": "math",
   "_loadBuffer": "audio",
@@ -34389,6 +34403,7 @@
   "guScale": "math",
   "guScaleF": "math",
   "guTranslate": "math",
+  "guTranslateF": "math",
   "handleEepromResult": "save",
   "hasActiveSpecialSlot": "menu",
   "heapLargestFree": "disk",
@@ -34409,6 +34424,7 @@
   "initMessageState": "gfx",
   "initObjShape": "ai",
   "initParticles": "gfx",
+  "initPiAccessQueue": "os",
   "initRomDma": "disk",
   "initRumblePak": "disk",
   "initSegment": "collision",
@@ -34439,6 +34455,7 @@
   "loadCachedBank": "disk",
   "loadCamPathBank": "camera",
   "loadCollisionArea": "collision",
+  "loadFont": "gfx",
   "loadPakEntryByName": "disk",
   "loadPathGrid": "ai",
   "loadSaveSlot": "save",
@@ -34505,6 +34522,7 @@
   "osViBlack": "os",
   "osViSetEvent": "os",
   "osViSetSpecialFeatures": "gfx",
+  "osVirtualToPhysical": "os",
   "padThreadMain": "menu",
   "pairActorCheckDone": "camera",
   "pakStatusThread": "disk",
@@ -34672,6 +34690,7 @@
   "scriptNextActorTask": "ai",
   "scriptOtherActorBlockPath": "ai/script",
   "scriptOtherActorClearPathFlag": "ai/script",
+  "scriptOtherActorGetInteractorValue": "ai/script",
   "scriptOtherActorHasTarget": "ai/script",
   "scriptOtherActorReleaseResource": "ai/script",
   "scriptOtherActorRemoveFromRadar": "ai/script",
@@ -34821,6 +34840,7 @@
   "siReadWordChecked": "os",
   "siWriteWordChecked": "os",
   "silenceIdleVoices": "audio",
+  "sinAngle": "math",
   "sinRad": "math",
   "sinf": "math",
   "smoothPathRoute": "ai",
