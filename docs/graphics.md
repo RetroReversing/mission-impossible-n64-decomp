@@ -45,8 +45,8 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | --- | --- | --- | --- | --- |
 | `0x80001DD0` | [func\_80001DD0](../src/main/func_80001DD0.c "[[func_80001DD0]]") |  | Calls guMtxF2L | Matched C |
 | `0x80001F70` | [func\_80001F70](../src/main/func_80001F70.c "[[func_80001F70]]") |  | Calls guMtxF2L | Matched C |
-| `0x800060E8` | [func\_800060E8](../src/main/func_800060E8.c "[[func_800060E8]]") |  | Calls guMtxF2L | Matched C |
-| `0x80019198` | [func\_80019198](../src/main/func_80019198.c "[[func_80019198]]") |  | Calls guLookAtF, guMtxF2L | Matched C |
+| `0x800060E8` | `func_800060E8` |  | Calls guMtxF2L | Matched C |
+| `0x80019198` | `func_80019198` |  | Calls guLookAtF, guMtxF2L | Matched C |
 | `0x8001941C` | `func_8001941C` |  | Calls guLookAtF, guMtxF2L, guPerspectiveF | Matched C |
 | `0x800296A0` | [func\_800296A0](../src/main/func_800296A0.c "[[func_800296A0]]") |  | Calls guMtxIdentF | Matched C |
 | `0x80029794` | [func\_80029794](../src/main/func_80029794.c "[[func_80029794]]") |  | Calls guMtxIdentF | Matched C |
@@ -57,7 +57,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8002B5CC` | `func_8002B5CC` |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |
 | `0x8002BACC` | `func_8002BACC` |  | Calls guMtxF2L, guScaleF | Matched C |
 | `0x8002BE60` | [func\_8002BE60](../src/main/func_8002BE60.c "[[func_8002BE60]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |
-| `0x8002E4F8` | [func\_8002E4F8](../src/main/func_8002E4F8.c "[[func_8002E4F8]]") |  | Calls guNormalize | Matched C |
+| `0x8002E4F8` | `func_8002E4F8` |  | Calls guNormalize | Matched C |
 | `0x800306A4` | `func_800306A4` |  | Calls guLookAtF, guMtxCatF, guMtxIdentF | Matched C |
 | `0x80030978` | [func\_80030978](../src/main/func_80030978.c "[[func_80030978]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF | Matched C |
 | `0x80031B48` | [func\_80031B48](../src/main/func_80031B48.c "[[func_80031B48]]") |  | Calls guMtxF2L | Matched C |

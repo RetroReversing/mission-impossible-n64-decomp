@@ -1,6 +1,6 @@
 void func_800166C4(void);
 extern f32 viewOrigin;
-extern f32 D_800BABA8;
+extern f32 viewOriginY;
 extern f32 viewOriginZ;
 extern f32 savedViewX;
 extern f32 savedViewY;
@@ -33,7 +33,7 @@ static inline u8 pred_b(void) {
 void func_8000FD40(s16 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8) {
     if (camMode < 4 || pred_a() || pred_b()) {
     savedViewX = viewOrigin;
-    savedViewY = D_800BABA8;
+    savedViewY = viewOriginY;
     savedViewZ = viewOriginZ;
     }
     D_800BACD4 = (f32)arg2;

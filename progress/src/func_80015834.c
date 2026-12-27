@@ -33,7 +33,7 @@ extern char D_800BAB60[];
 extern f32 D_800BAB6C;
 extern f32 D_800BAB70;
 extern f32 viewOrigin;
-extern f32 D_800BABA8;
+extern f32 viewOriginY;
 extern f32 viewOriginZ;
 extern void *D_800BACC8;
 extern f32 D_800BACD4;
@@ -58,11 +58,11 @@ void func_80015834(void) {
     D_800BAB10 += M2C_FIELD(D_800BACC8, f32 *, 0x1C);
     M2C_FIELD(D_800BAB60, f32 *, -0x4C) += M2C_FIELD(D_800BACC8, f32 *, 0x20);
     M2C_FIELD(D_800BAB60, f32 *, 0x44) = (f32) D_800BACD4;
-    D_800BABA8 = D_800BACD8;
+    viewOriginY = D_800BACD8;
     M2C_FIELD(D_800BAB60, f32 *, 0x4C) = (f32) D_800BACDC;
     rotateVec2Deg(M2C_FIELD(D_800BACC8, f32 *, 0x44), D_800BAB60 + 0x44, D_800BAB60 + 0x4C);
     M2C_FIELD(D_800BAB60, f32 *, 0x44) += M2C_FIELD(D_800BACC8, f32 *, 0x18);
-    do { D_800BABA8 += M2C_FIELD(D_800BACC8, f32 *, 0x1C); M2C_FIELD(D_800BAB60, f32 *, 0x4C) += M2C_FIELD(D_800BACC8, f32 *, 0x20); } while (0);
+    do { viewOriginY += M2C_FIELD(D_800BACC8, f32 *, 0x1C); M2C_FIELD(D_800BAB60, f32 *, 0x4C) += M2C_FIELD(D_800BACC8, f32 *, 0x20); } while (0);
     }
     camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - D_800BAB14, camState - viewOrigin) * 180.0f) / D_80091470) + D_80091478));
 }

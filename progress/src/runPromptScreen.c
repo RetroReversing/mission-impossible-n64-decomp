@@ -16,7 +16,7 @@ s32 func_80052618();
 s32 func_800526AC();
 s32 drawBlip();
 s32 beginFrameDl();
-s32 func_8006C0D8();
+s32 submitGfxTask();
 s32 func_8006C2F0();
 s32 func_8006C3A4();
 s32 textWidth();
@@ -101,7 +101,7 @@ block_5:
         x = (s32) ((temp_s0 + (temp_s0 >> 0x1F)) << 0xF) >> 0x10;
         drawText(&dl, x, 0xAF, getString(0x29B), 0);
     }
-    func_8006C0D8(dl);
+    submitGfxTask(dl);
     if (!(timerExpired(2) & 0xFF)) {
         goto loop_1;
     }

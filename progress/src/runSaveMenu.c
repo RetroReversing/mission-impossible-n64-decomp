@@ -12,7 +12,7 @@ void timerStart(s16, s16);
 void func_80063480(s32);
 void drawBlip(s32 *, s32, s32);
 s32 beginFrameDl(void);
-void func_8006C0D8(s32);
+void submitGfxTask(s32);
 void func_8006C2F0(void);
 void func_8006C3A4(s32 *);
 u16 textWidth(void *);
@@ -49,10 +49,10 @@ u16 func_8006E530(void);
         }
         drawText(&dl, (0x140 - textWidth(getString(0x29B))) / 2, 0xB4, getString(0x29B), 0);
         if ((getButtonsPressed() & 0x1000) || (timerExpired(0) && timeoutSec != 0)) {
-            func_8006C0D8(dl);
+            submitGfxTask(dl);
             break;
         }
-        func_8006C0D8(dl);
+        submitGfxTask(dl);
     }
     while (func_8006E530() & 0xD000) {
     }

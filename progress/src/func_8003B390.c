@@ -14,7 +14,7 @@ s32 drawOptionMenu(s32 *, s8, s8);
 s8 func_80055904(void);
 s32 drawBlip(s32 *, s16, s32);
 s32 beginFrameDl(void);
-s32 func_8006C0D8(s32);
+s32 submitGfxTask(s32);
 s32 func_8006C2F0(void);
 s32 func_8006C3A4(s32 *);
 s32 func_8006E35C(s32);
@@ -47,7 +47,7 @@ s32 func_8003B390(s16 arg0) {
         drawBlip(&sp10, D_800892E8[3], 0xFF);
         drawBlip(&sp10, D_800892E8[6], 0xFF);
         drawOptionMenu(&sp10, n, i);
-        func_8006C0D8(sp10);
+        submitGfxTask(sp10);
         if (arg0 != 0 && timerExpired(0)) {
             timerStart(0, arg0);
             if (++i > n) {

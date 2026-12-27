@@ -1,7 +1,7 @@
 void func_80054FE8(void *);
 s32 func_8000C090(void *);
 void updateObjBounds(void *);
-void func_80054268(void *, void *);
+void syncObjBoxToBody(void *, void *);
 extern s32 pathCellFlagGrid;
 
 void objSetPosition(void *arg0, void *arg1) {
@@ -12,7 +12,7 @@ void objSetPosition(void *arg0, void *arg1) {
     if (*(u8 *)((s8 *)arg0 + 0x12) == 0) {
         temp_v1 = (u8 *)(pathCellFlagGrid + (func_8000C090((s8 *)arg0 + 0x18) & 0xFFFF));
         *temp_v1 &= 0xFB;
-        func_80054268(*(void **)((s8 *)arg0 + 4), arg1);
+        syncObjBoxToBody(*(void **)((s8 *)arg0 + 4), arg1);
         *(f32 *)((s8 *)arg0 + 0x18) = *(f32 *)arg1;
         *(f32 *)((s8 *)arg0 + 0x1C) = *(f32 *)((s8 *)arg1 + 4);
         *(f32 *)((s8 *)arg0 + 0x20) = *(f32 *)((s8 *)arg1 + 8);

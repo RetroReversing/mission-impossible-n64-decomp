@@ -43,7 +43,7 @@ Level *func_8003DE04(void);
 void func_8003DE10(V3 *);
 void func_8003E738(void);
 void advanceAnimTracks(void *);
-void func_80054268(void *, V3 *);
+void syncObjBoxToBody(void *, V3 *);
 void rotateVec2Deg(f32, f32 *, f32 *);
 extern s32 osTvType;
 extern u32 objFrameTime;
@@ -226,7 +226,7 @@ void func_800007BC(Actor *a) {
     } else if (objHasFlags(a, 0x40)) {
         updateArcProjectile(a, dt);
         if (!objHasFlags(a, 2)) {
-            func_80054268(body, &v);
+            syncObjBoxToBody(body, &v);
         }
         return;
     } else {
@@ -317,7 +317,7 @@ void func_800007BC(Actor *a) {
         pathCellFlagGrid.cells[func_8000C090(&v)] |= 4;
     }
     if (!objHasFlags(a, 2)) {
-        func_80054268(body, &v);
+        syncObjBoxToBody(body, &v);
     }
     a->pos.x = v.x;
     a->pos.y = v.y;

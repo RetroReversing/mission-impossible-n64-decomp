@@ -8,7 +8,7 @@ void drawBlip(s32 *, s16, s32);
 void drawTitleText(s32 *, s32);
 s32 setBlipPos(s16, s16, s16);
 void func_80052874(s32, s32 *);
-void func_8006C0D8(s32);
+void submitGfxTask(s32);
 s32 getString(s32);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
@@ -44,5 +44,5 @@ void drawText(s32 *, s16, s16, s32, s32);
         setTextColor(0x14, 0x14, 0x50);
         drawText(&dl, (0x74 - textWidth(getString(menuOptions[1].id))) / 2 + 0x66, 0x8E, getString(menuOptions[1].id), 0);
     }
-    func_8006C0D8(dl);
+    submitGfxTask(dl);
 }

@@ -12,7 +12,7 @@ void func_8006C3A4(s32 *);
 void drawBlip(s32 *, s16, s32);
 void drawTitleText(s32 *, s32);
 s32 setBlipPos(s16, s16, s16);
-void func_8006C0D8(s32);
+void submitGfxTask(s32);
 s32 getString(s32);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
@@ -72,5 +72,5 @@ void drawMenuScreen(u16 selected) {
         }
 
     }
-    func_8006C0D8(dl);
+    submitGfxTask(dl);
 }

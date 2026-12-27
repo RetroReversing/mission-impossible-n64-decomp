@@ -11,7 +11,7 @@ s32 func_8003BA38(s32 *, s32, s16 *, s16 *, u8 *);
 s32 func_80052618(s32 *);
 s32 func_800526AC(s32 *);
 s32 beginFrameDl(void);
-s32 func_8006C0D8(s32);
+s32 submitGfxTask(s32);
 s32 func_8006C2F0(void);
 s32 func_8006C3A4(s32 *);
 s32 func_8006E35C(s32);
@@ -38,7 +38,7 @@ s8 func_8003B1A8(s16 arg0) {
         func_8006C3A4(&sp18);
         old = sp1E;
         func_8003BA38(&sp18, h, &sp1C, &sp1E, &sp20);
-        func_8006C0D8(sp18);
+        submitGfxTask(sp18);
         func_8000E100();
         if (func_80048C68()) {
             if (getButtonsPressed() & 0x1000) { ret = 1; break; }
@@ -57,7 +57,7 @@ s8 func_8003B1A8(s16 arg0) {
         sp18 = beginFrameDl();
         func_8006C3A4(&sp18);
         func_8003BA38(&sp18, h, &sp1C, &sp1E, &sp20);
-        func_8006C0D8(sp18);
+        submitGfxTask(sp18);
     }
     func_8006C2F0();
     setMenuButtonLatch(1);

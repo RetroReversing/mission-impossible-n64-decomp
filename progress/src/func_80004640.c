@@ -5,7 +5,7 @@ typedef struct { s32 unk0; Anim *anim; u8 pad8[0xA]; u8 type; u8 pad13[5]; V3 po
 f32 sqrtf(f32);
 u8 moveBlocked(V3 *, V3 *, s32);
 u16 func_8000C090(V3 *);
-void func_80054268(Anim *, V3 *);
+void syncObjBoxToBody(Anim *, V3 *);
 void updateObjBounds(Anim *);
 void objSetPosition(void *, V3 *);
 void func_80054FE8(Anim *);
@@ -51,7 +51,7 @@ void func_80004640(Ent *a, Ent *b, s16 r) {
             && !moveBlocked(&c3, &e3, 1) && !moveBlocked(&c4, &e4, 1)) {
             if (a->type == 0) {
                 pathCellFlagGrid[func_8000C090(&a->pos)] &= ~4;
-                func_80054268(a->anim, &p);
+                syncObjBoxToBody(a->anim, &p);
                 a->pos.x = p.x; a->pos.y = p.y; a->pos.z = p.z;
             } else {
                 a->pos.x = p.x; a->pos.y = p.y; a->pos.z = p.z;
@@ -86,7 +86,7 @@ void func_80004640(Ent *a, Ent *b, s16 r) {
             && !moveBlocked(&c3, &e3, 1) && !moveBlocked(&c4, &e4, 1)) {
             if (b->type == 0) {
                 pathCellFlagGrid[func_8000C090(&b->pos)] &= ~4;
-                func_80054268(b->anim, &p);
+                syncObjBoxToBody(b->anim, &p);
                 b->pos.x = p.x; b->pos.y = p.y; b->pos.z = p.z;
             } else {
                 b->pos.x = p.x; b->pos.y = p.y; b->pos.z = p.z;

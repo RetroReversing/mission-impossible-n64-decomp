@@ -10,7 +10,7 @@ void func_8003B590(s16, s16, s16);
 void taskPoolFree(u8 **);
 void func_8006BF10(s32);
 s32 beginFrameDl(void);
-void func_8006C0D8(s32);
+void submitGfxTask(s32);
 void func_8006C2F0(void);
 void func_8006C31C(void);
 void func_8006C3A4(s32 *);
@@ -59,7 +59,7 @@ void runScrollingText(void) {
                 drawText(&dlPtr, 0xA0 - halfWidth, scrollY + i * lineHeight, s, 0);
             }
         }
-        func_8006C0D8(dlPtr);
+        submitGfxTask(dlPtr);
         func_8006C2F0();
         func_8006C31C();
         scrollY--;

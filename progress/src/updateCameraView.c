@@ -25,7 +25,7 @@ extern u16 camMode;
 extern u8 camMtxSide;
 extern u8 D_800BAB8B;
 extern f32 viewOrigin;
-extern s32 D_800BABA8;
+extern s32 viewOriginY;
 extern f32 viewOriginZ;
 extern s32 D_800BACF4;
 
@@ -67,7 +67,7 @@ block_7:
     }
     if (moved) {
         func_80014E74();
-        { const s32 *D_800BABA8_ptr = &D_800BABA8; guLookAtF(camMtxBuf, *(s32 *) &viewOrigin, *D_800BABA8_ptr, *(s32 *) &viewOriginZ, camState, D_800BAB10, D_800BAB14, 0, 1.0f, 0); }
+        { const s32 *D_800BABA8_ptr = &viewOriginY; guLookAtF(camMtxBuf, *(s32 *) &viewOrigin, *D_800BABA8_ptr, *(s32 *) &viewOriginZ, camState, D_800BAB10, D_800BAB14, 0, 1.0f, 0); }
         mtxBase = camMtxBuf + 0x40;
         guMtxF2L(camMtxBuf, (camMtxSide << 6) + mtxBase);
         osWritebackDCache((camMtxSide << 6) + mtxBase, 0x40);

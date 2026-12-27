@@ -20,7 +20,7 @@ extern s8 D_800BAB85;
 extern u8 D_800BAB88;
 extern u8 D_800BAB89;
 extern f32 viewOrigin;
-extern f32 D_800BABA8;
+extern f32 viewOriginY;
 extern f32 viewOriginZ;
 extern s32 D_800BACC8;
 extern f32 D_800BACD4;
@@ -71,7 +71,7 @@ static inline void startCamMode(s16 arg0) {
 static inline void startCamLook(s16 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8) {
     if (camMode < 4 || lookPredA() || lookPredB()) {
         savedViewX = viewOrigin;
-        savedViewY = D_800BABA8;
+        savedViewY = viewOriginY;
         savedViewZ = viewOriginZ;
     }
     D_800BACC8 = arg1;

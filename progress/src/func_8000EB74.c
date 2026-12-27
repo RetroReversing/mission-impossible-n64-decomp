@@ -3,7 +3,7 @@ extern f32 savedViewY;
 extern f32 savedViewZ;
 extern u16 camMode;
 extern f32 viewOrigin;
-extern f32 D_800BABA8;
+extern f32 viewOriginY;
 extern f32 viewOriginZ;
 extern u8 D_800BAD1A;
 
@@ -15,7 +15,7 @@ void func_8000EB74(void) {
 
     if (*flags < 4 || pred_a() || pred_b()) {
         savedViewX = viewOrigin;
-        savedViewY = D_800BABA8;
+        savedViewY = viewOriginY;
         savedViewZ = viewOriginZ;
     }
 }

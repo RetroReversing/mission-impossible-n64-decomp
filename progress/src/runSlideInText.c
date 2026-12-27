@@ -16,7 +16,7 @@ void initControllerPaks(void);
 s32 func_8006F060(s32);
 s32 beginFrameDl(void);
 void func_8006C3A4(s32 *);
-void func_8006C0D8(s32);
+void submitGfxTask(s32);
 void func_8006C2F0(void);
 s32 textWidth(s32);
 void drawBlip(s32 *, s32, s32);
@@ -63,7 +63,7 @@ loop_5:
             offsetX = rightEdge - textW;
             slideX = ((s32)(offsetX + ((u32)offsetX >> 31)) << 15) >> 16;
             drawText(&gfx, slideX, 0x73, getString(0x2A7), 0);
-            func_8006C0D8(gfx);
+            submitGfxTask(gfx);
             if (!(timerExpired(0) & 0xFF)) {
                 if (!(getButtonsPressed() & 0x1000)) {
                     goto loop_5;
@@ -98,7 +98,7 @@ loop_11:
         offsetX2 = rightEdge - (textWidth(getString(0x2A7)) & 0xFFFF);
         slideX2 = ((s32)(offsetX2 + ((u32)offsetX2 >> 31)) << 15) >> 16;
         drawText(&gfx, slideX2, 0x73, getString(0x2A7), 0);
-        func_8006C0D8(gfx);
+        submitGfxTask(gfx);
         if (!(timerExpired(0) & 0xFF)) {
             if (!(getButtonsPressed() & 0x1000)) {
                 goto loop_11;
@@ -121,6 +121,6 @@ block_13:
         offsetB = rightEdge - (textWidth(getString(0x229)) & 0xFFFF);
         slideB = ((s32)(offsetB + ((u32)offsetB >> 31)) << 15) >> 16;
         drawText(&gfx, slideB, 0x7D, getString(0x229), 0);
-        func_8006C0D8(gfx);
+        submitGfxTask(gfx);
     }
 }

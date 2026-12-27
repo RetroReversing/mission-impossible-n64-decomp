@@ -1,5 +1,5 @@
 void func_800166C4(void);
-extern f32 viewOrigin, D_800BABA8, viewOriginZ, savedViewX, savedViewY, savedViewZ;
+extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ;
 extern u16 camMode;
 extern u8 D_800BAD1A;
 typedef struct { s32 unk0; s32 unk4; } Act;
@@ -13,7 +13,7 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1
 static inline void start(Act *arg0, s16 arg1) {
     if (camMode < 4 || pred_a() || pred_b()) {
         savedViewX = viewOrigin;
-        savedViewY = D_800BABA8;
+        savedViewY = viewOriginY;
         savedViewZ = viewOriginZ;
     }
 camMode |= 0x800;

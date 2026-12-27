@@ -15,7 +15,7 @@ void drawFillRect(s32 *, s16, s16, s16, s16, u8, u8, u8, u8);
 void setBlipPos(s16, s16, s16);
 void drawBlip(s32 *, s16, u8);
 s32 beginFrameDl(void);
-void func_8006C0D8(s32);
+void submitGfxTask(s32);
 void func_8006C2F0(void);
 void func_8006C3A4(s32 *);
 u16 textWidth(char *);
@@ -101,7 +101,7 @@ void runKeyPromptPage(s16 page) {
         }
         drawTitleText(&dl, 0x8B0);
         func_80051ED8(&dl, titleLine, &scrollPos, 0x32, 0x64, 0xDA, 0x52);
-        func_8006C0D8(dl);
+        submitGfxTask(dl);
     }
     menuButtonLatch = 1;
     func_8006C2F0();

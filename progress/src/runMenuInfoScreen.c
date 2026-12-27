@@ -36,7 +36,7 @@ void drawText(Cmd **, s16, s16, s32, s32);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 void func_80051ED8(Cmd **, s32, s16 *, u16, u16, u16, s16);
-void func_8006C0D8(Cmd *);
+void submitGfxTask(Cmd *);
 u16 func_8006E530(void);
 u16 getButtonsPressed(void);
 void playSoundAt(u16, void *, u16);
@@ -119,7 +119,7 @@ s32 runMenuInfoScreen(s16 index) {
             setTextColor(0x54, 0x74, 0xFE);
             setTextAlpha(~alpha);
             func_80051ED8(&g, func_80028820(textTable, entry->m10), &scroll, 0x79, 0x59, 0x99, 0x54);
-            func_8006C0D8(g);
+            submitGfxTask(g);
             if (ready()) {
                 if (getButtonsPressed() & 0x1000) {
                     playSoundAt(7, 0, 0);

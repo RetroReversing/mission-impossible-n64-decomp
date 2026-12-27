@@ -8,7 +8,7 @@ s32 drawChoiceMenu(s32 *, s16, s32);
 s32 func_800527D4(s32 *, s32);
 s32 drawBlip(s32 *, s16, s32);
 s32 beginFrameDl();
-s32 func_8006C0D8(s32);
+s32 submitGfxTask(s32);
 s32 func_8006C3A4(s32 *);
 s32 func_8006C494(s32 *);
 extern s16 D_80089B3E;
@@ -65,5 +65,5 @@ extern u8 lastMenuSel;
         drawChoiceMenu(&dl, hintY, 0x1FA);
     }
     func_800527D4(&dl, func_80028820(titleId, *(u16 *)((u8 *)&menuTitles + (lastMenuSel * 6))));
-    func_8006C0D8(dl);
+    submitGfxTask(dl);
 }

@@ -16,7 +16,7 @@ s32 func_80063480(s32);
 s32 drawBlip(s32 *, s32, s32);
 s32 func_8006BF10(s32);
 s32 beginFrameDl(void);
-s32 func_8006C0D8(s32);
+s32 submitGfxTask(s32);
 s32 func_8006C2F0(void);
 s32 func_8006C3A4(s32 *);
 void func_80047B04(s32);
@@ -48,7 +48,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
             drawFillRect(&dl, 0, 0xCD, 0x140, 0xF0, 0, 0, 0, 0xFF);
             func_80047B04((s32) &dl);
             func_80062E84(&dl);
-            func_8006C0D8(dl);
+            submitGfxTask(dl);
             func_8006C2F0();
             holdBits = holdFrames << 0x18;
             holdFrames += 1;
@@ -62,7 +62,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
                 dl = beginFrameDl();
                 func_8006C3A4(&dl);
                 updateFade(&dl);
-                func_8006C0D8(dl);
+                submitGfxTask(dl);
             } else {
                 break;
             }
@@ -79,7 +79,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
             func_8006C3A4(&dl);
             drawBlip(&dl, (s32) curImage, 0xFF);
             updateFade(&dl);
-            func_8006C0D8(dl);
+            submitGfxTask(dl);
             if (!(timerExpired(0) & 0xFF)) {
                 if (!(func_80048C68() & 0xFF) || !(getButtonsPressed() & 0x1000) || !(allowSkip)) {
                     continue;
@@ -94,7 +94,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
                 func_8006C3A4(&dl);
                 drawBlip(&dl, (s32) curImage, 0xFF);
                 updateFade(&dl);
-                func_8006C0D8(dl);
+                submitGfxTask(dl);
             } else {
                 break;
             }

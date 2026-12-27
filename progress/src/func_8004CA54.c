@@ -31,7 +31,7 @@ void drawFillRect(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void setBlipPos(s16, s16, s16);
 void drawBlip(Cmd **, s16, u8);
 Cmd *beginFrameDl(void);
-void func_8006C0D8(Cmd *);
+void submitGfxTask(Cmd *);
 void func_8006C3A4(Cmd **);
 void func_8006C494(Cmd **);
 void setTextColor(u8, u8, u8);
@@ -322,5 +322,5 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
         drawText(&g, (0x140 - textWidth(getString(0x870))) / 2, 0x78, getString(0x870), 0);
         drawText(&g, (0x140 - textWidth(getString(0x889))) / 2, 0x86, getString(0x889), 0);
     }
-    func_8006C0D8(g);
+    submitGfxTask(g);
 }

@@ -1,0 +1,38 @@
+void func_800166C4(void);
+extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, D_800BAB60;
+extern u16 camMode;
+extern u8 D_800BAD1A;
+static inline u8 pred_a(void) { if (camMode >= 0x20 && camMode < 0x22) { return 1; } return 0; }
+static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1A == 0) { return 1; } return 0; }
+void func_80055B60(s16, s16, s32); void setMenuFlags(s32);
+extern s16 camTrackIdx;
+typedef struct { u8 pad[8]; f32 value; } CamFrac;
+typedef struct { f32 x, y, z; u8 pc[0x10]; s32 w; u8 p20[0xC]; } CamTrack;
+extern CamTrack camTracks[];
+
+/* Starts camera track trackId (offset by 5 in camTracks): points the radar at the track's
+ * x/z, saves the current view origin when the mode allows it, sets camMode bit 0x40, loads
+ * the track's fixed-point value into D_800BAB60, then updates the camera. */
+void setCameraTrack(s16 trackId) {
+    camTrackIdx = trackId + 5;
+    if (trackId == 6) {
+        func_80055B60(camTracks[camTrackIdx].x, camTracks[camTrackIdx].z, 3);
+    } else {
+        func_80055B60(camTracks[camTrackIdx].x, camTracks[camTrackIdx].z, 2);
+    }
+    if (camMode < 4 || pred_a() || pred_b()) {
+        savedViewX = viewOrigin;
+        savedViewY = viewOriginY;
+        savedViewZ = viewOriginZ;
+    }
+    {
+        u16 *p = &camMode;
+        if (*p < 0x40) {
+            setMenuFlags(1);
+        }
+        *p |= 0x40;
+    }
+    (*(CamFrac *)&D_800BAB60).value = camTracks[camTrackIdx].w >> 16;
+    (*(CamFrac *)&D_800BAB60).value = ((*(CamFrac *)&D_800BAB60).value - (camTracks[camTrackIdx].w - ((s32) (*(CamFrac *)&D_800BAB60).value << 16))) / 2.0f;
+    func_800166C4();
+}

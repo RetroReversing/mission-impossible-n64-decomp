@@ -26,7 +26,7 @@ void drawTitleText(s32 *, s32);
 void setBlipPos(s16, s16, s16);
 void drawBlip(s32 *, s16, u8);
 s32 beginFrameDl(void);
-void func_8006C0D8(s32);
+void submitGfxTask(s32);
 void func_8006C3A4(s32 *);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
@@ -123,5 +123,5 @@ void func_80049E30(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5) {
     } else if (arg4 & 2) {
         drawChoiceMenu(&g, arg5, 0x274);
     }
-    func_8006C0D8(g);
+    submitGfxTask(g);
 }

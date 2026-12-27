@@ -13,7 +13,7 @@ extern f32 camYaw;
 extern u16 camMode;
 extern u8 D_800BAB8C;
 extern s16 D_800BAB94;
-extern f32 viewOrigin, D_800BABA8, viewOriginZ;
+extern f32 viewOrigin, viewOriginY, viewOriginZ;
 extern Act *camLimitRecs;
 extern Act *D_800BAC70;
 extern Act *D_800BAC74;
@@ -44,7 +44,7 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1
                 func_80012520(0, *D_80086280->a - 1, &cameraState.eye.x, &cameraState.eye.y, &cameraState.eye.z);
                 func_80012520(1, *D_80086280->b - 1, &cameraState.at.x, &cameraState.at.y, &cameraState.at.z);
                 viewOrigin = cameraState.eye.x;
-                D_800BABA8 = cameraState.eye.y;
+                viewOriginY = cameraState.eye.y;
                 viewOriginZ = cameraState.eye.z;
                 camState = cameraState.at.x;
                 D_800BAB10 = cameraState.at.y;

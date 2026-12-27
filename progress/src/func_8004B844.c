@@ -29,7 +29,7 @@ void drawFillRect(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void func_800564D0(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void drawBlip(Cmd **, s16, u8);
 Cmd *beginFrameDl(void);
-void func_8006C0D8(Cmd *);
+void submitGfxTask(Cmd *);
 u32 getFrameCount(void);
 void func_8006C3A4(Cmd **);
 char *strcpy(char *, const char *);
@@ -135,6 +135,6 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
         func_80083560(buf, getString(0x143));
     }
     func_8005227C(&g, 0x71, 0xAE, 0xA8, 0xB, buf);
-    func_8006C0D8(g);
+    submitGfxTask(g);
     return ret;
 }

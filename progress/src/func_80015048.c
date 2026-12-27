@@ -15,7 +15,7 @@ void func_8006E5CC(s8 *, s8 *);
 f32 func_80073A30(f32);
 #define sqrtf __builtin_sqrtf
 extern s32 osTvType;
-extern T D_800BAC50[];
+extern T camTracks[];
 
 extern Cam camState;
 static inline s16 frame_steps(s16 arg0) {
@@ -64,12 +64,12 @@ void func_80015048(void) {
     if (stick_x < -5 || stick_x > 5) {
         yaw = (f32) stick_x * -0.05 * camState.m60 / rate;
     }
-    if (D_800BAC50[camState.m96].type == 1.0f) {
-        if ((yaw > 0.0f && camState.m48 + yaw < D_800BAC50[camState.m96].hi) || (yaw < 0.0f && camState.m48 + yaw > D_800BAC50[camState.m96].lo)) {
+    if (camTracks[camState.m96].type == 1.0f) {
+        if ((yaw > 0.0f && camState.m48 + yaw < camTracks[camState.m96].hi) || (yaw < 0.0f && camState.m48 + yaw > camTracks[camState.m96].lo)) {
             rotateVec2Deg(yaw, &camState.m0C, &camState.m14);
         }
     } else {
-        if (camState.m48 + yaw > D_800BAC50[camState.m96].hi || camState.m48 + yaw < D_800BAC50[camState.m96].lo) {
+        if (camState.m48 + yaw > camTracks[camState.m96].hi || camState.m48 + yaw < camTracks[camState.m96].lo) {
             rotateVec2Deg(yaw, &camState.m0C, &camState.m14);
         }
     }
@@ -118,7 +118,7 @@ void func_80015048(void) {
         fireWeapon(0x19);
     }
     {
-        s32 w = D_800BAC50[camState.m96].w;
+        s32 w = camTracks[camState.m96].w;
         if (camState.m68 > (w >> 16)) {
             camState.m68 = w >> 16;
         }

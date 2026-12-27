@@ -31,7 +31,7 @@ M2C_UNK updateFade(s32 *);                       /* extern */
 M2C_UNK func_80063480(s16);                         /* extern */
 M2C_UNK drawBlip(s32 *, s16, M2C_UNK);         /* extern */
 s32 beginFrameDl();                                /* extern */
-M2C_UNK func_8006C0D8(s32);                         /* extern */
+M2C_UNK submitGfxTask(s32);                         /* extern */
 M2C_UNK func_8006C2F0();                            /* extern */
 M2C_UNK func_8006C3A4(s32 *);                       /* extern */
 
@@ -50,7 +50,7 @@ void func_8003B590(s16 arg0, s16 arg1, s16 arg2) {
         func_8006C3A4(&sp10);
         drawBlip(&sp10, arg0, 0xFF);
         updateFade(&sp10);
-        func_8006C0D8(sp10);
+        submitGfxTask(sp10);
         if (!(timerExpired(2) & 0xFF)) {
             if (!(func_80048C68() & 0xFF) || !(timerExpired(0) & 0xFF) || !(getButtonsPressed() & 0x1000)) {
                 continue;
@@ -64,7 +64,7 @@ void func_8003B590(s16 arg0, s16 arg1, s16 arg2) {
         func_8006C3A4(&sp10);
         drawBlip(&sp10, arg0, 0xFF);
         updateFade(&sp10);
-        func_8006C0D8(sp10);
+        submitGfxTask(sp10);
     }
     func_8006C2F0();
     func_80063520(arg0);

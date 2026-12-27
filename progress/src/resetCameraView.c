@@ -5,7 +5,7 @@ extern u16 camMode;
 extern u8 D_800BAB8A;
 extern s16 D_800BAB58;
 extern f32 savedViewX, savedViewY, savedViewZ, D_800BAB30, D_800BAB34, D_800BAB38;
-extern f32 viewOrigin, D_800BABA8, viewOriginZ, camSnapX, camRailParam, camSnapZ, D_800BABBC, D_800BABC0, D_800BABC4;
+extern f32 viewOrigin, viewOriginY, viewOriginZ, camSnapX, camRailParam, camSnapZ, D_800BABBC, D_800BABC0, D_800BABC4;
 extern Pos7C *camTarget;
 extern Obj80 *D_800BAB80;
 s32 findAreaHeight(s32, s32, s32, s32);
@@ -22,11 +22,11 @@ void updateObjCam(s16, f32, f32, f32);
         }
         updateObjCam(D_800BAB58, D_800BAB30, D_800BAB34, D_800BAB38);
         viewOrigin = camSnapX = D_800BABBC;
-        D_800BABA8 = camRailParam = D_800BABC0;
+        viewOriginY = camRailParam = D_800BABC0;
         viewOriginZ = camSnapZ = D_800BABC4;
     } else {
         viewOrigin = camSnapX = savedViewX;
-        D_800BABA8 = camRailParam = savedViewY;
+        viewOriginY = camRailParam = savedViewY;
         viewOriginZ = camSnapZ = savedViewZ;
         func_80013478(0, D_800BAB80->x, *(f32 *)((s8 *)camTarget + 0x1C) + 70.0f, D_800BAB80->z);
     }

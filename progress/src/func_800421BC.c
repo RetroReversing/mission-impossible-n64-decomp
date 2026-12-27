@@ -8,7 +8,7 @@ void func_80023670(s32);
 void func_80023684(f32);
 s32 func_80055B88(void);
 void func_80055B7C(s32);
-void func_80010178(s16);
+void setCameraTrack(s16);
 u16 getButtonsPressed(void);
 u16 func_8000EB20(void);
 s32 getFrameCount(void);
@@ -103,7 +103,7 @@ void func_800421BC(s32 arg0) {
                     savedCamState = func_80055B88();
                 }
                 func_80055B7C(0);
-                func_80010178(1);
+                setCameraTrack(1);
                 D_80089424 = 1;
             }
         } else if (D_80089424 == 0) {
@@ -113,7 +113,7 @@ void func_800421BC(s32 arg0) {
                 savedCamState = func_80055B88();
             }
             func_80055B7C(0);
-            func_80010178(2);
+            setCameraTrack(2);
             D_80089424 = 1;
         }
         if (getButtonsPressed() & 0x4000) {
@@ -182,7 +182,7 @@ void func_800421BC(s32 arg0) {
                                 savedCamState = func_80055B88();
                             }
                             func_80055B7C(0);
-                            func_80010178(1);
+                            setCameraTrack(1);
                         } else if (slotTable[lastActiveSlot].kind == 0x26) {
                             func_80023670(0);
                             func_80023684(16000.0f);
@@ -190,7 +190,7 @@ void func_800421BC(s32 arg0) {
                                 savedCamState = func_80055B88();
                             }
                             func_80055B7C(0);
-                            func_80010178(2);
+                            setCameraTrack(2);
                         } else if (func_8000EB20() & 0x40) {
                             func_8003C4EC(1);
                             clearCameraMode(0x40);

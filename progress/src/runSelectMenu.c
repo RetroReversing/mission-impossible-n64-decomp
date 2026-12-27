@@ -39,7 +39,7 @@ void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 void func_80051ED8(Cmd **, s32, s16 *, u16, u16, u16, s16);
 u8 runSelectMenuIntro(Cmd **);
-void func_8006C0D8(Cmd *);
+void submitGfxTask(Cmd *);
 s32 func_8006E530(void);
 u16 getButtonsPressed(void);
 void playSoundAt(u16, void *, u16);
@@ -140,7 +140,7 @@ s32 runSelectMenu(s16 arg0) {
             if (iconMode) {
                 finished = runSelectMenuIntro(&dl);
             }
-            func_8006C0D8(dl);
+            submitGfxTask(dl);
             if (ready()) {
                 pressed = getButtonsPressed();
                 if ((getButtonsPressed() & 0x1000) || finished) {

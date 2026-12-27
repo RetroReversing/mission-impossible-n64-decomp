@@ -21,7 +21,7 @@ s32 textWidth(s32);
 s32 drawText(s32 *, s16, s32, s32, s32);
 s32 func_8006E35C(s32);
 void updateFade(s32 *);
-void func_8006C0D8(s32);
+void submitGfxTask(s32);
 u8 timerExpired(s32);
 s32 getButtonsPressed(void);
 void playSoundAt(s32, s32, s32);
@@ -83,7 +83,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         drawTitle(&dl, func_80028820(textTable, menuTitles[lastMenuSel].title));
         func_8006E35C(func_80035DCC());
         updateFade(&dl);
-        func_8006C0D8(dl);
+        submitGfxTask(dl);
     } while (!timerExpired(0) && !(getButtonsPressed() & 0x1000));
     timerStart(0, 0x14);
     playSoundAt(0x4B, 0, 0);
@@ -97,7 +97,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         drawBlip(&dl, menuScreenModels[variant + 7].id, 0xFF);
         drawTitle(&dl, func_80028820(textTable, menuTitles[lastMenuSel].title));
         updateFade(&dl);
-        func_8006C0D8(dl);
+        submitGfxTask(dl);
     } while (!timerExpired(0) && !(getButtonsPressed() & 0x1000));
     startFadeOut(5);
     while (isFadeActive()) {
@@ -109,7 +109,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         drawBlip(&dl, menuScreenModels[variant + 7].id, 0xFF);
         drawTitle(&dl, func_80028820(textTable, menuTitles[lastMenuSel].title));
         updateFade(&dl);
-        func_8006C0D8(dl);
+        submitGfxTask(dl);
     }
     func_8006C2F0();
     func_800286B8(textTable);

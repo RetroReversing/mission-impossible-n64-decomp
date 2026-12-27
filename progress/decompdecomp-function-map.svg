@@ -677,7 +677,7 @@
 <g><title>addCamAngleLimit: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010178: {&#x27;matched&#x27;: 1}</title>
+<g><title>setCameraTrack: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80010394: {&#x27;matched&#x27;: 1}</title>
@@ -1517,7 +1517,7 @@
 <g><title>func_8003A630: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A658: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMenuFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003A670: {&#x27;matched&#x27;: 1}</title>
@@ -2411,7 +2411,7 @@
 <g><title>func_80054260: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054268: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncObjBoxToBody: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80054480: {&#x27;matched&#x27;: 1}</title>
@@ -3845,7 +3845,7 @@
 <g><title>beginFrameDl: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006C0D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>submitGfxTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006C2F0: {&#x27;matched&#x27;: 1}</title>

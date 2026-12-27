@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798336778.2172081,
- "revision": 2057,
+ "saved_at": 1798336876.5297751,
+ "revision": 2061,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "314848:2147795424": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "drawChoiceMenu",
-   "vram": 2147795424
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "func_80000450": {
@@ -1458,8 +1444,7 @@
   "func_8000EC2C": {
    "vram": 2147544108,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EC2C.c"
+   "readable": false
   },
   "getViewOrigin": {
    "vram": 2147544136,
@@ -1514,8 +1499,7 @@
   "getCamLookVec": {
    "vram": 2147544444,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/getCamLookVec.c"
+   "readable": false
   },
   "func_8000EDDC": {
    "vram": 2147544540,
@@ -1538,8 +1522,7 @@
   "func_8000EE64": {
    "vram": 2147544676,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8000EE64.c"
+   "readable": false
   },
   "func_8000EF90": {
    "vram": 2147544976,
@@ -1593,10 +1576,10 @@
    "matched_by": "manual-ae9450643a7a4629",
    "readable": true
   },
-  "func_80010178": {
+  "setCameraTrack": {
    "vram": 2147549560,
    "matched_by": "manual-d2c207aabaec4285",
-   "readable": false
+   "readable": true
   },
   "func_80010394": {
    "vram": 2147550100,
@@ -1661,8 +1644,7 @@
   "func_800120D4": {
    "vram": 2147557588,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_800120D4.c"
+   "readable": false
   },
   "func_80012174": {
    "vram": 2147557748,
@@ -1707,8 +1689,7 @@
   "func_80012D2C": {
    "vram": 2147560748,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_80012D2C.c"
+   "readable": false
   },
   "boxInViewCone": {
    "vram": 2147561076,
@@ -1790,8 +1771,7 @@
   "func_80014E74": {
    "vram": 2147569268,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80014E74.c"
+   "readable": false
   },
   "func_80015048": {
    "vram": 2147569736,
@@ -2002,7 +1982,7 @@
   "collectNearbyAreas": {
    "vram": 2147611084,
    "matched_by": "manual-4a2b792f1b7f4e78",
-   "readable": false
+   "readable": true
   },
   "func_8001F3E8": {
    "vram": 2147611624,
@@ -3199,7 +3179,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8003A658": {
+  "setMenuFlags": {
    "vram": 2147722840,
    "matched_by": "autopilot",
    "readable": false
@@ -3840,8 +3820,7 @@
   "updateSelectedSlot": {
    "vram": 2147759464,
    "matched_by": "manual-71237e2342334db7",
-   "readable": true,
-   "build": "src/camera/updateSelectedSlot.c"
+   "readable": true
   },
   "func_800438F0": {
    "vram": 2147760368,
@@ -4870,11 +4849,10 @@
    "readable": false,
    "build": "src/main/func_80054260.c"
   },
-  "func_80054268": {
+  "syncObjBoxToBody": {
    "vram": 2147828328,
    "matched_by": "manual-a0bfa2612039464b",
-   "readable": false,
-   "build": "src/main/func_80054268.c"
+   "readable": true
   },
   "func_80054480": {
    "vram": 2147828864,
@@ -6712,8 +6690,7 @@
   "func_800606CC": {
    "vram": 2147878604,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800606CC.c"
+   "readable": false
   },
   "func_80060730": {
    "vram": 2147878704,
@@ -7659,11 +7636,10 @@
    "readable": false,
    "build": "src/main/beginFrameDl.c"
   },
-  "func_8006C0D8": {
+  "submitGfxTask": {
    "vram": 2147926232,
    "matched_by": "manual-722ce992ef804250",
-   "readable": false,
-   "build": "src/main/func_8006C0D8.c"
+   "readable": false
   },
   "func_8006C2F0": {
    "vram": 2147926768,
@@ -7680,8 +7656,7 @@
   "func_8006C33C": {
    "vram": 2147926844,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006C33C.c"
+   "readable": false
   },
   "func_8006C358": {
    "vram": 2147926872,
@@ -7740,8 +7715,7 @@
   "func_8006C840": {
    "vram": 2147928128,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006C840.c"
+   "readable": false
   },
   "func_8006C84C": {
    "vram": 2147928140,
@@ -9280,8 +9254,7 @@
   "_loadOutputBuffer": {
    "vram": 2147996804,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/_loadOutputBuffer.c"
+   "readable": true
   },
   "_loadBuffer": {
    "vram": 2147997340,
@@ -11059,7 +11032,7 @@
    "status": "open"
   },
   {
-   "name": "func_80010178",
+   "name": "setCameraTrack",
    "vram": 2147549560,
    "size": 540,
    "status": "open"
@@ -12739,7 +12712,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003A658",
+   "name": "setMenuFlags",
    "vram": 2147722840,
    "size": 24,
    "status": "open"
@@ -14527,7 +14500,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054268",
+   "name": "syncObjBoxToBody",
    "vram": 2147828328,
    "size": 536,
    "status": "open"
@@ -17395,7 +17368,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C0D8",
+   "name": "submitGfxTask",
    "vram": 2147926232,
    "size": 536,
    "status": "open"
@@ -20301,6 +20274,12 @@
    "kind": "func"
   },
   {
+   "name": "setCameraTrack",
+   "address": 2147549560,
+   "size": 540,
+   "kind": "func"
+  },
+  {
    "name": "updateCameraOcclusion",
    "address": 2147550232,
    "size": 596,
@@ -20646,6 +20625,12 @@
    "name": "addCollisionSlots",
    "address": 2147718792,
    "size": 1592,
+   "kind": "func"
+  },
+  {
+   "name": "setMenuFlags",
+   "address": 2147722840,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -21021,6 +21006,12 @@
    "kind": "func"
   },
   {
+   "name": "syncObjBoxToBody",
+   "address": 2147828328,
+   "size": 536,
+   "kind": "func"
+  },
+  {
    "name": "loadCachedBank",
    "address": 2147830924,
    "size": 648,
@@ -21096,6 +21087,12 @@
    "name": "checkSightCondition",
    "address": 2147845528,
    "size": 900,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSpawnShot",
+   "address": 2147847260,
+   "size": 536,
    "kind": "func"
   },
   {
@@ -21336,6 +21333,12 @@
    "name": "beginFrameDl",
    "address": 2147926104,
    "size": 128,
+   "kind": "func"
+  },
+  {
+   "name": "submitGfxTask",
+   "address": 2147926232,
+   "size": 536,
    "kind": "func"
   },
   {
@@ -23187,6 +23190,12 @@
    "kind": "data"
   },
   {
+   "name": "gfxMaxDlWords",
+   "address": 2148067064,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "textSpacing",
    "address": 2148067080,
    "size": 2,
@@ -23751,6 +23760,18 @@
    "kind": "bss"
   },
   {
+   "name": "gfxState",
+   "address": 2148146760,
+   "size": 208,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxTaskIdx",
+   "address": 2148147000,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
    "name": "curFont",
    "address": 2148149108,
    "size": 12,
@@ -24189,8 +24210,20 @@
    "kind": "bss"
   },
   {
+   "name": "camTrackIdx",
+   "address": 2148248470,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "viewOrigin",
    "address": 2148248484,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "viewOriginY",
+   "address": 2148248488,
    "size": 4,
    "kind": "bss"
   },
@@ -24222,6 +24255,12 @@
    "name": "camLimitRecs",
    "address": 2148248644,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "camTracks",
+   "address": 2148248656,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -28874,7 +28913,7 @@
   },
   {
    "address": 2148248656,
-   "type": "T[]",
+   "type": "CamTrack[]",
    "source": "match"
   },
   {
@@ -29173,6 +29212,7 @@
  "source_folders": {
   "__osDevMgrMain": "disk",
   "__osLeoInterrupt": "disk",
+  "_loadOutputBuffer": "audio",
   "_pullSubFrame": "audio",
   "addCamAngleLimit": "camera",
   "addCollisionSlots": "collision",
@@ -29201,6 +29241,7 @@
   "clearCameraMode": "camera",
   "collectActiveRects": "collision",
   "collectAreaBoxes": "collision",
+  "collectNearbyAreas": "collision",
   "collectVisibleActors": "ai",
   "computeRampRate": "audio",
   "cordicSinCos": "audio",
@@ -29288,6 +29329,7 @@
   "scriptSpawnEffect": "gfx",
   "selectMenuSubItem": "menu",
   "setCameraRail": "camera",
+  "setCameraTrack": "camera",
   "setEntryBounds": "collision",
   "setObjRotation": "ai",
   "setSightTarget": "collision",
@@ -29302,6 +29344,7 @@
   "stepAnim": "ai",
   "sweepHitBodyCylinder": "collision",
   "sweepHitBoxFace": "collision",
+  "syncObjBoxToBody": "collision",
   "traceGridLine": "ai",
   "turnToAngle": "ai",
   "updateActorMotion": "ai",

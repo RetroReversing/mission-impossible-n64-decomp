@@ -107,7 +107,7 @@ u32 func_8006BD28(void);
 s32 func_8006BDEC(void);
 void func_8006BF10(s32);
 Cmd *beginFrameDl(void);
-void func_8006C0D8(Cmd *);
+void submitGfxTask(Cmd *);
 void func_8006C2F0(void);
 void func_8006C31C(void);
 s32 getFrameCount(void);
@@ -159,7 +159,7 @@ static inline void drawBlank(void) {
     func_8006C494(&gfx);
     func_8006C3A4(&gfx);
     updateCameraMatrices(&gfx);
-    func_8006C0D8(gfx);
+    submitGfxTask(gfx);
 }
 
 static inline s32 stageNumber(void) {
@@ -353,7 +353,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             drawFps(&gfx, frame - last);
         }
         last = frame;
-        func_8006C0D8(gfx);
+        submitGfxTask(gfx);
         func_80014080();
         if (D_800A98C8 != 0) {
             func_8006C2F0();
