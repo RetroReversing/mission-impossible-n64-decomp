@@ -3878,7 +3878,7 @@
 <g><title>func_8006C494: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006C58C: {&#x27;matched&#x27;: 1}</title>
+<g><title>gfxInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006C788: {&#x27;matched&#x27;: 1}</title>
@@ -3893,7 +3893,7 @@
 <g><title>func_8006C860: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006C86C: {&#x27;matched&#x27;: 1}</title>
+<g><title>gfxThreadMain: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006C990: {&#x27;matched&#x27;: 1}</title>
@@ -4082,7 +4082,7 @@
 <g><title>chanUpdateLimit: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>Env_Update: {&#x27;matched&#x27;: 1}</title>
+<g><title>envStepRamp: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80070C38: {&#x27;matched&#x27;: 1}</title>

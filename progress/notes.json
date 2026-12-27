@@ -2999,7 +2999,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3976e80b7af3d7edab1b2ef54c3f24dcd4501ce7ae681d2bdba368b3b9274006"
  },
  {
-  "function": "func_8006C86C",
+  "function": "gfxThreadMain",
   "text": "Best 1510 (79.0%, revision 6791a1bf399f35d66793). Structure: for(;;){ osRecvMesg; switch(*sp10) } with cases 1 (D_800A1F3C += 1), 4 (D_800A1E44=1; call D_800A1E40 if non-NULL), 0x65 (D_800A1F3A=0), 0x64 (*flag=0 with flag=&D_800A1F39 local). Case order 1,4,0x65,0x64 beat 4,1,0x64,0x65. A plain if-chain scored 4008 (frame 0x20, wrong). Remaining diff: target frame is 0x30 and saves ra,s0..s4; target keeps &D_800A1F39 hoisted in $s1 and the 0x64 store is 'sb $zero,($s1)', while ours rematerializes the address into $s4 inside the loop. Constants 4/0x64/0x65 are held in s-regs in the target.",
   "by": "claude-haiku-79",
   "created_at": 1797198497.631815,
@@ -3429,7 +3429,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1b6f870300002838b168fbb97ea7a6b95d861f5ed2f0490511b56d2ce746e2c2"
  },
  {
-  "function": "func_8006C58C",
+  "function": "gfxInit",
   "text": "Best 1205 at revision 00f90d61b62d2e6b5733. Gain from splitting `(func_8006BD28() - 0x50) - var_s2` into `temp_a = func_8006BD28() - 0x50; temp_s0 = func_8006B790(temp_a - var_s2);` (1360 -> 1205); gcc 2.7.2 folds the parenthesised form into `f() - (var_s2 + 0x50)`. Tried `*(s8 *)&D_800A1F39 = 0;` for the pointer store: no effect. try_local_repairs (verified_caller_prototype, pure_value_chain_inline, call_argument_scratch_local): none improved. Remaining diff: the target loads D_8008E6F4 (the if flag) between the D_800A1F39 and D_800A1F3A zero stores, and uses one shared `addiu -0x40` for both ands; candidate has two copies. The 1F39 store is done through a pointer register in the target (lui/addiu/sb ($v1)).\nsplit temp_a for the -0x50 subtraction; pointer-style store to D_800A1F39\n1360 -> 1205; pointer store no change; local repairs no change",
   "by": "claude-haiku-78",
   "created_at": 1797205133.0819662,
@@ -7360,7 +7360,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af571bac3e944cad0df65288ab93f294bb17ad712f666da2b2fcb520d3536206"
  },
  {
-  "function": "func_8006C86C",
+  "function": "gfxThreadMain",
   "text": "Best plain C 1510 -> 830 (mi-62): cases written 1, 0x64, 0x65, 4; `u8 *flag = &D_800A1F39` set before the loop and again after osRecvMesg (as matched func_8006C2F0 re-sets its pointer); `*flag = 0` in case 0x64. No fences.\nWhat is left points at RAM declared volatile in the original, which the user does not allow for matching, so it stays open:\n(1) case 1 ends `sw D_800A1F3C; lui; j; lw $v0, D_800A1F3C`: the counter is read back and the result is never used. flow.c insn_dead_p deletes such a load unless the MEM is volatile; cse would also have replaced it by the stored register.\n(2) `beq $v1,$s3; nop` with `sb $zero,0($s1)` first at its target: ours is always beql with the store stolen into the slot; reorg.c refuses that only for a volatile memory reference.\n(3) D_800A1F39's address stays in a register for its single use, hoisted after the case constants; combine/cse fold it into %hi/%lo for a plain byte (volatile_ok = 0 keeps it). Matched func_8006C58C already declares D_800A1F39 volatile.\nTried in plain C (about 750 spellings): s8/u8, scalar/array/struct member at 0x800A1F38, pointer set at five places, ++/+=/two-step, for/while, continue/break: 1120-1226, struct member for the counter 1145, 830 the best. All three globals are ordinary RAM, not hardware registers.\nLibrary chain from the old best: run_weight_scope 1020, then a volatile rule (extern_step_volatile_readback) 760, switch_case_order 570 at the judging cap. That branch was not submitted.",
   "by": "manual-eec43b871438410d",
   "created_at": 1798258563.109506,
@@ -7426,6 +7426,14 @@
   "text": "Renamed gfxState, gfxTaskIdx, gfxMaxDlWords, and the function to submitGfxTask (all still match). polish_function refused the local renames (multi-declarations). A make_readable source without the header prelude failed to compile; retry with the full declaration block kept.",
   "by": "claude-haiku-263",
   "created_at": 1798336861.916666,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_80027080",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted for readability. Unknowns: func_800025A8/func_800025C0 (current item lookup, +0x6A is an id field), D_800862B0 bit meanings (4, 2, 1), and the sound-id switch (0x7D/0x7E/0x5F). Needs those named first.",
+  "by": "claude-haiku-262",
+  "created_at": 1798337313.351552,
   "score_before": 0,
   "score_after": 0
  }

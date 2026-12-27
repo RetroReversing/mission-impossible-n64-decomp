@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800A1F18;
+extern M2C_UNK gfxFb0;
 extern u8 gfxTaskIdx;
 
 s32 func_8006C33C(void) {
-    return *(&D_800A1F18 + gfxTaskIdx);
+    return *(&gfxFb0 + gfxTaskIdx);
 }

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337264.873705,
- "revision": 2078,
+ "saved_at": 1798337347.60388,
+ "revision": 2081,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -7592,14 +7592,12 @@
   "func_8006BF10": {
    "vram": 2147925776,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8006BF10.c"
+   "readable": false
   },
   "func_8006BF4C": {
    "vram": 2147925836,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8006BF4C.c"
+   "readable": false
   },
   "func_8006C04C": {
    "vram": 2147926092,
@@ -7610,8 +7608,7 @@
   "beginFrameDl": {
    "vram": 2147926104,
    "matched_by": "manual-af93291b2f704175",
-   "readable": false,
-   "build": "src/main/beginFrameDl.c"
+   "readable": false
   },
   "submitGfxTask": {
    "vram": 2147926232,
@@ -7638,8 +7635,7 @@
   "func_8006C358": {
    "vram": 2147926872,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006C358.c"
+   "readable": false
   },
   "getFrameCount": {
    "vram": 2147926884,
@@ -7668,26 +7664,22 @@
   "func_8006C3A4": {
    "vram": 2147926948,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006C3A4.c"
+   "readable": false
   },
   "func_8006C494": {
    "vram": 2147927188,
    "matched_by": "manual-aa27772e5bdf4e10",
-   "readable": false,
-   "build": "src/main/func_8006C494.c"
+   "readable": false
   },
-  "func_8006C58C": {
+  "gfxInit": {
    "vram": 2147927436,
    "matched_by": "manual-921bb9f2afe74e77",
-   "readable": false,
-   "build": "src/main/func_8006C58C.c"
+   "readable": true
   },
   "func_8006C788": {
    "vram": 2147927944,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8006C788.c"
+   "readable": false
   },
   "func_8006C840": {
    "vram": 2147928128,
@@ -7706,11 +7698,10 @@
    "readable": false,
    "build": "src/main/func_8006C860.c"
   },
-  "func_8006C86C": {
+  "gfxThreadMain": {
    "vram": 2147928172,
    "matched_by": "manual-56a4e2e7f0924aae",
-   "readable": false,
-   "build": "src/main/func_8006C86C.c"
+   "readable": false
   },
   "func_8006C990": {
    "vram": 2147928464,
@@ -8060,11 +8051,10 @@
    "readable": false,
    "build": "src/main/chanUpdateLimit.c"
   },
-  "Env_Update": {
+  "envStepRamp": {
    "vram": 2147945028,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/Env_Update.c"
+   "readable": true
   },
   "func_80070C38": {
    "vram": 2147945528,
@@ -17405,7 +17395,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C58C",
+   "name": "gfxInit",
    "vram": 2147927436,
    "size": 508,
    "status": "open"
@@ -17435,7 +17425,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C86C",
+   "name": "gfxThreadMain",
    "vram": 2147928172,
    "size": 288,
    "status": "open"
@@ -17813,7 +17803,7 @@
    "status": "open"
   },
   {
-   "name": "Env_Update",
+   "name": "envStepRamp",
    "vram": 2147945028,
    "size": 500,
    "status": "open"
@@ -21481,7 +21471,7 @@
    "kind": "func"
   },
   {
-   "name": "Env_Update",
+   "name": "envStepRamp",
    "address": 2147945028,
    "size": 500,
    "kind": "func"
@@ -25771,7 +25761,7 @@
   },
   {
    "address": 2148067048,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -27971,7 +27961,7 @@
   },
   {
    "address": 2148146976,
-   "type": "s32[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -27996,17 +27986,17 @@
   },
   {
    "address": 2148147000,
-   "type": "volatile u8",
+   "type": "s8",
    "source": "match"
   },
   {
    "address": 2148147001,
-   "type": "u8[]",
+   "type": "volatile u8[]",
    "source": "match"
   },
   {
    "address": 2148147002,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -28056,7 +28046,7 @@
   },
   {
    "address": 2148149032,
-   "type": "ScMsg_[]",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -29561,6 +29551,7 @@
   "eepromWriteBlocks": "save",
   "emitCameraMatrices": "camera",
   "engineTaskOp": "ai",
+  "envStepRamp": "audio",
   "findAreaHeight": "collision",
   "findPathAStar": "ai",
   "findSweepHit": "collision",
@@ -29571,6 +29562,7 @@
   "getPathNeighbor": "ai",
   "getRefDistance": "ai",
   "getSoundVolumeAndPan": "audio",
+  "gfxInit": "gfx",
   "guLookAtF": "camera",
   "guLookAtHiliteF": "gfx",
   "inflateBlock": "disk",

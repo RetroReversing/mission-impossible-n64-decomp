@@ -36,8 +36,8 @@ extern void *D_800A1F30;
 extern void *D_800A1F34;
 extern volatile u8 gfxTaskIdx;
 extern u8 D_800A1F39[];
-extern u8 D_800A2300[];
-extern u8 D_800A2710[];
+extern u8 gfxThreadStack[];
+extern u8 gfxMsgQueue[];
 extern ScMsg_ D_800A2728[];
 
 /* Ends the display list with an end-DL and a sync command, records its size, fills the current
@@ -63,7 +63,7 @@ void submitGfxTask(Gfx_ *dl) {
     task->list.ucode = D_800A1F30;
     task->list.ucode_data = D_800A1F34;
     task->list.ucode_data_size = 0x800;
-    task->list.dram_stack = D_800A2300;
+    task->list.dram_stack = gfxThreadStack;
     task->list.dram_stack_size = 0x400;
     task->list.output_buff = D_8008E6E8;
     task->list.output_buff_size = D_8008E6E8 + 0x8000;
@@ -71,7 +71,7 @@ void submitGfxTask(Gfx_ *dl) {
     task->list.yield_data_size = 0xC00;
     task->next = NULL;
     task->flags = 0x63;
-    task->msgQ = D_800A2710;
+    task->msgQ = gfxMsgQueue;
     task->msg = &D_800A2728[gfxTaskIdx];
     task->framebuffer = gfxState.fb[gfxTaskIdx];
     osWritebackDCache(gfxState.gfx[gfxTaskIdx], dlWords);
