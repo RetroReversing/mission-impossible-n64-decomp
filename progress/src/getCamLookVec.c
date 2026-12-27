@@ -24,9 +24,9 @@ extern f32 viewOrigin;
 extern f32 viewOriginY;
 extern f32 viewOriginZ;
 
-void getCamLookVec(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) (viewOrigin - camState);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) (viewOriginY - camPosY);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) (viewOriginZ - camPosZ);
+/* Writes the normalized vector from the camera position to the view origin into outVec. */ void getCamLookVec(void *outVec) {
+    M2C_FIELD(outVec, f32 *, 0) = (f32) (viewOrigin - camState);
+    M2C_FIELD(outVec, f32 *, 4) = (f32) (viewOriginY - camPosY);
+    M2C_FIELD(outVec, f32 *, 8) = (f32) (viewOriginZ - camPosZ);
     normalizeVec3();
 }

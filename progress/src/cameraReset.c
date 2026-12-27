@@ -13,7 +13,7 @@ extern f32 D_800BAB70;
 extern f32 D_800BAB74;
 extern s8 camMtxSide;
 extern s8 D_800BAB86;
-extern s8 D_800BAB87;
+extern s8 camOverrideFlag;
 extern s8 D_800BAB88;
 extern s8 D_800BAB89;
 extern s8 D_800BAB8A;
@@ -29,7 +29,7 @@ extern f32 camSnapZ;
 void cameraReset(void) {
     f32 zero = 0.0f;
 
-    D_800BAB87 = 1;
+    camOverrideFlag = 1;
     camMode = 0;
     camMtxSide = 0;
     D_800BAB88 = 0;

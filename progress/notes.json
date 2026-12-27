@@ -1884,7 +1884,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c64810dceb9d4d6c7636dc5783b614415b96fda66eda09e9044bed215b2f0eaa"
  },
  {
-  "function": "func_8004321C",
+  "function": "isWeaponActor",
   "text": "Near match (best 30, revision fd65c85c112064b4f564). Only register allocation differs: target loads D_80089412 into v0, tests it, then copies v0 to a1 after the key load, and i sits in v1. Tried ~9 source variants (u16/u32 count, n-temp copy, null-test first, reordering key/i/count, goto shared return, s32 i, while vs do-while); none beat 30. Local repairs (branch_orientation, narrow_widening, shared_return) gave 450-725. Reason for stopping: the remaining diff is a register-copy pattern no source variant has reproduced.\nu32 count do-while early-return loop (score 30, best)\nregister allocation only: count in a1 instead of a v0 temp copied to a1 after the key load",
   "by": "claude-haiku-79",
   "created_at": 1797186136.969692,
@@ -7001,7 +7001,7 @@
   "score_after": 250
  },
  {
-  "function": "func_8004321C",
+  "function": "isWeaponActor",
   "text": "Swapping key and index initialization scored 205; widening the index scored 430. Local loop-weight variants remained at 10. Remaining mismatch is ordering of two register moves.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798026624.376519,

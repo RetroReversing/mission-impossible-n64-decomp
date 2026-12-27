@@ -22,9 +22,10 @@ s16 getObjAgeSeconds(s32);                             /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-s16 func_80059138(void *arg0, M2C_UNK arg1) {
+/* Script op: returns the age in seconds of the actor of the interactor whose id is in stack slot 2, searched in the interactor list of obj's target. */
+s16 scriptGetInteractorAge(void *obj, M2C_UNK script) {
     s32 temp_s0;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    return getObjAgeSeconds(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))));
+    temp_s0 = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
+    return getObjAgeSeconds(getActor(findInteractor(temp_s0, scriptStackTop(script, 2))));
 }

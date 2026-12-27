@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798351690.025881,
- "revision": 2484,
+ "saved_at": 1798351756.843461,
+ "revision": 2486,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "406044:2147886620": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "requestInteractorState",
-   "vram": 2147886620
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -1415,7 +1401,7 @@
   "getCamLookVec": {
    "vram": 2147544444,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8000EDDC": {
    "vram": 2147544540,
@@ -1444,11 +1430,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8000F090": {
+  "setCamModeOverride": {
    "vram": 2147545232,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000F090.c"
+   "readable": true
   },
   "clearCameraMode": {
    "vram": 2147545328,
@@ -3530,7 +3515,7 @@
    "matched_by": "claude-haiku-78",
    "readable": false
   },
-  "func_8004321C": {
+  "isWeaponActor": {
    "vram": 2147758620,
    "matched_by": "manual-25b90d90684442be",
    "readable": false
@@ -5181,15 +5166,15 @@
    "readable": false,
    "build": "src/main/func_800590DC.c"
   },
-  "func_80059138": {
+  "scriptGetInteractorAge": {
    "vram": 2147848504,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80059198": {
+  "scriptGetInteractorAgeTenths": {
    "vram": 2147848600,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptAngleBetween": {
    "vram": 2147848696,
@@ -5207,11 +5192,10 @@
    "readable": false,
    "build": "src/main/func_80059384.c"
   },
-  "func_800593A4": {
+  "scriptInteractorHasWeapon": {
    "vram": 2147849124,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800593A4.c"
+   "readable": true
   },
   "func_80059404": {
    "vram": 2147849220,
@@ -5268,11 +5252,10 @@
    "readable": false,
    "build": "src/main/func_80059988.c"
   },
-  "func_800599A8": {
+  "scriptIsInteractorActorFlagSet": {
    "vram": 2147850664,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800599A8.c"
+   "readable": true
   },
   "scriptGetActorAnimPercent": {
    "vram": 2147850760,
@@ -5824,8 +5807,7 @@
   "func_8005E360": {
    "vram": 2147869536,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005E360.c"
+   "readable": false
   },
   "scriptStartActorPairCam": {
    "vram": 2147869580,
@@ -7304,7 +7286,7 @@
   "queueRumble": {
    "vram": 2147937224,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_8006EC2C": {
    "vram": 2147937324,
@@ -10234,7 +10216,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000F090",
+   "name": "setCamModeOverride",
    "vram": 2147545232,
    "size": 96,
    "status": "open"
@@ -12610,7 +12592,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004321C",
+   "name": "isWeaponActor",
    "vram": 2147758620,
    "size": 88,
    "status": "open"
@@ -14476,13 +14458,13 @@
    "status": "open"
   },
   {
-   "name": "func_80059138",
+   "name": "scriptGetInteractorAge",
    "vram": 2147848504,
    "size": 96,
    "status": "open"
   },
   {
-   "name": "func_80059198",
+   "name": "scriptGetInteractorAgeTenths",
    "vram": 2147848600,
    "size": 96,
    "status": "open"
@@ -14506,7 +14488,7 @@
    "status": "open"
   },
   {
-   "name": "func_800593A4",
+   "name": "scriptInteractorHasWeapon",
    "vram": 2147849124,
    "size": 96,
    "status": "open"
@@ -14572,7 +14554,7 @@
    "status": "open"
   },
   {
-   "name": "func_800599A8",
+   "name": "scriptIsInteractorActorFlagSet",
    "vram": 2147850664,
    "size": 96,
    "status": "open"
@@ -19998,6 +19980,12 @@
    "kind": "func"
   },
   {
+   "name": "setCamModeOverride",
+   "address": 2147545232,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "clearCameraMode",
    "address": 2147545328,
    "size": 944,
@@ -21354,6 +21342,12 @@
    "kind": "func"
   },
   {
+   "name": "isWeaponActor",
+   "address": 2147758620,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "findWeaponRecord",
    "address": 2147758708,
    "size": 100,
@@ -22374,6 +22368,18 @@
    "kind": "func"
   },
   {
+   "name": "scriptGetInteractorAge",
+   "address": 2147848504,
+   "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "scriptGetInteractorAgeTenths",
+   "address": 2147848600,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "scriptAngleBetween",
    "address": 2147848696,
    "size": 240,
@@ -22383,6 +22389,12 @@
    "name": "scriptGetSupportTaskId",
    "address": 2147848936,
    "size": 156,
+   "kind": "func"
+  },
+  {
+   "name": "scriptInteractorHasWeapon",
+   "address": 2147849124,
+   "size": 96,
    "kind": "func"
   },
   {
@@ -22413,6 +22425,12 @@
    "name": "scriptActorInRect",
    "address": 2147850508,
    "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "scriptIsInteractorActorFlagSet",
+   "address": 2147850664,
+   "size": 96,
    "kind": "func"
   },
   {
@@ -28398,6 +28416,18 @@
    "kind": "bss"
   },
   {
+   "name": "camOverrideFlag",
+   "address": 2148248455,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "camModeId",
+   "address": 2148248468,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "camTrackIdx",
    "address": 2148248470,
    "size": 2,
@@ -34113,6 +34143,7 @@
   "pollMenuDirections": "menu",
   "probeObjFloor": "collision",
   "pushOutOfNearbyActors": "collision",
+  "queueRumble": "os",
   "queueTimedEvent": "menu",
   "radarAddBody": "hud",
   "radarBlipFlags": "hud",
@@ -34208,6 +34239,8 @@
   "scriptFindActorTask": "ai",
   "scriptGetActorAnimPercent": "ai/script",
   "scriptGetInteractorActorValue": "ai/script",
+  "scriptGetInteractorAge": "ai/script",
+  "scriptGetInteractorAgeTenths": "ai/script",
   "scriptGetInteractorField20": "ai/script",
   "scriptGetInteractorField44": "ai/script",
   "scriptGetInteractorFlag": "ai/script",
@@ -34217,6 +34250,7 @@
   "scriptGetObjFloorHeight": "ai/script",
   "scriptGetSupportTaskId": "ai",
   "scriptInitObjTask": "ai",
+  "scriptInteractorHasWeapon": "ai/script",
   "scriptIsInteractorInRect": "ai/script",
   "scriptKeepInteractorsAtRange": "ai",
   "scriptMoveActorToPoint": "ai",
@@ -34304,6 +34338,7 @@
   "setAudioLevels": "audio",
   "setBoxFromPos": "gfx",
   "setCamFollowGoal": "camera",
+  "setCamModeOverride": "camera",
   "setCameraPathActive": "camera",
   "setCameraPos": "camera",
   "setCameraRail": "camera",

@@ -12,7 +12,7 @@ extern CamView camDesiredX;
 extern f32 camYaw;
 extern u16 camMode;
 extern u8 D_800BAB8C;
-extern s16 D_800BAB94;
+extern s16 camModeId;
 extern f32 viewOrigin, viewOriginY, viewOriginZ;
 extern Act *camLimitRecs;
 extern Act *camTargets;
@@ -82,7 +82,7 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
             }
         }
         if ((arg0 == 0x400 && camMode < 0x800) || (arg0 == 0x200 && camMode < 0x400)) {
-            D_800BAB94 = -1;
+            camModeId = -1;
         }
         if (arg0 == 0x800) {
             func_800040A0(camLimitRecs, 0xFF);

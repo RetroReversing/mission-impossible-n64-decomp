@@ -3,17 +3,18 @@ extern u8 numControllers;
 extern u8 rumblePakMask;
 extern void *rumbleMsgQ;
 extern s8 rumbleSlot;
-extern s8 rumblePending;
+extern s8 D_800A312D;
 
-void queueRumble(s8 arg0) {
+/* Queues a rumble request for controller pad: only if that controller has a rumble pak (bit set in rumblePakMask) and exists. The pad index goes to the rumble thread through rumbleMsgQ. */
+void queueRumble(s8 pad) {
     u32 temp_v1;
     s8 *buf;
 
-    temp_v1 = (u8)arg0;
+    temp_v1 = (u8)pad;
     if ((((s32) rumblePakMask >> temp_v1) & 1) && (temp_v1 < numControllers)) {
         buf = &rumbleSlot;
-        *buf = arg0;
-        rumblePending = 0;
+        *buf = pad;
+        D_800A312D = 0;
         osSendMesg(&rumbleMsgQ, buf, 1);
     }
 }

@@ -16,15 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getActor(void *); /* matched callee */
-int getInteractorList(char *); /* matched callee */
-s16 getObjAgeTenths(s32);                             /* extern */
-void *findInteractor(s32, s16);                      /* extern */
-s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
+M2C_UNK clearCameraMode(M2C_UNK);                     /* extern */
+extern s8 camOverrideFlag;
+extern s16 camModeId;
 
-s16 func_80059198(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
-
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    return getObjAgeTenths(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))));
+/* Sets or clears the camera override flag; clearing it also ends the active camera mode (ids 8 and 4 are cleared). */ void setCamModeOverride(s32 enable) {
+    if ((enable << 0x10) != 0) {
+        camOverrideFlag = 1;
+        return;
+    }
+    camOverrideFlag = 0;
+    if (camModeId != -1) {
+        camModeId = -1;
+        clearCameraMode(8);
+        clearCameraMode(4);
+    }
 }

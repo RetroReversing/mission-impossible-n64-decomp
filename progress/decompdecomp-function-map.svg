@@ -650,7 +650,7 @@
 <g><title>camAddMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F090: {&#x27;matched&#x27;: 1}</title>
+<g><title>setCamModeOverride: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearCameraMode: {&#x27;matched&#x27;: 1}</title>
@@ -1838,7 +1838,7 @@
 <g><title>func_800431BC: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004321C: {&#x27;matched&#x27;: 1}</title>
+<g><title>isWeaponActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>findWeaponRecord: {&#x27;matched&#x27;: 1}</title>
@@ -2771,10 +2771,10 @@
 <g><title>func_800590DC: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059138: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptGetInteractorAge: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059198: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptGetInteractorAgeTenths: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptAngleBetween: {&#x27;matched&#x27;: 1}</title>
@@ -2786,7 +2786,7 @@
 <g><title>func_80059384: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800593A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptInteractorHasWeapon: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80059404: {&#x27;matched&#x27;: 1}</title>
@@ -2819,7 +2819,7 @@
 <g><title>func_80059988: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800599A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptIsInteractorActorFlagSet: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptGetActorAnimPercent: {&#x27;matched&#x27;: 1}</title>
@@ -2843,7 +2843,7 @@
 <g><title>getInteractorTaskId: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059BF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptInteractorHasFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80059C50: {&#x27;matched&#x27;: 1}</title>
