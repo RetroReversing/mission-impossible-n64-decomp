@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8005C664(s32, s32, s32); /* matched callee */
-void func_8005D248(s32, s32, s32); /* matched callee */
+void scriptShowStageSubtitle(s32, s32, s32); /* matched callee */
 void scriptShowStageMessage(s32, s32, s32); /* matched callee */
 M2C_UNK scriptSpawnTask(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorValue(s32, s32, M2C_UNK);           /* extern */
@@ -95,7 +95,7 @@ M2C_UNK scriptSetMenuEntryBits(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F654(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F680(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorBounds(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005F78C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptRefreshStage(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorField50(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetObjRadius(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F8C0(s32, s32, M2C_UNK);           /* extern */
@@ -218,7 +218,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetInteractorByte13(arg0, arg1, arg2);
         return;
     case 0x72:
-        func_8005D248(arg0, arg1, arg2);
+        scriptShowStageSubtitle(arg0, arg1, arg2);
         return;
     case 0x73:
         scriptDeactivateActor(arg0, arg1, arg2);
@@ -362,7 +362,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetInteractorBounds(arg0, arg1, arg2);
         return;
     case 0xA2:
-        func_8005F78C(arg0, arg1, arg2);
+        scriptRefreshStage(arg0, arg1, arg2);
         return;
     case 0xA4:
         scriptSetActorField50(arg0, arg1, arg2);

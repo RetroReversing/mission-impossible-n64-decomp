@@ -20,13 +20,13 @@ s32 startSongVoices(s32);                             /* extern */
 extern void *voiceDefaultParam;
 extern void *D_800A3184;
 
-s32 MusBankStartSong(void *arg0, s32 arg1) {
-    s32 temp_v0;
+/* Starts a song's voices. A valid voiceParam block (field 0x10 negative) becomes the default voice parameters while they start; the default is then restored. */ s32 MusBankStartSong(void *voiceParam, s32 songId) {
+    s32 result;
 
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-        voiceDefaultParam = arg0;
+    if ((voiceParam != NULL) && (M2C_FIELD(voiceParam, s32 *, 0x10) < 0)) {
+        voiceDefaultParam = voiceParam;
     }
-    temp_v0 = startSongVoices(arg1);
+    result = startSongVoices(songId);
     voiceDefaultParam = D_800A3184;
-    return temp_v0;
+    return result;
 }

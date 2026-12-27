@@ -16,18 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800469F0(void); /* matched callee */
+void flushAllCaches(void); /* matched callee */
 M2C_UNK timerStart(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK runSelectMenu(M2C_UNK);                     /* extern */
 M2C_UNK showMenuBlips(M2C_UNK *);                   /* extern */
 M2C_UNK hideMenuBlips(M2C_UNK *);                   /* extern */
 extern M2C_UNK menuBlipTable;
 
-/* Runs the menu selection with radar blips shown from menuBlipTable, then runs func_800469F0. */
+/* Runs the menu selection with radar blips shown from menuBlipTable, then runs flushAllCaches. */
 void runMenuBlipSelect(void) {
     timerStart(0, 0xA);
     showMenuBlips(&menuBlipTable);
     runSelectMenu(1);
     hideMenuBlips(&menuBlipTable);
-    func_800469F0();
+    flushAllCaches();
 }

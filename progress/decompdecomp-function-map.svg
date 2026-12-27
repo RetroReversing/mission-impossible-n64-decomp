@@ -1220,7 +1220,7 @@
 <g><title>requestBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800290CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>requestBankPointer: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80029110: {&#x27;matched&#x27;: 1}</title>
@@ -2306,7 +2306,7 @@
 <g><title>cacheAcquireBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053648: {&#x27;matched&#x27;: 1}</title>
+<g><title>acquireBankData: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005368C: {&#x27;matched&#x27;: 1}</title>
@@ -2585,7 +2585,7 @@
 <g><title>loadRectList: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056700: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetRectList: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getRectListEntry: {&#x27;matched&#x27;: 1}</title>
@@ -3053,7 +3053,7 @@
 <g><title>scriptSetInteractorByte13: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D248: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptShowStageSubtitle: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptShowStageMessage: {&#x27;matched&#x27;: 1}</title>
@@ -3239,7 +3239,7 @@
 <g><title>scriptSetInteractorBounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F78C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptRefreshStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetActorField50: {&#x27;matched&#x27;: 1}</title>

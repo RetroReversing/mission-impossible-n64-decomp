@@ -4,7 +4,7 @@ typedef struct { u32 dl; s32 unk4; u32 count; u32 *frames; } Model;
 typedef struct { s32 id; u8 pad4[0x18]; u8 cur; u8 pad1D[3]; f32 frame; u8 pad24[4]; MtxL mtx[2]; } Anim;
 typedef struct { s32 unk0; Anim *anim; u8 pad8[0x10]; f32 x; f32 y; f32 z; u8 pad24[0x20]; void *rot; } Obj;
 void offsetObjectPosition(void *, f32, f32, f32);
-Model *func_800290CC(s32);
+Model *requestBankPointer(s32);
 void makeRotYMtxF(void *, void *);
 void guMtxF2L(void *, void *);
 void osWritebackDCache(void *, s32);
@@ -15,7 +15,7 @@ void drawModelObj(Cmd **gfxp, Obj *obj) {
     f32 m[4][4];
     Anim *anim = obj->anim;
     Cmd *g = *gfxp;
-    Model *model = func_800290CC(anim->id);
+    Model *model = requestBankPointer(anim->id);
 
     if (model != NULL) {
         if (model->count != 0) {

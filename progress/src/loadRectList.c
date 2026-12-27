@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK relocateSpotList(s32);                         /* extern */
-M2C_UNK func_80056700();                            /* extern */
+M2C_UNK resetRectList();                            /* extern */
 s32 loadBank(s32, s16);                        /* extern */
 extern s32 rectList;
 
-/* Loads bank bankId into rectList and relocates its spot list (after a call to func_80056700). */ /* Frees the old state, loads bank bankId into rectList and relocates its spot list. */ /* Loads bank bankId, stores its entry index in rectList, and turns the entry's file offsets into pointers. */ void loadRectList(s32 bankId, s16 index) {
+/* Loads bank bankId into rectList and relocates its spot list (after a call to resetRectList). */ /* Frees the old state, loads bank bankId into rectList and relocates its spot list. */ /* Loads bank bankId, stores its entry index in rectList, and turns the entry's file offsets into pointers. */ void loadRectList(s32 bankId, s16 index) {
     s32 temp_v0;
 
-    func_80056700();
+    resetRectList();
     temp_v0 = loadBank(bankId, index);
     rectList = temp_v0;
     relocateSpotList(temp_v0);

@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80056700(void); /* matched callee */
+void resetRectList(void); /* matched callee */
 void freeTaskSlot(s32); /* matched callee */
 M2C_UNK freeAllTaskSlots();                            /* extern */
 M2C_UNK runTaskSlotOp(s32, M2C_UNK, M2C_UNK *);     /* extern */
@@ -34,7 +34,7 @@ void freeStageLists(void) {
     runTaskSlotOp(stageSlotTable, 1, &func_8005A29C);
     freeTaskSlot(stageSlotTable);
     freeAllTaskSlots();
-    func_80056700();
+    resetRectList();
     if (stageTaskList != 0) {
         taskPoolFree(stageTaskList);
         stageTaskList = 0;

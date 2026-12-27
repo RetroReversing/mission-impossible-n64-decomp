@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798354224.742122,
- "revision": 2551,
+ "saved_at": 1798354345.324338,
+ "revision": 2553,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2410,11 +2410,10 @@
    "readable": true,
    "build": "src/disk/requestBank.c"
   },
-  "func_800290CC": {
+  "requestBankPointer": {
    "vram": 2147651788,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_800290CC.c"
+   "readable": true
   },
   "func_80029110": {
    "vram": 2147651856,
@@ -3748,10 +3747,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800469F0": {
+  "flushAllCaches": {
    "vram": 2147772912,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80046A34": {
    "vram": 2147772980,
@@ -4298,10 +4297,10 @@
    "matched_by": "manual-7571884291e14a5f",
    "readable": true
   },
-  "func_80053648": {
+  "acquireBankData": {
    "vram": 2147825224,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005368C": {
    "vram": 2147825292,
@@ -4591,7 +4590,7 @@
   "getObjDisplayList": {
    "vram": 2147831572,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80054F58": {
    "vram": 2147831640,
@@ -4792,10 +4791,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80056700": {
+  "resetRectList": {
    "vram": 2147837696,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getRectListEntry": {
    "vram": 2147837764,
@@ -5613,10 +5612,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005D248": {
+  "scriptShowStageSubtitle": {
    "vram": 2147865160,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptShowStageMessage": {
    "vram": 2147865228,
@@ -5928,10 +5927,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_8005F78C": {
+  "scriptRefreshStage": {
    "vram": 2147874700,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptSetActorField50": {
    "vram": 2147874768,
@@ -7344,7 +7343,7 @@
   "MusBankStartSong": {
    "vram": 2147941592,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "allocVoice": {
    "vram": 2147941660,
@@ -8340,7 +8339,7 @@
   "alSaveNew": {
    "vram": 2147987704,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alAdpcmPull": {
    "vram": 2147987776,
@@ -11259,7 +11258,7 @@
    "status": "open"
   },
   {
-   "name": "func_800290CC",
+   "name": "requestBankPointer",
    "vram": 2147651788,
    "size": 68,
    "status": "open"
@@ -12789,7 +12788,7 @@
    "status": "open"
   },
   {
-   "name": "func_800469F0",
+   "name": "flushAllCaches",
    "vram": 2147772912,
    "size": 68,
    "status": "open"
@@ -13431,7 +13430,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053648",
+   "name": "acquireBankData",
    "vram": 2147825224,
    "size": 68,
    "status": "open"
@@ -13989,7 +13988,7 @@
    "status": "open"
   },
   {
-   "name": "func_80056700",
+   "name": "resetRectList",
    "vram": 2147837696,
    "size": 68,
    "status": "open"
@@ -14925,7 +14924,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005D248",
+   "name": "scriptShowStageSubtitle",
    "vram": 2147865160,
    "size": 68,
    "status": "open"
@@ -15297,7 +15296,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F78C",
+   "name": "scriptRefreshStage",
    "vram": 2147874700,
    "size": 68,
    "status": "open"
@@ -20783,6 +20782,12 @@
    "kind": "func"
   },
   {
+   "name": "requestBankPointer",
+   "address": 2147651788,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "initItemBounds",
    "address": 2147651900,
    "size": 328,
@@ -22181,6 +22186,12 @@
    "kind": "func"
   },
   {
+   "name": "acquireBankData",
+   "address": 2147825224,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "actorInitTask",
    "address": 2147825328,
    "size": 180,
@@ -22430,6 +22441,12 @@
    "name": "loadRectList",
    "address": 2147837616,
    "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "resetRectList",
+   "address": 2147837696,
+   "size": 68,
    "kind": "func"
   },
   {
@@ -23081,6 +23098,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptShowStageSubtitle",
+   "address": 2147865160,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "scriptShowStageMessage",
    "address": 2147865228,
    "size": 100,
@@ -23390,6 +23413,12 @@
    "name": "scriptSetInteractorBounds",
    "address": 2147874496,
    "size": 204,
+   "kind": "func"
+  },
+  {
+   "name": "scriptRefreshStage",
+   "address": 2147874700,
+   "size": 68,
    "kind": "func"
   },
   {
@@ -31990,7 +32019,7 @@
   },
   {
    "address": 2148088524,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -32820,7 +32849,7 @@
   },
   {
    "address": 2148124480,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -32830,7 +32859,7 @@
   },
   {
    "address": 2148124512,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -33745,7 +33774,7 @@
   },
   {
    "address": 2148178080,
-   "type": "u16[]",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -34537,6 +34566,7 @@
   }
  ],
  "source_folders": {
+  "MusBankStartSong": "audio",
   "__nextSampleTime": "audio",
   "__osCheckId": "disk",
   "__osContGetInitData": "os",
@@ -34576,6 +34606,7 @@
   "_pullSubFrame": "audio",
   "_saveBuffer": "audio",
   "acquireAnimBank": "audio",
+  "acquireBankData": "disk",
   "acquirePiAccess": "os",
   "actorDisablePathBox": "ai/path",
   "actorInRect": "ai",
@@ -34609,6 +34640,7 @@
   "alResampleNew": "audio",
   "alResampleParam": "audio",
   "alResamplePull": "audio",
+  "alSaveNew": "audio",
   "alSynAddPlayer": "audio",
   "alSynAllocFX": "audio",
   "alSynAllocVoice": "audio",
@@ -34811,6 +34843,7 @@
   "findWeaponRecord": "ai",
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
+  "flushAllCaches": "disk",
   "freeAllTaskSlots": "ai",
   "freeAreaData": "collision",
   "freeCachesForHeap": "disk",
@@ -34847,6 +34880,7 @@
   "getNodeVisibility": "collision",
   "getObjAgeSeconds": "ai",
   "getObjAgeTenths": "ai",
+  "getObjDisplayList": "gfx",
   "getPadButtons": "disk",
   "getPadStick": "menu",
   "getParticleModel": "gfx",
@@ -35072,6 +35106,7 @@
   "relocateSpotList": "collision",
   "removeSlotOfKind": "camera",
   "requestBank": "disk",
+  "requestBankPointer": "disk",
   "requestInteractorState": "ai/script",
   "resetCameraView": "camera",
   "resetIdleActors": "ai",
@@ -35080,6 +35115,7 @@
   "resetMessageState": "gfx",
   "resetPendingSound": "audio",
   "resetPlayerShooter": "ai",
+  "resetRectList": "collision",
   "resetSoundState": "audio",
   "resetVoice": "audio",
   "resolveDispBanks": "disk",
@@ -35205,6 +35241,7 @@
   "scriptPopStack": "ai/script",
   "scriptPopValue": "ai/script",
   "scriptRandomInRange": "ai",
+  "scriptRefreshStage": "ai/script",
   "scriptRemoveInteractorWeapon": "ai/script",
   "scriptResetInteractorActor": "ai",
   "scriptResetInteractorTask": "ai/script",
@@ -35255,6 +35292,7 @@
   "scriptSetStageTimer": "ai/script",
   "scriptSetViewOrigin": "ai",
   "scriptShowStageMessage": "ai/script",
+  "scriptShowStageSubtitle": "ai/script",
   "scriptShowSubtitle": "ai/script",
   "scriptSnapActorHeight": "ai",
   "scriptSnapActorToFloor": "ai",

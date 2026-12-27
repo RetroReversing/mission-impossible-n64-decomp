@@ -1,17 +1,17 @@
-/* identical to func_800290CC (matched), with its names changed by decompdecomp */
+/* identical to requestBankPointer (matched), with its names changed by decompdecomp */
 s32 loadCachedBank();
 extern s32 *bankSlots;
 
+/* Loads a bank through the slot cache and returns the display list pointer stored in its slot, or 0 when no slot is available. */
 s32 getObjDisplayList(void) {
-    s32 temp_a0;
-    s32 var_v0;
-    s32 var_v02;
+    s32 slot;
+    s32 displayList;
 
-    temp_a0 = loadCachedBank() & 0xFFFF;
-    if (temp_a0 != 0xFFFF) {
-        var_v02 = ((s32 *)(temp_a0 * 0x10 + bankSlots[2]))[2];
+    slot = loadCachedBank() & 0xFFFF;
+    if (slot != 0xFFFF) {
+        displayList = ((s32 *)(slot * 0x10 + bankSlots[2]))[2];
     } else {
-        var_v02 = 0;
+        displayList = 0;
     }
-    return var_v02;
+    return displayList;
 }

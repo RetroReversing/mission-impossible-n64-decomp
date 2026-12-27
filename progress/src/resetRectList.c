@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,7 +20,8 @@ extern s32 rectList;
 extern u16 prevRectIds;
 extern s16 prevRectCount;
 
-void func_80056700(void) {
+/* Clears the previous-rect state and frees the rect list, if one is allocated. */
+void resetRectList(void) {
     prevRectCount = 0;
     prevRectIds = 0xFFFF;
     if (rectList != 0) {

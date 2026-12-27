@@ -27,7 +27,8 @@ M2C_UNK clearBankSlotTableCache();                            /* extern */
 M2C_UNK releaseRadarBlips();                            /* extern */
 M2C_UNK waitGfxTaskAcks();                            /* extern */
 
-void func_800469F0(void) {
+/* Waits for pending graphics task acks, releases radar blips, then clears the animation, bank and cache tables. */
+void flushAllCaches(void) {
     waitGfxTaskAcks();
     releaseRadarBlips();
     clearAnimCache();
