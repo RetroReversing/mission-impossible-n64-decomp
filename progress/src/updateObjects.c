@@ -24,7 +24,7 @@ Obj *func_8003D330(void);
 void updateObjVisibility(void *);
 void addDepthSortEntry(Obj *, s32);
 void func_80063044(Obj *);
-void func_80063134(void *);
+void drawSortedObjs(void *);
 void drawDepthSorted(void *);
 extern u16 cycleAnimIdx;
 extern u32 objFrameTime;
@@ -153,6 +153,6 @@ void updateObjects(void *arg0) {
         }
         o->time = objFrameTime;
     }
-    func_80063134(arg0);
+    drawSortedObjs(arg0);
     drawDepthSorted(arg0);
 }

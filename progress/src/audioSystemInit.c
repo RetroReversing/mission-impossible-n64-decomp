@@ -13,7 +13,7 @@ void memset(s32, s32, s32);
 s32 func_8006BE40(void);
 u32 func_80068B50(void *);
 void func_8006C31C(void);
-void func_8006F568(s32, u16);
+void setPairChannels(s32, u16);
 void func_8006FCBC(s32, s32);
 
 extern u8 D_94440[];
@@ -42,13 +42,13 @@ static inline void setPairLevels(s32 levelA, s32 levelB) {
     if (v != 0) {
         v = ((v & 7) << 0xC) | 0xFFF;
     }
-    func_8006F568(1, v);
+    setPairChannels(1, v);
     v = levelB;
     pairSecondSetting = levelB;
     if (v != 0) {
         v = ((v & 7) << 0xB) | 0x7FF;
     }
-    func_8006F568(2, v);
+    setPairChannels(2, v);
 }
 
 /* Loads the sound banks, sets up the audio config and work heap, runs audioInit, then

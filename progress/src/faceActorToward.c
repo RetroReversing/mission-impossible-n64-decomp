@@ -29,27 +29,27 @@ typedef struct {
     s8 m7E;
 } Rec_func_8002626C_arg0;
 
-void faceActorToward(void *arg0, void *arg1) {
-    f32 temp_ft2;
-    f32 var_fa0;
-    f64 temp_fv1;
+/* Turns an actor to face a target point, setting its heading and starting a short turn toward it; falls back to the current heading when the target is directly at the actor's position. */ void faceActorToward(void *actor, void *target) {
+    f32 heading;
+    f32 angleDeg;
+    f64 radians;
 
-    if (((((Rec_func_8002626C_arg1 *) arg1)->m0) == (((Rec_func_8002626C_arg0 *) arg0)->m18)) && ((((Rec_func_8002626C_arg1 *) arg1)->m8) == (((Rec_func_8002626C_arg0 *) arg0)->m20))) {
-        var_fa0 = (((Rec_func_8002626C_arg0 *) arg0)->m44);
+    if (((((Rec_func_8002626C_arg1 *) target)->m0) == (((Rec_func_8002626C_arg0 *) actor)->m18)) && ((((Rec_func_8002626C_arg1 *) target)->m8) == (((Rec_func_8002626C_arg0 *) actor)->m20))) {
+        angleDeg = (((Rec_func_8002626C_arg0 *) actor)->m44);
     
-    temp_ft2 = wrapAngleDeg(var_fa0);} else {
-        var_fa0 = (f32) (((f64) (atan2Rad((((Rec_func_8002626C_arg1 *) arg1)->m8) - (((Rec_func_8002626C_arg0 *) arg0)->m20), (((Rec_func_8002626C_arg1 *) arg1)->m0) - (((Rec_func_8002626C_arg0 *) arg0)->m18)) * 180.0f) / 3.141592653589793) + 90.0);
+    heading = wrapAngleDeg(angleDeg);} else {
+        angleDeg = (f32) (((f64) (atan2Rad((((Rec_func_8002626C_arg1 *) target)->m8) - (((Rec_func_8002626C_arg0 *) actor)->m20), (((Rec_func_8002626C_arg1 *) target)->m0) - (((Rec_func_8002626C_arg0 *) actor)->m18)) * 180.0f) / 3.141592653589793) + 90.0);
     
-    temp_ft2 = wrapAngleDeg(var_fa0);}
-    ((Rec_func_8002626C_arg0 *) arg0)->m44 = temp_ft2;
-    temp_fv1 = ((f64) temp_ft2 * 3.141592653589793) / 180.0;
-    ((Rec_func_8002626C_arg0 *) arg0)->m34 = (f32) temp_fv1;
-    ((Rec_func_8002626C_arg0 *) arg0)->m7E = 0x20;
+    heading = wrapAngleDeg(angleDeg);}
+    ((Rec_func_8002626C_arg0 *) actor)->m44 = heading;
+    radians = ((f64) heading * 3.141592653589793) / 180.0;
+    ((Rec_func_8002626C_arg0 *) actor)->m34 = (f32) radians;
+    ((Rec_func_8002626C_arg0 *) actor)->m7E = 0x20;
     D_800A927C = 1;
-    ((Rec_func_8002626C_arg0 *) arg0)->m24 = ((Rec_func_8002626C_arg0 *) arg0)->m18; ((Rec_func_8002626C_arg0 *) arg0)->m28 = ((Rec_func_8002626C_arg0 *) arg0)->m1C; ((Rec_func_8002626C_arg0 *) arg0)->m2C = ((Rec_func_8002626C_arg0 *) arg0)->m20;
-    objSetFlags(arg0, 0x40);
-    (((Rec_func_8002626C_arg0 *) arg0)->m3C) = 0;
-    (((Rec_func_8002626C_arg0 *) arg0)->m30) = 0x2710;
+    ((Rec_func_8002626C_arg0 *) actor)->m24 = ((Rec_func_8002626C_arg0 *) actor)->m18; ((Rec_func_8002626C_arg0 *) actor)->m28 = ((Rec_func_8002626C_arg0 *) actor)->m1C; ((Rec_func_8002626C_arg0 *) actor)->m2C = ((Rec_func_8002626C_arg0 *) actor)->m20;
+    objSetFlags(actor, 0x40);
+    (((Rec_func_8002626C_arg0 *) actor)->m3C) = 0;
+    (((Rec_func_8002626C_arg0 *) actor)->m30) = 0x2710;
     arcHorizLock = 0;
 }
 

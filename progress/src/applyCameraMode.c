@@ -74,7 +74,7 @@ void snapCameraToTarget(void);
 void updateCamera(u8, s16);
 void clearCameraMode(u16);
 f32 atan2Rad(f32, f32);
-f32 func_800673E0(f32);
+f32 tanRadians(f32);
 f32 vec3LengthSq(f32, f32, f32);
 void func_80068368(f32 *);
 void rotateVec2Deg(f32, f32 *, f32 *);
@@ -279,7 +279,7 @@ void applyCameraMode(void) {
                 if ((s16) C.yaw == 90 || (s16) C.yaw == 270) {
                     C.yaw += 10.0f;
                 }
-                C.eye.z = C.look.z + 270.0f - func_800673E0(C.yaw * 3.14159265358979323846 / 180.0);
+                C.eye.z = C.look.z + 270.0f - tanRadians(C.yaw * 3.14159265358979323846 / 180.0);
                 C.eye.x = 100.0f / sqrtf(C.eye.z * C.eye.z + 1.0f);
                 C.eye.z *= C.eye.x;
                 if (C.yaw > 90.0f && C.yaw < 180.0f) {

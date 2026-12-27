@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798341049.371694,
- "revision": 2205,
+ "saved_at": 1798341263.428715,
+ "revision": 2208,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "385580:2147866156": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "scriptTurnActorToPoint",
-   "vram": 2147866156
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "func_80000450": {
@@ -1183,10 +1169,10 @@
    "matched_by": "manual-5f8ae2b05add4175",
    "readable": true
   },
-  "func_8000DEE0": {
+  "stepFirstPairSetting": {
    "vram": 2147540704,
    "matched_by": "manual-5f8ae2b05add4175",
-   "readable": false
+   "readable": true
   },
   "func_8000E000": {
    "vram": 2147540992,
@@ -2156,7 +2142,7 @@
   "faceActorToward": {
    "vram": 2147639916,
    "matched_by": "manual-c0228fd937ad46d7",
-   "readable": false
+   "readable": true
   },
   "updateArcProjectile": {
    "vram": 2147640208,
@@ -2493,10 +2479,10 @@
    "matched_by": "manual-fe3a218a71c445da",
    "readable": true
   },
-  "func_80028B98": {
+  "setObjBoundsBox": {
    "vram": 2147650456,
    "matched_by": "manual-5514616d54f146f2",
-   "readable": false
+   "readable": true
   },
   "func_80028CB8": {
    "vram": 2147650744,
@@ -4118,8 +4104,7 @@
   "func_80048AB4": {
    "vram": 2147781300,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80048AB4.c"
+   "readable": false
   },
   "func_80048B00": {
    "vram": 2147781376,
@@ -6252,8 +6237,7 @@
   "func_8005F6C0": {
    "vram": 2147874496,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8005F6C0.c"
+   "readable": false
   },
   "func_8005F78C": {
    "vram": 2147874700,
@@ -6437,10 +6421,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800601F8": {
+  "scriptSnapActorHeight": {
    "vram": 2147877368,
    "matched_by": "manual-d0ed06889fc44324",
-   "readable": false
+   "readable": true
   },
   "func_8006031C": {
    "vram": 2147877660,
@@ -6903,8 +6887,7 @@
   "func_80063038": {
    "vram": 2147889208,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80063038.c"
+   "readable": false
   },
   "func_80063044": {
    "vram": 2147889220,
@@ -6917,10 +6900,10 @@
    "readable": false,
    "build": "src/main/func_800630F4.c"
   },
-  "func_80063134": {
+  "drawSortedObjs": {
    "vram": 2147889460,
    "matched_by": "manual-aa27772e5bdf4e10",
-   "readable": false
+   "readable": true
   },
   "func_80063260": {
    "vram": 2147889760,
@@ -7076,11 +7059,10 @@
    "readable": false,
    "build": "src/main/sinRad.c"
   },
-  "func_800673E0": {
+  "tanRadians": {
    "vram": 2147906528,
    "matched_by": "manual-7d43db1df5544c69",
-   "readable": false,
-   "build": "src/main/func_800673E0.c"
+   "readable": true
   },
   "rotateVec2Deg": {
    "vram": 2147906816,
@@ -7696,11 +7678,10 @@
    "matched_by": "manual-e9639d44530c4c80",
    "readable": true
   },
-  "func_8006F568": {
+  "setPairChannels": {
    "vram": 2147939688,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006F568.c"
+   "readable": false
   },
   "startSongVoices": {
    "vram": 2147939732,
@@ -7785,10 +7766,10 @@
    "matched_by": "manual-305f0a1dd6d540a3",
    "readable": false
   },
-  "func_8006FDF0": {
+  "allocAudioVoice": {
    "vram": 2147941872,
    "matched_by": "manual-e9639d44530c4c80",
-   "readable": false
+   "readable": true
   },
   "func_8006FF10": {
    "vram": 2147942160,
@@ -10336,7 +10317,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000DEE0",
+   "name": "stepFirstPairSetting",
    "vram": 2147540704,
    "size": 288,
    "status": "open"
@@ -11770,7 +11751,7 @@
    "status": "open"
   },
   {
-   "name": "func_80028B98",
+   "name": "setObjBoundsBox",
    "vram": 2147650456,
    "size": 288,
    "status": "open"
@@ -16030,7 +16011,7 @@
    "status": "open"
   },
   {
-   "name": "func_800601F8",
+   "name": "scriptSnapActorHeight",
    "vram": 2147877368,
    "size": 292,
    "status": "open"
@@ -16534,7 +16515,7 @@
    "status": "open"
   },
   {
-   "name": "func_80063134",
+   "name": "drawSortedObjs",
    "vram": 2147889460,
    "size": 292,
    "status": "open"
@@ -16702,7 +16683,7 @@
    "status": "open"
   },
   {
-   "name": "func_800673E0",
+   "name": "tanRadians",
    "vram": 2147906528,
    "size": 288,
    "status": "open"
@@ -17386,7 +17367,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006F568",
+   "name": "setPairChannels",
    "vram": 2147939688,
    "size": 44,
    "status": "open"
@@ -17482,7 +17463,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006FDF0",
+   "name": "allocAudioVoice",
    "vram": 2147941872,
    "size": 288,
    "status": "open"
@@ -19758,6 +19739,12 @@
    "kind": "func"
   },
   {
+   "name": "applyRootMotion",
+   "address": 2147508172,
+   "size": 284,
+   "kind": "func"
+  },
+  {
    "name": "updateBoneTree",
    "address": 2147508456,
    "size": 2520,
@@ -20007,6 +19994,12 @@
    "name": "stepPairSetting",
    "address": 2147540408,
    "size": 296,
+   "kind": "func"
+  },
+  {
+   "name": "stepFirstPairSetting",
+   "address": 2147540704,
+   "size": 288,
    "kind": "func"
   },
   {
@@ -20535,6 +20528,12 @@
    "name": "updateObjBounds",
    "address": 2147649844,
    "size": 612,
+   "kind": "func"
+  },
+  {
+   "name": "setObjBoundsBox",
+   "address": 2147650456,
+   "size": 288,
    "kind": "func"
   },
   {
@@ -21558,6 +21557,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSnapActorHeight",
+   "address": 2147877368,
+   "size": 292,
+   "kind": "func"
+  },
+  {
    "name": "taskInit",
    "address": 2147881600,
    "size": 96,
@@ -21642,6 +21647,12 @@
    "kind": "func"
   },
   {
+   "name": "drawSortedObjs",
+   "address": 2147889460,
+   "size": 292,
+   "kind": "func"
+  },
+  {
    "name": "setBlipPos",
    "address": 2147891452,
    "size": 44,
@@ -21693,6 +21704,12 @@
    "name": "sinRad",
    "address": 2147906272,
    "size": 256,
+   "kind": "func"
+  },
+  {
+   "name": "tanRadians",
+   "address": 2147906528,
+   "size": 288,
    "kind": "func"
   },
   {
@@ -21858,6 +21875,12 @@
    "kind": "func"
   },
   {
+   "name": "gfxSchedulerClient",
+   "address": 2147925568,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "beginFrameDl",
    "address": 2147926104,
    "size": 128,
@@ -21996,6 +22019,12 @@
    "kind": "func"
   },
   {
+   "name": "setPairChannels",
+   "address": 2147939688,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "startSongVoices",
    "address": 2147939732,
    "size": 348,
@@ -22011,6 +22040,12 @@
    "name": "MusBankStartSong",
    "address": 2147941592,
    "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "allocAudioVoice",
+   "address": 2147941872,
+   "size": 288,
    "kind": "func"
   },
   {
@@ -24876,6 +24911,18 @@
    "kind": "bss"
   },
   {
+   "name": "depthEntries",
+   "address": 2148128752,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "depthEntryCount",
+   "address": 2148129952,
+   "size": 16,
+   "kind": "bss"
+  },
+  {
    "name": "romDmaQueue",
    "address": 2148129984,
    "size": 24,
@@ -24954,6 +25001,18 @@
    "kind": "bss"
   },
   {
+   "name": "gfxDoneCallback",
+   "address": 2148146752,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxFrameDone",
+   "address": 2148146756,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gfxState",
    "address": 2148146760,
    "size": 208,
@@ -24996,6 +25055,24 @@
    "kind": "bss"
   },
   {
+   "name": "gfxTaskAck0",
+   "address": 2148147001,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxTaskAck1",
+   "address": 2148147002,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxFrameCount",
+   "address": 2148147004,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gfxThread",
    "address": 2148147024,
    "size": 944,
@@ -25005,6 +25082,12 @@
    "name": "gfxThreadStack",
    "address": 2148147968,
    "size": 1024,
+   "kind": "bss"
+  },
+  {
+   "name": "gfxScClient",
+   "address": 2148148992,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -28332,7 +28415,7 @@
   },
   {
    "address": 2148088528,
-   "type": "s32",
+   "type": "Box *",
    "source": "match"
   },
   {
@@ -29587,7 +29670,7 @@
   },
   {
    "address": 2148151648,
-   "type": "s32",
+   "type": "AudioVoice *",
    "source": "match"
   },
   {
@@ -29597,7 +29680,7 @@
   },
   {
    "address": 2148151656,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -29632,12 +29715,12 @@
   },
   {
    "address": 2148151680,
-   "type": "s32",
+   "type": "AudioVoice *",
    "source": "match"
   },
   {
    "address": 2148151684,
-   "type": "V *",
+   "type": "AudioVoice *",
    "source": "match"
   },
   {
@@ -29777,7 +29860,7 @@
   },
   {
    "address": 2148175496,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -30896,6 +30979,7 @@
   "alResamplePull": "audio",
   "alSynAllocVoice": "audio",
   "alSynNew": "audio",
+  "allocAudioVoice": "audio",
   "amBuildFrame": "audio",
   "amDmaGetPhysAddr": "audio",
   "amInit": "audio",
@@ -30966,6 +31050,7 @@
   "drawRadar": "hud",
   "drawRadarDot": "camera",
   "drawShooterSight": "gfx",
+  "drawSortedObjs": "camera",
   "drawSplitModel": "gfx",
   "drawSplitNode": "gfx",
   "drawTimedHudMessages": "hud",
@@ -30977,6 +31062,7 @@
   "emitCameraMatrices": "camera",
   "engineTaskOp": "ai",
   "envStepRamp": "audio",
+  "faceActorToward": "collision",
   "fastArccos": "math",
   "findAreaHeight": "collision",
   "findPathAStar": "ai",
@@ -31097,6 +31183,7 @@
   "scriptCamTransition": "camera",
   "scriptEntityPath": "ai",
   "scriptMoveActorToSpot": "ai",
+  "scriptSnapActorHeight": "ai",
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
   "scriptStartActorPairCam": "camera",
@@ -31118,6 +31205,7 @@
   "setMenuItemTextStyle": "menu",
   "setMessage": "hud",
   "setMusicTrack": "audio",
+  "setObjBoundsBox": "gfx",
   "setObjMoveProgress": "ai",
   "setObjRotation": "ai",
   "setSightTarget": "collision",
@@ -31146,12 +31234,14 @@
   "startSongVoices": "audio",
   "startVoice": "audio",
   "stepAnim": "ai",
+  "stepFirstPairSetting": "audio",
   "stepPairSetting": "audio",
   "submitGfxTask": "gfx",
   "sweepHitBodyCylinder": "collision",
   "sweepHitBoxFace": "collision",
   "sweepHitBoxTop": "collision",
   "syncObjBoxToBody": "collision",
+  "tanRadians": "math",
   "taskAlloc": "disk",
   "taskRealloc": "disk",
   "traceGridLine": "ai",

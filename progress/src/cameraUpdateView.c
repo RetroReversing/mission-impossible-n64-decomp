@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_800673E0(f32);                             /* extern */
+f32 tanRadians(f32);                             /* extern */
 M2C_UNK func_80068368(void *);                      /* extern */
 extern u8 aspectRatioIdx;
 extern u8 cachedAspectRatioIdx;
@@ -39,7 +39,7 @@ extern f32 viewOriginZ;
     f32 coneScale;
 
     if ((viewFovDeg != cachedViewFovDeg) || (cachedAspectRatioIdx != aspectRatioIdx)) {
-        tanHalfFovSq = func_800673E0((f32) (((f64) (viewFovDeg / 2.0f) * D_800913C0) / D_800913C8));
+        tanHalfFovSq = tanRadians((f32) (((f64) (viewFovDeg / 2.0f) * D_800913C0) / D_800913C8));
         coneScale = 2.7777777f;
         tanHalfFovSq = tanHalfFovSq * tanHalfFovSq;
         if (aspectRatioIdx != 0) {

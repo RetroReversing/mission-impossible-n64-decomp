@@ -12,7 +12,7 @@ typedef struct { u8 p0[0xC1]; u8 fC1; u8 pC2[0x130 - 0xC2]; } Chan;
 void alHeapInit(void *, void *, s32);
 void alSynAddPlayer(void *, void *);
 s32 alSynAllocVoice(void *, void *, void *);
-void func_8006F568(s32, s16);
+void setPairChannels(s32, s16);
 void relocateSoundBank(void *, void *);
 void resetVoice(Chan *);
 void func_8007160C(void *, s32, s32);
@@ -76,7 +76,7 @@ s32 audioInit(Config *config) {
     amc.framesPerField = config->frames;
     amc.maxACMDSize = config->acmd;
     amInit(config->sched, &c, config->priority, &amc, config->f38, config->f3C, audioFrameRate);
-    func_8006F568(3, 0x7FFF);
+    setPairChannels(3, 0x7FFF);
     nextVoiceId = 1;
     D_800A317C = 0x12345678;
     audioPlayer.next = 0;

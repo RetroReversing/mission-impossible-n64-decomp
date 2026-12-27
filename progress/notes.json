@@ -2981,7 +2981,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dcf1531f14ed0e6af1d4b473b6bdde6d0482ee2b733681130a60a7db07ab6c10"
  },
  {
-  "function": "func_800673E0",
+  "function": "tanRadians",
   "text": "Best 1216 (83%), revision 26abaa8d0e995f80d2d2: while-loop form for the arg0<0 correction (improved from 1336 do-while). Remaining: target frame is 0x18 (saves ra at 0x14, s0 at 0x10); candidate frame is 0x20, so it keeps an extra spill, probably from the f32 result of sins/coss kept across the coss call. Target also reads arg0 directly in c.lt.s $f12 and does cvt.d.s $f0,$f12 twice in the loop (round trip via f32). Tried: inlining sins() into the return expression (no change). Next step: write the loop as f64 accumulator with a single f32 store, and try a separate local for the sins result with the (s16) cast applied after the coss call.",
   "by": "claude-haiku-78",
   "created_at": 1797198441.36554,
@@ -2990,7 +2990,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9383355dc3512271e56ba2611aaeb78ec1bac2c8275c3bed5b5a172a8095532a"
  },
  {
-  "function": "func_8006FDF0",
+  "function": "allocAudioVoice",
   "text": "Best saved 2205 (different source); last compile 2324 (67.7%). Biggest mismatch: target frame is 0x30 (ra saved at 0x28, args read at 0x40/0x44 of the caller area), candidate frame is 0x18. The target's larger frame suggests a local or outgoing area that the draft lacks, so the stack-argument offsets then match. Also D_800A3158 and D_800A3160 are swapped in the candidate's address order (target loads D_800A3158 first at row 39). Next step: restore saved_best, add a local array or struct sized to 0x18 in the frame (inspect a matched neighbour for the calling pattern), and then fix the D_800A3158/D_800A3160 load order. Do not edit the loop form yet.",
   "by": "claude-haiku-78",
   "created_at": 1797198475.0201511,
@@ -3008,7 +3008,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3498ed23bc2c166ba244f31f0ed4365ef15fef54e4483400029332c84a2109b8"
  },
  {
-  "function": "func_800601F8",
+  "function": "scriptSnapActorHeight",
   "text": "Saved best is the m2c-style draft at 1011 (historical). My typed rewrites scored 1950 to 2352 (passing &unset_v0 or 0 gives a stack local or wrong frame) and 2196 (plain s32 typed version). Target frame is 0x28 with ra at 0x20, s3 at 0x1c, s2 at 0x18, s1 at 0x14, s0 at 0x10. Remaining diff: the target keeps arg0 in s3 and arg1 in s2, while the candidates keep arg1 in s1 and the temp in s4. Next step: restore saved_best and try holding arg1 in a named local (s32 arg1_copy = arg1) before the first call so it lands in s2, and check whether the second func_80062718 result is saved in s1 (target) rather than s2.",
   "by": "claude-haiku-78",
   "created_at": 1797198538.423877,
@@ -3026,13 +3026,22 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8df42c4da4793116eedbfaabdda03dcf48499e86257a63c38aa2e6bee3802bb6"
  },
  {
-  "function": "func_80063134",
+  "function": "drawSortedObjs",
   "text": "Best 1490 (79.5%, revision 0ad46dcff12a715f5b95): the m2c draft with extern u16 D_800B994A (target stores 0xFFFF via ori). Remaining diffs: target keeps arg0 in $s0 and the loop pointer var_s1 in $s1 with the count in $s2; ours swaps them (arg0 in $s1, pointer in $s2). Target's m12 test is lbu then slti (unsigned load, signed compare); changing temp to s8 produced lb (no gain), so the temp must stay u8 with a signed compare path yet to be found.\nextern u16 D_800B994A; signed temp s8 for the m12 byte\nu16 gave 1490 (from 1690); s8 temp gave lb instead of lbu, no score gain",
   "by": "claude-haiku-79",
   "created_at": 1797198560.033123,
   "score_before": 1690,
   "score_after": 1490,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1b11612985deb7e1859cdfff19bad61ba30c7a926ae8f023020d61f63febb662"
+ },
+ {
+  "function": "scriptTurnActorToPoint",
+  "text": "Best 352 (95.3%, revision 99dbb1eee64e3c160a08). Key facts: func_80062734 arg is *(char **)(arg0+0xAC) (a loaded pointer, not an address); sp10/sp18 must be volatile f32 to force the stack stores; a dummy 'volatile s32 pad_v' gives the 0x38 frame. The 62718 argument is an uninitialised local (unset_v0) that the target gets from a leftover v0. Remaining diff: ours saves an extra $s2 (temp_s0_2 gets its own register); target reuses $s0 for the 62718 result and saves ra at 0x28, s1 at 0x24, s0 at 0x20. Merging temp_s0 and temp_s0_2 into one variable scored 1047 (worse), so the merge needs the arg1 copy into $s1 kept.\nmerge temp_s0 and temp_s0_2 into one variable (full rewrite)\nscore 1047, worse than 352; the arg1 copy moved from $s1 to $s0",
+  "by": "claude-haiku-79",
+  "created_at": 1797198651.359852,
+  "score_before": 837,
+  "score_after": 352,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce7bc94245bf9db101800912854180ec78d6f8de0366fa616f7a17f23a731707"
  },
  {
   "function": "scrollTextBox",
@@ -3492,7 +3501,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5225de50a11538c04fd71d3fbec179ab0bfecd1a6354ccc6558a88ffef97ee82"
  },
  {
-  "function": "func_8000DEE0",
+  "function": "stepFirstPairSetting",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and not started. Machine draft unchanged (revision c0e39d17f989d957fc02). The draft's two `D_800939C1` stores look redundant and the if-bodies are duplicated, so a helper with a shared body is worth trying first.",
   "by": "claude-haiku-78",
   "created_at": 1797205554.481236,
@@ -3509,7 +3518,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d7e00f7ff229a3128fa77d5a24d4c7eb9dd24818c0030b9e172cfa2e2cbfce4f"
  },
  {
-  "function": "func_80028B98",
+  "function": "setObjBoundsBox",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and not started. The machine draft has no compile fixes yet: `sqrtf` needs a prototype, and the Rec_* struct casts need replacing with plain offsets. Next step: fix those and compile.",
   "by": "claude-haiku-78",
   "created_at": 1797205579.20753,
@@ -5868,7 +5877,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e083cfe8b3375c8abc38c376087db24bcbc667974c50930aebfcccc6f1866f5"
  },
  {
-  "function": "func_8000DEE0",
+  "function": "stepFirstPairSetting",
   "text": "Duplicated D_800939C1 store: var_a1 = temp_v0; D_800939C1 = temp_v0; D_800939C1 = var_a1; in both if-bodies\nScore unchanged at 4480. GCC 2.7.2 drops the first redundant store to the global, so the target's double sb of D_800939C1 (before the beqz on a1) is not reproduced; the duplicated if-bodies still differ.",
   "by": "claude-haiku-79",
   "created_at": 1797229706.068127,
@@ -7435,14 +7444,5 @@
   "created_at": 1798339439.147927,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "scriptTurnActorToPoint",
-  "text": "Best 352 (95.3%, revision 99dbb1eee64e3c160a08). Key facts: func_80062734 arg is *(char **)(arg0+0xAC) (a loaded pointer, not an address); sp10/sp18 must be volatile f32 to force the stack stores; a dummy 'volatile s32 pad_v' gives the 0x38 frame. The 62718 argument is an uninitialised local (unset_v0) that the target gets from a leftover v0. Remaining diff: ours saves an extra $s2 (temp_s0_2 gets its own register); target reuses $s0 for the 62718 result and saves ra at 0x28, s1 at 0x24, s0 at 0x20. Merging temp_s0 and temp_s0_2 into one variable scored 1047 (worse), so the merge needs the arg1 copy into $s1 kept.\nmerge temp_s0 and temp_s0_2 into one variable (full rewrite)\nscore 1047, worse than 352; the arg1 copy moved from $s1 to $s0",
-  "by": "claude-haiku-79",
-  "created_at": 1797198651.359852,
-  "score_before": 837,
-  "score_after": 352,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce7bc94245bf9db101800912854180ec78d6f8de0366fa616f7a17f23a731707"
  }
 ]
