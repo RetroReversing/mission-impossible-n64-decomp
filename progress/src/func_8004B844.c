@@ -30,7 +30,7 @@ void func_800564D0(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void func_80063A10(Cmd **, s16, u8);
 Cmd *func_8006C058(void);
 void func_8006C0D8(Cmd *);
-u32 func_8006C364(void);
+u32 getFrameCount(void);
 void func_8006C3A4(Cmd **);
 char *strcpy(char *, const char *);
 char *func_80083560(char *, const char *);
@@ -54,7 +54,7 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
     if (*first) {
         *first = 0;
         D_8008AC2C = 0;
-        D_8008AC30 = func_8006C364() + 8;
+        D_8008AC30 = getFrameCount() + 8;
         D_8008AC34 = 0;
         D_8008AC36 = 0;
         D_8008AC38 = 0;
@@ -69,12 +69,12 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
             if (D_8008AC2C != -1) {
                 func_80063A10(&g, menuItemIcons[arg1][D_8008AC2C].id, 0xFF);
             }
-            if (D_8008AC30 < func_8006C364()) {
-                D_8008AC30 = func_8006C364() + 2;
+            if (D_8008AC30 < getFrameCount()) {
+                D_8008AC30 = getFrameCount() + 2;
                 if (D_8008AC2C++ >= 3) {
                     D_8008AC2C = -1;
                     D_8008AC36++;
-                    D_8008AC30 = func_8006C364() + 10;
+                    D_8008AC30 = getFrameCount() + 10;
                 } else if (D_8008AC2C == 0) {
                     func_8000D014(0x50, 0, 0);
                 }

@@ -2,7 +2,7 @@ typedef struct { s16 x0; s16 y; s16 z0; s16 x1; s16 z1; u8 type; u8 pad; f32 slo
 typedef struct { f32 x, y, z; } V3f;
 typedef struct {
     V3f pos;
-    V3f f0C;
+    V3f prevPos;
     V3f half;
     u8 pad24[0x24];
     s16 m48;
@@ -14,23 +14,23 @@ typedef struct {
     f32 angle;
 } Obj;
 
-extern u32 D_800A9664;
-extern Area *D_800B9944;
-extern u8 *D_80093CD4;
+extern u32 areaCount;
+extern Area *areaTable;
+extern u8 *areaOctantMasks;
 u8 func_80034748(Area *r, Obj *o);
 
-static inline s16 findArea(u8 arg0, s32 arg1, s32 arg2) {
+static inline s16 findArea(u8 wantHighest, s32 x, s32 z) {
     s16 best;
     u16 i;
     Area *r;
     Area *b;
 
     best = -1;
-    r = D_800B9944;
+    r = areaTable;
     b = r;
-    for (i = 0; i < D_800A9664; r++, i++) {
-        if (r->x0 < arg1 && r->x1 >= arg1 && r->z0 < arg2 && r->z1 >= arg2) {
-            if (arg0 == 0) {
+    for (i = 0; i < areaCount; r++, i++) {
+        if (r->x0 < x && r->x1 >= x && r->z0 < z && r->z1 >= z) {
+            if (wantHighest == 0) {
                 return i;
             }
             if (best == -1) {
@@ -56,7 +56,8 @@ static inline s16 octant(f32 a) {
     return 0x10;
 }
 
-u16 collectAreaBoxes(Obj *o, u16 *out, u8 arg2) {
+/* Collects up to 20 area boxes around the object into out, keeping the ones whose octant mask matches the object's facing. When the object is not inside any area and tryPrevPos is set, it looks from its previous position facing the other way. Returns the count. */
+u16 collectAreaBoxes(Obj *o, u16 *out, u8 tryPrevPos) {
     Area *r;
     u16 n;
     u16 i;
@@ -65,13 +66,13 @@ u16 collectAreaBoxes(Obj *o, u16 *out, u8 arg2) {
     u8 *p;
 
     n = 0;
-    r = D_800B9944;
+    r = areaTable;
     best = findArea(1, o->pos.x, o->pos.z);
     if (best == -1) {
-        if (arg2 == 0) {
+        if (tryPrevPos == 0) {
             return 0;
         }
-        best = findArea(1, o->f0C.x, o->f0C.z);
+        best = findArea(1, o->prevPos.x, o->prevPos.z);
         if (best == -1) {
             return 0;
         }
@@ -79,8 +80,8 @@ u16 collectAreaBoxes(Obj *o, u16 *out, u8 arg2) {
     } else {
         mask = octant(o->angle);
     }
-    p = &D_80093CD4[D_800A9664 * best];
-    for (i = 0; i < D_800A9664; p++, r++, i++) {
+    p = &areaOctantMasks[areaCount * best];
+    for (i = 0; i < areaCount; p++, r++, i++) {
         if ((*p & mask) && func_80034748(r, o) && n < 20) {
             out[n++] = i;
         }

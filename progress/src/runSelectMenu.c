@@ -7,8 +7,8 @@ extern Item selectMenuItems[];
 extern s16 D_80089DF2;
 extern u8 menuButtonLatch;
 typedef struct { f32 x, y, z; } Vec;
-extern Vec D_8009C470;
-extern Vec D_8009C47C;
+extern Vec infoPosA;
+extern Vec infoPosB;
 s32 func_8002864C(void);
 void func_8006BF10(s32);
 u8 func_80050A0C(s16 *, Info **, s32, s32);
@@ -50,8 +50,8 @@ void func_800526AC(void *);
 void func_80046958(void);
 #define PKT(cur, a, b) { Cmd *p = cur++; p->w0 = (a); p->w1 = (b); }
 
-static inline void setA(s32 x, s32 y, s32 z) { D_8009C470.x = x; D_8009C470.y = y; D_8009C470.z = z; }
-static inline void setB(s32 x, s32 y, s32 z) { D_8009C47C.x = x; D_8009C47C.y = y; D_8009C47C.z = z; }
+static inline void setA(s32 x, s32 y, s32 z) { infoPosA.x = x; infoPosA.y = y; infoPosA.z = z; }
+static inline void setB(s32 x, s32 y, s32 z) { infoPosB.x = x; infoPosB.y = y; infoPosB.z = z; }
 static inline u8 ready(void) {
     if (menuButtonLatch != 0) {
         if (func_8006E530() & 0xD000) {

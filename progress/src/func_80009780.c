@@ -32,7 +32,7 @@ s32 func_80007768(Path *);
 u8 func_80008A88(Path *);
 void func_8000C488(s32, u16 *, u16 *);
 f32 func_80066FAC(f32, f32);
-f32 func_80067D04(f32);
+f32 wrapAngleDeg(f32);
 void func_80003C28(void *, s16, s16);
 void func_8000C00C(void *, Path *);
 
@@ -82,7 +82,7 @@ void func_80009780(Ent *e, Goal *g, s32 arg2) {
             func_8000C488(p->route[1], &cx, &cy);
             b.x = (f32)(cx * D_800A9210.size) + D_800A9210.ox + (f32)(D_800A9210.size / 2);
             b.z = (f32)(cy * D_800A9210.size) + D_800A9210.oz + (f32)(D_800A9210.size / 2);
-            func_80003C28(e, func_80067D04(-(func_80066FAC(b.z - a.z, b.x - a.x) * 180.0f / 3.14159265358979323846) + 90.0), 0);
+            func_80003C28(e, wrapAngleDeg(-(func_80066FAC(b.z - a.z, b.x - a.x) * 180.0f / 3.14159265358979323846) + 90.0), 0);
         } else {
             func_8000C00C(e, p);
         }

@@ -1,6 +1,6 @@
 typedef struct { s32 (*fn)(s8); u16 f; u16 pad; } Ent8;
 u16 func_8000E2E0(void);
-u32 func_8006C364(void);
+u32 getFrameCount(void);
 u16 func_8000D014(u16, void *, u16);
 s32 func_800462B8(void);
 void func_8004C644(u16);
@@ -56,7 +56,7 @@ u8 func_8004DD18(void) {
     }
     sel = 0;
     func_80052618(&D_80089C74);
-    time = func_8006C364();
+    time = getFrameCount();
     while (1) {
         dir = func_800508B8(1);
         fn = D_8008A0B0[sel].fn;
@@ -64,8 +64,8 @@ u8 func_8004DD18(void) {
             func_8000D014(0x53, 0, 0);
             menuButtonLatch = 1;
             fn(dir);
-            time = func_8006C364() + 0x14;
-        } else if (time < func_8006C364()) {
+            time = getFrameCount() + 0x14;
+        } else if (time < getFrameCount()) {
             if ((func_8000E2E0() & 0x400) && prev == 0) {
                 held = 1;
                 if (++sel >= count) {

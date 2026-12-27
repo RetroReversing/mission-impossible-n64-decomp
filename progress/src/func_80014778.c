@@ -39,7 +39,7 @@ extern u8 D_800BAD1A;
 void func_800040A0(void *, s32);
 u16 func_8000E2EC(void);
 void *func_8003D330(void);
-f32 func_80067D04(f32);
+f32 wrapAngleDeg(f32);
 void func_8000F0F0(u16);
 void func_80019760(u8, s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
@@ -47,12 +47,12 @@ f32 func_80066FAC(f32, f32);
 void func_80067500(f32, f32 *, f32 *);
 
 static inline void set_yaw(void) {
-    C.yaw = func_80067D04(func_80066FAC(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
+    C.yaw = wrapAngleDeg(func_80066FAC(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
 }
 static inline void offset(f32 *x, f32 *z, f32 a, f32 b) {
     if (C.kind == 0 || ((C.mode & 0x20) && C.mode < 0x40) || ((C.mode & 0x100) && C.mode < 0x200)) {
         C.yaw = ((f32 *) C.obj)[17] + 180.0f;
-        C.yaw = func_80067D04(C.yaw);
+        C.yaw = wrapAngleDeg(C.yaw);
     }
     *x = a;
     *z = b;

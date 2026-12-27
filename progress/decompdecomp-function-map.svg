@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="400" viewBox="0 0 840 400" role="img" aria-labelledby="title desc">
-<title id="title">1,599 / 1,600 functions matched (99.9%)</title>
+<title id="title">1,600 / 1,600 functions matched (100.0%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="400" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,599 / 1,600 functions matched (99.9%)</text>
+<text x="20" y="59" font-size="16">1,600 / 1,600 functions matched (100.0%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="799.500" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="800.000" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,599</text>
+<text x="36" y="118" font-size="13">Matched: 1,600</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 1</text>
+<text x="236" y="118" font-size="13">Attempt: 0</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -62,10 +62,10 @@
 <g><title>func_800025C0: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800025CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800025DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objClearFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800025F0: {&#x27;matched&#x27;: 1}</title>
@@ -143,7 +143,7 @@
 <g><title>func_80003A2C: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003A48: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetPosition: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80003B2C: {&#x27;matched&#x27;: 1}</title>
@@ -242,7 +242,7 @@
 <g><title>func_80006D10: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006E30: {&#x27;matched&#x27;: 1}</title>
+<g><title>pathCellFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80006E64: {&#x27;matched&#x27;: 1}</title>
@@ -359,7 +359,7 @@
 <g><title>func_8000BAA4: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000BAE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEntityPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000C00C: {&#x27;matched&#x27;: 1}</title>
@@ -707,7 +707,7 @@
 <g><title>func_8001108C: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80011338: {&#x27;matched&#x27;: 1}</title>
+<g><title>placeTwoShotCamera: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80011810: {&#x27;matched&#x27;: 1}</title>
@@ -818,7 +818,7 @@
 <g><title>func_80019760: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80019B34: {&#x27;matched&#x27;: 1}</title>
+<g><title>clampCameraToWall: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001A038: {&#x27;matched&#x27;: 1}</title>
@@ -899,7 +899,7 @@
 <g><title>func_8001F3E8: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001F43C: {&#x27;matched&#x27;: 1}</title>
+<g><title>worldToCell: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001F594: {&#x27;matched&#x27;: 1}</title>
@@ -1007,7 +1007,7 @@
 <g><title>func_8002575C: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800258E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>moveBlocked: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resolveSweepPosition: {&#x27;matched&#x27;: 1}</title>
@@ -1019,7 +1019,7 @@
 <g><title>func_8002626C: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80026390: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateArcProjectile: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80026874: {&#x27;matched&#x27;: 1}</title>
@@ -1292,7 +1292,7 @@
 <g><title>func_8002A8A8: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002A904: {&#x27;matched&#x27;: 1}</title>
+<g><title>guLookAtHiliteF: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>guLookAtHilite: {&#x27;aside&#x27;: 1}</title>
@@ -1301,7 +1301,7 @@
 <g><title>func_8002AF68: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002B5CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateAndDrawPart: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002BACC: {&#x27;matched&#x27;: 1}</title>
@@ -1370,10 +1370,10 @@
 <g><title>func_800334F8: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033864: {&#x27;matched&#x27;: 1}</title>
+<g><title>floorHeightAt: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033A14: {&#x27;matched&#x27;: 1}</title>
+<g><title>areaHeightAt: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80033B60: {&#x27;matched&#x27;: 1}</title>
@@ -1415,7 +1415,7 @@
 <g><title>func_800345A8: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003467C: {&#x27;matched&#x27;: 1}</title>
+<g><title>findAreaAt: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80034748: {&#x27;matched&#x27;: 1}</title>
@@ -1424,7 +1424,7 @@
 <g><title>collectAreaBoxes: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003504C: {&#x27;matched&#x27;: 1}</title>
+<g><title>sweepAreaHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80035CC0: {&#x27;matched&#x27;: 1}</title>
@@ -1772,8 +1772,8 @@
 <g><title>func_8003E788: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003EC10: {&#x27;attempt&#x27;: 1}</title>
-<rect x="270.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8003EC10: {&#x27;matched&#x27;: 1}</title>
+<rect x="270.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80041740: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -2249,7 +2249,7 @@
 <g><title>runSelectMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005186C: {&#x27;matched&#x27;: 1}</title>
+<g><title>runMenuInfoScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80051DD8: {&#x27;matched&#x27;: 1}</title>
@@ -3662,16 +3662,16 @@
 <g><title>func_80066FAC: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800671E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>cosRad: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800672E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>sinRad: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800673E0: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80067500: {&#x27;matched&#x27;: 1}</title>
+<g><title>rotateVec2Deg: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006794C: {&#x27;matched&#x27;: 1}</title>
@@ -3683,10 +3683,10 @@
 <g><title>func_80067AB0: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80067D04: {&#x27;matched&#x27;: 1}</title>
+<g><title>wrapAngleDeg: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80067D7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>makeRotYMtxF: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068020: {&#x27;matched&#x27;: 1}</title>
@@ -3860,7 +3860,7 @@
 <g><title>func_8006C358: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006C364: {&#x27;matched&#x27;: 1}</title>
+<g><title>getFrameCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006C370: {&#x27;matched&#x27;: 1}</title>
@@ -4067,7 +4067,7 @@
 <g><title>func_8006FF6C: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800701D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSeqChannel: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>voice_slot_restart: {&#x27;matched&#x27;: 1}</title>

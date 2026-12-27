@@ -10,18 +10,18 @@ u8 func_8001EE44(V3 *, Wall *, f32);
 u8 func_8001EFC0(V3 *, Wall *, V3 *);
 u8 func_8001F050(V3 *, Wall *, f32);
 s16 func_8001F1CC(V3 *, s16 *, V3 *);
-void func_8001F43C(SV3 *);
+void worldToCell(SV3 *);
 s16 func_8001F738(Actor *);
 u8 func_8001F91C(Actor *, V3 *, V3 *, f32, s16, u8);
 void func_8001FC18(Actor *, V3 *);
-u8 func_800258E4(V3 *, V3 *, u8);
+u8 moveBlocked(V3 *, V3 *, u8);
 s16 func_8003C234(void);
 u8 func_8003C348(s32);
 Actor *func_8003D330(void);
 u8 func_8003DE34(void);
 f32 func_80066FAC(f32, f32);
 void func_80067500(f32, f32 *, f32 *);
-f32 func_80067D04(f32);
+f32 wrapAngleDeg(f32);
 f32 func_800684CC(f32, f32, f32);
 f32 sqrtf(f32);
 extern u8 D_800A7A50;
@@ -225,17 +225,17 @@ list++;
     if (arg1->x != 0.0f && arg1->z != 0.0f) {
         dx = pos.y;
         dz = 0.0f;
-        func_80067500(func_80067D04(func_80066FAC(arg1->x, arg1->z) * 180.0f / 3.14159265358979323846 - 90.0), &dx, &dz);
+        func_80067500(wrapAngleDeg(func_80066FAC(arg1->x, arg1->z) * 180.0f / 3.14159265358979323846 - 90.0), &dx, &dz);
         to.x = pos.x + arg1->x + dx;
         to.z = pos.z + arg1->z + dz;
         to.y = pos.y = arg0->pos.y;
-        if (func_800258E4(&pos, &to, 0)) {
+        if (moveBlocked(&pos, &to, 0)) {
             arg1->x = arg1->z = 0.0f;
         }
     }
     cell.x = (s16) pos.x + arg1->x;
     cell.z = (s16) pos.z + arg1->z;
-    func_8001F43C(&cell);
+    worldToCell(&cell);
     if (!func_8003DE34()) {
         D_800A9238.cells[cell.y] |= 1;
     }

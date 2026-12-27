@@ -1,4 +1,4 @@
-f32 func_80067D04(f32);
+f32 wrapAngleDeg(f32);
 f32 func_80066FAC(f32, f32);
 f32 sqrtf(f32);
 typedef struct { f32 x, y, z; } V;
@@ -28,10 +28,10 @@ static inline void setRay(R *o, f32 *a, f32 *b) {
     o->d.y *= inv;
     o->d.z *= inv;
     o->p30.x = a[0]; o->p30.y = a[1]; o->p30.z = a[2];
-    o->ang = func_80067D04(func_80066FAC(o->d.x, o->d.z) * 180.0f / 3.14159265358979323846);
+    o->ang = wrapAngleDeg(func_80066FAC(o->d.x, o->d.z) * 180.0f / 3.14159265358979323846);
 }
 
-s32 func_800258E4(f32 *a, f32 *b, u8 flag) {
+s32 moveBlocked(f32 *a, f32 *b, u8 flag) {
     R r;
     Obj **list;
     Obj *o;

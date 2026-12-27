@@ -16,11 +16,11 @@ typedef struct {
     CamVec b[5];           /* 0x800BAC04 */
     s16 n;                 /* 0x800BAC40 */
 } CamTrail;
-extern CamTrail D_800BA980;
+extern CamTrail cameraTrail;
 u8 resolveSweepPosition(s16 *, CamVec *, CamVec *, f32 *, CamWall **, u8);
-u8 func_8003504C(CamVec *, CamVec *, CamFloor **);
+u8 sweepAreaHit(CamVec *, CamVec *, CamFloor **);
 void func_8001BCA0(CamWall *, CamVec *);
-#define T D_800BA980
+#define T cameraTrail
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 
 void func_8001CC28(CamVec *from) {
@@ -94,7 +94,7 @@ void func_8001CC28(CamVec *from) {
         } else {
             if (T.n == 1) {
                 if (ABS(T.targetB.y - T.look.y) > 150.0f) {
-                    if (func_8003504C(&T.look, &T.targetB, &r)) {
+                    if (sweepAreaHit(&T.look, &T.targetB, &r)) {
                         T.floor = 1;
                         T.b[1].y = r->y;
                         if (r->y <= T.look.y) {

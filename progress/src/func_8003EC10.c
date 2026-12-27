@@ -54,7 +54,7 @@ void func_8000EE24(f32);
 void func_80023690(s32);
 s8 func_80027080(void);
 s32 func_800334F8(s32, s32, s32, s32);
-s32 func_80033864(s32, s32, s32);
+s32 floorHeightAt(s32, s32, s32);
 void func_8003CA34(void);
 u8 func_8003D33C(u16);
 void func_8003DEE4(s8, s8, u32);
@@ -71,16 +71,16 @@ void func_80053BBC(Model *, s16, s16, s16);
 s16 func_80053C0C(Model *, s32);
 f32 func_80054560(s32);
 f32 func_80066FAC(f32, f32);
-f32 func_800671E0(f32);
+f32 cosRad(f32);
 void func_80067500(f32, f32 *, f32 *);
-f32 func_80067D04(f32);
+f32 wrapAngleDeg(f32);
 f32 func_80068514(f32, f32);
 s32 func_8006BEC4(void);
-u32 func_8006C364(void);
+u32 getFrameCount(void);
 void func_8006E5CC(s8 *, s8 *);
 void func_8006EB64(s8);
 
-extern s32 D_80000300;
+extern s32 osTvType;
 extern f32 D_80089360[];
 extern s8 D_80089372;
 extern f32 D_80089394[];
@@ -197,7 +197,7 @@ static inline u16 idle(u16 id, u16 cur, u32 dt, u8 *flags) {
         return 0xC7;
     }
     t = D_80093D50;
-    if (D_80000300 != 0 ? t > 3600 : t > 3000) {
+    if (osTvType != 0 ? t > 3600 : t > 3000) {
         if (cur == 0x9A && D_80093D5C->t[0].f6 != 0) {
             D_80093D54++;
             D_80093D50 = 0;
@@ -236,14 +236,15 @@ void func_8003EC10(s16 arg0) {
     u8 lv;
     s16 n;
     u32 t;
+    s32 anim;
 
     func_8006BEC4();
     D_80093D5C = D_80093D58->model;
-    dt = func_8006C364() - D_80093D68;
+    dt = getFrameCount() - D_80093D68;
     if (dt == 0) {
         dt++;
     }
-    D_80093D68 = func_8006C364();
+    D_80093D68 = getFrameCount();
     if (test(0x80) && !test(0x800)) {
         func_8006E5CC(&sx, &sy);
         held = func_8000E2E0();
@@ -287,7 +288,7 @@ void func_8003EC10(s16 arg0) {
             } else {
                 spd = spd / 8.0f;
             }
-            D_80093D58->angle = func_80067D04(D_80093D58->angle - spd);
+            D_80093D58->angle = wrapAngleDeg(D_80093D58->angle - spd);
         }
         if (test(0x80000)) {
             if (D_80093D58->angle < 90.0f) {
@@ -333,7 +334,7 @@ void func_8003EC10(s16 arg0) {
                 spd *= D_80089394[k];
                 spd *= D_80089360[level()];
                 if (spd != 0.0f) {
-                    D_80093D58->angle = func_80067D04(D_80093D58->angle - spd);
+                    D_80093D58->angle = wrapAngleDeg(D_80093D58->angle - spd);
                 }
             } else {
                 sx /= 8;
@@ -352,10 +353,10 @@ void func_8003EC10(s16 arg0) {
             if (sx != 0 || sy != 0) {
                 D_80093D88 = D_80093D88 - (f32) dt * 0.08 * D_80093D88;
                 D_80093D88 += func_80068514(func_8000EC98(), D_80093D84);
-                ang = func_80067D04(func_80066FAC(sy, sx) * 180.0f / PI - 90.0);
-                ang = func_80067D04(func_8000EC98() + ang - 540.0f);
+                ang = wrapAngleDeg(func_80066FAC(sy, sx) * 180.0f / PI - 90.0);
+                ang = wrapAngleDeg(func_8000EC98() + ang - 540.0f);
                 if (test(0x30000)) {
-                    turn = turn * func_800671E0(func_80068514(D_80093D7C, ang) * PI / 180.0);
+                    turn = turn * cosRad(func_80068514(D_80093D7C, ang) * PI / 180.0);
                     if (turn < 0) {
                         turn = 0;
                     }
@@ -364,7 +365,7 @@ void func_8003EC10(s16 arg0) {
                     if (d <= 30 || d >= 330) {
                         D_80093D58->angle = ang + D_80093D88;
                     } else {
-                        D_80093D58->angle = func_80067D04(D_80093D58->angle + D_80093D88 + func_80068514(D_80093D58->angle, ang) / 2.0);
+                        D_80093D58->angle = wrapAngleDeg(D_80093D58->angle + D_80093D88 + func_80068514(D_80093D58->angle, ang) / 2.0);
                     }
                 }
             } else {
@@ -418,8 +419,8 @@ void func_8003EC10(s16 arg0) {
     if (test(0x40) && id0 != 0x22 && id0 != 0x1D && id0 != 0x1F && id0 != 0x20) {
         if ((D_80093F08 & 4) || test(4)) {
             r = func_8006BEC4();
-            n = (r & 3) * func_800671E0(func_8006C364() * 5 % 360 * PI / 180.0);
-            D_80093D58->angle = func_80067D04(D_80093D58->angle + n);
+            n = (r & 3) * cosRad(getFrameCount() * 5 % 360 * PI / 180.0);
+            D_80093D58->angle = wrapAngleDeg(D_80093D58->angle + n);
         }
         if ((D_80093F08 & 2) && D_80093EE0 != D_80093EE1 && (D_80093EE0 & 0x1B) && func_8003D33C(id0)) {
             return;
@@ -515,7 +516,8 @@ void func_8003EC10(s16 arg0) {
         if (id0 == D_80093D80) {
             if (!test(0x20000) && D_80093D5C->t[0].f6 != 0) {
                 D_80093EF4 |= 0x20000;
-                func_800536B0(D_80093D5C, id0 == 0xAF ? 0xAE : 0xDB, 0);
+                anim = id0 == 0xAF ? 0xAE : 0xDB;
+                func_800536B0(D_80093D5C, anim, 0);
             }
             if (!test(0x20000) && D_80093D80 == 0xDF && func_80053C0C(D_80093D5C, 0xDF) < 0x19) {
                 D_80093D70.x = D_80093D70.z = 0.0f;
@@ -531,7 +533,9 @@ void func_8003EC10(s16 arg0) {
     }
     if (test(0x200000)) {
         if (id0 == D_80093D8C || id1 == D_80093D8C || D_80093D5C->t[2].id == D_80093D8C) {
-            if ((id0 - D_80093D8C) != 0 || D_80093D5C->t[0].f6 == 0) {
+            u16 cur = id0;
+
+            if (cur != D_80093D8C || D_80093D5C->t[0].f6 == 0) {
                 return;
             }
         }
@@ -550,8 +554,8 @@ void func_8003EC10(s16 arg0) {
         }
         D_80093EF4 &= ~8;
         D_80093EF4 |= 0x4000;
-        t = func_8006C364();
-        D_80093EDC = (D_80000300 != 0) ? t + 10 : t + 12;
+        t = getFrameCount();
+        D_80093EDC = (osTvType != 0) ? t + 10 : t + 12;
     }
     if (test(0x10)) {
         if (id0 != 0xD9) {
@@ -590,7 +594,7 @@ void func_8003EC10(s16 arg0) {
         if (D_80093D58->stand != NULL) {
             D_80093F0A = D_80093D58->stand->floor->height;
         } else if (D_80093F0A == 0x7FFF) {
-            D_80093F0A = func_80033864(D_80093D58->x, D_80093D58->z, D_80093D58->y);
+            D_80093F0A = floorHeightAt(D_80093D58->x, D_80093D58->z, D_80093D58->y);
         } else {
             D_80093F0A = func_800334F8(D_80093D58->x, D_80093D58->z, D_80093D58->y, 10);
         }
@@ -602,12 +606,12 @@ void func_8003EC10(s16 arg0) {
     kind = 0;
     if (!test(2) && !test(8) && test(0x400)) {
         if (held & 0x2000) {
-            y = (D_80093ED8 == 0xA5) ? 0xA4 : 0xA5;
+            anim = (D_80093ED8 == 0xA5) ? 0xA4 : 0xA5;
             D_80093EF4 |= 8;
             D_80093EF4 &= ~1;
             D_80093EF4 &= ~0x4000;
             D_80093EF4 &= ~0x40000;
-            D_80093ED8 = y;
+            D_80093ED8 = anim;
             if (id0 == D_80093ED8) {
                 func_800536B0(D_80093D5C, D_80093ED8, 0);
                 func_800539E4(D_80093D5C, 1.5f);
@@ -621,18 +625,18 @@ void func_8003EC10(s16 arg0) {
             D_80093EF4 |= 0x4000;
             D_80093EF4 &= ~1;
             D_80093EF4 &= ~0x40000;
-            t = func_8006C364();
-            D_80093EDC = (D_80000300 != 0) ? t + 10 : t + 12;
-        } else if (func_8006C364() >= D_80093EDC) {
+            t = getFrameCount();
+            D_80093EDC = (osTvType != 0) ? t + 10 : t + 12;
+        } else if (getFrameCount() >= D_80093EDC) {
             D_80093EF4 &= ~0x4000;
         }
     }
     if (!(pad & 0x2000)) {
         D_80093EE8 = 0;
     }
-    if (test(2) && (pad & 0x2000) && func_8006C364() >= D_80093EE8) {
+    if (test(2) && (pad & 0x2000) && getFrameCount() >= D_80093EE8) {
         D_80093EF4 &= ~0x40000;
-        D_80093EE8 = func_8006C364() + D_80093EEC;
+        D_80093EE8 = getFrameCount() + D_80093EEC;
         func_8003E788(D_80093D62);
         if (func_800025F0(D_80093D58, 0x200)) {
             if (test(0x80000)) {
@@ -641,11 +645,13 @@ void func_8003EC10(s16 arg0) {
             }
             if (D_80093D62 != 0xB) {
                 if (test(4)) {
-                    func_80053764(D_80093D5C, test(1) ? 0x64 : 0x7B, 0, 1);
+                    anim = test(1) ? 0x64 : 0x7B;
+                    func_80053764(D_80093D5C, anim, 0, 1);
                     return;
                 }
             } else {
-                func_80053764(D_80093D5C, test(1) ? 1 : 2, 0, 5);
+                anim = test(1) ? 1 : 2;
+                func_80053764(D_80093D5C, anim, 0, 5);
                 return;
             }
         }

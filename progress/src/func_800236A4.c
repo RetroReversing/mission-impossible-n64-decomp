@@ -27,8 +27,8 @@ void func_8003C3C8(S2 *);
 Obj *func_8003D330(void);
 void func_80043914(Obj *, Hit *, R *, f32);
 u8 func_80055234(void);
-f32 func_800671E0(f32);
-f32 func_800672E0(f32);
+f32 cosRad(f32);
+f32 sinRad(f32);
 
 static inline s32 isA(s16 id) { return ((u16)id >> 5) & 1 & (id < 0x40); }
 Obj *func_800236A4(Obj *o, s32 spread) {
@@ -73,8 +73,8 @@ Obj *func_800236A4(Obj *o, s32 spread) {
         }
         if (o->kind == 1) {
             dir.y = o->ang * 3.14159265358979323846 / 180.0;
-            dir.x = func_800672E0(dir.y);
-            dir.z = func_800671E0(dir.y);
+            dir.x = sinRad(dir.y);
+            dir.z = cosRad(dir.y);
             info = o->info;
             d.x = info->f10 * 2.0f;
             d.z = info->f18 * 2.0f;

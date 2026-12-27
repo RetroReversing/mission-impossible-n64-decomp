@@ -47,7 +47,7 @@ s32 func_8003DE34(void);
 void func_80053764(void *, s32, u8, u16);
 f32 func_80054560(s32);
 f32 func_80066FAC(f32, f32);
-f32 func_80067D04(f32);
+f32 wrapAngleDeg(f32);
 u8 func_80067AB0(f32, s16, s16, f32, s16, s16);
 void func_80076894(void *, void *, s32);
 
@@ -87,7 +87,7 @@ void func_8000A238(Ent *e) {
     a.z = func_80003A24(e);
     if (p->cur == p->n - 1) {
         if (func_80008BE0(&a, p->cell)) {
-            func_80003C28(e, func_80067D04(p->id), 10);
+            func_80003C28(e, wrapAngleDeg(p->id), 10);
             p->cur = p->n;
             return;
         }

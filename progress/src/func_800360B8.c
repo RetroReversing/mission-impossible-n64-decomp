@@ -12,13 +12,13 @@ u8 func_800345A8(s16, s16);
 void func_800378B8(Packet **, Slot *);
 void func_80062AD8(void *, u16);
 u16 func_8006395C(s16);
-f32 func_800671E0(f32);
-f32 func_800672E0(f32);
-u32 func_8006C364(void);
+f32 cosRad(f32);
+f32 sinRad(f32);
+u32 getFrameCount(void);
 void guNormalize(f32 *, f32 *, f32 *);
 s32 guRandom(void);
 f32 sqrtf(f32);
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 slotPoolCount;
 extern Slot *slotPool;
 extern s32 D_80093D10;
@@ -27,7 +27,7 @@ extern s32 D_80093D18;
 extern s32 D_80093D1C;
 extern u8 D_80093D20;
 
-#define TV(a, b) (D_80000300 ? (a) : (b))
+#define TV(a, b) (osTvType ? (a) : (b))
 
 void func_800360B8(Packet **arg0) {
     V3 v;
@@ -76,22 +76,22 @@ void func_800360B8(Packet **arg0) {
             case 2:
                 switch (p->sub) {
                 case 0:
-                    if (func_800345A8(p->a.x, p->a.z) && TV(180, 150) + guRandom() % TV(60, 50) < func_8006C364() - p->time) {{
+                    if (func_800345A8(p->a.x, p->a.z) && TV(180, 150) + guRandom() % TV(60, 50) < getFrameCount() - p->time) {{
                             func_80030490(0x22, 0x22, &p->a, &p->col, p->size * 3 < 0x100 ? (s16) (p->size * 3) : 0xFF, p->size, 0, TV(1200, 1000), p->sub);
-                            p->time = func_8006C364();
+                            p->time = getFrameCount();
                         }
                     }
                     break;
                 case 3:
-                    if (func_800345A8(p->a.x, p->a.z) && TV(120, 100) + guRandom() % TV(120, 100) < func_8006C364() - p->time) {{
+                    if (func_800345A8(p->a.x, p->a.z) && TV(120, 100) + guRandom() % TV(120, 100) < getFrameCount() - p->time) {{
                             func_80030490(0x22, 0x22, &p->a, &p->col, p->size * 10 < 0x100 ? (s16) (p->size * 10) : 0xFF, p->size, 0, TV(600, 500), p->sub);
-                            p->time = func_8006C364();
+                            p->time = getFrameCount();
                         }
                     }
                     break;
                 case 7:
-                    if (func_800345A8(p->a.x, p->a.z) && TV(30, 25) + guRandom() % TV(30, 25) < func_8006C364() - p->time) {{
-                            p->time = func_8006C364();
+                    if (func_800345A8(p->a.x, p->a.z) && TV(30, 25) + guRandom() % TV(30, 25) < getFrameCount() - p->time) {{
+                            p->time = getFrameCount();
                             pos = p->a;
                             pos.x += 100 - guRandom() % 200;
                             pos.z += 100 - guRandom() % 200;
@@ -182,8 +182,8 @@ void func_800360B8(Packet **arg0) {
                         col.r = guRandom() % 100 + 155;
                         col.g = guRandom() % 100;
                         col.b = guRandom() % 100;
-                        c = r * func_800671E0(ang);
-                        s = r * func_800672E0(ang);
+                        c = r * cosRad(ang);
+                        s = r * sinRad(ang);
                         q.x = p->a.x + c * -d.z + s * d.x * d.y + t * d.x;
                         q.y = p->a.y + s * (d.y * d.y - 1.0f) + t * d.y;
                         q.z = p->a.z + c * d.x + s * d.y * d.z + t * d.z;

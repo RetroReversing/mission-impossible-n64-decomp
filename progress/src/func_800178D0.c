@@ -68,7 +68,7 @@ extern Cam D_800BAA48;
 extern Rail D_800939E0;
 extern Path *D_80086280;
 extern s32 D_80086284;
-extern s32 D_80000300;
+extern s32 osTvType;
 #define C D_800BAA48
 #define R D_800BAA48.recs
 #define sqrtf __builtin_sqrtf
@@ -87,19 +87,19 @@ void func_800166C4(void);
 void func_80019760(u8, s16);
 void func_8001D4D8(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
-s32 func_80033A14(s32, s32);
+s32 areaHeightAt(s32, s32);
 void func_8003C4EC(s32);
 Obj *func_8003D330(void);
 f32 func_80066FAC(f32, f32);
 void func_80067500(f32, f32 *, f32 *);
-f32 func_80067D04(f32);
+f32 wrapAngleDeg(f32);
 f32 func_800684CC(f32, f32, f32);
 s32 func_8006BEC4(void);
-s32 func_8006C364(void);
+s32 getFrameCount(void);
 f32 func_80073A30(f32);
 
 static inline void set_yaw(void) {
-    C.yaw = func_80067D04(func_80066FAC(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
+    C.yaw = wrapAngleDeg(func_80066FAC(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
 }
 static inline void rotate(f32 angle, f32 *x, f32 *z, f32 a, f32 b) {
     *x = a;
@@ -108,7 +108,7 @@ static inline void rotate(f32 angle, f32 *x, f32 *z, f32 a, f32 b) {
 }
 static inline void offset(Obj *obj, f32 *x, f32 *z, f32 a, f32 b) {
     C.yaw = obj->yaw + 180.0f;
-    C.yaw = func_80067D04(C.yaw);
+    C.yaw = wrapAngleDeg(C.yaw);
     *x = a;
     *z = b;
     func_80067500(C.yaw, x, z);
@@ -116,7 +116,7 @@ static inline void offset(Obj *obj, f32 *x, f32 *z, f32 a, f32 b) {
 static inline void offset_kind(f32 *x, f32 *z, f32 a, f32 b) {
     if (C.kind == 0 || ((C.mode & 0x20) && C.mode < 0x40) || ((C.mode & 0x100) && C.mode < 0x200)) {
         C.yaw = C.obj->yaw + 180.0f;
-        C.yaw = func_80067D04(C.yaw);
+        C.yaw = wrapAngleDeg(C.yaw);
     }
     *x = a;
     *z = b;
@@ -164,11 +164,11 @@ void func_800178D0(void) {
         u32 i;
         u32 n;
         u32 d;
-        s32 now = func_8006C364();
+        s32 now = getFrameCount();
 
         d = now - C.time;
         C.time = now;
-        if (D_80000300 != 0) {
+        if (osTvType != 0) {
             n = d;
         } else {
             n = (f32) d * 1.2;
@@ -233,7 +233,7 @@ void func_800178D0(void) {
         func_80019760(0, 0x1E);
         set_yaw();
     } else if (C.mode & 0x80) {
-        if ((u32) R[3].w < func_8006C364() && R[3].w != -1) {
+        if ((u32) R[3].w < getFrameCount() && R[3].w != -1) {
             func_8000F0F0(0x80);
             func_8003C4EC(1);
         } else {
@@ -265,9 +265,9 @@ void func_800178D0(void) {
         set_yaw();
     } else if (C.mode & 4) {
         if (D_800939E0.mode == 0) {
-            move_eye(0, C.obj->pos.x, func_80033A14(C.obj->pos.x, C.obj->pos.z) + 140, C.look.z);
+            move_eye(0, C.obj->pos.x, areaHeightAt(C.obj->pos.x, C.obj->pos.z) + 140, C.look.z);
         } else {
-            move_eye(0, C.look.x, func_80033A14(C.obj->pos.x, C.obj->pos.z) + 140, C.obj->pos.z);
+            move_eye(0, C.look.x, areaHeightAt(C.obj->pos.x, C.obj->pos.z) + 140, C.obj->pos.z);
         }
         func_800126B8();
         func_80019760(0, 5);
@@ -314,7 +314,7 @@ void func_800178D0(void) {
             if (C.b88 == 2) {
                 C.b88 = 0;
                 C.yaw = C.obj->yaw + 180.0f;
-                C.yaw = func_80067D04(C.yaw);
+                C.yaw = wrapAngleDeg(C.yaw);
                 offset_kind(&v[0], &v[1], 0.0f, C.near.z / 2.0f);
                 C.lookTo.x = C.obj->pos.x + v[0];
                 C.lookTo.y = C.obj->pos.y + C.near.y;
@@ -331,9 +331,9 @@ void func_800178D0(void) {
             C.lookTo.y = C.obj->pos.y + C.near.y;
             diff = C.yaw - C.obj->yaw;
             if (((dist < C.reach) & (diff < 90.0f)) && diff > -90.0f) {
-                diff = func_80067D04(diff);
+                diff = wrapAngleDeg(diff);
                 if ((diff > 90.0f) & (diff < 270.0f)) {
-                    diff = func_80067D04(C.yaw - func_80067D04(C.obj->yaw + 180.0f));
+                    diff = wrapAngleDeg(C.yaw - wrapAngleDeg(C.obj->yaw + 180.0f));
                 }
                 if (dist == 0.0f) {
                     dist = 1.0f;

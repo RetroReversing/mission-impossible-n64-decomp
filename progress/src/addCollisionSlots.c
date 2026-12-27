@@ -11,7 +11,7 @@ typedef struct {
 typedef struct { u16 id; V3s a; V3s b; } Src;
 extern s32 slotPoolCount;
 extern Slot *slotPool;
-s32 func_8006C364(void);
+s32 getFrameCount(void);
 
 static inline Slot *getFree(s16 *out) {
     s32 i;
@@ -88,7 +88,7 @@ s16 addCollisionSlots(Src *src, s16 groupId, s16 attr1, s16 attr2, u16 attr3, s1
         slotA->f28 = 1;
         slotA->f29 = 1;
         slotA->f18 = srcId;
-        slotA->f10 = func_8006C364();
+        slotA->f10 = getFrameCount();
         slotB = getFree(&bIndex);
         if (slotB == NULL) {
             slotA->f29 = 0;
@@ -114,7 +114,7 @@ s16 addCollisionSlots(Src *src, s16 groupId, s16 attr1, s16 attr2, u16 attr3, s1
         slotB->fE = attr3;
         slotB->f29 = 1;
         slotB->f18 = srcId2;
-        slotB->f10 = func_8006C364();
+        slotB->f10 = getFrameCount();
     } else if (kind == 0xD) {
         cellsX = ((boxSrc->b.x - boxSrc->a.x >= 0) ? (boxSrc->b.x - boxSrc->a.x) / 6400 : (boxSrc->a.x - boxSrc->b.x) / 6400);
         cellsZ = ((boxSrc->b.z - boxSrc->a.z >= 0) ? (boxSrc->b.z - boxSrc->a.z) / 6400 : (boxSrc->a.z - boxSrc->b.z) / 6400);
@@ -161,7 +161,7 @@ s16 addCollisionSlots(Src *src, s16 groupId, s16 attr1, s16 attr2, u16 attr3, s1
                 slotA->f28 = 1;
                 slotA->f29 = 1;
                 slotA->f18 = srcId;
-                slotA->f10 = func_8006C364();
+                slotA->f10 = getFrameCount();
             }
             cellX += 6400;
         }
@@ -184,7 +184,7 @@ s16 addCollisionSlots(Src *src, s16 groupId, s16 attr1, s16 attr2, u16 attr3, s1
         slotA->f29 = 1;
         slotA->f1E = kind;
         slotA->f24 = height;
-        slotA->f10 = func_8006C364();
+        slotA->f10 = getFrameCount();
     }
     return aIndex;
 }

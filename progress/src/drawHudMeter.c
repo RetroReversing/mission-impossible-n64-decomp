@@ -5,13 +5,13 @@ u8 func_8003C348(s32);
 u8 func_8003D0F4(void);
 void *func_8003D330(void);
 void func_800638FC(s16, s16, s16);
-u32 func_8006C364(void);
+u32 getFrameCount(void);
 void func_8000D014(s32, s32, s32);
 void func_80056300(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80063480(s16);
 void func_80063A10(void *, s16, s32);
 void func_80065AF8(void *, s32, s32, s32, s32, s32, s32);
-extern s32 D_80000300;
+extern s32 osTvType;
 extern u8 D_800862B0;
 extern u8 D_800862B1;
 extern u8 D_800862B4;
@@ -44,12 +44,12 @@ void drawHudMeter(void *arg0) {
         if (D_800862B0 & 4) {
             if (func_80027778()) {
                 icon = 0x3D;
-                if (func_8006C364() >= D_800A9278) {
+                if (getFrameCount() >= D_800A9278) {
                     func_8000D014(5, 0, 2);
-                    if (D_80000300 != 0) {
-                        D_800A9278 = func_8006C364() + 300;
+                    if (osTvType != 0) {
+                        D_800A9278 = getFrameCount() + 300;
                     } else {
-                        D_800A9278 = func_8006C364() + 250;
+                        D_800A9278 = getFrameCount() + 250;
                     }
                 }
             } else {
@@ -87,10 +87,10 @@ void drawHudMeter(void *arg0) {
         func_80063480(D_800862B6 + 0x6F);
         func_800638FC(D_800862B6 + 0x6F, D_80093A84 - 8, 0xD2);
         func_80063A10(arg0, D_800862B6 + 0x6F, 0xFF);
-        if (D_80000300 != 0) {
-            ticks = (func_8006C364() - D_800BB238) / 6;
+        if (osTvType != 0) {
+            ticks = (getFrameCount() - D_800BB238) / 6;
         } else {
-            ticks = (func_8006C364() - D_800BB238) / 5;
+            ticks = (getFrameCount() - D_800BB238) / 5;
         }
         if (ticks > 0) {
             D_800862B6++;
@@ -99,7 +99,7 @@ void drawHudMeter(void *arg0) {
                 D_800862B8 = 1;
                 D_80093A82 = D_80093A80;
             }
-            D_800BB238 = func_8006C364();
+            D_800BB238 = getFrameCount();
             D_800862B4 = 1;
         }
     } else {
@@ -108,17 +108,17 @@ void drawHudMeter(void *arg0) {
         func_80063480(D_800862B6 + 0x15);
         func_800638FC(D_800862B6 + 0x15, D_80093A80 + 0x34, 0xD3);
         func_80063A10(arg0, D_800862B6 + 0x15, 0xFF);
-        if (D_80000300 != 0) {
-            ticks = (func_8006C364() - D_800BB238) / 6;
+        if (osTvType != 0) {
+            ticks = (getFrameCount() - D_800BB238) / 6;
         } else {
-            ticks = (func_8006C364() - D_800BB238) / 5;
+            ticks = (getFrameCount() - D_800BB238) / 5;
         }
         if (ticks > 0) {
             D_800862B6++;
             if (D_800862B6 >= 4) {
                 D_800862B6 = 0;
             }
-            D_800BB238 = func_8006C364();
+            D_800BB238 = getFrameCount();
             D_800862B4 = 1;
         }
     }

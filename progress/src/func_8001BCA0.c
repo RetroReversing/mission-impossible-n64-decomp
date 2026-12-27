@@ -20,12 +20,12 @@ typedef struct {
     CamVec b[5];           /* 0x800BAC04 */
     s16 n;                 /* 0x800BAC40 */
 } CamTrail;
-extern CamTrail D_800BA980;
+extern CamTrail cameraTrail;
 s32 func_8001A038(CamWall *);
 u8 resolveSweepPosition(s16 *, CamVec *, CamVec *, f32 *, CamWall **, u8);
-void func_80019B34(u8, CamWall *, CamVec *);
+void clampCameraToWall(u8, CamWall *, CamVec *);
 void func_8001B1A0(s16, CamVec *);
-#define T D_800BA980
+#define T cameraTrail
 
 void func_8001BCA0(CamWall *w, CamVec *pos) {
     CamVec from;
@@ -137,14 +137,14 @@ void func_8001BCA0(CamWall *w, CamVec *pos) {
                 }
             }
             if (w->flags & 0x400) {
-                func_80019B34(1, w, pos);
+                clampCameraToWall(1, w, pos);
             }
         }
         if (w->flags & 0x800) {
             resolveSweepPosition(&T.kind, &T.targetB, &T.b[T.n - 1], out, &box, 0);
             if (box->flags & 0x400) {
                 ok = 0;
-                func_80019B34(0, box, pos);
+                clampCameraToWall(0, box, pos);
             }
         }
         if ((ok != 0) & ((w->flags & 3) == 0)) {

@@ -13,7 +13,7 @@ extern s32 slotPoolCount;
 extern Slot *slotPool;
 extern s32 *D_80093D0C;
 extern s8 D_800BA974;
-s32 func_8006C364(void);
+s32 getFrameCount(void);
 
 static inline Slot *getFree(s16 *out) {
     s32 i;
@@ -66,7 +66,7 @@ s16 func_80039374(Src *arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5) {
     a->f24 = 0;
     a->f28 = 1;
     a->f29 = 1;
-    a->f10 = func_8006C364();
+    a->f10 = getFrameCount();
     a->f1E = ib;
     b->f1D = 1;
     b->p0 = a->p0;
@@ -89,6 +89,6 @@ s16 func_80039374(Src *arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5) {
     b->fD = arg3;
     b->fE = arg4;
     b->f29 = 1;
-    b->f10 = func_8006C364();
+    b->f10 = getFrameCount();
     return ia;
 }

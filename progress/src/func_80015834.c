@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_800040A0();
 void func_8003C32C();
 s32 func_8003C348();
-f32 func_80067D04(f32); /* matched callee */
+f32 wrapAngleDeg(f32); /* matched callee */
 void *func_8003D330();
 f32 func_80066FAC(f32, f32);                        /* extern */
 s32 func_80067500(f32, void *, void *);         /* extern */
@@ -64,6 +64,6 @@ void func_80015834(void) {
     M2C_FIELD(D_800BAB60, f32 *, 0x44) += M2C_FIELD(D_800BACC8, f32 *, 0x18);
     do { D_800BABA8 += M2C_FIELD(D_800BACC8, f32 *, 0x1C); M2C_FIELD(D_800BAB60, f32 *, 0x4C) += M2C_FIELD(D_800BACC8, f32 *, 0x20); } while (0);
     }
-    D_800BAB48 = func_80067D04((f32) (((f64) (func_80066FAC(D_800BABAC - D_800BAB14, D_800BAB0C - viewOrigin) * 180.0f) / D_80091470) + D_80091478));
+    D_800BAB48 = wrapAngleDeg((f32) (((f64) (func_80066FAC(D_800BABAC - D_800BAB14, D_800BAB0C - viewOrigin) * 180.0f) / D_80091470) + D_80091478));
 }
 

@@ -4,7 +4,7 @@ u16 func_8000E2EC(void);
 u16 func_8000E310(void);
 u8 func_80027828(s16);
 void func_800277B4(s16, s16);
-u32 func_8006C364(void);
+u32 getFrameCount(void);
 u16 func_8000D014(u16, void *, u16);
 void func_8004CA54(s16, u8 *, s16 *, s16 *, s16 *, u8);
 s32 func_80052618(void *);
@@ -12,7 +12,7 @@ s32 func_800526AC(void *);
 s32 func_8006C2F0(void);
 void func_8006E480(s32, s8 *, s8 *);
 u16 func_8006E530(void);
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_80089F6C;
 extern Ent8 D_8008A0E0[];
 extern u8 menuButtonLatch;
@@ -56,7 +56,7 @@ u8 func_8004D840(void) {
     a = 0;
     func_80052618(&D_80089F6C);
     dirs = 0;
-    time = func_8006C364();
+    time = getFrameCount();
     held = 0;
     func_800277B4(2, 50);
     while (1) {
@@ -67,7 +67,7 @@ u8 func_8004D840(void) {
         if (held) {
             if (func_80027828(1)) {
                 held = 0;
-                time = func_8006C364() + (D_80000300 != 0 ? 6 : 5) * 4;
+                time = getFrameCount() + (osTvType != 0 ? 6 : 5) * 4;
             }
         }
         if (!held) {
@@ -76,29 +76,29 @@ u8 func_8004D840(void) {
             } else if (y > 30) {
                 if (dirs == 0) {
                     dirs = 1;
-                    time = func_8006C364() + (D_80000300 != 0 ? 6 : 5) * 4;
+                    time = getFrameCount() + (osTvType != 0 ? 6 : 5) * 4;
                     dy = 1;
                 }
             } else if (y < -30) {
                 if (dirs == 0) {
                     dirs = 2;
-                    time = func_8006C364() + (D_80000300 != 0 ? 6 : 5) * 4;
+                    time = getFrameCount() + (osTvType != 0 ? 6 : 5) * 4;
                     dy = -1;
                 }
             } else if (x > 30) {
                 if (!(dirs & 8)) {
                     dirs = 8;
-                    time = func_8006C364() + (D_80000300 != 0 ? 6 : 5) * 4;
+                    time = getFrameCount() + (osTvType != 0 ? 6 : 5) * 4;
                     dx = 1;
                 }
             } else if (x < -30) {
                 if (!(dirs & 4)) {
                     dirs = 4;
-                    time = func_8006C364() + (D_80000300 != 0 ? 6 : 5) * 4;
+                    time = getFrameCount() + (osTvType != 0 ? 6 : 5) * 4;
                     dx = -1;
                 }
             }
-            if (time < func_8006C364()) {
+            if (time < getFrameCount()) {
                 dirs = 0;
             }
         }

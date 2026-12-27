@@ -1542,7 +1542,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:41cf253bceb84798a7bcd28b1167e57cd0bae604f03246f4b581b4600713ff61"
  },
  {
-  "function": "func_800671E0",
+  "function": "cosRad",
   "text": "Best score 670 (89.5%). Remaining diff: target compares $f12 against a zero held in $f4 (mtc1 $zero,$f4; c.lt.s $f12,$f4) and branches with bc1tl to .Lb8, while candidate uses $f0 and emits an extra mov.s $f4,$f0 plus bc1f. The second loop's constant lives in $f2 in the target (ldc1 $f2) versus $f4 in the candidate. Tried: goto-form loop (1345), while form (670), constant-on-left compare (670, no change). Next step: restructure the leading zero test (e.g. compare var_fa0 against a local f32 zero, or move the do-while under a separate if) to free $f4 for the zero and keep the loop constant in $f2.\n(The best attempt is now C that does what the game does, score 670: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-79",
   "created_at": 1797182731.325332,
@@ -2810,7 +2810,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e6545559b5f72fbdfe0cc29b4acae7a59442d6d761313cb8122434c7f8ab62df"
  },
  {
-  "function": "func_8003467C",
+  "function": "findAreaAt",
   "text": "Not matched. Saved best 1030 (the autopilot draft with the char* pointer and s16 loop vars). My variants were worse: explicit casts on D_800B9944 and var_t1/var_t3 gave 1180; additionally (u8)arg0 instead of the &0xFF mask gave 1230. Remaining diffs are register allocation: target loads D_800B9944 into t1 (the loop pointer) and keeps t0 as the counter, with move t0,0 before the t1 load order differing; target also moves t1 into t3 before the loop and uses a 'j' to the common return at +0xc4. Also target masks arg0 with andi a0 before the loop and branches on a0 inside it. Next step: try declaring the loop counter as s32 and the pointer as s16 *, so the compiler assigns t1 to the pointer and t0 to the counter; then try_local_repairs on the register rows.",
   "by": "claude-haiku-79",
   "created_at": 1797196987.508053,
@@ -3606,7 +3606,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e9ee07b4de24c0c84ec4865252e51466e028c8dadc0f3e6c027783254d32d411"
  },
  {
-  "function": "func_80033A14",
+  "function": "areaHeightAt",
   "text": "Best 1845 at revision f85f6a18db4a6d3c9ab8. Key finding: the record is 0x10 bytes with s16 fields at 0 (t0), 2, 4, 6, 8, u8 at 0xA and 0xB, f32 at 0xC; the struct-pointer form (Rec *p, p++) is what gave the big drop from 3200. Do not use the var_a2 = (s8*)p+0xC form: it scored 3525. Target differences left: register allocation (t4/t5 for the constant -0x186A0 and loop counter), and the continue-branch layout: target does addiu a2,a2,0x10 in each continue arm and uses beql/bnel for the first test. Tried and worse: pointer-advance per arm (3525), char-pointer draft (3200). Next step: try a 'for' loop over the struct array with the base reloaded from D_800B9944 inside the loop, or move var_t4 init to after the D_800A9664 test.\nstruct Rec pointer with p++ loop\n1845 from 3200; var_a2 pointer form 3525",
   "by": "claude-haiku-78",
   "created_at": 1797206293.458865,
@@ -3812,7 +3812,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4a36714e2eafee1655930e539921aa56417a1a5a5a9d0d8bd4cb5386e57adddf"
  },
  {
-  "function": "func_80033864",
+  "function": "floorHeightAt",
   "text": "Best 3300 (69.4%) at revision f4d3ac27015a6c17376b. Loop over 0x10-byte records via u8* pointers (var_t3, var_a3) matches the record layout (fields at -0xA,-8,-6,-4,-2,0). Remaining: the target's pointer induction is different: it keeps a3 = t3+0xC and increments both pointers separately; candidate folds them (addiu $a3,$t4,2 and an extra addiu $t0). Also the t4 counter/compare and the early-exit branch order differ. Next step (untested): write the counted loop as for (i=0;i<count;i++) with a single record pointer, and move the sp0 init after the D_800A9664 test.",
   "by": "claude-haiku-79",
   "created_at": 1797207495.319765,
@@ -4355,7 +4355,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:54895233c07b01c409c4bdccdaa1178fae9b8c3599810fc42676b8012ecbd42e"
  },
  {
-  "function": "func_80067D7C",
+  "function": "makeRotYMtxF",
   "text": "Best 5850 (float version: ang/a/t double-precision loops, idx via (s32)(t-K)|0x80000000 branch, coss/sins calls, 15 stores into arg0 with s16-style constants). Target keeps ang in $f20 across coss (saved via sdc1 $f20 at 0x18) and the stores go through a running s0 pointer (addiu s0,4 after each store). Pointer-style stores via p++ were worse (5975). Mismatch: FP register assignment (target loads D_80092D68 into $f0 and multiplies by it with $f2 as the converted int; ours swaps) and the saved $ra/$s0 slot order. Next step: try computing s and c in double (f64) temps before narrowing to f32, so the cvt.s.d placement matches the target.",
   "by": "claude-haiku-79",
   "created_at": 1797212341.4440162,
@@ -4752,7 +4752,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a19caeb1e6cdb6e4f4be5744d7285cedfe0ba5ffe895ea54c2889cbe7e35c152"
  },
  {
-  "function": "func_800258E4",
+  "function": "moveBlocked",
   "text": "Kmc best this claim: 5224 (not better than the saved 4161 from an earlier agent). Blocker: target has inline sqrt.s; under gcc-2.7.2-kmc sqrtf emits jal sqrtf and the link fails. try_compiler(gcc-2.8.1-pm) expands sqrtf inline (score 6411, no link error) and sn-n64-281 gives 7550; neither matches yet. Both profiles show the same stack-layout gap: target frame is addiu sp,-0xd0 with sw $s0 at 0xb0, sw $ra 0xc0, sdc1 $f20 at 0xc8; the pieces are sp10[7] at 0x10, sp30[7] at 0x30, an unknown 0x50..0x70 region, sp74[3] at 0x74, sp98[2] at 0x98, spA0[3] at 0xA0. Ours packs sp74 at 0x50, so keep the 0x50..0x70 area as a real local (e.g. an f32[8]) to match. The C loop logic (first c.eq guard on [0],[2]; copy 6 vectors; normalise d; atan2-style func_80066FAC; func_800240BC early-out; list loop over s32 pointers with u8 flags at +0x12 and +0x4->0x1D&2; func_80022230; func_800224A8; the -1.0 check, sp10[6] and sp30[3]<=sp30[0] test) is written in the candidate and looks right. Next step: under gcc-2.8.1-pm, add the 0x50..0x70 local and compare the frame.",
   "by": "claude-haiku-79",
   "created_at": 1797219208.627022,
@@ -5220,7 +5220,7 @@
   "score_after": 19378
  },
  {
-  "function": "func_8002B5CC",
+  "function": "updateAndDrawPart",
   "text": "Stalled, not matched. Best remains 10384 (67.5%) at revision d69b9e4a2ab05eae0f9a (m2c draft). One pointer-typed rewrite (u32* with explicit byte offsets, revision 4c823d754fefa86fe8de) also scored 10384 with the same structure. Main difference: the target frame is 0x1a0 and ours is 0xa0, so the target reserves about 0x100 more stack. That points to a missing large local (likely a Gfx/Mtx array or a 0x100-byte buffer) that the draft does not declare. Every other row is register/order fallout from the frame. Next step: add a local array of about 0x100 bytes (or a struct with a 0x100-byte member) to the locals, then check whether the spill offsets line up at 0x174/0x178 for s7/ra.\nPointer-typed Gfx writes with byte offsets (u32* with +2 word stride), same structure as draft\nScore unchanged at 10384; frame 0xa0 vs target 0x1a0, so stack layout is the first mismatch",
   "by": "claude-haiku-79",
   "created_at": 1797224175.637537,
@@ -5229,7 +5229,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:79c94a594c750678b852c36d764a8cded5a43bef29cc578a15a243c079e3b5d3"
  },
  {
-  "function": "func_8005186C",
+  "function": "runMenuInfoScreen",
   "text": "Not matched. Saved best 13793 (m2c-derived draft). My hand rewrite (revision 042d86a9f1bf7c52c33c, typed Rec structs for spAC and D_80089E00, s32*-cast Gfx writes) scored 14087, worse. Main mismatch: the target frame is 0xf8 with callee-saved s1/s4/s5/s7 and f20 spilled; the rewrite gets a 0x70 frame. The target also takes &D_80089E00 once into s4 and reads its fields via that register, while ours re-loads the address with lui/addiu for each field. Next step: restore the saved best and make the D_80089E00 accesses go through one local pointer (Rec_D80089E00 *p = &D_80089E00), then check whether the frame grows to 0xf8.\nTyped struct locals with direct D_80089E00 field access and s32-cast Gfx writes\nScore 14087 (worse than saved best 13793); frame 0x70 vs target 0xf8",
   "by": "claude-haiku-79",
   "created_at": 1797224236.785434,
@@ -5254,7 +5254,7 @@
   "score_after": 11887
  },
  {
-  "function": "func_800701D4",
+  "function": "updateSeqChannel",
   "text": "Best 6830 (revision d0fa7182f8891d1147e2: m2c draft with `short var_a0` instead of u8, which gave -90). Target is 321 insns with a 0x30 frame (saved s0-s4, ra). My hand rewrite (revision 51a02828863993f6cdcd, score 24586) lost the loop/branch layout and emitted only 107 insns, so discard it. Remaining diff: entry null-check compiles as `bnez $a1` where target has `beql $a1,$zero,0x490` (branch-likely, jumps far forward to block_40), an extra `j` in the candidate near the tail, and the frame is 0x20 in candidate vs 0x30 in target. Local repair variants 1 (hoist &D_800A94B8) worse at 7719; variant 2 no change. Next step: restructure the null-check at entry so the block_40 path is the taken branch (if (var_a1 != NULL) {...} else {block_40...}), then fix the 0x30 frame by adding the s3/s4 locals.",
   "by": "claude-haiku-78",
   "created_at": 1797224347.4828959,
@@ -5271,7 +5271,7 @@
   "score_after": 32002
  },
  {
-  "function": "func_8000BAE8",
+  "function": "initEntityPath",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked; the session is ending on a low effort setting. Draft is m2c output at revision b5cd5d29e132f48f4411, not compiled. Likely issues: the float math through func_800684CC and sqrtf, and the (s32)(s16) cast chain on the angle argument to func_80003C28, need checking against the assembly. The second branch stores into the record at temp_s0_2+0xC with shifted index math that should be simplified to plain array stores. Next step: compile once, then fix the cast chain.",
   "by": "claude-haiku-79",
   "created_at": 1797224451.71708,
@@ -5279,7 +5279,7 @@
   "score_after": 12773
  },
  {
-  "function": "func_80019B34",
+  "function": "clampCameraToWall",
   "text": "Best 5240 (revision 85fc9b0e229345f220b2, m2c draft with symbol-access repair). Target is 321 insns, frame 0x18 with f20/f22/f24 saved, not matched. Hand rewrite (revision 0970addeea2af4f0d485, score 23382) dropped most control flow, so discard it. Local repairs on 85fc9b0e: clamp_copy_locals equal at 5240; else_head_goto_copy 5635 and arm_constants_to_head 5600 worse. Remaining diff: target has `move $a3,$a1` and a `c.eq.s`/`bc1t` block at the top that the draft lacks, and the fp save set differs. Next step: check the target top block with get_assembly(focus=\"mismatch\") to see whether it is a call or a float-equality guard before rewriting.",
   "by": "claude-haiku-78",
   "created_at": 1797224504.302619,
@@ -5288,7 +5288,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:50e4f37c767f0e6da305cebf77b00b5125f1e47957fe6f6070489011590b8d19"
  },
  {
-  "function": "func_8002A904",
+  "function": "guLookAtHiliteF",
   "text": "Best 12823 (63.9%, revision 49f51ae715a55eeb0d4e). Target is 375 insns with a 0x70 frame; candidate frame is 0x60. Key finding: the target computes sqrt inline with `sqrt.s $fv1,$fa0` followed by a NaN check (c.eq.s), not a call to sqrtf. The candidate calls `sqrtf` (jal ?sqrtf), which fails to link. Replacing it with __builtin_sqrtf (revision d710336588589a453aeb) made no difference, so the compiler here does not emit sqrt.s for that builtin. The NaN-fallback call to func_80073A30 is likely the libm sqrt error path. Also the target has 4 extra saved fp regs (f20-f28) and the frame is 0x10 larger. Next step: test a sqrt form that GCC 2.7.2 kmc lowers to sqrt.s (for example a float expression `sqrtf` with -O2 and no call, or try_compiler/search_flags on the sqrt path), then fix the frame by adding the extra fp locals.\ncompile with __builtin_sqrtf in place of sqrtf (revision d710336588589a453aeb)\nno effect; still jal sqrtf and a link error",
   "by": "claude-haiku-78",
   "created_at": 1797224641.05863,
@@ -5699,7 +5699,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:15f2734fda82e6e34d22c6a91e324a7e5552ef103bb5679745ab1bcfa2eb1e90"
  },
  {
-  "function": "func_8003504C",
+  "function": "sweepAreaHit",
   "text": "Best 20025 (revision 36aeac35b0b0235c3520, ~74.8%). Correction to my earlier note: the target does load D_800B9944 into s1 at entry (lui/lw after the stores), so moving the var_s1 init out of the prologue made it worse (20110, discarded). Changes that helped (from the m2c draft 21975): D_80093CD4 as scalar s32 with (u8 *) cast on the sum; var_a0 = var_s1 + 1 and var_a0_2 = var_s1 + 4; s16 pointer steps of 8 (0x10 bytes); compare sides swapped in the block_57/block_90/block_91 area (local repair variant). Remaining: the target saves s2 (0x58) and s3 (0x5c) with move $s2,$a1 / move $s3,$a2 as the first arguments, while the candidate saves s3/s4 and then uses a1/a2 differently, so the register assignment for arg1/arg2 across the first loop is the main difference, plus the float zero register (mtc1 $zero) used for compares (f18 vs f14). Next step: try var_s2 = arg1 and var_s3 = arg2 aliasing (copy the args into locals at the top) before touching the float compares.",
   "by": "claude-haiku-78",
   "created_at": 1797228577.963209,
@@ -5922,7 +5922,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:21aec1126e95dacf2a44753670df84f27b89c9be5be1a2710bd95d411b8caef5"
  },
  {
-  "function": "func_800672E0",
+  "function": "sinRad",
   "text": "Best faithful score 745 (88.3%). Source: f32 arg0 loop reduction (do-while add D_80092BA0 while x<0; while D_80092BA8 < y subtract), then if (t < D_80092BC0) a = (s32)t else a = (s32)(t - D_80092BC0) | 0x80000000, return (f32)((f64)sins(a & 0xFFFF) * D_80092BC8), with sins declared s32 sins(s32). The target's branch-likely (bc1tl) with the sub in the delay slot, plus mfc1 into $a0 from both arms, is what differs. The 870 form with if (C0 <= t) then-arm subtract gave bc1f instead. Local repairs: unsigned_conversion_arms (drop the if entirely) scored 325, but it is not faithful (it drops the subtraction), so do not keep it. Remaining diffs: f4 vs f0 register choice for the 0.0 constant, and the arm layout. Next step (untested): try the arms as the then-arm with the subtraction and an explicit (s32) cast on the subtracted value, or try_local_repairs families scratch_role_reuse / dead_copy_source on revision 7819bb54206fd8c443de.",
   "by": "claude-haiku-79",
   "created_at": 1797230569.48826,
@@ -6285,7 +6285,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d23d852a445c255ad4a96486c08fc258349382868bc48100fad24b732ccbd74c"
  },
  {
-  "function": "func_8000BAE8",
+  "function": "initEntityPath",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (low effort budget; claimed automatically after the previous release). Draft at revision b5cd5d29e132f48f4411 is uncompiled. Check first: the float path through func_800684CC and sqrtf (the target may use a different sqrt or none), and the (s32)(s16) cast chain on the angle argument to func_80003C28. Next step: compile the draft once and read the first mismatch in the prologue.",
   "by": "claude-haiku-79",
   "created_at": 1797271896.6693618,
@@ -6414,7 +6414,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3309774cafd0b5446795c89aa02e7448d69b205ae2e6caf8d600bb56e71a8a01"
  },
  {
-  "function": "func_8000BAE8",
+  "function": "initEntityPath",
   "text": "Best now 9779 (was 12773) at revision d37a58a3f45ad1f52fc5. Helped: (1) locals as one array `f32 sp[7]` (sp[0],sp[1],sp[2],sp[4],sp[5],sp[6] used) so locals sit at 0x20..0x3F like the target; (2) `f32 sqrtf(f32);` declared, giving inline sqrt.s plus the NaN check that calls func_80073A30(input). Still wrong: candidate frame is 0x70 with an extra sdc1 $f22 save; target is 0x68 with only $f20 (fs0). Some value live across a call takes a second callee-saved fp reg. Target second-branch double math: (f32)(-((f64)(func_80066FAC(..)*180.0f)/D_800912E8) + D_800912F0), add.d after neg.d, which the draft already has. Int register assignment also differs (target s3=copy of a0, s6=copy of a2). Next step: find which float temp (likely temp_fa0_2/temp_fa1_2 or temp_fs0 reuse) is live across func_80066FAC/func_800684CC and drop the f22 save.",
   "by": "claude-haiku-79",
   "created_at": 1797272973.895355,

@@ -16,8 +16,8 @@ u8 func_80046C78(void);
 u16 func_800635E0(s16);
 void func_80063858(s16, s32, void **);
 u16 func_8006395C(s16);
-f32 func_800672E0(f32);
-u32 func_8006C364(void);
+f32 sinRad(f32);
+u32 getFrameCount(void);
 void osWritebackDCache(void *, s32);
 extern Vertex *D_80093D18;
 extern s32 D_80093D1C;
@@ -390,8 +390,8 @@ void func_800378B8(Packet **arg0, Slot *p) {
             if (p->f26) {
                 if (p->kind != 13) {
                     p->t.h.v += p->f27;
-                    p->t.h.u = func_800672E0((f32) p->t.h.v / (f32) maxT * 3.141592653589793) * (f32) maxT;
-                    p->time = func_8006C364();
+                    p->t.h.u = sinRad((f32) p->t.h.v / (f32) maxT * 3.141592653589793) * (f32) maxT;
+                    p->time = getFrameCount();
                     if (p->t.h.v >= maxT) {
                         p->t.h.v = 0;
                     }
@@ -399,14 +399,14 @@ void func_800378B8(Packet **arg0, Slot *p) {
             } else {
                 if (p->kind != 13) {
                     p->t.h.u += p->f27;
-                    p->t.h.v = func_800672E0((f32) p->t.h.u / (f32) maxS * 3.141592653589793) * (f32) maxS;
-                    p->time = func_8006C364();
+                    p->t.h.v = sinRad((f32) p->t.h.u / (f32) maxS * 3.141592653589793) * (f32) maxS;
+                    p->time = getFrameCount();
                     if (p->t.h.u >= maxS) {
                         p->t.h.u = 0;
                     }
                 } else {
                     p->t.h.u += p->f27;
-                    p->time = func_8006C364();
+                    p->time = getFrameCount();
                     if (p->t.h.u >= maxS) {
                         p->t.h.u = 0;
                     }
@@ -422,14 +422,14 @@ void func_800378B8(Packet **arg0, Slot *p) {
             switch (p->kind) {
             case 1:
                 p->t.h.v += p->f27;
-                p->time = func_8006C364();
+                p->time = getFrameCount();
                 if (p->t.h.v >= fullT || p->t.h.v <= -maxT) {
                     p->t.h.v = 0;
                 }
                 break;
             case 10:
                 p->t.h.u += p->f27;
-                p->time = func_8006C364();
+                p->time = getFrameCount();
                 if (p->t.h.u >= fullS || p->t.h.u <= -fullS) {
                     p->t.h.u = 0;
                 }
@@ -459,8 +459,8 @@ void func_800378B8(Packet **arg0, Slot *p) {
                 }
                 break;
             case 20:
-                p->a.x = p->a.x + p->t.f * (func_8006C364() - p->time);
-                p->time = func_8006C364();
+                p->a.x = p->a.x + p->t.f * (getFrameCount() - p->time);
+                p->time = getFrameCount();
                 if (p->obj) {
                     p->obj->x = p->a.x;
                 }

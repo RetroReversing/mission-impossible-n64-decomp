@@ -1,6 +1,6 @@
 s8 func_8003B1A8(s32);
 s32 runSelectMenu(s32);
-s8 func_8005186C(s32);
+s8 runMenuInfoScreen(s32);
 
 s32 func_80049870(void) {
     s16 n = 0;
@@ -30,7 +30,7 @@ s32 func_80049870(void) {
             }
             break;
         case 2:
-            if (func_8005186C(2) == -1) {
+            if (runMenuInfoScreen(2) == -1) {
                 n--;
                 break;
             }

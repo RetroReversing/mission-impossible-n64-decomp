@@ -50,20 +50,20 @@ void func_8001D4D8(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
 s32 func_800334F8(s32, s32, s32, s32);
 f32 func_80066FAC(f32, f32);
-f32 func_800671E0(f32);
-f32 func_800672E0(f32);
+f32 cosRad(f32);
+f32 sinRad(f32);
 void func_80067500(f32, f32 *, f32 *);
-f32 func_80067D04(f32);
-s32 func_8006C364(void);
+f32 wrapAngleDeg(f32);
+s32 getFrameCount(void);
 f32 func_80073A30(f32);
 
 static inline void set_yaw(void) {
-    C.yaw = func_80067D04(func_80066FAC(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
+    C.yaw = wrapAngleDeg(func_80066FAC(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
 }
 static inline void offset(f32 *x, f32 *z, f32 a, f32 b) {
     if (C.kind == 0 || ((C.mode & 0x20) && C.mode < 0x40) || ((C.mode & 0x100) && C.mode < 0x200)) {
         C.yaw = C.obj->yaw + 180.0f;
-        C.yaw = func_80067D04(C.yaw);
+        C.yaw = wrapAngleDeg(C.yaw);
     }
     *x = a;
     *z = b;
@@ -146,8 +146,8 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
         dz = C.probe.z - C.actor->z;
         v[0] = dx;
         v[1] = dz;
-        s = func_800672E0(C.fov / 2.0f * 3.14159265358979323846 / 180.0);
-        c = func_800671E0(C.fov / 2.0f * 3.14159265358979323846 / 180.0);
+        s = sinRad(C.fov / 2.0f * 3.14159265358979323846 / 180.0);
+        c = cosRad(C.fov / 2.0f * 3.14159265358979323846 / 180.0);
         offset(&v[0], &v[1], 0.0f, sqrtf(v[0] * v[0] + v[1] * v[1]) * s / c);
         if (C.b8A != 0) {
             set_eye(C.actor->x - v[0], func_800334F8(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + 155, C.actor->z - v[1]);
@@ -184,6 +184,6 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
         }
         C.b88 = 2;
     }
-    C.time = func_8006C364();
+    C.time = getFrameCount();
     set_yaw();
 }
