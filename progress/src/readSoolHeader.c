@@ -1,12 +1,12 @@
 typedef s32 (*ReadFn)(s32, void *, s32, s32);
 extern ReadFn resourceReadFn;
-void func_80057138(const char *);
+void debugPrint(const char *);
 
 /* Reads the 0x534F4F4C ("SOOL") resource header from handle into hdr through the read
  * callback, then sets the data and table pointers. Returns 1 on success, 0 otherwise. */
 s32 readSoolHeader(u8 *hdr, s32 handle) {
     if (resourceReadFn == NULL) {
-        func_80057138("NULL");
+        debugPrint("NULL");
     }
     if (resourceReadFn(handle, hdr, 4, 0) < 4) {
         return 0;

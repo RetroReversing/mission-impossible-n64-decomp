@@ -71,7 +71,7 @@
 <g><title>objHasFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002600: {&#x27;matched&#x27;: 1}</title>
+<g><title>setActorFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objClearFlagBits: {&#x27;matched&#x27;: 1}</title>
@@ -176,7 +176,7 @@
 <g><title>setObjVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004060: {&#x27;matched&#x27;: 1}</title>
+<g><title>setInteractorValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80004080: {&#x27;matched&#x27;: 1}</title>
@@ -1238,7 +1238,7 @@
 <g><title>func_80029454: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800294A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800294B8: {&#x27;matched&#x27;: 1}</title>
@@ -2672,7 +2672,7 @@
 <g><title>engineError: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80057138: {&#x27;matched&#x27;: 1}</title>
+<g><title>debugPrint: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80057140: {&#x27;matched&#x27;: 1}</title>
@@ -3074,10 +3074,10 @@
 <g><title>func_8005D75C: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D7BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D830: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptClearObjFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005D8A4: {&#x27;matched&#x27;: 1}</title>
@@ -3188,7 +3188,7 @@
 <g><title>func_8005EEF8: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005EF24: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorTargetValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005EF98: {&#x27;matched&#x27;: 1}</title>
@@ -3209,7 +3209,7 @@
 <g><title>func_8005F1A0: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F20C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetObjSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005F280: {&#x27;matched&#x27;: 1}</title>
@@ -3263,7 +3263,7 @@
 <g><title>func_8005FA78: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FAA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorBoundsType: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005FB14: {&#x27;matched&#x27;: 1}</title>
@@ -3284,7 +3284,7 @@
 <g><title>func_8005FC24: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FC4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetObjFlag400: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005FCC0: {&#x27;matched&#x27;: 1}</title>
@@ -3362,7 +3362,7 @@
 <g><title>func_800606CC: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060730: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetRecordByte: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800607A4: {&#x27;matched&#x27;: 1}</title>
@@ -3560,7 +3560,7 @@
 <g><title>func_80062A40: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062A48: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptDumpStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetDepthSort: {&#x27;matched&#x27;: 1}</title>

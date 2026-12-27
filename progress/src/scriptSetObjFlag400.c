@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void func_80003B64(void *, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
-M2C_UNK setObjBoundsType(s32, s32);                    /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_8005FAA0(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
-    s32 temp_s0_2;
+/* Script command: sets or clears the 0x400 flag on the actor of the interactor named by stack arg 2, from stack arg 3. */ void scriptSetObjFlag400(void *ctx, M2C_UNK stack) {
+    s32 interactors;
+    s32 actor;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_s0_2 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
-    setObjBoundsType(temp_s0_2, scriptStackTop(arg1, 3) & 0xFFFF);
+    interactors = getInteractorList(M2C_FIELD(ctx, s8 **, 0xAC));
+    actor = getActor(findInteractor(interactors, scriptStackTop(stack, 2)));
+    func_80003B64((void *) actor, scriptStackTop(stack, 3) & 0xFF);
 }

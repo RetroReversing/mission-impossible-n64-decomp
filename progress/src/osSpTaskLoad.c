@@ -43,7 +43,7 @@
 /* identical to osSpTaskLoad in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskLoad in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000C2C0 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80060730 in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to scriptSetRecordByte in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80020B40 in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80192C90 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskLoad in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */

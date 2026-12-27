@@ -9,7 +9,7 @@ typedef struct { u8 *cells; } Grid;
 void objSetFlags(void *, s32);
 void objClearFlags(void *, s32);
 u8 objHasFlags(void *, s32);
-void func_80002600(void *, s32);
+void setActorFlags(void *, s32);
 u8 objHasFlagBits(void *, s32);
 u8 func_80003B2C(void *);
 void setObjHeading(void *, f32);
@@ -36,7 +36,7 @@ u8 func_8003C348(s32);
 V3 *func_8003C540(void);
 void func_8003C728(u8);
 void updateShooterHeight(void);
-void func_8003C9C0(V3 *, s32);
+void applyDriftStep(V3 *, s32);
 u8 func_8003D0F4(void);
 Actor *getPlayer(void);
 Level *func_8003DE04(void);
@@ -119,7 +119,7 @@ void func_800007BC(Actor *a) {
             }
         }
         if (func_8003C348(0x2000)) {
-            func_8003C9C0(&v, dt);
+            applyDriftStep(&v, dt);
             func_8003C32C(0x2000);
         }
         if (func_8003C348(0x800000)) {
@@ -235,7 +235,7 @@ void func_800007BC(Actor *a) {
         }
         if (a->dist < 40000.0f) {
             if (func_800200B0(a, getPlayer(), &v)) {
-                func_80002600(a, 0x80);
+                setActorFlags(a, 0x80);
                 ((SV3 *) &p)->x = a->pos.x + v.x;
                 ((SV3 *) &p)->z = a->pos.z + v.z;
                 if (func_8001DE74((SV3 *) &p)) {

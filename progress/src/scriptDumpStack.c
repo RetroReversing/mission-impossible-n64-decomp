@@ -16,17 +16,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getActor(void *); /* matched callee */
-int getInteractorList(char *); /* matched callee */
-M2C_UNK objSetSoundId(s32, s32);                    /* extern */
-void *findInteractor(s32, s16);                      /* extern */
-s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
+s32 debugPrint();
+s32 sprintf();
 
-void func_8005F20C(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
-    s32 temp_s0_2;
+void scriptDumpStack(s16 *arg0) {
+    char sp10[0x40];
+    char *var_s1;
+    s32 var_s0;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_s0_2 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
-    objSetSoundId(temp_s0_2, scriptStackTop(arg1, 3) & 0xFFFF);
+    var_s0 = 0;
+    if (M2C_FIELD(arg0, s32 *, 0x98) > 0) {
+        var_s1 = arg0;
+        do {
+            sprintf(sp10, "SOOLStack[%d]=%d", var_s0, *(s16 *)var_s1);
+            debugPrint(sp10);
+            var_s0 += 1;
+            var_s1 += 2;
+        } while (var_s0 < M2C_FIELD(arg0, s32 *, 0x98));
+    }
 }

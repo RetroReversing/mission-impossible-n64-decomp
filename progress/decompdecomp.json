@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798349279.2469969,
- "revision": 2427,
+ "saved_at": 1798349431.761258,
+ "revision": 2429,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,45 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "20220:2147500796": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "loadActorBank",
-   "vram": 2147500796
-  },
-  "251328:2147731904": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "applyDriftStep",
-   "vram": 2147731904
-  },
-  "385980:2147866556": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "scriptSetInteractorFlags",
-   "vram": 2147866556
   }
  },
  "instructions": "",
@@ -358,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -455,11 +415,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80002600": {
+  "setActorFlags": {
    "vram": 2147493376,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80002600.c"
+   "readable": false
   },
   "objClearFlagBits": {
    "vram": 2147493392,
@@ -642,11 +601,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_80004060": {
+  "setInteractorValue": {
    "vram": 2147500128,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80004060.c"
+   "readable": false
   },
   "func_80004080": {
    "vram": 2147500160,
@@ -2516,11 +2474,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800294A0": {
+  "setObjValue": {
    "vram": 2147652768,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800294A0.c"
+   "readable": false
   },
   "func_800294B8": {
    "vram": 2147652792,
@@ -3372,11 +3329,10 @@
    "readable": false,
    "build": "src/main/func_8003C984.c"
   },
-  "func_8003C9C0": {
+  "applyDriftStep": {
    "vram": 2147731904,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003C9C0.c"
+   "readable": true
   },
   "applyWeaponSettings": {
    "vram": 2147732020,
@@ -5066,11 +5022,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80057138": {
+  "debugPrint": {
    "vram": 2147840312,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80057138.c"
+   "readable": false
   },
   "func_80057140": {
    "vram": 2147840320,
@@ -5790,16 +5745,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005D7BC": {
+  "scriptSetInteractorFlags": {
    "vram": 2147866556,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005D7BC.c"
+   "readable": true
   },
-  "func_8005D830": {
+  "scriptClearObjFlags": {
    "vram": 2147866672,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005D8A4": {
    "vram": 2147866788,
@@ -5988,11 +5942,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005EF24": {
+  "scriptSetInteractorTargetValue": {
    "vram": 2147872548,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005EF24.c"
+   "readable": true
   },
   "func_8005EF98": {
    "vram": 2147872664,
@@ -6028,10 +5981,10 @@
    "readable": false,
    "build": "src/main/func_8005F1A0.c"
   },
-  "func_8005F20C": {
+  "scriptSetObjSound": {
    "vram": 2147873292,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005F280": {
    "vram": 2147873408,
@@ -6125,10 +6078,10 @@
    "readable": false,
    "build": "src/main/func_8005FA78.c"
   },
-  "func_8005FAA0": {
+  "scriptSetInteractorBoundsType": {
    "vram": 2147875488,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005FB14": {
    "vram": 2147875604,
@@ -6163,11 +6116,10 @@
    "readable": false,
    "build": "src/main/func_8005FC24.c"
   },
-  "func_8005FC4C": {
+  "scriptSetObjFlag400": {
    "vram": 2147875916,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005FC4C.c"
+   "readable": true
   },
   "func_8005FCC0": {
    "vram": 2147876032,
@@ -6305,11 +6257,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80060730": {
+  "scriptSetRecordByte": {
    "vram": 2147878704,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80060730.c"
+   "readable": true
   },
   "func_800607A4": {
    "vram": 2147878820,
@@ -6678,11 +6629,10 @@
    "readable": false,
    "build": "src/main/func_80062A40.c"
   },
-  "func_80062A48": {
+  "scriptDumpStack": {
    "vram": 2147887688,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_80062A48.c"
+   "readable": false
   },
   "resetDepthSort": {
    "vram": 2147887808,
@@ -9058,16 +9008,6 @@
    "matched_by": "autopilot",
    "readable": false,
    "build": "src/main/func_80083E50.c"
-  },
-  "applyDriftStep": {
-   "vram": 2147731904,
-   "matched_by": "autopilot",
-   "readable": true
-  },
-  "scriptSetInteractorFlags": {
-   "vram": 2147866556,
-   "matched_by": "autopilot",
-   "readable": true
   }
  },
  "function_headers": {
@@ -9187,7 +9127,7 @@
    "status": "open"
   },
   {
-   "name": "func_80002600",
+   "name": "setActorFlags",
    "vram": 2147493376,
    "size": 16,
    "status": "open"
@@ -9397,7 +9337,7 @@
    "status": "open"
   },
   {
-   "name": "func_80004060",
+   "name": "setInteractorValue",
    "vram": 2147500128,
    "size": 32,
    "status": "open"
@@ -11521,7 +11461,7 @@
    "status": "open"
   },
   {
-   "name": "func_800294A0",
+   "name": "setObjValue",
    "vram": 2147652768,
    "size": 24,
    "status": "open"
@@ -12481,7 +12421,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C9C0",
+   "name": "applyDriftStep",
    "vram": 2147731904,
    "size": 116,
    "status": "open"
@@ -14389,7 +14329,7 @@
    "status": "open"
   },
   {
-   "name": "func_80057138",
+   "name": "debugPrint",
    "vram": 2147840312,
    "size": 8,
    "status": "open"
@@ -15193,13 +15133,13 @@
    "status": "open"
   },
   {
-   "name": "func_8005D7BC",
+   "name": "scriptSetInteractorFlags",
    "vram": 2147866556,
    "size": 116,
    "status": "open"
   },
   {
-   "name": "func_8005D830",
+   "name": "scriptClearObjFlags",
    "vram": 2147866672,
    "size": 116,
    "status": "open"
@@ -15421,7 +15361,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005EF24",
+   "name": "scriptSetInteractorTargetValue",
    "vram": 2147872548,
    "size": 116,
    "status": "open"
@@ -15463,7 +15403,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F20C",
+   "name": "scriptSetObjSound",
    "vram": 2147873292,
    "size": 116,
    "status": "open"
@@ -15571,7 +15511,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005FAA0",
+   "name": "scriptSetInteractorBoundsType",
    "vram": 2147875488,
    "size": 116,
    "status": "open"
@@ -15613,7 +15553,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005FC4C",
+   "name": "scriptSetObjFlag400",
    "vram": 2147875916,
    "size": 116,
    "status": "open"
@@ -15769,7 +15709,7 @@
    "status": "open"
   },
   {
-   "name": "func_80060730",
+   "name": "scriptSetRecordByte",
    "vram": 2147878704,
    "size": 116,
    "status": "open"
@@ -16165,7 +16105,7 @@
    "status": "open"
   },
   {
-   "name": "func_80062A48",
+   "name": "scriptDumpStack",
    "vram": 2147887688,
    "size": 116,
    "status": "open"
@@ -19353,6 +19293,12 @@
    "kind": "func"
   },
   {
+   "name": "setActorFlags",
+   "address": 2147493376,
+   "size": 16,
+   "kind": "func"
+  },
+  {
    "name": "objClearFlagBits",
    "address": 2147493392,
    "size": 20,
@@ -19482,6 +19428,12 @@
    "name": "setObjVelocity",
    "address": 2147499928,
    "size": 200,
+   "kind": "func"
+  },
+  {
+   "name": "setInteractorValue",
+   "address": 2147500128,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -20748,6 +20700,12 @@
    "name": "initObjShape",
    "address": 2147652228,
    "size": 408,
+   "kind": "func"
+  },
+  {
+   "name": "setObjValue",
+   "address": 2147652768,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -22161,6 +22119,12 @@
    "kind": "func"
   },
   {
+   "name": "debugPrint",
+   "address": 2147840312,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "scriptRandomInRange",
    "address": 2147842328,
    "size": 176,
@@ -22515,6 +22479,18 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetInteractorFlags",
+   "address": 2147866556,
+   "size": 116,
+   "kind": "func"
+  },
+  {
+   "name": "scriptClearObjFlags",
+   "address": 2147866672,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "scriptCameraFollowInteractor",
    "address": 2147867072,
    "size": 228,
@@ -22653,6 +22629,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetInteractorTargetValue",
+   "address": 2147872548,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "scriptSetActorMode",
    "address": 2147872928,
    "size": 120,
@@ -22662,6 +22644,12 @@
    "name": "scriptRestartObjAnim",
    "address": 2147873048,
    "size": 136,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetObjSound",
+   "address": 2147873292,
+   "size": 116,
    "kind": "func"
   },
   {
@@ -22701,9 +22689,21 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetInteractorBoundsType",
+   "address": 2147875488,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "scriptAdjustActorSlot",
    "address": 2147875672,
    "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetObjFlag400",
+   "address": 2147875916,
+   "size": 116,
    "kind": "func"
   },
   {
@@ -22764,6 +22764,12 @@
    "name": "scriptSetSightAndAim",
    "address": 2147878432,
    "size": 164,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetRecordByte",
+   "address": 2147878704,
+   "size": 116,
    "kind": "func"
   },
   {
@@ -22890,6 +22896,12 @@
    "name": "scriptStackTop",
    "address": 2147887584,
    "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "scriptDumpStack",
+   "address": 2147887688,
+   "size": 116,
    "kind": "func"
   },
   {
@@ -26705,6 +26717,18 @@
   {
    "name": "nextShoutFrame",
    "address": 2148089592,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "driftStepX",
+   "address": 2148089600,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "driftStepZ",
+   "address": 2148089604,
    "size": 4,
    "kind": "bss"
   },
@@ -33211,6 +33235,7 @@
   "angleToDirFlags": "collision",
   "anyPrevRectInList": "collision",
   "appendObjDisplayList": "gfx",
+  "applyDriftStep": "ai",
   "applyRootMotion": "ai",
   "applySettingsSlot": "menu",
   "applyWeaponSettings": "collision",
@@ -33609,6 +33634,7 @@
   "scriptCameraSetFollowGoal": "ai",
   "scriptCheckActorValue": "ai/script",
   "scriptCheckAttackHit": "ai",
+  "scriptClearObjFlags": "ai/script",
   "scriptDeactivateActor": "ai",
   "scriptEntityPath": "ai",
   "scriptFindActorTask": "ai",
@@ -33648,14 +33674,19 @@
   "scriptSetCameraTargets": "camera",
   "scriptSetInteractor": "ai",
   "scriptSetInteractorBounds": "ai",
+  "scriptSetInteractorBoundsType": "ai/script",
+  "scriptSetInteractorFlags": "ai/script",
   "scriptSetInteractorPos": "ai",
   "scriptSetInteractorState": "ai/script",
+  "scriptSetInteractorTargetValue": "ai/script",
   "scriptSetInteractorValue": "ai",
   "scriptSetInteractorVelocity": "ai",
   "scriptSetInteractorX": "ai",
   "scriptSetInteractorZ": "ai",
+  "scriptSetObjFlag400": "ai/script",
   "scriptSetObjMoveProgress": "ai/script",
   "scriptSetObjRadius": "ai/script",
+  "scriptSetObjSound": "ai/script",
   "scriptSetSightAndAim": "ai",
   "scriptSetSightSpot": "ai",
   "scriptSetSoundSource": "audio",

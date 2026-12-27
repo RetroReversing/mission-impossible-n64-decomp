@@ -16,17 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getActor(void *); /* matched callee */
-int getInteractorList(char *); /* matched callee */
-M2C_UNK objClearFlagBits(s32, s32);                    /* extern */
-void *findInteractor(s32, s16);                      /* extern */
-s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
-
-void func_8005D830(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_s0_2 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
-    objClearFlagBits(temp_s0_2, scriptStackTop(arg1, 3) & 0xFFFF);
+void setObjValue(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, f32 *, 0x20) = (f32) (arg1 & 0xFFFF);
 }

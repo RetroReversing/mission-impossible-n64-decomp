@@ -115,8 +115,8 @@ extern s32 D_80093EEC;
 extern u16 screenShakeOn;
 extern s32 playerFlags;
 extern u16 D_80093EFC;
-extern f32 D_80093F00;
-extern f32 D_80093F04;
+extern f32 driftStepX;
+extern f32 driftStepZ;
 extern u8 playerStateBits;
 extern s16 savedShooterY;
 
@@ -310,15 +310,15 @@ void func_8003EC10(s16 arg0) {
                 }
             }
             if ((func_8000E2EC() & 2) && !getMenuState()) {
-                D_80093F00 = 4.0f;
-                D_80093F04 = 0.0f;
+                driftStepX = 4.0f;
+                driftStepZ = 0.0f;
                 playerFlags |= 0x2000;
-                rotateVec2Deg(shooterObj->angle, &D_80093F00, &D_80093F04);
+                rotateVec2Deg(shooterObj->angle, &driftStepX, &driftStepZ);
             } else if ((func_8000E2EC() & 1) && !getMenuState()) {
-                D_80093F00 = -4.0f;
-                D_80093F04 = 0.0f;
+                driftStepX = -4.0f;
+                driftStepZ = 0.0f;
                 playerFlags |= 0x2000;
-                rotateVec2Deg(shooterObj->angle, &D_80093F00, &D_80093F04);
+                rotateVec2Deg(shooterObj->angle, &driftStepX, &driftStepZ);
             }
         }
     } else {

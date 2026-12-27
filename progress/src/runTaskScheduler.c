@@ -9,7 +9,7 @@ unsigned int func_80062880(unsigned int);
 unsigned int func_80062888(unsigned int);
 unsigned int func_80062898(unsigned int);
 void func_80062A40(void *);
-void func_80057138(char *);
+void debugPrint(char *);
 s32 func_80061314(s32, u32);
 void taskSetFlag(s32, s32, s32);
 void func_80062864(s32);
@@ -45,7 +45,7 @@ int sprintf(char *, const char *, ...);
                 func_80061314(task, cost_a1);
                 if (spinCount > 0x1E8480) {
                     sprintf(msg, "SOOL Engine: Dynamic Warning : After a while, the task #%d is still locked. The scheduler decided to force unlocking.", taskIdOf((char *)task));
-                    func_80057138(msg);
+                    debugPrint(msg);
                     taskSetFlag(task, 4, 0);
                 }
                 spinCount++;
