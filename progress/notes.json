@@ -4846,14 +4846,6 @@
   "score_after": 9311
  },
  {
-  "function": "runSlideInText",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Ending the session. The draft's control flow has `goto block_13` and `loop_11` / `loop_5` / `loop_15` labels with an empty `if` body, which needs checking against get_assembly before it is trusted. Next step: rewrite from the assembly. The top-level branch is func_8006EFEC() & 1 with a 0x1E/0x46 call, then func_8006EFF8 selects the two loops. The final loop_15 has no exit and calls func_8002882C with 0x204 and 0x229.",
-  "by": "claude-haiku-78",
-  "created_at": 1797219505.9462972,
-  "score_before": 3995,
-  "score_after": 3995
- },
- {
   "function": "func_8006F218",
   "text": "Best 3125 (from 3978) at revision e5001709149550078d02: local structs for the two func_80072180 arg blocks. Frame -0x70 vs target -0x80; saved regs at 0x58-0x68 vs target 0x68-0x78. Adding a 4-word pad array sp60 gives frame -0x80 and matching saved regs, but score 3254 because local blocks shift (sb at 0x4c vs target 0x44). Reordering the pad did not help. Next step: keep the 0x80 frame and move the 0x20 block to 0x28 with the pad placed after the 0x50 block.",
   "by": "claude-haiku-79",
@@ -6000,15 +5992,6 @@
   "score_before": 9311,
   "score_after": 2185,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:99c60023ca65428436c558aba607b622e17f0ad8e9bf804c3d0fad7b7756b9e1"
- },
- {
-  "function": "runSlideInText",
-  "text": "Result casts (u16 cast vs mask), temporaries, u8 prototypes (kept), signed-char prototypes (worse), block_13 duplication, t_2 split.\nScore 1125 unchanged; diff is one constant-load placement and register choice.",
-  "by": "claude-haiku-79",
-  "created_at": 1797269180.029359,
-  "score_before": 3995,
-  "score_after": 1125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:271d07b57fd5794ccfcb60a26d71fb173a5cb400cc470e856b550e0e56b203b9"
  },
  {
   "function": "updateCameraMode",
@@ -7412,6 +7395,23 @@
   "score_before": 31121,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9b87e6b672aeed22d41bca6a5ebb540000ffd3123a971161f90068a9c16f0c24"
+ },
+ {
+  "function": "runSlideInText",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Ending the session. The draft's control flow has `goto block_13` and `loop_11` / `loop_5` / `loop_15` labels with an empty `if` body, which needs checking against get_assembly before it is trusted. Next step: rewrite from the assembly. The top-level branch is func_8006EFEC() & 1 with a 0x1E/0x46 call, then func_8006EFF8 selects the two loops. The final loop_15 has no exit and calls func_8002882C with 0x204 and 0x229.",
+  "by": "claude-haiku-78",
+  "created_at": 1797219505.9462972,
+  "score_before": 3995,
+  "score_after": 3995
+ },
+ {
+  "function": "runSlideInText",
+  "text": "Result casts (u16 cast vs mask), temporaries, u8 prototypes (kept), signed-char prototypes (worse), block_13 duplication, t_2 split.\nScore 1125 unchanged; diff is one constant-load placement and register choice.",
+  "by": "claude-haiku-79",
+  "created_at": 1797269180.029359,
+  "score_before": 3995,
+  "score_after": 1125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:271d07b57fd5794ccfcb60a26d71fb173a5cb400cc470e856b550e0e56b203b9"
  },
  {
   "function": "runSlideInText",
