@@ -20,7 +20,7 @@ M2C_UNK cacheClearEntries(s32);                         /* extern */
 extern u16 itemCount;
 extern s32 bankCache;
 
-void func_80028CEC(void) {
+void flushBankCache(void) {
     if (itemCount != 0) {
         cacheClearEntries(bankCache);
     }

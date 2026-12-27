@@ -16,7 +16,7 @@ void setBlipPos(s16, s16, s16);
 void drawBlip(s32 *, s16, u8);
 s32 beginFrameDl(void);
 void submitGfxTask(s32);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 void gfxClearColorBuffer(s32 *);
 u16 textWidth(char *);
 u16 getFirstPadButtons(void);
@@ -104,6 +104,6 @@ void runKeyPromptPage(s16 page) {
         submitGfxTask(dl);
     }
     menuButtonLatch = 1;
-    func_8006C2F0();
+    waitGfxTaskAcks();
     hideMenuBlips(keyPageIcons);
 }

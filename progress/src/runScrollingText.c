@@ -11,7 +11,7 @@ void taskPoolFree(u8 **);
 void func_8006BF10(s32);
 s32 beginFrameDl(void);
 void submitGfxTask(s32);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 void func_8006C31C(void);
 void gfxClearColorBuffer(s32 *);
 u16 textWidth(u8 *);
@@ -60,7 +60,7 @@ void runScrollingText(void) {
             }
         }
         submitGfxTask(dlPtr);
-        func_8006C2F0();
+        waitGfxTaskAcks();
         func_8006C31C();
         scrollY--;
     } while (scrollY >= 0x23 - (lineCount + 1) * lineHeight);

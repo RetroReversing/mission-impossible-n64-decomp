@@ -17,10 +17,10 @@ u8 func_800463AC(s16);
 void func_80049E30(s16, s16, u8, s16, u8, s16);
 void func_8004A740(s16, s16, u8, s16, u8, s16, Save *);
 void applySettingsSlot(void);
-s8 func_800508B8(s32);
+s8 getMenuDirection(s32);
 void showMenuBlips(Icon *);
 void hideMenuBlips(Icon *);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 u16 getFirstPadButtons(void);
 
 static inline u8 released(void) {
@@ -72,7 +72,7 @@ void func_8004EAD0(void) {
     while (1) {
         start = 0;
         if (ask != 0) {
-            dir = func_800508B8(0);
+            dir = getMenuDirection(0);
             no += dir;
             if (no > 1) {
                 no = 0;
@@ -84,7 +84,7 @@ void func_8004EAD0(void) {
                 accept = 1;
             }
         } else if (!menu) {
-            dir = func_800508B8(1);
+            dir = getMenuDirection(1);
             slot += dir;
             if (slot < 0) {
                 slot = 3;
@@ -122,7 +122,7 @@ void func_8004EAD0(void) {
             }
         } else {
             no = 1;
-            dir = func_800508B8(0);
+            dir = getMenuDirection(0);
             item += dir;
             if (item < 0) {
                 item = 2;
@@ -139,7 +139,7 @@ void func_8004EAD0(void) {
             }
             playSoundAt(7, 0, 0);
             applySettingsSlot();
-            func_8006C2F0();
+            waitGfxTaskAcks();
             hideMenuBlips(D_80089CFC);
             hideMenuBlips(D_80089D2C);
             menuButtonLatch = 1;

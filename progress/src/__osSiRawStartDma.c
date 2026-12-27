@@ -31,14 +31,14 @@ void func_8029C610(void) ;
 
 extern s32 D_80093504;
 extern s32 D_80093508;
-s32 func_800778B0(void *, void *, s32);
+s32 debugAssertFail(void *, void *, s32);
 s32 osVirtualToPhysical(s32);
 s32 osInvalDCache(s32, s32);
 s32 osWritebackDCache(s32, s32);
 
 /* Starts a raw serial-interface DMA of 64 bytes between DRAM and the PIF; returns -1 if the SI is busy. */ s32 __osSiRawStartDma(s32 writeToPif, s32 dramAddr) {
     if (dramAddr & 3) {
-        func_800778B0(&D_80093504, &D_80093508, 0x37);
+        debugAssertFail(&D_80093504, &D_80093508, 0x37);
     }
     if (func_800818C0() != 0) {
         return -1;

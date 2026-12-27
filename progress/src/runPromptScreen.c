@@ -17,7 +17,7 @@ s32 hideMenuBlips();
 s32 drawBlip();
 s32 beginFrameDl();
 s32 submitGfxTask();
-s32 func_8006C2F0();
+s32 waitGfxTaskAcks();
 s32 gfxClearColorBuffer();
 s32 textWidth();
 s32 drawText();
@@ -79,7 +79,7 @@ block_5:
     }
     if (getFirstPadButtons() & 0x9000) {
         playSoundAt(7, 0, 0);
-        func_8006C2F0();
+        waitGfxTaskAcks();
         hideMenuBlips(D_80089C98);
         menuButtonLatch = 1;
         if (*(s32 (**)())(D_8008A020 + choice) != NULL) {

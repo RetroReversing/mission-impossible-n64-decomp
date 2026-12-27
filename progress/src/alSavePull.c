@@ -7479,7 +7479,7 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 
-extern void func_800778B0(const char *, const char *, int);
+extern void debugAssertFail(const char *, const char *, int);
 
 
 
@@ -7493,7 +7493,7 @@ s32 alSaveParam(void *filter, s32 paramID, void *param);
     ALSave *save = (ALSave *)filter;
     ALFilter *source = save->filter.source;
 
-    (( save->filter.source )?((void)0):func_800778B0("EX", "save.c", 35)) ;
+    (( save->filter.source )?((void)0):debugAssertFail("EX", "save.c", 35)) ;
 
     cmd = (*source->handler)(source, outBuf, outCount, sampleOffset, cmd);
 

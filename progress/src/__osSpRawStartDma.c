@@ -1,5 +1,5 @@
 s32 osVirtualToPhysical();
-s32 func_800778B0();
+s32 debugAssertFail();
 s32 func_80081740();
 extern char D_800936B0[];
 extern char D_800936B4[];
@@ -9,13 +9,13 @@ extern char D_800936B4[];
  * already busy. */
 s32 __osSpRawStartDma(s32 direction, s32 spMemAddr, s32 dramAddr, s32 length) {
     if (spMemAddr & 7) {
-        func_800778B0(D_800936B0, D_800936B4, 0x3A);
+        debugAssertFail(D_800936B0, D_800936B4, 0x3A);
     }
     if (dramAddr & 7) {
-        func_800778B0(D_800936B0, D_800936B4, 0x3B);
+        debugAssertFail(D_800936B0, D_800936B4, 0x3B);
     }
     if (length & 7) {
-        func_800778B0(D_800936B0, D_800936B4, 0x3C);
+        debugAssertFail(D_800936B0, D_800936B4, 0x3C);
     }
     if (func_80081740() != 0) {
         return -1;

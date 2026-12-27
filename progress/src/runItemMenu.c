@@ -9,10 +9,10 @@ void showMenuBlips(void *);
 void hideMenuBlips(void *);
 u8 func_80055234(void);
 void func_80055228(s8);
-s8 func_800508B8(u8);
+s8 getMenuDirection(u8);
 u16 getFirstPadButtons(void);
 u16 getButtonsPressed(void);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 void playSoundAt(s32, s32, s32);
 void refreshMenuUnlocks(void);
 void drawTwoChoiceMenu(u16);
@@ -44,13 +44,13 @@ void runItemMenu(void) {
     }
     cursor = func_80055234();
     for (;;) {
-        cursor += func_800508B8(0);
+        cursor += getMenuDirection(0);
         if (cursor < 0) { cursor = itemCount - 1; } else if (cursor >= itemCount) { cursor = 0; }
         if (menuInputReleased()) {
             if (getButtonsPressed() & 0x9000) {
                 func_80055228(cursor);
                 playSoundAt(7, 0, 0);
-                func_8006C2F0();
+                waitGfxTaskAcks();
                 itemFn = menuItemTable[cursor].fn;
                 hideMenuBlips(menuBlips);
                 refreshMenuUnlocks();
@@ -59,7 +59,7 @@ void runItemMenu(void) {
                     itemFn();
                 }
             } else if (getButtonsPressed() & 0x4000) {
-                func_8006C2F0();
+                waitGfxTaskAcks();
                 hideMenuBlips(menuBlips);
                 menuButtonLatch = 1;
                 return;

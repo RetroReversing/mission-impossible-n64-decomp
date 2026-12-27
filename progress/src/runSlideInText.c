@@ -17,7 +17,7 @@ s32 func_8006F060(s32);
 s32 beginFrameDl(void);
 void gfxClearColorBuffer(s32 *);
 void submitGfxTask(s32);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 s32 textWidth(s32);
 void drawBlip(s32 *, s32, s32);
 void drawText(s32 *, s32, s32, s32, s32);
@@ -105,7 +105,7 @@ loop_11:
             }
         }
 block_13:
-        func_8006C2F0();
+        waitGfxTaskAcks();
         func_80063520(0xED);
         menuButtonLatch = 1;
         return;

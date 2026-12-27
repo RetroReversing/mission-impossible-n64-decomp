@@ -20,18 +20,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80054A88();                            /* extern */
-M2C_UNK func_80054BD8();                            /* extern */
-M2C_UNK func_80028CEC();                            /* extern */
-M2C_UNK func_80053364();                            /* extern */
+M2C_UNK clearAnimCache();                            /* extern */
+M2C_UNK clearBankSlotsCache();                            /* extern */
+M2C_UNK flushBankCache();                            /* extern */
+M2C_UNK clearBankSlotTableCache();                            /* extern */
 M2C_UNK releaseRadarBlips();                            /* extern */
-M2C_UNK func_8006C2F0();                            /* extern */
+M2C_UNK waitGfxTaskAcks();                            /* extern */
 
 void func_800469F0(void) {
-    func_8006C2F0();
+    waitGfxTaskAcks();
     releaseRadarBlips();
-    func_80054A88();
-    func_80054BD8();
-    func_80028CEC();
-    func_80053364();
+    clearAnimCache();
+    clearBankSlotsCache();
+    flushBankCache();
+    clearBankSlotTableCache();
 }

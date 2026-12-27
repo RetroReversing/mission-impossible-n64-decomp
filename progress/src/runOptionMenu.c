@@ -15,7 +15,7 @@ s8 countMenuEntriesForMode(void);
 s32 drawBlip(s32 *, s16, s32);
 s32 beginFrameDl(void);
 s32 submitGfxTask(s32);
-s32 func_8006C2F0(void);
+s32 waitGfxTaskAcks(void);
 s32 gfxClearColorBuffer(s32 *);
 s32 setCurFont(s32);
 extern s16 optionBlips[];
@@ -67,7 +67,7 @@ s32 runOptionMenu(s16 timed) {
             }
         }
     }
-    func_8006C2F0();
+    waitGfxTaskAcks();
     hideMenuBlips(optionBlips);
     if (timed != 0) {
         func_80035E04();

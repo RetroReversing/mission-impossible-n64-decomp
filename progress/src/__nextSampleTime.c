@@ -31,7 +31,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800778B0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK debugAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 
 /* Finds the queued voice whose sample time is soonest after the synth's current time, stores it in nextVoice and returns its time. */ s32 __nextSampleTime(void *synth, void **nextVoice) {
     s32 minDelta;
@@ -39,7 +39,7 @@ M2C_UNK func_800778B0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 
     minDelta = 0x7FFFFFFF;
     if (M2C_FIELD(synth, void **, 0) == NULL) {
-        func_800778B0("EX", "synthesizer.c", 0x133);
+        debugAssertFail("EX", "synthesizer.c", 0x133);
     }
     *nextVoice = NULL;
     voice = M2C_FIELD(synth, void **, 0);

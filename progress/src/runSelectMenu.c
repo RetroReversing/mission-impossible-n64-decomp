@@ -43,11 +43,11 @@ void submitGfxTask(Cmd *);
 s32 getFirstPadButtons(void);
 u16 getButtonsPressed(void);
 void playSoundAt(u16, void *, u16);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 void func_8001D9B0(Disp *);
 void func_800286B8(s32);
 void hideMenuBlips(void *);
-void func_80046958(void);
+void freeCachesForHeap(void);
 #define PKT(cur, a, b) { Cmd *p = cur++; p->w0 = (a); p->w1 = (b); }
 
 static inline void setA(s32 x, s32 y, s32 z) { cameras.x = x; cameras.y = y; cameras.z = z; }
@@ -146,21 +146,21 @@ s32 runSelectMenu(s16 arg0) {
                 if ((getButtonsPressed() & 0x1000) || finished) {
                     playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
-                    func_8006C2F0();
+                    waitGfxTaskAcks();
                     func_8001D9B0(dispObj);
                     func_800286B8(textHandle);
                     hideMenuBlips(selectMenuItems);
-                    func_80046958();
+                    freeCachesForHeap();
                     return 1;
                 }
                 if (getButtonsPressed() & 0xC000) {
                     playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
-                    func_8006C2F0();
+                    waitGfxTaskAcks();
                     func_8001D9B0(dispObj);
                     func_800286B8(textHandle);
                     hideMenuBlips(selectMenuItems);
-                    func_80046958();
+                    freeCachesForHeap();
                     if (returnPad) {
                         return pressed;
                     }
@@ -170,7 +170,7 @@ s32 runSelectMenu(s16 arg0) {
             if (!iconMode && moveMenuCursor(&arg0, &item, 0, 1)) {
                 func_8001D9B0(dispObj);
                 scrollPos = 0;
-                func_80046958();
+                freeCachesForHeap();
                 break;
             }
         }

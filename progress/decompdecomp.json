@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798346867.351083,
- "revision": 2365,
+ "saved_at": 1798347046.6143239,
+ "revision": 2368,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "390740:2147871316": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "scriptSetInteractorZ",
-   "vram": 2147871316
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -346,11 +332,10 @@
    "matched_by": "manual-7367f20ce22a4541",
    "readable": true
   },
-  "func_80000724": {
+  "updateObjGroundOffset": {
    "vram": 2147485476,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_80000724.c"
+   "readable": true
   },
   "func_800007BC": {
    "vram": 2147485628,
@@ -2455,7 +2440,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80028CEC": {
+  "flushBankCache": {
    "vram": 2147650796,
    "matched_by": "autopilot",
    "readable": false
@@ -3174,10 +3159,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8003C24C": {
+  "probeObjFloor": {
    "vram": 2147729996,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8003C2E4": {
    "vram": 2147730148,
@@ -3846,10 +3831,10 @@
    "readable": false,
    "build": "src/main/func_8004694C.c"
   },
-  "func_80046958": {
+  "freeCachesForHeap": {
    "vram": 2147772760,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800469F0": {
    "vram": 2147772912,
@@ -4288,10 +4273,10 @@
    "readable": false,
    "build": "src/main/func_80050828.c"
   },
-  "func_800508B8": {
+  "getMenuDirection": {
    "vram": 2147813560,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "menuCountItems": {
    "vram": 2147813712,
@@ -4403,7 +4388,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80053364": {
+  "clearBankSlotTableCache": {
    "vram": 2147824484,
    "matched_by": "autopilot",
    "readable": false
@@ -4652,7 +4637,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80054A88": {
+  "clearAnimCache": {
    "vram": 2147830408,
    "matched_by": "autopilot",
    "readable": false
@@ -4682,7 +4667,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80054BD8": {
+  "clearBankSlotsCache": {
    "vram": 2147830744,
    "matched_by": "autopilot",
    "readable": false
@@ -6389,10 +6374,10 @@
    "readable": false,
    "build": "src/main/func_80060A00.c"
   },
-  "func_80060A28": {
+  "scriptStartInteractorMove": {
    "vram": 2147879464,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptKeepInteractorsAtRange": {
    "vram": 2147879616,
@@ -6581,10 +6566,10 @@
    "readable": false,
    "build": "src/main/func_8006261C.c"
   },
-  "func_80062680": {
+  "checkMethodAccess": {
    "vram": 2147886720,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "getActor": {
    "vram": 2147886872,
@@ -6912,11 +6897,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_80067A18": {
+  "normalizeVec2": {
    "vram": 2147908120,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_80067A18.c"
+   "readable": true
   },
   "isInCone": {
    "vram": 2147908272,
@@ -7214,7 +7198,7 @@
    "matched_by": "manual-722ce992ef804250",
    "readable": true
   },
-  "func_8006C2F0": {
+  "waitGfxTaskAcks": {
    "vram": 2147926768,
    "matched_by": "manual-7de69d21578a425c",
    "readable": false
@@ -8245,8 +8229,7 @@
   "__osDevMgrMain": {
    "vram": 2147967696,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/disk/__osDevMgrMain.c"
+   "readable": true
   },
   "func_80076690": {
    "vram": 2147968656,
@@ -8389,11 +8372,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800778B0": {
+  "debugAssertFail": {
    "vram": 2147973296,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800778B0.c"
+   "readable": false
   },
   "osCreateScheduler": {
    "vram": 2147973312,
@@ -8643,8 +8625,7 @@
   "alEnvmixerPull": {
    "vram": 2147990880,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/audio/alEnvmixerPull.c"
+   "readable": true
   },
   "alEnvmixerParam": {
    "vram": 2147992236,
@@ -8697,8 +8678,7 @@
   "alFxPull": {
    "vram": 2147995344,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/audio/alFxPull.c"
+   "readable": true
   },
   "func_8007D280": {
    "vram": 2147996288,
@@ -8825,14 +8805,12 @@
   "func_8007E840": {
    "vram": 2148001856,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007E840.c"
+   "readable": false
   },
   "siWriteWordChecked": {
    "vram": 2148002000,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/siWriteWordChecked.c"
+   "readable": false
   },
   "__osSiRawStartDma": {
    "vram": 2148002112,
@@ -8904,8 +8882,7 @@
   "osPiRawReadIo": {
    "vram": 2148007232,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osPiRawReadIo.c"
+   "readable": false
   },
   "piRawStartDma": {
    "vram": 2148007392,
@@ -8918,11 +8895,10 @@
    "readable": false,
    "build": "src/main/osPiGetCmdQueue.c"
   },
-  "func_8007FED0": {
+  "epiRawReadWord": {
    "vram": 2148007632,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_8007FED0.c"
+   "readable": true
   },
   "osEPiRawWriteIo": {
    "vram": 2148007792,
@@ -9153,7 +9129,7 @@
    "status": "open"
   },
   {
-   "name": "func_80000724",
+   "name": "updateObjGroundOffset",
    "vram": 2147485476,
    "size": 152,
    "status": "open"
@@ -11523,7 +11499,7 @@
    "status": "open"
   },
   {
-   "name": "func_80028CEC",
+   "name": "flushBankCache",
    "vram": 2147650796,
    "size": 44,
    "status": "open"
@@ -12339,7 +12315,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C24C",
+   "name": "probeObjFloor",
    "vram": 2147729996,
    "size": 152,
    "status": "open"
@@ -13071,7 +13047,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046958",
+   "name": "freeCachesForHeap",
    "vram": 2147772760,
    "size": 152,
    "status": "open"
@@ -13569,7 +13545,7 @@
    "status": "open"
   },
   {
-   "name": "func_800508B8",
+   "name": "getMenuDirection",
    "vram": 2147813560,
    "size": 152,
    "status": "open"
@@ -13707,7 +13683,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053364",
+   "name": "clearBankSlotTableCache",
    "vram": 2147824484,
    "size": 36,
    "status": "open"
@@ -13983,7 +13959,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054A88",
+   "name": "clearAnimCache",
    "vram": 2147830408,
    "size": 36,
    "status": "open"
@@ -14019,7 +13995,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054BD8",
+   "name": "clearBankSlotsCache",
    "vram": 2147830744,
    "size": 36,
    "status": "open"
@@ -15885,7 +15861,7 @@
    "status": "open"
   },
   {
-   "name": "func_80060A28",
+   "name": "scriptStartInteractorMove",
    "vram": 2147879464,
    "size": 152,
    "status": "open"
@@ -16089,7 +16065,7 @@
    "status": "open"
   },
   {
-   "name": "func_80062680",
+   "name": "checkMethodAccess",
    "vram": 2147886720,
    "size": 152,
    "status": "open"
@@ -16461,7 +16437,7 @@
    "status": "open"
   },
   {
-   "name": "func_80067A18",
+   "name": "normalizeVec2",
    "vram": 2147908120,
    "size": 152,
    "status": "open"
@@ -16803,7 +16779,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C2F0",
+   "name": "waitGfxTaskAcks",
    "vram": 2147926768,
    "size": 44,
    "status": "open"
@@ -18237,7 +18213,7 @@
    "status": "open"
   },
   {
-   "name": "func_800778B0",
+   "name": "debugAssertFail",
    "vram": 2147973296,
    "size": 8,
    "status": "open"
@@ -18951,7 +18927,7 @@
    "status": "open"
   },
   {
-   "name": "func_8007FED0",
+   "name": "epiRawReadWord",
    "vram": 2148007632,
    "size": 156,
    "status": "open"
@@ -19340,6 +19316,12 @@
    "name": "updateObjMove",
    "address": 2147484912,
    "size": 564,
+   "kind": "func"
+  },
+  {
+   "name": "updateObjGroundOffset",
+   "address": 2147485476,
+   "size": 152,
    "kind": "func"
   },
   {
@@ -20633,6 +20615,12 @@
    "kind": "func"
   },
   {
+   "name": "flushBankCache",
+   "address": 2147650796,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "requestBank",
    "address": 2147650948,
    "size": 840,
@@ -21011,6 +20999,12 @@
    "kind": "func"
   },
   {
+   "name": "probeObjFloor",
+   "address": 2147729996,
+   "size": 152,
+   "kind": "func"
+  },
+  {
    "name": "toggleMirrorFlag",
    "address": 2147730160,
    "size": 36,
@@ -21317,6 +21311,12 @@
    "kind": "func"
   },
   {
+   "name": "freeCachesForHeap",
+   "address": 2147772760,
+   "size": 152,
+   "kind": "func"
+  },
+  {
    "name": "drawDebugStats",
    "address": 2147772992,
    "size": 176,
@@ -21551,6 +21551,12 @@
    "kind": "func"
   },
   {
+   "name": "getMenuDirection",
+   "address": 2147813560,
+   "size": 152,
+   "kind": "func"
+  },
+  {
    "name": "menuCountItems",
    "address": 2147813712,
    "size": 188,
@@ -21659,6 +21665,12 @@
    "kind": "func"
   },
   {
+   "name": "clearBankSlotTableCache",
+   "address": 2147824484,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "cacheAcquireBank",
    "address": 2147824520,
    "size": 704,
@@ -21740,6 +21752,18 @@
    "name": "acquireAnimBank",
    "address": 2147829772,
    "size": 520,
+   "kind": "func"
+  },
+  {
+   "name": "clearAnimCache",
+   "address": 2147830408,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "clearBankSlotsCache",
+   "address": 2147830744,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -22085,6 +22109,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptTurnToAngle",
+   "address": 2147864288,
+   "size": 152,
+   "kind": "func"
+  },
+  {
    "name": "scriptEntityPath",
    "address": 2147864440,
    "size": 416,
@@ -22307,6 +22337,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptStartInteractorMove",
+   "address": 2147879464,
+   "size": 152,
+   "kind": "func"
+  },
+  {
    "name": "scriptKeepInteractorsAtRange",
    "address": 2147879616,
    "size": 188,
@@ -22358,6 +22394,12 @@
    "name": "taskIdOf",
    "address": 2147886612,
    "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "checkMethodAccess",
+   "address": 2147886720,
+   "size": 152,
    "kind": "func"
   },
   {
@@ -22562,6 +22604,12 @@
    "name": "rotateVecXZ",
    "address": 2147907916,
    "size": 204,
+   "kind": "func"
+  },
+  {
+   "name": "normalizeVec2",
+   "address": 2147908120,
+   "size": 152,
    "kind": "func"
   },
   {
@@ -22784,6 +22832,12 @@
    "name": "submitGfxTask",
    "address": 2147926232,
    "size": 536,
+   "kind": "func"
+  },
+  {
+   "name": "waitGfxTaskAcks",
+   "address": 2147926768,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -32540,6 +32594,7 @@
   "checkCheatInput": "menu",
   "checkInteractorVarIndex": "ai",
   "checkMenuEntries": "menu",
+  "checkMethodAccess": "ai",
   "checkSightCondition": "ai",
   "clampCameraToWall": "camera",
   "clearAudioDmaQueue": "audio",
@@ -32610,6 +32665,7 @@
   "engineTaskOp": "ai",
   "envStepRamp": "audio",
   "envelopeStep": "audio",
+  "epiRawReadWord": "disk",
   "equipShooterWeapon": "ai",
   "equipWeapon": "ai",
   "expireRadarBlips": "menu",
@@ -32628,6 +32684,7 @@
   "findTaskVirtualValue": "ai",
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
+  "freeCachesForHeap": "disk",
   "freeObjData": "ai",
   "freeStageLists": "ai",
   "freeTaskPools": "ai",
@@ -32638,9 +32695,11 @@
   "getCamTrackDirection": "camera",
   "getControllerStick": "menu",
   "getFacingSector": "math",
+  "getFirstPadButtons": "os",
   "getFlaggedPathNeighbor": "ai",
   "getInteractorPathFlags": "ai",
   "getInteractorVar": "ai",
+  "getMenuDirection": "menu",
   "getPadStick": "menu",
   "getPathNeighbor": "ai",
   "getRefDistance": "ai",
@@ -32709,6 +32768,7 @@
   "mtxMakeRotateX": "math",
   "mtxMakeRotateZ": "math",
   "mtxSetRotation2D": "math",
+  "normalizeVec2": "math",
   "normalizeVec3": "math",
   "nudgePathTarget": "ai",
   "nudgeRoutePoints": "ai",
@@ -32760,6 +32820,7 @@
   "pointInBox": "collision",
   "pointInVisibleArea": "collision",
   "pollMenuDirections": "menu",
+  "probeObjFloor": "collision",
   "pushOutOfNearbyActors": "collision",
   "queueTimedEvent": "menu",
   "radarBlipFlags": "hud",
@@ -32866,6 +32927,7 @@
   "scriptStartActorPairCam": "camera",
   "scriptStartActorTask": "ai",
   "scriptStartCameraPath": "camera",
+  "scriptStartInteractorMove": "ai",
   "scriptStartMoveToSpot": "ai",
   "scriptStorePoint": "ai",
   "scriptStorePoint2": "ai",
@@ -32979,6 +33041,7 @@
   "updateObjAnims": "ai",
   "updateObjBounds": "collision",
   "updateObjDisplay": "gfx",
+  "updateObjGroundOffset": "ai",
   "updateObjMove": "gfx",
   "updateObjTurn": "gfx",
   "updateObjVisibility": "camera",

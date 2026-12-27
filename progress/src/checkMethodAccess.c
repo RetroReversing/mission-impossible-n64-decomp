@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 
 M2C_UNK engineError(M2C_UNK *);                   /* extern */
 
-void func_80062680(void *arg0, s32 arg1) {
-    u32 temp_s0;
-    void *temp_a0;
-    void *var_v0;
+/* Checks that methodId names a method of obj's SOOL class; raises an engine error if the id is out of range or the entry is not a method. */ void checkMethodAccess(void *obj, s32 methodId) {
+    u32 id;
+    void *cls;
+    void *entry;
 
-    temp_s0 = arg1 & 0xFFFF;
-    if (temp_s0 >= (u16) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xB8), u16 *, 0xE)) {
+    id = methodId & 0xFFFF;
+    if (id >= (u16) M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0xB8), u16 *, 0xE)) {
         engineError("SOOL Engine: impossible to access a method cause of an incorrect method id.");
     }
-    temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0xB8);
-    if (temp_s0 == (M2C_FIELD(temp_a0, u16 *, 0xE) - 1)) {
-        var_v0 = M2C_FIELD(temp_a0, u16 *, 0xC) + temp_a0;
-        if (M2C_FIELD(var_v0, u8 *, -1) != 2) {
+    cls = M2C_FIELD(obj, M2C_UNK **, 0xB8);
+    if (id == (M2C_FIELD(cls, u16 *, 0xE) - 1)) {
+        entry = M2C_FIELD(cls, u16 *, 0xC) + cls;
+        if (M2C_FIELD(entry, u8 *, -1) != 2) {
             engineError("SOOL Engine: impossible to access a method cause of an incorrect method id.");
         }
     } else {
-        var_v0 = M2C_FIELD(((temp_s0 * 2) + M2C_FIELD(arg0, s32 *, 0xBC)), u16 *, 2) + (s32)temp_a0;
-        if (M2C_FIELD(var_v0, u8 *, -1) != 2) {
+        entry = M2C_FIELD(((id * 2) + M2C_FIELD(obj, s32 *, 0xBC)), u16 *, 2) + (s32)cls;
+        if (M2C_FIELD(entry, u8 *, -1) != 2) {
             engineError("SOOL Engine: impossible to access a method cause of an incorrect method id.");
         }
     }

@@ -16,25 +16,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80028CEC(void); /* matched callee */
-void func_80053364(void); /* matched callee */
-void func_80054A88(void); /* matched callee */
-void func_80054BD8(void); /* matched callee */
+void flushBankCache(void); /* matched callee */
+void clearBankSlotTableCache(void); /* matched callee */
+void clearAnimCache(void); /* matched callee */
+void clearBankSlotsCache(void); /* matched callee */
 M2C_UNK releaseRadarBlips();                            /* extern */
 u32 heapLargestFree();                                /* extern */
-M2C_UNK func_8006C2F0();                            /* extern */
+M2C_UNK waitGfxTaskAcks();                            /* extern */
 
-void func_80046958(void) {
-    func_8006C2F0();
+/* Frees asset caches, one at a time, until the largest free heap block is at least 350000 bytes. Waits for the GFX task acks first and drops the radar blips before trying. */ void freeCachesForHeap(void) {
+    waitGfxTaskAcks();
     releaseRadarBlips();
     if (heapLargestFree() <= 0x5572FU) {
-        func_80054A88();
+        clearAnimCache();
         if (heapLargestFree() <= 0x5572FU) {
-            func_80054BD8();
+            clearBankSlotsCache();
             if (heapLargestFree() <= 0x5572FU) {
-                func_80028CEC();
+                flushBankCache();
                 if (heapLargestFree() <= 0x5572FU) {
-                    func_80053364();
+                    clearBankSlotTableCache();
                 }
             }
         }

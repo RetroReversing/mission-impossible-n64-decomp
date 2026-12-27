@@ -7,7 +7,7 @@ void func_80049074(void);
 s32 func_80027324(void);
 s32 func_80047CF8(s32, s32, s32);
 s32 hideMenuBlips(s32);
-s32 func_8006C2F0(void);
+s32 waitGfxTaskAcks(void);
 extern s32 menuHeaderIcon;
 extern s32 menuItemIcons[];
 extern s32 menuDefs;
@@ -22,7 +22,7 @@ void menuRunScreen(s16 menuIndex, s16 itemIndex) {
     func_80048CBC((s8)menuIndex);
     func_80048CD4((s8)itemIndex);
     i = 0;
-    func_8006C2F0();
+    waitGfxTaskAcks();
     hideMenuBlips((s32)&menuHeaderIcon);
     for (i = 0; i < 5; i++) {
         hideMenuBlips(menuItemIcons[i]);

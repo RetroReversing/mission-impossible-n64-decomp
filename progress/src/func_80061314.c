@@ -30,7 +30,7 @@ void func_8006261C(Interactor *, u16);
 u16 func_800625F0(Interactor *);
 s32 taskIdOf(Interactor *);
 s32 func_8006260C(Interactor *);
-void func_80062680(Interactor *, u16);
+void checkMethodAccess(Interactor *, u16);
 void engineError(char *);
 extern s16 (*D_8008C510)(Interactor *, ScriptStack *, s32 *);
 extern void (*D_8008C514)(Interactor *, ScriptStack *, s32 *);
@@ -534,7 +534,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         u16 method;
         stack = STACK;
         method = POP();
-        func_80062680(arg0->target, method);
+        checkMethodAccess(arg0->target, method);
         PUSH(taskIdOf(arg0->target));
         PUSH(++*arg1);
         *arg1 = arg0->target->methods[method];
@@ -550,7 +550,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         PUSH(taskIdOf(arg0->target));
         PUSH(++*arg1);
         arg0->target = OTHER(id);
-        func_80062680(arg0->target, method);
+        checkMethodAccess(arg0->target, method);
         *arg1 = arg0->target->methods[method];
         break;
     }

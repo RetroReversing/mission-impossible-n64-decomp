@@ -48,7 +48,7 @@
 /* identical to _frexpf in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801020C8 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _frexpf in Glover (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80060A28 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
+/* identical to scriptStartInteractorMove in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _frexpf in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _frexpf in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80016A10 in Forsaken (local match library) (matched), with its names changed by decompdecomp */

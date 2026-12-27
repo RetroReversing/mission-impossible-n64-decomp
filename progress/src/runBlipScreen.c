@@ -32,7 +32,7 @@ M2C_UNK radarLoadBlip(s16);                         /* extern */
 M2C_UNK drawBlip(s32 *, s16, M2C_UNK);         /* extern */
 s32 beginFrameDl();                                /* extern */
 M2C_UNK submitGfxTask(s32);                         /* extern */
-M2C_UNK func_8006C2F0();                            /* extern */
+M2C_UNK waitGfxTaskAcks();                            /* extern */
 M2C_UNK gfxClearColorBuffer(s32 *);                       /* extern */
 
 /* Shows a blip screen until the minimum time has passed and a button is pressed, or the maximum time runs out, then fades it out. */ void runBlipScreen(s16 blipPos, s16 minFrames, s16 maxFrames) {
@@ -66,7 +66,7 @@ M2C_UNK gfxClearColorBuffer(s32 *);                       /* extern */
         updateFade(&dl);
         submitGfxTask(dl);
     }
-    func_8006C2F0();
+    waitGfxTaskAcks();
     func_80063520(blipPos);
     setMenuButtonLatch(1);
 }

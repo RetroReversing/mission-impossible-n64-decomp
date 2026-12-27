@@ -13,7 +13,7 @@ void radarLoadBlip(s32);
 void drawBlip(s32 *, s32, s32);
 s32 beginFrameDl(void);
 void submitGfxTask(s32);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 void gfxClearColorBuffer(s32 *);
 u16 textWidth(void *);
 void drawText(s32 *, s16, s16, void *, s32);
@@ -56,7 +56,7 @@ u16 getFirstPadButtons(void);
     }
     while (getFirstPadButtons() & 0xD000) {
     }
-    func_8006C2F0();
+    waitGfxTaskAcks();
     if (showBackground) {
         func_80063520(0xED);
     }

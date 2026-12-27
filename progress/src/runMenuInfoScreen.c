@@ -17,7 +17,7 @@ void func_80054A64(void);
 void func_80054F58(void);
 void attachObjBoundsTask(Obj *);
 void func_800551A4(Obj *);
-void func_80054BD8(void);
+void clearBankSlotsCache(void);
 void func_80003B3C(Obj *, s32);
 Cmd *beginFrameDl(void);
 void gfxClearZBuffer(Cmd **);
@@ -40,10 +40,10 @@ void submitGfxTask(Cmd *);
 u16 getFirstPadButtons(void);
 u16 getButtonsPressed(void);
 void playSoundAt(u16, void *, u16);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 void func_800286B8(s32);
 void hideMenuBlips(Icon *);
-void func_80046958(void);
+void freeCachesForHeap(void);
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (b); }
 
 static inline void setA(s32 x, s32 y, s32 z) { cameras.x = x; cameras.y = y; cameras.z = z; }
@@ -124,37 +124,37 @@ s32 runMenuInfoScreen(s16 index) {
                 if (getButtonsPressed() & 0x1000) {
                     playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
-                    func_8006C2F0();
+                    waitGfxTaskAcks();
                     func_800286B8(textTable);
                     func_800551A4(&obj);
                     hideMenuBlips(menuInfoIcons);
-                    func_80054BD8();
+                    clearBankSlotsCache();
                     return 1;
                 }
                 if (getButtonsPressed() & 0x8000) {
                     playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
-                    func_8006C2F0();
+                    waitGfxTaskAcks();
                     func_800286B8(textTable);
                     func_800551A4(&obj);
                     hideMenuBlips(menuInfoIcons);
-                    func_80054BD8();
+                    clearBankSlotsCache();
                     return 0;
                 }
                 if (getButtonsPressed() & 0x4000) {
                     playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
-                    func_8006C2F0();
+                    waitGfxTaskAcks();
                     func_800286B8(textTable);
                     func_800551A4(&obj);
                     hideMenuBlips(menuInfoIcons);
-                    func_80054BD8();
+                    clearBankSlotsCache();
                     return -altExit;
                 }
             }
             if (moveMenuCursor(&index, &entry, 0, 0)) {
                 func_800551A4(&obj);
-                func_80046958();
+                freeCachesForHeap();
                 scroll = 0;
                 break;
             }

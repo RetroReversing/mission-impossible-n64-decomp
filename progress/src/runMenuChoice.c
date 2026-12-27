@@ -12,7 +12,7 @@ void showMenuBlips(s32 *);
 void hideMenuBlips(s32 *);
 s32 beginFrameDl(void);
 s32 submitGfxTask(s32);
-s32 func_8006C2F0(void);
+s32 waitGfxTaskAcks(void);
 s32 gfxClearColorBuffer(s32 *);
 s32 setCurFont(s32);
 extern s32 menuBlipX0;
@@ -61,7 +61,7 @@ s8 runMenuChoice(s16 mode) {
         runMenuDescription(&dl, menu, &phase, &selection, &anim);
         submitGfxTask(dl);
     }
-    func_8006C2F0();
+    waitGfxTaskAcks();
     setMenuButtonLatch(1);
     hideMenuBlips(&menuBlipX0);
     func_800286B8(menu);

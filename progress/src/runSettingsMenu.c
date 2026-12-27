@@ -9,7 +9,7 @@ u16 playSoundAt(u16, void *, u16);
 void func_8004CA54(s16, u8 *, s16 *, s16 *, s16 *, u8);
 s32 showMenuBlips(void *);
 s32 hideMenuBlips(void *);
-s32 func_8006C2F0(void);
+s32 waitGfxTaskAcks(void);
 void getControllerStick(s32, s8 *, s8 *);
 u16 getFirstPadButtons(void);
 extern s32 osTvType;
@@ -150,7 +150,7 @@ u8 runSettingsMenu(void) {
         }
     }
     menuButtonLatch = 1;
-    func_8006C2F0();
+    waitGfxTaskAcks();
     hideMenuBlips(&D_80089F6C);
     return result;
 }

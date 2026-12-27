@@ -25,11 +25,11 @@ u8 runMenuPage(u8, u8, s16 *);
 void func_8004B844(Msg *, s16, s16, u8, s8 *);
 void runKeyPromptPage(s16);
 s16 func_8004F17C(Msg *);
-s8 func_800508B8(u8);
+s8 getMenuDirection(u8);
 void showMenuBlips(Icon *);
 void hideMenuBlips(Icon *);
 void checkCheatInput(void);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 void setCurFont(s32);
 u16 getFirstPadButtons(void);
 s32 func_80082E90(void);
@@ -111,7 +111,7 @@ void runMenuLoop(void) {
                         level = 0;
                         menuButtonLatch = 1;
                     } else {
-                        func_8006C2F0();
+                        waitGfxTaskAcks();
                         hideMenuBlips(menuHeaderIcon);
                         menuButtonLatch = 1;
                         for (i = 0; i < 5; i++) {
@@ -121,7 +121,7 @@ void runMenuLoop(void) {
                     }
                 }
                 if (level == 0) {
-                    d = func_800508B8(1);
+                    d = getMenuDirection(1);
                     if (d) {
                         redraw = 1;
                         t = sel + d;
@@ -136,7 +136,7 @@ void runMenuLoop(void) {
                         playSoundAt(0x51, 0, 0);
                     }
                 } else {
-                    d = func_800508B8(0);
+                    d = getMenuDirection(0);
                     if (d) {
                         do {
                             t = part + d;
@@ -151,7 +151,7 @@ void runMenuLoop(void) {
             }
             func_8004B844(menuItems, sel, part, level, &redraw);
         }
-        func_8006C2F0();
+        waitGfxTaskAcks();
         hideMenuBlips(menuHeaderIcon);
         for (i = 0; i < 5; i++) {
             hideMenuBlips(menuItemIcons[i]);

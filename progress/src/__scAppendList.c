@@ -26,7 +26,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800778B0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK debugAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_80093260;
 extern M2C_UNK D_80093264;
 
@@ -37,7 +37,7 @@ extern M2C_UNK D_80093264;
 
     taskType = M2C_FIELD(task, s32 *, 0x10);
     if ((u32) (taskType - 1) >= 2U) {
-        func_800778B0(&D_80093260, &D_80093264, 0x19C);
+        debugAssertFail(&D_80093260, &D_80093264, 0x19C);
     }
     if (taskType == 2) {
         audioTail = M2C_FIELD(sched, M2C_UNK **, 0x26C);

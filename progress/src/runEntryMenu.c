@@ -14,10 +14,10 @@ s32 func_80028694(void);
 void func_800286B8(s32);
 void func_80035E6C(void);
 void func_80035E04(void);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 s32 getFirstPadButtons(void);
 u16 getButtonsPressed(void);
-s8 func_800508B8(s32);
+s8 getMenuDirection(s32);
 void drawEntryMenu(void *, s16, s32, s16, s32);
 
 static inline u8 ready(void) {
@@ -52,7 +52,7 @@ static inline u8 ready(void) {
         if (!inSubmenu) {
             if (ready()) {
                 if ((getFirstPadButtons() & 0x1000) || (getFirstPadButtons() & 0x4000)) {
-                    func_8006C2F0();
+                    waitGfxTaskAcks();
                     hideMenuBlips(D_80089B98);
                     func_800286B8(textId);
                     func_80035E6C();
@@ -64,7 +64,7 @@ static inline u8 ready(void) {
                     action = entryMenuItems[selIndex].fn;
                     menuButtonLatch = 1;
                     if (action != NULL) {
-                        func_8006C2F0();
+                        waitGfxTaskAcks();
                         func_800286B8(textId);
                         hideMenuBlips(D_80089B98);
                         if (action(0)) {
@@ -79,16 +79,16 @@ static inline u8 ready(void) {
                     }
                 }
             }
-            { s16 next; stick = func_800508B8(0); next = selIndex + stick;
+            { s16 next; stick = getMenuDirection(0); next = selIndex + stick;
             selIndex = next < 0 ? entryCount - 1 : (next < entryCount ? next : 0); }
         } else {
-            { s16 next; stick = func_800508B8(0); next = subChoice + stick;
+            { s16 next; stick = getMenuDirection(0); next = subChoice + stick;
             if (next < 0) { subChoice = 1; } else { subChoice = next < 2 ? next : 0; } }
             if (ready()) {
                 if ((getFirstPadButtons() & 0x1000) || (getFirstPadButtons() & 0x8000)) {
                     
                     if (subChoice == 0) {
-                        func_8006C2F0();
+                        waitGfxTaskAcks();
                         hideMenuBlips(D_80089B98);
                         func_800286B8(textId);
                         func_80035E6C();

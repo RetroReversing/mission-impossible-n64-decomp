@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800778B0();
+s32 debugAssertFail();
 s32 osSendMesg();
 s32 osViBlack();
 s32 osViSwapBuffer();
@@ -25,7 +25,7 @@ s32 __scTaskComplete(s32 sc, OSScTask *task) {
 
     if (!(task->state & 3)) {
         if (task->msgQ == NULL) {
-            func_800778B0(D_80093260, D_80093264, 0x178);
+            debugAssertFail(D_80093260, D_80093264, 0x178);
         }
         osSendMesg(task->msgQ, task->msg, 1);
         if (task->listType == 1) {

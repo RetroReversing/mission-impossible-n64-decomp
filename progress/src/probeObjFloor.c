@@ -21,10 +21,10 @@ M2C_UNK floorHeightAt(s32, s32, s32);               /* extern */
 extern void *shooterObj;
 extern s16 savedShooterY;
 
-void func_8003C24C(void *arg0) {
+/* Probes the floor under obj's x/z at the shooter's height. Uses floorHeightAt until a saved shooter height exists, then findAreaHeight with a 10-unit range. */ void probeObjFloor(void *obj) {
     if (savedShooterY == 0x7FFF) {
-        floorHeightAt((s32) M2C_FIELD(arg0, f32 *, 0), (s32) M2C_FIELD(arg0, f32 *, 8), (s32) M2C_FIELD(shooterObj, f32 *, 0x1C));
+        floorHeightAt((s32) M2C_FIELD(obj, f32 *, 0), (s32) M2C_FIELD(obj, f32 *, 8), (s32) M2C_FIELD(shooterObj, f32 *, 0x1C));
         return;
     }
-    findAreaHeight((s32) M2C_FIELD(arg0, f32 *, 0), (s32) M2C_FIELD(arg0, f32 *, 8), (s32) M2C_FIELD(shooterObj, f32 *, 0x1C), 0xA);
+    findAreaHeight((s32) M2C_FIELD(obj, f32 *, 0), (s32) M2C_FIELD(obj, f32 *, 8), (s32) M2C_FIELD(shooterObj, f32 *, 0x1C), 0xA);
 }

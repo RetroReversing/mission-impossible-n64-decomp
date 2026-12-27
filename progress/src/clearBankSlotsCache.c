@@ -15,8 +15,8 @@
 /* identical to func_80046234 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void cacheClearEntries(void *); /* matched callee */
-extern void *bankSlotTable;
+extern void *bankSlots;
 
-void func_80053364(void) {
-    cacheClearEntries(bankSlotTable);
+void clearBankSlotsCache(void) {
+    cacheClearEntries(bankSlots);
 }

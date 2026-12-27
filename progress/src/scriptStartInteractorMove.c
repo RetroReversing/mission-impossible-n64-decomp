@@ -22,15 +22,15 @@ M2C_UNK startEntityMove(s32, s16 *);                  /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_80060A28(void *arg0, M2C_UNK arg1) {
-    s16 sp10[3];
-    s32 temp_s0;
-    s32 temp_s0_2;
+/* Script command: starts a move on an interactor's actor. Takes the interactor id and three move values from the script stack. */ void scriptStartInteractorMove(void *task, M2C_UNK stack) {
+    s16 moveParams[3];
+    s32 interactorList;
+    s32 interactor;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_s0_2 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
-    sp10[0] = scriptStackTop(arg1, 3);
-    sp10[1] = scriptStackTop(arg1, 4);
-    sp10[2] = scriptStackTop(arg1, 5);
-    startEntityMove(temp_s0_2, sp10);
+    interactorList = getInteractorList(M2C_FIELD(task, s8 **, 0xAC));
+    interactor = getActor(findInteractor(interactorList, scriptStackTop(stack, 2)));
+    moveParams[0] = scriptStackTop(stack, 3);
+    moveParams[1] = scriptStackTop(stack, 4);
+    moveParams[2] = scriptStackTop(stack, 5);
+    startEntityMove(interactor, moveParams);
 }

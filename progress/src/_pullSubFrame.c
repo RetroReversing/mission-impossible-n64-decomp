@@ -39,7 +39,7 @@ typedef struct {
 typedef struct { u32 w0; u32 w1; } Acmd;
 
 extern s32 osVirtualToPhysical(void *);
-extern void func_800778B0(void *, void *, s32);
+extern void debugAssertFail(void *, void *, s32);
 extern s16 computeRampRate(f64, f64, s32, u16 *);
 extern s16 D_8008F290[];
 extern u8 D_80093320[];
@@ -57,7 +57,7 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
         return cmd;
     }
     if (!source) {
-        func_800778B0(D_80093320, D_80093324, 368);
+        debugAssertFail(D_80093320, D_80093324, 368);
     }
     cmd = (*(Acmd *(*)(void *, s16 *, s32, s32, Acmd *))source->handler)(source, inp, outCount, sampleOffset, cmd);
 

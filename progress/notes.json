@@ -360,7 +360,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:86c94a6f5b3fe219e2e9d5fc41efe4df088a298ecefab5715847f8992ecfbb91"
  },
  {
-  "function": "func_800778B0",
+  "function": "debugAssertFail",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875390.759253,
@@ -1605,7 +1605,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:056c47a59f8563cadbcc506340a556cfabfa963082ddab10be13ff421d3e314c"
  },
  {
-  "function": "func_8006C2F0",
+  "function": "waitGfxTaskAcks",
   "text": "Target: f: if (D_800A1F39 != 0) goto f; if (D_800A1F3A != 0) goto f; return. Best 525 with do{}while(D39!=0 || D3A!=0). Target's first load uses lui+addiu+lbu 0($v0) (address of D39 materialised separately); compiler gives lui+lbu %lo directly. Tried: nested do/while(D39) inside do/while(D3A) (1165); || form (525); &D39 cast form (525, no change). Next step: try a separate pointer temp, e.g. u8 *p = &D_800A1F39; do {} while (*p != 0 || D_800A1F3A != 0);",
   "by": "claude-haiku-79",
   "created_at": 1797183388.63699,
@@ -2091,7 +2091,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:860223ad90002a5a295284274bebb9cb3ef3d8353849fad257de95a550ba60d1"
  },
  {
-  "function": "func_80067A18",
+  "function": "normalizeVec2",
   "text": "Stalls at 1282. Target is a normalize: x=*arg0, y=*arg1 (floats), len2 = x*x + y*y, len = sqrt.s(len2) inline (no libm call); if len is NaN (c.eq.s self-compare fails) call func_80073A30(len2) and use its result; if len==0 use 1.0f; then *arg0 /= len and *arg1 /= len. Frame is only 0x20 with s0/s1 saved; no f20 spill. Tried: sqrtf (linker: sqrtf is not a known symbol), __builtin_sqrtf (lowers to a sqrtf libcall, still unresolved), search_flags (best 1272 with -fno-schedule-insns, not the project flags). Next step: find how this project expresses an inline sqrt.s (a header macro or a matched neighbour that uses sqrt.s), then retry with the 0x20 frame; otherwise rename_symbol/inspect func_80073A30 as the NaN fallback.",
   "by": "claude-haiku-78",
   "created_at": 1797189932.8589282,
@@ -2118,7 +2118,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ebda8ef090e0b8cbf80e0d4ef4232148d97ba6c00413875524513042757a4df8"
  },
  {
-  "function": "func_8007FED0",
+  "function": "epiRawReadWord",
   "text": "Stalls at 250 (93.5%). Clean form: if (arg2==NULL) func_800778B0(&D_80093524,&D_80093528,0x29); poll *(vs32*)0xA4600010 & 3 with do-while; *arg2 = *(s32*)((arg0->0xC | arg1) | D_A0000000). Frame and register saves already match. Only mismatch left: target loads with lw %lo(D_A0000000)(v0) folded into the displacement (lui v1,%hi(D_A0000000); or; lw %lo), while ours uses addiu v1,v1,%lo then lw (0). Tried: | and + forms with (s32)&D (both 250), D_A0000000 as array (worse, 500), inlined temp (260), local repairs (no gain). Next step: find a C spelling that makes the symbol a load displacement (e.g. a struct-based base with the symbol's offset from an array of s32 at 0xA0000000 or a volatile pointer), not an addiu.",
   "by": "claude-haiku-78",
   "created_at": 1797190194.4111419,
@@ -6993,7 +6993,7 @@
   "score_after": 270
  },
  {
-  "function": "func_8006C2F0",
+  "function": "waitGfxTaskAcks",
   "text": "Local loop and volatility variants scored 690, 250 and 310; baseline remains 250. Address materialization remains unresolved after repeated attempts. Next step: test pointer-based address materialization.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1797894923.856998,
@@ -7324,7 +7324,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:03c9164479d6fc490b100bc211f1a8395aa0340811c26ba0456b843e20717580"
  },
  {
-  "function": "func_8006C2F0",
+  "function": "waitGfxTaskAcks",
   "text": "Matched (250 -> 0) without volatile: pointer to D_800A1F39 set at entry and again before the goto, one || test. A volatile read through a cast (`*(volatile u8 *)&D_800A1F39`) with the two gotos also scores 0, but these are RAM flags, not hardware registers. The first load keeps lui/addiu/lbu 0($v0) because the address is set in another basic block. Library rule flag_wait_goto_loop_address_reset (decomp-repair #6429).",
   "by": "manual-7de69d21578a425c",
   "created_at": 1798250345.809385,

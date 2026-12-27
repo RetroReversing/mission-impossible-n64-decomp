@@ -46,7 +46,7 @@ void func_800279C4(void);
 void func_80027EE8(void);
 u8 func_80027EFC(void);
 void drawTimedHudMessages(Cmd **);
-void func_80028CEC(void);
+void flushBankCache(void);
 void initItemBounds(void);
 void func_80029454(void);
 void func_80029974(s32);
@@ -83,9 +83,9 @@ void drawWorldScene(Cmd **);
 void setMenuButtonLatch(s8);
 u8 menuInputReady(void);
 u8 runEntryMenu(void);
-void func_80053364(void);
-void func_80054A88(void);
-void func_80054BD8(void);
+void clearBankSlotTableCache(void);
+void clearAnimCache(void);
+void clearBankSlotsCache(void);
 void func_800551E0(s32);
 void func_80055204(void);
 s8 checkMenuEntries(void);
@@ -108,7 +108,7 @@ s32 func_8006BDEC(void);
 void func_8006BF10(s32);
 Cmd *beginFrameDl(void);
 void submitGfxTask(Cmd *);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 void func_8006C31C(void);
 s32 getFrameCount(void);
 void func_8006C370(void);
@@ -202,12 +202,12 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     D_8009600C = 10;
     splitTolerance = 5000;
     func_800331E0(0xFF);
-    func_8006C2F0();
+    waitGfxTaskAcks();
     releaseRadarBlips();
-    func_80054A88();
-    func_80054BD8();
-    func_80028CEC();
-    func_80053364();
+    clearAnimCache();
+    clearBankSlotsCache();
+    flushBankCache();
+    clearBankSlotTableCache();
     func_8000C670(3000);
     func_800438F0();
     menuResetSlots(D_80089929);
@@ -356,7 +356,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         submitGfxTask(gfx);
         func_80014080();
         if (D_800A98C8 != 0) {
-            func_8006C2F0();
+            waitGfxTaskAcks();
             func_8006C370();
             initRumblePak(0);
             showImageScreen(D_800BB064, D_800A7A52, 1, D_800BADC8, D_800B9948);
@@ -370,16 +370,16 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         if ((D_800898F2 != 0 ? arg2 == 0 : 1) && (getButtonsPressed() & 0x1000)
             && ((func_8000EB20() & 0x4000) == 0 | arg2 == 0)) {
             initRumblePak(0);
-            func_8006C2F0();
+            waitGfxTaskAcks();
             releaseRadarBlips();
             if (heapLargestFree() < 0x55730) {
-                func_80054A88();
+                clearAnimCache();
                 if (heapLargestFree() < 0x55730) {
-                    func_80054BD8();
+                    clearBankSlotsCache();
                     if (heapLargestFree() < 0x55730) {
-                        func_80028CEC();
+                        flushBankCache();
                         if (heapLargestFree() < 0x55730) {
-                            func_80053364();
+                            clearBankSlotTableCache();
                         }
                     }
                 }
@@ -409,12 +409,12 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         }
     }
     updateRadarSlots();
-    func_8006C2F0();
+    waitGfxTaskAcks();
     releaseRadarBlips();
-    func_80054A88();
-    func_80054BD8();
-    func_80028CEC();
-    func_80053364();
+    clearAnimCache();
+    clearBankSlotsCache();
+    flushBankCache();
+    clearBankSlotTableCache();
     func_8000D37C();
     func_8000C694(0);
     func_8003A91C();

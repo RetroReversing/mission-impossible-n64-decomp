@@ -23,7 +23,7 @@
 <g><title>updateObjMove: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80000724: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateObjGroundOffset: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800007BC: {&#x27;matched&#x27;: 1}</title>
@@ -1208,7 +1208,7 @@
 <g><title>func_80028CB8: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80028CEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>flushBankCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80028D18: {&#x27;matched&#x27;: 1}</title>
@@ -1616,7 +1616,7 @@
 <g><title>func_8003C240: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C24C: {&#x27;matched&#x27;: 1}</title>
+<g><title>probeObjFloor: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C2E4: {&#x27;matched&#x27;: 1}</title>
@@ -1982,7 +1982,7 @@
 <g><title>func_8004694C: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046958: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeCachesForHeap: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800469F0: {&#x27;matched&#x27;: 1}</title>
@@ -2231,7 +2231,7 @@
 <g><title>func_80050828: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800508B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMenuDirection: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>menuCountItems: {&#x27;matched&#x27;: 1}</title>
@@ -2300,7 +2300,7 @@
 <g><title>func_80053358: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053364: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearBankSlotTableCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>cacheAcquireBank: {&#x27;matched&#x27;: 1}</title>
@@ -2438,7 +2438,7 @@
 <g><title>func_80054A64: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054A88: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearAnimCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80054AAC: {&#x27;matched&#x27;: 1}</title>
@@ -2456,7 +2456,7 @@
 <g><title>func_80054B70: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054BD8: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearBankSlotsCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80054BFC: {&#x27;matched&#x27;: 1}</title>
@@ -3389,7 +3389,7 @@
 <g><title>func_80060A00: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060A28: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStartInteractorMove: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptKeepInteractorsAtRange: {&#x27;matched&#x27;: 1}</title>
@@ -3491,7 +3491,7 @@
 <g><title>func_8006261C: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062680: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkMethodAccess: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getActor: {&#x27;matched&#x27;: 1}</title>
@@ -3677,7 +3677,7 @@
 <g><title>rotateVecXZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80067A18: {&#x27;matched&#x27;: 1}</title>
+<g><title>normalizeVec2: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>isInCone: {&#x27;matched&#x27;: 1}</title>
@@ -3848,7 +3848,7 @@
 <g><title>submitGfxTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006C2F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitGfxTaskAcks: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006C31C: {&#x27;matched&#x27;: 1}</title>

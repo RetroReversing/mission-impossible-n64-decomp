@@ -8,10 +8,10 @@ u8 runSettingsMenu(void);
 u8 func_8004FB54(void);
 u8 func_8004FB9C(void);
 u8 func_8004FC24(void);
-s8 func_800508B8(s32);
+s8 getMenuDirection(s32);
 s32 showMenuBlips(void *);
 s32 hideMenuBlips(void *);
-s32 func_8006C2F0(void);
+s32 waitGfxTaskAcks(void);
 u16 getFirstPadButtons(void);
 extern s32 mainMenuState;
 extern Ent8 mainMenuItems[];
@@ -61,7 +61,7 @@ u8 runMainMenu(void) {
     showMenuBlips(&mainMenuState);
     nextRepeatFrame = getFrameCount();
     while (1) {
-        stickDir = func_800508B8(1);
+        stickDir = getMenuDirection(1);
         itemFn = mainMenuItems[selected].fn;
         if ((itemFn != 0 && stickDir != 0) && (!repeatLatch && selected != 4)) {
             playSoundAt(0x53, 0, 0);
@@ -108,7 +108,7 @@ u8 runMainMenu(void) {
         drawMenuScreen(selected);
     }
     menuButtonLatch = 1;
-    func_8006C2F0();
+    waitGfxTaskAcks();
     hideMenuBlips(&mainMenuState);
     changed = func_8004FC24();
     changed |= func_8004FB54();

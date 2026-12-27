@@ -29,7 +29,7 @@ s32 floorHeightAt(s32, s32, s32);
 void func_8003C21C(void);
 s16 func_8003C234(void);
 void func_8003C240(s16);
-s32 func_8003C24C(V3 *);
+s32 probeObjFloor(V3 *);
 void func_8003C314(s32);
 void func_8003C32C(s32);
 u8 func_8003C348(s32);
@@ -144,7 +144,7 @@ void func_800007BC(Actor *a) {
             if (func_8003C348(0x800000)) {
                 h = ground;
             } else {
-                s32 g = func_8003C24C(&v);
+                s32 g = probeObjFloor(&v);
 
                 h = g;
                 if (a->plat != NULL && (!objHasFlags(a, 0x100) || a->plat != old)) {

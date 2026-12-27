@@ -1,7 +1,7 @@
 extern u8 gfxTaskAck0;
 extern u8 gfxTaskAck1;
 
-void func_8006C2F0(void) {
+void waitGfxTaskAcks(void) {
     u8 *flag = &gfxTaskAck0;
 
 loop:

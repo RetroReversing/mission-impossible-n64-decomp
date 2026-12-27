@@ -17,7 +17,7 @@ s32 drawBlip(s32 *, s32, s32);
 s32 func_8006BF10(s32);
 s32 beginFrameDl(void);
 s32 submitGfxTask(s32);
-s32 func_8006C2F0(void);
+s32 waitGfxTaskAcks(void);
 s32 gfxClearColorBuffer(s32 *);
 void drawWorldScene(s32);
 
@@ -49,7 +49,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
             drawWorldScene((s32) &dl);
             drawDepthSorted(&dl);
             submitGfxTask(dl);
-            func_8006C2F0();
+            waitGfxTaskAcks();
             holdBits = holdFrames << 0x18;
             holdFrames += 1;
             if (holdBits != 0) {
@@ -99,7 +99,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
                 break;
             }
         }
-        func_8006C2F0();
+        waitGfxTaskAcks();
         func_80063520(curImage);
         setMenuButtonLatch(1);
     }

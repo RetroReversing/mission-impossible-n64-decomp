@@ -27,7 +27,7 @@ s32 getButtonsPressed(void);
 void playSoundAt(s32, s32, s32);
 void startFadeOut(s32);
 u8 isFadeActive(void);
-void func_8006C2F0(void);
+void waitGfxTaskAcks(void);
 void func_800286B8(s32);
 void func_80063520(s16);
 
@@ -111,7 +111,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
         updateFade(&dl);
         submitGfxTask(dl);
     }
-    func_8006C2F0();
+    waitGfxTaskAcks();
     func_800286B8(textTable);
     freeModels(menuScreenModels);
 }
