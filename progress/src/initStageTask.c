@@ -1,5 +1,5 @@
 void func_80056E70(void *);
-s32 func_80056E7C(void *, s32);
+s32 allocTaskTable(void *, s32);
 void listSet(void *, s32, s32);
 int listCount(char *);
 void func_80056FD0(void *);
@@ -31,7 +31,7 @@ void initStageTask(u8 *task, s32 handle, s32 maxEntries)
         }
         *(s32 *)(task + 4) = count;
     }
-    func_80056E7C(task + 0x24, *(s32 *)(task + 4));
+    allocTaskTable(task + 0x24, *(s32 *)(task + 4));
     i = 0;
     while (i < listCount(task + 0x24)) {
         listSet(task + 0x24, i, 0);

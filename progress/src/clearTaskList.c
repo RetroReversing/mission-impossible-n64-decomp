@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80056EB4(void *); /* matched callee */
+void freeTaskTableData(void *); /* matched callee */
 int listCount(char *); /* matched callee */
 void func_80056FFC(void *); /* matched callee */
 M2C_UNK freeTaskListSlot(s32, s32);                    /* extern */
@@ -33,6 +33,6 @@ loop_1:
         slot++;
         goto loop_1;
     }
-    func_80056EB4(list);
+    freeTaskTableData(list);
     func_80056FFC(owner + 8);
 }

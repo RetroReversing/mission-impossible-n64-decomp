@@ -1,5 +1,5 @@
-void func_8001DA30(void *);
-void func_8002941C(void *);
+void freeObjTaskTable(void *);
+void freeObjTaskBuffer(void *);
 void func_800551A4(void *);
 void taskPoolFree(void *);
 
@@ -12,10 +12,10 @@ void freeObjData(void *obj) {
     kind = ((u8 *) obj)[0x12];
     switch (kind) {
     case 0:
-        func_8001DA30(obj);
+        freeObjTaskTable(obj);
         break;
     case 1:
-        func_8002941C(obj);
+        freeObjTaskBuffer(obj);
         break;
     case 2:
         func_800551A4(obj);

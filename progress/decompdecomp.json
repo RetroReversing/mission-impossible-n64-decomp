@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798355371.488405,
- "revision": 2579,
+ "saved_at": 1798355555.3916411,
+ "revision": 2584,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1762,11 +1762,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8001DA30": {
+  "freeObjTaskTable": {
    "vram": 2147605040,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8001DA30.c"
+   "readable": true
   },
   "setCurrentActor": {
    "vram": 2147605104,
@@ -2422,11 +2421,10 @@
    "matched_by": "manual-a24fe910c30340d4",
    "readable": true
   },
-  "func_8002941C": {
+  "freeObjTaskBuffer": {
    "vram": 2147652636,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8002941C.c"
+   "readable": true
   },
   "freeItemBuffers": {
    "vram": 2147652692,
@@ -4842,17 +4840,15 @@
    "readable": false,
    "build": "src/main/func_80056E70.c"
   },
-  "func_80056E7C": {
+  "allocTaskTable": {
    "vram": 2147839612,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80056E7C.c"
+   "readable": true
   },
-  "func_80056EB4": {
+  "freeTaskTableData": {
    "vram": 2147839668,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80056EB4.c"
+   "readable": true
   },
   "listGet": {
    "vram": 2147839724,
@@ -4878,17 +4874,15 @@
    "readable": false,
    "build": "src/main/func_80056F1C.c"
   },
-  "func_80056F28": {
+  "initTaskTable": {
    "vram": 2147839784,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80056F28.c"
+   "readable": true
   },
-  "func_80056F60": {
+  "freeTaskTable": {
    "vram": 2147839840,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80056F60.c"
+   "readable": true
   },
   "getTaskEntry": {
    "vram": 2147839896,
@@ -7434,7 +7428,7 @@
   "relocateOffsetTable": {
    "vram": 2147948088,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "startVoice": {
    "vram": 2147948144,
@@ -8159,8 +8153,7 @@
   "__scYield": {
    "vram": 2147975632,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__scYield.c"
+   "readable": false
   },
   "__scSchedule": {
    "vram": 2147975688,
@@ -8453,11 +8446,10 @@
    "readable": false,
    "build": "src/main/osSpTaskStartGo.c"
   },
-  "func_8007DF20": {
+  "osSpTaskYield": {
    "vram": 2147999520,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007DF20.c"
+   "readable": false
   },
   "osSpTaskYielded": {
    "vram": 2147999552,
@@ -8472,12 +8464,12 @@
   "readViCurrCounter": {
    "vram": 2147999904,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "readViNextCounter": {
    "vram": 2147999968,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osCreateViManager": {
    "vram": 2148000032,
@@ -10486,7 +10478,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001DA30",
+   "name": "freeObjTaskTable",
    "vram": 2147605040,
    "size": 56,
    "status": "open"
@@ -11248,7 +11240,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002941C",
+   "name": "freeObjTaskBuffer",
    "vram": 2147652636,
    "size": 56,
    "status": "open"
@@ -14032,13 +14024,13 @@
    "status": "open"
   },
   {
-   "name": "func_80056E7C",
+   "name": "allocTaskTable",
    "vram": 2147839612,
    "size": 56,
    "status": "open"
   },
   {
-   "name": "func_80056EB4",
+   "name": "freeTaskTableData",
    "vram": 2147839668,
    "size": 56,
    "status": "open"
@@ -14068,13 +14060,13 @@
    "status": "open"
   },
   {
-   "name": "func_80056F28",
+   "name": "initTaskTable",
    "vram": 2147839784,
    "size": 56,
    "status": "open"
   },
   {
-   "name": "func_80056F60",
+   "name": "freeTaskTable",
    "vram": 2147839840,
    "size": 56,
    "status": "open"
@@ -18430,7 +18422,7 @@
    "status": "open"
   },
   {
-   "name": "func_8007DF20",
+   "name": "osSpTaskYield",
    "vram": 2147999520,
    "size": 28,
    "status": "open"
@@ -20322,6 +20314,12 @@
    "kind": "func"
   },
   {
+   "name": "freeObjTaskTable",
+   "address": 2147605040,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "setCurrentActor",
    "address": 2147605104,
    "size": 12,
@@ -20829,6 +20827,12 @@
    "name": "initObjShape",
    "address": 2147652228,
    "size": 408,
+   "kind": "func"
+  },
+  {
+   "name": "freeObjTaskBuffer",
+   "address": 2147652636,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -22644,6 +22648,18 @@
    "kind": "func"
   },
   {
+   "name": "allocTaskTable",
+   "address": 2147839612,
+   "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "freeTaskTableData",
+   "address": 2147839668,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "listGet",
    "address": 2147839724,
    "size": 20,
@@ -22659,6 +22675,18 @@
    "name": "listCount",
    "address": 2147839764,
    "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "initTaskTable",
+   "address": 2147839784,
+   "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "freeTaskTable",
+   "address": 2147839840,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -26061,6 +26089,12 @@
    "name": "osSpTaskStartGo",
    "address": 2147999468,
    "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "osSpTaskYield",
+   "address": 2147999520,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -31380,12 +31414,12 @@
   },
   {
    "address": 2148070416,
-   "type": "u8 *",
+   "type": "s32 *",
    "source": "match"
   },
   {
    "address": 2148070420,
-   "type": "u16 *",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -34925,6 +34959,7 @@
   "allocAudioVoice": "audio",
   "allocMenuActor": "ai",
   "allocRadarBlips": "hud",
+  "allocTaskTable": "os",
   "allocVoice": "audio",
   "amBuildFrame": "audio",
   "amDmaGetPhysAddr": "audio",
@@ -35130,6 +35165,7 @@
   "freeMessageFonts": "gfx",
   "freeObjBuffers": "disk",
   "freeObjData": "ai",
+  "freeObjTaskTable": "os",
   "freePartBuffers": "gfx",
   "freeParticleBuffers": "gfx",
   "freePathData": "ai/path",
@@ -35139,6 +35175,8 @@
   "freeTaskListSlot": "ai",
   "freeTaskPools": "ai",
   "freeTaskSlot": "ai",
+  "freeTaskTable": "os",
+  "freeTaskTableData": "ai",
   "getActorBounds": "collision",
   "getActorCellFlags": "collision",
   "getActorRectFlags": "collision",
@@ -35236,6 +35274,7 @@
   "initStageSystems": "collision",
   "initStageTask": "ai",
   "initTaskPools": "ai",
+  "initTaskTable": "ai",
   "isActorLinkUnset": "ai/script",
   "isActorTargetSet": "ai",
   "isActorValueZero": "ai",
@@ -35398,12 +35437,15 @@
   "readRandomizedNoteAlt": "audio",
   "readSoolHeader": "disk",
   "readSpinEffectParams": "audio",
+  "readViCurrCounter": "os",
+  "readViNextCounter": "os",
   "rebuildSlotRings": "menu",
   "refreshMenuUnlocks": "menu",
   "releaseActorResource": "ai",
   "releaseCollisionSlot": "collision",
   "releaseItemBoundsSlot": "gfx",
   "releaseRadarBlips": "hud",
+  "relocateOffsetTable": "audio",
   "relocateSceneTree": "disk",
   "relocateSoundBank": "audio",
   "relocateSpotList": "collision",

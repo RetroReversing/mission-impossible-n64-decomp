@@ -52,7 +52,7 @@ s32 __osDisableInt(void);
 void __osRestoreInt(s32);
 extern s32 *__osViCurr;
 
-/* Reads word 1 of the VI context with interrupts disabled, so the value is read consistently, and returns it. */ s32 readViCurrCounter(void) {
+/* Reads the current VI counter (word 1 of __osViCurr) with interrupts disabled so the value is consistent. */ /* Reads word 1 of the VI context with interrupts disabled, so the value is read consistently, and returns it. */ s32 readViCurrCounter(void) {
     s32 counter;
     s32 savedInterrupts;
 

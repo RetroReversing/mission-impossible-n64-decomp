@@ -54,22 +54,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void relocateOffsetTable(s32 *arg0, s32 arg1, s32 arg2) {
+/* Adds base to each nonzero word in a table of count 32-bit offsets, turning them into pointers. */ void relocateOffsetTable(s32 *table, s32 base, s32 count) {
     u8 __repair_frame[8];
-    char *var_a0;
-    s32 temp_v0;
-    s32 var_v1;
+    char *cursor;
+    s32 value;
+    s32 i;
 
-    var_a0 = arg0;
-    var_v1 = 0;
-    if (arg2 > 0) {
+    cursor = table;
+    i = 0;
+    if (count > 0) {
         do {
-            temp_v0 = *(s32 *)var_a0;
-            var_v1 += 1;
-            if (temp_v0 != 0) {
-                *(s32 *)var_a0 = temp_v0 + arg1;
+            value = *(s32 *)cursor;
+            i += 1;
+            if (value != 0) {
+                *(s32 *)cursor = value + base;
             }
-            var_a0 += 4;
-        } while (var_v1 < arg2);
+            cursor += 4;
+        } while (i < count);
     }
 }

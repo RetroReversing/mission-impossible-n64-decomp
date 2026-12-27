@@ -851,7 +851,7 @@
 <g><title>spawnBodyObj: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001DA30: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeObjTaskTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setCurrentActor: {&#x27;matched&#x27;: 1}</title>
@@ -1232,7 +1232,7 @@
 <g><title>initObjShape: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002941C: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeObjTaskBuffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>freeItemBuffers: {&#x27;matched&#x27;: 1}</title>
@@ -2624,10 +2624,10 @@
 <g><title>func_80056E70: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056E7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocTaskTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056EB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeTaskTableData: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>listGet: {&#x27;matched&#x27;: 1}</title>
@@ -2642,10 +2642,10 @@
 <g><title>func_80056F1C: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056F28: {&#x27;matched&#x27;: 1}</title>
+<g><title>initTaskTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056F60: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeTaskTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getTaskEntry: {&#x27;matched&#x27;: 1}</title>
@@ -4823,7 +4823,7 @@
 <g><title>osSpTaskStartGo: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007DF20: {&#x27;matched&#x27;: 1}</title>
+<g><title>osSpTaskYield: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osSpTaskYielded: {&#x27;matched&#x27;: 1}</title>

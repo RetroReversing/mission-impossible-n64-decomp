@@ -52,12 +52,12 @@ s32 __osDisableInt(void);
 void __osRestoreInt(s32);
 extern s32 *__osViNext;
 
-/* Reads word 1 of the VI context with interrupts disabled, so the value is read consistently, and returns it. */ s32 readViNextCounter(void) {
-    s32 counter;
-    s32 savedInterrupts;
+/* Reads the second word of the VI context (the next counter) with interrupts disabled, so the value is consistent. */ /* Reads word 1 of the VI context with interrupts disabled, so the value is read consistently, and returns it. */ s32 readViNextCounter(void) {
+    s32 viNextCounter;
+    s32 savedIntState;
 
-    savedInterrupts = __osDisableInt();
-    counter = __osViNext[1];
-    __osRestoreInt(savedInterrupts);
-    return counter;
+    savedIntState = __osDisableInt();
+    viNextCounter = __osViNext[1];
+    __osRestoreInt(savedIntState);
+    return viNextCounter;
 }

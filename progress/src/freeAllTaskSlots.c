@@ -1,9 +1,9 @@
-void func_80056F60(void *);
+void freeTaskTable(void *);
 int func_80056FC0(char *);
 void freeTaskSlot(s32);
 extern s8 taskSlots;
 
-/* Frees every task slot in the table, then finishes the table with func_80056F60. */ void freeAllTaskSlots(void) {
+/* Frees every task slot in the table, then finishes the table with freeTaskTable. */ void freeAllTaskSlots(void) {
     s32 slot;
     char *table;
 
@@ -13,5 +13,5 @@ extern s8 taskSlots;
         slot++;
         freeTaskSlot(slot);
     }
-    func_80056F60(table);
+    freeTaskTable(table);
 }
