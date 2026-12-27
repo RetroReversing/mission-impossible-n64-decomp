@@ -16,17 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
-s32 loadBank(s32, M2C_UNK);                    /* extern */
-extern M2C_UNK D_30D890;
-extern M2C_UNK D_310280;
-extern s32 textBankTable;
-extern s32 D_800A9508;
+void setPairChannels(s32, s16); /* matched callee */
+void osViBlack(s32); /* matched callee */
+M2C_UNK stopSoundSlots();                            /* extern */
+M2C_UNK silenceIdleVoices();                            /* extern */
+M2C_UNK initRumblePak(M2C_UNK);                     /* extern */
 
-void func_80028604(void) {
-    s32 temp_v0;
-
-    temp_v0 = loadArchive(&D_30D890, &D_310280);
-    textBankTable = temp_v0;
-    D_800A9508 = loadBank(temp_v0, 0);
+/* Final halt: blacks out video, silences sound and rumble, then spins forever. Installed as a callback by gameMain. */ void haltGame(void) {
+    osViBlack(1);
+    setPairChannels(0, 3);
+    silenceIdleVoices();
+    stopSoundSlots();
+    initRumblePak(0);
+loop_1:
+    goto loop_1;
 }

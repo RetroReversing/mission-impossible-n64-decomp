@@ -17,7 +17,7 @@ void radarRemoveBody(void *);
 extern u8 mainThreadStack;
 extern u32 D_800A9200;
 extern u32 D_800A9844;
-extern s16 D_800A984A;
+extern s16 scriptVar;
 extern u8 D_800BA8FA;
 
 /* Per-frame pass over the actor list relative to the player: refreshes each actor's
@@ -46,7 +46,7 @@ void updateActorProximity(Actor *arg0, V3 *arg1) {
                 obj->dist = (pos.x - obj->pos.x) * (pos.x - obj->pos.x) + (pos.z - obj->pos.z) * (pos.z - obj->pos.z);
             }
             if ((u8) func_8003C348(8) && (u8) func_80003B2C(obj) && obj->type != 1 && obj->active) {
-                if (checkAttackHit(arg0, obj, arg1, D_800A984A)) {
+                if (checkAttackHit(arg0, obj, arg1, scriptVar)) {
                     arg0->hit = obj;
                 }
             }

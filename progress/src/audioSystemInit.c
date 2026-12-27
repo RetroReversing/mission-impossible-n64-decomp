@@ -18,7 +18,7 @@ void func_8006FCBC(s32, s32);
 
 extern u8 D_94440[];
 extern u8 D_2FE2A0[];
-extern u8 D_30D890[];
+extern u8 textArchiveRomStart[];
 extern u8 D_8008BC94[];
 extern u8 D_8008BF3C[];
 extern s32 audioWorkBuf;
@@ -60,7 +60,7 @@ void audioSystemInit(void) {
     u16 i;
 
     audioBank = loadArchive(D_94440, D_94440 + 0x269E60);
-    sfxBank = loadArchive(D_2FE2A0, D_30D890);
+    sfxBank = loadArchive(D_2FE2A0, textArchiveRomStart);
     D_800938D4 = loadBank(audioBank, 3);
     D_800938D8 = getBankInfo(audioBank, 2)->unkC;
     D_800938CC = loadBank(audioBank, 1);

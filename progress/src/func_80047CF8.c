@@ -137,8 +137,8 @@ extern s32 sceneSplitTree;
 extern u8 D_80096008;
 extern s16 splitTolerance;
 extern s16 D_8009600C;
-extern u16 D_8009600E;
-extern u16 D_80096010;
+extern u16 bankParamB;
+extern u16 bankParamA;
 extern u8 D_80096012;
 extern u8 D_80096013;
 extern u8 D_80096014;
@@ -243,22 +243,22 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_80041878(0);
     if ((sceneBase->fog.w & ~0xFF) == 0) {
         D_80096008 = 0;
-        D_80096010 = 996;
-        D_8009600E = 1000;
+        bankParamA = 996;
+        bankParamB = 1000;
     } else {
         FogInfo *info;
 
         D_80096008 = 1;
         info = loadBank(D_800A9654, 10);
         if (info->near != 0) {
-            D_80096010 = info->near;
+            bankParamA = info->near;
         } else {
-            D_80096010 = 996;
+            bankParamA = 996;
         }
         if (info->far != 0) {
-            D_8009600E = info->far;
+            bankParamB = info->far;
         } else {
-            D_8009600E = 1000;
+            bankParamB = 1000;
         }
         taskPoolFree(info);
     }
@@ -322,7 +322,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         CMD(gfx, 0xBC001006, (u32) sceneBase - 0x80000000);
         if (D_80096008 != 0) {
             CMD(gfx, 0xF8000000, (D_80096012 << 24) | (D_80096013 << 16) | (D_80096014 << 8) | 0xFF);
-            CMD(gfx, 0xBC000008, ((128000 / (D_8009600E - D_80096010)) << 16) | (((500 - D_80096010) * 256 / (D_8009600E - D_80096010)) & 0xFFFF));
+            CMD(gfx, 0xBC000008, ((128000 / (bankParamB - bankParamA)) << 16) | (((500 - bankParamA) * 256 / (bankParamB - bankParamA)) & 0xFFFF));
         }
         queueRumble(0);
         if (D_8009C464 != 0) {

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void initMessageState(void); /* matched callee */
-void func_80028604(void); /* matched callee */
+void loadTextArchive(void); /* matched callee */
 void func_80028CB8(void); /* matched callee */
 void func_80035CC0(void); /* matched callee */
 void func_80046140(void); /* matched callee */
@@ -43,7 +43,7 @@ extern s32 osTvType;
 extern M2C_UNK D_80083F30;
 extern M2C_UNK D_80089930;
 extern M2C_UNK D_800905E0;
-extern M2C_UNK func_80048AB4;
+extern M2C_UNK haltGame;
 
 /* Game entry point: brings up the video, graphics, controllers, audio and animation systems in order, then runs the prompt screen loop forever. */ void gameMain(void) {
     func_8006C84C((s32) &D_80083F30, (s32) &D_800905E0);
@@ -55,7 +55,7 @@ extern M2C_UNK func_80048AB4;
     initControllers(1);
     initControllerPaks();
     audioSystemInit();
-    func_8006C860((s32) &func_80048AB4);
+    func_8006C860((s32) &haltGame);
     func_80046BF8();
     func_80035CC0();
     func_80028CB8();
@@ -64,7 +64,7 @@ extern M2C_UNK func_80048AB4;
     initBankSystem();
     initShadowVerts();
     initMessageState();
-    func_80028604();
+    loadTextArchive();
     func_80046140();
     func_800632B8();
     osViSetSpecialFeatures(0x55U);

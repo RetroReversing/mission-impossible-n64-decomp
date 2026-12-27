@@ -16,22 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 animSpeedDouble;
+s32 loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
+s32 loadBank(s32, M2C_UNK);                    /* extern */
+extern M2C_UNK textArchiveRomStart;
+extern M2C_UNK textArchiveRomEnd;
+extern s32 textBankTable;
+extern s32 defaultTextBank;
 
-void setActorValue(void *arg0, f32 arg1) {
-    f32 var_fv0;
+/* Loads the text archive from ROM into textBankTable and loads its first bank into defaultTextBank. */ void loadTextArchive(void) {
+    s32 archive;
 
-    var_fv0 = arg1;
-    if (animSpeedDouble != 0) {
-        var_fv0 = (f32) (2.0 * (f64) var_fv0);
-    }
-    if (M2C_FIELD(arg0, u16 *, 0x64) != 0) {
-        M2C_FIELD(arg0, f32 *, 0xB0) = var_fv0;
-        return;
-    }
-    if (M2C_FIELD(arg0, u16 *, 0x62) != 0) {
-        M2C_FIELD(arg0, f32 *, 0x90) = var_fv0;
-    } else {
-        M2C_FIELD(arg0, f32 *, 0x70) = var_fv0;
-    }
+    archive = loadArchive(&textArchiveRomStart, &textArchiveRomEnd);
+    textBankTable = archive;
+    defaultTextBank = loadBank(archive, 0);
 }

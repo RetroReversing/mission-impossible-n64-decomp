@@ -857,7 +857,7 @@
 <g><title>setCurrentActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001DA7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setScriptVar: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadCollisionArea: {&#x27;matched&#x27;: 1}</title>
@@ -1163,7 +1163,7 @@
 <g><title>closeMessage: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80028604: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadTextArchive: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002864C: {&#x27;matched&#x27;: 1}</title>
@@ -1688,7 +1688,7 @@
 <g><title>func_8003C5D4: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C5F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setPlayerFlag400: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C628: {&#x27;matched&#x27;: 1}</title>
@@ -2075,7 +2075,7 @@
 <g><title>drawWorldScene: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047CAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadBankParams: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80047CF8: {&#x27;matched&#x27;: 1}</title>
@@ -2087,7 +2087,7 @@
 <g><title>gameMain: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048AB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>haltGame: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>menuRunScreen: {&#x27;matched&#x27;: 1}</title>
@@ -2294,7 +2294,7 @@
 <g><title>runMenuTitleScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053310: {&#x27;matched&#x27;: 1}</title>
+<g><title>initBankArchive: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80053358: {&#x27;matched&#x27;: 1}</title>
@@ -2321,7 +2321,7 @@
 <g><title>func_800539E4: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>setActorValue: {&#x27;matched&#x27;: 1}</title>
+<g><title>setActorSpeed: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80053A58: {&#x27;matched&#x27;: 1}</title>
@@ -3290,7 +3290,7 @@
 <g><title>func_8005FCC0: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FCE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetPlayerFlagAndVar: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptOtherActorSetFlag800: {&#x27;matched&#x27;: 1}</title>

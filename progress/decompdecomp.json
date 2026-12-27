@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798353666.578371,
- "revision": 2539,
+ "saved_at": 1798353800.2249951,
+ "revision": 2542,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1781,11 +1781,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001DA7C": {
+  "setScriptVar": {
    "vram": 2147605116,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8001DA7C.c"
+   "readable": false
   },
   "loadCollisionArea": {
    "vram": 2147605128,
@@ -2313,10 +2312,10 @@
    "matched_by": "manual-f1a19b78d3cd40d3",
    "readable": true
   },
-  "func_80028604": {
+  "loadTextArchive": {
    "vram": 2147649028,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8002864C": {
    "vram": 2147649100,
@@ -3235,11 +3234,10 @@
    "readable": false,
    "build": "src/main/func_8003C5D4.c"
   },
-  "func_8003C5F4": {
+  "setPlayerFlag400": {
    "vram": 2147730932,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8003C5F4.c"
+   "readable": false
   },
   "func_8003C628": {
    "vram": 2147730984,
@@ -3914,11 +3912,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80047CAC": {
+  "loadBankParams": {
    "vram": 2147777708,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_80047CAC.c"
+   "readable": true
   },
   "func_80047CF8": {
    "vram": 2147777784,
@@ -3935,10 +3932,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80048AB4": {
+  "haltGame": {
    "vram": 2147781300,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "menuRunScreen": {
    "vram": 2147781376,
@@ -4332,10 +4329,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "setActorValue": {
+  "setActorSpeed": {
    "vram": 2147826188,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80053A58": {
    "vram": 2147826264,
@@ -6028,11 +6025,10 @@
    "readable": false,
    "build": "src/main/func_8005FCC0.c"
   },
-  "func_8005FCE8": {
+  "scriptSetPlayerFlagAndVar": {
    "vram": 2147876072,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005FCE8.c"
+   "readable": true
   },
   "scriptOtherActorSetFlag800": {
    "vram": 2147876148,
@@ -8617,8 +8613,7 @@
   "__osPfsSelectBank": {
    "vram": 2148005340,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osPfsSelectBank.c"
+   "readable": true
   },
   "osPfsChecker": {
    "vram": 2148005424,
@@ -10550,7 +10545,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001DA7C",
+   "name": "setScriptVar",
    "vram": 2147605116,
    "size": 12,
    "status": "open"
@@ -11162,7 +11157,7 @@
    "status": "open"
   },
   {
-   "name": "func_80028604",
+   "name": "loadTextArchive",
    "vram": 2147649028,
    "size": 72,
    "status": "open"
@@ -12212,7 +12207,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C5F4",
+   "name": "setPlayerFlag400",
    "vram": 2147730932,
    "size": 52,
    "status": "open"
@@ -12986,7 +12981,7 @@
    "status": "open"
   },
   {
-   "name": "func_80047CAC",
+   "name": "loadBankParams",
    "vram": 2147777708,
    "size": 76,
    "status": "open"
@@ -13010,7 +13005,7 @@
    "status": "open"
   },
   {
-   "name": "func_80048AB4",
+   "name": "haltGame",
    "vram": 2147781300,
    "size": 72,
    "status": "open"
@@ -13478,7 +13473,7 @@
    "status": "open"
   },
   {
-   "name": "setActorValue",
+   "name": "setActorSpeed",
    "vram": 2147826188,
    "size": 76,
    "status": "open"
@@ -15416,7 +15411,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005FCE8",
+   "name": "scriptSetPlayerFlagAndVar",
    "vram": 2147876072,
    "size": 76,
    "status": "open"
@@ -19042,6 +19037,30 @@
  ],
  "symbols": [
   {
+   "name": "textArchiveRomStart",
+   "address": 3201168,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "textArchiveRomEnd",
+   "address": 3211904,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "bankArchiveRomStart",
+   "address": 4748624,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "bankArchiveRomEnd",
+   "address": 6546704,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "osTvType",
    "address": 2147484416,
    "size": 4,
@@ -20272,6 +20291,12 @@
    "kind": "func"
   },
   {
+   "name": "setScriptVar",
+   "address": 2147605116,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "loadCollisionArea",
    "address": 2147605128,
    "size": 236,
@@ -20683,6 +20708,12 @@
    "name": "closeMessage",
    "address": 2147648928,
    "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "loadTextArchive",
+   "address": 2147649028,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -21250,6 +21281,12 @@
    "kind": "func"
   },
   {
+   "name": "setPlayerFlag400",
+   "address": 2147730932,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "setPlayerState",
    "address": 2147731016,
    "size": 180,
@@ -21718,9 +21755,21 @@
    "kind": "func"
   },
   {
+   "name": "loadBankParams",
+   "address": 2147777708,
+   "size": 76,
+   "kind": "func"
+  },
+  {
    "name": "gameMain",
    "address": 2147781000,
    "size": 300,
+   "kind": "func"
+  },
+  {
+   "name": "haltGame",
+   "address": 2147781300,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -22054,6 +22103,12 @@
    "kind": "func"
   },
   {
+   "name": "initBankArchive",
+   "address": 2147824400,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "clearBankSlotTableCache",
    "address": 2147824484,
    "size": 36,
@@ -22078,7 +22133,7 @@
    "kind": "func"
   },
   {
-   "name": "setActorValue",
+   "name": "setActorSpeed",
    "address": 2147826188,
    "size": 76,
    "kind": "func"
@@ -23293,6 +23348,12 @@
    "name": "scriptSetObjFlag400",
    "address": 2147875916,
    "size": 116,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetPlayerFlagAndVar",
+   "address": 2147876072,
+   "size": 76,
    "kind": "func"
   },
   {
@@ -27844,6 +27905,18 @@
    "kind": "bss"
   },
   {
+   "name": "bankParamB",
+   "address": 2148098062,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "bankParamA",
+   "address": 2148098064,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "zClipMode",
    "address": 2148098069,
    "size": 1,
@@ -28576,6 +28649,12 @@
    "kind": "bss"
   },
   {
+   "name": "defaultTextBank",
+   "address": 2148177160,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "debugFont",
    "address": 2148177164,
    "size": 4,
@@ -28668,6 +28747,12 @@
   {
    "name": "timedMessageActive",
    "address": 2148177992,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "scriptVar",
+   "address": 2148177994,
    "size": 2,
    "kind": "bss"
   },
@@ -34333,6 +34418,7 @@
   "__osPfsGetOneChannelData": "os",
   "__osPfsGetStatus": "os",
   "__osPfsRequestOneChannel": "os",
+  "__osPfsSelectBank": "disk",
   "__osSetTimerIntr": "os",
   "__osSiCreateAccessQueue": "os",
   "__osSiGetAccess": "os",
@@ -34645,6 +34731,7 @@
   "guScaleF": "math",
   "guTranslate": "math",
   "guTranslateF": "math",
+  "haltGame": "os",
   "handleEepromResult": "save",
   "hasActiveSpecialSlot": "menu",
   "heapFreeBytes": "disk",
@@ -34697,6 +34784,7 @@
   "loadAreaData": "collision",
   "loadBank": "disk",
   "loadBankByName": "disk",
+  "loadBankParams": "disk",
   "loadCachedBank": "disk",
   "loadCamPathBank": "camera",
   "loadCollisionArea": "collision",
@@ -34709,6 +34797,7 @@
   "loadSaveSlots": "save",
   "loadSceneFromHeader": "disk",
   "loadStageBanks": "ai",
+  "loadTextArchive": "gfx",
   "main": "os",
   "makeRotYMtxF": "gfx",
   "makeShotRay": "collision",
@@ -35007,6 +35096,7 @@
   "scriptSetObjMoveProgress": "ai/script",
   "scriptSetObjRadius": "ai/script",
   "scriptSetObjSound": "ai/script",
+  "scriptSetPlayerFlagAndVar": "ai/script",
   "scriptSetRecordByte": "ai/script",
   "scriptSetSightAndAim": "ai",
   "scriptSetSightSpot": "ai",
@@ -35046,6 +35136,7 @@
   "seqReadEnvelope": "audio",
   "seqUpdateVolPan": "audio",
   "setActorPairValue": "ai",
+  "setActorSpeed": "ai",
   "setAudioLevels": "audio",
   "setBoxFromPos": "gfx",
   "setCamFollowGoal": "camera",

@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setActorValue(void *, f32); /* matched callee */
+void setActorSpeed(void *, f32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
 void *findInteractor(s32, s16);                      /* extern */
@@ -29,5 +29,5 @@ void scriptSetInteractorValue(void *obj, M2C_UNK script) {
 
     interactors = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
     actor = getActor(findInteractor(interactors, scriptStackTop(script, 2)));
-    setActorValue(M2C_FIELD(actor, M2C_UNK **, 4), (f32) ((f64) (f32) scriptStackTop(script, 3) / D_80092650));
+    setActorSpeed(M2C_FIELD(actor, M2C_UNK **, 4), (f32) ((f64) (f32) scriptStackTop(script, 3) / D_80092650));
 }

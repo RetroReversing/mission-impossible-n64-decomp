@@ -16,18 +16,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setPairChannels(s32, s16); /* matched callee */
-void osViBlack(s32); /* matched callee */
-M2C_UNK stopSoundSlots();                            /* extern */
-M2C_UNK silenceIdleVoices();                            /* extern */
-M2C_UNK initRumblePak(M2C_UNK);                     /* extern */
+extern u8 animSpeedDouble;
 
-void func_80048AB4(void) {
-    osViBlack(1);
-    setPairChannels(0, 3);
-    silenceIdleVoices();
-    stopSoundSlots();
-    initRumblePak(0);
-loop_1:
-    goto loop_1;
+/* Stores a speed for the actor in the slot for its current mode, doubled when animSpeedDouble is set. */ void setActorSpeed(void *actor, f32 speed) {
+    f32 scaledSpeed;
+
+    scaledSpeed = speed;
+    if (animSpeedDouble != 0) {
+        scaledSpeed = (f32) (2.0 * (f64) scaledSpeed);
+    }
+    if (M2C_FIELD(actor, u16 *, 0x64) != 0) {
+        M2C_FIELD(actor, f32 *, 0xB0) = scaledSpeed;
+        return;
+    }
+    if (M2C_FIELD(actor, u16 *, 0x62) != 0) {
+        M2C_FIELD(actor, f32 *, 0x90) = scaledSpeed;
+    } else {
+        M2C_FIELD(actor, f32 *, 0x70) = scaledSpeed;
+    }
 }
