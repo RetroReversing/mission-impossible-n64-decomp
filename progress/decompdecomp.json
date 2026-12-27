@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "472816:2147953392": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "clearAudioDmaQueue",
+   "vram": 2147953392
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main": "common_main.h"
  },
  "functions": {
   "func_80000450": {
