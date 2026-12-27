@@ -2,7 +2,7 @@ void osCreateMesgQueue(void *, s32, s32);
 void osStartThread(void *);
 s32 taskAlloc();
 s32 taskPoolFree(s32);
-s32 func_8006BD28();
+s32 heapLargestFree();
 void osCreateThread(void *, s32, void *, void *, void *, s32);
 extern u16 gfxWidth;
 extern u16 gfxHeight;
@@ -51,7 +51,7 @@ void gfxInit(void) {
         fbSize = pixels * 4;
     }
     D_800A1F44 = taskAlloc((fbSize * 2) + 0x40);
-    heapFree = func_8006BD28() - 0x50;
+    heapFree = heapLargestFree() - 0x50;
     scratch = taskAlloc(heapFree - fbSize);
     D_800A1F48 = taskAlloc(fbSize + 0x40);
     taskPoolFree(scratch);

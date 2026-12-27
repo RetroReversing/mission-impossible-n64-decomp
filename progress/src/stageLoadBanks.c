@@ -23,10 +23,10 @@ M2C_UNK func_8005B55C(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 s32 func_8005B610(s32, M2C_UNK);                    /* extern */
 M2C_UNK func_8005B740(s32, M2C_UNK, M2C_UNK *);     /* extern */
 s32 loadBank(s32, M2C_UNK);                    /* extern */
-extern s32 D_800A98C4;
+extern s32 stageTaskList;
 extern s32 spotList;
-extern s32 D_800BA8FC;
-extern s32 D_800BB068;
+extern s32 stageDataList;
+extern s32 stageSlotTable;
 extern M2C_UNK func_80057140;
 extern M2C_UNK func_8005A268;
 extern M2C_UNK func_8005A29C;
@@ -40,17 +40,17 @@ extern M2C_UNK func_8005B7C0;
     func_8005B4E0();
     func_8005B55C(1, &func_80057140, &func_8005B7C0, &func_8005A268);
     mainBank = loadBank(archive, 1);
-    D_800A98C4 = mainBank;
+    stageTaskList = mainBank;
     if (mainBank != 0) {
         func_800566B0(archive, 2);
         spotBank = loadBank(archive, 3);
         spotList = spotBank;
         if (spotBank != 0) {
             func_80046778(spotBank);
-            D_800BA8FC = loadBank(archive, 7);
+            stageDataList = loadBank(archive, 7);
         }
     }
-    handle = func_8005B610(D_800A98C4, 0);
-    D_800BB068 = handle;
+    handle = func_8005B610(stageTaskList, 0);
+    stageSlotTable = handle;
     func_8005B740(handle, 0, &func_8005A29C);
 }

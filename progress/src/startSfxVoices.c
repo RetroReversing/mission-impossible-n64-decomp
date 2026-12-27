@@ -32,7 +32,7 @@ extern u8 D_80086235;
 extern u8 D_800899C8;
 extern void *D_800938D4;
 extern void *sfxBank;
-extern s32 D_800938E0;
+extern s32 sfxWorkBuffer;
 extern s32 D_800938E4;
 extern s32 D_800938E8;
 extern s32 D_800938EC;
@@ -59,12 +59,12 @@ void startSfxVoices(u16 arg0, s32 arg1, u16 arg2) {
     (*(u8 *)&D_80086234) = 0x80;
     if (D_80086230 != arg0) {
         D_80086230 = arg0;
-        D_800938E4 = D_800938E0;
-        if ((archiveReadEntry(sfxBank, arg0, D_800938E0) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; D_800938F0 = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
+        D_800938E4 = sfxWorkBuffer;
+        if ((archiveReadEntry(sfxBank, arg0, sfxWorkBuffer) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; D_800938F0 = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
     }
     if (D_80086232 != arg2) {
         D_80086232 = arg2;
-        temp_a2 = D_800938E0 + ((*(s32 *)getBankInfo(sfxBank, arg0) + 0x10) & ~0xF);
+        temp_a2 = sfxWorkBuffer + ((*(s32 *)getBankInfo(sfxBank, arg0) + 0x10) & ~0xF);
         D_800938EC = temp_a2;
         if ((archiveReadEntry(sfxBank, arg2, temp_a2) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; D_800938F0 = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
     }

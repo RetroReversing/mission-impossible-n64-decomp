@@ -2,7 +2,7 @@ typedef struct { s16 a; s16 b; s16 val; } Item;
 typedef struct { u16 a; u16 count; Item *list; u32 c; } Entry;
 s32 loadArchive(void *, void *);
 void *func_8000E8F4(u16, s32);
-s32 func_80068B50(s32);
+s32 getBankEntryCount(s32);
 Entry *loadBank(s32, u32);
 void *taskAlloc(s32);
 extern u8 D_63E510[], D_785160[];
@@ -37,7 +37,7 @@ void initAnimBanks(void) {
 
     animBankArchive = loadArchive(D_63E510, D_785160);
     animCache = func_8000E8F4(0xC, osTvType ? 0x2A30 : 0x2328);
-    n = func_80068B50(animBankArchive);
+    n = getBankEntryCount(animBankArchive);
     animInfos = loadBank(animBankArchive, n - 1);
     animAverages = taskAlloc((n - 1) * 4);
     for (i = 0; i < n - 1; i++) {

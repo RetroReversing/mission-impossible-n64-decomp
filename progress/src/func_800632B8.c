@@ -16,19 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-int func_80068B50(char *); /* matched callee */
+int getBankEntryCount(char *); /* matched callee */
 M2C_UNK func_80063580();                            /* extern */
 s8 *loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
 extern M2C_UNK D_785160;
 extern M2C_UNK D_7FF7C0;
-extern s8 *D_8008C520;
+extern s8 *radarBank;
 extern s16 D_8009DCB0;
 
 void func_800632B8(void) {
     s8 *temp_v0;
 
     temp_v0 = loadArchive(&D_785160, &D_7FF7C0);
-    D_8008C520 = temp_v0;
-    D_8009DCB0 = func_80068B50(temp_v0);
+    radarBank = temp_v0;
+    D_8009DCB0 = getBankEntryCount(temp_v0);
     func_80063580();
 }

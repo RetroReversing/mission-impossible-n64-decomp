@@ -55,7 +55,7 @@ M2C_UNK func_8005DD40(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DDB8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DE08(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DEAC(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005DF50(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetCameraTargets(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E014(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E040(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E0B8(s32, s32, M2C_UNK);           /* extern */
@@ -154,7 +154,7 @@ M2C_UNK func_80060C98(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060D48(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060D64(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060DD4(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80060E2C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSnapActorToFloor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060EF0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060F18(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060F60(s32, s32, M2C_UNK);           /* extern */
@@ -269,7 +269,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005DE08(arg0, arg1, arg2);
         return;
     case 0x84:
-        func_8005DF50(arg0, arg1, arg2);
+        scriptSetCameraTargets(arg0, arg1, arg2);
         return;
     case 0x83:
         func_8005E690(arg0, arg1, arg2);
@@ -578,7 +578,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_80060DD4(arg0, arg1, arg2);
         return;
     case 0xEB:
-        func_80060E2C(arg0, arg1, arg2);
+        scriptSnapActorToFloor(arg0, arg1, arg2);
         return;
     case 0xEC:
         func_80060EF0(arg0, arg1, arg2);

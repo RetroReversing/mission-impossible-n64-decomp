@@ -16,9 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 textWidth(s32);                             /* extern */
-M2C_UNK drawText(s32, s16, s16, s32, s32);     /* extern */
+void func_80006F98(s32); /* matched callee */
+M2C_UNK func_8005B78C(s32);                         /* extern */
+extern s32 stageSlotTable;
 
-void func_8005227C(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5) {
-    drawText(arg0, (s16) (arg1 + ((s32) (arg3 - (textWidth(arg5) & 0xFFFF)) / 2)), (s16) (arg2 + ((s32) ((s16) arg4 + 7) / 2)), arg5, 0);
+void func_8005A35C(void) {
+    func_80006F98(0);
+    func_8005B78C(stageSlotTable);
 }

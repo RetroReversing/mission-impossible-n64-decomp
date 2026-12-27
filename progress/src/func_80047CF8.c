@@ -95,7 +95,7 @@ void func_80055BD0(void);
 void func_8005A330(void);
 void func_8005A35C(void);
 void stageLoadBanks(s32);
-void func_8005A44C(void);
+void freeStageLists(void);
 void func_80063300(void);
 void func_80063324(void);
 void func_800633E4(void);
@@ -103,7 +103,7 @@ s32 loadArchive(s32, s32);
 void func_80068990(s32);
 void *loadBank(s32, u32);
 void taskPoolFree(void *);
-u32 func_8006BD28(void);
+u32 heapLargestFree(void);
 s32 func_8006BDEC(void);
 void func_8006BF10(s32);
 Cmd *beginFrameDl(void);
@@ -186,7 +186,7 @@ static inline void drawFps(Cmd **gfx, s32 frames) {
     setCurFont(D_800A950C);
     setTextColor(0xFF, 0xFF, 0xFF);
     setTextAlpha(0xFF);
-    a = func_8006BD28();
+    a = heapLargestFree();
     b = func_8006BDEC();
     func_800768C0(buf, D_80092010, a, b, fps, func_8006C840());
     drawText(gfx, 0x20, 0x10, buf, 0);
@@ -372,13 +372,13 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             initRumblePak(0);
             func_8006C2F0();
             func_800633E4();
-            if (func_8006BD28() < 0x55730) {
+            if (heapLargestFree() < 0x55730) {
                 func_80054A88();
-                if (func_8006BD28() < 0x55730) {
+                if (heapLargestFree() < 0x55730) {
                     func_80054BD8();
-                    if (func_8006BD28() < 0x55730) {
+                    if (heapLargestFree() < 0x55730) {
                         func_80028CEC();
-                        if (func_8006BD28() < 0x55730) {
+                        if (heapLargestFree() < 0x55730) {
                             func_80053364();
                         }
                     }
@@ -420,7 +420,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_8003A91C();
     func_80055BD0();
     func_800036B4();
-    func_8005A44C();
+    freeStageLists();
     taskPoolFree(sceneBase);
     func_80029454();
     func_80007140();

@@ -1,6 +1,6 @@
 s32 func_80028820(s32, s32);
 s32 getString(s32);
-void func_8005227C(s32, s32, s32, s16, s32, s32);
+void drawTextInBox(s32, s32, s32, s16, s32, s32);
 void setBlipPos(s16, s16, s16);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
@@ -54,7 +54,7 @@ extern u8 lastMenuSel;
                 setTextColor(0x5A, 0x5A, 0x96);
             }
             entryOffset = (s32)(row << 16) >> 13;
-            func_8005227C((s32)&dl, *(s16 *)((u8 *)&D_80089B60 + entryOffset), *(s16 *)((u8 *)&D_80089B64 + entryOffset),
+            drawTextInBox((s32)&dl, *(s16 *)((u8 *)&D_80089B60 + entryOffset), *(s16 *)((u8 *)&D_80089B64 + entryOffset),
                           *(u16 *)((u8 *)&D_80089B62 + entryOffset) - *(s16 *)((u8 *)&D_80089B60 + entryOffset),
                           (s16)(*(u16 *)((u8 *)&D_80089B66 + entryOffset) - *(s16 *)((u8 *)&D_80089B64 + entryOffset)),
                           getString(*(u16 *)((labelIds + 4) + (entryOffset))));

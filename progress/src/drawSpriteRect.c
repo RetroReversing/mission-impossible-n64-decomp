@@ -6,9 +6,9 @@ s32 *getBankInfo(void *, u32);
 s32 getFrameCount(void);
 Hdr *loadBank(void *, s16);
 void osWritebackDCache(void *, s32);
-u16 func_800635E0(s16);
+u16 radarTouchBlip(s16);
 void radarGetBlipEntry(s16, u16, Image **);
-extern void *D_8008C520;
+extern void *radarBank;
 extern Rec *radarBlips;
 
 #define PKT(p, a, b) { Gfx *_g = (p); _g->w0 = (a); _g->w1 = (b); }
@@ -35,8 +35,8 @@ extern Rec *radarBlips;
 static inline void touch(s16 id) {
     radarBlips[id].time = getFrameCount();
     if (radarBlips[id].h == 0) {
-        radarBlips[id].h = loadBank(D_8008C520, id);
-        osWritebackDCache(radarBlips[id].h, *getBankInfo(D_8008C520, id));
+        radarBlips[id].h = loadBank(radarBank, id);
+        osWritebackDCache(radarBlips[id].h, *getBankInfo(radarBank, id));
     }
 }
 static inline u16 getFlags(s16 id) {
@@ -49,7 +49,7 @@ static inline void getSize(s16 id, u16 *w, u16 *h) {
     s16 n;
     *h = 0;
     *w = 0;
-    n = func_800635E0(id);
+    n = radarTouchBlip(id);
     for (i = 0; i < n; i++) {
         radarGetBlipEntry(id, i, &p);
         *w += p->w;
@@ -102,7 +102,7 @@ void drawSpriteRect(Gfx **gfxp, s16 id, s16 x0, s16 y0, s16 x1, s16 y1, s16 alph
     PKT(gfx++, 0xBA001301, 0);
     PKT(gfx++, 0xBA000C02, 0x2000);
     PKT(gfx++, 0xBA000602, 0xC0);
-    n = func_800635E0(id);
+    n = radarTouchBlip(id);
     getSize(id, (u16 *)&w, (u16 *)&h);
     sx = ((f32)x1 - (f32)x0) / (f32)w;
     sy = ((f32)y1 - (f32)y0) / (f32)h;

@@ -6,8 +6,8 @@ s32 *getBankInfo(void *, u32);
 s32 getFrameCount(void);
 Hdr *loadBank(void *, s16);
 void osWritebackDCache(void *, s32);
-u16 func_800635E0(s16);
-extern void *D_8008C520;
+u16 radarTouchBlip(s16);
+extern void *radarBank;
 extern Rec *radarBlips;
 
 #define PKT(p, a, b) { Gfx *_g = (p); _g->w0 = (a); _g->w1 = (b); }
@@ -33,8 +33,8 @@ extern Rec *radarBlips;
 static inline void touch(s16 id) {
     radarBlips[id].time = getFrameCount();
     if (radarBlips[id].h == 0) {
-        radarBlips[id].h = loadBank(D_8008C520, id);
-        osWritebackDCache(radarBlips[id].h, *getBankInfo(D_8008C520, id));
+        radarBlips[id].h = loadBank(radarBank, id);
+        osWritebackDCache(radarBlips[id].h, *getBankInfo(radarBank, id));
     }
 }
 static inline u16 getFlags(s16 id) {
@@ -83,7 +83,7 @@ void drawBlip(Gfx **gfxp, s16 id, s16 alpha) {
     PKT(gfx++, 0xBA001301, 0);
     PKT(gfx++, 0xBA000C02, 0);
     PKT(gfx++, 0xBA000602, 0xC0);
-    n = func_800635E0(id);
+    n = radarTouchBlip(id);
     getPos(id, &px, &py);
     if (getFlags(id) & 0x10) {
         getPalette(id, &pal);

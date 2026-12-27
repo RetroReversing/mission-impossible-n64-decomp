@@ -21,7 +21,7 @@ Save *getCurrentSlot(void);
 u8 func_800463AC(s16);
 void drawChoiceMenu(s32 *, s16, u16);
 void drawSlotPips(s32 *, s16, s16, s16, s16);
-void func_8005227C(s32 *, s16, s16, s16, s16, char *);
+void drawTextInBox(s32 *, s16, s16, s16, s16, char *);
 void drawTitleText(s32 *, s32);
 void setBlipPos(s16, s16, s16);
 void drawBlip(s32 *, s16, u8);
@@ -54,9 +54,9 @@ void func_80049E30(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5) {
     setTextColor(0x14, 0x14, 0x50);
     if (func_800463AC(arg0)) {
         sprintf(buf, "%s %d", getString(0x42A), arg0 + 1);
-        func_8005227C(&g, 0x28, 0x49, 0xAA, 0xB, buf);
+        drawTextInBox(&g, 0x28, 0x49, 0xAA, 0xB, buf);
     } else {
-        func_8005227C(&g, 0x28, 0x49, 0xAA, 0xB, getString(0x1EA));
+        drawTextInBox(&g, 0x28, 0x49, 0xAA, 0xB, getString(0x1EA));
     }
     for (i = 0; D_8008A044[i].text != 0; i++) {
         setTextAlpha(0xC8);
@@ -69,16 +69,16 @@ void func_80049E30(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5) {
             setTextAlpha(0xFF);
             setTextColor(0x14, 0x14, 0x50);
         }
-        func_8005227C(&g, D_80089CC8[i].x0, D_80089CC8[i].y0, D_80089CC8[i].x1 - D_80089CC8[i].x0,
+        drawTextInBox(&g, D_80089CC8[i].x0, D_80089CC8[i].y0, D_80089CC8[i].x1 - D_80089CC8[i].x0,
                       D_80089CC8[i].y1 - D_80089CC8[i].y0, getString(D_8008A044[i].text));
     }
     setTextAlpha(0xFF);
     setTextColor(0x1E, 0x50, 0xFF);
     if (func_800463AC(arg0)) {
         sprintf(buf, "%s %d", getString(0x42A), arg0 + 1);
-        func_8005227C(&g, 0x28, 0x49, 0xAA, 0xB, buf);
+        drawTextInBox(&g, 0x28, 0x49, 0xAA, 0xB, buf);
     } else {
-        func_8005227C(&g, 0x28, 0x49, 0xAA, 0xB, getString(0x1EA));
+        drawTextInBox(&g, 0x28, 0x49, 0xAA, 0xB, getString(0x1EA));
     }
     if (func_800463AC(arg0)) {
         setTextAlpha(0x64);
@@ -116,7 +116,7 @@ void func_80049E30(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5) {
     } else {
         setTextAlpha(0xFF);
         setTextColor(0x1E, 0x32, 0x96);
-        func_8005227C(&g, 0xA2, 0x59, 0x72, 0x61, getString(0x42F));
+        drawTextInBox(&g, 0xA2, 0x59, 0x72, 0x61, getString(0x42F));
     }
     if (arg4 & 1) {
         drawChoiceMenu(&g, arg5, 0x265);

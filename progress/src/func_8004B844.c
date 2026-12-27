@@ -21,7 +21,7 @@ u16 playSoundAt(u16, void *, u16);
 void encodeFontText(char *);
 void drawMenuItems(Cmd **, Msg *, u8, s16);
 s16 func_8004F17C(Msg *);
-void func_8005227C(Cmd **, s16, s16, s16, s16, char *);
+void drawTextInBox(Cmd **, s16, s16, s16, s16, char *);
 void func_800527D4(Cmd **, char *);
 void setMenuItemTextStyle(s32, Cmd **);
 u8 func_80055234(void);
@@ -134,7 +134,7 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
     } else {
         func_80083560(buf, getString(0x143));
     }
-    func_8005227C(&g, 0x71, 0xAE, 0xA8, 0xB, buf);
+    drawTextInBox(&g, 0x71, 0xAE, 0xA8, 0xB, buf);
     submitGfxTask(g);
     return ret;
 }

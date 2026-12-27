@@ -28,7 +28,7 @@ extern s8 D_80086234;
 extern u8 D_800899C8;
 extern void *D_800938D4;
 extern s32 sfxBank;
-extern s32 D_800938E0;
+extern s32 sfxWorkBuffer;
 extern s32 D_800938E4;
 extern s32 D_800938E8;
 extern s32 D_800938EC;
@@ -60,8 +60,8 @@ extern s32 D_800938F0;
         D_800938E8 = 0;
         D_800938F0 = 0;
         D_80086230 = trackId;
-        D_800938E4 = D_800938E0;
-        if (!(archiveReadEntry(sfxBank, trackId & 0xFFFF, D_800938E0) & 0xFF)) {
+        D_800938E4 = sfxWorkBuffer;
+        if (!(archiveReadEntry(sfxBank, trackId & 0xFFFF, sfxWorkBuffer) & 0xFF)) {
             D_800938E8 = 0;
             D_80086230 = 0xFFFF;
             D_800938E4 = 0;

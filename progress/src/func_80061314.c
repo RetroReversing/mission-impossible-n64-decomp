@@ -17,7 +17,7 @@ typedef struct ScriptStack {
 
 s32 getInteractorList(Interactor *);
 Interactor *findInteractor(s32, s32);
-u16 func_8005B410(s32, u16, u16);
+u16 findTaskVirtualValue(s32, u16, u16);
 void taskSetFlag(Interactor *, s32, s32);
 ScriptStack *func_80062898(Interactor *);
 s16 func_80062924(ScriptStack *);
@@ -100,7 +100,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         u16 id;
         stack = STACK;
         id = POP();
-        PUSH(func_8005B410(getInteractorList(arg0), POP(), id));
+        PUSH(findTaskVirtualValue(getInteractorList(arg0), POP(), id));
         *arg1 += 1;
         break;
     }
@@ -109,7 +109,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         u16 id;
         stack = STACK;
         id = POP();
-        PUSH(func_8005B410(getInteractorList(arg0), scriptStackTop(stack, 1), id));
+        PUSH(findTaskVirtualValue(getInteractorList(arg0), scriptStackTop(stack, 1), id));
         *arg1 += 1;
         break;
     }
@@ -120,8 +120,8 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         stack = STACK;
         var = POP();
         id = POP();
-        checkInteractorVarIndex(OTHER(id), func_8005B410(getInteractorList(arg0), id, var));
-        PUSH(*interactorVarAddr(OTHER(id), func_8005B410(getInteractorList(arg0), id, var)));
+        checkInteractorVarIndex(OTHER(id), findTaskVirtualValue(getInteractorList(arg0), id, var));
+        PUSH(*interactorVarAddr(OTHER(id), findTaskVirtualValue(getInteractorList(arg0), id, var)));
         *arg1 += 1;
         break;
     }

@@ -1,7 +1,7 @@
 s32 func_8006C840(void);
 void setTextColor(s32, s32, s32);
 void setTextAlpha(s32);
-s32 func_8006BD28(void);
+s32 heapLargestFree(void);
 s32 func_8006BDEC(void);
 void drawText(s32, s32, s32, u8 *, s32);
 void setCurFont(s32);
@@ -18,7 +18,7 @@ void func_80046A40(s32 arg0, s32 arg1) {
     setCurFont(D_800A950C);
     setTextColor(0xFF, 0xFF, 0xFF);
     setTextAlpha(0xFF);
-    temp_s2 = func_8006BD28();
+    temp_s2 = heapLargestFree();
     temp_s1 = func_8006BDEC();
     temp_s0 = arg1 & 0xFFFF;
     temp_v0 = func_8006C840();

@@ -16,7 +16,7 @@ Save *getCurrentSlot(void);
 u8 func_800463AC(s16);
 void drawChoiceMenu(s32 *, s16, u16);
 void drawSlotPips(s32 *, s16, s16, s16, s16);
-void func_8005227C(s32 *, s16, s16, s16, s16, char *);
+void drawTextInBox(s32 *, s16, s16, s16, s16, char *);
 void drawTitleText(s32 *, s32);
 void setMenuItemTextStyle(s32, s32 *);
 void drawBlip(s32 *, s16, u8);
@@ -79,7 +79,7 @@ void func_8004A740(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5, Sav
     if (func_800463AC(arg0)) {
         setMenuItemTextStyle(1, &g);
         sprintf(buf, "%s %d", getString(0x42A), arg0 + 1);
-        func_8005227C(&g, 0x28, 0x49, 0xAA, 0xB, buf);
+        drawTextInBox(&g, 0x28, 0x49, 0xAA, 0xB, buf);
         setTextAlpha(0x64);
         setTextColor(0x96, 0x96, 0xFF);
         drawText(&g, CENTRE(0x143, 0xA2), 0x6D, getString(0x143), 0);
@@ -112,9 +112,9 @@ void func_8004A740(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5, Sav
         }
     } else {
         setMenuItemTextStyle(1, &g);
-        func_8005227C(&g, 0x28, 0x49, 0xAA, 0xB, getString(0x1EA));
+        drawTextInBox(&g, 0x28, 0x49, 0xAA, 0xB, getString(0x1EA));
         setMenuItemTextStyle(4, &g);
-        func_8005227C(&g, 0xA2, 0x59, 0x72, 0x61, getString(0x42F));
+        drawTextInBox(&g, 0xA2, 0x59, 0x72, 0x61, getString(0x42F));
     }
     if (arg4 & 2) {
         drawChoiceMenu(&g, arg5, 0x274);

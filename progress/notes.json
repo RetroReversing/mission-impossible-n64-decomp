@@ -333,7 +333,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dfa49ccd1dba12a52278a0d14ac47b7638fa512b07a6dd0f0c2461b361391d02"
  },
  {
-  "function": "func_80068B50",
+  "function": "getBankEntryCount",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875389.968124,
@@ -2001,7 +2001,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9e5ab02fab15cfd1c899fa2c6bf92465ff14335865cf8a5f27099b484cfd098e"
  },
  {
-  "function": "func_8006255C",
+  "function": "findVirtualElement",
   "text": "Best saved 314 (goto/draft-style loop). Struct: arg0+0xB8 holds Hdr* (u16 off at +4, u16 count at +6); entries {u16 key; u16 val} stride 4 at hdr+off. Target frame is 0x20 with only ra saved; every variant I tried gets frame 0x18 (stack layout is the first mismatch). The not-found path calls func_80057130(D_80092854, arg1, i, count) with arg1 unmasked; the found path masks key with 0xFFFF. Tried: do/while, while, reloading arg0+0xB8 for the final count check, u16 vs s32 locals (1134, 874, 950, 429 \u2014 none beat 314). Next step: find what forces the 0x20 frame (a fifth stack-passed argument or a local array) with compiler_experiments, then recover the 314 loop shape.",
   "by": "claude-haiku-79",
   "created_at": 1797188280.3445199,
@@ -2298,7 +2298,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f00104209381ce6ab283e710e42aaff6fb14156c064db8755f75dcd84eb557da"
  },
  {
-  "function": "func_8005DF50",
+  "function": "scriptSetCameraTargets",
   "text": "Best saved 45 (d679101a1f98c5a66627, the m2c draft with (s32) casts on func_800629E0 results). Current C that differs only in registers: 60 (a6beec4581e5fdb56650). Instructions match, including sll/sra for the s16 return passed as s32; remaining diff is register allocation: target has arg0->s3, arg1->s1, temp_s2->s2, temp_s0->s0 (second temp_s0_2 reuses s3). Tried with no gain: s8* arg0 (355), s16 arg1 (worse), u16 temp_s2 (60), extra unused temps (60), declaring temp_s0_2 as temp_s0 reuse (640, reorders saves), try_local_repairs families prepared_call_scope/signedness/declaration_order (all 60 or worse). Next step: try declaring arg1 as s16/u16 with the temps declared in the order temp_s0, temp_s2, temp_s3 to shift the s0/s1 allocation, or try a split-block variant where the second 0xAC load writes a fresh local.",
   "by": "claude-haiku-78",
   "created_at": 1797192200.39537,
@@ -2307,7 +2307,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a53de30a5e7113d5088236ba57ec0d5ee190f110ada8d667ddfbf27f20f44883"
  },
  {
-  "function": "func_8006BD28",
+  "function": "heapLargestFree",
   "text": "Best 930 (revision 24bdd8ed6b4e6f42d615). Learned: the 0xFF000000 field top byte is a flag: `*(u8*)(temp_a0+8) = 0` (sb) matches better than a word store (2770->1130->930). Remaining diff: target computes ~7 mask via addiu a2,-8 and 'and a0,a0,a2' and loads D_80000318 before the 0xFFFFFF mask; the candidate folds (x & ~7 & 0xFFFFFF) into one lui/ori 0x00FFFFF8. Tried: splitting into temp_v1 (1355, worse); (x&~7)&0xFFFFFF parens (1100, worse); moving D_8008E6B0 store to the end (1100). Next step: try separating the field write so the 0xFFFFFF mask is applied to a value loaded from D_80000318 in its own statement after the ~7 mask, or try a u32 temp_a0 type.",
   "by": "claude-haiku-78",
   "created_at": 1797192264.509003,
@@ -6663,7 +6663,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c92dee4422e5ceaed46beeff34381eee878b78dd2e2a1af0ad15d89a5d356d1c"
  },
  {
-  "function": "func_8006BD28",
+  "function": "heapLargestFree",
   "text": "Profile probe: this saved C scores 775 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703392.745601,

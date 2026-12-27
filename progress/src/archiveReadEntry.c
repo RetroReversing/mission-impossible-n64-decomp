@@ -2,7 +2,7 @@ s32 romDmaRead(s32, s32, s32);
 s32 inflateFromSource(s32, s32, u32, s32, u32);
 s32 taskAlloc(s32);
 s32 taskPoolFree(s32);
-u32 func_8006BD28();
+u32 heapLargestFree();
 /* Reads archive entry index into dest. Entries of 0x14 bytes hold the size, ROM offset and a compressed flag. Compressed entries are read through a temporary buffer. Returns 1 on success and 0 when the entry is missing or cannot be read. */ s32 archiveReadEntry(void *table, u32 index, s32 dest)
 {
   s32 buf;
@@ -38,7 +38,7 @@ u32 func_8006BD28();
       }
       return 0;
     }
-    bufferSize = func_8006BD28();
+    bufferSize = heapLargestFree();
     if (bufferSize > 0x8800U)
     {
       entrySize = *((u32 *) (((char *) entry) + 4));

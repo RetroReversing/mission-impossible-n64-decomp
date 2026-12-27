@@ -16,7 +16,7 @@ void spawnParticle(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
 s32 areaHeightAt(s16, s16);
 void func_80054214(void);
 void func_80054BFC(void);
-u32 func_8006BD28(void);
+u32 heapLargestFree(void);
 s32 func_80082E90(void);
 void guNormalize(f32 *, f32 *, f32 *);
 s32 guRandom(void);
@@ -43,7 +43,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     if (arg2 <= 0) {
         arg2 = 100;
     }
-    if (func_8006BD28() < 200000) {
+    if (heapLargestFree() < 200000) {
         func_80054214();
         func_80054BFC();
     }

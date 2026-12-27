@@ -27,7 +27,7 @@ typedef struct {
     s8 type;
 } Rec;
 void func_80031B48(Packet **, Rec *);
-u16 func_800635E0(s16);
+u16 radarTouchBlip(s16);
 void radarCenterBlip(s16);
 void radarGetBlipPos(s16, u16 *, u16 *);
 s32 guRandom(void);
@@ -102,7 +102,7 @@ void func_80030978(Packet **arg0, Rec *p) {
         return;
     }
     gfx = *arg0;
-    n = func_800635E0(p->id);
+    n = radarTouchBlip(p->id);
     if (n > 1) {
         return;
     }

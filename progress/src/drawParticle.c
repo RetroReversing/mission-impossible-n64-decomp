@@ -32,7 +32,7 @@ s32 *func_80066BEC(u32);
 void func_80066C80(void);
 void guScaleF(void *, f32, f32, f32);
 void mtxSetTranslate(void *, f32, f32, f32);
-u16 func_800635E0(s16);
+u16 radarTouchBlip(s16);
 void radarGetBlipEntry(s16, s32, Tex **);
 void guMtxF2L(void *, void *);
 void osWritebackDCache(void *, s32);
@@ -74,7 +74,7 @@ void drawParticle(Cmd **cmdPtr, Part *part) {
     osWritebackDCache(&part->mtx[partMtxSlot], 0x40);
     PKT(0x01040040, (u32) &part->mtx[partMtxSlot] - 0x80000000);
     PKT(0xB6000000, 0x3000);
-    func_800635E0(part->tex);
+    radarTouchBlip(part->tex);
     radarGetBlipEntry(part->tex, 0, &tex);
     if (partDlState != 2) {
         PKT(0x06000000, partSetupDl);

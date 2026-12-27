@@ -251,7 +251,7 @@
 <g><title>func_80006E9C: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006ED8: {&#x27;matched&#x27;: 1}</title>
+<g><title>pathNeighborhoodHasFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80006F98: {&#x27;matched&#x27;: 1}</title>
@@ -398,7 +398,7 @@
 <g><title>func_8000C694: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C6A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>sfxAllocWorkBuffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pauseSoundSlots: {&#x27;matched&#x27;: 1}</title>
@@ -1142,7 +1142,7 @@
 <g><title>drawTimedHudMessages: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800282F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>showTimedMessage: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800283B4: {&#x27;matched&#x27;: 1}</title>
@@ -2261,7 +2261,7 @@
 <g><title>runScrollingText: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005227C: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawTextInBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawTextCentered: {&#x27;matched&#x27;: 1}</title>
@@ -2933,7 +2933,7 @@
 <g><title>stageLoadBanks: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A44C: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeStageLists: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005A510: {&#x27;matched&#x27;: 1}</title>
@@ -2972,7 +2972,7 @@
 <g><title>getInteractorVar: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B410: {&#x27;matched&#x27;: 1}</title>
+<g><title>findTaskVirtualValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005B4E0: {&#x27;matched&#x27;: 1}</title>
@@ -3119,7 +3119,7 @@
 <g><title>func_8005DEAC: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005DF50: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetCameraTargets: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005E014: {&#x27;matched&#x27;: 1}</title>
@@ -3416,7 +3416,7 @@
 <g><title>func_80060DD4: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060E2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSnapActorToFloor: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80060EF0: {&#x27;matched&#x27;: 1}</title>
@@ -3467,7 +3467,7 @@
 <g><title>func_80061314: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006255C: {&#x27;matched&#x27;: 1}</title>
+<g><title>findVirtualElement: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorTestState: {&#x27;matched&#x27;: 1}</title>
@@ -3611,7 +3611,7 @@
 <g><title>func_80063580: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800635E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>radarTouchBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800636A4: {&#x27;matched&#x27;: 1}</title>
@@ -3749,7 +3749,7 @@
 <g><title>func_80068AFC: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068B50: {&#x27;matched&#x27;: 1}</title>
+<g><title>getBankEntryCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068B58: {&#x27;matched&#x27;: 1}</title>
@@ -3812,7 +3812,7 @@
 <g><title>taskRealloc: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006BD28: {&#x27;matched&#x27;: 1}</title>
+<g><title>heapLargestFree: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006BDEC: {&#x27;matched&#x27;: 1}</title>

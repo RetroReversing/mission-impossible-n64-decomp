@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-int func_80068B50(char *); /* matched callee */
+int getBankEntryCount(char *); /* matched callee */
 s32 func_8000E8F4(M2C_UNK, M2C_UNK);                /* extern */
 s8 *loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
 extern s32 osTvType;
@@ -32,7 +32,7 @@ void func_80054B70(void) {
 
     temp_v0 = loadArchive(&D_801470, &D_82A280);
     bankDataBase = temp_v0;
-    D_8009C768 = func_80068B50(temp_v0);
+    D_8009C768 = getBankEntryCount(temp_v0);
     var_a1 = 0xBB8;
     if (osTvType != 0) {
         var_a1 = 0xE10;

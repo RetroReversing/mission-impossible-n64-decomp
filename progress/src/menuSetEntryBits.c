@@ -1,6 +1,6 @@
 extern u8 menuMode;
 extern s32 menuEntries;
-void func_800282F0(void *, s32);
+void showTimedMessage(void *, s32);
 
 /* Sets the low nibble of a menu entry from value. The entry's low bits are a per-mode mask, so a value with high bits set is shown only when the current menuMode is enabled. */ void menuSetEntryBits(s32 index, s32 value) {
     u8 bits;
@@ -28,7 +28,7 @@ void func_800282F0(void *, s32);
         }
         if (modeMask & (s8) *entry) {
             if (!(bits & 0x40)) {
-                func_800282F0(entry + 1, bits & 0xFF);
+                showTimedMessage(entry + 1, bits & 0xFF);
             }
         } else {
             bits -= 0x40;

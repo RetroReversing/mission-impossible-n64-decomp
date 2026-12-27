@@ -20,16 +20,16 @@ M2C_UNK setCurFont(s32);
 extern u16 D_800862E0;
 extern s8 D_800862E2;
 extern M2C_UNK *subtitleNext;
-extern M2C_UNK D_800A9240;
+extern M2C_UNK timedMessageBuf;
 extern s32 D_800A950C;
 extern u16 D_800A9648;
 extern u32 messageDeadline;
 extern u16 subtitleHeight;
 extern M2C_UNK *messageText;
-extern u8 D_800A9848;
+extern u8 timedMessageActive;
 extern s32 D_800A9858;
 extern u32 subtitleExpireFrame;
-extern u32 D_800BA8B8;
+extern u32 timedMessageExpire;
 extern s32 D_800BA8F4;
 extern M2C_UNK *subtitleText;
 extern s8 subtitleFlags;
@@ -83,15 +83,15 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
                 (*(Gfx **) dlPtr) = gfx; }
         }
     }
-    if (D_800A9848 != 0) {
-        if ((u32) D_800BA8B8 < getFrameCount()) {
-            D_800A9848 = 0;
+    if (timedMessageActive != 0) {
+        if ((u32) timedMessageExpire < getFrameCount()) {
+            timedMessageActive = 0;
         } else {
             setCurFont(D_800A950C);
             setTextColor(0xFF, 0xFF, 0xFF);
             setTextAlpha(0xFF);
             func_8006C9C8(5, 5, 5, 0x80);
-            drawText(dlPtr, 0x20, 0x1E, &D_800A9240, 1);
+            drawText(dlPtr, 0x20, 0x1E, &timedMessageBuf, 1);
         }
     }
     if (subtitleNext != NULL) {

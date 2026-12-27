@@ -11,7 +11,7 @@ void taskRealloc(s32, u32);
 s32 audioInit(Config *);
 void memset(s32, s32, s32);
 s32 gfxSchedulerClient(void);
-u32 func_80068B50(void *);
+u32 getBankEntryCount(void *);
 void func_8006C31C(void);
 void setPairChannels(s32, u16);
 void func_8006FCBC(s32, s32);
@@ -29,7 +29,7 @@ extern s32 D_800938D0;
 extern s32 D_800938D4;
 extern s32 D_800938D8;
 extern void *sfxBank;
-extern s32 D_800938E0;
+extern s32 sfxWorkBuffer;
 extern u8 pairFirstSetting;
 extern u8 pairSecondSetting;
 extern f32 D_800939C4;
@@ -93,7 +93,7 @@ void audioSystemInit(void) {
     func_8006C31C();
     setPairLevels(7, 7);
     D_800939C4 = 9000000.0f;
-    for (i = 0; i < func_80068B50(sfxBank); i++) {
+    for (i = 0; i < getBankEntryCount(sfxBank); i++) {
         n = getBankInfo(sfxBank, i)->unk0;
         if (max < n) {
             max = n;
@@ -104,5 +104,5 @@ void audioSystemInit(void) {
     if (max < n) {
         max = n;
     }
-    D_800938E0 = taskAlloc(max);
+    sfxWorkBuffer = taskAlloc(max);
 }

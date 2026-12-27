@@ -2,7 +2,7 @@ s32 romDmaRead(s32, s32, s32);
 s32 inflateFromSource(s32, s32, u32, s32, u32);
 s32 taskAlloc(u32);
 s32 taskPoolFree(s32);
-u32 func_8006BD28(void);
+u32 heapLargestFree(void);
 s32 strCompare(s32, s32);
 
 typedef struct { s32 m0; u32 size; s32 name; s32 data; u8 packed; } PakEntry;
@@ -57,7 +57,7 @@ static inline u8 load(PakTable *t, u32 i, s32 dst) {
         romDmaRead(f->data, dst, f->size);
         return 1;
     }
-    room = func_8006BD28();
+    room = heapLargestFree();
     if (room > 0x8800U) {
         room -= 0x8000;
         if (e->size >= room) { n = room; } else { n = (e->size + 1) & ~1; } room = n;

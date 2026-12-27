@@ -2,7 +2,7 @@ typedef struct { u16 key; u16 val; } Ent255C;
 typedef struct { u8 pad0[4]; u16 off; u16 count; } Hdr255C;
 typedef struct { u8 pad0[0xB8]; Hdr255C *hdr; } Obj255C;
 void engineError();
-u16 func_8006255C(Obj255C *obj, s32 key) {
+u16 findVirtualElement(Obj255C *obj, s32 key) {
     Hdr255C *hdr;
     Ent255C *e;
     s32 i;

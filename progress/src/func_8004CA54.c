@@ -25,7 +25,7 @@ void timerStart(s16, s16);
 u8 timerExpired(s16);
 char *getString(u16);
 s8 func_8003C2E4(void);
-void func_8005227C(Cmd **, s16, s16, s16, s16, char *);
+void drawTextInBox(Cmd **, s16, s16, s16, s16, char *);
 void drawTitleText(Cmd **, s32);
 void drawFillRect(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void setBlipPos(s16, s16, s16);
@@ -219,12 +219,12 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
     setTextColor(0x80, 0x80, 0x80);
     if (msg != -1) {
         timerStart(2, 50);
-        func_8005227C(&g, 0x31, 0xAD, 0xDC, 0xC, getString(msg));
+        drawTextInBox(&g, 0x31, 0xAD, 0xDC, 0xC, getString(msg));
         *step = 0;
         *last = msg;
     } else if (*last != -1) {
         if (!timerExpired(2)) {
-            func_8005227C(&g, 0x31, 0xAD, 0xDC, 0xC, getString(*last));
+            drawTextInBox(&g, 0x31, 0xAD, 0xDC, 0xC, getString(*last));
         } else {
             timerStart(2, 50);
             *iconA = *iconB = *last = -1;
@@ -241,30 +241,30 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
         switch (*step) {
         case 0:
             drawBlip(&g, 0xCE, 0xFF);
-            func_8005227C(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x496));
+            drawTextInBox(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x496));
             break;
         case 1:
             drawBlip(&g, 0xC4, 0xFF);
             if (KEY == 0xF9) {
-                func_8005227C(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x543));
+                drawTextInBox(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x543));
             } else if (KEY == 0xB9) {
-                func_8005227C(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x566));
+                drawTextInBox(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x566));
             } else if (KEY == 0xC1) {
-                func_8005227C(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x566));
+                drawTextInBox(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x566));
             } else {
-                func_8005227C(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x437));
+                drawTextInBox(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x437));
             }
             break;
         case 2:
             drawBlip(&g, 0xC5, 0xFF);
             if (KEY == 0xC1) {
-                func_8005227C(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x535));
+                drawTextInBox(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x535));
             } else if (KEY == 0xF9) {
-                func_8005227C(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x54D));
+                drawTextInBox(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x54D));
             } else if (KEY == 0xB9) {
-                func_8005227C(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x566));
+                drawTextInBox(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x566));
             } else {
-                func_8005227C(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x44C));
+                drawTextInBox(&g, 0x31, 0xAD, 0xDC, 0xC, getString(0x44C));
             }
             break;
         }
@@ -294,7 +294,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
             break;
         }
         if (settingsItems[i].f == 0x512) {
-            func_8005227C(&g, D_80089F5C[i].x0, D_80089F5C[i].y0, D_80089F5C[i].x1 - D_80089F5C[i].x0, D_80089F5C[i].y1 - D_80089F5C[i].y0, getString(0x512));
+            drawTextInBox(&g, D_80089F5C[i].x0, D_80089F5C[i].y0, D_80089F5C[i].x1 - D_80089F5C[i].x0, D_80089F5C[i].y1 - D_80089F5C[i].y0, getString(0x512));
             if (i == sel) {
                 setTextAlpha(0xC8);
                 setTextColor(0xFF, 0xFF, 0xFF);

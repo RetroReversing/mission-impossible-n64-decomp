@@ -28,7 +28,7 @@ typedef struct {
 } Rec;
 f32 getCamYaw(void);
 void makeRotYMtxF(FMtx *, f32);
-u16 func_800635E0(s16);
+u16 radarTouchBlip(s16);
 void radarCenterBlip(s16);
 void radarGetBlipPos(s16, s16 *, s16 *);
 u16 func_8006395C(s16);
@@ -84,7 +84,7 @@ void func_80031B48(Packet **arg0, Rec *p) {
     u16 i;
 
     gfx = *arg0;
-    n = func_800635E0(p->id);
+    n = radarTouchBlip(p->id);
     radarCenterBlip(p->id);
     radarGetBlipPos(p->id, &cx, &cy);
     PKT(0xBC003806, D_80093BE8);
@@ -151,7 +151,7 @@ void func_80031B48(Packet **arg0, Rec *p) {
         PKT(0xB1000204, 0x00000406);
     }
     p->id++;
-    func_800635E0(p->id);
+    radarTouchBlip(p->id);
     radarCenterBlip(p->id);
     radarGetBlipPos(p->id, &cx, &cy);
     radarGetBlipEntry(p->id, 0, &tex);

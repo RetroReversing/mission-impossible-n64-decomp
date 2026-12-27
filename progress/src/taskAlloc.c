@@ -1,8 +1,8 @@
 typedef struct Blk { struct Blk *next; struct Blk *prev; unsigned used:8; unsigned size:24; u32 padding; } Blk;
-u32 func_8006BD28(void);
-extern Blk *D_8008E6B0;
+u32 heapLargestFree(void);
+extern Blk *heapHead;
 
-/* Best-fit allocator over the task heap: takes the smallest free block that fits n bytes (rounded up to 8), splits off the remainder when it is big enough, and returns the usable area after the block header. n == -1 is forwarded to func_8006BD28; n == 0 returns NULL. */
+/* Best-fit allocator over the task heap: takes the smallest free block that fits n bytes (rounded up to 8), splits off the remainder when it is big enough, and returns the usable area after the block header. n == -1 is forwarded to heapLargestFree; n == 0 returns NULL. */
 void *taskAlloc(s32 n) {
     Blk *cur;
     Blk *bestFit;
@@ -12,14 +12,14 @@ void *taskAlloc(s32 n) {
     s32 remSize;
 
     if (n == -1) {
-        return (void *)func_8006BD28();
+        return (void *)heapLargestFree();
     }
     if (n == 0) {
         return 0;
     }
     n = (n + 7) & ~7;
     bestFit = 0;
-    for (cur = D_8008E6B0; cur != 0; cur = cur->next) {
+    for (cur = heapHead; cur != 0; cur = cur->next) {
         if (cur->used == 0 && cur->size >= n && (bestFit == 0 || cur->size < bestFit->size)) {
             bestFit = cur;
         }
