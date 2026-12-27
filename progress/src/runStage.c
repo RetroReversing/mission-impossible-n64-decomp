@@ -35,7 +35,7 @@ void func_80014080(void);
 void updateCameraMatrices(Cmd **);
 void loadCollisionArea(s32);
 void func_8001DB74(void);
-void func_80026980(void);
+void startTimer(void);
 u16 getMenuCursor(void);
 void func_80027420(s8);
 void func_8002742C(void);
@@ -68,7 +68,7 @@ void updateMenuScreen(Cmd **);
 void clearRadarBlips(void);
 s32 runOptionMenu(s16);
 void showImageScreen(s16, s16, u8, s16, s32);
-void func_8003BE94(void);
+void disableStageTimer(void);
 u8 testPlayerFlag(s32);
 void func_8003C3B0(s16);
 u8 func_8003D0F4(void);
@@ -234,7 +234,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     }
     initItemBounds();
     func_8003A618(0);
-    func_80026980();
+    startTimer();
     stageLoadBanks(D_800A9654);
     func_80055BA0();
     initTaskPools(250);
@@ -273,7 +273,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     }
     pollMenuButtons();
     func_8003A630(0);
-    func_8003BE94();
+    disableStageTimer();
     clearMessageState();
     func_8002742C();
     func_8005A330();

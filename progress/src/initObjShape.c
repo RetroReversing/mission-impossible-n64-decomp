@@ -11,7 +11,7 @@ Level *func_80046C6C(void);
 void *taskAlloc(s32);
 f32 sqrtf(f32);
 void memset(void *, s32, s32);
-extern s32 *itemBoundsIdx;
+extern s32 *itemBankIds;
 extern Box *objBoundsTable;
 
 /* Gives an object its shape: allocates a zeroed Shape, copies the item's position and scale into
@@ -26,7 +26,7 @@ void initObjShape(Obj *obj) {
     item = &func_80046C6C()->m4[id];
     shape = taskAlloc(0xB0);
     memset(shape, 0, 0xB0);
-    shape->idx = itemBoundsIdx[id];
+    shape->idx = itemBankIds[id];
     obj->m4 = shape;
     shape->mA8 = obj;
     obj->m18 = item->x;

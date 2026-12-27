@@ -14,7 +14,7 @@ void func_80065AF8(void *, s32, s32, s32, s32, s32, s32);
 extern s32 osTvType;
 extern u8 menuPendingFlags;
 extern u8 menuCursorMax;
-extern u8 D_800862B4;
+extern u8 timerRunning;
 extern s16 D_800862B6;
 extern u8 D_800862B8;
 extern s16 D_80093A80;
@@ -100,7 +100,7 @@ void drawHudMeter(void *arg0) {
                 D_80093A82 = D_80093A80;
             }
             timerBaseFrame = getFrameCount();
-            D_800862B4 = 1;
+            timerRunning = 1;
         }
     } else {
         D_80093A82 = D_80093A80 = getMenuCursor() * 231 / menuCursorMax;
@@ -119,7 +119,7 @@ void drawHudMeter(void *arg0) {
                 D_800862B6 = 0;
             }
             timerBaseFrame = getFrameCount();
-            D_800862B4 = 1;
+            timerRunning = 1;
         }
     }
 }

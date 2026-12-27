@@ -1,5 +1,5 @@
 s32 scriptStackTop(s32, s32);
-s32 func_80082E90(void);
+s32 randomNext(void);
 int abs(int);
 
 /* Script command: returns a random value from the minimum on the script stack up to the maximum, as an absolute value. */ s16 scriptRandomInRange(s32 arg0, s32 script) {
@@ -10,7 +10,7 @@ int abs(int);
 
     maxValue = scriptStackTop(script, 3);
     rangeSize = (maxValue - scriptStackTop(script, 2)) + 1;
-    rnd = func_80082E90();
+    rnd = randomNext();
     value = scriptStackTop(script, 2) + (rnd % rangeSize);
     return (s16) abs(value);
 }

@@ -15,7 +15,7 @@ extern s32 slotPoolCount;
 extern Slot *slotPool;
 extern s32 osTvType;
 s32 getFrameCount(void);
-s32 func_80082E90(void);
+s32 randomNext(void);
 void spawnPuff(V3s *, f32, f32, s16, u16, s32);
 void *spawnParticle(s16, s16, V3s *, void *, s16, f32, u16, u16, s8);
 
@@ -47,7 +47,7 @@ s16 addEffectSlot(Src *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
         pos.x = ((Obj *) arg0)->x;
         pos.y = ((Obj *) arg0)->y;
         pos.z = ((Obj *) arg0)->z;
-        n = func_80082E90() % 10 + 3;
+        n = randomNext() % 10 + 3;
         if (n > 10) {
             n = 10;
         }

@@ -6,7 +6,7 @@ s32 loadBank(s8 *, s32);
 s32 taskAlloc(s32);
 extern s8 *bankArchive;
 extern u16 itemCount;
-extern s32 itemBoundsIdx;
+extern s32 itemBankIds;
 extern s32 bankCache;
 extern s32 objBoundsTable;
 struct __rows_D_80093AC8_4
@@ -41,14 +41,14 @@ void initItemBounds(void)
     bankCache = cacheCreateTable(itemCount, 0);
     i = 0;
     objBoundsTable = loadBank(bankArchive, getBankEntryCount(bankArchive) - 1);
-    itemBoundsIdx = taskAlloc(itemCount * 4);
+    itemBankIds = taskAlloc(itemCount * 4);
     if (itemCount != 0)
     {
       do
       {
         idx = i & 0xFFFF;
         ;
-        (&((struct __rows_D_80093AC8_4 *) itemBoundsIdx)->e[idx])->m0 = findNamedEntry(bankArchive, items + (idx * 0x2C));
+        (&((struct __rows_D_80093AC8_4 *) itemBankIds)->e[idx])->m0 = findNamedEntry(bankArchive, items + (idx * 0x2C));
         i += 1;
       }
       while (((u32) (i & 0xFFFF)) < ((u16) itemCount));

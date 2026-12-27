@@ -11,7 +11,7 @@ s32 selectSaveSlot(s16);
 s32 saveCurrentSlot(void);
 void clearSaveSlot(s16);
 Save *getCurrentSlot(void);
-u8 func_80046368(void);
+u8 resetSaveSlotState(void);
 void func_80046398(s16);
 u8 func_800463AC(s16);
 void func_80049E30(s16, s16, u8, s16, u8, s16);
@@ -55,7 +55,7 @@ void func_8004EAD0(void) {
     item = 0;
     err = 0;
     slot = 0;
-    if (!func_80046368()) {
+    if (!resetSaveSlotState()) {
         if (D_8008A030 != NULL) {
             D_8008A030();
         }

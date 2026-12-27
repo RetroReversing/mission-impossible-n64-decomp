@@ -1025,7 +1025,7 @@
 <g><title>isObjInFrontOfPlayer: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80026980: {&#x27;matched&#x27;: 1}</title>
+<g><title>startTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getElapsedTimerTicks: {&#x27;matched&#x27;: 1}</title>
@@ -1583,7 +1583,7 @@
 <g><title>resetStageTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003BE94: {&#x27;matched&#x27;: 1}</title>
+<g><title>disableStageTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setStageTimer: {&#x27;matched&#x27;: 1}</title>
@@ -1928,7 +1928,7 @@
 <g><title>getCurrentSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046368: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetSaveSlotState: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046398: {&#x27;matched&#x27;: 1}</title>

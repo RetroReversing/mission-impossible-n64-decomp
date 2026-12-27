@@ -17,7 +17,7 @@ s32 areaHeightAt(s16, s16);
 void func_80054214(void);
 void func_80054BFC(void);
 u32 heapLargestFree(void);
-s32 func_80082E90(void);
+s32 randomNext(void);
 void guNormalize(f32 *, f32 *, f32 *);
 s32 guRandom(void);
 extern s32 osTvType;
@@ -63,7 +63,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         return;
     }
     if (arg4 == 8) {
-        n = func_80082E90() % 5 + 1;
+        n = randomNext() % 5 + 1;
         if (n > partCount) {
             n = partCount;
         }
@@ -104,7 +104,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         return;
     }
     if (arg4 == 9) {
-        n = func_80082E90() % 20 + 10;
+        n = randomNext() % 20 + 10;
         if (n > partCount) {
             n = partCount;
         }
@@ -138,7 +138,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             spawnParticle(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
         } else if (arg4 == 12) {
             func_8002D100(&pos, arg2, 2);
-            n = func_80082E90() % 10 + 3;
+            n = randomNext() % 10 + 3;
             if (n > partCount) {
                 n = partCount;
             }
@@ -250,7 +250,7 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         }
     }
     if (arg2 > 500) {
-        n = func_80082E90() % 10 + 3;
+        n = randomNext() % 10 + 3;
         if (n > partCount) {
             n = partCount;
         }

@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK requestBank(s32);                         /* extern */
-extern s32 itemBoundsIdx;
+extern s32 itemBankIds;
 
-void requestItemBank(s32 arg0) {
-    requestBank(*(s32 *)(((arg0 & 0xFFFF) * 4) + itemBoundsIdx));
+/* Makes the bank used by item `itemIndex` resident: looks up its bank id in itemBankIds and requests that bank. */ void requestItemBank(s32 itemIndex) {
+    requestBank(*(s32 *)(((itemIndex & 0xFFFF) * 4) + itemBankIds));
 }

@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 M2C_UNK cacheTableFree(s32);                         /* extern */
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern u16 itemCount;
-extern s32 itemBoundsIdx;
+extern s32 itemBankIds;
 extern s32 bankCache;
 extern s32 objBoundsTable;
 
 /* Frees the item data buffers (bank cache, bounds index and bounds table) if items are loaded, then clears itemCount. */ void freeItemBuffers(void) {
     if (itemCount != 0) {
         cacheTableFree(bankCache);
-        taskPoolFree(itemBoundsIdx);
+        taskPoolFree(itemBankIds);
         taskPoolFree(objBoundsTable);
         itemCount = 0;
     }

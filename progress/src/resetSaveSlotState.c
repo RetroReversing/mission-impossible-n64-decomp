@@ -20,7 +20,7 @@ M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern u8 eepromPresent;
 extern M2C_UNK saveSlotState;
 
-u8 func_80046368(void) {
+/* Fills the 16-byte saveSlotState buffer with 0xFF and returns whether the EEPROM is present. */ u8 resetSaveSlotState(void) {
     memset(&saveSlotState, -1, 0x10);
     return eepromPresent;
 }

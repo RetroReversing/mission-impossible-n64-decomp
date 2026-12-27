@@ -36,7 +36,7 @@ f32 cosRad(f32);
 void guMtxIdentF(FMtx *);
 void guMtxCatF(FMtx *, FMtx *, FMtx *);
 u16 radarBlipFlags(s16);
-void func_800638C8(s16, Tex **);
+void getRadarBlipSlotData(s16, Tex **);
 void radarGetBlipEntry(s16, s32, Tex **);
 void mtxSetTranslate(FMtx *, f32, f32, f32);
 void guMtxF2L(FMtx *, MtxL *);
@@ -178,7 +178,7 @@ void func_80030978(Packet **arg0, Rec *p) {
         PKT(0xFCFFFFFF, 0xFFFCF279);
     }
     if (radarBlipFlags(p->id) & 0x10) {
-        func_800638C8(p->id, &pal);
+        getRadarBlipSlotData(p->id, &pal);
         PKT(0xFD100000, pal->data);
         PKT(0xE8000000, 0);
         PKT(0xF5000100, 0x07000000);

@@ -19,7 +19,7 @@ void spawnObjParticle(S3 *, s16);
 Obj *getPlayer(void);
 f32 cosRad(f32);
 f32 sinRad(f32);
-s32 func_80082E90(void);
+s32 randomNext(void);
 
 #define ADD_DECAL(h) \
     D_80095BC0.e[D_80095BC0.next].x = h->x; \
@@ -207,7 +207,7 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
             return;
         }
         if ((h->side & 0xF0) == 0x10) {
-            s32 n = func_80082E90() % 5 + 1;
+            s32 n = randomNext() % 5 + 1;
             s32 i;
 
             if (h->side & 8) {

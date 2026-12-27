@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK markBankSlotById(s32, s32);                    /* extern */
-extern s32 itemBoundsIdx;
+extern s32 itemBankIds;
 extern s32 bankCache;
 
 /* Releases the bank slot used by item bounds entry itemIndex (low 16 bits of the argument). */ void releaseItemBoundsSlot(s32 itemIndex) {
-    markBankSlotById(bankCache, *(s32 *)(((itemIndex & 0xFFFF) * 4) + itemBoundsIdx));
+    markBankSlotById(bankCache, *(s32 *)(((itemIndex & 0xFFFF) * 4) + itemBankIds));
 }

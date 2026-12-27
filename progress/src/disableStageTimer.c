@@ -4,7 +4,7 @@ extern s8 timerEnabled;
 extern s16 timerMode;
 extern s8 timerToggle;
 
-void func_8003BE94(void) {
+/* Turns the stage timer off and clears its mode and toggle, then resets the timer display. */ void disableStageTimer(void) {
     timerMode = 0;
     timerToggle = 0;
     timerEnabled = 0;

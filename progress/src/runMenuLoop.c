@@ -32,7 +32,7 @@ void checkCheatInput(void);
 void waitGfxTaskAcks(void);
 void setCurFont(s32);
 u16 getFirstPadButtons(void);
-s32 func_80082E90(void);
+s32 randomNext(void);
 
 static inline u8 released(void) {
     if (menuButtonLatch != 0) {
@@ -80,7 +80,7 @@ void runMenuLoop(void) {
         }
         playSoundAt(0x51, 0, 0);
         while (!done) {
-            func_80082E90();
+            randomNext();
             checkCheatInput();
             if (released()) {
                 if (getFirstPadButtons() & 0x1000) {
