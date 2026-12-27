@@ -30,7 +30,7 @@ f32 func_8003C368(void);
 f32 func_8003C374(void);
 f32 func_8003C380(void);
 f32 func_8003C35C(void);
-f32 func_80035F1C(u16);
+f32 getAnimBankScale(u16);
 f32 getAnimBankValue(u16);
 void func_80004FCC(void *, void *, u16, f32, Quat *);
 void setObjRotation(void *, u16, Quat *);
@@ -162,7 +162,7 @@ void updateBoneTree(Model *arg0, u16 arg1, Vec *arg2) {
         f32 *s = &m[0][0];
 
         if (animBankIndex != 0) {
-            f32 k = func_80035F1C(arg1);
+            f32 k = getAnimBankScale(arg1);
 
             *d++ = *s++ * k;
             *d++ = *s++ * k;

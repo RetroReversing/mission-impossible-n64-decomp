@@ -10,7 +10,7 @@ typedef struct {
 } Shot;
 void objSetFlags(void *, s32);
 u16 func_80043120(void);
-void func_8004313C(void);
+void consumeAmmo(void);
 s32 getFrameCount(void);
 void resumeActiveInteractor(Shot *, u16);
 void playSoundAt(s32, void *, s32);
@@ -104,7 +104,7 @@ void fireWeapon(u16 weapon) {
             break;
         }
         if (D_80089373 == 0 && (!mounted & (weapon != 0x34)) && weapon != 0x36) {
-            func_8004313C();
+            consumeAmmo();
         }
         playSoundAt(sound, origin, 0);
         if (shake) {

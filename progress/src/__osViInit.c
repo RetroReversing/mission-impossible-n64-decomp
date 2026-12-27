@@ -66,7 +66,7 @@
 /* identical to func_80074910 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047E30 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonSetBreak in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003BC40 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to setTimerMode in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003B560 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to initViManagerContexts in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003F210 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */

@@ -61,7 +61,7 @@ void buildNodeAreaLists(s32);
 void freeMenuDataBlock(void);
 void freeSlotPools(void);
 s32 func_8003A60C(void);
-void func_8003A618(s32);
+void setStageCounter(s32);
 void func_8003A630(s16);
 s16 func_8003A6DC(void);
 void updateMenuScreen(Cmd **);
@@ -233,7 +233,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
         }
     }
     initItemBounds();
-    func_8003A618(0);
+    setStageCounter(0);
     startTimer();
     stageLoadBanks(D_800A9654);
     initRadar();

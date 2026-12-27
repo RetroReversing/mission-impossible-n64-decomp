@@ -1460,7 +1460,7 @@
 <g><title>func_80035F10: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035F1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getAnimBankScale: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getAnimBankValue: {&#x27;matched&#x27;: 1}</title>
@@ -1511,7 +1511,7 @@
 <g><title>func_8003A60C: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A618: {&#x27;matched&#x27;: 1}</title>
+<g><title>setStageCounter: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003A630: {&#x27;matched&#x27;: 1}</title>
@@ -1571,7 +1571,7 @@
 <g><title>runMenuDescription: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003BC40: {&#x27;matched&#x27;: 1}</title>
+<g><title>setTimerMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawTimerHud: {&#x27;matched&#x27;: 1}</title>
@@ -1823,7 +1823,7 @@
 <g><title>func_80043120: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004313C: {&#x27;matched&#x27;: 1}</title>
+<g><title>consumeAmmo: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80043168: {&#x27;matched&#x27;: 1}</title>
@@ -2327,7 +2327,7 @@
 <g><title>func_80053A58: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053A60: {&#x27;matched&#x27;: 1}</title>
+<g><title>setModelTrackFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80053A8C: {&#x27;matched&#x27;: 1}</title>
@@ -2549,7 +2549,7 @@
 <g><title>func_80055B88: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055B94: {&#x27;matched&#x27;: 1}</title>
+<g><title>setRadarOn: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initRadar: {&#x27;matched&#x27;: 1}</title>
@@ -3230,7 +3230,7 @@
 <g><title>scriptSetMenuEntryBits: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F654: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetMenuCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptLatchStackValue: {&#x27;matched&#x27;: 1}</title>
@@ -3257,7 +3257,7 @@
 <g><title>scriptSetInteractorVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FA4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptReleaseSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005FA78: {&#x27;matched&#x27;: 1}</title>
@@ -3275,7 +3275,7 @@
 <g><title>scriptAdjustActorSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FBD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetRadarOn: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005FBFC: {&#x27;matched&#x27;: 1}</title>
@@ -3380,10 +3380,10 @@
 <g><title>func_80060980: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800609A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptEquipWeapon: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800609D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptEquipWeaponInstant: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80060A00: {&#x27;matched&#x27;: 1}</title>
@@ -3437,10 +3437,10 @@
 <g><title>scriptStopInteractorActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80061110: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetTimerMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006113C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetStageCounter: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetMusicTrack: {&#x27;matched&#x27;: 1}</title>

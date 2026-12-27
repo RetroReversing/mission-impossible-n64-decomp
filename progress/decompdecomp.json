@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798356811.430773,
- "revision": 2620,
+ "saved_at": 1798357078.7940621,
+ "revision": 2627,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2801,15 +2801,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80035F1C": {
+  "getAnimBankScale": {
    "vram": 2147704604,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "getAnimBankValue": {
    "vram": 2147704648,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "collisionSlotsInit": {
    "vram": 2147704704,
@@ -2887,14 +2887,12 @@
   "func_8003A60C": {
    "vram": 2147722764,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003A60C.c"
+   "readable": false
   },
-  "func_8003A618": {
+  "setStageCounter": {
    "vram": 2147722776,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003A618.c"
+   "readable": false
   },
   "func_8003A630": {
    "vram": 2147722800,
@@ -2993,7 +2991,7 @@
    "matched_by": "manual-adc36495b2174bb3",
    "readable": true
   },
-  "func_8003BC40": {
+  "setTimerMode": {
    "vram": 2147728448,
    "matched_by": "autopilot",
    "readable": false
@@ -3440,10 +3438,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8004313C": {
+  "consumeAmmo": {
    "vram": 2147758396,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80043168": {
    "vram": 2147758440,
@@ -4304,11 +4302,10 @@
    "readable": false,
    "build": "src/main/func_80053A58.c"
   },
-  "func_80053A60": {
+  "setModelTrackFlags": {
    "vram": 2147826272,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80053A60.c"
+   "readable": true
   },
   "func_80053A8C": {
    "vram": 2147826316,
@@ -4695,11 +4692,10 @@
    "readable": false,
    "build": "src/main/func_80055B88.c"
   },
-  "func_80055B94": {
+  "setRadarOn": {
    "vram": 2147834772,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80055B94.c"
+   "readable": false
   },
   "initRadar": {
    "vram": 2147834784,
@@ -5706,10 +5702,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005E360": {
+  "scriptSetCamOverride": {
    "vram": 2147869536,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptStartActorPairCam": {
    "vram": 2147869580,
@@ -5787,10 +5783,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005EEF8": {
+  "scriptSetCameraPathActive": {
    "vram": 2147872504,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptSetInteractorTargetValue": {
    "vram": 2147872548,
@@ -5862,10 +5858,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005F654": {
+  "scriptSetMenuCursor": {
    "vram": 2147874388,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptLatchStackValue": {
    "vram": 2147874432,
@@ -5908,10 +5904,10 @@
    "matched_by": "codex-gpt-6.1-terra-17",
    "readable": true
   },
-  "func_8005FA4C": {
+  "scriptReleaseSlot": {
    "vram": 2147875404,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005FA78": {
    "vram": 2147875448,
@@ -5938,11 +5934,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005FBD0": {
+  "scriptSetRadarOn": {
    "vram": 2147875792,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005FBD0.c"
+   "readable": true
   },
   "func_8005FBFC": {
    "vram": 2147875836,
@@ -6122,15 +6117,15 @@
    "readable": false,
    "build": "src/main/func_80060980.c"
   },
-  "func_800609A8": {
+  "scriptEquipWeapon": {
    "vram": 2147879336,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_800609D4": {
+  "scriptEquipWeaponInstant": {
    "vram": 2147879380,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80060A00": {
    "vram": 2147879424,
@@ -6219,16 +6214,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80061110": {
+  "scriptSetTimerMode": {
    "vram": 2147881232,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80061110.c"
+   "readable": true
   },
-  "func_8006113C": {
+  "scriptSetStageCounter": {
    "vram": 2147881276,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptSetMusicTrack": {
    "vram": 2147881320,
@@ -11647,7 +11641,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035F1C",
+   "name": "getAnimBankScale",
    "vram": 2147704604,
    "size": 44,
    "status": "open"
@@ -11749,7 +11743,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003A618",
+   "name": "setStageCounter",
    "vram": 2147722776,
    "size": 12,
    "status": "open"
@@ -11869,7 +11863,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003BC40",
+   "name": "setTimerMode",
    "vram": 2147728448,
    "size": 12,
    "status": "open"
@@ -12373,7 +12367,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004313C",
+   "name": "consumeAmmo",
    "vram": 2147758396,
    "size": 44,
    "status": "open"
@@ -13381,7 +13375,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053A60",
+   "name": "setModelTrackFlags",
    "vram": 2147826272,
    "size": 44,
    "status": "open"
@@ -13825,7 +13819,7 @@
    "status": "open"
   },
   {
-   "name": "func_80055B94",
+   "name": "setRadarOn",
    "vram": 2147834772,
    "size": 12,
    "status": "open"
@@ -15001,7 +14995,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005E360",
+   "name": "scriptSetCamOverride",
    "vram": 2147869536,
    "size": 44,
    "status": "open"
@@ -15097,7 +15091,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005EEF8",
+   "name": "scriptSetCameraPathActive",
    "vram": 2147872504,
    "size": 44,
    "status": "open"
@@ -15187,7 +15181,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F654",
+   "name": "scriptSetMenuCursor",
    "vram": 2147874388,
    "size": 44,
    "status": "open"
@@ -15241,7 +15235,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005FA4C",
+   "name": "scriptReleaseSlot",
    "vram": 2147875404,
    "size": 44,
    "status": "open"
@@ -15277,7 +15271,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005FBD0",
+   "name": "scriptSetRadarOn",
    "vram": 2147875792,
    "size": 44,
    "status": "open"
@@ -15487,13 +15481,13 @@
    "status": "open"
   },
   {
-   "name": "func_800609A8",
+   "name": "scriptEquipWeapon",
    "vram": 2147879336,
    "size": 44,
    "status": "open"
   },
   {
-   "name": "func_800609D4",
+   "name": "scriptEquipWeaponInstant",
    "vram": 2147879380,
    "size": 44,
    "status": "open"
@@ -15601,13 +15595,13 @@
    "status": "open"
   },
   {
-   "name": "func_80061110",
+   "name": "scriptSetTimerMode",
    "vram": 2147881232,
    "size": 44,
    "status": "open"
   },
   {
-   "name": "func_8006113C",
+   "name": "scriptSetStageCounter",
    "vram": 2147881276,
    "size": 44,
    "status": "open"
@@ -21237,6 +21231,12 @@
    "kind": "func"
   },
   {
+   "name": "getAnimBankScale",
+   "address": 2147704604,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "getAnimBankValue",
    "address": 2147704648,
    "size": 44,
@@ -21306,6 +21306,12 @@
    "name": "isSlotActive",
    "address": 2147722708,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "setStageCounter",
+   "address": 2147722776,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -21390,6 +21396,12 @@
    "name": "runMenuDescription",
    "address": 2147727928,
    "size": 512,
+   "kind": "func"
+  },
+  {
+   "name": "setTimerMode",
+   "address": 2147728448,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -21660,6 +21672,12 @@
    "name": "rebuildSlotRings",
    "address": 2147754224,
    "size": 204,
+   "kind": "func"
+  },
+  {
+   "name": "consumeAmmo",
+   "address": 2147758396,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -22449,6 +22467,12 @@
    "kind": "func"
   },
   {
+   "name": "setModelTrackFlags",
+   "address": 2147826272,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "pickObjStateValue",
    "address": 2147826324,
    "size": 52,
@@ -22655,6 +22679,12 @@
   {
    "name": "radarSetCenterBody",
    "address": 2147834748,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "setRadarOn",
+   "address": 2147834772,
    "size": 12,
    "kind": "func"
   },
@@ -23793,6 +23823,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetMenuCursor",
+   "address": 2147874388,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "scriptLatchStackValue",
    "address": 2147874432,
    "size": 64,
@@ -23835,6 +23871,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptReleaseSlot",
+   "address": 2147875404,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "scriptSetInteractorBoundsType",
    "address": 2147875488,
    "size": 116,
@@ -23844,6 +23886,12 @@
    "name": "scriptAdjustActorSlot",
    "address": 2147875672,
    "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetRadarOn",
+   "address": 2147875792,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -23979,6 +24027,18 @@
    "kind": "func"
   },
   {
+   "name": "scriptEquipWeapon",
+   "address": 2147879336,
+   "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "scriptEquipWeaponInstant",
+   "address": 2147879380,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "scriptStartInteractorMove",
    "address": 2147879464,
    "size": 152,
@@ -24054,6 +24114,18 @@
    "name": "scriptStopInteractorActor",
    "address": 2147881088,
    "size": 144,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetTimerMode",
+   "address": 2147881232,
+   "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetStageCounter",
+   "address": 2147881276,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -27075,6 +27147,18 @@
    "kind": "data"
   },
   {
+   "name": "animBankTable",
+   "address": 2148045476,
+   "size": 44,
+   "kind": "data"
+  },
+  {
+   "name": "stageCounter",
+   "address": 2148045520,
+   "size": 16,
+   "kind": "data"
+  },
+  {
    "name": "titleAnimStep",
    "address": 2148045536,
    "size": 2,
@@ -29319,7 +29403,7 @@
    "kind": "bss"
   },
   {
-   "name": "slotState",
+   "name": "weaponSlots",
    "address": 2148175510,
    "size": 2,
    "kind": "bss"
@@ -34124,7 +34208,7 @@
   },
   {
    "address": 2148175510,
-   "type": "s16[]",
+   "type": "WeaponSlot[]",
    "source": "match"
   },
   {
@@ -35407,6 +35491,7 @@
   "computeAnimAverage": "audio",
   "computeRampRate": "audio",
   "computeSweepBounds": "collision",
+  "consumeAmmo": "ai",
   "convertGameString": "save",
   "copyArchiveEntry": "disk",
   "cordicAtanVectoring": "math",
@@ -35537,6 +35622,8 @@
   "getActorRectFlags": "collision",
   "getActorTaskEntry": "ai",
   "getActorTaskSlot": "ai",
+  "getAnimBankScale": "ai/anim",
+  "getAnimBankValue": "ai/anim",
   "getAnimInfo": "audio",
   "getAnimRootMotion": "ai",
   "getAnimSpeed": "audio",
@@ -35917,6 +36004,8 @@
   "scriptDisableInteractorPathBox": "ai/script",
   "scriptDumpStack": "ai/script",
   "scriptEntityPath": "ai",
+  "scriptEquipWeapon": "ai/script",
+  "scriptEquipWeaponInstant": "ai/script",
   "scriptFindActorTask": "ai",
   "scriptGetActorAnimPercent": "ai/script",
   "scriptGetInteractorActorField12": "ai/script",
@@ -35976,6 +36065,7 @@
   "scriptPopValue": "ai/script",
   "scriptRandomInRange": "ai",
   "scriptRefreshStage": "ai/script",
+  "scriptReleaseSlot": "ai/script",
   "scriptRemoveInteractorWeapon": "ai/script",
   "scriptResetInteractorActor": "ai",
   "scriptResetInteractorTask": "ai/script",
@@ -35989,7 +36079,9 @@
   "scriptSetActorValue": "ai/script",
   "scriptSetActorWait": "ai",
   "scriptSetCamLimitRecs": "ai/script",
+  "scriptSetCamOverride": "ai/script",
   "scriptSetCamPathPoint": "camera",
+  "scriptSetCameraPathActive": "ai/script",
   "scriptSetCameraRail": "ai/script",
   "scriptSetCameraTargets": "camera",
   "scriptSetDrawColor": "ai/script",
@@ -36011,6 +36103,7 @@
   "scriptSetInteractorVelocity": "ai",
   "scriptSetInteractorX": "ai",
   "scriptSetInteractorZ": "ai",
+  "scriptSetMenuCursor": "ai/script",
   "scriptSetMenuEntryBits": "ai/script",
   "scriptSetMenuEntryBits2": "ai/script",
   "scriptSetMusicTrack": "ai/script",
@@ -36020,12 +36113,15 @@
   "scriptSetObjSound": "ai/script",
   "scriptSetPlayerFlag200": "ai/script",
   "scriptSetPlayerFlagAndVar": "ai/script",
+  "scriptSetRadarOn": "ai/script",
   "scriptSetRecordByte": "ai/script",
   "scriptSetSightAndAim": "ai",
   "scriptSetSightSpot": "ai",
   "scriptSetSoundSource": "audio",
   "scriptSetSplitParams": "ai/script",
+  "scriptSetStageCounter": "ai/script",
   "scriptSetStageTimer": "ai/script",
+  "scriptSetTimerMode": "ai/script",
   "scriptSetValue": "ai/script",
   "scriptSetViewOrigin": "ai",
   "scriptShowStageMessage": "ai/script",

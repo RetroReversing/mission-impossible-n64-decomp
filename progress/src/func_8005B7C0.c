@@ -61,7 +61,7 @@ M2C_UNK scriptSetCamLimitRecs(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetFloatReg(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCamTransition(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetViewOrigin(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005E360(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetCamOverride(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartActorPairCam(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E50C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAddCamAngleLimit(s32, s32, M2C_UNK);           /* extern */
@@ -77,7 +77,7 @@ M2C_UNK scriptAddRadarBlip(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorImpulse(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetObjMoveProgress(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005EEF8(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetCameraPathActive(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorTargetValue(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptClearInteractorPathBlock(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptOtherActorBlockPath(s32, s32, M2C_UNK);           /* extern */
@@ -92,7 +92,7 @@ M2C_UNK scriptStampInteractorFrame(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSpawnEffect(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetMenuEntryBits2(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetMenuEntryBits(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005F654(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetMenuCursor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptLatchStackValue(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorBounds(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptRefreshStage(s32, s32, M2C_UNK);           /* extern */
@@ -101,13 +101,13 @@ M2C_UNK scriptSetObjRadius(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F8C0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorTargetPos(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorVelocity(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005FA4C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptReleaseSlot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FA78(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorBoundsType(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FB14(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FB3C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAdjustActorSlot(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005FBD0(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetRadarOn(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FBFC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FC24(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetObjFlag400(s32, s32, M2C_UNK);           /* extern */
@@ -142,8 +142,8 @@ M2C_UNK scriptPlaySfx(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800608B4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetSoundSource(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060980(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_800609A8(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_800609D4(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptEquipWeapon(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptEquipWeaponInstant(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060A00(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartInteractorMove(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptKeepInteractorsAtRange(s32, s32, M2C_UNK);           /* extern */
@@ -161,8 +161,8 @@ M2C_UNK scriptSetDrawColor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptOtherActorSetInteractorFlag(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptOtherActorSelectInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStopInteractorActor(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80061110(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8006113C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetTimerMode(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetStageCounter(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetMusicTrack(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptShowSubtitle(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80061214(s32, s32, M2C_UNK);           /* extern */
@@ -308,7 +308,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetObjMoveProgress(arg0, arg1, arg2);
         return;
     case 0x91:
-        func_8005EEF8(arg0, arg1, arg2);
+        scriptSetCameraPathActive(arg0, arg1, arg2);
         return;
     case 0x92:
         scriptSetValue(arg0, arg1, arg2);
@@ -353,7 +353,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetMenuEntryBits(arg0, arg1, arg2);
         return;
     case 0x8D:
-        func_8005F654(arg0, arg1, arg2);
+        scriptSetMenuCursor(arg0, arg1, arg2);
         return;
     case 0xA0:
         scriptLatchStackValue(arg0, arg1, arg2);
@@ -380,7 +380,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetInteractorVelocity(arg0, arg1, arg2);
         return;
     case 0xA8:
-        func_8005FA4C(arg0, arg1, arg2);
+        scriptReleaseSlot(arg0, arg1, arg2);
         return;
     case 0xA9:
         func_8005FA78(arg0, arg1, arg2);
@@ -410,7 +410,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetCamLimitRecs(arg0, arg1, arg2);
         return;
     case 0xB2:
-        func_8005FBD0(arg0, arg1, arg2);
+        scriptSetRadarOn(arg0, arg1, arg2);
         return;
     case 0xB3:
         func_8005FBFC(arg0, arg1, arg2);
@@ -449,7 +449,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetInteractorPos(arg0, arg1, arg2);
         return;
     case 0xBF:
-        func_8005E360(arg0, arg1, arg2);
+        scriptSetCamOverride(arg0, arg1, arg2);
         return;
     case 0xC0:
         func_8005FE30(arg0, arg1, arg2);
@@ -539,7 +539,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_80060980(arg0, arg1, arg2);
         return;
     case 0xDD:
-        func_800609A8(arg0, arg1, arg2);
+        scriptEquipWeapon(arg0, arg1, arg2);
         return;
     case 0xDE:
         func_80060A00(arg0, arg1, arg2);
@@ -602,16 +602,16 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptStopInteractorActor(arg0, arg1, arg2);
         return;
     case 0xF3:
-        func_800609D4(arg0, arg1, arg2);
+        scriptEquipWeaponInstant(arg0, arg1, arg2);
         return;
     case 0xF4:
         scriptCameraSetFollowGoal(arg0, arg1, arg2);
         return;
     case 0xF5:
-        func_80061110(arg0, arg1, arg2);
+        scriptSetTimerMode(arg0, arg1, arg2);
         return;
     case 0xF6:
-        func_8006113C(arg0, arg1, arg2);
+        scriptSetStageCounter(arg0, arg1, arg2);
         return;
     case 0xF7:
         scriptSetMusicTrack(arg0, arg1, arg2);

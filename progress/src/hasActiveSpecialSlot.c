@@ -1,5 +1,5 @@
 extern u16 weaponCount;
-extern s16 slotState[];
+extern s16 weaponSlots[];
 extern u16 slotItem[];
 
 /* Returns 1 if any active slot holds one of the special item ids in the list, otherwise 0. */ s32 hasActiveSpecialSlot(void) {
@@ -16,7 +16,7 @@ extern u16 slotItem[];
             itemId = slotItem[i * 8];
             isSpecial = (itemId == 0x29) || (itemId == 0x69) || (itemId == 0x79) || (itemId == 0x8D) || (itemId == 0xA3) || (itemId == 0xF) || (itemId == 0xB3) || (itemId == 0xA4);
             special = isSpecial;
-            if (special && slotState[i * 8] != 0) {
+            if (special && weaponSlots[i * 8] != 0) {
                 return 1;
             }
             i++;

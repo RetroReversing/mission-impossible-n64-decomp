@@ -66,7 +66,7 @@ void playAnim(Model *, s32, u8, u16);
 void func_800539E4(Model *, f32);
 void setActorSpeed(Model *, f32);
 void func_80053A58(Model *, s32);
-void func_80053A60(Model *, s32);
+void setModelTrackFlags(Model *, s32);
 void setActorTargetPos(Model *, s16, s16, s16);
 s16 getSlotAnimPercent(Model *, s32);
 f32 getAnimSpeed(s32);
@@ -841,6 +841,6 @@ void func_8003EC10(s16 arg0) {
         func_80053A58(D_80093D5C, flags | kind);
     } else {
         setActorSpeed(D_80093D5C, spd);
-        func_80053A60(D_80093D5C, flags | kind);
+        setModelTrackFlags(D_80093D5C, flags | kind);
     }
 }
