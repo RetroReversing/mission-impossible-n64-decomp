@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_800566B0(s32, s16); /* matched callee */
 void func_8005B4E0(void); /* matched callee */
 M2C_UNK func_80046778(s32);                         /* extern */
-M2C_UNK func_8005B55C(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK stageBeginLoad(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 s32 addStageTask(s32, M2C_UNK);                    /* extern */
 M2C_UNK func_8005B740(s32, M2C_UNK, M2C_UNK *);     /* extern */
 s32 loadBank(s32, M2C_UNK);                    /* extern */
@@ -38,7 +38,7 @@ extern M2C_UNK func_8005B7C0;
     s32 handle;
 
     func_8005B4E0();
-    func_8005B55C(1, &func_80057140, &func_8005B7C0, &func_8005A268);
+    stageBeginLoad(1, &func_80057140, &func_8005B7C0, &func_8005A268);
     mainBank = loadBank(archive, 1);
     stageTaskList = mainBank;
     if (mainBank != 0) {

@@ -4,8 +4,8 @@ extern s32 D_8008E6EC;
 extern s32 gfxDlBuf[];
 extern s32 D_800A1F44;
 extern s32 D_800A1F48;
-
-void gfxFreeTaskBuffers(void) {
+/* Frees the five gfx task buffers held in the globals below, if allocated, and clears their slots. */
+/* Frees the five gfx task buffers held in the globals above, if allocated, and clears their slots. */ void gfxFreeTaskBuffers(void) {
     if (D_8008E6E4 != 0) {
         taskPoolFree(D_8008E6E4);
     }

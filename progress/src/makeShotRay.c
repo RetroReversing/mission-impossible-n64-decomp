@@ -7,7 +7,7 @@ f32 sqrtf(f32);
 f32 wrapAngleDeg(f32);
 f32 cosRad(f32);
 f32 sinRad(f32);
-s32 func_8006BEC4(void);
+s32 randomU16(void);
 void *getPlayer(void);
 
 /* Builds the shot ray from a screen point, aimed at target o. Shots at a target without a flagged kind keep the ray's heading; with spread, the direction is jittered by up to spread units. */
@@ -24,8 +24,8 @@ void makeShotRay(s16 kind, s32 screenX, s32 screenY, Ray *r, Obj *o, s32 spread)
     if (o->h12 == 0 && (((id >> 5) & 1 & (kind < 0x40)) || ((id >> 8) & 1 & (kind < 0x200)))) {
         screenToRay(screenX, screenY, r, spread);
         if (spread == 0) return;
-        a = (s16)func_8006BEC4() / 65535.0f * spread;
-        b = (s16)func_8006BEC4() / 65535.0f * spread;
+        a = (s16)randomU16() / 65535.0f * spread;
+        b = (s16)randomU16() / 65535.0f * spread;
         r->dx = sinRad(wrapAngleDeg(r->ang + a) * 3.14159265358979323846 / 180.0);
         r->dz = cosRad(wrapAngleDeg(r->ang + a) * 3.14159265358979323846 / 180.0);
         r->ang += a;
@@ -45,8 +45,8 @@ void makeShotRay(s16 kind, s32 screenX, s32 screenY, Ray *r, Obj *o, s32 spread)
         }
     }
     if (spread != 0) {
-        a = (s16)func_8006BEC4() / 65535.0f * spread;
-        b = (s16)func_8006BEC4() / 65535.0f * spread;
+        a = (s16)randomU16() / 65535.0f * spread;
+        b = (s16)randomU16() / 65535.0f * spread;
         r->dx = sinRad(wrapAngleDeg(r->ang + a) * 3.14159265358979323846 / 180.0);
         r->dz = cosRad(wrapAngleDeg(r->ang + a) * 3.14159265358979323846 / 180.0);
         r->ang += a;

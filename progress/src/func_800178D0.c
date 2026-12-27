@@ -94,7 +94,7 @@ f32 atan2Rad(f32, f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 f32 vec3LengthSq(f32, f32, f32);
-s32 func_8006BEC4(void);
+s32 randomU16(void);
 s32 getFrameCount(void);
 f32 func_80073A30(f32);
 
@@ -183,9 +183,9 @@ void func_800178D0(void) {
         }
         set_yaw();
     } else if ((C.mode & 0x2000) && (C.mode & 0x20)) {
-        C.look.x = C.lookTo.x + ((u16) func_8006BEC4() / 6553.0f - 5.0f);
-        C.look.y = C.lookTo.y + ((u16) func_8006BEC4() / 6553.0f - 5.0f);
-        C.look.z = C.lookTo.z + ((u16) func_8006BEC4() / 6553.0f - 5.0f);
+        C.look.x = C.lookTo.x + ((u16) randomU16() / 6553.0f - 5.0f);
+        C.look.y = C.lookTo.y + ((u16) randomU16() / 6553.0f - 5.0f);
+        C.look.z = C.lookTo.z + ((u16) randomU16() / 6553.0f - 5.0f);
         cameraShakeFrames++;
         if (cameraShakeFrames == 4) {
             cameraShakeFrames = 0;

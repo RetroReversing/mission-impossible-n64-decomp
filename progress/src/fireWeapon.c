@@ -16,7 +16,7 @@ void func_80004244(Shot *, u16);
 void playSoundAt(s32, void *, s32);
 Shot *spawnShot(void *, s32);
 void showActiveSlotSubtitle(void);
-s32 func_8006BEC4(void);
+s32 randomU16(void);
 void startRumble(s32);
 extern s32 osTvType;
 extern u8 D_80089373;
@@ -133,7 +133,7 @@ void fireWeapon(u16 weapon) {
             if (shot->sound != 0xFFFF) {
                 func_80004244(shot, shot->sound);
                 if (((shot->kind == 1) & !mounted) && nextShoutFrame < getFrameCount()) {
-                    switch (func_8006BEC4() & 0xF) {
+                    switch (randomU16() & 0xF) {
                     case 0:
                     case 15:
                         shoutSound = 0x72;

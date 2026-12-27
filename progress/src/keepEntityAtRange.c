@@ -8,7 +8,7 @@ u16 pathCellIndexAt(V3 *);
 void syncObjBoxToBody(Anim *, V3 *);
 void updateObjBounds(Anim *);
 void objSetPosition(void *, V3 *);
-void func_80054FE8(Anim *);
+void syncObjBoxToPos(Anim *);
 Ent *getPlayer(void);
 void startEntityMove(Ent *, S3 *);
 extern u8 *pathCellFlagGrid;
@@ -61,7 +61,7 @@ void keepEntityAtRange(Ent *a, Ent *b, s16 r) {
                         objSetPosition(a->anim->unkAC, &p);
                     }
                 } else if (a->type == 2) {
-                    func_80054FE8(a->anim);
+                    syncObjBoxToPos(a->anim);
                 }
             }
             if (b == getPlayer()) {
@@ -96,7 +96,7 @@ void keepEntityAtRange(Ent *a, Ent *b, s16 r) {
                         objSetPosition(b->anim->unkAC, &p);
                     }
                 } else if (b->type == 2) {
-                    func_80054FE8(b->anim);
+                    syncObjBoxToPos(b->anim);
                 }
             }
             if (a == getPlayer()) {

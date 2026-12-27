@@ -1,4 +1,4 @@
-void func_80054FE8(void *);
+void syncObjBoxToPos(void *);
 s32 pathCellIndexAt(void *);
 void updateObjBounds(void *);
 void syncObjBoxToBody(void *, void *);
@@ -6,7 +6,7 @@ extern s32 pathCellFlagGrid;
 
 /* Moves obj to pos (x, y, z at 0x18/0x1C/0x20). A static object (state 0) first clears its old path
  * cell flag and resyncs its box. State 1 also updates the parent's bounds and moves the child, and
- * state 2 calls func_80054FE8 on the parent. */
+ * state 2 calls syncObjBoxToPos on the parent. */
 void objSetPosition(void *obj, void *pos) {
     u8 *cellFlag;
     u8 state;
@@ -32,6 +32,6 @@ void objSetPosition(void *obj, void *pos) {
             objSetPosition(child, pos);
         }
     } else if (state == 2) {
-        func_80054FE8(*(void **)((s8 *)obj + 4));
+        syncObjBoxToPos(*(void **)((s8 *)obj + 4));
     }
 }

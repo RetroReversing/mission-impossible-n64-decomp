@@ -35,7 +35,7 @@ f32 sinRad(f32);
 f32 cosRad(f32);
 void guMtxIdentF(FMtx *);
 void guMtxCatF(FMtx *, FMtx *, FMtx *);
-u16 func_8006395C(s16);
+u16 radarBlipFlags(s16);
 void func_800638C8(s16, Tex **);
 void radarGetBlipEntry(s16, s32, Tex **);
 void mtxSetTranslate(FMtx *, f32, f32, f32);
@@ -143,7 +143,7 @@ void func_80030978(Packet **arg0, Rec *p) {
         PKT(0xE7000000, 0);
         D_800B994C = -1;
     }
-    if (func_8006395C(p->id) & 8) {
+    if (radarBlipFlags(p->id) & 8) {
         PKT(0xBA000402, 0x20);
         PKT(0xBA000602, 0x80);
         PKT(0xB900031D, 0x5049D8);
@@ -164,7 +164,7 @@ void func_80030978(Packet **arg0, Rec *p) {
         PKT(0xFCFFD3FF, 0xFFA4FE7F);
         PKT(0xB900031D, 0x5049D8);
     } else {
-        if (func_8006395C(p->id) & 2) {
+        if (radarBlipFlags(p->id) & 2) {
             PKT(0xBA000602, 0x80);
             PKT(0xBA000402, 0x20);
             if (p->id >= 0xDE && p->id <= 0xEC) {
@@ -177,7 +177,7 @@ void func_80030978(Packet **arg0, Rec *p) {
         }
         PKT(0xFCFFFFFF, 0xFFFCF279);
     }
-    if (func_8006395C(p->id) & 0x10) {
+    if (radarBlipFlags(p->id) & 0x10) {
         func_800638C8(p->id, &pal);
         PKT(0xFD100000, pal->data);
         PKT(0xE8000000, 0);
@@ -205,19 +205,19 @@ void func_80030978(Packet **arg0, Rec *p) {
         VTX(b.x, b.y, (tex->w - 1) << 5, (tex->h - 1) << 5);
         if (D_800B994C != p->id) {
             D_800B994C = p->id;
-            if (func_8006395C(p->id) & 8) {
+            if (radarBlipFlags(p->id) & 8) {
                 LOADBLOCK(0x900000, 0x880000, ((tex->w * tex->h + 1) >> 1) - 1, 1, 1);
-            } else if (func_8006395C(p->id) & 2) {
+            } else if (radarBlipFlags(p->id) & 2) {
                 LOADBLOCK(0x180000, 0x180000, tex->w * tex->h - 1, 4, 2);
-            } else if (func_8006395C(p->id) & 0x10) {
+            } else if (radarBlipFlags(p->id) & 0x10) {
                 LOADBLOCK(0x500000, 0x480000, ((tex->w * tex->h + 1) >> 1) - 1, 1, 1);
-            } else if (func_8006395C(p->id) & 4) {
+            } else if (radarBlipFlags(p->id) & 4) {
                 LOADBLOCK(0x100000, 0x100000, tex->w * tex->h - 1, 2, 2);
             }
         }
         PKT(0x0400103F, v);
         PKT(0xB1000204, 0x00020604);
-        if (func_8006395C(p->id) & 2) {
+        if (radarBlipFlags(p->id) & 2) {
             if (p->type == 15) {
                 if (p->size > p->max) {
                     p->alpha -= 20;
@@ -229,7 +229,7 @@ void func_80030978(Packet **arg0, Rec *p) {
                     p->mB6 = 0;
                 }
             }
-        } else if (func_8006395C(p->id) & 8) {
+        } else if (radarBlipFlags(p->id) & 8) {
             if (p->type == 3) {
                 if (p->size < p->max) {
                     p->yoff++;

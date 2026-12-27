@@ -29,7 +29,7 @@
 <g><title>func_800007BC: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800017E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateObjDisplay: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawAnimatedObj: {&#x27;matched&#x27;: 1}</title>
@@ -875,7 +875,7 @@
 <g><title>func_8001DE74: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001DEAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>playHitSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001DF60: {&#x27;matched&#x27;: 1}</title>
@@ -1694,7 +1694,7 @@
 <g><title>func_8003C628: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C648: {&#x27;matched&#x27;: 1}</title>
+<g><title>setPlayerState: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C6FC: {&#x27;matched&#x27;: 1}</title>
@@ -2486,7 +2486,7 @@
 <g><title>func_80054FC0: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054FE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncObjBoxToPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>attachObjBoundsTask: {&#x27;matched&#x27;: 1}</title>
@@ -2936,7 +2936,7 @@
 <g><title>freeStageLists: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A510: {&#x27;matched&#x27;: 1}</title>
+<g><title>initStageTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005A5C8: {&#x27;matched&#x27;: 1}</title>
@@ -2981,7 +2981,7 @@
 <g><title>func_8005B500: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B55C: {&#x27;matched&#x27;: 1}</title>
+<g><title>stageBeginLoad: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>addStageTask: {&#x27;matched&#x27;: 1}</title>
@@ -3098,7 +3098,7 @@
 <g><title>func_8005DAA4: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005DB14: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStartCameraPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005DBC8: {&#x27;matched&#x27;: 1}</title>
@@ -3179,7 +3179,7 @@
 <g><title>func_8005ED38: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005EDCC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractor: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005EE80: {&#x27;matched&#x27;: 1}</title>
@@ -3632,7 +3632,7 @@
 <g><title>radarGetBlipPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006395C: {&#x27;matched&#x27;: 1}</title>
+<g><title>radarBlipFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawBlip: {&#x27;matched&#x27;: 1}</title>
@@ -3830,7 +3830,7 @@
 <g><title>func_8006BEB0: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006BEC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>randomU16: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006BF10: {&#x27;matched&#x27;: 1}</title>
@@ -4187,7 +4187,7 @@
 <g><title>func_80071CB8: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80071CC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>seqPushCallFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80071D78: {&#x27;matched&#x27;: 1}</title>
@@ -4649,7 +4649,7 @@
 <g><title>osContInit: {&#x27;aside&#x27;: 1}</title>
 <rect x="250.000" y="350" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80079590: {&#x27;matched&#x27;: 1}</title>
+<g><title>__osContGetInitData: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__osPackRequestData: {&#x27;matched&#x27;: 1}</title>
@@ -4670,7 +4670,7 @@
 <g><title>__osPfsRequestData: {&#x27;aside&#x27;: 1}</title>
 <rect x="320.000" y="350" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80079B10: {&#x27;matched&#x27;: 1}</title>
+<g><title>__osPfsGetInitData: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osCartRomInit: {&#x27;aside&#x27;: 1}</title>

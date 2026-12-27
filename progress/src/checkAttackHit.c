@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { u8 pad0[0x18]; SV3 pts[14]; u16 id; } Anim;
 typedef struct { u8 pad0[4]; Anim *anim; u8 pad8[0xA]; u8 type; u8 pad13[5]; V3 pos; u8 pad24[0x20]; f32 yaw; u8 pad48[0x36]; s8 state; } Actor;
-void func_8001DEAC(Actor *, Actor *, s16);
+void playHitSound(Actor *, Actor *, s16);
 s16 getSlotAnimPercent(Anim *, s32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 
@@ -59,7 +59,7 @@ s32 checkAttackHit(Actor *attacker, Actor *target, V3 *offset, s16 hitParam) {
             delta.z = attacker->pos.z - target->pos.z;
             rotateVec2Deg(-target->yaw, &delta.x, &delta.z);
             if (delta.z < 0.0f) { target->state = 0x48; } else { target->state = 8; }
-            func_8001DEAC(target, attacker, hitParam);
+            playHitSound(target, attacker, hitParam);
             return 1;
     }
     return 0;

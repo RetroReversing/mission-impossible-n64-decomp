@@ -7,7 +7,7 @@ extern s16 timerSubTicks;
 extern s16 timerState;
 u8 func_80027784(void);
 u8 func_800277A8(void);
-s32 func_8006BEC4(void);
+s32 randomU16(void);
 
 static inline u8 isZero(void) {
     if (timerMinutes == 0 && timerSeconds == 0) { return 1; }
@@ -40,7 +40,7 @@ void updateStageTimer(void) {
                 }
             }
             {
-                s32 x = (func_8006BEC4() & 1) + 2;
+                s32 x = (randomU16() & 1) + 2;
                 s16 *p = &timerSubTicks;
                 *p -= x;
                 if (*p <= 0) { *p = 0x63; }
@@ -63,7 +63,7 @@ void updateStageTimer(void) {
             }
         }
         {
-            s32 x = (func_8006BEC4() & 1) + 2;
+            s32 x = (randomU16() & 1) + 2;
             s16 *p = &timerSubTicks;
             *p += x;
             if (*p >= 0x63) { *p = 0; }

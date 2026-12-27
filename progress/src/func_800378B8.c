@@ -15,7 +15,7 @@ void emitBoxVertices(Vertex **, Pt3s *);
 u8 func_80046C78(void);
 u16 radarTouchBlip(s16);
 void radarGetBlipEntry(s16, s32, void **);
-u16 func_8006395C(s16);
+u16 radarBlipFlags(s16);
 f32 sinRad(f32);
 u32 getFrameCount(void);
 void osWritebackDCache(void *, s32);
@@ -85,7 +85,7 @@ void func_800378B8(Packet **arg0, Slot *p) {
         PKT(0xB7000000, 1);
         PKT(0xE7000000, 0);
     }
-    if (func_8006395C(p->tex) & 8) {
+    if (radarBlipFlags(p->tex) & 8) {
         PKT(0xBB000001, 0xFFFFFFFF);
         if (p->kind == 15) {
             COLOR(0xFA000000);
@@ -121,7 +121,7 @@ void func_800378B8(Packet **arg0, Slot *p) {
                 PKT(0xFCFFFFFF, 0xFFFEF379);
             }
         }
-    } else if (func_8006395C(p->tex) & 2) {
+    } else if (radarBlipFlags(p->tex) & 2) {
         PKT(0xBB000001, 0xFFFFFFFF);
         if (func_80046C78()) {
             PKT(0xB900031D, 0xC81049D8);
@@ -144,9 +144,9 @@ void func_800378B8(Packet **arg0, Slot *p) {
         }
     }
     PKT(0xE7000000, 0);
-    if (func_8006395C(p->tex) & 8) {
+    if (radarBlipFlags(p->tex) & 8) {
         LOADTEX(tex->data, 4, 1, 2, 1, 1, 1, 1, tex->w, tex->h, tex->w == 32 ? 5 : 6, tex->w == 32 ? 5 : 6);
-    } else if (func_8006395C(p->tex) & 2) {
+    } else if (radarBlipFlags(p->tex) & 2) {
         LOADTEX(tex->data, 0, 3, 3, 0, 0, 4, 2, tex->w, tex->h, 5, tex->w == 32 ? 5 : 6);
     } else {
         LOADTEX(tex->data, 0, 2, 2, 0, 0, 2, 2, tex->w, tex->h, 5, tex->w == 32 ? 5 : 6);

@@ -31,7 +31,7 @@ void makeRotYMtxF(FMtx *, f32);
 u16 radarTouchBlip(s16);
 void radarCenterBlip(s16);
 void radarGetBlipPos(s16, s16 *, s16 *);
-u16 func_8006395C(s16);
+u16 radarBlipFlags(s16);
 void func_800638C8(s16, Tex **);
 void radarGetBlipEntry(s16, s32, Tex **);
 void mtxSetTranslate(FMtx *, f32, f32, f32);
@@ -59,13 +59,13 @@ extern s16 D_800B994C;
     PKT(0xF2000000, _SHIFTL((tex->w - 1) << 2, 12, 12) | _SHIFTL((tex->h - 1) << 2, 0, 12));
 #define VTX(px, py, pz, ps, pt) { vp->ob[0] = (px); vp->ob[1] = (py); vp->ob[2] = (pz); vp->flag = 0; vp->tc[0] = (ps); vp->tc[1] = (pt); vp++; D_80093BF0++; }
 #define TEXTURE() \
-        if (func_8006395C(p->id) & 8) { \
+        if (radarBlipFlags(p->id) & 8) { \
             LOADBLOCK(0x900000, 0x880000, ((tex->w * tex->h + 1) >> 1) - 1, 1, 1); \
-        } else if (func_8006395C(p->id) & 2) { \
+        } else if (radarBlipFlags(p->id) & 2) { \
             LOADBLOCK(0x180000, 0x180000, tex->w * tex->h - 1, 4, 2); \
-        } else if (func_8006395C(p->id) & 0x10) { \
+        } else if (radarBlipFlags(p->id) & 0x10) { \
             LOADBLOCK(0x500000, 0x480000, ((tex->w * tex->h + 1) >> 1) - 1, 1, 1); \
-        } else if (func_8006395C(p->id) & 4) { \
+        } else if (radarBlipFlags(p->id) & 4) { \
             LOADBLOCK(0x100000, 0x100000, tex->w * tex->h - 1, 2, 2); \
         }
 
@@ -95,7 +95,7 @@ void func_80031B48(Packet **arg0, Rec *p) {
     PKT(0xB7000000, 0x205);
     PKT(0xBB000001, 0xFFFFFFFF);
     PKT(0xE7000000, 0);
-    if (func_8006395C(p->id) & 8) {
+    if (radarBlipFlags(p->id) & 8) {
         PKT(0xFA000000, _SHIFTL(p->r, 24, 8) | _SHIFTL(p->g, 16, 8) | _SHIFTL(p->b, 8, 8) | _SHIFTL(0, 0, 8));
         PKT(0xBA000402, 0x20);
         PKT(0xB900031D, 0x5049D8);
@@ -117,7 +117,7 @@ void func_80031B48(Packet **arg0, Rec *p) {
         PKT(0xB900031D, 0x553078);
         PKT(0xFCFFFFFF, 0xFFFCF279);
     }
-    if (func_8006395C(p->id) & 0x10) {
+    if (radarBlipFlags(p->id) & 0x10) {
         func_800638C8(p->id, &pal);
         PKT(0xFD100000, pal->data);
         PKT(0xE8000000, 0);

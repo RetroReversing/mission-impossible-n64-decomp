@@ -75,7 +75,7 @@ f32 cosRad(f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 f32 angleDiffDeg(f32, f32);
-s32 func_8006BEC4(void);
+s32 randomU16(void);
 u32 getFrameCount(void);
 void getPadStick(s8 *, s8 *);
 void startRumble(s8);
@@ -117,7 +117,7 @@ extern s32 playerFlags;
 extern u16 D_80093EFC;
 extern f32 D_80093F00;
 extern f32 D_80093F04;
-extern u8 D_80093F08;
+extern u8 playerStateBits;
 extern s16 savedShooterY;
 
 #define PI 3.14159265358979323846
@@ -238,7 +238,7 @@ void func_8003EC10(s16 arg0) {
     u32 t;
     s32 anim;
 
-    func_8006BEC4();
+    randomU16();
     D_80093D5C = shooterObj->model;
     dt = getFrameCount() - camPathStartFrame;
     if (dt == 0) {
@@ -417,12 +417,12 @@ void func_8003EC10(s16 arg0) {
         }
     }
     if (test(0x40) && id0 != 0x22 && id0 != 0x1D && id0 != 0x1F && id0 != 0x20) {
-        if ((D_80093F08 & 4) || test(4)) {
-            r = func_8006BEC4();
+        if ((playerStateBits & 4) || test(4)) {
+            r = randomU16();
             n = (r & 3) * cosRad(getFrameCount() * 5 % 360 * PI / 180.0);
             shooterObj->angle = wrapAngleDeg(shooterObj->angle + n);
         }
-        if ((D_80093F08 & 2) && shooterAnimMask != D_80093EE1 && (shooterAnimMask & 0x1B) && shooterTryAltAnim(id0)) {
+        if ((playerStateBits & 2) && shooterAnimMask != D_80093EE1 && (shooterAnimMask & 0x1B) && shooterTryAltAnim(id0)) {
             return;
         }
     }
@@ -437,7 +437,7 @@ void func_8003EC10(s16 arg0) {
     if (objHasFlagBits(shooterObj, 0x40)) {
         objClearFlagBits(shooterObj, 0x40);
         if (!test(0x80000)) {
-            switch ((u16) func_8006BEC4() % 5) {
+            switch ((u16) randomU16() % 5) {
             case 0:
                 snd = 0x12;
                 break;
@@ -463,7 +463,7 @@ void func_8003EC10(s16 arg0) {
         startRumble(0);
         if (!test(0x80000)) {
             if (!test(0x20)) {
-                if (func_8006BEC4() & 1) {
+                if (randomU16() & 1) {
                     D_80093EFC = 8;
                 } else {
                     D_80093EFC = 0;

@@ -13,7 +13,7 @@ void func_80004244(s32, u16);
 void playSoundAt(s32, s32, s32);
 void showMessage(void);
 s32 closeMessage(void);
-s32 func_8006BEC4(void);
+s32 randomU16(void);
 extern u8 menuPendingFlags;
 
 /* Per-frame menu input. Returns 1 when the selected slot changed, 2 when the menu is idle and no pending state needs handling, otherwise 0. Button 0x8000 is A. */ s32 updateMenuInput(void) {
@@ -40,7 +40,7 @@ extern u8 menuPendingFlags;
         if (closeMessage() & 0xFF) {
             return 0;
         }
-        choice = func_8006BEC4() & 3;
+        choice = randomU16() & 3;
         switch (choice) {
         case 0:
             sound = 0x7D;

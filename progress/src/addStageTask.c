@@ -1,7 +1,7 @@
 s32 func_80056F98(void *, s32);
 void func_80056FAC(void *, s32, s32);
 int func_80056FC0(char *);
-void func_8005A510(s32, s32, s32);
+void initStageTask(s32, s32, s32);
 void func_8005A5C8(s32);
 s32 taskAlloc(s32);
 void taskPoolFree(s32);
@@ -15,7 +15,7 @@ s32 addStageTask(s32 id, s32 param) {
 
     task = taskAlloc(0x2C);
     if (task != 0) {
-        func_8005A510(task, id, param);
+        initStageTask(task, id, param);
         slot = 0;
 for (;;)
 {

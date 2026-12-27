@@ -48,7 +48,7 @@ M2C_UNK func_8005D954(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D95C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCameraFollowInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DAA4(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005DB14(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptStartCameraPath(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DBC8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCameraSetFollowGoal(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DD40(s32, s32, M2C_UNK);           /* extern */
@@ -75,7 +75,7 @@ M2C_UNK func_8005EA54(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAttachActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EC8C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005ED38(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005EDCC(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EE80(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EEF8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EF24(s32, s32, M2C_UNK);           /* extern */
@@ -302,7 +302,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005ED38(arg0, arg1, arg2);
         return;
     case 0x8F:
-        func_8005EDCC(arg0, arg1, arg2);
+        scriptSetInteractor(arg0, arg1, arg2);
         return;
     case 0x90:
         func_8005EE80(arg0, arg1, arg2);
@@ -512,7 +512,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_800606C4(arg0, arg1, arg2);
         return;
     case 0xD4:
-        func_8005DB14(arg0, arg1, arg2);
+        scriptStartCameraPath(arg0, arg1, arg2);
         return;
     case 0xD5:
         func_8005E0B8(arg0, arg1, arg2);

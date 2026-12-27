@@ -11,7 +11,7 @@ u8 areaRectVisible(s16, s16, s16, s16);
 u8 pointInVisibleArea(s16, s16);
 void func_800378B8(Packet **, Slot *);
 void addDepthSortEntry(void *, u16);
-u16 func_8006395C(s16);
+u16 radarBlipFlags(s16);
 f32 cosRad(f32);
 f32 sinRad(f32);
 u32 getFrameCount(void);
@@ -277,7 +277,7 @@ void func_800360B8(Packet **arg0) {
             case 6:
             case 13:
                 if (areaRectVisible(p->a.x, p->a.z, p->b.x, p->b.z)) {
-                    if ((func_8006395C(p->tex) & 8) || (func_8006395C(p->tex) & 2)) {
+                    if ((radarBlipFlags(p->tex) & 8) || (radarBlipFlags(p->tex) & 2)) {
                         addDepthSortEntry(p, 3);
                     } else {
                         func_800378B8(&gfx, p);

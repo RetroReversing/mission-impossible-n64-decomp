@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK clearCameraMode(M2C_UNK);                     /* extern */
-s32 func_8006BEC4();                                /* extern */
+s32 randomU16();                                /* extern */
 M2C_UNK startRumble(M2C_UNK);                     /* extern */
 extern s32 cameraShakeFrames;
 extern f32 camState;
@@ -40,12 +40,12 @@ void updateCameraShake(void) {
     s32 frames;
 
     if (camMode & 0x10) {
-        viewOrigin = camSnapX + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        viewOriginY = camRailParam + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        viewOriginZ = camSnapZ + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        camState = camDesiredX + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        camPosY = camDesiredY + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        camPosZ = camDesiredZ + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        viewOrigin = camSnapX + ((((f32) (randomU16() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        viewOriginY = camRailParam + ((((f32) (randomU16() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        viewOriginZ = camSnapZ + ((((f32) (randomU16() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        camState = camDesiredX + ((((f32) (randomU16() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        camPosY = camDesiredY + ((((f32) (randomU16() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        camPosZ = camDesiredZ + ((((f32) (randomU16() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         startRumble(0);
         frames = cameraShakeFrames + 1;
         cameraShakeFrames = frames;

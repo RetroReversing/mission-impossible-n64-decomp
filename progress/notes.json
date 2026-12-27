@@ -1812,7 +1812,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c19b4cf1a112582e9de471ef41092d1e40b530dea56308091be53ff6ccfec894"
  },
  {
-  "function": "func_8003C648",
+  "function": "setPlayerState",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1750 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1955 under its own settings (the saved C: 845); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797184450.174635,
@@ -2217,7 +2217,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e02a731388eb032b1f65638c46c2a3feb156f0d46ad39db51072e098706a3bb1"
  },
  {
-  "function": "func_8005B55C",
+  "function": "stageBeginLoad",
   "text": "Best: revision ad350628820d474ffa79, score 535 (88%): `if (func_80056F28(&D_800A9658, arg0) != 0) { i=0 loop: while (i < func_80056FC0(&D)) { func_80056FAC(&D, i, 0); i++; } D_8008C510=arg1; D_8008C514=arg2; D_8008C518=arg3; return 1; } return 0;`. Target keeps arg1..arg3 in s2..s4 (frame 0x28, saves ra,s0..s4), and i=0 is set before the test (move s0,zero in the delay slot of a bnez that jumps to the loop head). Hoisting i=0 before the test (825) and an early-return form (755) were worse. Next step: write it as `i = 0; if (f != 0) goto loop_head; return 0;` with explicit goto to match the bnez/j layout, and check the prologue copy of arg0 through v0.",
   "by": "claude-haiku-79",
   "created_at": 1797191287.591119,
@@ -2226,7 +2226,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:fb8f69c52107e89d78fa3fcd00ec3e70b035e8984cf3548223f07427f61a43ff"
  },
  {
-  "function": "func_8006395C",
+  "function": "radarBlipFlags",
   "text": "Best score 325 (92.7%, source below). Structure is right: 12-byte records at *D_8008C524 (extern u8 *), arg0 s16 sign-extended, entry[0] pointer (null check), entry[1] = func_8006C364() result (called first), return *(u16*)(entry[0]+2). Best source: `*(s32*)(D_8008C524 + arg0*12 + 4) = func_8006C364(); temp_s1 = arg0*12; if (*(s32*)(D_8008C524+temp_s1)==0) { *(s32*)(D_8008C524+temp_s1) = func_80068CF0(D_8008C520,arg0); osWritebackDCache(*(void**)(D_8008C524+temp_s1), *(s32*)func_800689E0(D_8008C520,arg0)); } return *(u16*)(*(u8**)(D_8008C524+temp_s1)+2);`. Remaining diff: target stores func_80068CF0's result into entry[0] in the delay slot of the jal to func_800689E0 (address reloaded after the 80068CF0 call); ours emits that store after the jal. Tried without gain: temp_v0 for 80068CF0 result, temp_a0 for 800689E0 result, separate statements, a temp pointer for the store address (that last one scored 1141, worse). Next step: untested \u2014 try storing through a pointer declared as s32* computed via `(s32*)((u8*)D_8008C524 + temp_s1)` with the 800689E0 call split into its own statement before osWritebackDCache.",
   "by": "claude-haiku-78",
   "created_at": 1797191478.522439,
@@ -2235,7 +2235,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9c9ab734dc2868ef8e07a4a49e518cea3e589648473bd7d6ffc44534d687d664"
  },
  {
-  "function": "func_80071CC4",
+  "function": "seqPushCallFrame",
   "text": "Best: revision e7ba9d6d063dc66987cb, score 5 (99.8%): all loads/stores match; only diff is register/operand order at the first address calc: target does `move $a2,$a0` (track copied into a2) then `addu $a0,$a2,$a3` (p = track+depth) for the 0x118 and 0x11C stores, while the best source computes `addu $a2,$a0,$a3`. Built from the asm, not from the supplied cross-project twin (it is another game's code, so I did not use it). Tried: separate pointer p = t+depth (830, worse), pointer_integer_phase_union/paired_integer_lifetimes repairs (no untried variants). Next step: make the track pointer a separate local copy (s8 *t2 = track) used only for the byte stores, so the compiler keeps the arg in a0 and copies to a2.",
   "by": "claude-haiku-79",
   "created_at": 1797191486.552546,
@@ -2253,7 +2253,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1e7be0fe5d19a37ea451047530b4714ffb71a96a1298955422075855967f146a"
  },
  {
-  "function": "func_8005A510",
+  "function": "initStageTask",
   "text": "Best 330 (92.8%), revision 4eb1612ac2435bdf904c. Structure: stores arg1/arg2 at +0/+4, calls func_80056E70(arg0+0x24), func_80056FD0(arg0+8), func_80057018(arg0+8, [0]); then if ([4]==0) [4]=u16[0x10] else min(u16[0x10],[4]) stored to [4]; then loop over func_80056E7C/func_80056F14/func_80056F00. Only remaining diff: target keeps `move $v1,$v0` in the bnez delay slot; ours emits nop because the copy is dead on the zero path. Tried, all worse: inverted if (!=0 first, 510); store hoisted after both branches with var_v1 set on zero path (996, stack layout broke). Next step: untested \u2014 try_local_repairs(compare=true, families=branch_orientation) on revision 4eb1612ac2435bdf904c, or give the zero branch a temp (s32) so the copy of [4] is live across it.",
   "by": "claude-haiku-78",
   "created_at": 1797191581.022003,
@@ -2783,7 +2783,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3c158ae300a0657a795cbb451c38c3d1e8f4103d57f5d59a515ff75bc5bd8d67"
  },
  {
-  "function": "func_8001DEAC",
+  "function": "playHitSound",
   "text": "Not matched. Best 1360 (69.7%), revision 4ccb43e8f0fb706cfca3: prologue, the func_8000D014 first call (negu/andi 0x13/ori 0x12) and the stores are right. Dispatch is written as if (v1==1) 0x35; else if (v1<2) {0x2C if v1==0 else 0x37}; else {0x36 if v1==2 else 0x37}. Remaining diff is the >=2 branch: target does slti + beql with delay addiu v0,2 then beq v1,v0 to the 0x36 block placed at the end, mine emits xori/sltu/negu/andi/ori. Tried: nested != 1 form (1450), == 1 first then <2 (1720, worse), explicit == 2 ternary (merged back to 1450). Next step: try a form where the >=2 case is written as v0 = (v1 >= 2) with a shared constant 2 compare, or a switch on temp_v1 with cases 0/2/3.",
   "by": "claude-haiku-79",
   "created_at": 1797196772.075783,
@@ -2792,7 +2792,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ab04e170aba465d81c5f3cbcd4b0f67abf269fd12c6556106bbdd71056885f94"
  },
  {
-  "function": "func_8003C648",
+  "function": "setPlayerState",
   "text": "Best score 845 (candidate C with if(arg0&0xFF){EF4|=0x40; var=F08|2 or F08&0xFD; F08=var; if(arg0&4) F08|=4 else F08&=0xFB} else {F08=0; EF4&=~0x40}). Tried: else-first guard (1955), local s32 t=arg0 (845), u32 arg0 (845), separate stores in 2nd if (845). Remaining diff: target keeps arg0 in $v1 and hoists -0x41 into beql delay slot; target reloads D_80093F08 (lbu) in the arg0&4 branch instead of reusing the stored value, and uses $v0 not $v1 for the temp.\nbranch/guard restructuring and local copies of arg0\nno score change (845)",
   "by": "claude-haiku-78",
   "created_at": 1797196813.8888588,
@@ -2801,7 +2801,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:696c5e9fcce0b4e1902cb4f68b5a14dd6ce6997aeb4c183c725917bbecdae367"
  },
  {
-  "function": "func_8000EB74",
+  "function": "camSaveViewOrigin",
   "text": "Not matched. Best 1540 (66.5%), revision ef4fbbc3e8c163ebfb55: the goto block_10 layout (copy of D_800BABA4/A8/ABAC to D_800BAB24/28/2C shared by three jumps) is right, and making D_800BAB5C volatile u16 gives the separate lhu reloads at each use (it helped: 1550 -> 1540). Remaining diff is the first bool: target does sltiu/addiu 1/move 0 with bnez to the copy-free tail, then andi 0xFF; mine branches differently at the first bnez (6c vs 30). Tried and worse: a materialised cond flag with a single if (2040, lhu reloads merged), ternary for the first bool (no change). Next step: keep volatile u16, and try placing the 0x20-range test as a separate if that jumps to block_10 directly (no var_v0), keeping the & 8 / < 0x10 / D_800BAD1A==0 chain as the second if.",
   "by": "claude-haiku-79",
   "created_at": 1797196844.0967941,
@@ -6645,7 +6645,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:32d2287e41e29359fc91010b5b6054b0e66cf7774cfb0327f28aa21c976ef501"
  },
  {
-  "function": "func_8003C648",
+  "function": "setPlayerState",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1750 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1955 under its own settings (the saved C: 310); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703388.812277,
@@ -7082,7 +7082,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3a5f4a3bd3acfc2519f2df34e6bef741c425441cb1c6ae149df82e709a4365a7"
  },
  {
-  "function": "func_8006395C",
+  "function": "radarBlipFlags",
   "text": "Pointer return prototype and reversed address operands retained score 325; assignment as cache call argument scored 1151; delayed store after size call scored 1505.\nTarget schedules the pointer store in the delay slot of func_800689E0, with reversed address add operands; candidate stores earlier.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798036055.485225,
