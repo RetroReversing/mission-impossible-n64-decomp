@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798341968.2324731,
- "revision": 2227,
+ "saved_at": 1798342046.107073,
+ "revision": 2228,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "382152:2147862728": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "scriptPlaceActorOnSpot",
+   "vram": 2147862728
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main": "common_main.h"
  },
  "functions": {
   "func_80000450": {
@@ -20475,6 +20489,12 @@
    "kind": "func"
   },
   {
+   "name": "drawCurrentAreaBlip",
+   "address": 2147644476,
+   "size": 260,
+   "kind": "func"
+  },
+  {
    "name": "updateBlinkTimers",
    "address": 2147644944,
    "size": 360,
@@ -31146,7 +31166,9 @@
   "__osInsertTimer": "os",
   "__osLeoInterrupt": "disk",
   "__osTimerInterrupt": "gfx",
+  "__osViInit": "os",
   "__scHandleRSP": "gfx",
+  "__scMain": "gfx",
   "__scSchedule": "gfx",
   "_loadBuffer": "audio",
   "_loadOutputBuffer": "audio",
