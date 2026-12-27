@@ -8,7 +8,7 @@ Code that came with the console's SDK or another library, not written for this g
 
 | Library | Version | Functions | Code |
 | --- | --- | --- | --- |
-| libultra |  | 120: `guLookAtHilite`, [alSynNew](../src/main/alSynNew.c "[[alSynNew]]"), [\_\_allocParam](../src/main/__allocParam.c "[[__allocParam]]"), [\_\_nextSampleTime](../src/main/__nextSampleTime.c "[[__nextSampleTime]]"), [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]"), … | 32,972 bytes |
+| libultra |  | 120: `guLookAtHilite`, [alSynNew](../src/main/alSynNew.c "[[alSynNew]]"), `__allocParam`, [\_\_nextSampleTime](../src/main/__nextSampleTime.c "[[__nextSampleTime]]"), [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]"), … | 32,972 bytes |
 | naudio |  | 34: [alInit](../src/main/alInit.c "[[alInit]]"), [alClose](../src/main/alClose.c "[[alClose]]"), [alHeapInit](../src/main/alHeapInit.c "[[alHeapInit]]"), [alAudioFrame](../src/main/alAudioFrame.c "[[alAudioFrame]]"), [\_collectPVoices](../src/main/_collectPVoices.c "[[_collectPVoices]]"), … | 11,992 bytes |
 | libc |  | 12: `strchr`, [sprintf](../src/main/sprintf.c "[[sprintf]]"), [proutSprintf](../src/main/proutSprintf.c "[[proutSprintf]]"), [\_frexpf](../src/main/_frexpf.c "[[_frexpf]]"), `_Printf`, … | 6,868 bytes |
 | libultra C library | libultra 2.0J–2.0L | 10: `alLink`, `alUnlink`, `alHeapDBAlloc`, `memcpy`, `alAuxBusPull`, … | 1,020 bytes |
@@ -50,7 +50,7 @@ None recognised.
 | `0x80072CE0` | `alHeapDBAlloc` | `alHeapDBAlloc` | libultra C library | Allocates memory from an audio heap, recording the caller's file and line in debug builds. | Exact bytes |
 | `0x80072D30` | [alSynNew](../src/main/alSynNew.c "[[alSynNew]]") | `alSynNew` | libultra | Initialises the synthesizer driver: its voices, physical voice pool, buses and effects, from a configuration. | Its name |
 | `0x80072FFC` | [alAudioFrame](../src/main/alAudioFrame.c "[[alAudioFrame]]") | `alAudioFrame` | naudio | Builds the audio command list for one frame of output samples; the game calls it every audio frame and passes the list to the RSP. | Its name |
-| `0x800731AC` | [\_\_allocParam](../src/main/__allocParam.c "[[__allocParam]]") | `__allocParam` | libultra | Takes a parameter-update record from the synthesizer's free list for scheduling voice changes. | Its name |
+| `0x800731AC` | `__allocParam` | `__allocParam` | libultra | Takes a parameter-update record from the synthesizer's free list for scheduling voice changes. | Its name |
 | `0x800731F0` | [\_collectPVoices](../src/main/_collectPVoices.c "[[_collectPVoices]]") | `_collectPVoices` | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
 | `0x80073244` | [\_freePVoice](../src/main/_freePVoice.c "[[_freePVoice]]") | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
 | `0x80073284` | `_timeToSamplesNoRound` | `_timeToSamplesNoRound` | naudio | Helper: converts microseconds to an output sample count without rounding. | Its name |
@@ -67,7 +67,7 @@ None recognised.
 | `0x80073900` | [alSynSetPan](../src/main/alSynSetPan.c "[[alSynSetPan]]") | `alSynSetPan` | libultra | Sets the stereo pan of a synthesizer voice. | Its name |
 | `0x80073990` | [alSynAllocFX](../src/main/alSynAllocFX.c "[[alSynAllocFX]]") | `alSynAllocFX` | libultra | Allocates an effects (reverb) bus on the synthesizer with the given configuration. | Its name |
 | `0x80073A30` | `func_80073A30` | `sqrtf` | libultra handwritten assembly |  | Exact bytes |
-| `0x80073B90` | [coss](../src/main/coss.c "[[coss]]") | `coss` | libultra | Returns the cosine of a 16-bit binary angle as a signed 16-bit fixed-point value. | Its name |
+| `0x80073B90` | `coss` | `coss` | libultra | Returns the cosine of a 16-bit binary angle as a signed 16-bit fixed-point value. | Its name |
 | `0x80073BC0` | [guLookAtF](../src/camera/guLookAtF.c "[[guLookAtF]]") | `guLookAtF` | libultra | Builds a floating-point viewing matrix from an eye position, look-at point and up vector. | Its name |
 | `0x80073F40` | `guLookAt` | `guLookAt` | libultra | Builds a fixed-point viewing matrix from an eye position, look-at point and up vector. | Its name |
 | `0x800742D0` | `guMtxF2L` | `guMtxF2L` | libultra C library | Converts a floating-point matrix to the RSP's fixed-point Mtx format. | Exact bytes |

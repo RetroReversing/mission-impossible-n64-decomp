@@ -31,5 +31,5 @@ Every byte of the game file by what it holds, unknown parts included.
 | 3d model | 8 | 391,102 bytes | 0 |
 | strings | 61 | 95,925 bytes | 44: `_Genld`, `_Litob`, `_Printf`, [\_\_nextSampleTime](../src/main/__nextSampleTime.c "[[__nextSampleTime]]"), [\_\_scAppendList](../src/main/__scAppendList.c "[[__scAppendList]]"), … |
 | repeated bytes | 398 | 68,436 bytes | 0 |
-| data | 1,193 | 54,228 bytes | 555: `_Ldtob`, `_Litob`, `_Printf`, `_Putfld`, [\_\_allocParam](../src/main/__allocParam.c "[[__allocParam]]"), … |
+| data | 1,193 | 54,228 bytes | 555: `_Ldtob`, `_Litob`, `_Printf`, `_Putfld`, `__allocParam`, … |
 | image | 7 | 4,531 bytes | 0 |
