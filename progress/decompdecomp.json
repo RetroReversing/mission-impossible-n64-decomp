@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798336738.7372422,
- "revision": 2055,
+ "saved_at": 1798336778.2172081,
+ "revision": 2057,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1985,11 +1985,10 @@
    "readable": false,
    "build": "src/main/func_8001F050.c"
   },
-  "func_8001F1CC": {
+  "collectNearbyAreas": {
    "vram": 2147611084,
    "matched_by": "manual-4a2b792f1b7f4e78",
-   "readable": false,
-   "build": "src/main/func_8001F1CC.c"
+   "readable": false
   },
   "func_8001F3E8": {
    "vram": 2147611624,
@@ -4383,10 +4382,10 @@
    "matched_by": "manual-bc8a10a784bd46de",
    "readable": false
   },
-  "func_8004C1E0": {
+  "drawChoiceMenu": {
    "vram": 2147795424,
    "matched_by": "manual-c6d8f6c037a348f4",
-   "readable": false
+   "readable": true
   },
   "drawEntryMenu": {
    "vram": 2147795964,
@@ -9680,8 +9679,7 @@
   "sqrt": {
    "vram": 2148021056,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/sqrt.c"
+   "readable": true
   },
   "func_80083560": {
    "vram": 2148021600,
@@ -11479,7 +11477,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001F1CC",
+   "name": "collectNearbyAreas",
    "vram": 2147611084,
    "size": 540,
    "status": "open"
@@ -13993,7 +13991,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004C1E0",
+   "name": "drawChoiceMenu",
    "vram": 2147795424,
    "size": 540,
    "status": "open"
@@ -20394,6 +20392,12 @@
    "name": "getActorBounds",
    "address": 2147609532,
    "size": 648,
+   "kind": "func"
+  },
+  {
+   "name": "collectNearbyAreas",
+   "address": 2147611084,
+   "size": 540,
    "kind": "func"
   },
   {
@@ -29188,6 +29192,7 @@
   "cordicSinCos": "audio",
   "drawAnimatedObj": "gfx",
   "drawBoxQuad": "gfx",
+  "drawChoiceMenu": "menu",
   "drawEntryBoxGroup": "gfx",
   "drawEntryBoxes": "gfx",
   "drawEntryMenu": "menu",
@@ -29275,6 +29280,7 @@
   "showImageScreen": "menu",
   "smoothPathRoute": "ai",
   "snapCameraToRail": "camera",
+  "sqrt": "ai",
   "startActorPairCam": "camera",
   "startCameraPath": "camera",
   "startEntityMove": "camera",

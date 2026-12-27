@@ -14,7 +14,7 @@ extern Msg menuItems[];
 char *getString(s32);
 Save *func_8004634C(void);
 u8 func_800463AC(s16);
-void func_8004C1E0(s32 *, s16, u16);
+void drawChoiceMenu(s32 *, s16, u16);
 void func_80051DD8(s32 *, s16, s16, s16, s16);
 void func_8005227C(s32 *, s16, s16, s16, s16, char *);
 void drawTitleText(s32 *, s32);
@@ -117,7 +117,7 @@ void func_8004A740(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5, Sav
         func_8005227C(&g, 0xA2, 0x59, 0x72, 0x61, getString(0x42F));
     }
     if (arg4 & 2) {
-        func_8004C1E0(&g, arg5, 0x274);
+        drawChoiceMenu(&g, arg5, 0x274);
     }
     func_8006C0D8(g);
 }

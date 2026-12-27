@@ -4,7 +4,7 @@ void func_8005227C(s32, s32, s32, s16, s32, s32);
 void setBlipPos(s16, s16, s16);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
-s32 func_8004C1E0(s32 *, s16, s32);
+s32 drawChoiceMenu(s32 *, s16, s32);
 s32 func_800527D4(s32 *, s32);
 s32 drawBlip(s32 *, s16, s32);
 s32 beginFrameDl();
@@ -62,7 +62,7 @@ extern u8 lastMenuSel;
         } while (*(s16 *)((u8 *)&D_80089B60 + ((s32)(row << 16) >> 13)) != 0);
     }
     if (showHint & 0xFF) {
-        func_8004C1E0(&dl, hintY, 0x1FA);
+        drawChoiceMenu(&dl, hintY, 0x1FA);
     }
     func_800527D4(&dl, func_80028820(titleId, *(u16 *)((u8 *)&menuTitles + (lastMenuSel * 6))));
     func_8006C0D8(dl);

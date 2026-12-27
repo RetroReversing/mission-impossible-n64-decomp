@@ -9,7 +9,7 @@ void getActorBounds(Actor *, V3 *, f32 *, f32);
 u8 func_8001EE44(V3 *, Wall *, f32);
 u8 func_8001EFC0(V3 *, Wall *, V3 *);
 u8 func_8001F050(V3 *, Wall *, f32);
-s16 func_8001F1CC(V3 *, s16 *, V3 *);
+s16 collectNearbyAreas(V3 *, s16 *, V3 *);
 void worldToCell(SV3 *);
 s16 func_8001F738(Actor *);
 u8 func_8001F91C(Actor *, V3 *, V3 *, f32, s16, u8);
@@ -75,7 +75,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
     pts[3].z = pts[2].z;
     pts[4].x = pts[2].x;
     pts[4].z = pts[1].z;
-    n = func_8001F1CC(pts, areas, arg1);
+    n = collectNearbyAreas(pts, areas, arg1);
     if (func_80002624(arg0, 2)) {
         pos.x = body->p[0].x - arg0->pos.x;
         pos.z = body->p[0].z - arg0->pos.z;
