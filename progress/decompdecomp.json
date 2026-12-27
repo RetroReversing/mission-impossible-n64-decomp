@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798350449.674651,
- "revision": 2454,
+ "saved_at": 1798350658.9046998,
+ "revision": 2458,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -94,7 +94,7 @@
    ]
   },
   "488164:2147968740": {
-   "function": "func_800766E4",
+   "function": "acquirePiAccess",
    "vram": 2147968740,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -352,11 +352,10 @@
    "matched_by": "manual-7367f20ce22a4541",
    "readable": true
   },
-  "func_80001D68": {
+  "updateObjAnimProgress": {
    "vram": 2147491176,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80001D68.c"
+   "readable": true
   },
   "drawModelObj": {
    "vram": 2147491280,
@@ -5864,11 +5863,10 @@
    "matched_by": "manual-4057a474d8c84993",
    "readable": true
   },
-  "func_8005E7DC": {
+  "scriptSetInteractorHalfword": {
    "vram": 2147870684,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005E7DC.c"
+   "readable": true
   },
   "scriptSetInteractorPos": {
    "vram": 2147870792,
@@ -5953,11 +5951,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005F1A0": {
+  "scriptClearInteractorLink": {
    "vram": 2147873184,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F1A0.c"
+   "readable": true
   },
   "scriptSetObjSound": {
    "vram": 2147873292,
@@ -7244,7 +7241,7 @@
   "setCurFont": {
    "vram": 2147935068,
    "matched_by": "manual-5f8ae2b05add4175",
-   "readable": false
+   "readable": true
   },
   "loadFont": {
    "vram": 2147935176,
@@ -8117,11 +8114,10 @@
    "readable": false,
    "build": "src/main/func_80076690.c"
   },
-  "func_800766E4": {
+  "acquirePiAccess": {
    "vram": 2147968740,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800766E4.c"
+   "readable": true
   },
   "func_80076750": {
    "vram": 2147968848,
@@ -8682,7 +8678,7 @@
   "siWriteWordChecked": {
    "vram": 2148002000,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osSiRawStartDma": {
    "vram": 2148002112,
@@ -8692,13 +8688,12 @@
   "func_8007EA00": {
    "vram": 2148002304,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007EA00.c"
+   "readable": false
   },
   "__osSiGetAccess": {
    "vram": 2148002388,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osSiRelAccess": {
    "vram": 2148002496,
@@ -8965,18 +8960,17 @@
   "mathLibError": {
    "vram": 2148022256,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80083BD0": {
    "vram": 2148023248,
    "best_score": 950,
    "best_by": "autopilot"
   },
-  "func_80083E50": {
+  "mathErrorHook": {
    "vram": 2148023888,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80083E50.c"
+   "readable": false
   }
  },
  "function_headers": {
@@ -9024,7 +9018,7 @@
    "status": "open"
   },
   {
-   "name": "func_80001D68",
+   "name": "updateObjAnimProgress",
    "vram": 2147491176,
    "size": 104,
    "status": "open"
@@ -15264,7 +15258,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005E7DC",
+   "name": "scriptSetInteractorHalfword",
    "vram": 2147870684,
    "size": 108,
    "status": "open"
@@ -15366,7 +15360,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F1A0",
+   "name": "scriptClearInteractorLink",
    "vram": 2147873184,
    "size": 108,
    "status": "open"
@@ -17880,7 +17874,7 @@
    "status": "open"
   },
   {
-   "name": "func_800766E4",
+   "name": "acquirePiAccess",
    "vram": 2147968740,
    "size": 108,
    "status": "open"
@@ -19152,7 +19146,7 @@
    "status": "asm"
   },
   {
-   "name": "func_80083E50",
+   "name": "mathErrorHook",
    "vram": 2148023888,
    "size": 8,
    "status": "open"
@@ -19205,6 +19199,12 @@
    "name": "drawAnimatedObj",
    "address": 2147489948,
    "size": 1228,
+   "kind": "func"
+  },
+  {
+   "name": "updateObjAnimProgress",
+   "address": 2147491176,
+   "size": 104,
    "kind": "func"
   },
   {
@@ -22682,6 +22682,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetInteractorHalfword",
+   "address": 2147870684,
+   "size": 108,
+   "kind": "func"
+  },
+  {
    "name": "scriptSetInteractorPos",
    "address": 2147870792,
    "size": 212,
@@ -24302,6 +24308,12 @@
    "kind": "func"
   },
   {
+   "name": "acquirePiAccess",
+   "address": 2147968740,
+   "size": 108,
+   "kind": "func"
+  },
+  {
    "name": "osPiStartDma",
    "address": 2147968896,
    "size": 168,
@@ -25424,6 +25436,12 @@
    "kind": "func"
   },
   {
+   "name": "mathErrorHook",
+   "address": 2148023888,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "cycleAnimIdx",
    "address": 2148032896,
    "size": 16,
@@ -26285,6 +26303,12 @@
    "name": "osViModeTable",
    "address": 2148070464,
    "size": 3360,
+   "kind": "data"
+  },
+  {
+   "name": "siAccessQueueInited",
+   "address": 2148073824,
+   "size": 16,
    "kind": "data"
   },
   {
@@ -27554,6 +27578,12 @@
    "kind": "bss"
   },
   {
+   "name": "__osSiAccessBuf",
+   "address": 2148169248,
+   "size": 16,
+   "kind": "bss"
+  },
+  {
    "name": "emptySlotRingLen",
    "address": 2148169280,
    "size": 1040,
@@ -27647,6 +27677,12 @@
    "name": "blockedMask",
    "address": 2148176388,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "mathErrno",
+   "address": 2148176392,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -28493,6 +28529,12 @@
    "name": "gameThread",
    "address": 2148249712,
    "size": 432,
+   "kind": "bss"
+  },
+  {
+   "name": "__osSiAccessQueue",
+   "address": 2148250144,
+   "size": 24,
    "kind": "bss"
   },
   {
@@ -31981,7 +32023,7 @@
   },
   {
    "address": 2148149108,
-   "type": "FontTable *",
+   "type": "Hdr *",
    "source": "match"
   },
   {
@@ -33445,6 +33487,7 @@
   "_pullSubFrame": "audio",
   "_saveBuffer": "audio",
   "acquireAnimBank": "audio",
+  "acquirePiAccess": "os",
   "actorInitTask": "ai",
   "actorStartMove": "ai",
   "addCamAngleLimit": "camera",
@@ -33748,6 +33791,7 @@
   "makeYRotMatrix": "gfx",
   "markVisibleRooms": "camera",
   "mathCos": "math",
+  "mathLibError": "math",
   "mathSin": "math",
   "mathTan": "math",
   "memCompare": "save",
@@ -33910,6 +33954,7 @@
   "scriptCameraSetFollowGoal": "ai",
   "scriptCheckActorValue": "ai/script",
   "scriptCheckAttackHit": "ai",
+  "scriptClearInteractorLink": "ai/script",
   "scriptClearObjFlags": "ai/script",
   "scriptDeactivateActor": "ai",
   "scriptDumpStack": "ai/script",
@@ -33957,6 +34002,7 @@
   "scriptSetInteractorByte": "ai/script",
   "scriptSetInteractorByte13": "ai/script",
   "scriptSetInteractorFlags": "ai/script",
+  "scriptSetInteractorHalfword": "ai/script",
   "scriptSetInteractorParam": "ai/script",
   "scriptSetInteractorPos": "ai",
   "scriptSetInteractorState": "ai/script",
@@ -34007,6 +34053,7 @@
   "setCameraSnapTarget": "camera",
   "setCameraTargets": "camera",
   "setCameraTrack": "camera",
+  "setCurFont": "gfx",
   "setEntryBounds": "collision",
   "setGadgetActive": "ai",
   "setInteractorField": "ai",
@@ -34045,6 +34092,7 @@
   "showSubtitle": "gfx",
   "showTimedMessage": "hud",
   "siReadWordChecked": "os",
+  "siWriteWordChecked": "os",
   "sinRad": "math",
   "sinf": "math",
   "smoothPathRoute": "ai",
@@ -34123,6 +34171,7 @@
   "updateMenuFade": "menu",
   "updateMenuInput": "menu",
   "updateMenuScreen": "menu",
+  "updateObjAnimProgress": "gfx",
   "updateObjAnims": "ai",
   "updateObjBounds": "collision",
   "updateObjDisplay": "gfx",

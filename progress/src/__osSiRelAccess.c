@@ -74,8 +74,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_800BB220;
+extern M2C_UNK __osSiAccessQueue;
 
 void __osSiRelAccess(void) {
-    osSendMesg(&D_800BB220, 0, 0);
+    osSendMesg(&__osSiAccessQueue, 0, 0);
 }

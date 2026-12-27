@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80083E50();
-extern s32 D_800A9208;
+s32 mathErrorHook();
+extern s32 mathErrno;
 
-f64 mathLibError(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {
+/* Libm error entry: passes the error record to mathErrorHook, and if it is not handled, sets mathErrno to ERANGE (0x22) for overflow/underflow or EDOM (0x21) otherwise. Returns retVal. */ f64 mathLibError(s32 errType, s32 errArg1, s32 errArg2, s32 errArg3, f64 errVal, f64 retVal) {
     struct {
         s32 f10;
         s32 f14;
@@ -29,14 +29,14 @@ f64 mathLibError(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {
         f64 f28;
     } __repair_frame;
 
-    __repair_frame.f10 = arg0;
-    __repair_frame.f14 = arg1;
-    __repair_frame.f18 = arg2;
-    __repair_frame.f1C = arg3;
-    __repair_frame.f20 = arg4;
-    __repair_frame.f28 = arg6;
-    if (func_80083E50(&__repair_frame) == 0) {
-        D_800A9208 = ((u32) (arg0 - 3) < 2U) ? 0x22 : 0x21;
+    __repair_frame.f10 = errType;
+    __repair_frame.f14 = errArg1;
+    __repair_frame.f18 = errArg2;
+    __repair_frame.f1C = errArg3;
+    __repair_frame.f20 = errVal;
+    __repair_frame.f28 = retVal;
+    if (mathErrorHook(&__repair_frame) == 0) {
+        mathErrno = ((u32) (errType - 3) < 2U) ? 0x22 : 0x21;
     }
     return __repair_frame.f28;
 }

@@ -378,7 +378,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d385ea958660ee18c9ca08f91190fdbcc8caa929456b56434d3aacf73455dc7e"
  },
  {
-  "function": "func_80083E50",
+  "function": "mathErrorHook",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875391.296628,

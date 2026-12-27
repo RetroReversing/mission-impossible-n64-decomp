@@ -35,7 +35,7 @@
 <g><title>drawAnimatedObj: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80001D68: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateObjAnimProgress: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawModelObj: {&#x27;matched&#x27;: 1}</title>
@@ -3155,7 +3155,7 @@
 <g><title>scriptSetActorWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E7DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorHalfword: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetInteractorPos: {&#x27;matched&#x27;: 1}</title>
@@ -4463,7 +4463,7 @@
 <g><title>func_80076690: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800766E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>acquirePiAccess: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80076750: {&#x27;matched&#x27;: 1}</title>
@@ -5099,7 +5099,7 @@
 <g><title>fix64ToDouble: {&#x27;aside&#x27;: 1}</title>
 <rect x="150.000" y="370" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80083E50: {&#x27;matched&#x27;: 1}</title>
+<g><title>mathErrorHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 </g></svg>

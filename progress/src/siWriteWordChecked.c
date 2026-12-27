@@ -51,13 +51,13 @@ extern M2C_UNK D_800934F0;
 extern M2C_UNK D_800934F4;
 extern M2C_UNK D_A0000000;
 
-s32 siWriteWordChecked(s32 arg0, s32 arg1) {
-    if (arg0 & 3) {
+/* Writes one word to a serial interface (PIF) address, failing with -1 if the interface is busy. The address must be word aligned. */ s32 siWriteWordChecked(s32 addr, s32 value) {
+    if (addr & 3) {
         debugAssertFail(&D_800934F0, &D_800934F4, 0x34);
     }
     if (siIsBusy() != 0) {
         return -1;
     }
-    *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;
+    *(volatile u32 *)(addr | 0xA0000000U) = value;
     return 0;
 }
