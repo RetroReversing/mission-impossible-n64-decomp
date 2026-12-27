@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798341552.107372,
- "revision": 2217,
+ "saved_at": 1798341772.288794,
+ "revision": 2222,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1198,20 +1198,17 @@
   "func_8000E100": {
    "vram": 2147541248,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000E100.c"
+   "readable": false
   },
   "func_8000E13C": {
    "vram": 2147541308,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8000E13C.c"
+   "readable": false
   },
-  "func_8000E1D4": {
+  "pollMenuDirections": {
    "vram": 2147541460,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/main/func_8000E1D4.c"
+   "readable": true
   },
   "getButtonsPressed": {
    "vram": 2147541728,
@@ -1221,8 +1218,7 @@
   "func_8000E2EC": {
    "vram": 2147541740,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000E2EC.c"
+   "readable": false
   },
   "func_8000E2F8": {
    "vram": 2147541752,
@@ -1254,11 +1250,10 @@
    "readable": false,
    "build": "src/main/func_8000E380.c"
   },
-  "func_8000E388": {
+  "ageCacheEntries": {
    "vram": 2147541896,
    "matched_by": "manual-69dbba78c3204995",
-   "readable": false,
-   "build": "src/main/func_8000E388.c"
+   "readable": true
   },
   "cacheFindSlot": {
    "vram": 2147542168,
@@ -1600,17 +1595,17 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "func_80012224": {
+  "camComputeTrackStep": {
    "vram": 2147557924,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "camStepTracks": {
    "vram": 2147558196,
    "matched_by": "manual-d1f49491be1d43e7",
    "readable": true
   },
-  "func_80012520": {
+  "camGetPathPoint": {
    "vram": 2147558688,
    "matched_by": "claude-haiku-78",
    "readable": false
@@ -2014,11 +2009,10 @@
    "readable": false,
    "build": "src/main/func_80020890.c"
   },
-  "func_80020898": {
+  "findActorBelow": {
    "vram": 2147616920,
    "matched_by": "manual-7d22070b54eb44f1",
-   "readable": false,
-   "build": "src/main/func_80020898.c"
+   "readable": true
   },
   "updateAxisReversal": {
    "vram": 2147617192,
@@ -2413,20 +2407,17 @@
   "func_8002864C": {
    "vram": 2147649100,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8002864C.c"
+   "readable": false
   },
   "func_80028670": {
    "vram": 2147649136,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80028670.c"
+   "readable": false
   },
   "func_80028694": {
    "vram": 2147649172,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80028694.c"
+   "readable": false
   },
   "func_800286B8": {
    "vram": 2147649208,
@@ -2434,17 +2425,15 @@
    "readable": false,
    "build": "src/main/func_800286B8.c"
   },
-  "func_800286D4": {
+  "splitTextLines": {
    "vram": 2147649236,
    "matched_by": "manual-96cf630e0f504cb1",
-   "readable": false,
-   "build": "src/main/func_800286D4.c"
+   "readable": true
   },
   "func_800287E0": {
    "vram": 2147649504,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800287E0.c"
+   "readable": false
   },
   "func_80028804": {
    "vram": 2147649540,
@@ -5135,11 +5124,10 @@
    "readable": false,
    "build": "src/main/func_80056FFC.c"
   },
-  "func_80057018": {
+  "readSoolHeader": {
    "vram": 2147840024,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80057018.c"
+   "readable": true
   },
   "func_80057128": {
    "vram": 2147840296,
@@ -5366,8 +5354,7 @@
   "func_800592E8": {
    "vram": 2147848936,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800592E8.c"
+   "readable": false
   },
   "func_80059384": {
    "vram": 2147849092,
@@ -5668,8 +5655,7 @@
   "func_8005A510": {
    "vram": 2147853584,
    "matched_by": "manual-305f0a1dd6d540a3",
-   "readable": false,
-   "build": "src/main/func_8005A510.c"
+   "readable": false
   },
   "func_8005A5C8": {
    "vram": 2147853768,
@@ -5754,8 +5740,7 @@
   "func_8005B55C": {
    "vram": 2147857756,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_8005B55C.c"
+   "readable": false
   },
   "func_8005B610": {
    "vram": 2147857936,
@@ -8619,8 +8604,7 @@
   "__scHandleRSP": {
    "vram": 2147974396,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__scHandleRSP.c"
+   "readable": true
   },
   "__scHandleRDP": {
    "vram": 2147974668,
@@ -10339,7 +10323,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000E1D4",
+   "name": "pollMenuDirections",
    "vram": 2147541460,
    "size": 268,
    "status": "open"
@@ -10387,7 +10371,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000E388",
+   "name": "ageCacheEntries",
    "vram": 2147541896,
    "size": 272,
    "status": "open"
@@ -10765,7 +10749,7 @@
    "status": "open"
   },
   {
-   "name": "func_80012224",
+   "name": "camComputeTrackStep",
    "vram": 2147557924,
    "size": 272,
    "status": "open"
@@ -10777,7 +10761,7 @@
    "status": "open"
   },
   {
-   "name": "func_80012520",
+   "name": "camGetPathPoint",
    "vram": 2147558688,
    "size": 124,
    "status": "open"
@@ -11221,7 +11205,7 @@
    "status": "open"
   },
   {
-   "name": "func_80020898",
+   "name": "findActorBelow",
    "vram": 2147616920,
    "size": 272,
    "status": "open"
@@ -11683,7 +11667,7 @@
    "status": "open"
   },
   {
-   "name": "func_800286D4",
+   "name": "splitTextLines",
    "vram": 2147649236,
    "size": 268,
    "status": "open"
@@ -14653,7 +14637,7 @@
    "status": "open"
   },
   {
-   "name": "func_80057018",
+   "name": "readSoolHeader",
    "vram": 2147840024,
    "size": 272,
    "status": "open"
@@ -19995,9 +19979,21 @@
    "kind": "func"
   },
   {
+   "name": "pollMenuDirections",
+   "address": 2147541460,
+   "size": 268,
+   "kind": "func"
+  },
+  {
    "name": "getButtonsPressed",
    "address": 2147541728,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "ageCacheEntries",
+   "address": 2147541896,
+   "size": 272,
    "kind": "func"
   },
   {
@@ -20151,9 +20147,21 @@
    "kind": "func"
   },
   {
+   "name": "camComputeTrackStep",
+   "address": 2147557924,
+   "size": 272,
+   "kind": "func"
+  },
+  {
    "name": "camStepTracks",
    "address": 2147558196,
    "size": 492,
+   "kind": "func"
+  },
+  {
+   "name": "camGetPathPoint",
+   "address": 2147558688,
+   "size": 124,
    "kind": "func"
   },
   {
@@ -20337,6 +20345,12 @@
    "kind": "func"
   },
   {
+   "name": "findActorBelow",
+   "address": 2147616920,
+   "size": 272,
+   "kind": "func"
+  },
+  {
    "name": "updateAxisReversal",
    "address": 2147617192,
    "size": 436,
@@ -20514,6 +20528,12 @@
    "name": "closeMessage",
    "address": 2147648928,
    "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "splitTextLines",
+   "address": 2147649236,
+   "size": 268,
    "kind": "func"
   },
   {
@@ -21447,6 +21467,12 @@
    "kind": "func"
   },
   {
+   "name": "readSoolHeader",
+   "address": 2147840024,
+   "size": 272,
+   "kind": "func"
+  },
+  {
    "name": "engineError",
    "address": 2147840304,
    "size": 8,
@@ -21522,6 +21548,12 @@
    "name": "scriptMoveActorToSpot",
    "address": 2147862396,
    "size": 332,
+   "kind": "func"
+  },
+  {
+   "name": "scriptPlaceActorOnSpot",
+   "address": 2147862728,
+   "size": 268,
    "kind": "func"
   },
   {
@@ -24099,6 +24131,12 @@
    "kind": "data"
   },
   {
+   "name": "resourceReadFn",
+   "address": 2148058392,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "radarBlips",
    "address": 2148058404,
    "size": 4,
@@ -24531,6 +24569,24 @@
    "kind": "bss"
   },
   {
+   "name": "menuDirsHeld",
+   "address": 2148088272,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "menuDirsPressed",
+   "address": 2148088274,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "menuRepeatFrame",
+   "address": 2148088276,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "camRail",
    "address": 2148088288,
    "size": 4,
@@ -24540,6 +24596,12 @@
    "name": "nearbyObjs",
    "address": 2148088320,
    "size": 128,
+   "kind": "bss"
+  },
+  {
+   "name": "textBankTable",
+   "address": 2148088496,
+   "size": 16,
    "kind": "bss"
   },
   {
@@ -27153,7 +27215,7 @@
   },
   {
    "address": 2148058392,
-   "type": "s32",
+   "type": "ReadFn",
    "source": "match"
   },
   {
@@ -31013,6 +31075,7 @@
   "__osDevMgrMain": "disk",
   "__osLeoInterrupt": "disk",
   "__osTimerInterrupt": "gfx",
+  "__scHandleRSP": "gfx",
   "__scSchedule": "gfx",
   "_loadBuffer": "audio",
   "_loadOutputBuffer": "audio",
@@ -31027,6 +31090,7 @@
   "addWallPair": "collision",
   "adjustSlotValue": "camera",
   "advanceAnimTracks": "audio",
+  "ageCacheEntries": "disk",
   "alAdpcmPull": "audio",
   "alAudioFrame": "audio",
   "alEnvmixerPull": "audio",
@@ -31065,6 +31129,7 @@
   "buildModelDl": "gfx",
   "cacheAcquireBank": "audio",
   "camApplyTrackDeltas": "camera",
+  "camComputeTrackStep": "camera",
   "camFaceNearestTarget": "camera",
   "camSetPathPoint": "camera",
   "camStepTracks": "camera",
@@ -31127,6 +31192,7 @@
   "envelopeStep": "audio",
   "faceActorToward": "collision",
   "fastArccos": "math",
+  "findActorBelow": "collision",
   "findAreaHeight": "collision",
   "findPathAStar": "ai",
   "findPathRoute": "ai",
@@ -31205,7 +31271,9 @@
   "planEntityPath": "ai",
   "playAnim": "ai",
   "playSoundAt": "audio",
+  "pollMenuDirections": "menu",
   "pushOutOfNearbyActors": "collision",
+  "readSoolHeader": "disk",
   "refreshMenuUnlocks": "menu",
   "releaseCollisionSlot": "collision",
   "relocateSoundBank": "audio",
@@ -31279,6 +31347,7 @@
   "setSubtitle": "gfx",
   "shellSort": "math",
   "shooterTryAltAnim": "ai",
+  "showActiveSlotSubtitle": "menu",
   "showImageScreen": "menu",
   "showSubtitle": "gfx",
   "sinf": "math",
@@ -31291,6 +31360,7 @@
   "spawnBoxSmallPuffGrid": "gfx",
   "spawnParticle": "gfx",
   "spawnTask": "ai",
+  "splitTextLines": "gfx",
   "sqrt": "ai",
   "startActorPairCam": "camera",
   "startCamPathSegment": "camera",

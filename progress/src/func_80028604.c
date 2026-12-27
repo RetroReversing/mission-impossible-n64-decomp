@@ -20,13 +20,13 @@ s32 loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
 s32 loadBank(s32, M2C_UNK);                    /* extern */
 extern M2C_UNK D_30D890;
 extern M2C_UNK D_310280;
-extern s32 D_80093AB0;
+extern s32 textBankTable;
 extern s32 D_800A9508;
 
 void func_80028604(void) {
     s32 temp_v0;
 
     temp_v0 = loadArchive(&D_30D890, &D_310280);
-    D_80093AB0 = temp_v0;
+    textBankTable = temp_v0;
     D_800A9508 = loadBank(temp_v0, 0);
 }

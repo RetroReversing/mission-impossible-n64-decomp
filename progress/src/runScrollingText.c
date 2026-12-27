@@ -5,7 +5,7 @@ Font_ *getDefaultFont(void);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 void setTextBoxRect(s16, s16, s16, s16);
-u8 **func_800286D4(u8 *, u16 *);
+u8 **splitTextLines(u8 *, u16 *);
 void runBlipScreen(s16, s16, s16);
 void taskPoolFree(u8 **);
 void func_8006BF10(s32);
@@ -35,7 +35,7 @@ void runScrollingText(void) {
     u16 i;
 
     textBuf = func_800287E0();
-    lines = func_800286D4(textBuf, &lineCount);
+    lines = splitTextLines(textBuf, &lineCount);
     lineHeight = getDefaultFont()->unk4 + getDefaultFont()->unk5 + 1;
     scrollY = lineHeight * 2 + 0xCD;
     setCurFont(getDefaultFont());

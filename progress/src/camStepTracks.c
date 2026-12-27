@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80012224(s16); /* matched callee */
+void camComputeTrackStep(s16); /* matched callee */
 extern void *camTrackState;
 extern f32 cameraState[];
 extern f32 camSnapX[];
@@ -38,7 +38,7 @@ s32 camStepTracks(void) {
         } else {
             M2C_FIELD(camTrackState, s16 *, 0xC) = 1;
             M2C_FIELD(camTrackState, s16 *, 8) = (s16) ((u16) M2C_FIELD(camTrackState, s16 *, 8) + 1);
-            func_80012224(0);
+            camComputeTrackStep(0);
             camSnapX[0] += M2C_FIELD(camTrackState, f32 *, 0x14);
             camSnapX[1] += M2C_FIELD(camTrackState, f32 *, 0x18);
             camSnapX[2] += M2C_FIELD(camTrackState, f32 *, 0x1C);
@@ -58,7 +58,7 @@ s32 camStepTracks(void) {
         } else {
             M2C_FIELD(camTrackState, s16 *, 0xE) = 1;
             M2C_FIELD(camTrackState, s16 *, 0xA) = (s16) ((u16) M2C_FIELD(camTrackState, s16 *, 0xA) + 1);
-            func_80012224(1);
+            camComputeTrackStep(1);
             cameraState[0] += M2C_FIELD(camTrackState, f32 *, 0x20);
             cameraState[1] += M2C_FIELD(camTrackState, f32 *, 0x24);
             cameraState[2] += M2C_FIELD(camTrackState, f32 *, 0x28);

@@ -1,11 +1,11 @@
 u16 getButtonsPressed(void);
 void playSoundAt(s32, s32, s32);
-void func_8000E1D4(void);
+void pollMenuDirections(void);
 
 s32 func_800508B8(s32 arg0) {
     u16 temp_v1;
 
-    func_8000E1D4();
+    pollMenuDirections();
     temp_v1 = getButtonsPressed();
     if (arg0 & 0xFF) {
         if (temp_v1 & 0x200) {

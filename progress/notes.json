@@ -3447,7 +3447,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b5019f0ab67ffb8ac73dc85746f7c39ca47f503d696133bd8e08c65442337c5d"
  },
  {
-  "function": "func_800286D4",
+  "function": "splitTextLines",
   "text": "Best 961 (revision 11b310c126db5ea40b8e): two-pass byte loop (count '\\n' via p/end, then arr[i]=q with inline '\\n'/control-char zeroing). Remaining diff is frame and register layout: target saves s0..s3 with ra at 0x20 (arg0 in s2, arg1 in s3, count in s1, n in s0); ours puts ra at 0x24 (one extra stack slot) and assigns arg0 to s1. Tried: dropping p/end and using q plus an inline end pointer (1697, worse); the probe's try_local_repairs on the 961 revision was not run (candidate changed mid-batch). Next step: untested \u2014 make the first loop walk arg0 directly with end computed before the count loop, and declare arg1 (s16 *) before count so arg0 lands in s2.",
   "by": "claude-haiku-79",
   "created_at": 1797205316.332908,
@@ -3456,7 +3456,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5e6d1e56098bf744d4d7569f6afbb1fe7d2258664c0d5fdd251e37e3ef25bde5"
  },
  {
-  "function": "func_8000E388",
+  "function": "ageCacheEntries",
   "text": "Not matched. Best measured this claim: 2750 (struct-field version) and 3123 (u8 * version); the saved best 180 is from another draft I did not reproduce here. Target facts: records are 0x10 bytes starting at m8+2 (flags b0 at +0, b1 at +1, u32 at +2 compared with s3, u32 at +6 tested for zero); arg0 = {u16 n @0; u32 m4 @4; record ptr @8}. Loop: b0!=0 -> (b1 nonzero? b1=1), b0=0, s1++; else if w6==0 -> s1++; else (b1 nonzero? b1++), if ((m4!=0 && w2<s3) || b1>=3) func_8000E6B8(arg0, s1&0xFFFF); s1++. Frame is 0x28 with s0..s4 + ra, s4 holds the constant 1 for the sb. Next step: write the body with a u8 *p = recs+2 and constant 1 in a local, keep only s0..s4 live (drop extra locals), and copy the pre-loop s3 computation exactly as in the 180 draft.",
   "by": "claude-haiku-79",
   "created_at": 1797205438.876215,
@@ -3474,7 +3474,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:bb62ed01d9ce9c9b158d8522b8b5d680f927b97394226adac9cd1734214f8e6a"
  },
  {
-  "function": "func_80020898",
+  "function": "findActorBelow",
   "text": "Not matched. Structure verified: list = func_80003620() (pointer array); loop i < (s16)func_8000362C(); a = *pp; proceed if a != arg0 && a[0x12]==1; then if a.f1C < arg0.f1C: d2=(arg0.f18-a.f18)^2 (stored to stack 0x10), v=a.ptr(+4), d3=(arg0.f20-a.f20)^2 (stored to 0x18); if d2 < v.f10^2 and d3 < v.f18^2 return a; else pp++, i++; return NULL. My C at 2521 vs saved best 1846 (other draft). Blocking difference: target frame is 0x30 with s0,s1,s2,ra saved and d2/d3 spilled to 0x10/0x18 (f32 temps live across the loop). My version has frame 0x28 and s3 as a constant. Next step: keep d2 and d3 as the squared-result locals used only inside the inner ifs (not hoisted before the v load), and make i a pointer-count so only s0,s1,s2 are live.",
   "by": "claude-haiku-79",
   "created_at": 1797205495.126434,
@@ -6690,7 +6690,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dfc1c164a9a6c6c4f40584abaeb9fb64593a34c830f59a379cd050d1277f8408"
  },
  {
-  "function": "func_8000E388",
+  "function": "ageCacheEntries",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 775 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2128 under its own settings (the saved C: 180); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703399.218753,

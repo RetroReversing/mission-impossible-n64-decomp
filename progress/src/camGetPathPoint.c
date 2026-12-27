@@ -1,6 +1,6 @@
 extern s32 camTrackState;
 
-void func_80012520(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
+void camGetPathPoint(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
     s32 temp_v1;
 
     {

@@ -20,7 +20,7 @@ extern Act *D_800BAC74;
 extern u8 camUseOverride;
 void func_800040A0(Act *, s32);
 void func_8001066C(void);
-void func_80012520(s32, s16, f32 *, f32 *, f32 *);
+void camGetPathPoint(s32, s16, f32 *, f32 *, f32 *);
 void resetCameraView(void);
 void applyCameraMode(void);
 void func_8003A670(s32);
@@ -41,8 +41,8 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
         }
         if (arg0 == 0x4000) {
             if (camTrackState != NULL) {
-                func_80012520(0, *camTrackState->a - 1, &cameraState.eye.x, &cameraState.eye.y, &cameraState.eye.z);
-                func_80012520(1, *camTrackState->b - 1, &cameraState.at.x, &cameraState.at.y, &cameraState.at.z);
+                camGetPathPoint(0, *camTrackState->a - 1, &cameraState.eye.x, &cameraState.eye.y, &cameraState.eye.z);
+                camGetPathPoint(1, *camTrackState->b - 1, &cameraState.at.x, &cameraState.at.y, &cameraState.at.z);
                 viewOrigin = cameraState.eye.x;
                 viewOriginY = cameraState.eye.y;
                 viewOriginZ = cameraState.eye.z;

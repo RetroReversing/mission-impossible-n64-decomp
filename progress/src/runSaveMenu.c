@@ -1,6 +1,6 @@
 typedef struct { u16 id; s16 y; } Ent;
 extern Ent saveMenuItems[];
-void func_8000E1D4(void);
+void pollMenuDirections(void);
 u16 getButtonsPressed(void);
 u8 timerExpired(s32);
 void *getString(u16);
@@ -38,7 +38,7 @@ u16 func_8006E530(void);
         setBlipPos(0xED, 0, 0);
     }
     for (;;) {
-        func_8000E1D4();
+        pollMenuDirections();
         dl = beginFrameDl();
         func_8006C3A4(&dl);
         if (showBackground) {

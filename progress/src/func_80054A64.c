@@ -14,9 +14,9 @@
 /* identical to func_800264FC in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80046234 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_8000E388(void *); /* matched callee */
+void ageCacheEntries(void *); /* matched callee */
 extern void *animCache;
 
 void func_80054A64(void) {
-    func_8000E388(animCache);
+    ageCacheEntries(animCache);
 }

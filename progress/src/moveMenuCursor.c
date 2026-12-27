@@ -7,7 +7,7 @@ extern s16 (*D_8008AB14[])[10];
 extern u8 lastMenuPart;
 extern u8 lastMenuSel;
 void func_8000E100(void);
-void func_8000E1D4(void);
+void pollMenuDirections(void);
 u16 getButtonsPressed(void);
 u16 playSoundAt(u16, void *, u16);
 
@@ -41,7 +41,7 @@ s32 moveMenuCursor(s16 *index, Info2 **outItem, u8 reset, u8 useTableA) {
         *index = -1;
         func_8000E100();
     } else {
-        func_8000E1D4();
+        pollMenuDirections();
         buttons = getButtonsPressed();
         if (buttons & 0x200) {
             playSoundAt(0x53, 0, 0);
