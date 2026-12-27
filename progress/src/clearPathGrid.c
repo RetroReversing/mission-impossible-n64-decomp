@@ -19,15 +19,15 @@ extern f32 m2c_fbits;
 M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
-extern s32 pathNodeBuf;
-extern s32 pathWorkBuf;
-extern s32 D_800A7A54;
+extern s32 pathNodes;
+extern s32 pathNodeIndex;
+extern s32 pathNextNodeId;
 
 void clearPathGrid(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = pathGridWidth * pathGridHeight;
-    memset(pathNodeBuf, 0, arg0 * 0x18);
-    memset(pathWorkBuf, 0, temp_s0 * 2);
-    D_800A7A54 = 0;
+    memset(pathNodes, 0, arg0 * 0x18);
+    memset(pathNodeIndex, 0, temp_s0 * 2);
+    pathNextNodeId = 0;
 }

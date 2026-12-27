@@ -20,11 +20,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 pathCellFlagGrid;
-extern s32 pathNodeBuf;
-extern s32 pathWorkBuf;
+extern s32 pathNodes;
+extern s32 pathNodeIndex;
 
 void func_80007140(void) {
     taskPoolFree(pathCellFlagGrid);
-    taskPoolFree(pathNodeBuf);
-    taskPoolFree(pathWorkBuf);
+    taskPoolFree(pathNodes);
+    taskPoolFree(pathNodeIndex);
 }

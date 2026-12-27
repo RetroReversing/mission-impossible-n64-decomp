@@ -29,7 +29,9 @@ extern s32 subtitleExpireFrame;
 extern s32 timedMessageExpire;
 extern s32 subtitleText;
 
-void func_8002794C(void) {
+/* Switches back to the debug font and clears the subtitle and message state. The
+ * font data itself is left loaded (see resetMessageState). */
+void clearMessageState(void) {
     setCurFont(debugFont);
     messageSrc = 0;
     subtitleText = 0;

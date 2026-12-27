@@ -51,7 +51,7 @@ M2C_UNK func_8005DAA4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartCameraPath(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetCamPathPoint(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCameraSetFollowGoal(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005DD40(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetCameraRail(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DDB8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStorePoint(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStorePoint2(s32, s32, M2C_UNK);           /* extern */
@@ -254,7 +254,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetCamPathPoint(arg0, arg1, arg2);
         return;
     case 0x7E:
-        func_8005DD40(arg0, arg1, arg2);
+        scriptSetCameraRail(arg0, arg1, arg2);
         return;
     case 0x7F:
         func_8005EF98(arg0, arg1, arg2);

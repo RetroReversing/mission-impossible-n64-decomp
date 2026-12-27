@@ -38,7 +38,7 @@ extern Node *D_8009386C;
 extern Node *D_80093870;
 extern s32 D_800A8CD0;
 extern s32 D_800A984C;
-Node *func_80008EB0(s32);
+Node *getPathNode(s32);
 f64 sqrt(f64);
 
 /* A* search on the path grid from the request's start cell to goal cell. On success it writes the
@@ -52,7 +52,7 @@ s32 findPathAStar(Path *req, s32 goalX, s32 goalY, s32 *len, s32 unused, u16 *ou
 
     pathSearchGen++;
     goalKey = goalX + goalY * pathGridWidth;
-    D_80093860 = func_80008EB0(req->x0 + req->y0 * pathGridWidth);
+    D_80093860 = getPathNode(req->x0 + req->y0 * pathGridWidth);
     if (D_80093860 == NULL) {
         *len = 0;
         return 0;
@@ -101,7 +101,7 @@ s32 findPathAStar(Path *req, s32 goalX, s32 goalY, s32 *len, s32 unused, u16 *ou
             ny = cy + pathNeighbourDirs[i].y;
             if (ny < 0 || ny >= pathGridHeight) continue;
             if (pathGridOriginX.cells[nx + ny * pathGridWidth] & blockedMask) continue;
-            D_80093870 = func_80008EB0(nx + ny * pathGridWidth);
+            D_80093870 = getPathNode(nx + ny * pathGridWidth);
             if (D_80093870 == NULL) {
                 *len = 0;
                 return 0;

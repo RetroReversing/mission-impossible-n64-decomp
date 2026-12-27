@@ -41,7 +41,7 @@ void func_80027420(s8);
 void func_8002742C(void);
 void drawCurrentAreaBlip(Cmd **);
 void drawHud(Cmd **);
-void func_8002794C(void);
+void clearMessageState(void);
 void func_800279C4(void);
 void func_80027EE8(void);
 u8 func_80027EFC(void);
@@ -274,7 +274,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     pollMenuButtons();
     func_8003A630(0);
     func_8003BE94();
-    func_8002794C();
+    clearMessageState();
     func_8002742C();
     func_8005A330();
     func_800279C4();

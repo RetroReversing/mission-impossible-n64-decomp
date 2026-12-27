@@ -2703,7 +2703,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dabe12a6178af924e6eab51b0aad3097c5391515d09a96738080792b135a94dd"
  },
  {
-  "function": "func_800341C0",
+  "function": "isSpanInBox",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: possible start boundary problem. The first word 0x800341C0 reloads $t0 from a stack slot in a function that never makes a frame, and the same word appears in func_80034158. Suggested start is +4 (0x800341C4). Released without compiling for a boundary review.",
   "by": "claude-haiku-78",
   "created_at": 1797195761.479819,
@@ -5850,7 +5850,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:82687856708b6c2e9cf26d62977ea9e8a98e26db1547bd61bb182958ed974fc4"
  },
  {
-  "function": "func_800341C0",
+  "function": "isSpanInBox",
   "text": "Compiled once: score 465 (85% match). Remaining diff is register/control-flow order (target uses bnez $v0 with move $v0,$zero, candidate uses slt into $v1). The first word 0x800341C0 reloads $t0 from a stack slot in a function with no frame, and it also appears in func_80034158, so the start boundary is suspect (suggested start 0x800341C4). Not tuned further because the extent is likely wrong. A person should review the start boundary. Next step: after the boundary is reviewed, try the candidate with the start at 0x800341C4 and check whether the 85% match becomes exact.",
   "by": "claude-haiku-79",
   "created_at": 1797229219.242482,

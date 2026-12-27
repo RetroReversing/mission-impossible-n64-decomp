@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798348890.494723,
- "revision": 2416,
+ "saved_at": 1798349006.965554,
+ "revision": 2420,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -639,11 +639,10 @@
    "matched_by": "manual-b7257a8351594eba",
    "readable": true
   },
-  "func_800041C8": {
+  "getObjAgeTenths": {
    "vram": 2147500488,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_800041C8.c"
+   "readable": true
   },
   "func_80004244": {
    "vram": 2147500612,
@@ -853,10 +852,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80008EB0": {
+  "getPathNode": {
    "vram": 2147520176,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "nudgeRoutePoints": {
    "vram": 2147520300,
@@ -2248,10 +2247,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_8002794C": {
+  "clearMessageState": {
    "vram": 2147645772,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800279C4": {
    "vram": 2147645892,
@@ -2750,11 +2749,10 @@
    "readable": false,
    "build": "src/main/func_80034158.c"
   },
-  "func_800341C0": {
+  "isSpanInBox": {
    "vram": 2147697088,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_800341C0.c"
+   "readable": true
   },
   "collideNodeCollectAreas": {
    "vram": 2147697212,
@@ -5162,10 +5160,10 @@
    "matched_by": "codex-gpt-6.1-terra-17",
    "readable": true
   },
-  "func_80058A10": {
+  "scriptActorHasFlags": {
    "vram": 2147846672,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptCheckActorValue": {
    "vram": 2147846792,
@@ -5227,8 +5225,7 @@
   "func_80059198": {
    "vram": 2147848600,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80059198.c"
+   "readable": false
   },
   "scriptAngleBetween": {
    "vram": 2147848696,
@@ -5817,7 +5814,7 @@
    "matched_by": "manual-d394532b2c1a4463",
    "readable": true
   },
-  "func_8005DD40": {
+  "scriptSetCameraRail": {
    "vram": 2147867968,
    "matched_by": "autopilot",
    "readable": false
@@ -9398,7 +9395,7 @@
    "status": "open"
   },
   {
-   "name": "func_800041C8",
+   "name": "getObjAgeTenths",
    "vram": 2147500488,
    "size": 124,
    "status": "open"
@@ -9638,7 +9635,7 @@
    "status": "open"
   },
   {
-   "name": "func_80008EB0",
+   "name": "getPathNode",
    "vram": 2147520176,
    "size": 124,
    "status": "open"
@@ -11216,7 +11213,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002794C",
+   "name": "clearMessageState",
    "vram": 2147645772,
    "size": 120,
    "status": "open"
@@ -11798,7 +11795,7 @@
    "status": "open"
   },
   {
-   "name": "func_800341C0",
+   "name": "isSpanInBox",
    "vram": 2147697088,
    "size": 124,
    "status": "open"
@@ -14486,7 +14483,7 @@
    "status": "open"
   },
   {
-   "name": "func_80058A10",
+   "name": "scriptActorHasFlags",
    "vram": 2147846672,
    "size": 120,
    "status": "open"
@@ -15224,7 +15221,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005DD40",
+   "name": "scriptSetCameraRail",
    "vram": 2147867968,
    "size": 120,
    "status": "open"
@@ -19444,6 +19441,12 @@
    "kind": "func"
   },
   {
+   "name": "getObjAgeTenths",
+   "address": 2147500488,
+   "size": 124,
+   "kind": "func"
+  },
+  {
    "name": "startEntityMove",
    "address": 2147500916,
    "size": 716,
@@ -19609,6 +19612,12 @@
    "name": "clearPathGrid",
    "address": 2147520068,
    "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "getPathNode",
+   "address": 2147520176,
+   "size": 124,
    "kind": "func"
   },
   {
@@ -20548,6 +20557,12 @@
    "kind": "func"
   },
   {
+   "name": "clearMessageState",
+   "address": 2147645772,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "initMessageState",
    "address": 2147645944,
    "size": 128,
@@ -20839,6 +20854,12 @@
    "name": "updateRoomVisibilityBit",
    "address": 2147696468,
    "size": 412,
+   "kind": "func"
+  },
+  {
+   "name": "isSpanInBox",
+   "address": 2147697088,
+   "size": 124,
    "kind": "func"
   },
   {
@@ -22060,6 +22081,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptActorHasFlags",
+   "address": 2147846672,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "scriptCheckActorValue",
    "address": 2147846792,
    "size": 144,
@@ -22387,6 +22414,12 @@
    "name": "scriptCameraSetFollowGoal",
    "address": 2147867748,
    "size": 220,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetCameraRail",
+   "address": 2147867968,
+   "size": 120,
    "kind": "func"
   },
   {
@@ -25108,13 +25141,13 @@
    "kind": "data"
   },
   {
-   "name": "pathNodeBuf",
+   "name": "pathNodes",
    "address": 2148032956,
    "size": 4,
    "kind": "data"
   },
   {
-   "name": "pathWorkBuf",
+   "name": "pathNodeIndex",
    "address": 2148032960,
    "size": 4,
    "kind": "data"
@@ -27067,6 +27100,12 @@
    "name": "emptySlotRingLen",
    "address": 2148169280,
    "size": 1040,
+   "kind": "bss"
+  },
+  {
+   "name": "pathNextNodeId",
+   "address": 2148170324,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -33046,6 +33085,7 @@
   "clearAudioDmaQueue": "audio",
   "clearCameraMode": "camera",
   "clearMenuItemStates": "menu",
+  "clearMessageState": "gfx",
   "cmdStreamStep": "audio",
   "collectActiveRects": "collision",
   "collectAreaBoxes": "collision",
@@ -33153,9 +33193,11 @@
   "getInteractorVar": "ai",
   "getMenuDirection": "menu",
   "getObjAgeSeconds": "ai",
+  "getObjAgeTenths": "ai",
   "getPadStick": "menu",
   "getParticleModel": "gfx",
   "getPathNeighbor": "ai",
+  "getPathNode": "ai/path",
   "getRefDistance": "ai",
   "getSideSector": "gfx",
   "getSlotAnimPercent": "ai",
@@ -33197,6 +33239,7 @@
   "isInCone": "camera",
   "isObjInFrontOfPlayer": "camera",
   "isPrevRectId": "ai",
+  "isSpanInBox": "collision",
   "isSpecialSlotItem": "ai",
   "isWithinAimCone": "collision",
   "lerpObjMovePos": "ai",
@@ -33355,6 +33398,7 @@
   "sceneFixupNode": "gfx",
   "sceneRelocateSplitTree": "gfx",
   "screenToRay": "camera",
+  "scriptActorHasFlags": "ai/script",
   "scriptActorInBox": "ai/script",
   "scriptActorInRect": "ai/script",
   "scriptAddCamAngleLimit": "camera",

@@ -22,7 +22,7 @@ M2C_UNK setCameraRail(s32, s16);                    /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_8005DD40(void *arg0, M2C_UNK arg1) {
+void scriptSetCameraRail(void *arg0, M2C_UNK arg1) {
     s32 temp_s0;
     s32 temp_s0_2;
 

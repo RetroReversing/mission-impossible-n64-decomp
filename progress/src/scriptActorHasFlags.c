@@ -22,11 +22,11 @@ int getInteractorList(char *); /* matched callee */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-s32 func_80058A10(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
-    s32 temp_s0_2;
+/* Script command: returns whether the actor named by the script's second argument has the flag bits given by its third argument. */ s32 scriptActorHasFlags(void *obj, M2C_UNK script) {
+    s32 actor;
+    s32 interactorList;
 
-    temp_s0_2 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_s0 = getActor(findInteractor(temp_s0_2, scriptStackTop(arg1, 2)));
-    return objHasFlagBits((void *) temp_s0, scriptStackTop(arg1, 3) & 0xFFFF) & 0xFF;
+    interactorList = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
+    actor = getActor(findInteractor(interactorList, scriptStackTop(script, 2)));
+    return objHasFlagBits((void *) actor, scriptStackTop(script, 3) & 0xFFFF) & 0xFF;
 }
