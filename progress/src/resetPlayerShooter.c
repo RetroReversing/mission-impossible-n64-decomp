@@ -35,7 +35,7 @@ extern s16 D_80093EE2;
 extern s16 D_80093EE4;
 extern s32 D_80093EE8;
 extern s16 screenShakeOn;
-extern u16 D_80093EF2;
+extern u16 selectedSlotId;
 extern s32 playerFlags;
 extern s32 nextShoutFrame;
 extern s16 savedShooterY;
@@ -98,7 +98,7 @@ void resetPlayerShooter(Rec_func_8003D100_arg0 *shooter) {
     nextShoutFrame = 0;
     D_80093D5C = shooter->m4;
     var_a1 = 0x11;
-    if (D_80093EF2 != 0) { if (D_80093EF2 == 1) { var_a1 = 0x12; } }
+    if (selectedSlotId != 0) { if (selectedSlotId == 1) { var_a1 = 0x12; } }
     func_80053B7C(D_80093D5C, var_a1);
     camPathActive = 1;
 }

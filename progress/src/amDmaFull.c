@@ -7,7 +7,7 @@
 /* identical to func_8003B3B0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800878B0 in NAMCOMUSEUM64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80024590 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003C3C8 in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to getAimOffset in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80052140 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80126B70_code_8011945C in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071950 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */

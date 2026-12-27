@@ -8,7 +8,7 @@ extern u16 curWeaponId;
 extern u16 weaponPower;
 extern s32 D_80093EE8;
 extern s32 D_80093EEC;
-extern u16 D_80093EF2;
+extern u16 selectedSlotId;
 extern s32 playerFlags;
 typedef struct
 {
@@ -17,7 +17,7 @@ typedef struct
   u16 mC;
 } WeaponRec;
 
-/* Applies the current weapon's settings: its power and parameters from the weapon table, plus the per-weapon sound and range values chosen by the weapon id (variant 1 of D_80093EF2 swaps the sound). */
+/* Applies the current weapon's settings: its power and parameters from the weapon table, plus the per-weapon sound and range values chosen by the weapon id (variant 1 of selectedSlotId swaps the sound). */
 void applyWeaponSettings(void)
 {
   f32 param;
@@ -27,7 +27,7 @@ void applyWeaponSettings(void)
   {
     playerFlags = (~0x10) & playerFlags;
   }
-  isAlt = D_80093EF2 == 1;
+  isAlt = selectedSlotId == 1;
   switch (curWeaponId)
   {
     case 0x0:

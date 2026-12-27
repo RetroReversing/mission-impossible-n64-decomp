@@ -32,7 +32,7 @@ extern void *sfxBank;
 extern s32 sfxWorkBuffer;
 extern u8 pairFirstSetting;
 extern u8 pairSecondSetting;
-extern f32 D_800939C4;
+extern f32 drawDistSq;
 
 /* Sets the two channel levels (0..7) and sends them to the mixer as 12-bit and 11-bit masks. */
 static inline void setPairLevels(s32 levelA, s32 levelB) {
@@ -92,7 +92,7 @@ void audioSystemInit(void) {
     func_8006C31C();
     func_8006C31C();
     setPairLevels(7, 7);
-    D_800939C4 = 9000000.0f;
+    drawDistSq = 9000000.0f;
     for (i = 0; i < getBankEntryCount(sfxBank); i++) {
         n = getBankInfo(sfxBank, i)->unk0;
         if (max < n) {

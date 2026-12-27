@@ -2586,7 +2586,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ca2095ce7311d01a2602c183d50f36228097291b5cda0649679ffddb2fec01f1"
  },
  {
-  "function": "func_8003C3C8",
+  "function": "getAimOffset",
   "text": "Best 425 (revision 43f6178aa604ae6ade6c). Target is an unaligned 4-byte copy (lwl/lwr + swl/swr) from D_80093EE2, then a signed halfword (lh) at +4. Packed struct gives the lwl/lwr pair; a plain s16 temp gives the signed lh. Remaining diffs: target does `move $v0,$a0` first and keeps the pointer in $v0 for the stores, and loads the halfword (lh $a0) before the stores; ours uses $a0 for the pointer. Tried and worse: packed struct {s32,s16} (byte loads, 720); both loads into locals before stores (1230, stack copy); halfword load first (435). Next step: write the pointer into a local (void *p = arg0) before the copies so the compiler keeps it in $v0, and load the halfword before the 4-byte copy.\n(The best attempt is now C that does what the game does, score 425: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797194660.645626,
@@ -6591,7 +6591,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8b2e4d5bbcef45d1516e228c4805a653e235ada0f5c12970b9a5218982289736"
  },
  {
-  "function": "func_8003C3C8",
+  "function": "getAimOffset",
   "text": "Profile probe: this saved C scores 235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703380.068757,
@@ -7458,6 +7458,14 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Needs a sweep struct in context.h: arg0 fields 0x30-0x44 (start and end xyz), 0x48 (s16 flag), 0x64/0x6C (speeds), 0x68/0x74, 0x70/0x78 (fractions), 0x8C (time scale). Offsets not yet confirmed against callers (findSweepHit). Then make_readable.",
   "by": "claude-haiku-262",
   "created_at": 1798342089.1842828,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "scriptSetSceneByteFromStack",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Needs the meaning of global D_80093A90 (byte, set to 1 at runStage start, set by script command depth 2) and callee func_80027420 name before polishing. Callee writes D_80093A90 only.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: needs meaning of global D_80093A90 and callee func_80027420 name (see previous note).",
+  "by": "claude-haiku-263",
+  "created_at": 1798357732.195214,
   "score_before": 0,
   "score_after": 0
  }

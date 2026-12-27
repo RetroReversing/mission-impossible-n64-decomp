@@ -1,5 +1,5 @@
 extern u8 musicToggle;
-extern f32 D_800939C4;
+extern f32 drawDistSq;
 void getViewOrigin(f32 *, f32 *, f32 *);
 f32 getCamYaw(void);
 f32 wrapAngleDeg(f32);
@@ -13,7 +13,7 @@ typedef struct {
     f32 z;
 } PosObj;
 
-/* Computes a sound's volume (0-128, falling to 0 at the range limit D_800939C4) and stereo pan (0-255, 0x80 is centre) from the listener's position and heading. */
+/* Computes a sound's volume (0-128, falling to 0 at the range limit drawDistSq) and stereo pan (0-255, 0x80 is centre) from the listener's position and heading. */
 void getSoundVolumeAndPan(PosObj *src, u8 *volume, u8 *pan)
 {
     f32 x;
@@ -27,10 +27,10 @@ void getSoundVolumeAndPan(PosObj *src, u8 *volume, u8 *pan)
     y -= src->y;
     z -= src->z;
     distSq = (x * x) + (y * y) + (z * z);
-    if ((f32) distSq >= D_800939C4) {
+    if ((f32) distSq >= drawDistSq) {
         *volume = 0;
     } else {
-        *volume = (u32) (((D_800939C4 - (f32) distSq) * 128.0) / D_800939C4);
+        *volume = (u32) (((drawDistSq - (f32) distSq) * 128.0) / drawDistSq);
     }
     if (*volume != 0) {
         if ((musicToggle == 0) && ((x != 0.0f) || (z != 0.0f))) {

@@ -3,8 +3,8 @@ extern f32 viewOrigin;
 extern f32 viewOriginY;
 extern f32 viewOriginZ;
 
-void getViewOrigin(f32 *arg0, f32 *arg1, f32 *arg2) {
-    *arg0 = viewOrigin;
-    *arg1 = viewOriginY;
-    *arg2 = viewOriginZ;
+/* Copies the saved camera view origin (x, y, z) out through the three pointers. */ void getViewOrigin(f32 *outX, f32 *outY, f32 *outZ) {
+    *outX = viewOrigin;
+    *outY = viewOriginY;
+    *outZ = viewOriginZ;
 }

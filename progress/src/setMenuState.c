@@ -2,9 +2,9 @@
 extern s8 menuState;
 extern s8 menuRestartReq;
 
-void setMenuState(s8 arg0) {
-    menuState = arg0;
-    if (!(arg0 & 0xFF)) {
+/* Sets the menu state; moving to state 0 requests a menu restart. */ void setMenuState(s8 state) {
+    menuState = state;
+    if (!(state & 0xFF)) {
         menuRestartReq = 1;
     }
 }

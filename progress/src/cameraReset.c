@@ -16,7 +16,7 @@ extern s8 D_800BAB86;
 extern s8 camOverrideFlag;
 extern s8 D_800BAB88;
 extern s8 D_800BAB89;
-extern s8 D_800BAB8A;
+extern s8 scriptByteVar;
 extern s8 D_800BAB8B;
 extern s8 D_800BAB8C;
 extern f32 viewOrigin;
@@ -35,7 +35,7 @@ void cameraReset(void) {
     D_800BAB88 = 0;
     D_800BAB86 = 0;
     D_800BAB89 = 0;
-    D_800BAB8A = 0;
+    scriptByteVar = 0;
     scriptValue = 8;
     D_800BAB8B = 0;
     D_800BAB8C = 0;

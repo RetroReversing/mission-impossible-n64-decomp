@@ -4,9 +4,9 @@ extern s16 menuFadeTimer;
 extern s16 menuFadeLevel;
 extern s16 menuFlags;
 
-void func_8003A630(s16 arg0) {
+/* Resets the menu fade timers and title animation step, then sets menuFlags to the given value. */ void menuResetFadeWithFlags(s16 flags) {
     menuFadeTimer = 0;
     menuFadeLevel = 0xFF;
     titleAnimStep = 0;
-    menuFlags = arg0;
+    menuFlags = flags;
 }

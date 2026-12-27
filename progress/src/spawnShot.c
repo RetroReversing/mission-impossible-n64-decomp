@@ -23,7 +23,7 @@ u8 findSweepHit(u8, R *, u8, u8);
 void makeShotRay(s16, s16 *, s16 *, R *, Obj *, s32);
 s8 func_8003A560(void);
 void getWallSlotEndpoints(u16, S3 *, S3 *);
-void func_8003C3C8(S2 *);
+void getAimOffset(S2 *);
 Obj *getPlayer(void);
 void func_80043914(Obj *, Hit *, R *, f32);
 u8 getMenuMode(void);
@@ -60,7 +60,7 @@ Obj *spawnShot(Obj *o, s32 spread) {
     id = func_8000EB20();
     if (o == NULL) {
         getViewOrigin(&p.x, &p.y, &p.z);
-        func_8003C3C8(&sc);
+        getAimOffset(&sc);
         dist = 10000.0f;
         r.a.x = p.x;
         r.a.y = p.y;
@@ -91,7 +91,7 @@ Obj *spawnShot(Obj *o, s32 spread) {
             if (((uid >> 5) & 1 & (id < 0x40)) || ((uid >> 8) & 1 & (id < 0x200))) {
                 dist = D_800BA978;
                 getViewOrigin(&p.x, &p.y, &p.z);
-                func_8003C3C8(&sc);
+                getAimOffset(&sc);
                 r.a.x = p.x;
                 r.a.y = p.y;
                 r.a.z = p.z;

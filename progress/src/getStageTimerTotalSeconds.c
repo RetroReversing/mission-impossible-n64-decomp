@@ -2,6 +2,6 @@
 extern s16 timerMinutes;
 extern u16 timerSeconds;
 
-s32 func_8003BF74(void) {
+/* Returns the stage timer as total seconds: minutes * 60 plus the seconds part. */ s32 getStageTimerTotalSeconds(void) {
     return (u16)(timerSeconds + (timerMinutes * 0x3C));
 }

@@ -35,7 +35,7 @@ extern u8 menuState;
 extern s16 emptySlotRingPos;
 extern s16 liveSlotRingPos;
 extern u16 lastActiveSlot;
-extern u8 D_8008941C;
+extern u8 stageByte;
 extern s16 D_8008941E;
 extern s16 D_80089420;
 extern s16 D_80089422;
@@ -94,7 +94,7 @@ void func_800421BC(s32 arg0) {
     setTextAlpha(0xFF);
     radarLoadBlip(0x67);
     radarLoadBlip(2);
-    if (D_8008941C != 0) {
+    if (stageByte != 0) {
         if (D_80089422 == 0) {
             if (D_80089424 == 0) {
                 func_80023670(0);

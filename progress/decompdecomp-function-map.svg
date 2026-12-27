@@ -263,7 +263,7 @@
 <g><title>loadPathGrid: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80007134: {&#x27;matched&#x27;: 1}</title>
+<g><title>setBlockedMask: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>freePathData: {&#x27;matched&#x27;: 1}</title>
@@ -392,10 +392,10 @@
 <g><title>pointDistance: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C670: {&#x27;matched&#x27;: 1}</title>
+<g><title>setDrawDistSq: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C694: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSoundReverb: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sfxAllocWorkBuffer: {&#x27;matched&#x27;: 1}</title>
@@ -587,7 +587,7 @@
 <g><title>func_8000EAFC: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EB14: {&#x27;matched&#x27;: 1}</title>
+<g><title>setScriptByteVar: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000EB20: {&#x27;matched&#x27;: 1}</title>
@@ -743,7 +743,7 @@
 <g><title>boxInViewCone: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80013434: {&#x27;matched&#x27;: 1}</title>
+<g><title>getSavedVec3: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001345C: {&#x27;matched&#x27;: 1}</title>
@@ -1064,7 +1064,7 @@
 <g><title>setMenuCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027420: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSceneByte: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002742C: {&#x27;matched&#x27;: 1}</title>
@@ -1346,7 +1346,7 @@
 <g><title>func_80031B48: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800331E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setFadeAlpha: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startFadeIn: {&#x27;matched&#x27;: 1}</title>
@@ -1514,7 +1514,7 @@
 <g><title>setStageCounter: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A630: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuResetFadeWithFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setMenuFlags: {&#x27;matched&#x27;: 1}</title>
@@ -1592,7 +1592,7 @@
 <g><title>func_8003BF50: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003BF74: {&#x27;matched&#x27;: 1}</title>
+<g><title>getStageTimerTotalSeconds: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateStageTimer: {&#x27;matched&#x27;: 1}</title>
@@ -1655,13 +1655,13 @@
 <g><title>func_8003C3A4: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C3B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSelectedSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C3BC: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C3C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getAimOffset: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setGadgetActive: {&#x27;matched&#x27;: 1}</title>
@@ -1781,7 +1781,7 @@
 <g><title>queueTimedEvent: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041878: {&#x27;matched&#x27;: 1}</title>
+<g><title>setStageByte: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80041884: {&#x27;matched&#x27;: 1}</title>
@@ -3143,7 +3143,7 @@
 <g><title>scriptStartActorPairCam: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E50C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetByteFromStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptAddCamAngleLimit: {&#x27;matched&#x27;: 1}</title>
@@ -3212,7 +3212,7 @@
 <g><title>scriptSetObjSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F280: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStopSoundSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptRemoveInteractorWeapon: {&#x27;matched&#x27;: 1}</title>
@@ -3248,7 +3248,7 @@
 <g><title>scriptSetObjRadius: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F8C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSelectSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetActorTargetPos: {&#x27;matched&#x27;: 1}</title>
@@ -3260,13 +3260,13 @@
 <g><title>scriptReleaseSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FA78: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetPlayerFlag80: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetInteractorBoundsType: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FB14: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetMusicFromStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005FB3C: {&#x27;matched&#x27;: 1}</title>
@@ -3278,10 +3278,10 @@
 <g><title>scriptSetRadarOn: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FBFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetPlayerStateFromStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FC24: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetPlayerFlag100: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetObjFlag400: {&#x27;matched&#x27;: 1}</title>
@@ -3296,19 +3296,19 @@
 <g><title>scriptOtherActorSetFlag800: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FD90: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetReverbFromStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FDB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetFadeAlphaFromStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FDE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStartFadeIn: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FE08: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStartFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FE30: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetPlayerFlag1000FromStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSelectObj: {&#x27;matched&#x27;: 1}</title>
@@ -3341,7 +3341,7 @@
 <g><title>func_8006040C: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060428: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetGadgetActive: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetSightSpot: {&#x27;matched&#x27;: 1}</title>
@@ -3371,13 +3371,13 @@
 <g><title>scriptPlaySfx: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800608B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetDrawDistFromStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetSoundSource: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060980: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetBlockedMask: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptEquipWeapon: {&#x27;matched&#x27;: 1}</title>
@@ -3386,7 +3386,7 @@
 <g><title>scriptEquipWeaponInstant: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060A00: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetPlayerFlagBit22FromStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptStartInteractorMove: {&#x27;matched&#x27;: 1}</title>
@@ -3395,7 +3395,7 @@
 <g><title>scriptKeepInteractorsAtRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060B7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptEquipShooterWeapon: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptStartMoveToSpot: {&#x27;matched&#x27;: 1}</title>
@@ -3419,7 +3419,7 @@
 <g><title>scriptSnapActorToFloor: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetStageByteFromStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetSplitParams: {&#x27;matched&#x27;: 1}</title>
@@ -3449,10 +3449,10 @@
 <g><title>scriptShowSubtitle: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80061214: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetMenuActiveFromStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006123C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetSceneByteFromStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80061264: {&#x27;matched&#x27;: 1}</title>
