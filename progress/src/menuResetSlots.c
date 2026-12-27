@@ -18,14 +18,17 @@ extern s16 D_80093F24;
 extern s16 emptySlotRingLen;
 extern u16 slotTable;
 extern u16 emptySlotRing;
-extern s32 D_800A9854;
+extern s32 menuResetFrame;
 extern u16 liveSlotRing;
 extern s16 liveSlotRingLen;
 
-void func_80041E28(s32 arg0) {
+/* Resets the menu slot state. With fullReset == 0 the selection goes back to the
+ * next empty slot in the ring. Otherwise all slots are cleared first. Then the four
+ * preset entries are re-queued, skipping any that are already in use. */
+void menuResetSlots(s32 fullReset) {
     s32 i;
     s32 off;
-    u16 temp_v0;
+    u16 slot;
 
     emptySlotRingLen = 0;
     liveSlotRingLen = 0;
@@ -34,11 +37,11 @@ void func_80041E28(s32 arg0) {
     menuRestartReq = 0;
     func_80035E9C();
     memset(&liveSlotRing, 0, 0x14);
-    if (!(arg0 & 0xFF)) {
-        temp_v0 = *(u16 *)((s8 *)&emptySlotRing + (emptySlotRingPos * 2));
-        lastActiveSlot = temp_v0;
-        selectedSlot = temp_v0;
-        activeSlot = temp_v0;
+    if (!(fullReset & 0xFF)) {
+        slot = *(u16 *)((s8 *)&emptySlotRing + (emptySlotRingPos * 2));
+        lastActiveSlot = slot;
+        selectedSlot = slot;
+        activeSlot = slot;
     } else {
         emptySlotRingPos = 0;
         lastActiveSlot = 0;
@@ -58,5 +61,5 @@ void func_80041E28(s32 arg0) {
         }
         i++;
     } while ((u16)i < 4);
-    D_800A9854 = getFrameCount();
+    menuResetFrame = getFrameCount();
 }

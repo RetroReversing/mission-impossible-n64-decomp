@@ -47,7 +47,7 @@ extern u8 menuRestartReq;
 extern u16 emptySlotRingLen;
 extern Slot slotTable[];
 extern u16 emptySlotRing[];
-extern s32 D_800A9854;
+extern s32 menuResetFrame;
 extern u16 liveSlotRing[];
 extern u16 liveSlotRingLen;
 extern s32 savedCamState;
@@ -71,12 +71,12 @@ static inline u8 elapsed(s16 n) {
 
     t = getFrameCount();
     if (osTvType != 0) {
-        if ((t - D_800A9854) / 60 >= n) {
+        if ((t - menuResetFrame) / 60 >= n) {
             return 1;
         }
         return 0;
     } else {
-        if ((t - D_800A9854) / 50 >= n) {
+        if ((t - menuResetFrame) / 50 >= n) {
             return 1;
         }
         return 0;
@@ -126,7 +126,7 @@ void func_800421BC(s32 arg0) {
         }
     } else if (menuState != 0) {
         if (getButtonsPressed() & 2) {
-            D_800A9854 = getFrameCount();
+            menuResetFrame = getFrameCount();
             D_8008941E = 0xFF;
             menuState = 0;
             liveSlotRingPos = 0;
@@ -164,14 +164,14 @@ void func_800421BC(s32 arg0) {
                         objClearFlagBits(slotTable[selectedSlot].obj, 0x20);
                         func_80004244(slotTable[selectedSlot].obj, slotTable[selectedSlot].obj->id);
                         liveSlotRingPos = 0;
-                        D_800A9854 = getFrameCount();
+                        menuResetFrame = getFrameCount();
                         D_8008941E = 0xFF;
                         menuState = 0;
                         D_80089420 = 1;
                     } else {
                         liveSlotRingPos = 0;
                         lastActiveSlot = activeSlot = selectedSlot;
-                        D_800A9854 = getFrameCount();
+                        menuResetFrame = getFrameCount();
                         D_8008941E = 0xFF;
                         D_80089420 = 1;
                         menuState = 0;
@@ -199,7 +199,7 @@ void func_800421BC(s32 arg0) {
                         }
                     }
                 } else {
-                    D_800A9854 = getFrameCount();
+                    menuResetFrame = getFrameCount();
                     D_8008941E = 0xFF;
                     menuState = 0;
                     liveSlotRingPos = 0;
@@ -288,7 +288,7 @@ void func_800421BC(s32 arg0) {
         }
     } else {
         if (menuRestartReq != 0) {
-            D_800A9854 = getFrameCount();
+            menuResetFrame = getFrameCount();
             D_8008941E = 0xFF;
             menuState = 0;
             liveSlotRingPos = 0;

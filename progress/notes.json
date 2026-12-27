@@ -525,6 +525,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:47c26845faeb3d079a3eaea705d41d60a27acfb9bea86ae751f81a28a034d000"
  },
  {
+  "function": "alAudioFrame",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 432-byte function fingerprint 0e9d5fb67ed2bb0e71ff84900b6f8d63dd2b5a57; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795875420.4910989,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b822cf04b29cfee32b7d3e8584befeebf2b72fece3d618362aa51ab12ef9ca33"
+ },
+ {
   "function": "__allocParam",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 44-byte function fingerprint 6a7880e1a8a4425dcfc31f6be05193820669d7c0; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -694,6 +703,15 @@
   "score_before": 700,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ffc1d5bafeb720ebfee638ac0dd6c0bc2e13b73489984e3f389a54182551b170"
+ },
+ {
+  "function": "guPerspectiveF",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 432-byte function fingerprint 61e9b61980cfdd582145db58d1f064eeb3480490; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795875423.060392,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:088b168ea8d32e1a9b30d806122fc206607b60318eb579ebef35c96f8ef0f1ff"
  },
  {
   "function": "guScaleF",
@@ -3312,6 +3330,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:961c268f219efd8ac3610e553efa0b50457b3026caee0bad68fcaee26b30e1e7"
  },
  {
+  "function": "removeSlotOfKind",
+  "text": "Hand rewrites of the m2c draft: u16 i/key with do-while lookups, for(;;) variant, early-return variant, memcpy with 16-byte stride, arg0 as s32 vs u16. Scores 4315, 5550, 4970, 4960, 5360 - all worse than the draft (3126).\nEvery rewrite loses the target's stack/register layout (target saves s0 at 0x10 before ra) and reorders the count check and lookup loop; the draft is still the best start.",
+  "by": "claude-haiku-78",
+  "created_at": 1797203886.138884,
+  "score_before": 3126,
+  "score_after": 3126,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce21601e21a6f150102ea376afbee7abb70a264198a07990472f8d762537481f"
+ },
+ {
   "function": "runItemMenu",
   "text": "Clean rewrite of the m2c draft as a for(;;) loop with flag/fn locals, a do-while style table scan from s2=1 over D_8008A064 (stride 4 u16), func_8006C9BC(0xFF), s32 prototype for func_8000D014, and an early return on the 0x4000 path. Scores 6771, 6621 - both worse than the draft (5407).\nTarget frame is 0x28 saving s0-s3 and ra; each rewrite allocates s4 and puts ra at 0x24, so register pressure from the extra locals is the blocker, not the call logic. Why stopping here: the remaining differences need a structural restart from the draft, which is out of scope for this claim's budget.",
   "by": "claude-haiku-78",
@@ -3767,7 +3794,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6bac789636abadbc4db8df5a755ac30d780173e13a95f4001241fc607835ddaa"
  },
  {
-  "function": "func_80024FAC",
+  "function": "sweepHitBoxTop",
   "text": "Best 3552 (67.1%) at revision f6f833ec65f6af0756ec (m2c draft with byte-offset field access). Target frame is 0x20, candidate 0x10: target has extra stack slots (stores at 0x10(sp), reloads at 0x18(sp)), so the sp0[3]/sp10/sp18 locals are laid out differently. Register differences (f8 vs f12 zero compare, f2/f4 ordering) follow from the frame fix. Next step (untested): give the 4-element float array a separate scratch local or make sp10/sp18 volatile to force stack slots.",
   "by": "claude-haiku-79",
   "created_at": 1797207463.744837,
@@ -3794,7 +3821,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0a6fa739a9e5e16cfbbe1705b57ebd7ccd8fae1812e13d5c3e6c601d7e621520"
  },
  {
-  "function": "func_80037708",
+  "function": "emitBoxVertices",
   "text": "Straight-line fill of 8 consecutive 16-byte entries from *arg0 with a counter D_80093D1C stored as cnt+1..cnt+8 interleaved (the stores come after entries 2, 3 region and after entries 6 and 8). Best 5675 (47%); the m2c draft was wrong about the field mapping. Correct mapping from the asm: entry = u16 array of 8 halfwords; entry j writes out[0] = in[?], out[1], out[2]=in[5] (offset 0xA) in most entries, with the 0x3E0 constant (a2) and zeros at halfword 3/4/5; the exact per-entry source/field table is in the target asm (lhu from 0,2,4,6,8,0xA of arg1). Next step: derive the per-entry table directly from get_assembly rather than from the draft, writing each entry as one block in asm order (load then store), and place the D_80093D1C stores exactly after the entry they follow.",
   "by": "claude-haiku-78",
   "created_at": 1797207539.533946,
@@ -7409,32 +7436,5 @@
   "created_at": 1798337313.351552,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "removeSlotOfKind",
-  "text": "Hand rewrites of the m2c draft: u16 i/key with do-while lookups, for(;;) variant, early-return variant, memcpy with 16-byte stride, arg0 as s32 vs u16. Scores 4315, 5550, 4970, 4960, 5360 - all worse than the draft (3126).\nEvery rewrite loses the target's stack/register layout (target saves s0 at 0x10 before ra) and reorders the count check and lookup loop; the draft is still the best start.",
-  "by": "claude-haiku-78",
-  "created_at": 1797203886.138884,
-  "score_before": 3126,
-  "score_after": 3126,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce21601e21a6f150102ea376afbee7abb70a264198a07990472f8d762537481f"
- },
- {
-  "function": "alAudioFrame",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 432-byte function fingerprint 0e9d5fb67ed2bb0e71ff84900b6f8d63dd2b5a57; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795875420.4910989,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b822cf04b29cfee32b7d3e8584befeebf2b72fece3d618362aa51ab12ef9ca33"
- },
- {
-  "function": "guPerspectiveF",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 432-byte function fingerprint 61e9b61980cfdd582145db58d1f064eeb3480490; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795875423.060392,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:088b168ea8d32e1a9b30d806122fc206607b60318eb579ebef35c96f8ef0f1ff"
  }
 ]

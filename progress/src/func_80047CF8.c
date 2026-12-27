@@ -75,7 +75,7 @@ u8 func_8003D0F4(void);
 Obj *getPlayer(void);
 void func_8003EC10(s16);
 void func_80041878(s8);
-void func_80041E28(s32);
+void menuResetSlots(s32);
 void func_80041FD8(void);
 void func_800438F0(void);
 void func_80046DF4(void);
@@ -210,7 +210,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_80053364();
     func_8000C670(3000);
     func_800438F0();
-    func_80041E28(D_80089929);
+    menuResetSlots(D_80089929);
     func_80027420(1);
     setTextColor(0xFF, 0xFF, 0xFF);
     D_800A9654 = func_80068820(arg0->rom, arg0->size);

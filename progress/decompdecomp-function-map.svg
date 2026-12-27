@@ -995,7 +995,7 @@
 <g><title>sweepHitBoxFace: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80024FAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>sweepHitBoxTop: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>screenToRay: {&#x27;matched&#x27;: 1}</title>
@@ -1475,7 +1475,7 @@
 <g><title>func_800360B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037708: {&#x27;matched&#x27;: 1}</title>
+<g><title>emitBoxVertices: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800378B8: {&#x27;matched&#x27;: 1}</title>
@@ -1805,7 +1805,7 @@
 <g><title>func_80041CB8: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041E28: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuResetSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80041FD8: {&#x27;matched&#x27;: 1}</title>
