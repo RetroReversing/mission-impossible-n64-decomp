@@ -144,7 +144,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3a9d021c3f50e50a710efc57548ec539aa590148c169d4e9282ca7f3d201aa46"
  },
  {
-  "function": "func_80053B0C",
+  "function": "setLinkedSlotByte",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875384.530495,
@@ -1902,7 +1902,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2f819312b23121f66fcd118d799ae9791e6f37cbefbd8b97ba3f38b8fee32c34"
  },
  {
-  "function": "func_80062980",
+  "function": "scriptPopStack",
   "text": "Target: stack@0x98 guard is materialized as 0/1: bgtz to a block setting v0=0, else j to join with addiu v0=1 in delay slot, then beqz around call. Tried (all score 510): plain if(stack<=0) call; var=(stack>0)?0:1 then if(var); if(stack>0){} else {call}. Missing: the j/join structure. Next step (untested): compute the flag in both arms with an extra statement between, or try compiler_experiments with different optimization/branch flags. Best revision 537463ee4f46468abaae.\nplain if guard; ternary var=(stack>0)?0:1 then if(var); if/else with call in else\nall unchanged at 510 (bgtz target differs, missing j join)",
   "by": "claude-haiku-79",
   "created_at": 1797186734.796223,
@@ -7019,7 +7019,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af571bac3e944cad0df65288ab93f294bb17ad712f666da2b2fcb520d3536206"
  },
  {
-  "function": "func_80062980",
+  "function": "scriptPopStack",
   "text": "Initialize flag to 1 then conditionally set to 0.\nScore 510; compiler collapses flag into direct branch, missing target jump and boolean materialization.",
   "by": "codex-gpt-6.1-terra-18",
   "created_at": 1798027496.253592,

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798351977.121475,
- "revision": 2491,
+ "saved_at": 1798352139.1829062,
+ "revision": 2496,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -565,7 +565,7 @@
   "setObjHeading": {
    "vram": 2147498892,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80003BE8": {
    "vram": 2147498984,
@@ -611,11 +611,10 @@
    "readable": false,
    "build": "src/main/func_80004080.c"
   },
-  "func_800040A0": {
+  "setObjLinkedSlot": {
    "vram": 2147500192,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800040A0.c"
+   "readable": true
   },
   "func_800040FC": {
    "vram": 2147500284,
@@ -1204,10 +1203,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8000E31C": {
+  "stepMenuButtonMap": {
    "vram": 2147541788,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8000E380": {
    "vram": 2147541888,
@@ -1534,8 +1533,7 @@
   "func_80011810": {
    "vram": 2147555344,
    "matched_by": "manual-32a34b0592c14b46",
-   "readable": false,
-   "build": "src/main/func_80011810.c"
+   "readable": false
   },
   "getCamTrackDirection": {
    "vram": 2147557588,
@@ -3603,11 +3601,10 @@
    "matched_by": "manual-0de3542552e44650",
    "readable": true
   },
-  "func_80045868": {
+  "convertGameString": {
    "vram": 2147768424,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80045868.c"
+   "readable": true
   },
   "handleEepromResult": {
    "vram": 2147768520,
@@ -4411,11 +4408,10 @@
    "readable": false,
    "build": "src/main/func_80053AFC.c"
   },
-  "func_80053B0C": {
+  "setLinkedSlotByte": {
    "vram": 2147826444,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80053B0C.c"
+   "readable": false
   },
   "func_80053B14": {
    "vram": 2147826452,
@@ -6543,20 +6539,20 @@
    "readable": false,
    "build": "src/main/func_800628B8.c"
   },
-  "func_800628C4": {
+  "scriptStackPush": {
    "vram": 2147887300,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_80062924": {
    "vram": 2147887396,
    "matched_by": "manual-ecde735958e84f61",
    "readable": false
   },
-  "func_80062980": {
+  "scriptPopStack": {
    "vram": 2147887488,
    "matched_by": "manual-a713365c9d074a00",
-   "readable": false
+   "readable": true
   },
   "scriptStackTop": {
    "vram": 2147887584,
@@ -7385,7 +7381,7 @@
   "setChannelValueByOwner": {
    "vram": 2147940968,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "setVoiceChannelsByOwner": {
    "vram": 2147941064,
@@ -9277,7 +9273,7 @@
    "status": "open"
   },
   {
-   "name": "func_800040A0",
+   "name": "setObjLinkedSlot",
    "vram": 2147500192,
    "size": 92,
    "status": "open"
@@ -9961,7 +9957,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000E31C",
+   "name": "stepMenuButtonMap",
    "vram": 2147541788,
    "size": 92,
    "status": "open"
@@ -12691,7 +12687,7 @@
    "status": "open"
   },
   {
-   "name": "func_80045868",
+   "name": "convertGameString",
    "vram": 2147768424,
    "size": 96,
    "status": "open"
@@ -13609,7 +13605,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053B0C",
+   "name": "setLinkedSlotByte",
    "vram": 2147826444,
    "size": 8,
    "status": "open"
@@ -16003,7 +15999,7 @@
    "status": "open"
   },
   {
-   "name": "func_800628C4",
+   "name": "scriptStackPush",
    "vram": 2147887300,
    "size": 96,
    "status": "open"
@@ -16015,7 +16011,7 @@
    "status": "open"
   },
   {
-   "name": "func_80062980",
+   "name": "scriptPopStack",
    "vram": 2147887488,
    "size": 96,
    "status": "open"
@@ -19371,6 +19367,12 @@
    "kind": "func"
   },
   {
+   "name": "setObjLinkedSlot",
+   "address": 2147500192,
+   "size": 92,
+   "kind": "func"
+  },
+  {
    "name": "getObjAgeSeconds",
    "address": 2147500356,
    "size": 132,
@@ -19617,6 +19619,12 @@
    "kind": "func"
   },
   {
+   "name": "isActorValueZero",
+   "address": 2147531308,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "initEntityPath",
    "address": 2147531496,
    "size": 1316,
@@ -19842,6 +19850,12 @@
    "name": "getButtonMapIndex",
    "address": 2147541776,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "stepMenuButtonMap",
+   "address": 2147541788,
+   "size": 92,
    "kind": "func"
   },
   {
@@ -21423,6 +21437,12 @@
    "kind": "func"
   },
   {
+   "name": "convertGameString",
+   "address": 2147768424,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "handleEepromResult",
    "address": 2147768520,
    "size": 92,
@@ -21969,6 +21989,12 @@
    "kind": "func"
   },
   {
+   "name": "setLinkedSlotByte",
+   "address": 2147826444,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "setActorPairValue",
    "address": 2147826460,
    "size": 84,
@@ -22296,6 +22322,12 @@
    "name": "scriptGetInteractorField44",
    "address": 2147843024,
    "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "scriptOtherActorValueZero",
+   "address": 2147843128,
+   "size": 92,
    "kind": "func"
   },
   {
@@ -23244,6 +23276,18 @@
    "name": "taskReset",
    "address": 2147887128,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "scriptStackPush",
+   "address": 2147887300,
+   "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "scriptPopStack",
+   "address": 2147887488,
+   "size": 96,
    "kind": "func"
   },
   {
@@ -25998,6 +26042,12 @@
    "name": "boxDlEnd",
    "address": 2148045960,
    "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gameCharToAscii",
+   "address": 2148045984,
+   "size": 68,
    "kind": "data"
   },
   {
@@ -32487,7 +32537,7 @@
   },
   {
    "address": 2148151648,
-   "type": "E8D790 *",
+   "type": "E8D72C *",
    "source": "match"
   },
   {
@@ -33941,6 +33991,7 @@
   "computeAnimAverage": "audio",
   "computeRampRate": "audio",
   "computeSweepBounds": "collision",
+  "convertGameString": "save",
   "cordicAtanVectoring": "math",
   "cordicSinCos": "audio",
   "cosRad": "math",
@@ -34341,6 +34392,7 @@
   "scriptPlayObjAnim": "ai",
   "scriptPlaySfx": "ai",
   "scriptPlaySound": "audio",
+  "scriptPopStack": "ai/script",
   "scriptRandomInRange": "ai",
   "scriptResetInteractorActor": "ai",
   "scriptResetInteractorTask": "ai/script",
@@ -34391,6 +34443,8 @@
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
   "scriptSpawnTask": "ai/script",
+  "scriptStackPush": "ai/script",
+  "scriptStackTop": "ai/script",
   "scriptStartActorPairCam": "camera",
   "scriptStartActorTask": "ai",
   "scriptStartCamPath": "ai/script",
@@ -34422,6 +34476,7 @@
   "setCameraSnapTarget": "camera",
   "setCameraTargets": "camera",
   "setCameraTrack": "camera",
+  "setChannelValueByOwner": "audio",
   "setCurFont": "gfx",
   "setEntryBounds": "collision",
   "setGadgetActive": "ai",
@@ -34434,6 +34489,8 @@
   "setObjBoundsBox": "gfx",
   "setObjBoundsType": "collision",
   "setObjBoxFromBody": "collision",
+  "setObjHeading": "ai",
+  "setObjLinkedSlot": "ai",
   "setObjMoveProgress": "ai",
   "setObjRotation": "ai",
   "setObjVelocity": "ai",
@@ -34495,6 +34552,7 @@
   "startVoiceForSound": "audio",
   "stepAnim": "ai",
   "stepFirstPairSetting": "audio",
+  "stepMenuButtonMap": "menu",
   "stepPairSetting": "audio",
   "stopPathing": "ai",
   "stopSoundSlots": "audio",

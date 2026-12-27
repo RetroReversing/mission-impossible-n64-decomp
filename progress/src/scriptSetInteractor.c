@@ -1,5 +1,5 @@
 void objSetFlags(void *, s32);
-void func_800040A0(void *, s32);
+void setObjLinkedSlot(void *, s32);
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
 int getInteractorList(char *);
@@ -9,7 +9,7 @@ s16 scriptStackTop(s32, s32);
 /* Script command: looks up an interactor by id in the owner's interactor list (id is the
  * first script argument). If the actor's state is 1, sets its 0x80 flag when the second
  * argument is positive and clears it otherwise. For other states it passes the second
- * argument, as a byte, to func_800040A0. */
+ * argument, as a byte, to setObjLinkedSlot. */
 void scriptSetInteractor(void *owner, s32 scriptCtx)
 {
     s32 interactorList;
@@ -27,5 +27,5 @@ void scriptSetInteractor(void *owner, s32 scriptCtx)
         objClearFlags(actor, 0x80);
         return;
     }
-    func_800040A0(actor, scriptStackTop(scriptCtx, 3) & 0xFF);
+    setObjLinkedSlot(actor, scriptStackTop(scriptCtx, 3) & 0xFF);
 }

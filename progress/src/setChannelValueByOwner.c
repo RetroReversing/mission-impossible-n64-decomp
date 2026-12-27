@@ -8,22 +8,22 @@ typedef struct E8D72C {
 extern s32 audioVoiceCount;
 extern E8D72C *audioChans;
 
-s32 setChannelValueByOwner(s32 owner, s16 value) {
+/* Sets the value field of every audio channel owned by ownerId; returns how many matched (0 if ownerId is 0). */ s32 setChannelValueByOwner(s32 ownerId, s16 value) {
     E8D72C *channel;
     s32 index;
-    s32 matchCount;
+    s32 count;
 
-    if (owner == 0) {
+    if (ownerId == 0) {
         return 0;
     }
     index = 0;
-    matchCount = 0;
+    count = 0;
     channel = audioChans;
     for (; index < audioVoiceCount; index++, channel++) {
-        if (channel->f40 == owner) {
+        if (channel->f40 == ownerId) {
             channel->f96 = value;
-            matchCount++;
+            count++;
         }
     }
-    return matchCount;
+    return count;
 }

@@ -18,7 +18,7 @@ extern Act *camLimitRecs;
 extern Act *camTargets;
 extern Act *D_800BAC74;
 extern u8 camUseOverride;
-void func_800040A0(Act *, s32);
+void setObjLinkedSlot(Act *, s32);
 void resetIdleActors(void);
 void camGetPathPoint(s32, s16, f32 *, f32 *, f32 *);
 void resetCameraView(void);
@@ -56,8 +56,8 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
         }
         if (arg0 == 0x400) {
             if (D_800BAB8C == 0) {
-                func_800040A0(camTargets, 0xFF);
-                func_800040A0(D_800BAC74, 0xFF);
+                setObjLinkedSlot(camTargets, 0xFF);
+                setObjLinkedSlot(D_800BAC74, 0xFF);
             } else {
                 resetIdleActors();
             }
@@ -85,7 +85,7 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
             camModeId = -1;
         }
         if (arg0 == 0x800) {
-            func_800040A0(camLimitRecs, 0xFF);
+            setObjLinkedSlot(camLimitRecs, 0xFF);
         }
         { u16 *modeRef = &camMode; if (*modeRef < 4 || pred_a() || pred_b()) {
             if (!(camFlags & 1)) {

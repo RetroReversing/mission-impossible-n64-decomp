@@ -182,7 +182,7 @@
 <g><title>func_80004080: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800040A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjLinkedSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800040FC: {&#x27;matched&#x27;: 1}</title>
@@ -524,7 +524,7 @@
 <g><title>getButtonMapIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E31C: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepMenuButtonMap: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000E380: {&#x27;matched&#x27;: 1}</title>
@@ -1889,7 +1889,7 @@
 <g><title>waitMilliseconds: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80045868: {&#x27;matched&#x27;: 1}</title>
+<g><title>convertGameString: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>handleEepromResult: {&#x27;matched&#x27;: 1}</title>
@@ -2348,7 +2348,7 @@
 <g><title>func_80053AFC: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053B0C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setLinkedSlotByte: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80053B14: {&#x27;matched&#x27;: 1}</title>
@@ -3545,13 +3545,13 @@
 <g><title>func_800628B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800628C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStackPush: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80062924: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062980: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptPopStack: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptStackTop: {&#x27;matched&#x27;: 1}</title>

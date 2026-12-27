@@ -72,7 +72,7 @@ extern s32 osTvType;
 #define C camMtxBuf
 #define R camMtxBuf.recs
 #define sqrtf __builtin_sqrtf
-void func_800040A0(Obj *, s32);
+void setObjLinkedSlot(Obj *, s32);
 s32 func_800040FC(Obj *);
 void clearCameraMode(u16);
 void beginCameraTransition(void);
@@ -204,8 +204,8 @@ void func_800178D0(void) {
         move_eye(4, C.eyeTo.x, C.eyeTo.y, C.eyeTo.z);
         moveCameraAlongPath(4);
         set_yaw();
-        func_800040A0(R[5].obj, (u8) (func_800040FC(R[5].obj) - 3));
-        func_800040A0(R[5].obj2, (u8) (func_800040FC(R[5].obj2) + 3));
+        setObjLinkedSlot(R[5].obj, (u8) (func_800040FC(R[5].obj) - 3));
+        setObjLinkedSlot(R[5].obj2, (u8) (func_800040FC(R[5].obj2) + 3));
         return;
     } else if (C.mode & 0x800) {
         C.h94 = -1;
@@ -217,7 +217,7 @@ void func_800178D0(void) {
         move_eye(3, C.lookTo.x + v[0], C.lookTo.y, C.lookTo.z + v[1]);
         updateCamera(1, 3);
         C.b88 = 1;
-        func_800040A0(R[0].obj, 0xAA);
+        setObjLinkedSlot(R[0].obj, 0xAA);
         set_yaw();
     } else if (C.mode & 0x400) {
         beginCameraTransition();
@@ -226,7 +226,7 @@ void func_800178D0(void) {
         set_yaw();
     } else if (C.mode & 0x100) {
         updateFollowCam();
-        func_800040A0(getPlayer(), 0xFF);
+        setObjLinkedSlot(getPlayer(), 0xFF);
         return;
     } else if (C.mode & 0x200) {
         move_eye(5, R[2].lo, R[2].type, R[2].hi);

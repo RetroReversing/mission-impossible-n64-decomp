@@ -66,7 +66,7 @@ u16 func_8000E2EC(void);
 Obj **getActorList(void);
 s16 getActorCount(void);
 s32 objHasFlagBits(Obj *, s32);
-void func_800040A0(Obj *, s32);
+void setObjLinkedSlot(Obj *, s32);
 Obj *getPlayer(void);
 void beginCameraTransition(void);
 void updateCameraOcclusion(void);
@@ -155,8 +155,8 @@ void applyCameraMode(void) {
 
     C.time = getFrameCount();
     if (C.mode & 0x400) {
-        func_800040A0(R[1].obj, 0xFF);
-        func_800040A0(R[1].obj2, 0xFF);
+        setObjLinkedSlot(R[1].obj, 0xFF);
+        setObjLinkedSlot(R[1].obj2, 0xFF);
         if (C.mode >= 0x800 && C.b8C == 1) {
             s32 i;
 
@@ -166,7 +166,7 @@ void applyCameraMode(void) {
             while (i < getActorCount()) {
                 obj = *list;
                 if (obj->b12 == 0 && obj->b13 != 0 && !(u8) objHasFlagBits(obj, 2)) {
-                    func_800040A0(obj, 0xFF);
+                    setObjLinkedSlot(obj, 0xFF);
                 }
                 list++;
                 i++;
@@ -217,7 +217,7 @@ void applyCameraMode(void) {
         }
         updateCamera(1, 3);
         C.b88 = 1;
-        func_800040A0(R[0].obj, 0xAA);
+        setObjLinkedSlot(R[0].obj, 0xAA);
         set_yaw();
     } else if (C.mode & 0x400) {
         C.b85 = 0;
@@ -245,7 +245,7 @@ void applyCameraMode(void) {
             snapCameraToTarget();
             C.flags = R[3].flags;
         } else if (C.mode & 0x40) {
-            func_800040A0(getPlayer(), 0xFF);
+            setObjLinkedSlot(getPlayer(), 0xFF);
             C.b86 = 1;
             C.fov = C.fov68;
             hit = 0;

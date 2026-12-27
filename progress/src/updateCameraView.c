@@ -1,4 +1,4 @@
-void func_800040A0();
+void setObjLinkedSlot();
 void updateCameraShake();
 s32 getPlayer();
 f32 wrapAngleDeg(f32);
@@ -41,7 +41,7 @@ extern s32 camFollowObj;
     } else if (camMode & 0x100) {
         if ((u16) camMode < 0x200U) {
             updateFollowCam();
-            func_800040A0(getPlayer(), 0xFF);
+            setObjLinkedSlot(getPlayer(), 0xFF);
             moved = 1;
         } else {
             goto block_7;

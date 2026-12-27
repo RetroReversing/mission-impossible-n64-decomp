@@ -18,7 +18,7 @@ typedef struct {
 } Cam;
 extern Cam camDesiredX;
 extern u16 camFlags;
-void func_800040A0(void *, s32);
+void setObjLinkedSlot(void *, s32);
 void *getPlayer(void);
 void camAddMode(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
@@ -40,7 +40,7 @@ void updateCamera(u8 wantTarget, s16 smoothing) {
 
     C.found = 0;
     if (!MODE(0x20) && !MODE(0x100)) {
-        func_800040A0(getPlayer(), 0xFF);
+        setObjLinkedSlot(getPlayer(), 0xFF);
     }
     if (wantTarget) {
         if (MODE(0x20) || MODE(0x100)) {
@@ -70,7 +70,7 @@ void updateCamera(u8 wantTarget, s16 smoothing) {
                 if (lookDist < 15000.0f) {
                     fadeAmt = sqrtf(lookDist / 15000.0f);
                     if (!MODE(0x20) && !MODE(0x100)) {
-                        func_800040A0(getPlayer(), (u8) ((s32) (fadeAmt * 355.0f) - 100));
+                        setObjLinkedSlot(getPlayer(), (u8) ((s32) (fadeAmt * 355.0f) - 100));
                     }
                 }
             }

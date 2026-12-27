@@ -3,7 +3,7 @@ typedef struct { u8 p0[0x12]; u8 a12; u8 a13; u8 p14[4]; V pos; } O;
 s32 objHasFlagBits(void *, s32);
 O **getActorList(void);
 s16 getActorCount(void);
-void func_800040A0(void *, s32);
+void setObjLinkedSlot(void *, s32);
 typedef struct { u8 p0[0x74]; s8 flag; u8 p75[0x23]; V pos; u8 pa4[0xB4]; O *t[2]; } G; extern G camDesiredX;
 #define POS camDesiredX.pos
 #define T camDesiredX.t
@@ -21,13 +21,13 @@ typedef struct { u8 p0[0x74]; s8 flag; u8 p75[0x23]; V pos; u8 pa4[0xB4]; O *t[2
         if (actor != T[0] && actor != T[1] && actor->a12 == 0 && actor->a13 != 0) {
                         if ((s32)((actor->pos.x-T[1]->pos.x)*(actor->pos.x-T[1]->pos.x)+(actor->pos.z-T[1]->pos.z)*(actor->pos.z-T[1]->pos.z)) < maxDistSq && ABSF(actor->pos.y - T[1]->pos.y) < 200.0f && !(objHasFlagBits(actor, 2) & 0xFF)) {
                                 if ((s32)((POS.x-actor->pos.x)*(POS.x-actor->pos.x)+(POS.z-actor->pos.z)*(POS.z-actor->pos.z)) < maxDistSq) {
-                    func_800040A0(actor, 0);
+                    setObjLinkedSlot(actor, 0);
                     FLAG = 1;
                 } else {
-                    func_800040A0(actor, 0xFF);
+                    setObjLinkedSlot(actor, 0xFF);
                 }
             } else if (!(objHasFlagBits(actor, 2) & 0xFF)) {
-                func_800040A0(actor, 0xFF);
+                setObjLinkedSlot(actor, 0xFF);
             }
         }
     actorList++; i++;

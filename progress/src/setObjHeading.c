@@ -19,15 +19,15 @@ extern f32 m2c_fbits;
 M2C_UNK updateObjBounds(void *);                      /* extern */
 f32 wrapAngleDeg(f32);                             /* extern */
 
-void setObjHeading(void *arg0, f32 arg1) {
-    void *temp_a0;
+/* Sets obj's heading (wrapped to the angle range) and, for a flag-1 object, updates its bounds and passes the heading on to the linked object at its actor's +0xAC. */ void setObjHeading(void *obj, f32 heading) {
+    void *linkedObj;
 
-    M2C_FIELD(arg0, f32 *, 0x44) = wrapAngleDeg(arg1);
-    if (M2C_FIELD(arg0, u8 *, 0x12) == 1) {
-        updateObjBounds(M2C_FIELD(arg0, M2C_UNK **, 4));
-        temp_a0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), M2C_UNK **, 0xAC);
-        if (temp_a0 != NULL) {
-            setObjHeading(temp_a0, M2C_FIELD(arg0, f32 *, 0x44));
+    M2C_FIELD(obj, f32 *, 0x44) = wrapAngleDeg(heading);
+    if (M2C_FIELD(obj, u8 *, 0x12) == 1) {
+        updateObjBounds(M2C_FIELD(obj, M2C_UNK **, 4));
+        linkedObj = M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 4), M2C_UNK **, 0xAC);
+        if (linkedObj != NULL) {
+            setObjHeading(linkedObj, M2C_FIELD(obj, f32 *, 0x44));
         }
     }
 }

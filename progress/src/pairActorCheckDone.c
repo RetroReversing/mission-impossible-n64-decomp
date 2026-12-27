@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800040A0(void *, s32); /* matched callee */
+void setObjLinkedSlot(void *, s32); /* matched callee */
 s32 func_800040FC(void *); /* matched callee */
 M2C_UNK objClearFlagBits(void *, M2C_UNK);             /* extern */
 M2C_UNK setActorPairValue(s32, u16);                    /* extern */
@@ -32,8 +32,8 @@ extern s32 D_800BAD28;
     done = 0;
     if (((u32) (state0 & 0xFF) < 3U) & ((u32) (func_800040FC(M2C_FIELD(&pairActorA, M2C_UNK **, 4)) & 0xFF) >= 0xFDU)) {
         setActorPairValue(D_800BAD28, M2C_FIELD(M2C_FIELD(pairActorB, M2C_UNK **, 4), u16 *, 4));
-        func_800040A0(M2C_FIELD(&pairActorA, M2C_UNK **, 0), 0xFF);
-        func_800040A0(M2C_FIELD(&pairActorA, M2C_UNK **, 4), 0);
+        setObjLinkedSlot(M2C_FIELD(&pairActorA, M2C_UNK **, 0), 0xFF);
+        setObjLinkedSlot(M2C_FIELD(&pairActorA, M2C_UNK **, 4), 0);
         objClearFlagBits(M2C_FIELD(&pairActorA, M2C_UNK **, 0), 0x800);
         objClearFlagBits(M2C_FIELD(&pairActorA, M2C_UNK **, 4), 0x800);
         done = 1;

@@ -18,16 +18,17 @@ extern f32 m2c_fbits;
 
 M2C_UNK engineError(M2C_UNK *);                   /* extern */
 
-static inline s8 stack_is_empty(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x98) <= 0) {
+static inline s8 stack_is_empty(void *stack) {
+    if (M2C_FIELD(stack, s32 *, 0x98) <= 0) {
         return 1;
     }
     return 0;
 }
 
-void func_80062980(void *arg0, s32 arg1) {
-    if (stack_is_empty(arg0)) {
+/* Pops count entries off a script stack. Stops with an engine error if the stack is already empty. */
+void scriptPopStack(void *stack, s32 count) {
+    if (stack_is_empty(stack)) {
         engineError("SOOL Engine: Trying to Pop() an empty scenaric stack.");
     }
-    M2C_FIELD(arg0, s32 *, 0x98) = (s32) (M2C_FIELD(arg0, s32 *, 0x98) - arg1);
+    M2C_FIELD(stack, s32 *, 0x98) = (s32) (M2C_FIELD(stack, s32 *, 0x98) - count);
 }

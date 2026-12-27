@@ -36,7 +36,7 @@ extern Cam camState;
 extern u16 D_800BAB0A;
 extern u8 camUseOverride;
 #define C camState
-void func_800040A0(void *, s32);
+void setObjLinkedSlot(void *, s32);
 u16 func_8000E2EC(void);
 void *getPlayer(void);
 f32 wrapAngleDeg(f32);
@@ -76,7 +76,7 @@ void updateFollowCam(void) {
     f32 out[3];
     void *box;
 
-    func_800040A0(getPlayer(), 0x64);
+    setObjLinkedSlot(getPlayer(), 0x64);
     C.b85 = 0;
     C.kind = 0;
     C.h94 = -1;

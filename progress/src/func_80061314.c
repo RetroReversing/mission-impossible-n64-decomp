@@ -21,9 +21,9 @@ u16 findTaskVirtualValue(s32, u16, u16);
 void taskSetFlag(Interactor *, s32, s32);
 ScriptStack *func_80062898(Interactor *);
 s16 func_80062924(ScriptStack *);
-s32 func_800628C4(ScriptStack *, s16);
+s32 scriptStackPush(ScriptStack *, s16);
 s16 scriptStackTop(ScriptStack *, s32);
-void func_80062980(ScriptStack *, s32);
+void scriptPopStack(ScriptStack *, s32);
 void checkInteractorVarIndex(Interactor *, u16);
 s16 *interactorVarAddr(Interactor *, u16);
 void requestInteractorState(Interactor *, u16);
@@ -39,7 +39,7 @@ extern void (*D_8008C514)(Interactor *, ScriptStack *, s32 *);
 #define CODE16(n) (CODE[n] | (CODE[(n) + 1] << 8))
 #define STACK func_80062898(arg0)
 #define POP() func_80062924(stack)
-#define PUSH(x) func_800628C4(stack, x)
+#define PUSH(x) scriptStackPush(stack, x)
 #define OTHER(id) findInteractor(getInteractorList(arg0), id)
 
 s32 func_80061314(Interactor *arg0, u16 *arg1) {
@@ -72,7 +72,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         s16 *var;
         checkInteractorVarIndex(arg0->target, CODE16(1));
         var = interactorVarAddr(arg0->target, CODE16(1));
-        func_800628C4(STACK, *var);
+        scriptStackPush(STACK, *var);
         *arg1 += 3;
         break;
     }
@@ -80,19 +80,19 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         s16 *var;
         checkInteractorVarIndex(OTHER(CODE16(1)), CODE16(3));
         var = interactorVarAddr(OTHER(CODE16(1)), CODE16(3));
-        func_800628C4(STACK, *var);
+        scriptStackPush(STACK, *var);
         *arg1 += 5;
         break;
     }
     case 5:
     case 6:
     case 9:
-        func_800628C4(STACK, CODE16(1));
+        scriptStackPush(STACK, CODE16(1));
         *arg1 += 3;
         break;
     case 0xA:
-        func_800628C4(STACK, CODE16(1));
-        func_800628C4(STACK, CODE16(3));
+        scriptStackPush(STACK, CODE16(1));
+        scriptStackPush(STACK, CODE16(3));
         *arg1 += 5;
         break;
     case 0xB: {
@@ -129,7 +129,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         if (arg0->state == CODE16(1)) {
             *arg1 = CODE16(3);
         } else {
-            func_800628C4(STACK, CODE16(1));
+            scriptStackPush(STACK, CODE16(1));
             *arg1 += 5;
         }
         break;
@@ -578,7 +578,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         n = 0;
         stack = STACK;
         D_8008C514(arg0, stack, &n);
-        func_80062980(stack, *CODE - 0x3B + n);
+        scriptPopStack(stack, *CODE - 0x3B + n);
         *arg1 += 1;
         break;
     }
@@ -603,7 +603,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         n = 0;
         stack = STACK;
         result = D_8008C510(arg0, stack, &n);
-        func_80062980(stack, *CODE - 0x4F + n);
+        scriptPopStack(stack, *CODE - 0x4F + n);
         PUSH(result);
         *arg1 += 1;
         break;
