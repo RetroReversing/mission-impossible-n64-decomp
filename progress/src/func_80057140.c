@@ -21,7 +21,7 @@ s16 scriptNextActorTask(s32, s32, s32);
 s16 scriptActorHasFlags(s32, s32, s32);
 s16 scriptCheckActorValue(s32, s32, s32);
 s16 scriptFindActorTask(s32, s32, s32);
-s16 func_80058C18(s32, s32, s32);
+s16 scriptGetCamTrackDirection(s32, s32, s32);
 s16 func_80058C3C(s32, s32, s32);
 s16 scriptSpawnShot(s32, s32, s32);
 s16 scriptCheckAttackHit(s32, s32, s32);
@@ -48,8 +48,8 @@ s16 func_80059988(s32, s32, s32);
 s16 scriptIsInteractorActorFlagSet(s32, s32, s32);
 s16 scriptGetActorAnimPercent(s32, s32, s32);
 s16 func_80059A84(s32, s32, s32);
-s16 func_80059AA4(s32, s32, s32);
-s16 func_80059AC8(s32, s32, s32);
+s16 scriptGetStageTimerSeconds(s32, s32, s32);
+s16 getMenuCursorIndex(s32, s32, s32);
 s16 hasEitherPlayerFlag(s32, s32, s32);
 s16 scriptGetInteractorActorField7E(s32, s32, s32);
 s16 getInteractorTaskId(s32, s32, s32);
@@ -69,7 +69,7 @@ s16 scriptMenuDismissed(s32, s32, s32);
 s16 func_8005A074(s32, s32, s32);
 s16 func_8005A094(s32, s32, s32);
 s16 func_8005A0B4(s32, s32, s32);
-s16 func_8005A0D8(s32, s32, s32);
+s16 getPlayerActorValueS16(s32, s32, s32);
 s16 scriptStackTop(s32, s32);
 
 s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
@@ -95,7 +95,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0xD: r = scriptActorHasFlags(arg0, arg1, arg2); break;
     case 0xF: r = scriptCheckActorValue(arg0, arg1, arg2); break;
     case 0x10: r = scriptFindActorTask(arg0, arg1, arg2); break;
-    case 0x11: r = func_80058C18(arg0, arg1, arg2); break;
+    case 0x11: r = scriptGetCamTrackDirection(arg0, arg1, arg2); break;
     case 0x12: r = scriptSpawnShot(arg0, arg1, arg2); break;
     case 0x13: r = scriptCheckAttackHit(arg0, arg1, arg2); break;
     case 0x14: r = scriptGetInteractorFlag(arg0, arg1, arg2); break;
@@ -124,9 +124,9 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x2C: r = scriptIsInteractorActorFlagSet(arg0, arg1, arg2); break;
     case 0x2D: r = scriptGetActorAnimPercent(arg0, arg1, arg2); break;
     case 0x2E: r = func_80059A84(arg0, arg1, arg2); break;
-    case 0x2F: r = func_80059AA4(arg0, arg1, arg2); break;
+    case 0x2F: r = scriptGetStageTimerSeconds(arg0, arg1, arg2); break;
     case 0x30: r = func_80058C3C(arg0, arg1, arg2); break;
-    case 0x31: r = func_80059AC8(arg0, arg1, arg2); break;
+    case 0x31: r = getMenuCursorIndex(arg0, arg1, arg2); break;
     case 0x32: r = hasEitherPlayerFlag(arg0, arg1, arg2); break;
     case 0x33: r = scriptGetInteractorActorField7E(arg0, arg1, arg2); break;
     case 0x34: r = getInteractorTaskId(arg0, arg1, arg2); break;
@@ -148,7 +148,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x44: r = func_8005A094(arg0, arg1, arg2); break;
     case 0x45: r = func_8005A0B4(arg0, arg1, arg2); break;
     case 0x46: r = checkSightCondition(arg0, arg1, arg2); break;
-    case 0x47: r = func_8005A0D8(arg0, arg1, arg2); break;
+    case 0x47: r = getPlayerActorValueS16(arg0, arg1, arg2); break;
     }
     return r;
 }

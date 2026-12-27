@@ -7468,5 +7468,13 @@
   "created_at": 1798357732.195214,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "func_80059CCC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Wrapper for func_800283B4, which returns the s16 global D_800862E0 (initial value -1). Its meaning is not known from this function alone. Next step: find what writes D_800862E0 and what its readers use it for, then name both. Callers: only scriptGetStageTimer-style dispatcher func_80057140, case 0x38.\n\n[Released without compiling it once; notes not checked by a compile.] Still unnamed. It wraps func_800283B4, which returns s16 global D_800862E0 (initial -1). Find writers and readers of D_800862E0 before naming either.",
+  "by": "claude-haiku-263",
+  "created_at": 1798358264.8308322,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

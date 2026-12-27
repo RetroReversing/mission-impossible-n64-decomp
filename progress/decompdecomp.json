@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798358189.668055,
- "revision": 2657,
+ "saved_at": 1798358292.0748658,
+ "revision": 2660,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -4339,7 +4339,7 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_80053B70": {
+  "getPlayerActorValue": {
    "vram": 2147826544,
    "matched_by": "autopilot",
    "readable": false
@@ -5020,10 +5020,10 @@
    "matched_by": "manual-f64ebd63df254166",
    "readable": true
   },
-  "func_80058C18": {
+  "scriptGetCamTrackDirection": {
    "vram": 2147847192,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80058C3C": {
    "vram": 2147847228,
@@ -5158,15 +5158,15 @@
    "readable": false,
    "build": "src/main/func_80059A84.c"
   },
-  "func_80059AA4": {
+  "scriptGetStageTimerSeconds": {
    "vram": 2147850916,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80059AC8": {
+  "getMenuCursorIndex": {
    "vram": 2147850952,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "hasEitherPlayerFlag": {
    "vram": 2147850988,
@@ -5266,11 +5266,10 @@
    "readable": false,
    "build": "src/main/func_8005A0B4.c"
   },
-  "func_8005A0D8": {
+  "getPlayerActorValueS16": {
    "vram": 2147852504,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005A0D8.c"
+   "readable": true
   },
   "func_8005A100": {
    "vram": 2147852544,
@@ -6996,11 +6995,10 @@
    "readable": false,
    "build": "src/main/func_8006C9C8.c"
   },
-  "func_8006C9EC": {
+  "setTextPadding": {
    "vram": 2147928556,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006C9EC.c"
+   "readable": false
   },
   "setTextBoxRect": {
    "vram": 2147928592,
@@ -7404,11 +7402,10 @@
    "readable": false,
    "build": "src/main/func_80071A98.c"
   },
-  "read_be16_field_aa": {
+  "readBe16ObjField": {
    "vram": 2147949228,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/read_be16_field_aa.c"
+   "readable": true
   },
   "readSpinEffectParams": {
    "vram": 2147949264,
@@ -13398,7 +13395,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053B70",
+   "name": "getPlayerActorValue",
    "vram": 2147826544,
    "size": 12,
    "status": "open"
@@ -14178,7 +14175,7 @@
    "status": "open"
   },
   {
-   "name": "func_80058C18",
+   "name": "scriptGetCamTrackDirection",
    "vram": 2147847192,
    "size": 36,
    "status": "open"
@@ -14340,13 +14337,13 @@
    "status": "open"
   },
   {
-   "name": "func_80059AA4",
+   "name": "scriptGetStageTimerSeconds",
    "vram": 2147850916,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "func_80059AC8",
+   "name": "getMenuCursorIndex",
    "vram": 2147850952,
    "size": 36,
    "status": "open"
@@ -14466,7 +14463,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A0D8",
+   "name": "getPlayerActorValueS16",
    "vram": 2147852504,
    "size": 36,
    "status": "open"
@@ -16500,7 +16497,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C9EC",
+   "name": "setTextPadding",
    "vram": 2147928556,
    "size": 36,
    "status": "open"
@@ -16980,7 +16977,7 @@
    "status": "open"
   },
   {
-   "name": "read_be16_field_aa",
+   "name": "readBe16ObjField",
    "vram": 2147949228,
    "size": 36,
    "status": "open"
@@ -22610,6 +22607,12 @@
    "kind": "func"
   },
   {
+   "name": "getPlayerActorValue",
+   "address": 2147826544,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "setActorTargetPos",
    "address": 2147826620,
    "size": 52,
@@ -23198,6 +23201,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptGetCamTrackDirection",
+   "address": 2147847192,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "scriptSpawnShot",
    "address": 2147847260,
    "size": 536,
@@ -23324,6 +23333,18 @@
    "kind": "func"
   },
   {
+   "name": "scriptGetStageTimerSeconds",
+   "address": 2147850916,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "getMenuCursorIndex",
+   "address": 2147850952,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "hasEitherPlayerFlag",
    "address": 2147850988,
    "size": 64,
@@ -23405,6 +23426,12 @@
    "name": "scriptMenuDismissed",
    "address": 2147852320,
    "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "getPlayerActorValueS16",
+   "address": 2147852504,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -25148,6 +25175,12 @@
    "kind": "func"
   },
   {
+   "name": "setTextPadding",
+   "address": 2147928556,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "setTextBoxRect",
    "address": 2147928592,
    "size": 36,
@@ -25562,7 +25595,7 @@
    "kind": "func"
   },
   {
-   "name": "read_be16_field_aa",
+   "name": "readBe16ObjField",
    "address": 2147949228,
    "size": 36,
    "kind": "func"
@@ -36084,6 +36117,7 @@
   "getInteractorTaskId": "ai/script",
   "getInteractorVar": "ai",
   "getItemBoundsSlot": "gfx",
+  "getMenuCursorIndex": "menu",
   "getMenuDirection": "menu",
   "getMenuEntryFlags": "ai/script",
   "getMenuFont": "hud",
@@ -36098,6 +36132,7 @@
   "getParticleModel": "gfx",
   "getPathNeighbor": "ai",
   "getPathNode": "ai/path",
+  "getPlayerActorValueS16": "ai/script",
   "getRadarBlipSlotData": "hud",
   "getRectCount": "collision",
   "getRectListEntry": "collision",
@@ -36346,6 +36381,7 @@
   "randomNext": "math",
   "randomU16": "math",
   "randomUpTo": "math",
+  "readBe16ObjField": "audio",
   "readBendRange": "audio",
   "readLfoParams": "audio",
   "readNoteRandomOffset": "audio",
@@ -36464,6 +36500,7 @@
   "scriptEquipWeaponInstant": "ai/script",
   "scriptFindActorTask": "ai",
   "scriptGetActorAnimPercent": "ai/script",
+  "scriptGetCamTrackDirection": "ai/script",
   "scriptGetInteractorActorField12": "ai/script",
   "scriptGetInteractorActorField13": "ai/script",
   "scriptGetInteractorActorField7E": "ai/script",
@@ -36479,6 +36516,7 @@
   "scriptGetInteractorValue": "ai/script",
   "scriptGetInteractorWeapon": "ai/script",
   "scriptGetObjFloorHeight": "ai/script",
+  "scriptGetStageTimerSeconds": "ai/script",
   "scriptGetSupportTaskId": "ai",
   "scriptInitObjTask": "ai",
   "scriptInteractorHasFlag": "ai/script",
@@ -36673,6 +36711,7 @@
   "setMenuPendingFlag1": "menu",
   "setMenuPendingFlag2": "hud",
   "setMenuPendingFlag4": "gfx",
+  "setMenuResetFrame": "menu",
   "setMenuState": "menu",
   "setMessage": "hud",
   "setMessageExpireFrame": "hud",

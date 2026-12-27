@@ -2357,7 +2357,7 @@
 <g><title>setActorPairValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053B70: {&#x27;matched&#x27;: 1}</title>
+<g><title>getPlayerActorValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80053B7C: {&#x27;matched&#x27;: 1}</title>
@@ -2747,7 +2747,7 @@
 <g><title>scriptFindActorTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80058C18: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptGetCamTrackDirection: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80058C3C: {&#x27;matched&#x27;: 1}</title>
@@ -2828,10 +2828,10 @@
 <g><title>func_80059A84: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059AA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptGetStageTimerSeconds: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059AC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMenuCursorIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>hasEitherPlayerFlag: {&#x27;matched&#x27;: 1}</title>
@@ -2891,7 +2891,7 @@
 <g><title>func_8005A0B4: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A0D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getPlayerActorValueS16: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005A100: {&#x27;matched&#x27;: 1}</title>
@@ -3908,7 +3908,7 @@
 <g><title>func_8006C9C8: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006C9EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setTextPadding: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setTextBoxRect: {&#x27;matched&#x27;: 1}</title>
@@ -4148,7 +4148,7 @@
 <g><title>func_80071A98: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>read_be16_field_aa: {&#x27;matched&#x27;: 1}</title>
+<g><title>readBe16ObjField: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>readSpinEffectParams: {&#x27;matched&#x27;: 1}</title>

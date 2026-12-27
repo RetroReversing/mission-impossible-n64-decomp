@@ -9,6 +9,6 @@
 s32 loadArchive();                                   /* extern */
 extern s32 loadedArchive;
 
-/* Loads the archive at boot and keeps its header in loadedArchive. */ void initLoadedArchive(void) {
+/* Loads the archive into memory and keeps the result in loadedArchive. */ /* Loads the archive at boot and keeps its header in loadedArchive. */ void initLoadedArchive(void) {
     loadedArchive = loadArchive();
 }
