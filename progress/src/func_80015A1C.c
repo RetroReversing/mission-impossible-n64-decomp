@@ -48,7 +48,7 @@ u16 func_8000E2EC(void);
 void func_800166C4(void);
 void moveCameraAlongPath(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
-s32 func_800334F8(s32, s32, s32, s32);
+s32 findAreaHeight(s32, s32, s32, s32);
 f32 func_80066FAC(f32, f32);
 f32 cosRad(f32);
 f32 sinRad(f32);
@@ -99,12 +99,12 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
     if (C.obj->stand != NULL) {
         h = C.obj->stand->floor->y;
     } else {
-        h = func_800334F8(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10);
+        h = findAreaHeight(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10);
     }
     C.probe.y = h + arg2;
     if (!(func_8000E2EC() & 0x200) && !(func_8000E2EC() & 0x100)) {
         if (C.b8A != 0) {
-            a = func_800334F8(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + C.actor->height + 155.0f;
+            a = findAreaHeight(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + C.actor->height + 155.0f;
             b = C.obj->pos.y + C.actor->height + 70.0f;
             if (b <= a) {
                 a = b;
@@ -133,7 +133,7 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
             C.probe.z = C.obj->pos.z - v[0];
         }
         if (C.b8A != 0) {
-            set_eye(C.actor->x, func_800334F8(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + C.actor->height + 155.0f, C.actor->z);
+            set_eye(C.actor->x, findAreaHeight(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + C.actor->height + 155.0f, C.actor->z);
         } else {
             set_eye(C.actor->x, C.obj->pos.y + C.actor->height + 70.0f, C.actor->z);
         }
@@ -150,7 +150,7 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
         c = cosRad(C.fov / 2.0f * 3.14159265358979323846 / 180.0);
         offset(&v[0], &v[1], 0.0f, sqrtf(v[0] * v[0] + v[1] * v[1]) * s / c);
         if (C.b8A != 0) {
-            set_eye(C.actor->x - v[0], func_800334F8(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + 155, C.actor->z - v[1]);
+            set_eye(C.actor->x - v[0], findAreaHeight(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + 155, C.actor->z - v[1]);
         } else {
             set_eye(C.actor->x - v[0], C.obj->pos.y + 70.0f, C.actor->z - v[1]);
         }

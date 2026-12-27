@@ -40,7 +40,7 @@ void guMtxCatF(void *, void *, void *);
 void guMtxF2L(void *, void *);
 void guMtxIdentF(void *);
 void osWritebackDCache(void *, s32);
-void func_80062AD8(void *, u16);
+void addDepthSortEntry(void *, u16);
 void *func_80030490(s16, s16, SV3 *, Trio *, s16, f32, u16, u16, s8);
 void func_800306A4(Cmd **);
 s8 func_8003A560(void);
@@ -125,7 +125,7 @@ void func_8002BE60(Cmd **arg0) {
             continue;
         }
         if ((p->flags & 4) || (p->flags & 0x20) || (p->flags & 0x40)) {
-            func_80062AD8(p, 4);
+            addDepthSortEntry(p, 4);
         } else if ((p->flags & 0x80) || (p->flags & 0x200)) {
             t1 = p->tick;
             p->tick += p->step;

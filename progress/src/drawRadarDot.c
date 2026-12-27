@@ -1,9 +1,9 @@
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { u16 count; u16 flags; s32 off[1]; } Hdr;
-typedef struct { Hdr *h; s32 time; u16 x; u16 y; } Rec;
-extern Rec *D_8008C524;
-extern s32 D_8008C528;
-extern u64 D_800A7A58[];
+typedef struct { Hdr *h; s32 time; u16 x; u16 y; } RadarBlip;
+extern RadarBlip *radarBlips;
+extern s32 radarDotPoolPos;
+extern u64 radarDotPool[];
 
 #define PKT(p, a, b) { Gfx *_g = (p); _g->w0 = (a); _g->w1 = (b); }
 #define SHL(v, s, w) (((u32)(v) & ((1 << (w)) - 1)) << (s))
@@ -25,35 +25,35 @@ extern u64 D_800A7A58[];
     SETTILE(p, f, s, (((w) * lb) + 7) >> 3, 0, 0); \
     SETTILESIZE(p, w, h); }
 
-void drawRadarDot(Gfx **gfxp, s16 id, s16 x, s16 y, u16 color, s16 alpha) {
+/* Emits display-list commands that draw one solid-colour radar dot at a blip's position, using a small rotating colour buffer from radarDotPool. */ void drawRadarDot(Gfx **gfxp, s16 id, s16 x, s16 y, u16 color, s16 alpha) {
     Gfx *gfx;
-    u16 *data;
-    Rec *r;
-    u16 i = 0;
-    u16 h = 2;
-    u16 w;
+    u16 *colorBuf;
+    RadarBlip *blip;
+    u16 k = 0;
+    u16 dotH = 2;
+    u16 dotW;
 
-    data = (u16 *)&D_800A7A58[D_8008C528];
-    D_8008C528 += 2;
-    if (D_8008C528 >= 0x28) {
-        D_8008C528 = 0;
+    colorBuf = (u16 *)&radarDotPool[radarDotPoolPos];
+    radarDotPoolPos += 2;
+    if (radarDotPoolPos >= 0x28) {
+        radarDotPoolPos = 0;
     }
-    w = 2;
+    dotW = 2;
     gfx = *gfxp;
-    r = &D_8008C524[id];
-    x += r->x;
-    y += r->y;
+    blip = &radarBlips[id];
+    x += blip->x;
+    y += blip->y;
     PKT(gfx++, 0xBA001402, 0);
     PKT(gfx++, 0xFCFFFFFF, 0xFFFCF279);
     PKT(gfx++, 0xB900031D, 0x442048);
     PKT(gfx++, 0xBA001301, 0);
     PKT(gfx++, 0xBA000C02, 0);
     do {
-        data[i] = color;
-        i++;
-    } while (i < 6);
-    LOADTEX(gfx++, data, 0, 2, 2, 0, 0, 2, 2, w, h + 1);
-    PKT(gfx++, SHL(0xE4, 24, 8) | SHL((x + w) << 2, 12, 12) | SHL((y + h) << 2, 0, 12), SHL(0, 24, 3) | SHL(x << 2, 12, 12) | SHL(y << 2, 0, 12));
+        colorBuf[k] = color;
+        k++;
+    } while (k < 6);
+    LOADTEX(gfx++, colorBuf, 0, 2, 2, 0, 0, 2, 2, dotW, dotH + 1);
+    PKT(gfx++, SHL(0xE4, 24, 8) | SHL((x + dotW) << 2, 12, 12) | SHL((y + dotH) << 2, 0, 12), SHL(0, 24, 3) | SHL(x << 2, 12, 12) | SHL(y << 2, 0, 12));
     PKT(gfx++, 0xB4000000, 0);
     PKT(gfx++, 0xB3000000, 0x04000400);
     *gfxp = gfx;

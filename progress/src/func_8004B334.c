@@ -2,7 +2,7 @@ typedef struct { s16 a, b, c; } Tri;
 typedef struct { u16 id; u8 flags; u8 pad[5]; } Item;
 extern Tri D_80089CA4[];
 extern Item D_8008A064[];
-s32 func_8006C058(void);
+s32 beginFrameDl(void);
 void func_8006C3A4(s32 *);
 void func_80063A10(s32 *, s16, s32);
 void func_80052728(s32 *, s32);
@@ -18,7 +18,7 @@ void drawText(s32 *, s16, s16, s32, s32);
 void func_8004B334(u16 arg0) {
     s32 gfx;
 
-    gfx = func_8006C058();
+    gfx = beginFrameDl();
     func_8006C3A4(&gfx);
     func_80063A10(&gfx, D_80089CA4[0].a, 0xFF);
     func_80063A10(&gfx, D_80089CA4[1].a, 0xFF);

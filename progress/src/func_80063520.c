@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 D_8008C524;
+extern s32 radarBlips;
 
 void func_80063520(s16 arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
     temp_s0 = arg0 * 0xC;
-    temp_a0 = *(s32 *)(temp_s0 + D_8008C524);
+    temp_a0 = *(s32 *)(temp_s0 + radarBlips);
     if (temp_a0 != 0) {
         taskPoolFree(temp_a0);
-        *(s32 *)(temp_s0 + D_8008C524) = 0;
+        *(s32 *)(temp_s0 + radarBlips) = 0;
     }
 }

@@ -13,7 +13,7 @@ typedef struct {
 void func_8000ED7C(FV3 *);
 f32 wrapAngleDeg(f32);
 u32 getFrameCount(void);
-void func_80062AD8(Rec *, s32);
+void addDepthSortEntry(Rec *, s32);
 f32 func_80066FAC(f32, f32);
 f32 cosRad(f32);
 f32 sinRad(f32);
@@ -81,7 +81,7 @@ void func_800306A4(Packet **arg0) {
                 p->mB4 -= dt;
                 p->mA0 = now;
             } else {
-                func_80062AD8(p, 2);
+                addDepthSortEntry(p, 2);
             }
         }
     }

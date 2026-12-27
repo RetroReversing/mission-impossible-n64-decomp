@@ -10,7 +10,7 @@ void func_80030490(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
 u8 func_800344B8(s16, s16, s16, s16);
 u8 func_800345A8(s16, s16);
 void func_800378B8(Packet **, Slot *);
-void func_80062AD8(void *, u16);
+void addDepthSortEntry(void *, u16);
 u16 func_8006395C(s16);
 f32 cosRad(f32);
 f32 sinRad(f32);
@@ -278,7 +278,7 @@ void func_800360B8(Packet **arg0) {
             case 13:
                 if (func_800344B8(p->a.x, p->a.z, p->b.x, p->b.z)) {
                     if ((func_8006395C(p->tex) & 8) || (func_8006395C(p->tex) & 2)) {
-                        func_80062AD8(p, 3);
+                        addDepthSortEntry(p, 3);
                     } else {
                         func_800378B8(&gfx, p);
                     }
@@ -289,7 +289,7 @@ void func_800360B8(Packet **arg0) {
             case 20:
             case 40:
                 if (func_800344B8(p->a.x, p->a.z, p->b.x, p->b.z)) {
-                    func_80062AD8(p, 3);
+                    addDepthSortEntry(p, 3);
                 }
                 break;
             case 10:

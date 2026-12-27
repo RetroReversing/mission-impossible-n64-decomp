@@ -8,13 +8,13 @@ typedef struct { void *obj; f32 z; u16 kind; } PEnt;
 void func_8000EC48(f32 *, f32 *, f32 *);
 u8 func_8003C348(s32);
 void *getPlayer(void);
-extern PEnt D_8009C780[];
-extern u32 D_8009D7E8;
-extern f32 D_80092A48;
-void func_80062AD8(void *arg0, u16 arg1) {
+extern PEnt depthSortList[];
+extern u32 depthSortCount;
+extern f32 farDepth;
+void addDepthSortEntry(void *arg0, u16 arg1) {
     f32 cx, cy, cz;
     f32 x, y, z, d;
-    if (D_8009D7E8 < 0x15E) {
+    if (depthSortCount < 0x15E) {
         func_8000EC48(&cx, &cy, &cz);
         switch (arg1) {
         case 0: {
@@ -72,11 +72,11 @@ void func_80062AD8(void *arg0, u16 arg1) {
             x -= cx; y -= cy; z -= cz;
             d = x * x + y * y + z * z;
         } else {
-            d = D_80092A48;
+            d = farDepth;
         }
-        D_8009C780[D_8009D7E8].obj = arg0;
-        D_8009C780[D_8009D7E8].z = d;
-        D_8009C780[D_8009D7E8].kind = arg1;
-        D_8009D7E8++;
+        depthSortList[depthSortCount].obj = arg0;
+        depthSortList[depthSortCount].z = d;
+        depthSortList[depthSortCount].kind = arg1;
+        depthSortCount++;
     }
 }

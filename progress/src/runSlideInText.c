@@ -14,7 +14,7 @@ void func_800463CC(s32, s32, s32);
 void func_80063480(s32);
 void func_8006ED4C(void);
 s32 func_8006F060(s32);
-s32 func_8006C058(void);
+s32 beginFrameDl(void);
 void func_8006C3A4(s32 *);
 void func_8006C0D8(s32);
 void func_8006C2F0(void);
@@ -27,17 +27,22 @@ extern s16 D_800A9874;
 extern s16 D_800A9878;
 extern s16 D_800A987C;
 
-void func_80048CEC(void) {
-    s32 sp18;
-    s32 s0;
-    s32 s0_1_;
-    s32 s0_2_;
-  s32 s0_web;
-    s32 s0_1;
-    s32 s0_2;
-    s32 s1;
-    s32 t;
-  s32 t_web;
+/* Slides intro text in from the right edge of the 320-pixel screen. With the
+   flag from func_8006EFEC set, it runs the slide-in until a button press, then
+   sets menuButtonLatch. Otherwise it loops forever, drawing two lines that
+   slide in. */
+void runSlideInText(void) {
+    s32 gfx;
+    s32 slideX;
+    s32 slideX2;
+    s32 slideA;
+    s32 slideB;
+    s32 rightEdge;
+    s32 offsetA;
+    s32 offsetB;
+    s32 textW;
+    s32 offsetX;
+    s32 offsetX2;
 
     if (func_8006EFEC() & 1) {
         s32 t_a1;
@@ -46,19 +51,19 @@ void func_80048CEC(void) {
             func_800277B4(0, 0xA);
             func_80063480(0xED);
             func_800638FC(0xED, 0, 0);
-            s1 = 0x140;
+            rightEdge = 0x140;
 loop_5:
             func_8000E100();
-            sp18 = func_8006C058();
-            func_8006C3A4(&sp18);
+            gfx = beginFrameDl();
+            func_8006C3A4(&gfx);
             func_8006C9BC(0xFF);
             func_8006C9A0(0xFE, 0x49, 0x22);
-            func_80063A10(&sp18, 0xED, 0xFF);
-            s0_1_ = func_8006CA34(func_8002882C(0x2A7)) & 0xFFFF;
-            s0_2_ = s1 - s0_1_;
-            s0 = ((s32)(s0_2_ + ((u32)s0_2_ >> 31)) << 15) >> 16;
-            drawText(&sp18, s0, 0x73, func_8002882C(0x2A7), 0);
-            func_8006C0D8(sp18);
+            func_80063A10(&gfx, 0xED, 0xFF);
+            textW = func_8006CA34(func_8002882C(0x2A7)) & 0xFFFF;
+            offsetX = rightEdge - textW;
+            slideX = ((s32)(offsetX + ((u32)offsetX >> 31)) << 15) >> 16;
+            drawText(&gfx, slideX, 0x73, func_8002882C(0x2A7), 0);
+            func_8006C0D8(gfx);
             if (!(func_80027828(0) & 0xFF)) {
                 if (!(func_8000E2E0() & 0x1000)) {
                     goto loop_5;
@@ -82,18 +87,18 @@ loop_5:
         func_800277B4(0, 0xA);
         func_80063480(0xED);
         func_800638FC(0xED, 0, 0);
-        s1 = 0x140;
+        rightEdge = 0x140;
 loop_11:
         func_8000E100();
-        sp18 = func_8006C058();
-        func_8006C3A4(&sp18);
+        gfx = beginFrameDl();
+        func_8006C3A4(&gfx);
         func_8006C9BC(0xFF);
         func_8006C9A0(0xFE, 0x49, 0x22);
-        func_80063A10(&sp18, 0xED, 0xFF);
-        t_a1 = s1 - (func_8006CA34(func_8002882C(0x2A7)) & 0xFFFF);
-        s0_web = ((s32)(t_a1 + ((u32)t_a1 >> 31)) << 15) >> 16;
-        drawText(&sp18, s0_web, 0x73, func_8002882C(0x2A7), 0);
-        func_8006C0D8(sp18);
+        func_80063A10(&gfx, 0xED, 0xFF);
+        offsetX2 = rightEdge - (func_8006CA34(func_8002882C(0x2A7)) & 0xFFFF);
+        slideX2 = ((s32)(offsetX2 + ((u32)offsetX2 >> 31)) << 15) >> 16;
+        drawText(&gfx, slideX2, 0x73, func_8002882C(0x2A7), 0);
+        func_8006C0D8(gfx);
         if (!(func_80027828(0) & 0xFF)) {
             if (!(func_8000E2E0() & 0x1000)) {
                 goto loop_11;
@@ -105,17 +110,17 @@ block_13:
         menuButtonLatch = 1;
         return;
     }
-    s1 = 0x140;
+    rightEdge = 0x140;
     while (1) {
-        sp18 = func_8006C058();
-        func_8006C3A4(&sp18);
+        gfx = beginFrameDl();
+        func_8006C3A4(&gfx);
         func_8006C9A0(0xFF, 0xFF, 0xFF);
-        t = s1 - (func_8006CA34(func_8002882C(0x204)) & 0xFFFF);
-        s0_1 = ((s32)(t + ((u32)t >> 31)) << 15) >> 16;
-        drawText(&sp18, s0_1, 0x73, func_8002882C(0x204), 0);
-        t_web = s1 - (func_8006CA34(func_8002882C(0x229)) & 0xFFFF);
-        s0_2 = ((s32)(t_web + ((u32)t_web >> 31)) << 15) >> 16;
-        drawText(&sp18, s0_2, 0x7D, func_8002882C(0x229), 0);
-        func_8006C0D8(sp18);
+        offsetA = rightEdge - (func_8006CA34(func_8002882C(0x204)) & 0xFFFF);
+        slideA = ((s32)(offsetA + ((u32)offsetA >> 31)) << 15) >> 16;
+        drawText(&gfx, slideA, 0x73, func_8002882C(0x204), 0);
+        offsetB = rightEdge - (func_8006CA34(func_8002882C(0x229)) & 0xFFFF);
+        slideB = ((s32)(offsetB + ((u32)offsetB >> 31)) << 15) >> 16;
+        drawText(&gfx, slideB, 0x7D, func_8002882C(0x229), 0);
+        func_8006C0D8(gfx);
     }
 }

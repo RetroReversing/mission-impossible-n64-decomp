@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 func_800334F8(s32, s32, s32, s32);          /* extern */
+u16 findAreaHeight(s32, s32, s32, s32);          /* extern */
 u16 floorHeightAt(s32, s32, s32);                   /* extern */
 extern void *shooterObj;
 extern void *D_80093D5C;
@@ -39,7 +39,7 @@ void func_8003C86C(void) {
             var_v0 = floorHeightAt((s32) (*(f32 *)((s8 *)shooterObj + 0x18)), (s32) (*(f32 *)((s8 *)shooterObj + 0x20)), (s32) (*(f32 *)((s8 *)shooterObj + 0x1C)));
             D_80093F0A = var_v0;
         } else {
-            var_v0 = func_800334F8((s32) (*(f32 *)((s8 *)shooterObj + 0x18)), (s32) (*(f32 *)((s8 *)shooterObj + 0x20)), (s32) (*(f32 *)((s8 *)shooterObj + 0x1C)), 0xA);
+            var_v0 = findAreaHeight((s32) (*(f32 *)((s8 *)shooterObj + 0x18)), (s32) (*(f32 *)((s8 *)shooterObj + 0x20)), (s32) (*(f32 *)((s8 *)shooterObj + 0x1C)), 0xA);
             D_80093F0A = var_v0;
         } } while (0);
         temp_s0 -= D_80093F0A;

@@ -1,11 +1,11 @@
 typedef struct { s32 ptr; s32 time; s32 other; } Entry;
-extern Entry *D_8008C524;
+extern Entry *radarBlips;
 extern u16 D_8009DCB0;
 extern s32 osTvType;
 s32 getFrameCount(void);
 void taskPoolFree(s32);
 void func_80063324(void) {
-    Entry *p = D_8008C524;
+    Entry *p = radarBlips;
     s16 i = 0;
     s32 next;
     s32 now = getFrameCount();

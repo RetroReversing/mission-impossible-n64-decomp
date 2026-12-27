@@ -9,7 +9,7 @@ u8 **func_800286D4(u8 *, u16 *);
 void func_8003B590(s16, s16, s16);
 void taskPoolFree(u8 **);
 void func_8006BF10(s32);
-s32 func_8006C058(void);
+s32 beginFrameDl(void);
 void func_8006C0D8(s32);
 void func_8006C2F0(void);
 void func_8006C31C(void);
@@ -40,7 +40,7 @@ void func_8005200C(void) {
     func_8006CA10(0x14, 0x23, 0x118, 0xAA);
     func_8006BF10(1);
     do {
-        gfx = func_8006C058();
+        gfx = beginFrameDl();
         func_8006C3A4(&gfx);
         func_8006CFA8(&gfx, 0, 0, D_80092138);
         for (i = 0; i < count; i++) {

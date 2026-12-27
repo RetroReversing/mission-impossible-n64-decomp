@@ -2,7 +2,7 @@ s32 getActor(void *);
 s32 func_80062734(void *);
 void *findInteractor(s32, s16);
 s16 scriptStackTop(s32, s32);
-void func_80043568(s32);
+void updateSelectedSlot(s32);
 
 void func_8005FE58(s8 *arg0, s32 arg1) {
     s32 temp;
@@ -14,5 +14,5 @@ void func_8005FE58(s8 *arg0, s32 arg1) {
     } else {
         result = 0;
     }
-    func_80043568(result);
+    updateSelectedSlot(result);
 }

@@ -7,7 +7,7 @@ void func_8006C9BC(u8);
 s32 func_8004C1E0(s32 *, s16, s32);
 s32 func_800527D4(s32 *, s32);
 s32 func_80063A10(s32 *, s16, s32);
-s32 func_8006C058();
+s32 beginFrameDl();
 s32 func_8006C0D8(s32);
 s32 func_8006C3A4(s32 *);
 s32 func_8006C494(s32 *);
@@ -32,7 +32,7 @@ void func_8004C3FC(u8 *arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4) {
     s32 off;
     s32 t;
 
-    sp18 = func_8006C058();
+    sp18 = beginFrameDl();
     func_8006C494(&sp18);
     func_8006C3A4(&sp18);
     func_80063A10(&sp18, D_80089BCE, 0xFF);

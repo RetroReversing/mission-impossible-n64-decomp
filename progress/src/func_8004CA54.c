@@ -30,7 +30,7 @@ void func_80052728(Cmd **, s32);
 void func_80056300(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void func_800638FC(s16, s16, s16);
 void func_80063A10(Cmd **, s16, u8);
-Cmd *func_8006C058(void);
+Cmd *beginFrameDl(void);
 void func_8006C0D8(Cmd *);
 void func_8006C3A4(Cmd **);
 void func_8006C494(Cmd **);
@@ -55,7 +55,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
     u16 i;
     char *str;
 
-    g = func_8006C058();
+    g = beginFrameDl();
     msg = -1;
     func_8006C494(&g);
     func_8006C3A4(&g);

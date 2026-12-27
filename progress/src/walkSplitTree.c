@@ -2,7 +2,7 @@ typedef struct Node { struct Node *a; struct Node *b; s16 axis; s16 limit; } Nod
 typedef struct { u8 pad0[0x10]; u16 flags; } Model;
 u8 func_800340F0(void *);
 void func_800474A4(void *, void *);
-void func_80062AD8(void *, u16);
+void addDepthSortEntry(void *, u16);
 extern u16 splitTolerance;
 extern u8 zClipMode;
 extern u8 xClipMode;
@@ -23,7 +23,7 @@ void walkSplitTree(void *ctx, Node *node, s16 x, s16 y, s16 z) {
     case 3:
         if (func_800340F0(aboveChild)) {
             if (((Model *) aboveChild)->flags & 1) {
-                func_80062AD8(aboveChild, 1);
+                addDepthSortEntry(aboveChild, 1);
             } else {
                 func_800474A4(ctx, aboveChild);
             }

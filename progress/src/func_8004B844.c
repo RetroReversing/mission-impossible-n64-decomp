@@ -28,7 +28,7 @@ u8 func_80055234(void);
 void func_80056300(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void func_800564D0(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void func_80063A10(Cmd **, s16, u8);
-Cmd *func_8006C058(void);
+Cmd *beginFrameDl(void);
 void func_8006C0D8(Cmd *);
 u32 getFrameCount(void);
 void func_8006C3A4(Cmd **);
@@ -49,7 +49,7 @@ u8 func_8004B844(Msg *list, s16 arg1, s16 arg2, u8 arg3, u8 *first) {
     s16 n = arg1;
     u8 ret = 1;
 
-    g = func_8006C058();
+    g = beginFrameDl();
     func_8006C3A4(&g);
     if (*first) {
         *first = 0;

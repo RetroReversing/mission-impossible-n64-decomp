@@ -11,7 +11,7 @@ void func_8006C9BC(s32);
 void func_800277B4(s16, s16);
 void func_80063480(s32);
 void func_80063A10(s32 *, s32, s32);
-s32 func_8006C058(void);
+s32 beginFrameDl(void);
 void func_8006C0D8(s32);
 void func_8006C2F0(void);
 void func_8006C3A4(s32 *);
@@ -39,7 +39,7 @@ void func_800463CC(s16 arg0, u8 arg1, s16 arg2) {
     }
     for (;;) {
         func_8000E1D4();
-        gfx = func_8006C058();
+        gfx = beginFrameDl();
         func_8006C3A4(&gfx);
         if (arg1) {
             func_80063A10(&gfx, 0xED, 0xFF);

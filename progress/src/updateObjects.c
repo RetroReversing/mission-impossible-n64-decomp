@@ -22,7 +22,7 @@ void func_80053CDC(Anim *);
 void func_800060E8(Anim *, s32, V3 *);
 Obj *func_8003D330(void);
 void updateObjVisibility(void *);
-void func_80062AD8(Obj *, s32);
+void addDepthSortEntry(Obj *, s32);
 void func_80063044(Obj *);
 void func_80063134(void *);
 void func_80062E84(void *);
@@ -144,7 +144,7 @@ void updateObjects(void *arg0) {
         }
         if (func_80003B2C(o)) {
             if (func_800025F0(o, 0x80)) {
-                func_80062AD8(o, 0);
+                addDepthSortEntry(o, 0);
             } else {
                 func_80063044(o);
             }

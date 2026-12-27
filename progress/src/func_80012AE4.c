@@ -8,7 +8,7 @@ extern f32 D_800BAB24, D_800BAB28, D_800BAB2C, D_800BAB30, D_800BAB34, D_800BAB3
 extern f32 viewOrigin, D_800BABA8, viewOriginZ, camSnapX, camRailParam, camSnapZ, D_800BABBC, D_800BABC0, D_800BABC4;
 extern Pos7C *camTarget;
 extern Obj80 *D_800BAB80;
-s32 func_800334F8(s32, s32, s32, s32);
+s32 findAreaHeight(s32, s32, s32, s32);
 void func_80013478(s32, f32, f32, f32);
 void func_80015A1C(s16, f32, f32, f32);
 void func_80012AE4(void) {
@@ -16,7 +16,7 @@ void func_80012AE4(void) {
     D_800BAB70 = 1.0f;
     if (camMode == 0) {
         if (D_800BAB8A != 0) {
-            func_80013478(0, D_800BAB80->x, func_800334F8(camTarget->x, camTarget->z, camTarget->y, 10) + D_800BAB80->h + 155.0f, D_800BAB80->z);
+            func_80013478(0, D_800BAB80->x, findAreaHeight(camTarget->x, camTarget->z, camTarget->y, 10) + D_800BAB80->h + 155.0f, D_800BAB80->z);
         } else {
             func_80013478(0, D_800BAB80->x, camTarget->y + D_800BAB80->h + 70.0f, D_800BAB80->z);
         }

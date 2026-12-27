@@ -14,7 +14,7 @@ void func_80052728(s32 *, s32);
 void func_80056300(s32 *, s16, s16, s16, s16, u8, u8, u8, u8);
 void func_800638FC(s16, s16, s16);
 void func_80063A10(s32 *, s16, u8);
-s32 func_8006C058(void);
+s32 beginFrameDl(void);
 void func_8006C0D8(s32);
 void func_8006C2F0(void);
 void func_8006C3A4(s32 *);
@@ -65,7 +65,7 @@ void runKeyPromptPage(s16 page) {
             break;
         }
         i = 0;
-        dl = func_8006C058();
+        dl = beginFrameDl();
         func_8006C3A4(&dl);
         func_80063A10(&dl, keyPageIcons[0].id, 0xFF);
         func_80063A10(&dl, keyPageIcons[1].id, 0xFF);

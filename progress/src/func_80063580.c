@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 
 s32 taskAlloc(s32);                             /* extern */
 M2C_UNK func_80082DC0(s32, M2C_UNK, s32);           /* extern */
-extern s32 D_8008C524;
+extern s32 radarBlips;
 extern u16 D_8009DCB0;
 
 void func_80063580(void) {
     s32 temp_v0;
 
-    if (D_8008C524 == 0) {
+    if (radarBlips == 0) {
         temp_v0 = taskAlloc(D_8009DCB0 * 0xC);
-        D_8008C524 = temp_v0;
+        radarBlips = temp_v0;
         func_80082DC0(temp_v0, 0, D_8009DCB0 * 0xC);
     }
 }

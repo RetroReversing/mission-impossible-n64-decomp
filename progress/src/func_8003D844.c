@@ -5,7 +5,7 @@ extern s32 D_80093D5C;
 extern u16 D_80093DA0;
 extern u16 D_80093DA2;
 extern u16 D_80093DA4;
-extern s16 D_80093DA8;
+extern s16 sightVerts;
 extern u16 D_80093DAA;
 extern s16 D_80093DAC;
 extern s16 D_80093DB8;
@@ -48,7 +48,7 @@ void func_8003D844(void *arg0)
     D_80093F0A = (s16) ((s32) tmp);
     return;
   }
-  p = &D_80093DA8;
+  p = &sightVerts;
   D_80093DA0 = *((u16 *) (((u8 *) arg0) + 0));
   D_80093DA2 = *((u16 *) (((u8 *) arg0) + 2));
   temp_a3 = *((u16 *) (((u8 *) arg0) + 4));

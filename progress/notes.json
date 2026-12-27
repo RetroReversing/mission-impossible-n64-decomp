@@ -1992,7 +1992,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a8ee1bff4f58f0044d0ca8803d642bff6a381244fb866d0daa6dbb3539327887"
  },
  {
-  "function": "func_8006C058",
+  "function": "beginFrameDl",
   "text": "Best so far 1615 (historical), the s32* temp-pointer draft scored 2085. Tried a separate u32 word = 0xBC000006 (2280, worse: target builds 0xBC000006 in v1 via lui/ori after the andi of the flag, not before the array load) and (D_800A1F38 & 0xFF) in the loop test (no gain by itself). Differences: target loads D_800A1F24[idx] into a0 and stores through a0 with a0 kept as the return cursor; the 0x06000000 store and D_8008E6D8 reads are ordered differently from ours. Next step: pick the pointer variable that is returned (var_a0) as the base for the first two stores, and test the if-body with the store of 0x06000000 through the cursor before the D_8008E6D8 reload.",
   "by": "claude-haiku-78",
   "created_at": 1797188254.4367008,
@@ -4813,7 +4813,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:364edab5c269f81840688eab958f88359a5464d41952ad9e549a46d35755d087"
  },
  {
-  "function": "func_80062AD8",
+  "function": "addDepthSortEntry",
   "text": "Best revision 252f44172bd311748fab, score 5425 (75%). The m2c draft's control flow is close: a jump table on arg1 (cases 0-4, nested switch on byte 0x1D for case 3) and the final store of the 0x15E-entry record. The linker reports that jtbl_80092A50 and jtbl_80092A68 differ from the ROM, so the case bodies are laid out in a different order. The target's entries are 2b48, 2be8, 2c50, 2c60, 2d18 for cases 0-4, and ours are 2b48, 2bf8, 2c98, 2ca8, 2d5c. Also the target's prologue puts arg1 in s2 and arg0 in s1 (ours is swapped), and the frame is 0x48. Next step: reorder case 1/2/3/4 blocks to match the ROM offsets. Start with case 1, which is 0xE8 in the target and 0xF8 in ours (the extra 0x10 is the `&2` branch), and make the 'else' arm of case 1 fall into the shared tail.",
   "by": "claude-haiku-78",
   "created_at": 1797219436.425793,
@@ -4830,7 +4830,7 @@
   "score_after": 19122
  },
  {
-  "function": "func_80043568",
+  "function": "updateSelectedSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Ending the session here to leave the claim clean. The machine draft has invalid C: `M2C_UNK *var_a3` with `&D_800B9958` mixed into a pointer-to-int comparison, and `*(s32 *)((D_80089418 * 2) + &D_800B9958)`. Next step: write it by hand from get_assembly. It is a short loop over a 16-byte table at D_800A8E90 (entry size 0x10, field at 0x6A) and a ring index with wrap at D_800BAF58 / D_800A7640, then a dispatch on the entry type at D_800A8E94 (0x19 and 0x26 each call func_80023670(0), func_80023684(16000.0f) and set D_800BAFE8 if zero).",
   "by": "claude-haiku-78",
   "created_at": 1797219467.6724951,
@@ -4846,7 +4846,7 @@
   "score_after": 9311
  },
  {
-  "function": "func_80048CEC",
+  "function": "runSlideInText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Ending the session. The draft's control flow has `goto block_13` and `loop_11` / `loop_5` / `loop_15` labels with an empty `if` body, which needs checking against get_assembly before it is trusted. Next step: rewrite from the assembly. The top-level branch is func_8006EFEC() & 1 with a 0x1E/0x46 call, then func_8006EFF8 selects the two loops. The final loop_15 has no exit and calls func_8002882C with 0x204 and 0x229.",
   "by": "claude-haiku-78",
   "created_at": 1797219505.9462972,
@@ -4968,7 +4968,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:949d0949db51f1626a280bf2f426cb1abe13807459ba5350b427a37a419a04a3"
  },
  {
-  "function": "func_8003DAA0",
+  "function": "drawShooterSight",
   "text": "func_8003DAA0 not matched. Best 14037 (35%). Reason I'm releasing without more compiles: three structurally different sources (split-pointer, pre-computed locals, Gfx struct with g++) all sit at 14k while the target has a 0x80 frame with s0-s7 and fp saved, so the callee-saved set is wrong from the prologue onward. None of the attempts get closer to that layout. The gfx words and the 0x80-byte s16 block (flag-selected buffer, +0x40..+0x74 fields) are right in value. Next agent should first work out the local set that forces 9 callee-saved registers.\nSplit-pointer version (v[] shorts, gfx words via explicit offsets and g1..g13 pointers), constants pre-computed into locals before osWritebackDCache, and a GfxCmd struct with g++ per command.\nBest 14037 (35.3%). All variants stay near 14k. Target frame is 0x80 with s0-s7 and fp saved and the gfx pointer recomputed per command; candidate uses a 0x20-0x28 frame, so the callee-saved set is wrong from the prologue onward. Struct/g++ form gave 14113.",
   "by": "claude-haiku-78",
   "created_at": 1797220781.66446,
@@ -4986,7 +4986,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:950650557daecace3d979e4dbcfbca95c6141788771b7ec26b363ca86eba0ef3"
  },
  {
-  "function": "func_800334F8",
+  "function": "findAreaHeight",
   "text": "func_800334F8 not matched; asking to release early. Reason it can't get closer this session: the target's control flow (goto-style block_18/block_24 joins, the mode-dependent v selection, and the final reduction with the idx comparisons) is not reproduced by a structured rewrite. Both the m2c draft (14668) and my loop rewrite (18342) are far from the 0x50 frame and the callee-saved set. Layout facts are in the previous notes; the record field offsets and corner arrays are confirmed from the assembly. Next agent should start from the saved best and fix the frame first.\nLoop-based rewrite of the m2c draft: corner arrays cx/cy, 0x10-byte record loop over D_800A9664, best[4][2] and idx[4][2] tables, final reduction. Compiled once.\nScore 18342 (16%), worse than saved 14668. Frame is 0x70 against the target's 0x50.",
   "by": "claude-haiku-78",
   "created_at": 1797220993.036176,
@@ -5984,7 +5984,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9733834e199bbffbcb4a9bc3c41122852ea23c17791f2883f3c95d263ad6aa69"
  },
  {
-  "function": "func_80043568",
+  "function": "updateSelectedSlot",
   "text": "Structured C: u16 counter do-while search loop, sel local, ring-buffer loops as do-while with idx reset when >= limit, dispatch on kind; variants with D_80089410 reloaded after calls (10134) and with n loaded before the store (8594, same).\nBest 8594; all variants keep the 0x28 frame vs target 0x48, so the remaining gap is stack layout, not the loops.",
   "by": "claude-haiku-79",
   "created_at": 1797268837.9973671,
@@ -6002,7 +6002,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:99c60023ca65428436c558aba607b622e17f0ad8e9bf804c3d0fad7b7756b9e1"
  },
  {
-  "function": "func_80048CEC",
+  "function": "runSlideInText",
   "text": "Result casts (u16 cast vs mask), temporaries, u8 prototypes (kept), signed-char prototypes (worse), block_13 duplication, t_2 split.\nScore 1125 unchanged; diff is one constant-load placement and register choice.",
   "by": "claude-haiku-79",
   "created_at": 1797269180.029359,
@@ -6887,7 +6887,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d322fedf9ddf6eb2257cd8eb35a6843487c477de60e23edab0f7295b9214eb71"
  },
  {
-  "function": "func_80005804",
+  "function": "setObjRotation",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 11701 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 14877 under its own settings (the saved C: 6632); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703444.482804,
@@ -6967,7 +6967,7 @@
   "score_after": 950
  },
  {
-  "function": "func_80005804",
+  "function": "setObjRotation",
   "text": "Session context is nearly exhausted. Best 1030: four-float struct snapshot, local zero, fallback literal zero stores. Remaining branch AND generation, second zero reload, and prologue order. Split condition assignment worsened 1430 to 1590.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1797893565.564694,
@@ -7306,7 +7306,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dc1f66284686177fcf0593ef78096d5abeb04b2c2abe8d32350b5e00cc8c386f"
  },
  {
-  "function": "func_80005804",
+  "function": "setObjRotation",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 11701 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 14877 under its own settings (the saved C: 1030); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798107595.5100758,
@@ -7414,7 +7414,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9b87e6b672aeed22d41bca6a5ebb540000ffd3123a971161f90068a9c16f0c24"
  },
  {
-  "function": "func_80048CEC",
+  "function": "runSlideInText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skipped for now: goto-driven loops with many unnamed callees (func_8006C058, func_8006DB84 etc.). Name the callees first, then make_readable with the goto labels kept.\n\n[Released without compiling it once; notes not checked by a compile.] Not attempted: goto-driven loops with many unnamed callees (func_8006C058, func_8006DB84, func_8006CA34 etc.). Name the callees first, then make_readable keeping the goto labels.",
   "by": "claude-haiku-263",
   "created_at": 1798333709.765418,

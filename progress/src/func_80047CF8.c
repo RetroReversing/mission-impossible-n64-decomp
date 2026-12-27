@@ -106,7 +106,7 @@ void taskPoolFree(void *);
 u32 func_8006BD28(void);
 s32 func_8006BDEC(void);
 void func_8006BF10(s32);
-Cmd *func_8006C058(void);
+Cmd *beginFrameDl(void);
 void func_8006C0D8(Cmd *);
 void func_8006C2F0(void);
 void func_8006C31C(void);
@@ -154,7 +154,7 @@ extern s8 D_800BAF80;
 extern s16 D_800BB064;
 
 static inline void drawBlank(void) {
-    Cmd *gfx = func_8006C058();
+    Cmd *gfx = beginFrameDl();
 
     func_8006C494(&gfx);
     func_8006C3A4(&gfx);
@@ -297,7 +297,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         func_8000CD48();
         func_80063324();
         func_8006BF10(((D_80096012 << 8) & 0xF800) | ((D_80096013 << 3) & 0x7C0) | ((D_80096014 >> 2) & 0x3E) | 1);
-        gfx = func_8006C058();
+        gfx = beginFrameDl();
         frame = getFrameCount();
         while (last + 1 >= frame) {
             func_8006C31C();

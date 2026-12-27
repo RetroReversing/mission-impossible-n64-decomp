@@ -221,7 +221,7 @@
 <g><title>func_80004FCC: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80005804: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjRotation: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80005B7C: {&#x27;matched&#x27;: 1}</title>
@@ -1367,7 +1367,7 @@
 <g><title>func_800334A8: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800334F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>findAreaHeight: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>floorHeightAt: {&#x27;matched&#x27;: 1}</title>
@@ -1751,7 +1751,7 @@
 <g><title>func_8003D844: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003DAA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawShooterSight: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003DE04: {&#x27;matched&#x27;: 1}</title>
@@ -1856,7 +1856,7 @@
 <g><title>func_80043454: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043568: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSelectedSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800438F0: {&#x27;matched&#x27;: 1}</title>
@@ -2117,7 +2117,7 @@
 <g><title>func_80048CE0: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048CEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>runSlideInText: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80049074: {&#x27;matched&#x27;: 1}</title>
@@ -3566,7 +3566,7 @@
 <g><title>func_80062AC0: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062AD8: {&#x27;matched&#x27;: 1}</title>
+<g><title>addDepthSortEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80062E44: {&#x27;matched&#x27;: 1}</title>
@@ -3842,7 +3842,7 @@
 <g><title>func_8006C04C: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006C058: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginFrameDl: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006C0D8: {&#x27;matched&#x27;: 1}</title>
@@ -4352,7 +4352,7 @@
 <g><title>func_80073A30: {&#x27;aside&#x27;: 1}</title>
 <rect x="60.000" y="340" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80073A40: {&#x27;matched&#x27;: 1}</title>
+<g><title>cosf: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>coss: {&#x27;matched&#x27;: 1}</title>
@@ -4397,7 +4397,7 @@
 <g><title>guScale: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80074BF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>sinf: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sins: {&#x27;matched&#x27;: 1}</title>

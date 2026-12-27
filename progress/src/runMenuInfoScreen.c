@@ -19,7 +19,7 @@ void func_8005509C(Obj *);
 void func_800551A4(Obj *);
 void func_80054BD8(void);
 void func_80003B3C(Obj *, s32);
-Cmd *func_8006C058(void);
+Cmd *beginFrameDl(void);
 void func_8006C494(Cmd **);
 void func_8006C3A4(Cmd **);
 void emitCameraMatrices(Cmd **, s32, s32, f32 *, s32, s32, f32);
@@ -97,7 +97,7 @@ s32 runMenuInfoScreen(s16 index) {
                 angle -= 360.0f;
             }
             obj.rot += 1.0f;
-            g = func_8006C058();
+            g = beginFrameDl();
             func_8006C494(&g);
             func_8006C3A4(&g);
             emitCameraMatrices(&g, 0, 0, &scale, 0, 0, 60.0f);

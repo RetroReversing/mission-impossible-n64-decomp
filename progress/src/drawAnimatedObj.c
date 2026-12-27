@@ -7,7 +7,7 @@ u8 func_80046C78(void);
 void func_80053BA0(void *, u16);
 u8 func_80053AFC(void *);
 u8 func_8003C348(s32);
-void func_8003DAA0(Cmd **);
+void drawShooterSight(Cmd **);
 void func_80056C24(Cmd **, Anim *);
 extern Cmd D_8008AC48[];
 extern Cmd D_8008ACC0[];
@@ -77,7 +77,7 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
             EMIT(0x06000000, anim->extra->dl);
         }
         if (func_8003C348(0x100000) && obj->unk13 == 0 && anim->alpha == 0xFF) {
-            func_8003DAA0(&dl);
+            drawShooterSight(&dl);
         }
         if (anim->unk5C != 0) {
             func_80056C24(&dl, anim);

@@ -53,7 +53,7 @@ f32 func_8000EC98(void);
 void func_8000EE24(f32);
 void func_80023690(s32);
 s8 func_80027080(void);
-s32 func_800334F8(s32, s32, s32, s32);
+s32 findAreaHeight(s32, s32, s32, s32);
 s32 floorHeightAt(s32, s32, s32);
 void applyWeaponSettings(void);
 u8 func_8003D33C(u16);
@@ -596,7 +596,7 @@ void func_8003EC10(s16 arg0) {
         } else if (D_80093F0A == 0x7FFF) {
             D_80093F0A = floorHeightAt(shooterObj->x, shooterObj->z, shooterObj->y);
         } else {
-            D_80093F0A = func_800334F8(shooterObj->x, shooterObj->z, shooterObj->y, 10);
+            D_80093F0A = findAreaHeight(shooterObj->x, shooterObj->z, shooterObj->y, 10);
         }
         playerFlags &= ~1;
         playerFlags &= ~0x4000;

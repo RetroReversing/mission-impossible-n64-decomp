@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_800334F8(s32, s32, s32, M2C_UNK);          /* extern */
+s16 findAreaHeight(s32, s32, s32, M2C_UNK);          /* extern */
 s16 floorHeightAt(s32, s32, s32);                   /* extern */
 M2C_UNK playAnim(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 extern void *shooterObj;
@@ -52,7 +52,7 @@ void func_8003C778(s16 arg0) {
         var_v0 = floorHeightAt((s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m18), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m20), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m1C));
         do { D_80093F0A = (s16) var_v0; } while (0);
     } else {
-        var_v0 = func_800334F8((s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m18), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m20), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m1C), 0xA);
+        var_v0 = findAreaHeight((s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m18), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m20), (s32) (((Rec_func_8003C778_D_80093D58 *) shooterObj)->m1C), 0xA);
         do { D_80093F0A = (s16) var_v0; } while (0);
     }
     do { playAnim(D_80093D5C, arg0 & 0xFFFF, 0, 0xA); } while (0);

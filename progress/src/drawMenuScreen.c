@@ -6,7 +6,7 @@ extern Tri D_80089C18[];
 extern Tri D_80089C50[];
 extern Tri D_80089C8C;
 extern Item D_8008A0B4[];
-s32 func_8006C058(void);
+s32 beginFrameDl(void);
 void func_8006C494(s32 *);
 void func_8006C3A4(s32 *);
 void func_80063A10(s32 *, s16, s32);
@@ -29,7 +29,7 @@ void drawMenuScreen(u16 selected) {
     s16 i;
     s32 label;
 
-    dl = func_8006C058();
+    dl = beginFrameDl();
     func_8006C494(&dl);
     func_8006C3A4(&dl);
     func_80063A10(&dl, D_80089C74[0].a, 0xFF);

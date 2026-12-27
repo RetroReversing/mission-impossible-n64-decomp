@@ -25,7 +25,7 @@ void func_8005227C(s32 *, s16, s16, s16, s16, char *);
 void func_80052728(s32 *, s32);
 void func_800638FC(s16, s16, s16);
 void func_80063A10(s32 *, s16, u8);
-s32 func_8006C058(void);
+s32 beginFrameDl(void);
 void func_8006C0D8(s32);
 void func_8006C3A4(s32 *);
 void func_8006C9A0(u8, u8, u8);
@@ -43,7 +43,7 @@ void func_80049E30(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5) {
     Save *save;
 
     save = func_8004634C();
-    g = func_8006C058();
+    g = beginFrameDl();
     func_8006C3A4(&g);
     func_80063A10(&g, D_80089CFC[0].id, 0xFF);
     func_80063A10(&g, D_80089CFC[1].id, 0xFF);
