@@ -57,7 +57,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_800BAB98_0` | 6 | 24 bytes | 0 | 7: `func_8000F598`, `func_8000F974`, `func_80010AF0`, `func_80010DB8`, `func_800136D4`, … |
 | `S_D_800BAB9C` | 6 | 166 bytes | 0 | 7: `func_80013580`, `func_80014778`, `func_80015A1C`, `func_800166C4`, `func_800178D0`, … |
 | `S_alSynAllocVoice_arg1` | 6 | 28 bytes | 0 | 7: [alSynAllocVoice](../src/main/alSynAllocVoice.c "[[alSynAllocVoice]]"), [alSynStopVoice](../src/main/alSynStopVoice.c "[[alSynStopVoice]]"), [alSynStartVoice](../src/main/alSynStartVoice.c "[[alSynStartVoice]]"), [alSynSetPitch](../src/main/alSynSetPitch.c "[[alSynSetPitch]]"), [alSynSetVol](../src/main/alSynSetVol.c "[[alSynSetVol]]"), … |
-| `S_D_800A8E90` | 4 | 14 bytes | 0 | 7: `func_8003CA34`, [func\_8003EC10](../src/main/func_8003EC10.c "[[func_8003EC10]]"), `func_80041970`, `func_80041FD8`, `func_800420F0`, … |
+| `S_D_800A8E90` | 4 | 14 bytes | 0 | 7: `func_8003CA34`, `func_8003EC10`, `func_80041970`, `func_80041FD8`, `func_800420F0`, … |
 | `S_func_800240BC_arg1` | 35 | 144 bytes | 0 | 6: `func_800240BC`, `func_800248E8`, `func_800249EC`, `func_80024FAC`, `func_80034748`, … |
 | `S_func_80041970_arg1` | 3 | 108 bytes | 0 | 6: `func_80041970`, `func_80041FD8`, `func_800420F0`, `func_800421BC`, `func_80043568`, … |
 | `S_func_8000C00C_arg1_C` | 2 | 4 bytes | 0 | 6: `func_80009780`, `func_80009A88`, `func_80009DC8`, `func_8000A238`, `func_8000AC90`, … |
@@ -81,7 +81,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8002CC74_arg0` | 5 | 36 bytes | 0 | 4: `func_8002CC74`, `func_8002CDF8`, `func_8002E4F8`, `func_800301C0` |
 | `S_func_8006FCBC_arg0` | 5 | 48 bytes | 0 | 4: [MusBankStartSong](../src/main/MusBankStartSong.c "[[MusBankStartSong]]"), `func_8006FD1C`, `func_8006FDF0`, `func_8007112C` |
 | `S_func_8000FD40_arg1` | 4 | 72 bytes | 0 | 4: `func_80015834`, `func_8003D4F8`, `func_8003D7C8`, `func_8003DEE4` |
-| `S_D_80093D70` | 3 | 12 bytes | 0 | 4: `func_800007BC`, `func_8003CF00`, `func_8003D100`, [func\_8003EC10](../src/main/func_8003EC10.c "[[func_8003EC10]]") |
+| `S_D_80093D70` | 3 | 12 bytes | 0 | 4: `func_800007BC`, `func_8003CF00`, `func_8003D100`, `func_8003EC10` |
 | `S_D_80093EBC` | 3 | 12 bytes | 0 | 4: `func_8003CF00`, `func_8003D100`, `func_8003DE10`, `func_8003DEE4` |
 | `S_func_800551E0_ret` | 3 | 3 bytes | 0 | 4: `func_800553B8`, [func\_80055524](../src/main/func_80055524.c "[[func_80055524]]"), `func_8005553C`, `func_80055904` |
 | `S_D_800BAD20` | 2 | 8 bytes | 0 | 4: `func_8001108C`, `func_80012174`, `func_800166C4`, `func_800178D0` |
@@ -98,7 +98,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8003D7C8_arg0` | 4 | 72 bytes | 0 | 3: `func_8003D4F8`, `func_8003D7C8`, `func_8003DEE4` |
 | `S___osEepPifRam` | 3 | 60 bytes | 0 | 3: `__osPackEepReadData`, `__osPackEepWriteData`, `__osEepStatus` |
 | `S_func_80019B34_arg2` | 2 | 12 bytes | 0 | 3: `func_80019B34`, `func_8001A71C`, `func_8001BCA0` |
-| `S_D_80093EE2` | 2 | 6 bytes | 0 | 3: `func_8003C3C8`, `func_8003D100`, [func\_8003EC10](../src/main/func_8003EC10.c "[[func_8003EC10]]") |
+| `S_D_80093EE2` | 2 | 6 bytes | 0 | 3: `func_8003C3C8`, `func_8003D100`, `func_8003EC10` |
 | `S_D_80093DA0` | 2 | 4 bytes | 0 | 3: `func_800007BC`, `func_8003D844`, `func_8003DEE4` |
 | `S_D_800898F0` | 2 | 2 bytes | 0 | 3: `func_80046AF0`, `func_80047B04`, `func_80047CF8` |
 | `S_func_800628C4_arg0` | 2 | 156 bytes | 0 | 3: `func_800628C4`, `func_80062924`, `func_80062980` |
@@ -302,8 +302,8 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80082C80_arg0` | 4 | 7 bytes | 0 | 1: `func_80082C80` |
 | `S_func_80082C80_arg1` | 4 | 7 bytes | 0 | 1: `func_80082C80` |
 | `S_func_80082DC0_arg0` | 4 | 7 bytes | 0 | 1: `func_80082DC0` |
-| `S_func_80003A2C_arg0` | 3 | 36 bytes | 0 | 1: [func\_80003A2C](../src/main/func_80003A2C.c "[[func_80003A2C]]") |
-| `S_func_80003A2C_arg1` | 3 | 12 bytes | 0 | 1: [func\_80003A2C](../src/main/func_80003A2C.c "[[func_80003A2C]]") |
+| `S_func_80003A2C_arg0` | 3 | 36 bytes | 0 | 1: `func_80003A2C` |
+| `S_func_80003A2C_arg1` | 3 | 12 bytes | 0 | 1: `func_80003A2C` |
 | `S_func_80003A48_arg1` | 3 | 12 bytes | 0 | 1: `func_80003A48` |
 | `S_func_80003B8C_arg0` | 3 | 72 bytes | 0 | 1: `func_80003B8C` |
 | `S_func_80003E4C_arg1` | 3 | 6 bytes | 0 | 1: `func_80003E4C` |
