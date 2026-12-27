@@ -1,0 +1,57 @@
+/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:
+ * add a prototype or struct the moment you work one out, so the next function benefits. */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef signed int s32;
+typedef unsigned int u32;
+typedef signed long long s64;
+typedef unsigned long long u64;
+typedef float f32;
+typedef double f64;
+typedef volatile u8 vu8;
+typedef volatile u16 vu16;
+typedef volatile u32 vu32;
+typedef volatile s32 vs32;
+typedef int s32_bool;
+
+#define NULL ((void *)0)
+#define TRUE 1
+#define FALSE 0
+#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;
+typedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;
+
+typedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;
+
+/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */
+typedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;
+
+/* Audio parameter target: voices whose groupId matches its id belong to it. */
+typedef struct AudioParamGroup {
+    u8 pad0[0x70];
+    s32 id;
+    u8 pad74[0x1C];
+    s16 scale;
+    u8 pad92[2];
+    s16 level;
+    u8 pad96[8];
+    u16 flags;
+} AudioParamGroup;
+
+/* One voice entry of audioChans (304 bytes each). */
+typedef struct AudioParamVoice {
+    u8 pad0[0x70];
+    s32 groupId;
+    u8 pad74[0x20];
+    s16 scaledLevel;
+    u8 pad96[0xA];
+    s16 level;
+    u8 padA2[304 - 0xA2];
+} AudioParamVoice;
+
+/* Node of the collision split tree. kind == 3 marks a leaf parent: left points to a leaf whose 0x12 field holds its area-list index. */
+typedef struct SplitNode { void *left; void *right; s16 kind; } SplitNode;
