@@ -27,7 +27,7 @@ s16 scriptSpawnShot(s32, s32, s32);
 s16 scriptCheckAttackHit(s32, s32, s32);
 s16 func_80058F44(s32, s32, s32);
 s16 func_80058FC4(s32, s32, s32);
-s16 func_8005901C(s32, s32, s32);
+s16 scriptPlaySound(s32, s32, s32);
 s16 func_800590DC(s32, s32, s32);
 s16 func_80059138(s32, s32, s32);
 s16 func_80059198(s32, s32, s32);
@@ -100,7 +100,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x13: r = scriptCheckAttackHit(arg0, arg1, arg2); break;
     case 0x14: r = func_80058F44(arg0, arg1, arg2); break;
     case 0x15: r = func_80058FC4(arg0, arg1, arg2); break;
-    case 0x16: r = func_8005901C(arg0, arg1, arg2); break;
+    case 0x16: r = scriptPlaySound(arg0, arg1, arg2); break;
     case 0x17: r = func_800590DC(arg0, arg1, arg2); break;
     case 0x18: r = func_80059138(arg0, arg1, arg2); break;
     case 0x19: r = scriptAngleBetween(arg0, arg1, arg2); break;

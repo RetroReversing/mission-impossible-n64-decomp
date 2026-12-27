@@ -20,7 +20,7 @@ void func_800566B0(s32, s16); /* matched callee */
 void func_8005B4E0(void); /* matched callee */
 M2C_UNK func_80046778(s32);                         /* extern */
 M2C_UNK func_8005B55C(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-s32 func_8005B610(s32, M2C_UNK);                    /* extern */
+s32 addStageTask(s32, M2C_UNK);                    /* extern */
 M2C_UNK func_8005B740(s32, M2C_UNK, M2C_UNK *);     /* extern */
 s32 loadBank(s32, M2C_UNK);                    /* extern */
 extern s32 stageTaskList;
@@ -50,7 +50,7 @@ extern M2C_UNK func_8005B7C0;
             stageDataList = loadBank(archive, 7);
         }
     }
-    handle = func_8005B610(stageTaskList, 0);
+    handle = addStageTask(stageTaskList, 0);
     stageSlotTable = handle;
     func_8005B740(handle, 0, &func_8005A29C);
 }

@@ -97,7 +97,7 @@ void func_8005A35C(void);
 void stageLoadBanks(s32);
 void freeStageLists(void);
 void func_80063300(void);
-void func_80063324(void);
+void expireRadarBlips(void);
 void func_800633E4(void);
 s32 loadArchive(s32, s32);
 void func_80068990(s32);
@@ -295,7 +295,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         func_8000E13C();
         updateSoundSlots();
         func_8000CD48();
-        func_80063324();
+        expireRadarBlips();
         func_8006BF10(((D_80096012 << 8) & 0xF800) | ((D_80096013 << 3) & 0x7C0) | ((D_80096014 >> 2) & 0x3E) | 1);
         gfx = beginFrameDl();
         frame = getFrameCount();

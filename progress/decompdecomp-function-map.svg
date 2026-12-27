@@ -2765,7 +2765,7 @@
 <g><title>func_80058FC4: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005901C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptPlaySound: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800590DC: {&#x27;matched&#x27;: 1}</title>
@@ -2984,7 +2984,7 @@
 <g><title>func_8005B55C: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B610: {&#x27;matched&#x27;: 1}</title>
+<g><title>addStageTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005B6D0: {&#x27;matched&#x27;: 1}</title>
@@ -3347,7 +3347,7 @@
 <g><title>func_80060450: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800604D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptPlaceAtSpawn: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80060590: {&#x27;matched&#x27;: 1}</title>
@@ -3596,7 +3596,7 @@
 <g><title>func_80063300: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80063324: {&#x27;matched&#x27;: 1}</title>
+<g><title>expireRadarBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800633E4: {&#x27;matched&#x27;: 1}</title>
@@ -3614,7 +3614,7 @@
 <g><title>radarTouchBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800636A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>sumRadarTouchEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>radarCenterBlip: {&#x27;matched&#x27;: 1}</title>

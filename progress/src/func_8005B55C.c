@@ -4,16 +4,16 @@ s32 func_80056FC0(char *);
 extern s32 D_8008C510;
 extern s32 D_8008C514;
 extern s32 resourceReadFn;
-extern s8 D_800A9658;
+extern s8 taskSlots;
 
 s32 func_8005B55C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
 
-    if (func_80056F28(&D_800A9658, arg0) == 0) return 0;
+    if (func_80056F28(&taskSlots, arg0) == 0) return 0;
     {
         i = 0;
-        while (i < func_80056FC0(&D_800A9658)) {
-            func_80056FAC(&D_800A9658, i, 0);
+        while (i < func_80056FC0(&taskSlots)) {
+            func_80056FAC(&taskSlots, i, 0);
             i += 1;
         }
         D_8008C510 = arg1;

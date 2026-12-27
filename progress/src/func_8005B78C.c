@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 func_80056F98(void *, s32); /* matched callee */
 M2C_UNK runTaskScheduler(s32);                         /* extern */
-extern M2C_UNK D_800A9658;
+extern M2C_UNK taskSlots;
 
 void func_8005B78C(s32 arg0) {
-    runTaskScheduler(func_80056F98(&D_800A9658, arg0 - 1));
+    runTaskScheduler(func_80056F98(&taskSlots, arg0 - 1));
 }

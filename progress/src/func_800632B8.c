@@ -22,13 +22,13 @@ s8 *loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
 extern M2C_UNK D_785160;
 extern M2C_UNK D_7FF7C0;
 extern s8 *radarBank;
-extern s16 D_8009DCB0;
+extern s16 radarBlipCount;
 
 void func_800632B8(void) {
     s8 *temp_v0;
 
     temp_v0 = loadArchive(&D_785160, &D_7FF7C0);
     radarBank = temp_v0;
-    D_8009DCB0 = getBankEntryCount(temp_v0);
+    radarBlipCount = getBankEntryCount(temp_v0);
     func_80063580();
 }

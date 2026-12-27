@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798344701.3184938,
- "revision": 2301,
+ "saved_at": 1798344833.734525,
+ "revision": 2304,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -5268,10 +5268,10 @@
    "readable": false,
    "build": "src/main/func_80058FC4.c"
   },
-  "func_8005901C": {
+  "scriptPlaySound": {
    "vram": 2147848220,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false
+   "readable": true
   },
   "func_800590DC": {
    "vram": 2147848412,
@@ -5663,37 +5663,32 @@
   "func_8005B4E0": {
    "vram": 2147857632,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005B4E0.c"
+   "readable": false
   },
   "func_8005B500": {
    "vram": 2147857664,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8005B500.c"
+   "readable": false
   },
   "func_8005B55C": {
    "vram": 2147857756,
    "matched_by": "codex-gpt-6.1-terra-17",
    "readable": false
   },
-  "func_8005B610": {
+  "addStageTask": {
    "vram": 2147857936,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8005B610.c"
+   "readable": true
   },
   "func_8005B6D0": {
    "vram": 2147858128,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005B6D0.c"
+   "readable": false
   },
   "func_8005B740": {
    "vram": 2147858240,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005B740.c"
+   "readable": false
   },
   "func_8005B78C": {
    "vram": 2147858316,
@@ -6349,10 +6344,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_800604D4": {
+  "scriptPlaceAtSpawn": {
    "vram": 2147878100,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_80060590": {
    "vram": 2147878288,
@@ -6436,8 +6431,7 @@
   "func_80060AC0": {
    "vram": 2147879616,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80060AC0.c"
+   "readable": false
   },
   "func_80060B7C": {
    "vram": 2147879804,
@@ -6816,17 +6810,15 @@
    "readable": false,
    "build": "src/main/func_80063300.c"
   },
-  "func_80063324": {
+  "expireRadarBlips": {
    "vram": 2147889956,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_80063324.c"
+   "readable": true
   },
   "func_800633E4": {
    "vram": 2147890148,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_800633E4.c"
+   "readable": false
   },
   "radarLoadBlip": {
    "vram": 2147890304,
@@ -6842,18 +6834,17 @@
   "func_80063580": {
    "vram": 2147890560,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80063580.c"
+   "readable": false
   },
   "radarTouchBlip": {
    "vram": 2147890656,
    "matched_by": "manual-51ac48c8e79247ea",
    "readable": true
   },
-  "func_800636A4": {
+  "sumRadarTouchEntries": {
    "vram": 2147890852,
    "matched_by": "manual-69dbba78c3204995",
-   "readable": false
+   "readable": true
   },
   "radarCenterBlip": {
    "vram": 2147891044,
@@ -8588,8 +8579,7 @@
   "__osPackRequestData": {
    "vram": 2147980868,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osPackRequestData.c"
+   "readable": true
   },
   "__osPfsGetStatus": {
    "vram": 2147981056,
@@ -14714,7 +14704,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005901C",
+   "name": "scriptPlaySound",
    "vram": 2147848220,
    "size": 192,
    "status": "open"
@@ -15152,7 +15142,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005B610",
+   "name": "addStageTask",
    "vram": 2147857936,
    "size": 192,
    "status": "open"
@@ -15878,7 +15868,7 @@
    "status": "open"
   },
   {
-   "name": "func_800604D4",
+   "name": "scriptPlaceAtSpawn",
    "vram": 2147878100,
    "size": 188,
    "status": "open"
@@ -16376,7 +16366,7 @@
    "status": "open"
   },
   {
-   "name": "func_80063324",
+   "name": "expireRadarBlips",
    "vram": 2147889956,
    "size": 192,
    "status": "open"
@@ -16412,7 +16402,7 @@
    "status": "open"
   },
   {
-   "name": "func_800636A4",
+   "name": "sumRadarTouchEntries",
    "vram": 2147890852,
    "size": 192,
    "status": "open"
@@ -19570,6 +19560,12 @@
    "kind": "func"
   },
   {
+   "name": "keepEntityAtRange",
+   "address": 2147501632,
+   "size": 1828,
+   "kind": "func"
+  },
+  {
    "name": "actorStartMove",
    "address": 2147503460,
    "size": 216,
@@ -21766,6 +21762,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptPlaySound",
+   "address": 2147848220,
+   "size": 192,
+   "kind": "func"
+  },
+  {
    "name": "scriptAngleBetween",
    "address": 2147848696,
    "size": 240,
@@ -21841,6 +21843,12 @@
    "name": "findTaskVirtualValue",
    "address": 2147857424,
    "size": 196,
+   "kind": "func"
+  },
+  {
+   "name": "addStageTask",
+   "address": 2147857936,
+   "size": 192,
    "kind": "func"
   },
   {
@@ -21976,6 +21984,18 @@
    "kind": "func"
   },
   {
+   "name": "scriptPlaceAtSpawn",
+   "address": 2147878100,
+   "size": 188,
+   "kind": "func"
+  },
+  {
+   "name": "scriptKeepInteractorsAtRange",
+   "address": 2147879616,
+   "size": 188,
+   "kind": "func"
+  },
+  {
    "name": "scriptSnapActorToFloor",
    "address": 2147880492,
    "size": 196,
@@ -22084,6 +22104,12 @@
    "kind": "func"
   },
   {
+   "name": "expireRadarBlips",
+   "address": 2147889956,
+   "size": 192,
+   "kind": "func"
+  },
+  {
    "name": "radarLoadBlip",
    "address": 2147890304,
    "size": 160,
@@ -22093,6 +22119,12 @@
    "name": "radarTouchBlip",
    "address": 2147890656,
    "size": 196,
+   "kind": "func"
+  },
+  {
+   "name": "sumRadarTouchEntries",
+   "address": 2147890852,
+   "size": 192,
    "kind": "func"
   },
   {
@@ -25684,6 +25716,12 @@
    "kind": "bss"
   },
   {
+   "name": "radarBlipCount",
+   "address": 2148129968,
+   "size": 16,
+   "kind": "bss"
+  },
+  {
    "name": "romDmaQueue",
    "address": 2148129984,
    "size": 24,
@@ -26227,6 +26265,12 @@
    "name": "subtitleHeight",
    "address": 2148177488,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "taskSlots",
+   "address": 2148177496,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -31880,6 +31924,7 @@
   "addCollisionSlots": "collision",
   "addDepthSortEntry": "camera",
   "addRadarSlot": "camera",
+  "addStageTask": "ai",
   "addTextBoxGfx": "gfx",
   "addWallPair": "collision",
   "adjustSlotValue": "camera",
@@ -32018,6 +32063,7 @@
   "envelopeStep": "audio",
   "equipShooterWeapon": "ai",
   "equipWeapon": "ai",
+  "expireRadarBlips": "menu",
   "faceActorToward": "collision",
   "fastArccos": "math",
   "findActorBelow": "collision",
@@ -32205,8 +32251,10 @@
   "scriptFindActorTask": "ai",
   "scriptMoveActorToSpot": "ai",
   "scriptNextActorTask": "ai",
+  "scriptPlaceAtSpawn": "ai",
   "scriptPlaceOnSurface": "ai",
   "scriptPlayObjAnim": "ai",
+  "scriptPlaySound": "audio",
   "scriptSetActorWait": "ai",
   "scriptSetCameraTargets": "camera",
   "scriptSetInteractorBounds": "ai",
@@ -32280,6 +32328,7 @@
   "strCompare": "menu",
   "strcpy": "os",
   "submitGfxTask": "gfx",
+  "sumRadarTouchEntries": "menu",
   "sweepHitBodyCylinder": "collision",
   "sweepHitBoxFace": "collision",
   "sweepHitBoxTop": "collision",
