@@ -94030,12 +94030,12 @@
     "platform": "n64",
     "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
    },
-   "symbols_sha256": "2e06a91866a4883afc7b869624d43a2d798cb053fa13ff7362157944e4e402d4",
-   "recorded_at": 1798257236.304328,
-   "attempt_id": 1267015362263,
-   "source_sha256": "0321ca7ae0e3b517d68656152ade2bbffd165a3519398fc7e16b0e0e69195618",
-   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
-   "context_version": 1,
+   "symbols_sha256": "f268c5bc524b3a3a469f81cbcf818f0da5c3638ab9c0697788184febe162c084",
+   "recorded_at": 1798350311.2248461,
+   "attempt_id": 1267015363405,
+   "source_sha256": "0f7e11f5459858ba7a7f4cc03506fac17b9836fecd7ed1d310e1ecb674e44fd8",
+   "header_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783",
+   "context_version": 22,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -94071,7 +94071,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -94080,24 +94080,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "324824b843324d06dd8471fa41f33d4f75d2fd8ce6a76f46174db6bd33b57783"
    },
    "target_sha256": "f765bbf04d88287a6d5e9943fc2cfe8e3d515a734f2a1176bd7d7826754793a0",
    "relocations_sha256": "d2fe9a68ae37801b1be6769e22f42b3e355925f7336d902e1794b5ac7f86c623",
@@ -126564,7 +126549,8 @@
   "8bf134a4b893c0f38a22a370933bc23b36ea58c17b4e0cdb23a960d7e923eaf2": "/* adapted from similar verified C in func_800823F0 in Supercross (matched), with its names changed by decompdecomp */\n/* identical to func_8008D390 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_800BBF60 in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */\n/* identical to libmMathError in TWINE (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80083E50();\nextern s32 D_800A9208;\n\nf64 func_800837F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {\n    struct {\n        s32 f10;\n        s32 f14;\n        s32 f18;\n        s32 f1C;\n        f64 f20;\n        f64 f28;\n    } __repair_frame;\n\n    __repair_frame.f10 = arg0;\n    __repair_frame.f14 = arg1;\n    __repair_frame.f18 = arg2;\n    __repair_frame.f1C = arg3;\n    __repair_frame.f20 = arg4;\n    __repair_frame.f28 = arg6;\n    if (func_80083E50(&__repair_frame) == 0) {\n        D_800A9208 = ((u32) (arg0 - 3) < 2U) ? 0x22 : 0x21;\n    }\n    return __repair_frame.f28;\n}\n",
   "12f037cb4a08d39f528d1d136c5c7ea9048e976928f5f6286a3bb1c8731640de": "unsigned int func_80083E50(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + 0; }",
   "3756a86bf977d8f95967afbab60aa5972da8bb7e648f6073eb45a85f8c4f64f9": "typedef struct SoundChan {\n    u8 pad0[0xC];\n    s32 rate;\n    u8 pad10[8];\n    s32 rateStep;\n    u8 pad1C[0x24];\n    s32 handle;\n    u8 pad44[0x130 - 0x44];\n} SoundChan;\nextern s32 audioVoiceCount;\nextern SoundChan *audioChans;\n\n/* Sets the playback speed of every audio channel playing this sound handle.\n * Returns how many channels matched. */\ns32 setSoundHandleSpeed(s32 handle, s32 speed) {\n    SoundChan *chan;\n    s32 i;\n    s32 count;\n    s32 rateStep;\n\n    if (!handle) return 0;\n    rateStep = speed;\n    if (rateStep == 0) rateStep = 1;\n    for (i = 0, chan = audioChans, count = 0; i < audioVoiceCount; ++i, ++chan) {\n        if (chan->handle == handle) {\n            count++;\n            chan->rate = speed;\n            chan->rateStep = rateStep;\n        }\n    }\n    return count;\n}\n",
-  "a0a33998e6746b3a921c58c609366794202530633b6bae7df9f4bdde10e54c0a": "typedef struct Blk { struct Blk *a; struct Blk *b; u32 used:8; u32 size:24; s32 c; } Blk;\nextern s32 osMemSize;\nextern Blk *heapHead;\nextern u8 heapArena[];\n/* Sets up the heap as one free block covering the aligned arena up to the end of RAM. */\nvoid initHeap(void) {\n    Blk *first;\n    s32 physStart;\n\n    first = (Blk *)((u32)heapArena & ~7);\n    physStart = (s32)first - 0x80000000;\n    heapHead = first;\n    first->size = (osMemSize - physStart + 7) & ~7;\n    first->used = 0;\n    first->b = 0;\n    first->a = 0;\n    heapHead->c = 0;\n}"
+  "a0a33998e6746b3a921c58c609366794202530633b6bae7df9f4bdde10e54c0a": "typedef struct Blk { struct Blk *a; struct Blk *b; u32 used:8; u32 size:24; s32 c; } Blk;\nextern s32 osMemSize;\nextern Blk *heapHead;\nextern u8 heapArena[];\n/* Sets up the heap as one free block covering the aligned arena up to the end of RAM. */\nvoid initHeap(void) {\n    Blk *first;\n    s32 physStart;\n\n    first = (Blk *)((u32)heapArena & ~7);\n    physStart = (s32)first - 0x80000000;\n    heapHead = first;\n    first->size = (osMemSize - physStart + 7) & ~7;\n    first->used = 0;\n    first->b = 0;\n    first->a = 0;\n    heapHead->c = 0;\n}",
+  "0f7e11f5459858ba7a7f4cc03506fac17b9836fecd7ed1d310e1ecb674e44fd8": "typedef struct RadarBlipHdr { u16 count; u16 flags; s32 off[1]; } RadarBlipHdr;\ntypedef struct RadarBlipSlot { RadarBlipHdr *hdr; s32 p4; s32 p8; } RadarBlipSlot;\nextern RadarBlipSlot *radarBlipSlots;\n\n/* Points entryOut at entry entryIndex of a slot's blip table, or NULL when it is out of range.\n * Flag bits 0x30 shift the index by one. */\nvoid radarGetBlipEntry(s16 slotIndex, s32 entryIndex, void **entryOut) {\n    RadarBlipSlot *slot;\n    RadarBlipHdr *hdr;\n    u16 n;\n    s32 *offsets;\n\n    slot = &radarBlipSlots[slotIndex];\n    hdr = slot->hdr;\n    n = entryIndex;\n    if (hdr->flags & 0x30) n++;\n    offsets = hdr->off;\n    if (hdr->count >= n) *entryOut = (u8 *)hdr + offsets[n];\n    else *entryOut = NULL;\n}\n"
  },
  "headers": {
   "e027a4e05486358cdb4ece5d640d21da6e8ca8d0e77ea1a8da8115e3fdf9ae0f": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ntypedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;\ntypedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;\n\ntypedef struct ContStatus { u16 type; u8 pad2[2]; } ContStatus;\n\n/* One entry of the 4-entry ring of timed events; id is the event kind, timer counts down its lifetime. */\ntypedef struct TimedEvent { s16 id; s16 val; s16 timer; } TimedEvent;\n\n/* Audio parameter target: voices whose groupId matches its id belong to it. */\ntypedef struct AudioParamGroup {\n    u8 pad0[0x70];\n    s32 id;\n    u8 pad74[0x1C];\n    s16 scale;\n    u8 pad92[2];\n    s16 level;\n    u8 pad96[8];\n    u16 flags;\n} AudioParamGroup;\n\n/* One voice entry of audioChans (304 bytes each). */\ntypedef struct AudioParamVoice {\n    u8 pad0[0x70];\n    s32 groupId;\n    u8 pad74[0x20];\n    s16 scaledLevel;\n    u8 pad96[0xA];\n    s16 level;\n    u8 padA2[304 - 0xA2];\n} AudioParamVoice;\n\n/* Node of the collision split tree. kind == 3 marks a leaf parent: left points to a leaf whose 0x12 field holds its area-list index. */\ntypedef struct SplitNode { void *left; void *right; s16 kind; } SplitNode;\n\ntypedef struct AlEnvmix {\n    u8 pad0[0x14];\n    s32 voices;\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    u8 pad2A[4];\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmix;\n\n/* Synth voice pool: reserve and free lists are singly linked through each voice's first word; active is the list of voices in use. */\ntypedef struct SynVoicePool {\n    u8 pad0[4];\n    void *reserveVoices;\n    u8 pad8[4];\n    void *activeVoices;\n    u8 pad10[4];\n    void *freeVoices;\n} SynVoicePool;\n\n/* Synth voice. next links it into a pool list; wave is the sample it plays; idle is nonzero when it can be taken over. */\ntypedef struct SynVoice {\n    void *next;\n    u8 pad4[4];\n    void *wave;\n    u8 padC[0xD8 - 0xC];\n    s32 idle;\n} SynVoice;\n\n/* Volume ramp kept in a voice record: each pass adds step to accum, carrying whole 64-unit steps into level. */\ntypedef struct VolumeRamp {\n    u8 pad0[8];\n    u32 endTime;\n    u8 pad0C[0x8C - 0xC];\n    u32 time;\n    u8 pad90[0xB5 - 0x90];\n    u8 level;\n    u8 padB6[0xCC - 0xB6];\n    u8 step;\n    u8 padCD[0xD1 - 0xCD];\n    u8 accum;\n    u8 direction;\n} VolumeRamp;\n\n/* Scheduler task (libultra OSScTask). state and flags are bit masks; list.t.type is 1 for a graphics task. msgQ and msg are notified when the task completes. */\ntypedef struct OSScTask {\n    void *next;\n    u32 state;\n    u32 flags;\n    void *framebuffer;\n    s32 listType;\n    u8 pad14[0x50 - 0x14];\n    void *msgQ;\n    s32 msg;\n} OSScTask;\n",

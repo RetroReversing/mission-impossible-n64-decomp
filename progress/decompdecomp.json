@@ -342,6 +342,19 @@
    "timeout": 20,
    "function": "initHeap",
    "vram": 2147923744
+  },
+  "410712:2147891288": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "radarGetBlipEntry",
+   "vram": 2147891288
   }
  },
  "instructions": "",
@@ -6752,7 +6765,7 @@
   "radarGetBlipEntry": {
    "vram": 2147891288,
    "matched_by": "manual-b80d8c3624044b80",
-   "readable": false
+   "readable": true
   },
   "func_800638C8": {
    "vram": 2147891400,

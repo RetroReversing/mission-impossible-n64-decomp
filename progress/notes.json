@@ -1677,15 +1677,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6f8b25619e2ecdd8f66dfc3f242912f20288923ebe0451c609a97bf5c4276eb2"
  },
  {
-  "function": "radarGetBlipEntry",
-  "text": "Profile probe: this saved C scores 1345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797183885.338364,
-  "score_before": 1565,
-  "score_after": 1345,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:61e2a2a8793eea06cc90acd2eff0da6bd310ed54d974e93b05aec528c3be8c10"
- },
- {
   "function": "setVoiceChannelsByOwner",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1715 under its own settings (the saved C: 300); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -1927,15 +1918,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8218517d9482a0d8c7f8c6eda31091dc065f1b739e28f841454f2eb5f004d1bc"
- },
- {
-  "function": "radarGetBlipEntry",
-  "text": "Target: entry = *(s32*)(D_8008C524 + arg0*12) (sll/addu/sll chain, arg0 sign-extended from s16); n = arg1 (+1 if lhu(entry+2) & 0x30), n &= 0xFFFF; if (lhu(entry) < n) *arg2 = NULL else *arg2 = entry + *(s32*)(entry + 4 + n*4). Best in this claim: 1565 (saved), variants at 1665 (two forms of the table-pointer load with u8*/s32 and an inlined mask). Remaining mismatch is register/order around the table load and the NULL store (target does the lhu compare with a1 = entry+4 before the index scale). Next step (untested): compute the offset entry+4 into a separate variable before n*4, and write the NULL branch as an else.",
-  "by": "claude-haiku-79",
-  "created_at": 1797187492.423303,
-  "score_before": 1565,
-  "score_after": 1565,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:61e2a2a8793eea06cc90acd2eff0da6bd310ed54d974e93b05aec528c3be8c10"
  },
  {
   "function": "setVoiceChannelsByOwner",
@@ -7171,15 +7153,6 @@
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:57df4d71ae92897c0b263ea54c8a0ab7a5580356df0a1770c233d874e5790b50"
  },
  {
-  "function": "radarGetBlipEntry",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1565 under its own settings (the saved C: 1275); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798107527.740237,
-  "score_before": 1275,
-  "score_after": 1345,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:61e2a2a8793eea06cc90acd2eff0da6bd310ed54d974e93b05aec528c3be8c10"
- },
- {
   "function": "setVoiceFade",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1745 under its own settings (the saved C: 740); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7460,5 +7433,32 @@
   "score_before": 770,
   "score_after": 665,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e0aaf106fd58a530cd9971de33165b0681594b43d13ac6d631cf7c28ea1343b"
+ },
+ {
+  "function": "radarGetBlipEntry",
+  "text": "Profile probe: this saved C scores 1345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797183885.338364,
+  "score_before": 1565,
+  "score_after": 1345,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:61e2a2a8793eea06cc90acd2eff0da6bd310ed54d974e93b05aec528c3be8c10"
+ },
+ {
+  "function": "radarGetBlipEntry",
+  "text": "Target: entry = *(s32*)(D_8008C524 + arg0*12) (sll/addu/sll chain, arg0 sign-extended from s16); n = arg1 (+1 if lhu(entry+2) & 0x30), n &= 0xFFFF; if (lhu(entry) < n) *arg2 = NULL else *arg2 = entry + *(s32*)(entry + 4 + n*4). Best in this claim: 1565 (saved), variants at 1665 (two forms of the table-pointer load with u8*/s32 and an inlined mask). Remaining mismatch is register/order around the table load and the NULL store (target does the lhu compare with a1 = entry+4 before the index scale). Next step (untested): compute the offset entry+4 into a separate variable before n*4, and write the NULL branch as an else.",
+  "by": "claude-haiku-79",
+  "created_at": 1797187492.423303,
+  "score_before": 1565,
+  "score_after": 1565,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:61e2a2a8793eea06cc90acd2eff0da6bd310ed54d974e93b05aec528c3be8c10"
+ },
+ {
+  "function": "radarGetBlipEntry",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1565 under its own settings (the saved C: 1275); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798107527.740237,
+  "score_before": 1275,
+  "score_after": 1345,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:61e2a2a8793eea06cc90acd2eff0da6bd310ed54d974e93b05aec528c3be8c10"
  }
 ]
