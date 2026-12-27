@@ -1,6 +1,6 @@
 s32 initTaskTable(void *, s32);
 void setTaskEntry(void *, s32, s32);
-s32 func_80056FC0(char *);
+s32 getTaskSlotCount(char *);
 extern s32 D_8008C510;
 extern s32 D_8008C514;
 extern s32 resourceReadFn;
@@ -15,7 +15,7 @@ s32 stageBeginLoad(s32 handle, s32 loadValue1, s32 loadValue2, s32 readFn)
     if (initTaskTable(&taskSlots, handle) == 0) return 0;
     {
         i = 0;
-        while (i < func_80056FC0(&taskSlots)) {
+        while (i < getTaskSlotCount(&taskSlots)) {
             setTaskEntry(&taskSlots, i, 0);
             i += 1;
         }

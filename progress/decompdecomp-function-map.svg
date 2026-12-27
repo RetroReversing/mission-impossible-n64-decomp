@@ -2654,7 +2654,7 @@
 <g><title>setTaskEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056FC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getTaskSlotCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearStageState: {&#x27;matched&#x27;: 1}</title>
@@ -2897,7 +2897,7 @@
 <g><title>resetTaskSlot0: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A124: {&#x27;matched&#x27;: 1}</title>
+<g><title>getObjShort06: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getActorTaskSlot: {&#x27;matched&#x27;: 1}</title>
@@ -3086,7 +3086,7 @@
 <g><title>scriptOtherActorRemoveFromRadar: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D954: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptNoOp: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptToggleCameraMode: {&#x27;matched&#x27;: 1}</title>
@@ -3473,16 +3473,16 @@
 <g><title>actorTestState: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800625F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getInteractorId: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>latchTaskRequest: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062604: {&#x27;matched&#x27;: 1}</title>
+<g><title>getTaskRequest: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006260C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getTaskFieldA8: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>taskIdOf: {&#x27;matched&#x27;: 1}</title>
@@ -3497,7 +3497,7 @@
 <g><title>getActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006272C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setTaskField4: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getInteractorList: {&#x27;matched&#x27;: 1}</title>
@@ -3509,7 +3509,7 @@
 <g><title>interactorVarAddr: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800627EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setInteractorFieldC8: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>taskSetFlag: {&#x27;matched&#x27;: 1}</title>

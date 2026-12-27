@@ -1,6 +1,6 @@
 s32 getTaskEntry(void *, s32);
 void setTaskEntry(void *, s32, s32);
-int func_80056FC0(char *);
+int getTaskSlotCount(char *);
 void initStageTask(s32, s32, s32);
 void clearTaskList(s32);
 s32 taskAlloc(s32);
@@ -19,7 +19,7 @@ s32 addStageTask(s32 id, s32 param) {
         slot = 0;
 for (;;)
 {
-        if (slot < func_80056FC0(&taskSlots)) {
+        if (slot < getTaskSlotCount(&taskSlots)) {
             if (getTaskEntry(&taskSlots, slot) != 0) {
                 slot += 1;
                 continue;
@@ -28,7 +28,7 @@ for (;;)
         }
 break;
 }
-        if (slot != func_80056FC0(&taskSlots)) {
+        if (slot != getTaskSlotCount(&taskSlots)) {
             return slot + 1;
         }
         clearTaskList(task);

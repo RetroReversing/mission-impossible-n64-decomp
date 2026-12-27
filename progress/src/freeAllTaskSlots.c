@@ -1,5 +1,5 @@
 void freeTaskTable(void *);
-int func_80056FC0(char *);
+int getTaskSlotCount(char *);
 void freeTaskSlot(s32);
 extern s8 taskSlots;
 
@@ -9,7 +9,7 @@ extern s8 taskSlots;
 
     slot = 0;
     table = &taskSlots;
-    while (slot < func_80056FC0(table)) {
+    while (slot < getTaskSlotCount(table)) {
         slot++;
         freeTaskSlot(slot);
     }

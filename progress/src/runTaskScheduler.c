@@ -1,8 +1,8 @@
 s32 listGet(void *, s32);
 s8 actorTestState(void *, s32);
 void latchTaskRequest(void *, u16);
-int func_80062604(char *);
-int func_8006260C(char *);
+int getTaskRequest(char *);
+int getTaskFieldA8(char *);
 int taskIdOf(char *);
 u16 updateTaskCounter(void *);
 unsigned int func_80062880(unsigned int);
@@ -26,8 +26,8 @@ int sprintf(char *, const char *, ...);
     taskList = (u8 *)sched + 0x24;
     for (i = 0; i < *(s32 *)((u8 *)sched + 4); i++) {
         task = listGet(taskList, i);
-        if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0 && func_8006260C((char *)task) != 0) {
-            latchTaskRequest((void *)task, func_80062604((char *)task) & 0xFFFF);
+        if (task != 0 && (actorTestState((void *)task, 1) << 0x18) == 0 && getTaskFieldA8((char *)task) != 0) {
+            latchTaskRequest((void *)task, getTaskRequest((char *)task) & 0xFFFF);
             loadTaskTableEntry(task);
             clearObjField98((void *)func_80062898(task));
             taskSetFlag(task, 2, 0);

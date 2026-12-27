@@ -27,9 +27,9 @@ void scriptPopStack(ScriptStack *, s32);
 void checkInteractorVarIndex(Interactor *, u16);
 s16 *interactorVarAddr(Interactor *, u16);
 void requestInteractorState(Interactor *, u16);
-u16 func_800625F0(Interactor *);
+u16 getInteractorId(Interactor *);
 s32 taskIdOf(Interactor *);
-s32 func_8006260C(Interactor *);
+s32 getTaskFieldA8(Interactor *);
 void checkMethodAccess(Interactor *, u16);
 void engineError(char *);
 extern s16 (*D_8008C510)(Interactor *, ScriptStack *, s32 *);
@@ -155,7 +155,7 @@ extern void (*D_8008C514)(Interactor *, ScriptStack *, s32 *);
     case 0x12: {
         ScriptStack *stack;
         stack = STACK;
-        if (func_800625F0(arg0->target) == POP()) {
+        if (getInteractorId(arg0->target) == POP()) {
             PUSH(1);
         } else {
             PUSH(0);
@@ -166,7 +166,7 @@ extern void (*D_8008C514)(Interactor *, ScriptStack *, s32 *);
     case 0x13: {
         ScriptStack *stack;
         stack = STACK;
-        if (func_800625F0(OTHER(POP())) == POP()) {
+        if (getInteractorId(OTHER(POP())) == POP()) {
             PUSH(1);
         } else {
             PUSH(0);
@@ -512,7 +512,7 @@ extern void (*D_8008C514)(Interactor *, ScriptStack *, s32 *);
         break;
     case 0x37:
         requestInteractorState(arg0->target, scriptPopValue(STACK));
-        if (func_8006260C(arg0->target)) {
+        if (getTaskFieldA8(arg0->target)) {
             taskSetFlag(arg0->target, 8, 0);
         }
         *arg1 += 1;
@@ -523,7 +523,7 @@ extern void (*D_8008C514)(Interactor *, ScriptStack *, s32 *);
         stack = STACK;
         other = OTHER(POP());
         requestInteractorState(other, POP());
-        if (func_8006260C(other)) {
+        if (getTaskFieldA8(other)) {
             taskSetFlag(other, 8, 0);
         }
         *arg1 += 1;

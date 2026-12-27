@@ -44,7 +44,7 @@ M2C_UNK scriptSetInteractorFlags(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptClearObjFlags(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAddInteractorRadarBody(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptOtherActorRemoveFromRadar(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005D954(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptNoOp(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptToggleCameraMode(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCameraFollowInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartCamPath(s32, s32, M2C_UNK);           /* extern */
@@ -242,7 +242,7 @@ s32 scriptStackTop(s32, M2C_UNK);                    /* extern */
         scriptOtherActorRemoveFromRadar(ctx, script, args);
         return;
     case 0x7A:
-        func_8005D954(ctx, script, args);
+        scriptNoOp(ctx, script, args);
         return;
     case 0x7B:
         scriptToggleCameraMode(ctx, script, args);

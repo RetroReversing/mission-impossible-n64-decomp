@@ -180,7 +180,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:34e57ff23c1b1787e324fa298a9a3135d9cb4ec59dea49229b53ae57aacec558"
  },
  {
-  "function": "func_80056FC0",
+  "function": "getTaskSlotCount",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875385.543583,
@@ -207,7 +207,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ca2a8618802c6ec830ec971e8b62ee8a88ac4c3eb12fa08054beb6516f21e5c6"
  },
  {
-  "function": "func_8005A124",
+  "function": "getObjShort06",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875386.326899,
@@ -225,7 +225,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:700c63165fe9e19133ad399e5956eb2007e0518d53f93c2ba1b8c4cf1ebaab7d"
  },
  {
-  "function": "func_8005D954",
+  "function": "scriptNoOp",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875386.846661,
@@ -234,7 +234,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8a01a1d5fd6f685f86d34c0e93374ac9c8638f141eeb8973599504266acf1c27"
  },
  {
-  "function": "func_800625F0",
+  "function": "getInteractorId",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875387.108379,
@@ -243,7 +243,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:0668b6b9b727927b4a136719c151fd53cce1efe2238010e69a6c3014bdb1003b"
  },
  {
-  "function": "func_80062604",
+  "function": "getTaskRequest",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875387.370761,
@@ -252,7 +252,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:93861bd2f2fc4cc6a6c577418f38c5c8614cc08e9aa876df1dfce22e0c76c728"
  },
  {
-  "function": "func_8006260C",
+  "function": "getTaskFieldA8",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875387.635013,
@@ -270,7 +270,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:caae5b6fcf256bc81c4da1f6bd679dd6b9e4ee5cd7bb3e5ad35b431f9cf114fa"
  },
  {
-  "function": "func_8006272C",
+  "function": "setTaskField4",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875388.1571798,
@@ -288,7 +288,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4fa76ae52595365bc10bf37a7952276ee1216fff5f0d636139648a8c3096a13c"
  },
  {
-  "function": "func_800627EC",
+  "function": "setInteractorFieldC8",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875388.6720462,

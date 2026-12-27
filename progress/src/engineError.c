@@ -1,1 +1,1 @@
-void engineError(void) {}
+/* Does nothing; a placeholder in a function table (called through a pointer). */ void engineError(void) {}

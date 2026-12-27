@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798374104.4737668,
- "revision": 2878,
+ "saved_at": 1798374274.070661,
+ "revision": 2882,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -4704,8 +4704,7 @@
   "listCount": {
    "vram": 2147839764,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/listCount.c"
+   "readable": true
   },
   "clearTaskSlot": {
    "vram": 2147839772,
@@ -4732,11 +4731,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80056FC0": {
+  "getTaskSlotCount": {
    "vram": 2147839936,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80056FC0.c"
+   "readable": true
   },
   "clearStageState": {
    "vram": 2147839952,
@@ -4761,12 +4759,12 @@
   "engineError": {
    "vram": 2147840304,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "debugPrint": {
    "vram": 2147840312,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptEvalQuery": {
    "vram": 2147840320,
@@ -5141,11 +5139,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005A124": {
+  "getObjShort06": {
    "vram": 2147852580,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005A124.c"
+   "readable": true
   },
   "getActorTaskSlot": {
    "vram": 2147852588,
@@ -5180,7 +5177,7 @@
   "matchAnyTaskSlot": {
    "vram": 2147852956,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "isPrevRectId": {
    "vram": 2147852964,
@@ -5458,11 +5455,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005D954": {
+  "scriptNoOp": {
    "vram": 2147866964,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005D954.c"
+   "readable": true
   },
   "scriptToggleCameraMode": {
    "vram": 2147866972,
@@ -6105,34 +6101,30 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800625F0": {
+  "getInteractorId": {
    "vram": 2147886576,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800625F0.c"
+   "readable": true
   },
   "latchTaskRequest": {
    "vram": 2147886584,
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80062604": {
+  "getTaskRequest": {
    "vram": 2147886596,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80062604.c"
+   "readable": true
   },
-  "func_8006260C": {
+  "getTaskFieldA8": {
    "vram": 2147886604,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006260C.c"
+   "readable": true
   },
   "taskIdOf": {
    "vram": 2147886612,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/taskIdOf.c"
+   "readable": true
   },
   "requestInteractorState": {
    "vram": 2147886620,
@@ -6149,17 +6141,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8006272C": {
+  "setTaskField4": {
    "vram": 2147886892,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006272C.c"
+   "readable": true
   },
   "getInteractorList": {
    "vram": 2147886900,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/getInteractorList.c"
+   "readable": true
   },
   "checkInteractorVarIndex": {
    "vram": 2147886908,
@@ -6171,11 +6161,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800627EC": {
+  "setInteractorFieldC8": {
    "vram": 2147887084,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800627EC.c"
+   "readable": true
   },
   "taskSetFlag": {
    "vram": 2147887092,
@@ -13808,7 +13797,7 @@
    "status": "open"
   },
   {
-   "name": "func_80056FC0",
+   "name": "getTaskSlotCount",
    "vram": 2147839936,
    "size": 8,
    "status": "open"
@@ -14294,7 +14283,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A124",
+   "name": "getObjShort06",
    "vram": 2147852580,
    "size": 8,
    "status": "open"
@@ -14672,7 +14661,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005D954",
+   "name": "scriptNoOp",
    "vram": 2147866964,
    "size": 8,
    "status": "open"
@@ -15446,7 +15435,7 @@
    "status": "open"
   },
   {
-   "name": "func_800625F0",
+   "name": "getInteractorId",
    "vram": 2147886576,
    "size": 8,
    "status": "open"
@@ -15458,13 +15447,13 @@
    "status": "open"
   },
   {
-   "name": "func_80062604",
+   "name": "getTaskRequest",
    "vram": 2147886596,
    "size": 8,
    "status": "open"
   },
   {
-   "name": "func_8006260C",
+   "name": "getTaskFieldA8",
    "vram": 2147886604,
    "size": 8,
    "status": "open"
@@ -15494,7 +15483,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006272C",
+   "name": "setTaskField4",
    "vram": 2147886892,
    "size": 8,
    "status": "open"
@@ -15518,7 +15507,7 @@
    "status": "open"
   },
   {
-   "name": "func_800627EC",
+   "name": "setInteractorFieldC8",
    "vram": 2147887084,
    "size": 8,
    "status": "open"
@@ -24046,6 +24035,12 @@
    "kind": "func"
   },
   {
+   "name": "getTaskSlotCount",
+   "address": 2147839936,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "clearStageState",
    "address": 2147839952,
    "size": 44,
@@ -24526,6 +24521,12 @@
    "kind": "func"
   },
   {
+   "name": "getObjShort06",
+   "address": 2147852580,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "getActorTaskSlot",
    "address": 2147852588,
    "size": 60,
@@ -24895,6 +24896,12 @@
    "name": "scriptOtherActorRemoveFromRadar",
    "address": 2147866876,
    "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "scriptNoOp",
+   "address": 2147866964,
+   "size": 8,
    "kind": "func"
   },
   {
@@ -25660,9 +25667,27 @@
    "kind": "func"
   },
   {
+   "name": "getInteractorId",
+   "address": 2147886576,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "latchTaskRequest",
    "address": 2147886584,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "getTaskRequest",
+   "address": 2147886596,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "getTaskFieldA8",
+   "address": 2147886604,
+   "size": 8,
    "kind": "func"
   },
   {
@@ -25690,6 +25715,12 @@
    "kind": "func"
   },
   {
+   "name": "setTaskField4",
+   "address": 2147886892,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "getInteractorList",
    "address": 2147886900,
    "size": 8,
@@ -25705,6 +25736,12 @@
    "name": "interactorVarAddr",
    "address": 2147887068,
    "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "setInteractorFieldC8",
+   "address": 2147887084,
+   "size": 8,
    "kind": "func"
   },
   {
@@ -37937,6 +37974,7 @@
   "countSoundVoices": "audio",
   "countTableEntries": "disk",
   "countVoicesMatching": "audio",
+  "debugPrint": "ai/script",
   "decayCamPointFlags": "camera",
   "decodeChunk": "audio",
   "decodeDeltaSample": "audio",
@@ -38006,6 +38044,7 @@
   "emptyBoxCallback": "gfx",
   "emptyCallback": "collision",
   "encodeFontText": "gfx",
+  "engineError": "ai/script",
   "engineTaskOp": "ai",
   "envStepRamp": "audio",
   "envelopeStep": "audio",
@@ -38141,6 +38180,8 @@
   "getGfxMode": "gfx",
   "getGfxZBuf": "gfx",
   "getHudFont": "hud",
+  "getInteractorId": "ai/script",
+  "getInteractorList": "ai/script",
   "getInteractorPathFlags": "ai",
   "getInteractorTaskId": "ai/script",
   "getInteractorVar": "ai",
@@ -38169,7 +38210,7 @@
   "getNodeVisibility": "collision",
   "getObjAgeSeconds": "ai",
   "getObjAgeTenths": "ai",
-  "getObjAnimSlot": "ai",
+  "getObjAnimSlot": "ai/anim",
   "getObjBoundsEntry": "collision",
   "getObjByte6F": "ai",
   "getObjDisplayList": "gfx",
@@ -38179,6 +38220,7 @@
   "getObjFloat70": "ai",
   "getObjHeading": "ai",
   "getObjPitch": "ai",
+  "getObjShort06": "ai",
   "getObjStateByte": "ai",
   "getObjX": "ai",
   "getObjY": "ai",
@@ -38247,7 +38289,10 @@
   "getTableFloat": "ai",
   "getTaskCount": "ai",
   "getTaskEntry": "ai",
+  "getTaskFieldA8": "ai/script",
   "getTaskPool": "ai",
+  "getTaskRequest": "ai/script",
+  "getTaskSlotCount": "ai/anim",
   "getTiltAngleSetting": "ai",
   "getTimerColonFlag0": "hud",
   "getTimerColonFlag1": "hud",
@@ -38366,6 +38411,7 @@
   "latchTaskRequest": "ai/script",
   "lerpObjMovePos": "ai",
   "linkAudioNode": "audio",
+  "listCount": "ai",
   "listGet": "ai",
   "listSet": "ai",
   "loadActorBank": "ai",
@@ -38405,6 +38451,7 @@
   "markBankSlotById": "disk",
   "markBankSlotsEntry": "audio",
   "markVisibleRooms": "camera",
+  "matchAnyTaskSlot": "ai",
   "mathCos": "math",
   "mathLibError": "math",
   "mathSin": "math",
@@ -38746,6 +38793,7 @@
   "scriptMoveActorToSpot": "ai",
   "scriptMoveActorToSpotPos": "ai",
   "scriptNextActorTask": "ai",
+  "scriptNoOp": "ai/script",
   "scriptOpClearFlag": "ai/script",
   "scriptOpResetMenu": "ai/script",
   "scriptOtherActorBlockPath": "ai/script",
@@ -38939,6 +38987,7 @@
   "setHudFlag": "hud",
   "setInfoPosB": "ai",
   "setInteractorField": "ai",
+  "setInteractorFieldC8": "ai/script",
   "setInteractorParam": "ai",
   "setInteractorValue": "ai/script",
   "setLastMenuPart": "menu",
@@ -39034,6 +39083,7 @@
   "setTableFloat2": "ai",
   "setTableFloat3": "ai",
   "setTaskEntry": "ai",
+  "setTaskField4": "ai/script",
   "setTextAlpha": "gfx",
   "setTextBoxRect": "gfx",
   "setTextColor": "gfx",
@@ -39139,6 +39189,7 @@
   "tanRadians": "math",
   "taskAlloc": "disk",
   "taskDeinit": "ai",
+  "taskIdOf": "ai/script",
   "taskInit": "ai",
   "taskListSpawn": "ai",
   "taskPoolFree": "disk",
