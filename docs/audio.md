@@ -45,9 +45,9 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80070C54` | [voiceVolumeRampStep](../src/main/voiceVolumeRampStep.c "[[voiceVolumeRampStep]]") |  | Its name | Matched C |
 | `0x80072180` | `func_80072180` |  | Calls alHeapDBAlloc, alInit, alLink and 1 more | Matched C |
 | `0x800725A4` | [\_\_amMain](../src/main/__amMain.c "[[__amMain]]") |  | Calls alClose | Matched C |
-| `0x800726E4` | [func\_800726E4](../src/main/func_800726E4.c "[[func_800726E4]]") |  | Calls alAudioFrame | Matched C |
+| `0x800726E4` | `func_800726E4` |  | Calls alAudioFrame | Matched C |
 | `0x800728A8` | [handleAudioUnderrun](../src/main/handleAudioUnderrun.c "[[handleAudioUnderrun]]") |  | Its name | Matched C |
-| `0x800728E8` | [func\_800728E8](../src/main/func_800728E8.c "[[func_800728E8]]") |  | Calls alLink, alUnlink | Matched C |
+| `0x800728E8` | `func_800728E8` |  | Calls alLink, alUnlink | Matched C |
 | `0x80072AB0` | [initAudioDriveAndGetLoader](../src/main/initAudioDriveAndGetLoader.c "[[initAudioDriveAndGetLoader]]") |  | Its name | Matched C |
 | `0x80072AF0` | [\_\_clearAudioDMA](../src/main/__clearAudioDMA.c "[[__clearAudioDMA]]") |  | Its name | Matched C |
 | `0x8007C380` | [\_pullSubFrame](../src/audio/_pullSubFrame.c "[[_pullSubFrame]]") |  | Calls _getRate | Matched C |
