@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 s32 getSpot(void *, s32); /* matched callee */
 s32 func_80046764(s32, s32); /* matched callee */
-s32 func_8005A820(s32, s32); /* matched callee */
+s32 findInteractor(s32, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int func_80062734(char *); /* matched callee */
 M2C_UNK func_80009780(s32, s32, s16);               /* extern */
 M2C_UNK func_80009A88(s32, s32, s16);               /* extern */
 M2C_UNK initEntityPath(s32, s32, s16);               /* extern */
-s16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */
+s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 extern void *spotList;
 
 void func_8005CF78(void *arg0, M2C_UNK arg1) {
@@ -37,20 +37,20 @@ void func_8005CF78(void *arg0, M2C_UNK arg1) {
     s32 temp_s2;
 
     temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_s2 = getActor(func_8005A820(temp_s0, (s32) func_800629E0(arg1, 2)));
-    if ((func_800629E0(arg1, 4) << 0x10) == 0) {
-        temp_s0_2 = getSpot(spotList, func_800629E0(arg1, 3) & 0xFFFF);
-        func_80009780(temp_s2, temp_s0_2, func_800629E0(arg1, 5));
+    temp_s2 = getActor(findInteractor(temp_s0, (s32) scriptStackTop(arg1, 2)));
+    if ((scriptStackTop(arg1, 4) << 0x10) == 0) {
+        temp_s0_2 = getSpot(spotList, scriptStackTop(arg1, 3) & 0xFFFF);
+        func_80009780(temp_s2, temp_s0_2, scriptStackTop(arg1, 5));
         return;
     }
-    if (func_800629E0(arg1, 4) == 1) {
+    if (scriptStackTop(arg1, 4) == 1) {
         temp_s0_3 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
-        temp_s0_4 = getActor(func_8005A820(temp_s0_3, (s32) func_800629E0(arg1, 3)));
-        func_80009A88(temp_s2, temp_s0_4, func_800629E0(arg1, 5));
+        temp_s0_4 = getActor(findInteractor(temp_s0_3, (s32) scriptStackTop(arg1, 3)));
+        func_80009A88(temp_s2, temp_s0_4, scriptStackTop(arg1, 5));
         return;
     }
-    if (func_800629E0(arg1, 4) == 2) {
-        temp_s0_5 = func_80046764((s32) spotList, func_800629E0(arg1, 3) & 0xFFFF);
-        initEntityPath(temp_s2, temp_s0_5, func_800629E0(arg1, 5));
+    if (scriptStackTop(arg1, 4) == 2) {
+        temp_s0_5 = func_80046764((s32) spotList, scriptStackTop(arg1, 3) & 0xFFFF);
+        initEntityPath(temp_s2, temp_s0_5, scriptStackTop(arg1, 5));
     }
 }

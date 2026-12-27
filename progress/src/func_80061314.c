@@ -16,13 +16,13 @@ typedef struct ScriptStack {
 } ScriptStack;
 
 s32 func_80062734(Interactor *);
-Interactor *func_8005A820(s32, s32);
+Interactor *findInteractor(s32, s32);
 u16 func_8005B410(s32, u16, u16);
 void taskSetFlag(Interactor *, s32, s32);
 ScriptStack *func_80062898(Interactor *);
 s16 func_80062924(ScriptStack *);
 s32 func_800628C4(ScriptStack *, s16);
-s16 func_800629E0(ScriptStack *, s32);
+s16 scriptStackTop(ScriptStack *, s32);
 void func_80062980(ScriptStack *, s32);
 void func_8006273C(Interactor *, u16);
 s16 *func_800627DC(Interactor *, u16);
@@ -40,7 +40,7 @@ extern void (*D_8008C514)(Interactor *, ScriptStack *, s32 *);
 #define STACK func_80062898(arg0)
 #define POP() func_80062924(stack)
 #define PUSH(x) func_800628C4(stack, x)
-#define OTHER(id) func_8005A820(func_80062734(arg0), id)
+#define OTHER(id) findInteractor(func_80062734(arg0), id)
 
 s32 func_80061314(Interactor *arg0, u16 *arg1) {
     switch (*CODE) {
@@ -109,7 +109,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         u16 id;
         stack = STACK;
         id = POP();
-        PUSH(func_8005B410(func_80062734(arg0), func_800629E0(stack, 1), id));
+        PUSH(func_8005B410(func_80062734(arg0), scriptStackTop(stack, 1), id));
         *arg1 += 1;
         break;
     }
@@ -256,7 +256,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         s16 a;
         stack = STACK;
         a = POP();
-        if (func_800629E0(stack, 1) == 0) {
+        if (scriptStackTop(stack, 1) == 0) {
             func_80057130("SOOL Engine: you have tried to divide an expression by zero.");
         }
         PUSH(a / POP());
@@ -279,7 +279,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         s16 a;
         stack = STACK;
         a = POP();
-        if (func_800629E0(stack, 1) == 0) {
+        if (scriptStackTop(stack, 1) == 0) {
             func_80057130("SOOL Engine: you have tried to divide an expression by zero.");
         }
         PUSH(a % POP());
@@ -375,7 +375,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         s16 value;
         stack = STACK;
         var = POP();
-        value = func_800629E0(stack, 1);
+        value = scriptStackTop(stack, 1);
         func_8006273C(arg0->target, var);
         *func_800627DC(arg0->target, var) = value;
         *arg1 += 1;
@@ -389,7 +389,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         stack = STACK;
         var = POP();
         id = POP();
-        value = func_800629E0(stack, 1);
+        value = scriptStackTop(stack, 1);
         func_8006273C(OTHER(id), var);
         *func_800627DC(OTHER(id), var) = value;
         *arg1 += 1;

@@ -31,7 +31,7 @@ void func_8006C3A4(s32 *);
 void func_8006C9A0(u8, u8, u8);
 void func_8006C9BC(u8);
 u16 func_8006CA34(char *);
-void func_8006DB84(s32 *, s16, s32, char *, s32);
+void drawText(s32 *, s16, s32, char *, s32);
 int sprintf(char *, const char *, ...);
 
 #define CENTRE(t) ((0x72 - func_8006CA34(func_8002882C(t))) / 2 + 0xA2)
@@ -83,34 +83,34 @@ void func_80049E30(s16 arg0, s16 arg1, s8 arg2, s16 arg3, u8 arg4, u16 arg5) {
     if (func_800463AC(arg0)) {
         func_8006C9BC(0x64);
         func_8006C9A0(0x96, 0x96, 0xFF);
-        func_8006DB84(&g, CENTRE(0x143), 0x6D, func_8002882C(0x143), 0);
+        drawText(&g, CENTRE(0x143), 0x6D, func_8002882C(0x143), 0);
         func_8006C9BC(0xFF);
         func_8006C9A0(0x1E, 0x32, 0x96);
         if (save->mission[0] == 5) {
-            func_8006DB84(&g, CENTRE(0x5A5), 0x77, func_8002882C(0x5A5), 0);
+            drawText(&g, CENTRE(0x5A5), 0x77, func_8002882C(0x5A5), 0);
         } else {
             if (menuItems[save->mission[0]].key == 0xC) {
-                func_8006DB84(&g, CENTRE(0x8A7), 0x77, func_8002882C(0x8A7), 0);
+                drawText(&g, CENTRE(0x8A7), 0x77, func_8002882C(0x8A7), 0);
             } else {
-                func_8006DB84(&g, CENTRE(menuItems[save->mission[0]].key), 0x77, func_8002882C(menuItems[save->mission[0]].key), 0);
+                drawText(&g, CENTRE(menuItems[save->mission[0]].key), 0x77, func_8002882C(menuItems[save->mission[0]].key), 0);
             }
-            func_8006DB84(&g, CENTRE(menuItems[save->mission[0]].subs[save->part[0]].key), 0x81,
+            drawText(&g, CENTRE(menuItems[save->mission[0]].subs[save->part[0]].key), 0x81,
                           func_8002882C(menuItems[save->mission[0]].subs[save->part[0]].key), 0);
         }
         func_8006C9BC(0x64);
         func_8006C9A0(0x96, 0x96, 0xFF);
-        func_8006DB84(&g, CENTRE(0x138), 0x95, func_8002882C(0x138), 0);
+        drawText(&g, CENTRE(0x138), 0x95, func_8002882C(0x138), 0);
         func_8006C9BC(0xFF);
         func_8006C9A0(0x21, 0x32, 0xB0);
         if (save->mission[1] == 5) {
-            func_8006DB84(&g, CENTRE(0x5A5), 0x9F, func_8002882C(0x5A5), 0);
+            drawText(&g, CENTRE(0x5A5), 0x9F, func_8002882C(0x5A5), 0);
         } else {
             if (menuItems[save->mission[1]].key == 0xC) {
-                func_8006DB84(&g, CENTRE(0x8A7), 0x9F, func_8002882C(0x8A7), 0);
+                drawText(&g, CENTRE(0x8A7), 0x9F, func_8002882C(0x8A7), 0);
             } else {
-                func_8006DB84(&g, CENTRE(menuItems[save->mission[1]].key), 0x9F, func_8002882C(menuItems[save->mission[1]].key), 0);
+                drawText(&g, CENTRE(menuItems[save->mission[1]].key), 0x9F, func_8002882C(menuItems[save->mission[1]].key), 0);
             }
-            func_8006DB84(&g, CENTRE(menuItems[save->mission[1]].subs[save->part[1]].key), 0xA9,
+            drawText(&g, CENTRE(menuItems[save->mission[1]].subs[save->part[1]].key), 0xA9,
                           func_8002882C(menuItems[save->mission[1]].subs[save->part[1]].key), 0);
         }
     } else {

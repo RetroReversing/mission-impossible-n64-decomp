@@ -34,7 +34,7 @@ s32 func_80028820(s32, u16);
 void func_80027870(s32);
 void func_80052728(Cmd **, s32);
 u16 func_8006CA34(s32);
-void func_8006DB84(Cmd **, s16, s16, s32, s32);
+void drawText(Cmd **, s16, s16, s32, s32);
 void func_8006C9A0(u8, u8, u8);
 void func_8006C9BC(u8);
 void func_80051ED8(Cmd **, s32, s16 *, u16, u16, u16, s16);
@@ -128,7 +128,7 @@ s32 runSelectMenu(s16 arg0) {
             } else {
                 func_80052728(&dl, 0x16B);
             }
-            func_8006DB84(&dl, (0xA7 - func_8006CA34(func_80028820(textHandle, item->mE))) / 2 + 0x29, 0x52, func_80028820(textHandle, item->mE), 0);
+            drawText(&dl, (0xA7 - func_8006CA34(func_80028820(textHandle, item->mE))) / 2 + 0x29, 0x52, func_80028820(textHandle, item->mE), 0);
             func_8006C9A0(0x54, 0x74, 0xFE);
             func_8006C9BC(~fade);
             if (iconMode) {

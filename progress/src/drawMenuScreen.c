@@ -17,7 +17,7 @@ s32 func_8002882C(s32);
 void func_8006C9A0(u8, u8, u8);
 void func_8006C9BC(u8);
 u16 func_8006CA34(s32);
-void func_8006DB84(s32 *, s16, s16, s32, s32);
+void drawText(s32 *, s16, s16, s32, s32);
 u8 func_8000E000(void);
 u8 func_8000E00C(void);
 u8 func_8000EAC0(void);
@@ -54,7 +54,7 @@ void drawMenuScreen(u16 selected) {
             func_8006C9BC(0xC8);
             func_8006C9A0(0x5A, 0x5A, 0x96);
         }
-        func_8006DB84(&dl, D_80089C50[i].b + (0x5D - func_8006CA34(func_8002882C(D_8008A0B4[i].id))) / 2, D_80089C50[i].c + 9, func_8002882C(D_8008A0B4[i].id), 0);
+        drawText(&dl, D_80089C50[i].b + (0x5D - func_8006CA34(func_8002882C(D_8008A0B4[i].id))) / 2, D_80089C50[i].c + 9, func_8002882C(D_8008A0B4[i].id), 0);
         if (i == selected) {
             func_8006C9BC(0xC8);
             func_8006C9A0(0xFF, 0xFF, 0xFF);
@@ -64,10 +64,10 @@ void drawMenuScreen(u16 selected) {
         }
         switch (D_8008A0B4[i].id) {
         case 0x1AE:
-            if (func_8000EAC0() == 1) { label = func_8002882C(0x1BB); } else { label = func_8002882C(0x1C0); } func_8006DB84(&dl, (0x99 - func_8006CA34(label)) / 2 + 0x80, D_80089C50[i].c + 9, label, 0);
+            if (func_8000EAC0() == 1) { label = func_8002882C(0x1BB); } else { label = func_8002882C(0x1C0); } drawText(&dl, (0x99 - func_8006CA34(label)) / 2 + 0x80, D_80089C50[i].c + 9, label, 0);
             break;
         case 0x197:
-            if (func_8000DA5C() == 0) { label = func_8002882C(0x1A7); } else { label = func_8002882C(0x1A2); } func_8006DB84(&dl, (0x99 - func_8006CA34(label)) / 2 + 0x80, D_80089C50[i].c + 9, label, 0);
+            if (func_8000DA5C() == 0) { label = func_8002882C(0x1A7); } else { label = func_8002882C(0x1A2); } drawText(&dl, (0x99 - func_8006CA34(label)) / 2 + 0x80, D_80089C50[i].c + 9, label, 0);
             break;
         }
 

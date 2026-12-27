@@ -32,7 +32,7 @@ s32 func_8002882C(u16);
 void func_80027870(s32);
 void func_80052728(Cmd **, s32);
 u16 func_8006CA34(s32);
-void func_8006DB84(Cmd **, s16, s16, s32, s32);
+void drawText(Cmd **, s16, s16, s32, s32);
 void func_8006C9A0(u8, u8, u8);
 void func_8006C9BC(u8);
 void func_80051ED8(Cmd **, s32, s16 *, u16, u16, u16, s16);
@@ -115,7 +115,7 @@ s32 runMenuInfoScreen(s16 index) {
             func_80027870(func_80028820(textTable, entry->m10));
             PKT(0xED000000, 0x5003C0);
             func_80052728(&g, 0x170);
-            func_8006DB84(&g, (0xA7 - func_8006CA34(func_8002882C(entry->mE))) / 2 + 0x29, 0x52, func_8002882C(entry->mE), 0);
+            drawText(&g, (0xA7 - func_8006CA34(func_8002882C(entry->mE))) / 2 + 0x29, 0x52, func_8002882C(entry->mE), 0);
             func_8006C9A0(0x54, 0x74, 0xFE);
             func_8006C9BC(~alpha);
             func_80051ED8(&g, func_80028820(textTable, entry->m10), &scroll, 0x79, 0x59, 0x99, 0x54);

@@ -3,11 +3,11 @@ typedef struct { u8 pad0[0x18]; s16 x, y, z; } Place;
 typedef struct { s32 id; Place *place; u8 pad8[0xA]; u8 kind; u8 pad13[5]; f32 x, y, z; u8 pad24[0x20]; f32 angle; } Actor;
 typedef struct { s16 id, x, y, z; } Spot;
 Spot *getSpot(void *, s32);
-s32 func_8005A820(s32, s32);
+s32 findInteractor(s32, s32);
 Actor *getActor(s32);
 s32 func_80062734(void *);
 u8 moveBlocked(VecF *, VecF *, s32);
-s16 func_800629E0(s32, s32);
+s16 scriptStackTop(s32, s32);
 u8 isInCone(f32, s16, s16, f32, s16, s16);
 extern void *spotList;
 
@@ -20,11 +20,11 @@ s32 func_80058260(void *arg0, s32 arg1) {
     s16 kind;
     Place *pl;
 
-    kind = func_800629E0(arg1, 4);
+    kind = scriptStackTop(arg1, 4);
     switch (kind) {
     case 1:
-        p = getActor(func_8005A820(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), func_800629E0(arg1, 2)));
-        q = getActor(func_8005A820(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), func_800629E0(arg1, 3)));
+        p = getActor(findInteractor(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
+        q = getActor(findInteractor(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 3)));
         if (isInCone(90.0f, p->x, p->z, p->angle, q->x, q->z)) {
             pl = p->place;
             a.x = pl->x;
@@ -44,8 +44,8 @@ s32 func_80058260(void *arg0, s32 arg1) {
         }
         return 0;
     case 2:
-        p = getActor(func_8005A820(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), func_800629E0(arg1, 2)));
-        s = getSpot(spotList, func_800629E0(arg1, 3) & 0xFFFF);
+        p = getActor(findInteractor(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
+        s = getSpot(spotList, scriptStackTop(arg1, 3) & 0xFFFF);
         if (isInCone(90.0f, p->x, p->z, p->angle, s->x, s->z)) {
             a.x = p->x;
             a.y = p->y;

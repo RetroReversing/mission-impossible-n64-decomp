@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getSpot();
-s32 func_800629E0();
+s32 scriptStackTop();
 extern void *spotList;
 
 s16 func_80059EEC(s32 arg0, s32 arg1) {
-    return M2C_FIELD(getSpot(spotList, func_800629E0(arg1, 2) & 0xFFFF), s16 *, 0xA);
+    return M2C_FIELD(getSpot(spotList, scriptStackTop(arg1, 2) & 0xFFFF), s16 *, 0xA);
 }

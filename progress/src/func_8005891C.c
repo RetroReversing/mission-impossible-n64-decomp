@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 int func_80003618();
-s32 func_8005A820();
+s32 findInteractor();
 int taskIdOf();
 s32 getActor();
 int func_80062734();
-s16 func_800629E0();
+s16 scriptStackTop();
 
 s16 func_8005891C(void *arg0, s32 arg1) {
     s32 unset_v0;
@@ -34,12 +34,12 @@ s16 func_8005891C(void *arg0, s32 arg1) {
     u16 var_s0;
 
     temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
-    unset_v0 = func_8005A820(temp_s0, (s32) func_800629E0(arg1, 2));
+    unset_v0 = findInteractor(temp_s0, (s32) scriptStackTop(arg1, 2));
     temp_v0 = getActor(unset_v0);
     if (temp_v0 != 0) {
         var_s0 = M2C_FIELD(temp_v0, u16 *, 0x10);
         temp_s1 = func_80003618((s8 *) temp_v0);
-        temp_v0_2 = func_800629E0(arg1, 3);
+        temp_v0_2 = scriptStackTop(arg1, 3);
         var_a0 = *(s32 *)(((s32) (var_s0 << 0x10) >> 0xE) + temp_s1);
         if (var_a0 != NULL) {
             for (;;) {

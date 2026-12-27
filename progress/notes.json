@@ -4838,7 +4838,7 @@
   "score_after": 7927
  },
  {
-  "function": "func_80058598",
+  "function": "checkSightCondition",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Ending the session. The draft has invalid pieces: `unset_v0` is used before it is set (it should be the value the callee returned, or a pointer from func_80062734), and it has duplicate-return comments. Next step: write from get_assembly. The shape is two branches on func_800629E0(arg1, 4) == 1 or 2, each calling func_80062734 on arg0+0xAC, func_8005A820, func_80062718, and a func_80067AB0 range test followed by func_800258E4.",
   "by": "claude-haiku-78",
   "created_at": 1797219483.6215749,
@@ -5464,7 +5464,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ae3d5aae48cf89ea8ace36bade03b9648cf3a8613c03cecf5b24561488c20cd7"
  },
  {
-  "function": "func_8006DB84",
+  "function": "drawText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed at low effort. The saved draft is a display-list builder (RDP/RSP command words written via sp18 pointer, many u8/u16 table lookups at D_800A2774). It is 2008 bytes, so it needs a full rewrite of the command-emission structure before compile, not a patch. Next step: read the target assembly for the first two display-list writes to fix the sp18 pointer-bump pattern, then compile a clean version.",
   "by": "claude-haiku-79",
   "created_at": 1797226936.7862122,
@@ -5993,7 +5993,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2c54d6bac0ea46a859cc3a7864609e0e163da1a03fa997f59dc8434c8ca564da"
  },
  {
-  "function": "func_80058598",
+  "function": "checkSightCondition",
   "text": "Switch on kind; func_80067AB0 with 90.0f; inline second func_80062734; nested func_8005A820(t,(s16)func_800629E0(arg1,3)); if/return final test. All 2185, same diff.\nScore stays 2185 across these; the diff is the t-to-s0 move placement in case 1 and the final return test form.",
   "by": "claude-haiku-79",
   "created_at": 1797269053.66128,
@@ -6319,7 +6319,7 @@
   "score_after": 13153
  },
  {
-  "function": "func_8006DB84",
+  "function": "drawText",
   "text": "Why it can't get closer from here: the saved draft is 2008 bytes of display-list emission with the sp18 command pointer threaded through every block. The target's prologue saves s0/s2/s3/s4/s5/ra at 0x20-0x38 and reads arg4 as a byte from the stack, and the draft's register and stack allocation does not follow that. My one patch (removing redundant sp18 reassignments) scored 21975, worse than the saved best 21730. Matching needs a full rewrite of the emission loop as separate blocks, which is more than a patch-level pass can do. Next step for the next agent: rewrite the second loop (per-glyph emission after the first width-sum loop) as one block using a separate glyph pointer and sp18, compile once, and judge by instruction order before touching registers.",
   "by": "claude-haiku-79",
   "created_at": 1797272232.142817,
@@ -7412,5 +7412,13 @@
   "score_before": 31121,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9b87e6b672aeed22d41bca6a5ebb540000ffd3123a971161f90068a9c16f0c24"
+ },
+ {
+  "function": "func_80048CEC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Skipped for now: goto-driven loops with many unnamed callees (func_8006C058, func_8006DB84 etc.). Name the callees first, then make_readable with the goto labels kept.\n\n[Released without compiling it once; notes not checked by a compile.] Not attempted: goto-driven loops with many unnamed callees (func_8006C058, func_8006DB84, func_8006CA34 etc.). Name the callees first, then make_readable keeping the goto labels.",
+  "by": "claude-haiku-263",
+  "created_at": 1798333709.765418,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

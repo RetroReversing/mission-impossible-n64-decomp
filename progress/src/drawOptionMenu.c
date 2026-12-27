@@ -4,7 +4,7 @@ void func_8006C9BC(u8);
 void func_8006C9C8(u8, u8, u8, u8);
 void func_80052728(s32, s32);
 void func_80063A10(s32, s16, u8);
-void func_8006DB84(s32, s16, s16, s8 *, s32);
+void drawText(s32, s16, s16, s8 *, s32);
 extern u8 D_8008AF20;
 extern s8 *menuEntries;
 
@@ -52,7 +52,7 @@ void drawOptionMenu(s32 ctx, s8 itemCount, s8 selected) {
                 func_8006C9A0(0x54, 0x74, 0xFE);
             }
         }
-        func_8006DB84(ctx, 0x3A, baseY, entry + 1, 1);
+        drawText(ctx, 0x3A, baseY, entry + 1, 1);
         row++;
     }
     while (1) {
@@ -84,7 +84,7 @@ void drawOptionMenu(s32 ctx, s8 itemCount, s8 selected) {
                         func_8006C9A0(0x54, 0x74, 0xFE);
                     }
                 }
-                func_8006DB84(ctx, 0x3A, baseY + row * rowHeight, entry + 1, 1);
+                drawText(ctx, 0x3A, baseY + row * rowHeight, entry + 1, 1);
                 row++;
             }
             entry++;

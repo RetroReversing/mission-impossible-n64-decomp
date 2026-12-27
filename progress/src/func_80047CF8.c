@@ -118,7 +118,7 @@ void func_8006C494(Cmd **);
 s32 func_8006C840(void);
 void func_8006C9A0(u8, u8, u8);
 void func_8006C9BC(u8);
-void func_8006DB84(Cmd **, s16, s16, char *, s32);
+void drawText(Cmd **, s16, s16, char *, s32);
 void func_8006E35C(s32);
 void func_8006EB64(s8);
 void func_8006EBC8(s8);
@@ -189,7 +189,7 @@ static inline void drawFps(Cmd **gfx, s32 frames) {
     a = func_8006BD28();
     b = func_8006BDEC();
     func_800768C0(buf, D_80092010, a, b, fps, func_8006C840());
-    func_8006DB84(gfx, 0x20, 0x10, buf, 0);
+    drawText(gfx, 0x20, 0x10, buf, 0);
 }
 
 s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {

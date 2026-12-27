@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 void objSetFlags(void *, s32); /* matched callee */
-s32 func_8005A820(s32, s32); /* matched callee */
+s32 findInteractor(s32, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int func_80062734(char *); /* matched callee */
 M2C_UNK objClearFlags(void *, M2C_UNK);             /* extern */
-s16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */
+s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
 void func_8005EAF0(void *arg0, M2C_UNK arg1) {
     s32 temp_s0;
@@ -33,25 +33,25 @@ void func_8005EAF0(void *arg0, M2C_UNK arg1) {
     void *temp_v0;
 
     temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_v0 = getActor(func_8005A820(temp_s0, (s32) func_800629E0(arg1, 2)));
+    temp_v0 = getActor(findInteractor(temp_s0, (s32) scriptStackTop(arg1, 2)));
     temp_v1 = M2C_FIELD(temp_v0, u8 *, 0x12);
     if (temp_v1 == 1) {
         temp_s4 = M2C_FIELD(temp_v0, M2C_UNK **, 4);
-        if (func_800629E0(arg1, 3) == -1) {
+        if (scriptStackTop(arg1, 3) == -1) {
             M2C_FIELD(temp_s4, s32 *, 0xAC) = 0;
             return;
         }
         temp_s0_2 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
-            M2C_FIELD(temp_s4, s32 *, 0xAC) = getActor(func_8005A820(temp_s0_2, (s32) func_800629E0(arg1, 3)));
+            M2C_FIELD(temp_s4, s32 *, 0xAC) = getActor(findInteractor(temp_s0_2, (s32) scriptStackTop(arg1, 3)));
         return;
     }
     if (temp_v1 == 0) {
-        if (func_800629E0(arg1, 3) == -1) {
+        if (scriptStackTop(arg1, 3) == -1) {
             objClearFlags(temp_v0, 0x4000);
             return;
         }
         temp_s0_3 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
-            temp_v0_2 = getActor(func_8005A820(temp_s0_3, (s32) func_800629E0(arg1, 3)));
+            temp_v0_2 = getActor(findInteractor(temp_s0_3, (s32) scriptStackTop(arg1, 3)));
         M2C_FIELD(temp_s4, s32 *, 0xAC) = temp_v0_2;
         objSetFlags(temp_v0, 0x4000);
         M2C_FIELD(temp_v0, f32 *, 0x24) = (f32) (M2C_FIELD(temp_v0, f32 *, 0x18) - M2C_FIELD(temp_v0_2, f32 *, 0x18));

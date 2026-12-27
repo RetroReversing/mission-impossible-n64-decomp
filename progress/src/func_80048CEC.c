@@ -20,7 +20,7 @@ void func_8006C0D8(s32);
 void func_8006C2F0(void);
 s32 func_8006CA34(s32);
 void func_80063A10(s32 *, s32, s32);
-void func_8006DB84(s32 *, s32, s32, s32, s32);
+void drawText(s32 *, s32, s32, s32, s32);
 extern s8 menuButtonLatch;
 extern s16 D_800A9870;
 extern s16 D_800A9874;
@@ -57,7 +57,7 @@ loop_5:
             s0_1_ = func_8006CA34(func_8002882C(0x2A7)) & 0xFFFF;
             s0_2_ = s1 - s0_1_;
             s0 = ((s32)(s0_2_ + ((u32)s0_2_ >> 31)) << 15) >> 16;
-            func_8006DB84(&sp18, s0, 0x73, func_8002882C(0x2A7), 0);
+            drawText(&sp18, s0, 0x73, func_8002882C(0x2A7), 0);
             func_8006C0D8(sp18);
             if (!(func_80027828(0) & 0xFF)) {
                 if (!(func_8000E2E0() & 0x1000)) {
@@ -92,7 +92,7 @@ loop_11:
         func_80063A10(&sp18, 0xED, 0xFF);
         t_a1 = s1 - (func_8006CA34(func_8002882C(0x2A7)) & 0xFFFF);
         s0_web = ((s32)(t_a1 + ((u32)t_a1 >> 31)) << 15) >> 16;
-        func_8006DB84(&sp18, s0_web, 0x73, func_8002882C(0x2A7), 0);
+        drawText(&sp18, s0_web, 0x73, func_8002882C(0x2A7), 0);
         func_8006C0D8(sp18);
         if (!(func_80027828(0) & 0xFF)) {
             if (!(func_8000E2E0() & 0x1000)) {
@@ -112,10 +112,10 @@ block_13:
         func_8006C9A0(0xFF, 0xFF, 0xFF);
         t = s1 - (func_8006CA34(func_8002882C(0x204)) & 0xFFFF);
         s0_1 = ((s32)(t + ((u32)t >> 31)) << 15) >> 16;
-        func_8006DB84(&sp18, s0_1, 0x73, func_8002882C(0x204), 0);
+        drawText(&sp18, s0_1, 0x73, func_8002882C(0x204), 0);
         t_web = s1 - (func_8006CA34(func_8002882C(0x229)) & 0xFFFF);
         s0_2 = ((s32)(t_web + ((u32)t_web >> 31)) << 15) >> 16;
-        func_8006DB84(&sp18, s0_2, 0x7D, func_8002882C(0x229), 0);
+        drawText(&sp18, s0_2, 0x7D, func_8002882C(0x229), 0);
         func_8006C0D8(sp18);
     }
 }

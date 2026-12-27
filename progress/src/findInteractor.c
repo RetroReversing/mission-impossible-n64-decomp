@@ -21,7 +21,7 @@ int listCount(char *); /* matched callee */
 int taskIdOf(char *); /* matched callee */
 M2C_UNK func_80057130(M2C_UNK *);                   /* extern */
 
-void func_8005A820(s32 arg0, s32 arg1) {
+void findInteractor(s32 arg0, s32 arg1) {
     s32 var_s0;
     s8 *temp_s1;
 

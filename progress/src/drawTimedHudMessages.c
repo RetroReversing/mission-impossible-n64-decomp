@@ -15,7 +15,7 @@ void func_8006C9BC(u8);
 void func_8006C9C8(u8, u8, u8, u8);
 void func_8006CA10(u16, u16, u16, u16);
 M2C_UNK func_8006CFA8(void **, M2C_UNK, M2C_UNK, M2C_UNK *);
-M2C_UNK func_8006DB84(void **, M2C_UNK, M2C_UNK, M2C_UNK *, s32);
+M2C_UNK drawText(void **, M2C_UNK, M2C_UNK, M2C_UNK *, s32);
 M2C_UNK func_8006E35C(s32);
 extern u16 D_800862E0;
 extern s8 D_800862E2;
@@ -60,7 +60,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
                 func_8006CA10(0x1E, 0x28, 0x104, (D_800A9650 + 4) & 0xFFFF);
                 func_8006CFA8(dlPtr, 0, 0, D_800BADD4);
             } else {
-                func_8006DB84(dlPtr, 0x20, 0x32, D_800BADD4, 1);
+                drawText(dlPtr, 0x20, 0x32, D_800BADD4, 1);
             }
             { gfx = (*(Gfx **) dlPtr);
                 gRawWords(gfx++, 0xED000000, 0x5003C0);
@@ -91,7 +91,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             func_8006C9A0(0xFF, 0xFF, 0xFF);
             func_8006C9BC(0xFF);
             func_8006C9C8(5, 5, 5, 0x80);
-            func_8006DB84(dlPtr, 0x20, 0x1E, &D_800A9240, 1);
+            drawText(dlPtr, 0x20, 0x1E, &D_800A9240, 1);
         }
     }
     if (D_800A91B0 != NULL) {

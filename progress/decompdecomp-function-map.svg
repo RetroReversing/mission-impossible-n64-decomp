@@ -2732,7 +2732,7 @@
 <g><title>func_80058260: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80058598: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkSightCondition: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005891C: {&#x27;matched&#x27;: 1}</title>
@@ -2951,7 +2951,7 @@
 <g><title>func_8005A78C: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A820: {&#x27;matched&#x27;: 1}</title>
+<g><title>findInteractor: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>engineTaskOp: {&#x27;matched&#x27;: 1}</title>
@@ -3554,7 +3554,7 @@
 <g><title>func_80062980: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800629E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStackTop: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80062A40: {&#x27;matched&#x27;: 1}</title>
@@ -3926,7 +3926,7 @@
 <g><title>func_8006CFA8: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006DB84: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawText: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006E35C: {&#x27;matched&#x27;: 1}</title>

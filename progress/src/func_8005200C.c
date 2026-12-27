@@ -16,7 +16,7 @@ void func_8006C31C(void);
 void func_8006C3A4(s32 *);
 u16 func_8006CA34(u8 *);
 void func_8006CFA8(s32 *, s32, s32, u8 *);
-void func_8006DB84(s32 *, s16, s16, u8 *, s32);
+void drawText(s32 *, s16, s16, u8 *, s32);
 void func_8006E35C(Font_ *);
 u32 strlen(u8 *);
 extern s8 menuButtonLatch;
@@ -53,7 +53,7 @@ void func_8005200C(void) {
                 } else {
                     func_8006C9A0(0xFF, 0xFF, 0xFF);
                 }
-                func_8006DB84(&gfx, 0xA0 - w, y + i * h, s, 0);
+                drawText(&gfx, 0xA0 - w, y + i * h, s, 0);
             }
         }
         func_8006C0D8(gfx);

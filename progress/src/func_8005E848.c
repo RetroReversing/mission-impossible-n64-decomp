@@ -1,7 +1,7 @@
-s32 func_8005A820(s32, s32);
+s32 findInteractor(s32, s32);
 s32 getActor(void *);
 int func_80062734(char *);
-s16 func_800629E0(void *, s32);
+s16 scriptStackTop(void *, s32);
 void objSetPosition(s32, f32 *);
 
 void func_8005E848(void *arg0, s32 arg1) {
@@ -10,9 +10,9 @@ void func_8005E848(void *arg0, s32 arg1) {
     s32 temp_s0_2;
 
     temp_s0 = func_80062734(*(s8 **)((s8 *)arg0 + 0xAC));
-    temp_s0_2 = getActor((void *) func_8005A820(temp_s0, (s32) func_800629E0(arg1, 2)));
-    sp10[0] = (f32) func_800629E0(arg1, 3);
-    sp10[1] = (f32) func_800629E0(arg1, 4);
-    sp10[2] = (f32) func_800629E0(arg1, 5);
+    temp_s0_2 = getActor((void *) findInteractor(temp_s0, (s32) scriptStackTop(arg1, 2)));
+    sp10[0] = (f32) scriptStackTop(arg1, 3);
+    sp10[1] = (f32) scriptStackTop(arg1, 4);
+    sp10[2] = (f32) scriptStackTop(arg1, 5);
     objSetPosition(temp_s0_2, sp10);
 }

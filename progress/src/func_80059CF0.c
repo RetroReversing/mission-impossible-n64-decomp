@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 s32 func_800025F0(void *, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int func_80062734(char *); /* matched callee */
-void *func_8005A820(s32, s16);                      /* extern */
-s16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */
+void *findInteractor(s32, s16);                      /* extern */
+s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
 s32 func_80059CF0(void *arg0, M2C_UNK arg1) {
     s32 temp_s0;
 
     temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
-    return func_800025F0(getActor(func_8005A820(temp_s0, func_800629E0(arg1, 2))), 8) & 0xFF;
+    return func_800025F0(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))), 8) & 0xFF;
 }

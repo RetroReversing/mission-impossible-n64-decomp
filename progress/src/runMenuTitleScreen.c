@@ -18,7 +18,7 @@ void func_8006C9A0(u8, u8, u8);
 void func_8006C9BC(u8);
 s32 func_80028820(s32, s32);
 s32 func_8006CA34(s32);
-s32 func_8006DB84(s32 *, s16, s32, s32, s32);
+s32 drawText(s32 *, s16, s32, s32, s32);
 s32 func_8006E35C(s32);
 void func_800332D4(s32 *);
 void func_8006C0D8(s32);
@@ -40,7 +40,7 @@ static inline void drawTitle(s32 *gfx, s32 text) {
     func_8006C9A0(0x37, 0x58, 0xF9);
     width = func_8006CA34(text);
     room = 0x109;
-    func_8006DB84(gfx, (room - (width & 0xFFFF)) / 2 + 0x1B, 0x2D, text, 0);
+    drawText(gfx, (room - (width & 0xFFFF)) / 2 + 0x1B, 0x2D, text, 0);
     func_8006E35C(func_80035DCC());
 }
 

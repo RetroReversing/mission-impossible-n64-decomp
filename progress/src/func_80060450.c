@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 getSpot(void *, s32); /* matched callee */
 M2C_UNK func_8003D844(u16 *);                       /* extern */
-s16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */
+s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 extern void *spotList;
 
 void func_80060450(s32 arg0, M2C_UNK arg1) {
@@ -26,10 +26,10 @@ void func_80060450(s32 arg0, M2C_UNK arg1) {
     u16 *var_a0;
     void *temp_v0;
 
-    if (arg0, func_800629E0(arg1, 2) == -1) {
+    if (arg0, scriptStackTop(arg1, 2) == -1) {
         var_a0 = NULL;
     } else {
-        temp_v0 = getSpot(spotList, func_800629E0(arg1, 2) & 0xFFFF);
+        temp_v0 = getSpot(spotList, scriptStackTop(arg1, 2) & 0xFFFF);
         sp10[0] = M2C_FIELD(temp_v0, u16 *, 2);
         sp10[1] = M2C_FIELD(temp_v0, u16 *, 4);
         var_a0 = sp10;
