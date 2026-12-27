@@ -3,6 +3,6 @@ void * getPrevRectIds(void); /* matched callee */
 s16 collectActiveRects(void *);                          /* extern */
 extern s16 prevRectCount;
 
-void func_80056A24(void) {
+/* Collects the active rects into the previous-rect list and stores how many there are in prevRectCount. */ void snapshotPrevRects(void) {
     prevRectCount = collectActiveRects(getPrevRectIds());
 }

@@ -26,7 +26,7 @@ extern f32 m2c_fbits;
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 slotFontCache;
 
-void func_80035ED4(void) {
+/* Frees the slot font cache block if one is held, then clears its handle. */ void freeSlotFontCache(void) {
     if (slotFontCache != 0) {
         taskPoolFree(slotFontCache);
         slotFontCache = 0;

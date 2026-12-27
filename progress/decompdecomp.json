@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798356551.5472178,
- "revision": 2609,
+ "saved_at": 1798356678.0288389,
+ "revision": 2614,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2381,7 +2381,7 @@
   "flushBankCache": {
    "vram": 2147650796,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80028D18": {
    "vram": 2147650840,
@@ -2405,10 +2405,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_80029110": {
+  "ageBankCache": {
    "vram": 2147651856,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initItemBounds": {
    "vram": 2147651900,
@@ -2787,17 +2787,17 @@
   "freeMenuTaskHandle": {
    "vram": 2147704428,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getSlotFont": {
    "vram": 2147704476,
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80035ED4": {
+  "freeSlotFontCache": {
    "vram": 2147704532,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80035F10": {
    "vram": 2147704592,
@@ -2929,7 +2929,7 @@
   "menuResetFade": {
    "vram": 2147722928,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8003A6DC": {
    "vram": 2147722972,
@@ -4786,10 +4786,10 @@
    "matched_by": "manual-d1f49491be1d43e7",
    "readable": true
   },
-  "func_80056A24": {
+  "snapshotPrevRects": {
    "vram": 2147838500,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getPrevRectIds": {
    "vram": 2147838544,
@@ -4887,11 +4887,10 @@
    "readable": false,
    "build": "src/main/func_80056FC0.c"
   },
-  "func_80056FD0": {
+  "clearStageState": {
    "vram": 2147839952,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80056FD0.c"
+   "readable": true
   },
   "func_80056FFC": {
    "vram": 2147839996,
@@ -5342,21 +5341,20 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8005A29C": {
+  "matchAnyTaskSlot": {
    "vram": 2147852956,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005A29C.c"
+   "readable": false
   },
   "isPrevRectId": {
    "vram": 2147852964,
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_8005A330": {
+  "resetStageTaskSlots": {
    "vram": 2147853104,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005A35C": {
    "vram": 2147853148,
@@ -6567,7 +6565,7 @@
   "setBlipPos": {
    "vram": 2147891452,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "radarGetBlipPos": {
    "vram": 2147891496,
@@ -6604,10 +6602,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_80066C80": {
+  "freeParticleModelCache": {
    "vram": 2147904640,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "fastArccos": {
    "vram": 2147904688,
@@ -6754,8 +6752,7 @@
   "getBankInfo": {
    "vram": 2147912160,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/getBankInfo.c"
+   "readable": true
   },
   "getEntryHandle": {
    "vram": 2147912208,
@@ -7418,11 +7415,10 @@
    "readable": false,
    "build": "src/main/func_800717F4.c"
   },
-  "Fwave": {
+  "readPackedValue16": {
    "vram": 2147948560,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/Fwave.c"
+   "readable": true
   },
   "func_80071840": {
    "vram": 2147948608,
@@ -11187,7 +11183,7 @@
    "status": "open"
   },
   {
-   "name": "func_80029110",
+   "name": "ageBankCache",
    "vram": 2147651856,
    "size": 44,
    "status": "open"
@@ -11649,7 +11645,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035ED4",
+   "name": "freeSlotFontCache",
    "vram": 2147704532,
    "size": 48,
    "status": "open"
@@ -13941,7 +13937,7 @@
    "status": "open"
   },
   {
-   "name": "func_80056A24",
+   "name": "snapshotPrevRects",
    "vram": 2147838500,
    "size": 44,
    "status": "open"
@@ -14055,7 +14051,7 @@
    "status": "open"
   },
   {
-   "name": "func_80056FD0",
+   "name": "clearStageState",
    "vram": 2147839952,
    "size": 44,
    "status": "open"
@@ -14577,7 +14573,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A29C",
+   "name": "matchAnyTaskSlot",
    "vram": 2147852956,
    "size": 8,
    "status": "open"
@@ -14589,7 +14585,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A330",
+   "name": "resetStageTaskSlots",
    "vram": 2147853104,
    "size": 44,
    "status": "open"
@@ -16041,7 +16037,7 @@
    "status": "open"
   },
   {
-   "name": "func_80066C80",
+   "name": "freeParticleModelCache",
    "vram": 2147904640,
    "size": 48,
    "status": "open"
@@ -17001,7 +16997,7 @@
    "status": "open"
   },
   {
-   "name": "Fwave",
+   "name": "readPackedValue16",
    "vram": 2147948560,
    "size": 48,
    "status": "open"
@@ -20825,6 +20821,12 @@
    "kind": "func"
   },
   {
+   "name": "ageBankCache",
+   "address": 2147651856,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "initItemBounds",
    "address": 2147651900,
    "size": 328,
@@ -21224,6 +21226,12 @@
    "name": "getSlotFont",
    "address": 2147704476,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "freeSlotFontCache",
+   "address": 2147704532,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -22727,6 +22735,12 @@
    "kind": "func"
   },
   {
+   "name": "snapshotPrevRects",
+   "address": 2147838500,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "getPrevRectIds",
    "address": 2147838544,
    "size": 12,
@@ -22814,6 +22828,12 @@
    "name": "setTaskEntry",
    "address": 2147839916,
    "size": 20,
+   "kind": "func"
+  },
+  {
+   "name": "clearStageState",
+   "address": 2147839952,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -23189,9 +23209,21 @@
    "kind": "func"
   },
   {
+   "name": "matchAnyTaskSlot",
+   "address": 2147852956,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "isPrevRectId",
    "address": 2147852964,
    "size": 140,
+   "kind": "func"
+  },
+  {
+   "name": "resetStageTaskSlots",
+   "address": 2147853104,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -23312,6 +23344,12 @@
    "name": "runTaskSlotOp",
    "address": 2147858240,
    "size": 76,
+   "kind": "func"
+  },
+  {
+   "name": "runTaskSlot",
+   "address": 2147858316,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -24269,6 +24307,12 @@
    "kind": "func"
   },
   {
+   "name": "freeParticleModelCache",
+   "address": 2147904640,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "fastArccos",
    "address": 2147904688,
    "size": 376,
@@ -25055,7 +25099,7 @@
    "kind": "func"
   },
   {
-   "name": "Fwave",
+   "name": "readPackedValue16",
    "address": 2147948560,
    "size": 48,
    "kind": "func"
@@ -30541,7 +30585,7 @@
   },
   {
    "address": 2148045538,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -30551,7 +30595,7 @@
   },
   {
    "address": 2148045540,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -31226,7 +31270,7 @@
   },
   {
    "address": 2148058404,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -31236,7 +31280,7 @@
   },
   {
    "address": 2148058412,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -34121,7 +34165,7 @@
   },
   {
    "address": 2148177168,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -35146,6 +35190,7 @@
   "adjustSlotValue": "camera",
   "advanceAnimTracks": "audio",
   "advanceStreamEntry": "audio",
+  "ageBankCache": "disk",
   "ageCacheEntries": "disk",
   "alAdpcmPull": "audio",
   "alAudioFrame": "audio",
@@ -35268,6 +35313,7 @@
   "clearRadarBlips": "menu",
   "clearRadarBodies": "hud",
   "clearSaveSlot": "save",
+  "clearStageState": "ai/script",
   "clearTaskList": "ai",
   "clearTimedEvents": "menu",
   "closeMessage": "gfx",
@@ -35380,6 +35426,7 @@
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
   "flushAllCaches": "disk",
+  "flushBankCache": "disk",
   "freeActorWithBody": "camera",
   "freeAllTaskSlots": "ai",
   "freeAreaData": "collision",
@@ -35388,6 +35435,7 @@
   "freeDebugFont": "gfx",
   "freeItemBuffers": "disk",
   "freeMenuDataBlock": "hud",
+  "freeMenuTaskHandle": "menu",
   "freeMessageFonts": "gfx",
   "freeObjBuffers": "disk",
   "freeObjData": "ai",
@@ -35396,8 +35444,10 @@
   "freeObjTaskTable": "os",
   "freePartBuffers": "gfx",
   "freeParticleBuffers": "gfx",
+  "freeParticleModelCache": "gfx",
   "freePathData": "ai/path",
   "freeRadarBlip": "hud",
+  "freeSlotFontCache": "hud",
   "freeSlotPools": "collision",
   "freeStageLists": "ai",
   "freeStageTimerBlock": "hud",
@@ -35414,6 +35464,7 @@
   "getAnimInfo": "audio",
   "getAnimRootMotion": "ai",
   "getAnimSpeed": "audio",
+  "getBankInfo": "disk",
   "getBoneEuler": "ai",
   "getCamLookVec": "camera",
   "getCamTrackDirection": "camera",
@@ -35571,6 +35622,7 @@
   "menuFindNextItem": "menu",
   "menuHasElapsed": "menu",
   "menuInputReady": "menu",
+  "menuResetFade": "menu",
   "menuResetSlots": "menu",
   "menuRunScreen": "menu",
   "menuSetEntryBits": "menu",
@@ -35679,6 +35731,7 @@
   "readBendRange": "audio",
   "readLfoParams": "audio",
   "readNoteRandomOffset": "audio",
+  "readPackedValue16": "audio",
   "readRandomizedNote": "audio",
   "readRandomizedNoteAlt": "audio",
   "readSoolHeader": "disk",
@@ -35710,6 +35763,7 @@
   "resetRectList": "collision",
   "resetSaveSlotState": "save",
   "resetSoundState": "audio",
+  "resetStageTaskSlots": "ai/script",
   "resetStageTimer": "menu",
   "resetVoice": "audio",
   "resolveDispBanks": "disk",
@@ -35930,6 +35984,7 @@
   "setActorSpeed": "ai",
   "setActorTargetPos": "ai",
   "setAudioLevels": "audio",
+  "setBlipPos": "hud",
   "setBoxFromPos": "gfx",
   "setCamFollowGoal": "camera",
   "setCamModeOverride": "camera",
@@ -36011,6 +36066,7 @@
   "snapAimToActor": "collision",
   "snapCameraToRail": "camera",
   "snapCameraToTarget": "camera",
+  "snapshotPrevRects": "collision",
   "spawnBodyObj": "camera",
   "spawnBoxPuffGrid": "gfx",
   "spawnBoxPuffs": "gfx",

@@ -92,7 +92,7 @@ s8 checkMenuEntries(void);
 void radarSetCenterBody(Obj *);
 void initRadar(void);
 void clearRadarBodies(void);
-void func_8005A330(void);
+void resetStageTaskSlots(void);
 void func_8005A35C(void);
 void stageLoadBanks(s32);
 void freeStageLists(void);
@@ -276,7 +276,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     disableStageTimer();
     clearMessageState();
     func_8002742C();
-    func_8005A330();
+    resetStageTaskSlots();
     setDebugFontWhite();
     cameraReset();
     func_8005A35C();

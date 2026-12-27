@@ -1223,7 +1223,7 @@
 <g><title>requestBankPointer: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80029110: {&#x27;matched&#x27;: 1}</title>
+<g><title>ageBankCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initItemBounds: {&#x27;matched&#x27;: 1}</title>
@@ -1454,7 +1454,7 @@
 <g><title>getSlotFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035ED4: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeSlotFontCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80035F10: {&#x27;matched&#x27;: 1}</title>
@@ -2600,7 +2600,7 @@
 <g><title>collectActiveRects: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056A24: {&#x27;matched&#x27;: 1}</title>
+<g><title>snapshotPrevRects: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getPrevRectIds: {&#x27;matched&#x27;: 1}</title>
@@ -2657,7 +2657,7 @@
 <g><title>func_80056FC0: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056FD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearStageState: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80056FFC: {&#x27;matched&#x27;: 1}</title>
@@ -2918,13 +2918,13 @@
 <g><title>stageReadChunk: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A29C: {&#x27;matched&#x27;: 1}</title>
+<g><title>matchAnyTaskSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>isPrevRectId: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A330: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetStageTaskSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005A35C: {&#x27;matched&#x27;: 1}</title>
@@ -3650,7 +3650,7 @@
 <g><title>getParticleModel: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066C80: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeParticleModelCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>fastArccos: {&#x27;matched&#x27;: 1}</title>
@@ -4130,7 +4130,7 @@
 <g><title>func_800717F4: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>Fwave: {&#x27;matched&#x27;: 1}</title>
+<g><title>readPackedValue16: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80071840: {&#x27;matched&#x27;: 1}</title>

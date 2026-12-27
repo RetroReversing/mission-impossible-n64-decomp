@@ -24,14 +24,14 @@ extern s32 stageTaskList;
 extern s32 spotList;
 extern s32 stageDataList;
 extern s32 stageSlotTable;
-extern M2C_UNK func_8005A29C;
+extern M2C_UNK matchAnyTaskSlot;
 extern M2C_UNK isPrevRectId;
 
 /* Tears down the stage: registers two callbacks on the slot table, clears the
  * slot tasks, resets the stage state, and frees the three task lists. */
 void freeStageLists(void) {
     runTaskSlotOp(stageSlotTable, 3, &isPrevRectId);
-    runTaskSlotOp(stageSlotTable, 1, &func_8005A29C);
+    runTaskSlotOp(stageSlotTable, 1, &matchAnyTaskSlot);
     freeTaskSlot(stageSlotTable);
     freeAllTaskSlots();
     resetRectList();

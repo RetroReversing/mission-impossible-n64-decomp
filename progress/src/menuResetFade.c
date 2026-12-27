@@ -4,7 +4,7 @@ extern s16 menuFadeTimer;
 extern s16 menuFadeLevel;
 extern s16 menuFlags;
 
-void menuResetFade(void) {
+/* Resets the menu fade state: fade level to 0xFF, fade timer and title animation step to 0, and menuFlags to 0x80. */ void menuResetFade(void) {
     menuFadeLevel = 0xFF;
     menuFadeTimer = 0;
     titleAnimStep = 0;

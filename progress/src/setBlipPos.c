@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 extern s32 radarBlipSlots;
 
-void setBlipPos(s16 arg0, s16 arg1, s16 arg2) {
-    void *temp_v1;
+/* Sets the screen position (X and Y) of a radar blip slot. Each slot is 0xC bytes. */ void setBlipPos(s16 slotIndex, s16 posX, s16 posY) {
+    void *slot;
 
-    temp_v1 = radarBlipSlots + (arg0 * 0xC);
-    M2C_FIELD(temp_v1, s16 *, 8) = arg1;
-    M2C_FIELD(temp_v1, s16 *, 0xA) = arg2;
+    slot = radarBlipSlots + (slotIndex * 0xC);
+    M2C_FIELD(slot, s16 *, 8) = posX;
+    M2C_FIELD(slot, s16 *, 0xA) = posY;
 }

@@ -4,7 +4,7 @@ typedef struct { s32 unk0; Anim *anim; u8 pad8[0xA]; u8 type; u8 pad13; u16 flag
 void func_80054A64(void);
 void func_8005368C(void);
 void func_80054F58(void);
-void func_80029110(void);
+void ageBankCache(void);
 u32 getFrameCount(void);
 Obj **func_80003620(void);
 s16 func_8000362C(void);
@@ -43,7 +43,7 @@ void updateObjects(void *arg0) {
     func_80054A64();
     func_8005368C();
     func_80054F58();
-    func_80029110();
+    ageBankCache();
     objFrameTime = getFrameCount();
     objs = func_80003620();
     for (i = 0; i < func_8000362C(); i++) {

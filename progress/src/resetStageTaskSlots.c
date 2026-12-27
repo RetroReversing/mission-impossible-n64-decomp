@@ -16,12 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK ageCacheEntries(s32);                         /* extern */
-extern u16 itemCount;
-extern s32 bankCache;
+M2C_UNK runTaskSlotOp(s32, M2C_UNK, M2C_UNK *);     /* extern */
+extern s32 stageSlotTable;
+extern M2C_UNK matchAnyTaskSlot;
 
-void func_80029110(void) {
-    if (itemCount != 0) {
-        ageCacheEntries(bankCache);
-    }
+/* Runs task slot operation 2 over the stage slot table, using matchAnyTaskSlot as the per-slot callback. */ void resetStageTaskSlots(void) {
+    runTaskSlotOp(stageSlotTable, 2, &matchAnyTaskSlot);
 }

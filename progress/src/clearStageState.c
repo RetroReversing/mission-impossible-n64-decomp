@@ -1,4 +1,3 @@
-/* identical to func_80059670 in Supercross (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,12 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 particleModelCache;
-
-void func_80066C80(void) {
-    if (particleModelCache != 0) {
-        taskPoolFree(particleModelCache);
-    }
-    particleModelCache = 0;
+/* Zeroes the 0x1C-byte stage state block that initStageTask sets up. */ void clearStageState(void *state) {
+    M2C_FIELD(state, s8 *, 3) = 0;
+    M2C_FIELD(state, s8 *, 2) = 0;
+    M2C_FIELD(state, s8 *, 1) = 0;
+    M2C_FIELD(state, s8 *, 0) = 0;
+    M2C_FIELD(state, s32 *, 4) = 0;
+    M2C_FIELD(state, s16 *, 8) = 0;
+    M2C_FIELD(state, s32 *, 0xC) = 0;
+    M2C_FIELD(state, s32 *, 0x10) = 0;
+    M2C_FIELD(state, s32 *, 0x14) = 0;
+    M2C_FIELD(state, s32 *, 0x18) = 0;
 }

@@ -26,7 +26,7 @@ extern f32 m2c_fbits;
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 menuTaskHandle;
 
-void freeMenuTaskHandle(void) {
+/* Frees the menu task handle, if one is held, and clears menuTaskHandle. Called when leaving a menu screen. */ void freeMenuTaskHandle(void) {
     if (menuTaskHandle != 0) {
         taskPoolFree(menuTaskHandle);
         menuTaskHandle = 0;

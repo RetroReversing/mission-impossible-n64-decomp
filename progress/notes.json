@@ -216,7 +216,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1aa0f4fbe6990d2545c4f7e0b7f667e3070ceb5ea5e60978dff886fae921e6cd"
  },
  {
-  "function": "func_8005A29C",
+  "function": "matchAnyTaskSlot",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875386.5896761,

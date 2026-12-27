@@ -29,7 +29,7 @@ typedef struct {
 typedef struct { u16 w; u16 h; u32 pad4; u8 data[1]; } Tex;
 
 s32 *getParticleModel(u32);
-void func_80066C80(void);
+void freeParticleModelCache(void);
 void guScaleF(void *, f32, f32, f32);
 void mtxSetTranslate(void *, f32, f32, f32);
 u16 radarTouchBlip(s16);
@@ -60,7 +60,7 @@ void drawParticle(Cmd **cmdPtr, Part *part) {
         part->x0 -= 20;
         if (part->x0 < 0) {
             part->alive = 0;
-            func_80066C80();
+            freeParticleModelCache();
             return;
         }
     }

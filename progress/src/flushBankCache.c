@@ -20,7 +20,7 @@ M2C_UNK cacheClearEntries(s32);                         /* extern */
 extern u16 itemCount;
 extern s32 bankCache;
 
-void flushBankCache(void) {
+/* Clears every entry of the bank cache, but only once item data has been loaded (itemCount is set). */ void flushBankCache(void) {
     if (itemCount != 0) {
         cacheClearEntries(bankCache);
     }

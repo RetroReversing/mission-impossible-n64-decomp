@@ -23,7 +23,7 @@ extern f32 D_8009605C;
 extern f32 D_80096038;
 extern char modelMtxBuf[];
 extern s32 *modelMtxCursor;
-void func_80056A24();
+void snapshotPrevRects();
 void func_80063038();
 
 /* Draws one frame of the 3D scene: updates the camera and room visibility from the view origin,
@@ -50,7 +50,7 @@ void drawWorldScene(Gfx **dl) {
     modelMtxCursor = cursor;
     updateRoomVisibilityBit();
     updateRoomVisibility((s16) (s32) viewX, (s16) (s32) viewZ);
-    func_80056A24();
+    snapshotPrevRects();
     func_80002750();
     resetDepthSort();
     func_80063038();

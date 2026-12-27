@@ -29,7 +29,7 @@ extern s32 stageDataList;
 extern s32 stageSlotTable;
 extern M2C_UNK func_80057140;
 extern M2C_UNK stageReadChunk;
-extern M2C_UNK func_8005A29C;
+extern M2C_UNK matchAnyTaskSlot;
 extern M2C_UNK func_8005B7C0;
 
 /* Loads the banks a stage needs from the archive: the main bank, the spot list bank and the bank at id 7. Then it sets up the stage's handle and callbacks. */ void stageLoadBanks(s32 archive) {
@@ -52,5 +52,5 @@ extern M2C_UNK func_8005B7C0;
     }
     handle = addStageTask(stageTaskList, 0);
     stageSlotTable = handle;
-    runTaskSlotOp(handle, 0, &func_8005A29C);
+    runTaskSlotOp(handle, 0, &matchAnyTaskSlot);
 }
