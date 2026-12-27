@@ -329,6 +329,19 @@
    "timeout": 20,
    "function": "applyDriftStep",
    "vram": 2147731904
+  },
+  "385980:2147866556": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "scriptSetInteractorFlags",
+   "vram": 2147866556
   }
  },
  "instructions": "",
@@ -9048,6 +9061,11 @@
   },
   "applyDriftStep": {
    "vram": 2147731904,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "scriptSetInteractorFlags": {
+   "vram": 2147866556,
    "matched_by": "autopilot",
    "readable": true
   }
