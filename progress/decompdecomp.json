@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798336651.178234,
- "revision": 2051,
+ "saved_at": 1798336738.7372422,
+ "revision": 2055,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -82,7 +82,7 @@
    ]
   },
   "539344:2148019920": {
-   "function": "func_80082ED0",
+   "function": "cordicSinCos",
    "vram": 2148019920,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -325,8 +325,7 @@
   "func_80000450": {
    "vram": 2147484752,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80000450.c"
+   "readable": false
   },
   "updateObjMove": {
    "vram": 2147484912,
@@ -583,7 +582,7 @@
    "readable": false,
    "build": "src/main/func_80003B64.c"
   },
-  "func_80003B8C": {
+  "setObjHeading": {
    "vram": 2147498892,
    "matched_by": "autopilot",
    "readable": false
@@ -609,7 +608,7 @@
   "turnToAngle": {
    "vram": 2147499048,
    "matched_by": "manual-9d347915f7384f0d",
-   "readable": false
+   "readable": true
   },
   "func_80003E4C": {
    "vram": 2147499596,
@@ -1752,8 +1751,7 @@
   "func_800138EC": {
    "vram": 2147563756,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_800138EC.c"
+   "readable": false
   },
   "func_80013AD8": {
    "vram": 2147564248,
@@ -6066,8 +6064,7 @@
   "func_8005CE38": {
    "vram": 2147864120,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8005CE38.c"
+   "readable": false
   },
   "func_8005CEE0": {
    "vram": 2147864288,
@@ -6118,8 +6115,7 @@
   "func_8005D3C0": {
    "vram": 2147865536,
    "matched_by": "manual-b5f83fefd553480a",
-   "readable": false,
-   "build": "src/main/func_8005D3C0.c"
+   "readable": false
   },
   "func_8005D504": {
    "vram": 2147865860,
@@ -7391,11 +7387,10 @@
    "readable": false,
    "build": "src/main/func_800684F4.c"
   },
-  "func_80068514": {
+  "angleDiffDeg": {
    "vram": 2147910932,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80068514.c"
+   "readable": false
   },
   "func_80068580": {
    "vram": 2147911040,
@@ -9608,8 +9603,7 @@
   "func_80082780": {
    "vram": 2148018048,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80082780.c"
+   "readable": false
   },
   "func_80082938": {
    "vram": 2148018488,
@@ -9663,29 +9657,25 @@
    "readable": false,
    "build": "src/main/func_80082EC4.c"
   },
-  "func_80082ED0": {
+  "cordicSinCos": {
    "vram": 2148019920,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80082ED0.c"
+   "readable": true
   },
   "func_800830F0": {
    "vram": 2148020464,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800830F0.c"
+   "readable": false
   },
   "func_800831D0": {
    "vram": 2148020688,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800831D0.c"
+   "readable": false
   },
   "func_80083268": {
    "vram": 2148020840,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80083268.c"
+   "readable": false
   },
   "sqrt": {
    "vram": 2148021056,
@@ -10013,7 +10003,7 @@
    "status": "open"
   },
   {
-   "name": "func_80003B8C",
+   "name": "setObjHeading",
    "vram": 2147498892,
    "size": 92,
    "status": "open"
@@ -17129,7 +17119,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068514",
+   "name": "angleDiffDeg",
    "vram": 2147910932,
    "size": 100,
    "status": "open"
@@ -19799,7 +19789,7 @@
    "status": "open"
   },
   {
-   "name": "func_80082ED0",
+   "name": "cordicSinCos",
    "vram": 2148019920,
    "size": 544,
    "status": "open"
@@ -19889,13 +19879,13 @@
    "status": "asm"
   },
   {
-   "name": "func_80083C30",
+   "name": "doubleToFix64",
    "vram": 2148023344,
    "size": 284,
    "status": "asm"
   },
   {
-   "name": "func_80083D50",
+   "name": "fix64ToDouble",
    "vram": 2148023632,
    "size": 248,
    "status": "asm"
@@ -20002,6 +19992,12 @@
    "name": "objSetPosition",
    "address": 2147498568,
    "size": 228,
+   "kind": "func"
+  },
+  {
+   "name": "setObjHeading",
+   "address": 2147498892,
+   "size": 92,
    "kind": "func"
   },
   {
@@ -20857,6 +20853,12 @@
    "kind": "func"
   },
   {
+   "name": "drawChoiceMenu",
+   "address": 2147795424,
+   "size": 540,
+   "kind": "func"
+  },
+  {
    "name": "drawEntryMenu",
    "address": 2147795964,
    "size": 584,
@@ -21244,6 +21246,12 @@
    "name": "mtxSetTranslate",
    "address": 2147910488,
    "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "angleDiffDeg",
+   "address": 2147910932,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -22801,6 +22809,12 @@
    "kind": "func"
   },
   {
+   "name": "cordicSinCos",
+   "address": 2148019920,
+   "size": 544,
+   "kind": "func"
+  },
+  {
    "name": "sqrt",
    "address": 2148021056,
    "size": 540,
@@ -22822,6 +22836,18 @@
    "name": "mul64_low_first",
    "address": 2148022372,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "doubleToFix64",
+   "address": 2148023344,
+   "size": 284,
+   "kind": "func"
+  },
+  {
+   "name": "fix64ToDouble",
+   "address": 2148023632,
+   "size": 248,
    "kind": "func"
   },
   {
@@ -23257,6 +23283,12 @@
    "kind": "data"
   },
   {
+   "name": "cordicAtanTable",
+   "address": 2148074208,
+   "size": 512,
+   "kind": "data"
+  },
+  {
    "name": "saveGameId",
    "address": 2148081664,
    "size": 16,
@@ -23265,6 +23297,18 @@
   {
    "name": "farDepth",
    "address": 2148084296,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "cordicAngleScale",
+   "address": 2148087696,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "cordicOutScale",
+   "address": 2148087704,
    "size": 8,
    "kind": "data"
   },
@@ -29141,6 +29185,7 @@
   "collectAreaBoxes": "collision",
   "collectVisibleActors": "ai",
   "computeRampRate": "audio",
+  "cordicSinCos": "audio",
   "drawAnimatedObj": "gfx",
   "drawBoxQuad": "gfx",
   "drawEntryBoxGroup": "gfx",
@@ -29238,6 +29283,7 @@
   "sweepHitBodyCylinder": "collision",
   "sweepHitBoxFace": "collision",
   "traceGridLine": "ai",
+  "turnToAngle": "ai",
   "updateActorMotion": "ai",
   "updateActorProximity": "collision",
   "updateAndDrawPart": "gfx",
@@ -31624,7 +31670,7 @@
    "asm_code": "clears a register with xor of itself: compilers load zero from $zero, so this is hand-written assembly"
   },
   {
-   "name": "func_80083C30",
+   "name": "doubleToFix64",
    "vram": 2148023344,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -31649,7 +31695,7 @@
    }
   },
   {
-   "name": "func_80083D50",
+   "name": "fix64ToDouble",
    "vram": 2148023632,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {

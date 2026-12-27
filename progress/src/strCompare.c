@@ -1,4 +1,4 @@
-/* adapted from similar verified C in func_80083D50 in TOM AND JERRY (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in fix64ToDouble in TOM AND JERRY (matched), with its names changed by decompdecomp */
 /* identical to stringCompare in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004AB70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strCompare in TWINE (local match library) (matched), with its names changed by decompdecomp */

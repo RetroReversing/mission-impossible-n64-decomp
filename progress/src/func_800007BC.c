@@ -12,7 +12,7 @@ u8 objHasFlags(void *, s32);
 void func_80002600(void *, s32);
 u8 func_80002624(void *, s32);
 u8 func_80003B2C(void *);
-void func_80003B8C(void *, f32);
+void setObjHeading(void *, f32);
 void func_80004244(void *, u16);
 void func_80005FCC(void *, V3 *);
 s32 func_80006D10(void *, s32);
@@ -96,7 +96,7 @@ void func_800007BC(Actor *a) {
                 rotateVec2Deg(a->plat->turn * dt, &d.x, &d.z);
                 a->pos.x = d.x + a->plat->pos.x;
                 a->pos.z = d.z + a->plat->pos.z;
-                func_80003B8C(a, a->angle + a->plat->turn * dt);
+                setObjHeading(a, a->angle + a->plat->turn * dt);
                 rotateVec2Deg(a->plat->turn * dt, &v.x, &v.z);
             }
             if (objHasFlags(a->plat, 8) && !objHasFlags(a->plat, 0x1000)) {
@@ -262,7 +262,7 @@ void func_800007BC(Actor *a) {
                     rotateVec2Deg(a->plat->turn * dt, &d.x, &d.z);
                     v.x = d.x + a->plat->pos.x;
                     v.z = d.z + a->plat->pos.z;
-                    func_80003B8C(a, a->angle + a->plat->turn * dt);
+                    setObjHeading(a, a->angle + a->plat->turn * dt);
                 } else {
                     v.x += a->pos.x;
                     v.z += a->pos.z;

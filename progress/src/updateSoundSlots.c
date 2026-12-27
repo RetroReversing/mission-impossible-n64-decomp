@@ -10,7 +10,7 @@ void func_8006FA68(s32, u8);
 void func_8006FAC8(s32, u8);
 void setVoiceReverb(s32, u8);
 
-/* Per frame, updates the 8 sound slots: restarts a slot's sound while its object is still audible, stops it when the object is silent or out of range, and applies volume, pan and reverb to the playing voice. */ void updateSoundSlots(void) {
+/* Per frame, updates the 8 sound slots: restarts a slot's sound after its delay while its object is audible, stops sounds that are silent or flagged 0x20, and applies volume, pan and reverb to playing voices. */ /* Per frame, updates the 8 sound slots: restarts a slot's sound while its object is still audible, stops it when the object is silent or out of range, and applies volume, pan and reverb to the playing voice. */ void updateSoundSlots(void) {
     u8 volume;
     u8 pan;
     u16 slot;

@@ -1,39 +1,57 @@
-typedef struct Obj_ { char pad0[4]; struct Obj_ *m4; char pad8[0xA]; u8 m12; char pad13; u16 m14; char pad16[0x1C]; u16 m32; char pad34[0xC]; f32 m40; f32 m44; f32 m48; char pad4C[0x60]; void *mAC; } Obj_;
+typedef struct Obj_ {
+    char pad0[4];
+    struct Obj_ *boundsObj;
+    char pad8[0xA];
+    u8 attached;
+    char pad13;
+    u16 flags;
+    char pad16[0x1C];
+    u16 turnTimer;
+    char pad34[0xC];
+    f32 turnStep;
+    f32 heading;
+    f32 turnTarget;
+    char pad4C[0x60];
+    void *src;
+} Obj_;
 f32 wrapAngleDeg(f32);
-f32 func_80068514(f32, f32);
+f32 angleDiffDeg(f32, f32);
 void updateObjBounds(void *);
-void func_80003B8C(void *, f32);
+void setObjHeading(void *, f32);
 extern s32 osTvType;
-static inline void setAngle(Obj_ *o, f32 a) {
-    o->m44 = wrapAngleDeg(a);
-    if (o->m12 == 1) {
-        updateObjBounds(o->m4);
-        if (o->m4->mAC != NULL) {
-            func_80003B8C(o->m4->mAC, o->m44);
+static inline void setHeading(Obj_ *o, f32 a) {
+    o->heading = wrapAngleDeg(a);
+    if (o->attached == 1) {
+        updateObjBounds(o->boundsObj);
+        if (o->boundsObj->src != NULL) {
+            setObjHeading(o->boundsObj->src, o->heading);
         }
     }
 }
-static inline u8 turning(Obj_ *o) {
-    if (o->m14 & 4) { return 1; }
+static inline u8 isTurning(Obj_ *o) {
+    if (o->flags & 4) { return 1; }
     return 0;
 }
-void turnToAngle(Obj_ *self, s16 angle, s16 t) {
-    s16 a = wrapAngleDeg(angle);
-    if ((s16) self->m44 != (s16) a) {
-    if (t == 0) {
-    self->m48 = 0.0f;
-    self->m40 = 0.0f;
-    self->m32 = 0;
-    self->m14 &= ~4;
-    setAngle(self, a);
+/* Turns obj toward targetAngle over turnFrames frames. A zero frame count snaps the heading
+ * immediately. Otherwise the per-frame step is stored and the TURNING flag (bit 4) is set;
+ * the per-frame update applies it. A turn already in progress is finished first. */
+void turnToAngle(Obj_ *obj, s16 targetAngle, s16 turnFrames) {
+    s16 target = wrapAngleDeg(targetAngle);
+    if ((s16) obj->heading != (s16) target) {
+    if (turnFrames == 0) {
+    obj->turnTarget = 0.0f;
+    obj->turnStep = 0.0f;
+    obj->turnTimer = 0;
+    obj->flags &= ~4;
+    setHeading(obj, target);
 
 } else {
-    if (turning(self)) { setAngle(self, self->m48); }
-    self->m48 = a;
-    if (osTvType != 0) { self->m32 = t * 60 / 100; } else { self->m32 = t / 2; }
-    if (self->m32 == 0) { self->m32 = 1; }
-    self->m40 = func_80068514(self->m44, a) / self->m32;
-    self->m14 |= 4;
+    if (isTurning(obj)) { setHeading(obj, obj->turnTarget); }
+    obj->turnTarget = target;
+    if (osTvType != 0) { obj->turnTimer = turnFrames * 60 / 100; } else { obj->turnTimer = turnFrames / 2; }
+    if (obj->turnTimer == 0) { obj->turnTimer = 1; }
+    obj->turnStep = angleDiffDeg(obj->heading, target) / obj->turnTimer;
+    obj->flags |= 4;
 
 }
 }

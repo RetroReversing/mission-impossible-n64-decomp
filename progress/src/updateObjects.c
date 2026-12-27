@@ -13,7 +13,7 @@ void objClearFlags(void *, s32);
 void taskSetFlag(s32, s32, s32);
 u8 func_8000CCD0(Obj *);
 void playSoundAt(u16, Obj *, u16);
-void func_80003B8C(void *, f32);
+void setObjHeading(void *, f32);
 void updateObjMove(Obj *);
 void func_800007BC(Obj *);
 u8 func_80003B2C(void *);
@@ -67,14 +67,14 @@ void updateObjects(void *arg0) {
         if (objHasFlags(o, 4)) {
             dt = o->time == 0 ? 1 : objFrameTime - o->time;
             if (dt >= o->turnTime) {
-                func_80003B8C(o, o->turnTo);
+                setObjHeading(o, o->turnTo);
                 o->turnTo = 0.0f;
                 o->turnStep = 0.0f;
                 o->turnTime = 0;
                 objClearFlags(o, 4);
             } else {
                 o->turnTime -= dt;
-                func_80003B8C(o, o->angle + o->turnStep * dt);
+                setObjHeading(o, o->angle + o->turnStep * dt);
             }
         }
         if (objHasFlags(o, 8)) {

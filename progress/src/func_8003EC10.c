@@ -74,7 +74,7 @@ f32 atan2Rad(f32, f32);
 f32 cosRad(f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
-f32 func_80068514(f32, f32);
+f32 angleDiffDeg(f32, f32);
 s32 func_8006BEC4(void);
 u32 getFrameCount(void);
 void func_8006E5CC(s8 *, s8 *);
@@ -352,11 +352,11 @@ void func_8003EC10(s16 arg0) {
             sy /= 8;
             if (sx != 0 || sy != 0) {
                 D_80093D88 = D_80093D88 - (f32) dt * 0.08 * D_80093D88;
-                D_80093D88 += func_80068514(func_8000EC98(), D_80093D84);
+                D_80093D88 += angleDiffDeg(func_8000EC98(), D_80093D84);
                 ang = wrapAngleDeg(atan2Rad(sy, sx) * 180.0f / PI - 90.0);
                 ang = wrapAngleDeg(func_8000EC98() + ang - 540.0f);
                 if (test(0x30000)) {
-                    turn = turn * cosRad(func_80068514(D_80093D7C, ang) * PI / 180.0);
+                    turn = turn * cosRad(angleDiffDeg(D_80093D7C, ang) * PI / 180.0);
                     if (turn < 0) {
                         turn = 0;
                     }
@@ -365,7 +365,7 @@ void func_8003EC10(s16 arg0) {
                     if (d <= 30 || d >= 330) {
                         shooterObj->angle = ang + D_80093D88;
                     } else {
-                        shooterObj->angle = wrapAngleDeg(shooterObj->angle + D_80093D88 + func_80068514(shooterObj->angle, ang) / 2.0);
+                        shooterObj->angle = wrapAngleDeg(shooterObj->angle + D_80093D88 + angleDiffDeg(shooterObj->angle, ang) / 2.0);
                     }
                 }
             } else {

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK updateObjBounds(void *);                      /* extern */
 f32 wrapAngleDeg(f32);                             /* extern */
 
-void func_80003B8C(void *arg0, f32 arg1) {
+void setObjHeading(void *arg0, f32 arg1) {
     void *temp_a0;
 
     M2C_FIELD(arg0, f32 *, 0x44) = wrapAngleDeg(arg1);
@@ -27,7 +27,7 @@ void func_80003B8C(void *arg0, f32 arg1) {
         updateObjBounds(M2C_FIELD(arg0, M2C_UNK **, 4));
         temp_a0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), M2C_UNK **, 0xAC);
         if (temp_a0 != NULL) {
-            func_80003B8C(temp_a0, M2C_FIELD(arg0, f32 *, 0x44));
+            setObjHeading(temp_a0, M2C_FIELD(arg0, f32 *, 0x44));
         }
     }
 }

@@ -155,7 +155,7 @@
 <g><title>func_80003B64: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003B8C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjHeading: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80003BE8: {&#x27;matched&#x27;: 1}</title>
@@ -2150,7 +2150,7 @@
 <g><title>func_8004B844: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004C1E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawChoiceMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawEntryMenu: {&#x27;matched&#x27;: 1}</title>
@@ -3713,7 +3713,7 @@
 <g><title>func_800684F4: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068514: {&#x27;matched&#x27;: 1}</title>
+<g><title>angleDiffDeg: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068580: {&#x27;matched&#x27;: 1}</title>
@@ -5048,7 +5048,7 @@
 <g><title>func_80082EC4: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80082ED0: {&#x27;matched&#x27;: 1}</title>
+<g><title>cordicSinCos: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800830F0: {&#x27;matched&#x27;: 1}</title>
@@ -5093,10 +5093,10 @@
 <g><title>func_80083BF0: {&#x27;aside&#x27;: 1}</title>
 <rect x="130.000" y="370" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80083C30: {&#x27;aside&#x27;: 1}</title>
+<g><title>doubleToFix64: {&#x27;aside&#x27;: 1}</title>
 <rect x="140.000" y="370" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80083D50: {&#x27;aside&#x27;: 1}</title>
+<g><title>fix64ToDouble: {&#x27;aside&#x27;: 1}</title>
 <rect x="150.000" y="370" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>func_80083E50: {&#x27;matched&#x27;: 1}</title>
