@@ -12,9 +12,9 @@ void setGfxClearColor(s32);
 u8 moveMenuCursor(s16 *, Info **, s32, s32);
 void showMenuBlips(Icon *);
 s16 menuCountItems(u8);
-void func_8005368C(void);
-void func_80054A64(void);
-void func_80054F58(void);
+void ageBankSlots(void);
+void ageAnimCacheEntries(void);
+void ageBankSlotsCache(void);
 void attachObjBoundsTask(Obj *);
 void freeObjTaskPoolEntry(Obj *);
 void clearBankSlotsCache(void);
@@ -83,9 +83,9 @@ s32 runMenuInfoScreen(s16 index) {
     moveMenuCursor(&index, &entry, 1, 0);
     while (1) {
         alpha = 0xFF;
-        func_8005368C();
-        func_80054A64();
-        func_80054F58();
+        ageBankSlots();
+        ageAnimCacheEntries();
+        ageBankSlotsCache();
         obj.id = entry->m0;
         attachObjBoundsTask(&obj);
         setObjFlag(&obj, 1);

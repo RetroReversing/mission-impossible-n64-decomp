@@ -42,7 +42,7 @@ extern f32 m2c_fbits;
 M2C_UNK freeParticleModelCache();              /* extern */
 M2C_UNK releaseRadarBlips();              /* extern */
 
-void func_80063300(void) {
+/* Releases the radar blip data and the particle model cache. */ void releaseRadarAndParticles(void) {
     releaseRadarBlips();
     freeParticleModelCache();
 }

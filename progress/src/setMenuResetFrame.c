@@ -6,9 +6,9 @@
 /* identical to func_801A3670 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036684 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 loadArchive();                                   /* extern */
-extern s32 D_800A9654;
+s32 getFrameCount();                                   /* extern */
+extern s32 menuResetFrame;
 
-void func_80046C2C(void) {
-    D_800A9654 = loadArchive();
+/* Stores the current frame number as the time the menu was last reset. */ void setMenuResetFrame(void) {
+    menuResetFrame = getFrameCount();
 }

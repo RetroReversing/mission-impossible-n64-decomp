@@ -34,7 +34,7 @@ void loadCamPathBank(s32);
 void func_80014080(void);
 void updateCameraMatrices(Cmd **);
 void loadCollisionArea(s32);
-void func_8001DB74(void);
+void freeCollisionBank(void);
 void startTimer(void);
 u16 getMenuCursor(void);
 void setSceneByte(s8);
@@ -87,7 +87,7 @@ void clearBankSlotTableCache(void);
 void clearAnimCache(void);
 void clearBankSlotsCache(void);
 void func_800551E0(s32);
-void func_80055204(void);
+void freeMenuEntries(void);
 s8 checkMenuEntries(void);
 void radarSetCenterBody(Obj *);
 void initRadar(void);
@@ -96,7 +96,7 @@ void resetStageTaskSlots(void);
 void runStageTaskSlot(void);
 void stageLoadBanks(s32);
 void freeStageLists(void);
-void func_80063300(void);
+void releaseRadarAndParticles(void);
 void expireRadarBlips(void);
 void releaseRadarBlips(void);
 s32 loadArchive(s32, s32);
@@ -145,7 +145,7 @@ extern u8 entryInitial2;
 extern u8 D_8009C464;
 extern s16 D_800A7A52;
 extern s32 debugFont;
-extern s32 D_800A9654;
+extern s32 loadedArchive;
 extern s32 sceneTable;
 extern u8 D_800A98C8;
 extern s16 D_800B9948;
@@ -167,7 +167,7 @@ static inline s32 stageNumber(void) {
     char *text;
     s32 index;
 
-    text = loadBank(D_800A9654, 0);
+    text = loadBank(loadedArchive, 0);
     num[0] = text[0];
     num[1] = text[1];
     num[2] = 0;
@@ -213,18 +213,18 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     menuResetSlots(D_80089929);
     setSceneByte(1);
     setTextColor(0xFF, 0xFF, 0xFF);
-    D_800A9654 = loadArchive(arg0->rom, arg0->size);
-    func_800551E0(D_800A9654);
+    loadedArchive = loadArchive(arg0->rom, arg0->size);
+    func_800551E0(loadedArchive);
     if (arg2 & 2) {
         runOptionMenu(20);
     } else {
         freeMenuDataBlock();
     }
-    loadAreaData(D_800A9654);
-    loadCamPathBank(D_800A9654);
-    loadCollisionArea(D_800A9654);
-    loadPathGrid(D_800A9654);
-    initStageSystems(D_800A9654);
+    loadAreaData(loadedArchive);
+    loadCamPathBank(loadedArchive);
+    loadCollisionArea(loadedArchive);
+    loadPathGrid(loadedArchive);
+    initStageSystems(loadedArchive);
     sceneBase = loadBank(sceneTable, (u8) stageNumber());
     if (sceneBase != NULL) {
         sceneRelocateSplitTree();
@@ -235,7 +235,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     initItemBounds();
     setStageCounter(0);
     startTimer();
-    stageLoadBanks(D_800A9654);
+    stageLoadBanks(loadedArchive);
     initRadar();
     initTaskPools(250);
     setSoundReverb(0);
@@ -249,7 +249,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
         FogInfo *info;
 
         D_80096008 = 1;
-        info = loadBank(D_800A9654, 10);
+        info = loadBank(loadedArchive, 10);
         if (info->near != 0) {
             bankParamA = info->near;
         } else {
@@ -426,8 +426,8 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     freePathData();
     freeAreaData();
     freeCamData();
-    func_8001DB74();
-    freeObjBuffers(D_800A9654);
+    freeCollisionBank();
+    freeObjBuffers(loadedArchive);
     setGfxClearColor(1);
     if (arg2 == 0) {
         ret = 2;
@@ -440,8 +440,8 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     } else {
         ret = 1;
     }
-    func_80063300();
-    func_80055204();
+    releaseRadarAndParticles();
+    freeMenuEntries();
     freePartBuffers();
     freeSlotPools();
     freeParticleBuffers();

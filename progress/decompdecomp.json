@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798357911.29103,
- "revision": 2650,
+ "saved_at": 1798358189.668055,
+ "revision": 2657,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1769,10 +1769,10 @@
    "matched_by": "manual-af93291b2f704175",
    "readable": true
   },
-  "func_8001DB74": {
+  "freeCollisionBank": {
    "vram": 2147605364,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8001DB98": {
    "vram": 2147605400,
@@ -2441,10 +2441,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80029614": {
+  "evictBankCache": {
    "vram": 2147653140,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "releaseItemBoundsSlot": {
    "vram": 2147653176,
@@ -3354,10 +3354,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80041884": {
+  "setMenuResetFrame": {
    "vram": 2147752068,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "menuHasElapsed": {
    "vram": 2147752104,
@@ -3782,10 +3782,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80046C2C": {
+  "initLoadedArchive": {
    "vram": 2147773484,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80046C50": {
    "vram": 2147773520,
@@ -4240,7 +4240,7 @@
   "clearBankSlotTableCache": {
    "vram": 2147824484,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "cacheAcquireBank": {
    "vram": 2147824520,
@@ -4252,10 +4252,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005368C": {
+  "ageBankSlots": {
    "vram": 2147825292,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorInitTask": {
    "vram": 2147825328,
@@ -4419,10 +4419,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80054214": {
+  "evictStaleBankSlots": {
    "vram": 2147828244,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "evictBankSlotTable": {
    "vram": 2147828280,
@@ -4475,20 +4475,20 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80054A64": {
+  "ageAnimCacheEntries": {
    "vram": 2147830372,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "clearAnimCache": {
    "vram": 2147830408,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80054AAC": {
+  "evictStaleAnimCache": {
    "vram": 2147830444,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setAnimCacheStamp": {
    "vram": 2147830480,
@@ -4513,12 +4513,12 @@
   "clearBankSlotsCache": {
    "vram": 2147830744,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80054BFC": {
+  "evictStaleCurrentBankSlots": {
    "vram": 2147830780,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setBankSlotsCurrent": {
    "vram": 2147830816,
@@ -4540,10 +4540,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80054F58": {
+  "ageBankSlotsCache": {
    "vram": 2147831640,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "markBankSlotsEntry": {
    "vram": 2147831676,
@@ -4581,11 +4581,10 @@
    "readable": false,
    "build": "src/main/func_800551E0.c"
   },
-  "func_80055204": {
+  "freeMenuEntries": {
    "vram": 2147832324,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80055204.c"
+   "readable": true
   },
   "func_80055228": {
    "vram": 2147832360,
@@ -6465,10 +6464,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80063300": {
+  "releaseRadarAndParticles": {
    "vram": 2147889920,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "expireRadarBlips": {
    "vram": 2147889956,
@@ -6687,10 +6686,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80068614": {
+  "freeRomPiMsgBuf": {
    "vram": 2147911188,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "romDmaRead": {
    "vram": 2147911224,
@@ -7907,8 +7906,7 @@
   "osCreateMesgQueue": {
    "vram": 2147970032,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osCreateMesgQueue.c"
+   "readable": true
   },
   "osCreateThread": {
    "vram": 2147970080,
@@ -8640,11 +8638,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80082E60": {
+  "fillBytes": {
    "vram": 2148019808,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80082E60.c"
+   "readable": true
   },
   "randomNext": {
    "vram": 2148019856,
@@ -10413,7 +10410,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001DB74",
+   "name": "freeCollisionBank",
    "vram": 2147605364,
    "size": 36,
    "status": "open"
@@ -11193,7 +11190,7 @@
    "status": "open"
   },
   {
-   "name": "func_80029614",
+   "name": "evictBankCache",
    "vram": 2147653140,
    "size": 36,
    "status": "open"
@@ -12255,7 +12252,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041884",
+   "name": "setMenuResetFrame",
    "vram": 2147752068,
    "size": 36,
    "status": "open"
@@ -12747,7 +12744,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046C2C",
+   "name": "initLoadedArchive",
    "vram": 2147773484,
    "size": 36,
    "status": "open"
@@ -13305,7 +13302,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005368C",
+   "name": "ageBankSlots",
    "vram": 2147825292,
    "size": 36,
    "status": "open"
@@ -13491,7 +13488,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054214",
+   "name": "evictStaleBankSlots",
    "vram": 2147828244,
    "size": 36,
    "status": "open"
@@ -13557,7 +13554,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054A64",
+   "name": "ageAnimCacheEntries",
    "vram": 2147830372,
    "size": 36,
    "status": "open"
@@ -13569,7 +13566,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054AAC",
+   "name": "evictStaleAnimCache",
    "vram": 2147830444,
    "size": 36,
    "status": "open"
@@ -13605,7 +13602,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054BFC",
+   "name": "evictStaleCurrentBankSlots",
    "vram": 2147830780,
    "size": 36,
    "status": "open"
@@ -13635,7 +13632,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054F58",
+   "name": "ageBankSlotsCache",
    "vram": 2147831640,
    "size": 36,
    "status": "open"
@@ -13683,7 +13680,7 @@
    "status": "open"
   },
   {
-   "name": "func_80055204",
+   "name": "freeMenuEntries",
    "vram": 2147832324,
    "size": 36,
    "status": "open"
@@ -15873,7 +15870,7 @@
    "status": "open"
   },
   {
-   "name": "func_80063300",
+   "name": "releaseRadarAndParticles",
    "vram": 2147889920,
    "size": 36,
    "status": "open"
@@ -16137,7 +16134,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068614",
+   "name": "freeRomPiMsgBuf",
    "vram": 2147911188,
    "size": 36,
    "status": "open"
@@ -18765,7 +18762,7 @@
    "status": "open"
   },
   {
-   "name": "func_80082E60",
+   "name": "fillBytes",
    "vram": 2148019808,
    "size": 36,
    "status": "open"
@@ -20339,6 +20336,12 @@
    "kind": "func"
   },
   {
+   "name": "freeCollisionBank",
+   "address": 2147605364,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "checkAttackHit",
    "address": 2147605408,
    "size": 724,
@@ -20912,6 +20915,12 @@
    "name": "evictBankCacheSlot",
    "address": 2147653100,
    "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "evictBankCache",
+   "address": 2147653140,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -21707,6 +21716,12 @@
    "kind": "func"
   },
   {
+   "name": "setMenuResetFrame",
+   "address": 2147752068,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "menuHasElapsed",
    "address": 2147752104,
    "size": 152,
@@ -22052,6 +22067,12 @@
    "name": "loadSceneArchive",
    "address": 2147773432,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "initLoadedArchive",
+   "address": 2147773484,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -22535,6 +22556,12 @@
    "kind": "func"
   },
   {
+   "name": "ageBankSlots",
+   "address": 2147825292,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "actorInitTask",
    "address": 2147825328,
    "size": 180,
@@ -22631,6 +22658,12 @@
    "kind": "func"
   },
   {
+   "name": "evictStaleBankSlots",
+   "address": 2147828244,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "evictBankSlotTable",
    "address": 2147828280,
    "size": 40,
@@ -22679,8 +22712,20 @@
    "kind": "func"
   },
   {
+   "name": "ageAnimCacheEntries",
+   "address": 2147830372,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "clearAnimCache",
    "address": 2147830408,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "evictStaleAnimCache",
+   "address": 2147830444,
    "size": 36,
    "kind": "func"
   },
@@ -22715,6 +22760,12 @@
    "kind": "func"
   },
   {
+   "name": "evictStaleCurrentBankSlots",
+   "address": 2147830780,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "setBankSlotsCurrent",
    "address": 2147830816,
    "size": 40,
@@ -22736,6 +22787,12 @@
    "name": "getObjDisplayList",
    "address": 2147831572,
    "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "ageBankSlotsCache",
+   "address": 2147831640,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -22766,6 +22823,12 @@
    "name": "freeObjTaskPoolEntry",
    "address": 2147832228,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "freeMenuEntries",
+   "address": 2147832324,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -24569,6 +24632,12 @@
    "kind": "func"
   },
   {
+   "name": "releaseRadarAndParticles",
+   "address": 2147889920,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "expireRadarBlips",
    "address": 2147889956,
    "size": 192,
@@ -24800,6 +24869,12 @@
    "name": "initRomDma",
    "address": 2147911076,
    "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "freeRomPiMsgBuf",
+   "address": 2147911188,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -27098,6 +27173,12 @@
    "name": "memset",
    "address": 2148019648,
    "size": 160,
+   "kind": "func"
+  },
+  {
+   "name": "fillBytes",
+   "address": 2148019808,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -29863,6 +29944,12 @@
   {
    "name": "subtitleHeight",
    "address": 2148177488,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "loadedArchive",
+   "address": 2148177492,
    "size": 4,
    "kind": "bss"
   },
@@ -35676,7 +35763,10 @@
   "adjustSlotValue": "camera",
   "advanceAnimTracks": "audio",
   "advanceStreamEntry": "audio",
+  "ageAnimCacheEntries": "ai/anim",
   "ageBankCache": "disk",
+  "ageBankSlots": "disk",
+  "ageBankSlotsCache": "disk",
   "ageCacheEntries": "disk",
   "alAdpcmPull": "audio",
   "alAudioFrame": "audio",
@@ -35793,7 +35883,10 @@
   "checkSightCondition": "ai",
   "clampCameraToWall": "camera",
   "clearActorPathBoxFlag4": "ai/path",
+  "clearAnimCache": "ai/anim",
   "clearAudioDmaQueue": "audio",
+  "clearBankSlotTableCache": "disk",
+  "clearBankSlotsCache": "disk",
   "clearCameraMode": "camera",
   "clearMenuItemStates": "menu",
   "clearMessageState": "gfx",
@@ -35896,12 +35989,17 @@
   "equipShooterWeapon": "ai",
   "equipWeapon": "ai",
   "evictAnimCacheSlot": "ai/anim",
+  "evictBankCache": "disk",
   "evictBankCacheSlot": "audio",
   "evictBankSlotTable": "ai/anim",
   "evictOldestBankSlot": "disk",
+  "evictStaleAnimCache": "ai/anim",
+  "evictStaleBankSlots": "disk",
+  "evictStaleCurrentBankSlots": "disk",
   "expireRadarBlips": "menu",
   "faceActorToward": "collision",
   "fastArccos": "math",
+  "fillBytes": "os",
   "findActorBelow": "collision",
   "findAreaAt": "collision",
   "findAreaHeight": "collision",
@@ -35929,9 +36027,11 @@
   "freeAreaData": "collision",
   "freeCachesForHeap": "disk",
   "freeCamData": "camera",
+  "freeCollisionBank": "collision",
   "freeDebugFont": "gfx",
   "freeItemBuffers": "disk",
   "freeMenuDataBlock": "hud",
+  "freeMenuEntries": "menu",
   "freeMenuTaskHandle": "menu",
   "freeMessageFonts": "gfx",
   "freeObjBuffers": "disk",
@@ -35944,6 +36044,7 @@
   "freeParticleModelCache": "gfx",
   "freePathData": "ai/path",
   "freeRadarBlip": "hud",
+  "freeRomPiMsgBuf": "disk",
   "freeSlotFontCache": "hud",
   "freeSlotPools": "collision",
   "freeStageLists": "ai",
@@ -36056,6 +36157,7 @@
   "initHeap": "disk",
   "initInodeCache": "save",
   "initItemBounds": "gfx",
+  "initLoadedArchive": "disk",
   "initMessageState": "gfx",
   "initObjShape": "ai",
   "initObjState": "math",
@@ -36162,6 +36264,7 @@
   "osAiSetFrequency": "audio",
   "osContGetReadData": "os",
   "osContStartReadData": "os",
+  "osCreateMesgQueue": "os",
   "osCreateScheduler": "gfx",
   "osCreateThread": "os",
   "osCreateViManager": "gfx",
@@ -36260,6 +36363,7 @@
   "releaseCollisionSlot": "collision",
   "releaseItemBoundsSlot": "gfx",
   "releasePiAccess": "os",
+  "releaseRadarAndParticles": "hud",
   "releaseRadarBlips": "hud",
   "relocateOffsetTable": "audio",
   "relocateSceneTree": "disk",
@@ -36569,6 +36673,7 @@
   "setMenuPendingFlag1": "menu",
   "setMenuPendingFlag2": "hud",
   "setMenuPendingFlag4": "gfx",
+  "setMenuState": "menu",
   "setMessage": "hud",
   "setMessageExpireFrame": "hud",
   "setModelTrackFlags": "ai",

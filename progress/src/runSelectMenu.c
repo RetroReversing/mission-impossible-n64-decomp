@@ -15,9 +15,9 @@ u8 moveMenuCursor(s16 *, Info **, s32, s32);
 void showMenuBlips(void *);
 s16 menuCountItems(u8);
 void timerStart(s16, s16);
-void func_8005368C(void);
-void func_80054A64(void);
-void func_80054F58(void);
+void ageBankSlots(void);
+void ageAnimCacheEntries(void);
+void ageBankSlotsCache(void);
 Disp *allocMenuActor(u16);
 void actorInitTask(Disp *, u16, s32);
 void func_80053B7C(Disp *, u16);
@@ -96,9 +96,9 @@ s32 runSelectMenu(s16 arg0) {
     timerStart(0, 0xA);
     while (1) {
         fade = 0xFF;
-        func_8005368C();
-        func_80054A64();
-        func_80054F58();
+        ageBankSlots();
+        ageAnimCacheEntries();
+        ageBankSlotsCache();
         dispObj = allocMenuActor(item->m0);
         actorInitTask(dispObj, item->m4, 1);
         func_80053B7C(dispObj, item->m2);

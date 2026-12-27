@@ -17,6 +17,6 @@
 void ageCacheEntries(void *); /* matched callee */
 extern void *animCache;
 
-void func_80054A64(void) {
+/* Ages the entries in the animation cache so unused ones can be evicted. */ void ageAnimCacheEntries(void) {
     ageCacheEntries(animCache);
 }

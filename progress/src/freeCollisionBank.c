@@ -17,6 +17,6 @@
 void taskPoolFree(void *); /* matched callee */
 extern void *collisionBank;
 
-void func_8001DB74(void) {
+/* Frees the loaded collision data bank back to the task pool. */ void freeCollisionBank(void) {
     taskPoolFree(collisionBank);
 }

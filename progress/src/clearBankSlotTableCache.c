@@ -17,6 +17,6 @@
 void cacheClearEntries(void *); /* matched callee */
 extern void *bankSlotTable;
 
-void clearBankSlotTableCache(void) {
+/* Clears all cached entries in the bank slot table. */ void clearBankSlotTableCache(void) {
     cacheClearEntries(bankSlotTable);
 }

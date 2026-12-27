@@ -17,6 +17,6 @@
 void cacheClearEntries(void *); /* matched callee */
 extern void *animCache;
 
-void clearAnimCache(void) {
+/* Clears every entry in the animation cache. */ void clearAnimCache(void) {
     cacheClearEntries(animCache);
 }

@@ -863,7 +863,7 @@
 <g><title>loadCollisionArea: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001DB74: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeCollisionBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001DB98: {&#x27;matched&#x27;: 1}</title>
@@ -1253,7 +1253,7 @@
 <g><title>evictBankCacheSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80029614: {&#x27;matched&#x27;: 1}</title>
+<g><title>evictBankCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>releaseItemBoundsSlot: {&#x27;matched&#x27;: 1}</title>
@@ -1784,7 +1784,7 @@
 <g><title>setStageByte: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041884: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMenuResetFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>menuHasElapsed: {&#x27;matched&#x27;: 1}</title>
@@ -2030,7 +2030,7 @@
 <g><title>loadSceneArchive: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046C2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initLoadedArchive: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046C50: {&#x27;matched&#x27;: 1}</title>
@@ -2309,7 +2309,7 @@
 <g><title>acquireBankData: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005368C: {&#x27;matched&#x27;: 1}</title>
+<g><title>ageBankSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorInitTask: {&#x27;matched&#x27;: 1}</title>
@@ -2402,7 +2402,7 @@
 <g><title>func_800541F8: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054214: {&#x27;matched&#x27;: 1}</title>
+<g><title>evictStaleBankSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>evictBankSlotTable: {&#x27;matched&#x27;: 1}</title>
@@ -2435,13 +2435,13 @@
 <g><title>getAnimInfo: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054A64: {&#x27;matched&#x27;: 1}</title>
+<g><title>ageAnimCacheEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearAnimCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054AAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>evictStaleAnimCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setAnimCacheStamp: {&#x27;matched&#x27;: 1}</title>
@@ -2459,7 +2459,7 @@
 <g><title>clearBankSlotsCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054BFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>evictStaleCurrentBankSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setBankSlotsCurrent: {&#x27;matched&#x27;: 1}</title>
@@ -2474,7 +2474,7 @@
 <g><title>getObjDisplayList: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054F58: {&#x27;matched&#x27;: 1}</title>
+<g><title>ageBankSlotsCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>markBankSlotsEntry: {&#x27;matched&#x27;: 1}</title>
@@ -2498,7 +2498,7 @@
 <g><title>func_800551E0: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055204: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeMenuEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80055228: {&#x27;matched&#x27;: 1}</title>
@@ -3593,7 +3593,7 @@
 <g><title>loadRadarBlipArchive: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80063300: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseRadarAndParticles: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>expireRadarBlips: {&#x27;matched&#x27;: 1}</title>
@@ -3725,7 +3725,7 @@
 <g><title>initRomDma: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068614: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeRomPiMsgBuf: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>romDmaRead: {&#x27;matched&#x27;: 1}</title>
@@ -5039,7 +5039,7 @@
 <g><title>memset: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80082E60: {&#x27;matched&#x27;: 1}</title>
+<g><title>fillBytes: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>randomNext: {&#x27;matched&#x27;: 1}</title>

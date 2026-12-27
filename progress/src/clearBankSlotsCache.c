@@ -17,6 +17,6 @@
 void cacheClearEntries(void *); /* matched callee */
 extern void *bankSlots;
 
-void clearBankSlotsCache(void) {
+/* Frees every entry in the bank slot cache table, leaving the table allocated for reuse. */ void clearBankSlotsCache(void) {
     cacheClearEntries(bankSlots);
 }
