@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void objSetFlags(void *, s32); /* matched callee */
-s32 func_80062718(void *); /* matched callee */
+s32 getActor(void *); /* matched callee */
 int func_80062734(char *); /* matched callee */
 void *func_8005A820(s32, s16);                      /* extern */
 s16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */
@@ -26,5 +26,5 @@ void func_8005FD34(void *arg0, M2C_UNK arg1) {
     s32 temp_s0;
 
     temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
-    objSetFlags(func_80062718(func_8005A820(temp_s0, func_800629E0(arg1, 2))), 0x800);
+    objSetFlags(getActor(func_8005A820(temp_s0, func_800629E0(arg1, 2))), 0x800);
 }

@@ -58,11 +58,11 @@ s32 floorHeightAt(s32, s32, s32);
 void func_8003CA34(void);
 u8 func_8003D33C(u16);
 void func_8003DEE4(s8, s8, u32);
-void func_8003E788(u16);
+void fireWeapon(u16);
 u8 func_80041940(void);
 Item *func_80043184(void);
 void func_800536B0(Model *, s16, s8);
-void func_80053764(Model *, s32, u8, u16);
+void playAnim(Model *, s32, u8, u16);
 void func_800539E4(Model *, f32);
 void func_80053A0C(Model *, f32);
 void func_80053A58(Model *, s32);
@@ -72,7 +72,7 @@ s16 func_80053C0C(Model *, s32);
 f32 func_80054560(s32);
 f32 func_80066FAC(f32, f32);
 f32 cosRad(f32);
-void func_80067500(f32, f32 *, f32 *);
+void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 f32 func_80068514(f32, f32);
 s32 func_8006BEC4(void);
@@ -89,7 +89,7 @@ extern f32 D_800893CC[];
 extern s32 D_8008940C;
 extern u32 D_80093D50;
 extern u16 D_80093D54;
-extern Actor *D_80093D58;
+extern Actor *shooterObj;
 extern Model *D_80093D5C;
 extern u16 D_80093D60;
 extern u16 D_80093D62;
@@ -112,8 +112,8 @@ typedef struct { s16 x; s16 y; } Point;
 extern Point D_80093EE2;
 extern u32 D_80093EE8;
 extern s32 D_80093EEC;
-extern u16 D_80093EF0;
-extern s32 D_80093EF4;
+extern u16 screenShakeOn;
+extern s32 playerFlags;
 extern u16 D_80093EFC;
 extern f32 D_80093F00;
 extern f32 D_80093F04;
@@ -125,7 +125,7 @@ extern s16 D_80093F0A;
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 static inline u8 test(s32 mask) {
-    if (D_80093EF4 & mask) {
+    if (playerFlags & mask) {
         return 1;
     }
     return 0;
@@ -184,15 +184,15 @@ static inline void launch(s16 dir, s16 turn) {
     }
     D_80093D70.x = 0.0f;
     D_80093D70.z = func_80054560(id);
-    func_80067500(D_80093D7C, &D_80093D70.x, &D_80093D70.z);
+    rotateVec2Deg(D_80093D7C, &D_80093D70.x, &D_80093D70.z);
 }
 
 static inline u16 idle(u16 id, u16 cur, u32 dt, u8 *flags) {
     u32 t;
 
     if (D_80093D54 >= 3) {
-        if (D_80093D58->sound == 0) {
-            func_8000D2B0(D_80093D58, 0x17);
+        if (shooterObj->sound == 0) {
+            func_8000D2B0(shooterObj, 0x17);
         }
         return 0xC7;
     }
@@ -203,7 +203,7 @@ static inline u16 idle(u16 id, u16 cur, u32 dt, u8 *flags) {
             D_80093D50 = 0;
         } else {
             if (cur != 0x9A && D_80093D5C->t[1].id != 0x9A) {
-                func_8000D014(0x5A, D_80093D58, 0);
+                func_8000D014(0x5A, shooterObj, 0);
             }
             *flags &= ~1;
             return 0x9A;
@@ -239,7 +239,7 @@ void func_8003EC10(s16 arg0) {
     s32 anim;
 
     func_8006BEC4();
-    D_80093D5C = D_80093D58->model;
+    D_80093D5C = shooterObj->model;
     dt = getFrameCount() - D_80093D68;
     if (dt == 0) {
         dt++;
@@ -288,13 +288,13 @@ void func_8003EC10(s16 arg0) {
             } else {
                 spd = spd / 8.0f;
             }
-            D_80093D58->angle = wrapAngleDeg(D_80093D58->angle - spd);
+            shooterObj->angle = wrapAngleDeg(shooterObj->angle - spd);
         }
         if (test(0x80000)) {
-            if (D_80093D58->angle < 90.0f) {
-                D_80093D58->angle = 90.0f;
-            } else if (D_80093D58->angle > 270.0f) {
-                D_80093D58->angle = 270.0f;
+            if (shooterObj->angle < 90.0f) {
+                shooterObj->angle = 90.0f;
+            } else if (shooterObj->angle > 270.0f) {
+                shooterObj->angle = 270.0f;
             }
         }
         if (test(0x80000)) {
@@ -312,13 +312,13 @@ void func_8003EC10(s16 arg0) {
             if ((func_8000E2EC() & 2) && !func_80041940()) {
                 D_80093F00 = 4.0f;
                 D_80093F04 = 0.0f;
-                D_80093EF4 |= 0x2000;
-                func_80067500(D_80093D58->angle, &D_80093F00, &D_80093F04);
+                playerFlags |= 0x2000;
+                rotateVec2Deg(shooterObj->angle, &D_80093F00, &D_80093F04);
             } else if ((func_8000E2EC() & 1) && !func_80041940()) {
                 D_80093F00 = -4.0f;
                 D_80093F04 = 0.0f;
-                D_80093EF4 |= 0x2000;
-                func_80067500(D_80093D58->angle, &D_80093F00, &D_80093F04);
+                playerFlags |= 0x2000;
+                rotateVec2Deg(shooterObj->angle, &D_80093F00, &D_80093F04);
             }
         }
     } else {
@@ -334,7 +334,7 @@ void func_8003EC10(s16 arg0) {
                 spd *= D_80089394[k];
                 spd *= D_80089360[level()];
                 if (spd != 0.0f) {
-                    D_80093D58->angle = wrapAngleDeg(D_80093D58->angle - spd);
+                    shooterObj->angle = wrapAngleDeg(shooterObj->angle - spd);
                 }
             } else {
                 sx /= 8;
@@ -361,11 +361,11 @@ void func_8003EC10(s16 arg0) {
                         turn = 0;
                     }
                 } else {
-                    d = __builtin_abs((s32) (ang - D_80093D58->angle));
+                    d = __builtin_abs((s32) (ang - shooterObj->angle));
                     if (d <= 30 || d >= 330) {
-                        D_80093D58->angle = ang + D_80093D88;
+                        shooterObj->angle = ang + D_80093D88;
                     } else {
-                        D_80093D58->angle = wrapAngleDeg(D_80093D58->angle + D_80093D88 + func_80068514(D_80093D58->angle, ang) / 2.0);
+                        shooterObj->angle = wrapAngleDeg(shooterObj->angle + D_80093D88 + func_80068514(shooterObj->angle, ang) / 2.0);
                     }
                 }
             } else {
@@ -387,8 +387,8 @@ void func_8003EC10(s16 arg0) {
     if (turn != 0 || pad != 0) {
         D_80093D54 = 0;
         D_80093D50 = 0;
-        if (D_80093D58->sound == 0x17) {
-            func_8000D2B0(D_80093D58, 0);
+        if (shooterObj->sound == 0x17) {
+            func_8000D2B0(shooterObj, 0);
         }
     }
     if (turn < 3) {
@@ -410,7 +410,7 @@ void func_8003EC10(s16 arg0) {
             if (D_80093D5C->t[0].f6 == 0) {
                 return;
             }
-            D_80093EF4 &= ~0x800;
+            playerFlags &= ~0x800;
             break;
         default:
             return;
@@ -420,7 +420,7 @@ void func_8003EC10(s16 arg0) {
         if ((D_80093F08 & 4) || test(4)) {
             r = func_8006BEC4();
             n = (r & 3) * cosRad(getFrameCount() * 5 % 360 * PI / 180.0);
-            D_80093D58->angle = wrapAngleDeg(D_80093D58->angle + n);
+            shooterObj->angle = wrapAngleDeg(shooterObj->angle + n);
         }
         if ((D_80093F08 & 2) && D_80093EE0 != D_80093EE1 && (D_80093EE0 & 0x1B) && func_8003D33C(id0)) {
             return;
@@ -429,13 +429,13 @@ void func_8003EC10(s16 arg0) {
     if (test(0x20)) {
         D_80093D98 = D_800893CC[D_80093EFC++];
         if (D_80093D98 == 0.0f) {
-            D_80093EF4 &= ~0x20;
+            playerFlags &= ~0x20;
         } else {
             func_8006EB64(0);
         }
     }
-    if (func_80002624(D_80093D58, 0x40)) {
-        func_80002610(D_80093D58, 0x40);
+    if (func_80002624(shooterObj, 0x40)) {
+        func_80002610(shooterObj, 0x40);
         if (!test(0x80000)) {
             switch ((u16) func_8006BEC4() % 5) {
             case 0:
@@ -456,9 +456,9 @@ void func_8003EC10(s16 arg0) {
                 snd = 0x5D;
                 break;
             }
-            func_8000D014(snd, D_80093D58, 0);
+            func_8000D014(snd, shooterObj, 0);
         } else {
-            func_8000D014(0x4E, D_80093D58, 0);
+            func_8000D014(0x4E, shooterObj, 0);
         }
         func_8006EB64(0);
         if (!test(0x80000)) {
@@ -468,7 +468,7 @@ void func_8003EC10(s16 arg0) {
                 } else {
                     D_80093EFC = 0;
                 }
-                D_80093EF4 |= 0x20;
+                playerFlags |= 0x20;
             } else {
                 if (D_80093D98 >= 0.0f) {
                     D_80093EFC = 8;
@@ -481,12 +481,12 @@ void func_8003EC10(s16 arg0) {
     }
     if (test(0x40000)) {
         if (test(0x20000)) {
-            D_80093EF4 &= ~0x20000;
-            D_80093EF4 &= ~8;
+            playerFlags &= ~0x20000;
+            playerFlags &= ~8;
             id = (id0 == 0xAE || id0 == 0xAF) ? 0xB1 : 0xE0;
             func_800536B0(D_80093D5C, id, 0);
             func_8006EB64(0);
-            func_8000D014(0x2D, D_80093D58, 0);
+            func_8000D014(0x2D, shooterObj, 0);
             return;
         }
         if (id0 == 0xE0 || id0 == 0xB1) {
@@ -494,20 +494,20 @@ void func_8003EC10(s16 arg0) {
                 func_8006EB64(0);
             }
             if (D_80093D5C->t[0].f6 != 0) {
-                D_80093EF4 &= ~0x40000;
+                playerFlags &= ~0x40000;
             }
         } else {
-            D_80093EF4 &= ~0x40000;
+            playerFlags &= ~0x40000;
         }
     }
     if (test(0x20000)) {
         if (test(0x10)) {
             func_8003CA34();
         }
-        D_80093EF4 &= ~1;
-        D_80093EF4 &= ~0x10000;
+        playerFlags &= ~1;
+        playerFlags &= ~0x10000;
         if (id0 != 0xAE && id1 != 0xAE && D_80093D5C->y > D_80093F0A + 0x96 && D_80093D70.y <= -6.0f) {
-            func_80053764(D_80093D5C, 0xDC, 0, 5);
+            playAnim(D_80093D5C, 0xDC, 0, 5);
         }
         launch(spd, turn);
         return;
@@ -515,7 +515,7 @@ void func_8003EC10(s16 arg0) {
     if (test(0x10000)) {
         if (id0 == D_80093D80) {
             if (!test(0x20000) && D_80093D5C->t[0].f6 != 0) {
-                D_80093EF4 |= 0x20000;
+                playerFlags |= 0x20000;
                 anim = id0 == 0xAF ? 0xAE : 0xDB;
                 func_800536B0(D_80093D5C, anim, 0);
             }
@@ -529,7 +529,7 @@ void func_8003EC10(s16 arg0) {
         if (id1 == D_80093D80 || D_80093D5C->t[2].id == D_80093D80) {
             return;
         }
-        D_80093EF4 &= ~0x10000;
+        playerFlags &= ~0x10000;
     }
     if (test(0x200000)) {
         if (id0 == D_80093D8C || id1 == D_80093D8C || D_80093D5C->t[2].id == D_80093D8C) {
@@ -539,7 +539,7 @@ void func_8003EC10(s16 arg0) {
                 return;
             }
         }
-        D_80093EF4 &= ~0x200000;
+        playerFlags &= ~0x200000;
     }
     if (test(8)) {
         if (id0 != D_80093ED8) {
@@ -552,8 +552,8 @@ void func_8003EC10(s16 arg0) {
         if (D_80093D5C->t[0].f6 == 0) {
             return;
         }
-        D_80093EF4 &= ~8;
-        D_80093EF4 |= 0x4000;
+        playerFlags &= ~8;
+        playerFlags |= 0x4000;
         t = getFrameCount();
         D_80093EDC = (osTvType != 0) ? t + 10 : t + 12;
     }
@@ -568,11 +568,11 @@ void func_8003EC10(s16 arg0) {
         func_8003CA34();
     }
     if (!test(0x80000) && item != D_80093D60) {
-        D_80093EF4 |= 0x10;
-        D_80093EF4 &= ~1;
-        D_80093EF4 &= ~0x4000;
-        D_80093EF4 &= ~0x40000;
-        func_80053764(D_80093D5C, 0xD9, 0, 0xA);
+        playerFlags |= 0x10;
+        playerFlags &= ~1;
+        playerFlags &= ~0x4000;
+        playerFlags &= ~0x40000;
+        playAnim(D_80093D5C, 0xD9, 0, 0xA);
         func_80053A0C(D_80093D5C, 1.0f);
         D_80093D60 = D_80093D62 = item;
         return;
@@ -580,8 +580,8 @@ void func_8003EC10(s16 arg0) {
     D_80093D60 = item;
     D_80093D80 = 0xFFFF;
     if (test(0x80) && func_80027080() == 2 && test(0x200) && id0 != 0xDF && !(test(4) && test(2))) {
-        D_80093EF4 &= ~0x40000;
-        D_80093D7C = D_80093D58->angle;
+        playerFlags &= ~0x40000;
+        D_80093D7C = shooterObj->angle;
         lv = level();
         if ((!test(0x400000) && lv > 1) || lv > 0) {
             D_80093D80 = 0xAF;
@@ -590,94 +590,94 @@ void func_8003EC10(s16 arg0) {
             D_80093D80 = 0xDF;
             D_80093D70.x = D_80093D70.z = 0.0f;
         }
-        func_80053764(D_80093D5C, D_80093D80, 0, 5);
-        if (D_80093D58->stand != NULL) {
-            D_80093F0A = D_80093D58->stand->floor->height;
+        playAnim(D_80093D5C, D_80093D80, 0, 5);
+        if (shooterObj->stand != NULL) {
+            D_80093F0A = shooterObj->stand->floor->height;
         } else if (D_80093F0A == 0x7FFF) {
-            D_80093F0A = floorHeightAt(D_80093D58->x, D_80093D58->z, D_80093D58->y);
+            D_80093F0A = floorHeightAt(shooterObj->x, shooterObj->z, shooterObj->y);
         } else {
-            D_80093F0A = func_800334F8(D_80093D58->x, D_80093D58->z, D_80093D58->y, 10);
+            D_80093F0A = func_800334F8(shooterObj->x, shooterObj->z, shooterObj->y, 10);
         }
-        D_80093EF4 &= ~1;
-        D_80093EF4 &= ~0x4000;
-        D_80093EF4 |= 0x10000;
+        playerFlags &= ~1;
+        playerFlags &= ~0x4000;
+        playerFlags |= 0x10000;
         return;
     }
     kind = 0;
     if (!test(2) && !test(8) && test(0x400)) {
         if (held & 0x2000) {
             anim = (D_80093ED8 == 0xA5) ? 0xA4 : 0xA5;
-            D_80093EF4 |= 8;
-            D_80093EF4 &= ~1;
-            D_80093EF4 &= ~0x4000;
-            D_80093EF4 &= ~0x40000;
+            playerFlags |= 8;
+            playerFlags &= ~1;
+            playerFlags &= ~0x4000;
+            playerFlags &= ~0x40000;
             D_80093ED8 = anim;
             if (id0 == D_80093ED8) {
                 func_800536B0(D_80093D5C, D_80093ED8, 0);
                 func_800539E4(D_80093D5C, 1.5f);
             } else {
-                func_80053764(D_80093D5C, D_80093ED8, 0, 0xA);
+                playAnim(D_80093D5C, D_80093ED8, 0, 0xA);
                 func_80053A0C(D_80093D5C, 1.5f);
             }
             return;
         }
         if (pad & 0x2000) {
-            D_80093EF4 |= 0x4000;
-            D_80093EF4 &= ~1;
-            D_80093EF4 &= ~0x40000;
+            playerFlags |= 0x4000;
+            playerFlags &= ~1;
+            playerFlags &= ~0x40000;
             t = getFrameCount();
             D_80093EDC = (osTvType != 0) ? t + 10 : t + 12;
         } else if (getFrameCount() >= D_80093EDC) {
-            D_80093EF4 &= ~0x4000;
+            playerFlags &= ~0x4000;
         }
     }
     if (!(pad & 0x2000)) {
         D_80093EE8 = 0;
     }
     if (test(2) && (pad & 0x2000) && getFrameCount() >= D_80093EE8) {
-        D_80093EF4 &= ~0x40000;
+        playerFlags &= ~0x40000;
         D_80093EE8 = getFrameCount() + D_80093EEC;
-        func_8003E788(D_80093D62);
-        if (func_800025F0(D_80093D58, 0x200)) {
+        fireWeapon(D_80093D62);
+        if (func_800025F0(shooterObj, 0x200)) {
             if (test(0x80000)) {
-                func_80053764(D_80093D5C, 0x9E, 0, 0xA);
+                playAnim(D_80093D5C, 0x9E, 0, 0xA);
                 return;
             }
             if (D_80093D62 != 0xB) {
                 if (test(4)) {
                     anim = test(1) ? 0x64 : 0x7B;
-                    func_80053764(D_80093D5C, anim, 0, 1);
+                    playAnim(D_80093D5C, anim, 0, 1);
                     return;
                 }
             } else {
                 anim = test(1) ? 1 : 2;
-                func_80053764(D_80093D5C, anim, 0, 5);
+                playAnim(D_80093D5C, anim, 0, 5);
                 return;
             }
         }
-    } else if (D_80093EF0 != 0) {
+    } else if (screenShakeOn != 0) {
         func_8006EB64(0);
-        D_80093EF0--;
+        screenShakeOn--;
     }
     if (test(0x80000)) {
         return;
     }
     flags = 1;
     if ((held & 4) && !func_80041940()) {
-        D_80093EF4 &= ~0x40000;
-        D_80093EF4 &= ~0x4000;
+        playerFlags &= ~0x40000;
+        playerFlags &= ~0x4000;
         if (!test(1)) {
-            D_80093EF4 |= 1;
+            playerFlags |= 1;
             spd = 1.0f;
             turn = 0;
         } else {
-            D_80093EF4 &= ~1;
+            playerFlags &= ~1;
         }
     }
     if (test(0x40000) && turn == 0) {
         return;
     }
-    D_80093EF4 &= ~0x40000;
+    playerFlags &= ~0x40000;
     if ((func_8000EAE4() == 0 && spd < 0.0f) || test(0x4000) || test(8)) {
         if (turn >= 2) {
             turn = 1;
@@ -771,8 +771,8 @@ void func_8003EC10(s16 arg0) {
         }
         break;
     case 1:
-        func_80023690(D_80093D58->noise);
-        D_80093EF4 &= ~1;
+        func_80023690(shooterObj->noise);
+        playerFlags &= ~1;
         if (!test(2) || D_80093D62 == 0xB) {
             if (test(0x40)) {
                 id = 0x24;
@@ -798,7 +798,7 @@ void func_8003EC10(s16 arg0) {
         break;
     case 2:
         func_80023690(D_8008940C / 2);
-        D_80093EF4 &= ~1;
+        playerFlags &= ~1;
         if (!test(2) || D_80093D62 == 0xB) {
             if (!test(0x100)) {
                 id = 0xF7;
@@ -821,7 +821,7 @@ void func_8003EC10(s16 arg0) {
     default:
         spd *= D_80093D6C;
         func_80023690(D_8008940C);
-        D_80093EF4 &= ~1;
+        playerFlags &= ~1;
         if (!test(2) || D_80093D62 == 0xB) {
             id = 0xAD;
         } else {
@@ -831,7 +831,7 @@ void func_8003EC10(s16 arg0) {
         break;
     }
     if (id != id0 && id1 != id) {
-        func_80053764(D_80093D5C, id, flags | kind, 0xA);
+        playAnim(D_80093D5C, id, flags | kind, 0xA);
         func_80053A0C(D_80093D5C, spd);
         if (id == 0xC7) {
             func_80053BBC(D_80093D5C, 0, 5, 0);

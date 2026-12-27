@@ -24,7 +24,7 @@ s16 func_8001F738(void *);
 u8 func_8001F91C(void *, V3 *, V3 *, f32, s16, u8);
 void func_8001FAEC(void *, V3 *);
 u8 func_800200B0(void *, void *, V3 *);
-void func_80026390(void *, f32);
+void updateArcProjectile(void *, f32);
 s32 floorHeightAt(s32, s32, s32);
 void func_8003C21C(void);
 s16 func_8003C234(void);
@@ -38,15 +38,15 @@ void func_8003C728(u8);
 void func_8003C86C(void);
 void func_8003C9C0(V3 *, s32);
 u8 func_8003D0F4(void);
-Actor *func_8003D330(void);
+Actor *getPlayer(void);
 Level *func_8003DE04(void);
 void func_8003DE10(V3 *);
 void func_8003E738(void);
 void func_80053DB4(void *);
 void func_80054268(void *, V3 *);
-void func_80067500(f32, f32 *, f32 *);
+void rotateVec2Deg(f32, f32 *, f32 *);
 extern s32 osTvType;
-extern u32 D_800A7B9C;
+extern u32 objFrameTime;
 extern Grid D_800A9238;
 extern Slot *D_800BA97C;
 
@@ -67,8 +67,8 @@ void func_800007BC(Actor *a) {
         D_800A9238.cells[func_8000C090(&a->pos)] &= 0xFB;
     }
     func_80053DB4(body);
-    func_80006D10(body, D_800A7B9C);
-    if (a == func_8003D330() && func_8003C348(0x800000)) {
+    func_80006D10(body, objFrameTime);
+    if (a == getPlayer() && func_8003C348(0x800000)) {
         func_8003C86C();
     } else if (func_800025F0(a, 0x2000)) {
         Body *b = a->body;
@@ -86,18 +86,18 @@ void func_800007BC(Actor *a) {
         }
     }
     func_80005FCC(body, &v);
-    dt = a->last != 0 ? D_800A7B9C - a->last : 1;
+    dt = a->last != 0 ? objFrameTime - a->last : 1;
     if (a->active == 0) {
         old = NULL;
         if (a->plat != NULL && !func_800025F0(a, 8)) {
             if (func_800025F0(a->plat, 4)) {
                 d.x = a->pos.x - a->plat->pos.x;
                 d.z = a->pos.z - a->plat->pos.z;
-                func_80067500(a->plat->turn * dt, &d.x, &d.z);
+                rotateVec2Deg(a->plat->turn * dt, &d.x, &d.z);
                 a->pos.x = d.x + a->plat->pos.x;
                 a->pos.z = d.z + a->plat->pos.z;
                 func_80003B8C(a, a->angle + a->plat->turn * dt);
-                func_80067500(a->plat->turn * dt, &v.x, &v.z);
+                rotateVec2Deg(a->plat->turn * dt, &v.x, &v.z);
             }
             if (func_800025F0(a->plat, 8) && !func_800025F0(a->plat, 0x1000)) {
                 v.x += a->plat->vel.x * dt;
@@ -224,7 +224,7 @@ void func_800007BC(Actor *a) {
             }
         }
     } else if (func_800025F0(a, 0x40)) {
-        func_80026390(a, dt);
+        updateArcProjectile(a, dt);
         if (!func_800025F0(a, 2)) {
             func_80054268(body, &v);
         }
@@ -234,7 +234,7 @@ void func_800007BC(Actor *a) {
             func_8001FAEC(a, &v);
         }
         if (a->dist < 40000.0f) {
-            if (func_800200B0(a, func_8003D330(), &v)) {
+            if (func_800200B0(a, getPlayer(), &v)) {
                 func_80002600(a, 0x80);
                 ((SV3 *) &p)->x = a->pos.x + v.x;
                 ((SV3 *) &p)->z = a->pos.z + v.z;
@@ -259,7 +259,7 @@ void func_800007BC(Actor *a) {
                 if (func_800025F0(a->plat, 4)) {
                     d.x = v.x + a->pos.x - a->plat->pos.x;
                     d.z = v.z + a->pos.z - a->plat->pos.z;
-                    func_80067500(a->plat->turn * dt, &d.x, &d.z);
+                    rotateVec2Deg(a->plat->turn * dt, &d.x, &d.z);
                     v.x = d.x + a->plat->pos.x;
                     v.z = d.z + a->plat->pos.z;
                     func_80003B8C(a, a->angle + a->plat->turn * dt);
@@ -278,7 +278,7 @@ void func_800007BC(Actor *a) {
             a->angle = a->plat->angle + 90.0f;
             q.x = a->off.x;
             q.z = a->off.z;
-            func_80067500(a->angle + 90.0f, &q.x, &q.z);
+            rotateVec2Deg(a->angle + 90.0f, &q.x, &q.z);
             v.x = a->plat->pos.x + q.x;
             v.y = a->plat->pos.y + a->off.y;
             v.z = a->plat->pos.z + q.z;

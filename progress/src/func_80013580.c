@@ -17,21 +17,21 @@ extern f32 m2c_fbits;
 #endif
 
 f32 wrapAngleDeg(f32); /* matched callee */
-M2C_UNK func_80067500(f32, f32 *, f32 *);           /* extern */
+M2C_UNK rotateVec2Deg(f32, f32 *, f32 *);           /* extern */
 extern struct { f32 value; } D_800BAB48;
 extern u16 D_800BAB5C;
-extern void *D_800BAB7C;
+extern void *camTarget;
 extern s16 D_800BAB9C;
 
 void func_80013580(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3) {
     f32 temp_fa0;
 
     if ((D_800BAB9C == 0) || ((D_800BAB5C & 0x20) && ((u16) D_800BAB5C < 0x40U)) || ((D_800BAB5C & 0x100) && ((u16) D_800BAB5C < 0x200U))) {
-        temp_fa0 = M2C_FIELD(D_800BAB7C, f32 *, 0x44) + 180.0f;
+        temp_fa0 = M2C_FIELD(camTarget, f32 *, 0x44) + 180.0f;
         D_800BAB48.value = temp_fa0;
         D_800BAB48.value = wrapAngleDeg(temp_fa0);
     }
     *arg0 = arg2;
     *arg1 = arg3;
-    func_80067500(D_800BAB48.value, arg0, arg1);
+    rotateVec2Deg(D_800BAB48.value, arg0, arg1);
 }

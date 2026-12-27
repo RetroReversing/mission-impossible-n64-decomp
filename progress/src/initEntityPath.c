@@ -21,11 +21,11 @@ f32 wrapAngleDeg(f32);
 f32 sqrtf(f32);
 void objClearFlags(void *, s32);
 void objSetPosition(void *, void *);
-void func_80003C28(void *, s16, s16);
+void turnToAngle(void *, s16, s16);
 void func_80003E4C(void *, void *, s16);
 f32 func_80066FAC(f32, f32);
 f32 func_800684CC(f32, f32, f32);
-void *func_8006B790(s32);
+void *taskAlloc(s32);
 void func_80082DC0(void *, s32, s32);
 
 /* Sets up an entity's path from its path header. Mode 1 is a point list
@@ -46,7 +46,7 @@ void initEntityPath(Ent *ent, Hdr *hdr, s32 animArg) {
         objClearFlags(ent, 8);
         objClearFlags(ent, 4);
         if (ent->path == NULL) {
-            ent->path = func_8006B790(0x10);
+            ent->path = taskAlloc(0x10);
         }
         seg = ent->path;
         seg->m0 = hdr->pts;
@@ -72,17 +72,17 @@ void initEntityPath(Ent *ent, Hdr *hdr, s32 animArg) {
         d.x = b.x - a.x;
         d.z = b.z - a.z;
         if (d.z != 0.0f || d.x != 0.0f) {
-            func_80003C28(ent, wrapAngleDeg(-(func_80066FAC(d.z, d.x) * 180.0f / 3.14159265358979323846)), 0);
+            turnToAngle(ent, wrapAngleDeg(-(func_80066FAC(d.z, d.x) * 180.0f / 3.14159265358979323846)), 0);
         }
         objSetPosition(ent, &a);
         seg->mC = 100;
         func_80003E4C(ent, &seg->m0[1], first * seg->mC / seg->m8);
     } else {
         if (ent->path == NULL) {
-            route = func_8006B790(sizeof(Path));
+            route = taskAlloc(sizeof(Path));
             ent->path = route;
             func_80082DC0(route, 0, sizeof(Path));
-            route->route = func_8006B790(D_800A98C0 * 2);
+            route->route = taskAlloc(D_800A98C0 * 2);
         }
         route = ent->path;
         route->obj = 0;
@@ -99,7 +99,7 @@ void initEntityPath(Ent *ent, Hdr *hdr, s32 animArg) {
         d.x = b.x - a.x;
         d.z = b.z - a.z;
         if (d.x != 0.0f && d.z != 0.0f) {
-            func_80003C28(ent, wrapAngleDeg(-(func_80066FAC(d.z, d.x) * 180.0f / 3.14159265358979323846) + 90.0), 0);
+            turnToAngle(ent, wrapAngleDeg(-(func_80066FAC(d.z, d.x) * 180.0f / 3.14159265358979323846) + 90.0), 0);
         }
         for (i = 0; i < route->n;) {
             route->route[i++] = pt->x;

@@ -5,7 +5,7 @@ typedef struct {
     u8 r, g, b, a;
 } QuadVtx;
 
-void *func_8006B790(s32);
+void *taskAlloc(s32);
 s32 func_80082DC0(void *, s32, u32);
 extern void *D_800862F0;
 extern s32 D_800862F4;
@@ -20,10 +20,10 @@ void func_800299D8(s32 arg0) {
     QuadVtx *v;
 
     D_80093AF8 = arg0;
-    D_800862F0 = func_8006B790(D_80093AF8 * 0xC8);
+    D_800862F0 = taskAlloc(D_80093AF8 * 0xC8);
     func_80082DC0(D_800862F0, 0, D_80093AF8 * 0xC8);
-    D_80093AE8 = func_8006B790(D_80093AF8 * 4 * sizeof(QuadVtx));
-    D_80093AEC = func_8006B790(D_80093AF8 * 4 * sizeof(QuadVtx));
+    D_80093AE8 = taskAlloc(D_80093AF8 * 4 * sizeof(QuadVtx));
+    D_80093AEC = taskAlloc(D_80093AF8 * 4 * sizeof(QuadVtx));
     v = D_80093AE8;
     for (i = 0; i < D_80093AF8 * 4; i++, v++) {
         v->r = 0x7D;

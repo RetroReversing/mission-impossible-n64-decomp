@@ -1,5 +1,5 @@
 void func_800166C4(void);
-extern f32 viewOrigin, D_800BABA8, D_800BABAC, D_800BAB24, D_800BAB28, D_800BAB2C;
+extern f32 viewOrigin, D_800BABA8, viewOriginZ, D_800BAB24, D_800BAB28, D_800BAB2C;
 extern u16 D_800BAB5C;
 extern u8 D_800BAD1A;
 typedef struct { s32 unk0; s32 unk4; } Act;
@@ -13,7 +13,7 @@ void func_8000F4A0(Act *arg0, s16 arg1) {
     if (D_800BAB5C < 4 || pred_a() || pred_b()) {
         D_800BAB24 = viewOrigin;
         D_800BAB28 = D_800BABA8;
-        D_800BAB2C = D_800BABAC;
+        D_800BAB2C = viewOriginZ;
     }
 { u16 *p = &D_800BAB5C; *p |= 0x800; }
 D_800BAC44 = arg0;

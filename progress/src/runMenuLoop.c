@@ -21,9 +21,9 @@ s32 func_80035DCC(void);
 void func_80035E04(void);
 s32 func_80035E34(void);
 void func_80035E6C(void);
-u8 func_80049960(u8, u8, s16 *);
+u8 runMenuPage(u8, u8, s16 *);
 void func_8004B844(Msg *, s16, s16, u8, s8 *);
-void func_8004E000(s16);
+void runKeyPromptPage(s16);
 s16 func_8004F17C(Msg *);
 s8 func_800508B8(u8);
 void func_80052618(Icon *);
@@ -161,10 +161,10 @@ void runMenuLoop(void) {
         func_80035E6C();
         func_80035E04();
         step = 0;
-        if (func_80049960(level, 1, &step)) {
+        if (runMenuPage(level, 1, &step)) {
             func_8006E35C(func_80035E34());
             func_8006E35C(func_80035DCC());
-            func_8004E000(sel);
+            runKeyPromptPage(sel);
         }
         sel = lastMenuSel;
         part = lastMenuPart;

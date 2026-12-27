@@ -5,15 +5,15 @@ typedef struct { s32 unk0; s32 unk4; } Act;
 extern CamPath *D_80086280;
 extern f64 D_80091350;
 extern f64 D_80091358;
-extern u16 D_800BAB08;
+extern u16 camFlags;
 extern u16 D_800BAB0A;
-extern f32 D_800BAB0C, D_800BAB10, D_800BAB14;
-extern CamView D_800BAB18;
+extern f32 camState, D_800BAB10, D_800BAB14;
+extern CamView cameraState;
 extern f32 D_800BAB48;
 extern u16 D_800BAB5C;
 extern u8 D_800BAB8C;
 extern s16 D_800BAB94;
-extern f32 viewOrigin, D_800BABA8, D_800BABAC;
+extern f32 viewOrigin, D_800BABA8, viewOriginZ;
 extern Act *D_800BAC44;
 extern Act *D_800BAC70;
 extern Act *D_800BAC74;
@@ -27,7 +27,7 @@ void func_8003A670(s32);
 void func_8003A688(void);
 f32 func_80066FAC(f32, f32);
 f32 wrapAngleDeg(f32);
-void func_8006B8F8(CamPath *);
+void taskPoolFree(CamPath *);
 static inline u8 pred_a(void) { if (D_800BAB5C >= 0x20 && D_800BAB5C < 0x22) { return 1; } return 0; }
 static inline u8 pred_b(void) { if ((D_800BAB5C & 8) && D_800BAB5C < 0x10 && D_800BAD1A == 0) { return 1; } return 0; }
 
@@ -41,16 +41,16 @@ void func_8000F0F0(u16 arg0) {
         }
         if (arg0 == 0x4000) {
             if (D_80086280 != NULL) {
-                func_80012520(0, *D_80086280->a - 1, &D_800BAB18.eye.x, &D_800BAB18.eye.y, &D_800BAB18.eye.z);
-                func_80012520(1, *D_80086280->b - 1, &D_800BAB18.at.x, &D_800BAB18.at.y, &D_800BAB18.at.z);
-                viewOrigin = D_800BAB18.eye.x;
-                D_800BABA8 = D_800BAB18.eye.y;
-                D_800BABAC = D_800BAB18.eye.z;
-                D_800BAB0C = D_800BAB18.at.x;
-                D_800BAB10 = D_800BAB18.at.y;
-                D_800BAB14 = D_800BAB18.at.z;
-                D_800BAB48 = wrapAngleDeg(func_80066FAC(D_800BAB18.eye.z - D_800BAB18.at.z, D_800BAB18.at.x - D_800BAB18.eye.x) * 180.0f / D_80091350 + D_80091358);
-                func_8006B8F8(D_80086280);
+                func_80012520(0, *D_80086280->a - 1, &cameraState.eye.x, &cameraState.eye.y, &cameraState.eye.z);
+                func_80012520(1, *D_80086280->b - 1, &cameraState.at.x, &cameraState.at.y, &cameraState.at.z);
+                viewOrigin = cameraState.eye.x;
+                D_800BABA8 = cameraState.eye.y;
+                viewOriginZ = cameraState.eye.z;
+                camState = cameraState.at.x;
+                D_800BAB10 = cameraState.at.y;
+                D_800BAB14 = cameraState.at.z;
+                D_800BAB48 = wrapAngleDeg(func_80066FAC(cameraState.eye.z - cameraState.at.z, cameraState.at.x - cameraState.eye.x) * 180.0f / D_80091350 + D_80091358);
+                taskPoolFree(D_80086280);
             }
             D_80086280 = NULL;
         }
@@ -88,7 +88,7 @@ void func_8000F0F0(u16 arg0) {
             func_800040A0(D_800BAC44, 0xFF);
         }
         { u16 *r = &D_800BAB5C; if (*r < 4 || pred_a() || pred_b()) {
-            if (!(D_800BAB08 & 1)) {
+            if (!(camFlags & 1)) {
                 func_80012AE4();
             }
         }

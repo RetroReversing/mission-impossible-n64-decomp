@@ -12,10 +12,10 @@ typedef struct {
     s32 f24;
 } Path;
 typedef struct { f32 ox; s32 p1; f32 oz; s32 p2[3]; s32 w; s32 h; s32 size; s32 count; u8 *cells; } Grid;
-extern Grid D_800A9210;
+extern Grid pathGrid;
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
-extern u8 D_800A9204;
+extern u8 blockedMask;
 typedef struct Node {
     u8 flags;
     u8 gen;
@@ -100,7 +100,7 @@ s32 findPathAStar(Path *req, s32 goalX, s32 goalY, s32 *len, s32 unused, u16 *ou
             if (nx < 0 || nx >= pathGridWidth) continue;
             ny = cy + pathNeighbourDirs[i].y;
             if (ny < 0 || ny >= pathGridHeight) continue;
-            if (D_800A9210.cells[nx + ny * pathGridWidth] & D_800A9204) continue;
+            if (pathGrid.cells[nx + ny * pathGridWidth] & blockedMask) continue;
             D_80093870 = func_80008EB0(nx + ny * pathGridWidth);
             if (D_80093870 == NULL) {
                 *len = 0;

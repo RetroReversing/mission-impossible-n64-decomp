@@ -42,16 +42,16 @@ typedef struct {
     u8 p17C[0x1C];
     s32 flags;              /* 198 */
 } Cam;
-extern Cam D_800BAB0C;
-extern u16 D_800BAB08;
-#define C D_800BAB0C
+extern Cam camState;
+extern u16 camFlags;
+#define C camState
 void func_800040A0(void *, s32);
-Actor *func_8003D330(void);
+Actor *getPlayer(void);
 s32 moveBlocked(f32 *, f32 *, u8);
 f32 func_80066FAC(f32, f32);
 f32 cosRad(f32);
 f32 sinRad(f32);
-void func_80067500(f32, f32 *, f32 *);
+void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 
 static inline void set_yaw(void) {
@@ -71,11 +71,11 @@ s32 func_80011810(void) {
     Info *info;
     V v;
 
-    D_800BAB08 = 0;
+    camFlags = 0;
     C.fov = 55.0f;
-    if (C.a == func_8003D330()) {
+    if (C.a == getPlayer()) {
         d = C.b->dist;
-    } else if (C.b == func_8003D330()) {
+    } else if (C.b == getPlayer()) {
         d = C.a->dist;
     } else {
         d = (C.a->at.x - C.b->at.x) * (C.a->at.x - C.b->at.x) + (C.a->at.z - C.b->at.z) * (C.a->at.z - C.b->at.z);
@@ -109,13 +109,13 @@ s32 func_80011810(void) {
     func_800040A0(C.a, 0xFF);
     v.x = 0.0f;
     v.z = 57.0f;
-    func_80067500(C.a->yaw - 132.0f, &v.x, &v.z);
+    rotateVec2Deg(C.a->yaw - 132.0f, &v.x, &v.z);
     C.probe.x = C.look.x = C.lookTo.x = C.who->x + v.x;
     C.probe.y = C.look.y = C.lookTo.y = C.who->y;
     C.probe.z = C.look.z = C.lookTo.z = C.who->z + v.z;
     v.x = 0.0f;
     v.z = 100.0f;
-    func_80067500(C.a->yaw + 24.0f, &v.x, &v.z);
+    rotateVec2Deg(C.a->yaw + 24.0f, &v.x, &v.z);
     C.eye.x = C.eyeTo.x = C.look.x + v.x;
     C.eye.y = C.eyeTo.y = C.who->y;
     C.eye.z = C.eyeTo.z = C.look.z + v.z;
@@ -125,13 +125,13 @@ s32 func_80011810(void) {
     }
     v.x = 0.0f;
     v.z = 57.0f;
-    func_80067500(C.a->yaw + 132.0f, &v.x, &v.z);
+    rotateVec2Deg(C.a->yaw + 132.0f, &v.x, &v.z);
     C.probe.x = C.look.x = C.lookTo.x = C.who->x + v.x;
     C.probe.y = C.look.y = C.lookTo.y = C.who->y;
     C.probe.z = C.look.z = C.lookTo.z = C.who->z + v.z;
     v.x = 0.0f;
     v.z = 100.0f;
-    func_80067500(C.a->yaw - 24.0f, &v.x, &v.z);
+    rotateVec2Deg(C.a->yaw - 24.0f, &v.x, &v.z);
     C.eye.x = C.eyeTo.x = C.look.x + v.x;
     C.eye.y = C.eyeTo.y = C.who->y;
     C.eye.z = C.eyeTo.z = C.look.z + v.z;

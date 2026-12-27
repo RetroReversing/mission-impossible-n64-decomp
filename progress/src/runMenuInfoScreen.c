@@ -5,11 +5,11 @@ typedef struct { f32 x, y, z; } Vec;
 typedef struct { s32 unk0; void *anim; u8 pad8[0xB]; u8 id; u8 pad14[4]; f32 x; f32 y; f32 z; u8 pad24[0x20]; f32 rot; u8 pad48[0x38]; } Obj;
 extern Icon menuInfoIcons[];
 extern u8 menuButtonLatch;
-extern Vec infoPosA;
+extern Vec cameras;
 extern Vec infoPosB;
 s32 func_80028670(void);
 void func_8006BF10(s32);
-u8 func_80050A0C(s16 *, Info **, s32, s32);
+u8 moveMenuCursor(s16 *, Info **, s32, s32);
 void func_80052618(Icon *);
 s16 func_80050950(u8);
 void func_8005368C(void);
@@ -22,7 +22,7 @@ void func_80003B3C(Obj *, s32);
 Cmd *func_8006C058(void);
 void func_8006C494(Cmd **);
 void func_8006C3A4(Cmd **);
-void func_8005010C(Cmd **, s32, s32, f32 *, s32, s32, f32);
+void emitCameraMatrices(Cmd **, s32, s32, f32 *, s32, s32, f32);
 void func_80063A10(Cmd **, s16, u8);
 void func_80051DD8(Cmd **, s16, s16, s16, s16);
 void func_80001F70(Cmd **, Obj *);
@@ -46,7 +46,7 @@ void func_800526AC(Icon *);
 void func_80046958(void);
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (b); }
 
-static inline void setA(s32 x, s32 y, s32 z) { infoPosA.x = x; infoPosA.y = y; infoPosA.z = z; }
+static inline void setA(s32 x, s32 y, s32 z) { cameras.x = x; cameras.y = y; cameras.z = z; }
 static inline void setB(s32 x, s32 y, s32 z) { infoPosB.x = x; infoPosB.y = y; infoPosB.z = z; }
 static inline u8 ready(void) {
     if (menuButtonLatch != 0) {
@@ -80,7 +80,7 @@ s32 runMenuInfoScreen(s16 index) {
     index = 0;
     scroll = 0;
     count = func_80050950(0);
-    func_80050A0C(&index, &entry, 1, 0);
+    moveMenuCursor(&index, &entry, 1, 0);
     while (1) {
         alpha = 0xFF;
         func_8005368C();
@@ -100,7 +100,7 @@ s32 runMenuInfoScreen(s16 index) {
             g = func_8006C058();
             func_8006C494(&g);
             func_8006C3A4(&g);
-            func_8005010C(&g, 0, 0, &scale, 0, 0, 60.0f);
+            emitCameraMatrices(&g, 0, 0, &scale, 0, 0, 60.0f);
             func_80063A10(&g, menuInfoIcons[0].id, 0xFF);
             func_80063A10(&g, menuInfoIcons[1].id, 0xFF);
             func_80063A10(&g, menuInfoIcons[2].id, 0xFF);
@@ -152,7 +152,7 @@ s32 runMenuInfoScreen(s16 index) {
                     return -altExit;
                 }
             }
-            if (func_80050A0C(&index, &entry, 0, 0)) {
+            if (moveMenuCursor(&index, &entry, 0, 0)) {
                 func_800551A4(&obj);
                 func_80046958();
                 scroll = 0;

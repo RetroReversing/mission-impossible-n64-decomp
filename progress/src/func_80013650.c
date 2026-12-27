@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 wrapAngleDeg(f32); /* matched callee */
-M2C_UNK func_80067500(f32, f32 *, f32 *);           /* extern */
+M2C_UNK rotateVec2Deg(f32, f32 *, f32 *);           /* extern */
 extern struct { f32 value; } D_800BAB48;
 
 void func_80013650(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4) {
@@ -28,5 +28,5 @@ void func_80013650(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4) {
     D_800BAB48.value = wrapAngleDeg(temp_fa0);
     *arg1 = arg3;
     *arg2 = arg4;
-    func_80067500(D_800BAB48.value, arg1, arg2);
+    rotateVec2Deg(D_800BAB48.value, arg1, arg2);
 }

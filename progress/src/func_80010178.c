@@ -1,5 +1,5 @@
 void func_800166C4(void);
-extern f32 viewOrigin, D_800BABA8, D_800BABAC, D_800BAB24, D_800BAB28, D_800BAB2C, D_800BAB60;
+extern f32 viewOrigin, D_800BABA8, viewOriginZ, D_800BAB24, D_800BAB28, D_800BAB2C, D_800BAB60;
 extern u16 D_800BAB5C;
 extern u8 D_800BAD1A;
 static inline u8 pred_a(void) { if (D_800BAB5C >= 0x20 && D_800BAB5C < 0x22) { return 1; } return 0; }
@@ -17,7 +17,7 @@ void func_80010178(s16 arg0) {
     if (D_800BAB5C < 4 || pred_a() || pred_b()) {
         D_800BAB24 = viewOrigin;
         D_800BAB28 = D_800BABA8;
-        D_800BAB2C = D_800BABAC;
+        D_800BAB2C = viewOriginZ;
     }
     {
         u16 *p = &D_800BAB5C;

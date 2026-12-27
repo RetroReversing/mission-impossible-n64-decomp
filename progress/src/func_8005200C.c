@@ -7,7 +7,7 @@ void func_8006C9BC(u8);
 void func_8006CA10(s16, s16, s16, s16);
 u8 **func_800286D4(u8 *, u16 *);
 void func_8003B590(s16, s16, s16);
-void func_8006B8F8(u8 **);
+void taskPoolFree(u8 **);
 void func_8006BF10(s32);
 s32 func_8006C058(void);
 void func_8006C0D8(s32);
@@ -61,7 +61,7 @@ void func_8005200C(void) {
         func_8006C31C();
         y--;
     } while (y >= 0x23 - (count + 1) * h);
-    func_8006B8F8(lines);
+    taskPoolFree(lines);
     func_80028804(text);
     func_8003B590(0x113, 0x1E, 0x46);
     menuButtonLatch = 1;

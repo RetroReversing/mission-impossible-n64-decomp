@@ -16,7 +16,7 @@ void func_8002E4F8(Obj *, s32, s16, s16, s16);
 void *func_80030490(s16, s16, S3 *, Trio *, s16, f32, s16, s16, s8);
 s16 func_80039CC0(Src *, s16, s16, s16, s16, s16);
 void func_8003A4D8(S3 *, s16);
-Obj *func_8003D330(void);
+Obj *getPlayer(void);
 f32 cosRad(f32);
 f32 sinRad(f32);
 s32 func_80082E90(void);
@@ -142,7 +142,7 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
             func_80039CC0(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x28);
         }
     }
-    if (id == 0xFFFF && o == func_8003D330() && (h->side & 0xF0) && h->obj != (Obj *) -1) {
+    if (id == 0xFFFF && o == getPlayer() && (h->side & 0xF0) && h->obj != (Obj *) -1) {
         Obj t;
 
         rot.y = h->obj->ang * 3.14159265358979323846 / 180.0;
@@ -158,7 +158,7 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
         func_8002E4F8(&t, -1, 0x78, 0, 1);
         return;
     }
-    if (id == 0x58 && o == func_8003D330()) {
+    if (id == 0x58 && o == getPlayer()) {
         Obj t;
 
         t.kind = 0;
@@ -171,7 +171,7 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
     if (!(h->side & 0xF0)) {
         return;
     }
-    if (o == func_8003D330()) {
+    if (o == getPlayer()) {
         switch (id) {
         case 0x41:
         case 0x4E:

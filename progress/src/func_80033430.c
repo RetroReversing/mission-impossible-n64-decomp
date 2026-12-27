@@ -1,5 +1,5 @@
 void *func_80068CF0(s32, s32);
-s32 func_8006B790(s32, s32, s32);
+s32 taskAlloc(s32, s32, s32);
 extern void *D_80093CD0;
 extern void *areaOctantMasks;
 extern s32 D_80093CD8;
@@ -28,5 +28,5 @@ void func_80033430(s32 arg0) {
     areaCount = temp_a0;
     D_80093CDC = temp_a1;
     D_80093CE0 = temp_a2;
-    D_800B9930 = func_8006B790(temp_a0, temp_a1, temp_a2);
+    D_800B9930 = taskAlloc(temp_a0, temp_a1, temp_a2);
 }

@@ -4,7 +4,7 @@ u8 func_800025F0(void *, s32);
 void objClearFlags(void *, s32);
 f32 cosRad(f32);
 void objSetPosition(void *, V3 *);
-extern u32 D_800A7B9C;
+extern u32 objFrameTime;
 
 void func_800004F0(Obj *arg0) {
     V3 pos;
@@ -12,7 +12,7 @@ void func_800004F0(Obj *arg0) {
     s32 t;
     f32 f;
 
-    dt = arg0->time == 0 ? 1 : D_800A7B9C - arg0->time;
+    dt = arg0->time == 0 ? 1 : objFrameTime - arg0->time;
     if (!func_800025F0(arg0, 0x1000)) {
         if (arg0->frames != 0xFFFF && dt >= arg0->frames) {
             pos = arg0->dest;

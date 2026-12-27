@@ -8,7 +8,7 @@ f32 wrapAngleDeg(f32);
 f32 cosRad(f32);
 f32 sinRad(f32);
 s32 func_8006BEC4(void);
-void *func_8003D330(void);
+void *getPlayer(void);
 
 void func_8002549C(s16 arg0, s32 arg1, s32 arg2, Ray *r, Obj *o, s32 spread) {
     f32 dx, dy, dz;
@@ -33,7 +33,7 @@ void func_8002549C(s16 arg0, s32 arg1, s32 arg2, Ray *r, Obj *o, s32 spread) {
     } else {
         r->ang = o->ang;
         r->dy = 0.0f;
-        if (o != func_8003D330()) {
+        if (o != getPlayer()) {
             dx = r->x - D_800A9684->x;
             dz = r->z - D_800A9684->z;
             dy = D_800A9684->pos->y - r->y - 20.0f;

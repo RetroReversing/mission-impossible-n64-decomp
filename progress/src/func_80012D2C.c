@@ -22,7 +22,7 @@ extern u8 D_800862A0;
 extern u8 D_800862A1;
 extern f64 D_800913C0;
 extern f64 D_800913C8;
-extern f32 D_800BAB0C;
+extern f32 camState;
 extern f32 D_800BAB10;
 extern f32 D_800BAB14;
 extern f32 D_800BAB60;
@@ -30,7 +30,7 @@ extern f32 D_800BAB64;
 extern f32 viewConeThreshold;
 extern f32 viewOrigin;
 extern f32 D_800BABA8;
-extern f32 D_800BABAC;
+extern f32 viewOriginZ;
 
 void func_80012D2C(void *arg0) {
     s32 once_0;
@@ -52,8 +52,8 @@ join_0:
         *pg_ = D_800862A0; }
     do { once_0 = 0; } while (0); if (once_0) goto join_0;
     }
-    M2C_FIELD(arg0, f32 *, 0) = (f32) (D_800BAB0C - viewOrigin);
+    M2C_FIELD(arg0, f32 *, 0) = (f32) (camState - viewOrigin);
     M2C_FIELD(arg0, f32 *, 4) = (f32) (D_800BAB10 - D_800BABA8);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) (D_800BAB14 - D_800BABAC);
+    M2C_FIELD(arg0, f32 *, 8) = (f32) (D_800BAB14 - viewOriginZ);
     func_80068368(arg0);
 }

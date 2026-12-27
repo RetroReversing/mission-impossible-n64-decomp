@@ -17,7 +17,7 @@ void func_8007112C(void *, void *);
 void func_80071358(Chan *);
 void func_8007160C(void *, s32, s32);
 void *alHeapDBAlloc(u8 *, s32, Heap *, s32, s32);
-s32 func_80072180(void *, SynConfig *, s32, AmConfig *, s32, s32, s32);
+s32 amInit(void *, SynConfig *, s32, AmConfig *, s32, s32, s32);
 extern s32 osTvType;
 extern Player D_800A3130;
 extern Heap D_800A3148;
@@ -74,7 +74,7 @@ s32 func_8006F218(Config *config) {
     amc.outputRate = config->rate;
     amc.framesPerField = config->frames;
     amc.maxACMDSize = config->acmd;
-    func_80072180(config->sched, &c, config->priority, &amc, config->f38, config->f3C, D_800A316C);
+    amInit(config->sched, &c, config->priority, &amc, config->f38, config->f3C, D_800A316C);
     func_8006F568(3, 0x7FFF);
     D_800A3178 = 1;
     D_800A317C = 0x12345678;

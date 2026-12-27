@@ -13,14 +13,14 @@ s16 func_8001F1CC(V3 *, s16 *, V3 *);
 void worldToCell(SV3 *);
 s16 func_8001F738(Actor *);
 u8 func_8001F91C(Actor *, V3 *, V3 *, f32, s16, u8);
-void func_8001FC18(Actor *, V3 *);
+void updateActorProximity(Actor *, V3 *);
 u8 moveBlocked(V3 *, V3 *, u8);
 s16 func_8003C234(void);
 u8 func_8003C348(s32);
-Actor *func_8003D330(void);
+Actor *getPlayer(void);
 u8 func_8003DE34(void);
 f32 func_80066FAC(f32, f32);
-void func_80067500(f32, f32 *, f32 *);
+void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 f32 func_800684CC(f32, f32, f32);
 f32 sqrtf(f32);
@@ -94,7 +94,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
     }
     D_800A986A = 0;
     func_8001EBBC(arg0, &ext, &bottom, pos.y);
-    func_8001FC18(arg0, arg1);
+    updateActorProximity(arg0, arg1);
     objs = func_8001F738(arg0);
     if (func_8001F91C(arg0, arg1, &ext, bottom, objs, 0)) {
         ret |= 0x20;
@@ -197,7 +197,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                     }
                 }
             } else if (collisionBoxes.walls[*list].flags & 2) {
-                if (arg0 == func_8003D330() && (func_8003C348(0x10000) || func_8003C348(0x20000))) {
+                if (arg0 == getPlayer() && (func_8003C348(0x10000) || func_8003C348(0x20000))) {
                     if (pts[0].y < collisionBoxes.walls[*list].y0) {
                         d = arg1->y + func_8003C234() - arg0->pos.y;
                         if (pts[2].y + d >= collisionBoxes.walls[*list].y0 - 10 && pts[2].y <= collisionBoxes.walls[*list].y0) {
@@ -225,7 +225,7 @@ list++;
     if (arg1->x != 0.0f && arg1->z != 0.0f) {
         dx = pos.y;
         dz = 0.0f;
-        func_80067500(wrapAngleDeg(func_80066FAC(arg1->x, arg1->z) * 180.0f / 3.14159265358979323846 - 90.0), &dx, &dz);
+        rotateVec2Deg(wrapAngleDeg(func_80066FAC(arg1->x, arg1->z) * 180.0f / 3.14159265358979323846 - 90.0), &dx, &dz);
         to.x = pos.x + arg1->x + dx;
         to.z = pos.z + arg1->z + dz;
         to.y = pos.y = arg0->pos.y;

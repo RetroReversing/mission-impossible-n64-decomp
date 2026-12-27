@@ -32,19 +32,19 @@ typedef struct {
     V look;                 /* A4 */
     V lookTo;               /* B0 */
 } Cam;
-extern Cam D_800BAB0C;
+extern Cam camState;
 extern u16 D_800BAB0A;
 extern u8 D_800BAD1A;
-#define C D_800BAB0C
+#define C camState
 void func_800040A0(void *, s32);
 u16 func_8000E2EC(void);
-void *func_8003D330(void);
+void *getPlayer(void);
 f32 wrapAngleDeg(f32);
 void func_8000F0F0(u16);
 void func_80019760(u8, s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
 f32 func_80066FAC(f32, f32);
-void func_80067500(f32, f32 *, f32 *);
+void rotateVec2Deg(f32, f32 *, f32 *);
 
 static inline void set_yaw(void) {
     C.yaw = wrapAngleDeg(func_80066FAC(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
@@ -56,7 +56,7 @@ static inline void offset(f32 *x, f32 *z, f32 a, f32 b) {
     }
     *x = a;
     *z = b;
-    func_80067500(C.yaw, x, z);
+    rotateVec2Deg(C.yaw, x, z);
 }
 
 static inline void move_eye(f32 x, f32 y, f32 z, s16 n) {
@@ -76,7 +76,7 @@ void func_80014778(void) {
     f32 out[3];
     void *box;
 
-    func_800040A0(func_8003D330(), 0x64);
+    func_800040A0(getPlayer(), 0x64);
     C.b85 = 0;
     C.kind = 0;
     C.h94 = -1;

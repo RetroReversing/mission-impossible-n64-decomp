@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80062718(void *); /* matched callee */
+s32 getActor(void *); /* matched callee */
 int func_80062734(char *); /* matched callee */
 s16 pathCellFlags(s32, s32, s32);                   /* extern */
 s32 func_8000C314(f32);                             /* extern */
@@ -31,7 +31,7 @@ s16 func_80059F80(void *arg0, M2C_UNK arg1) {
     void *temp_v0;
 
     temp_s0_2 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_v0 = func_80062718(func_8005A820(temp_s0_2, func_800629E0(arg1, 2)));
+    temp_v0 = getActor(func_8005A820(temp_s0_2, func_800629E0(arg1, 2)));
     temp_s1 = func_8000C314(M2C_FIELD(temp_v0, f32 *, 0x18)) & 0xFFFF;
     temp_s0 = func_8000C3A4(M2C_FIELD(temp_v0, f32 *, 0x20)) & 0xFFFF;
     return pathCellFlags(temp_s1, temp_s0, func_800629E0(arg1, 3) & 0xFF);

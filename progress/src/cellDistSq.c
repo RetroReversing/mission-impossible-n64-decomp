@@ -1,0 +1,25 @@
+typedef struct { f32 x; f32 y; f32 z; } V3f;
+s32 areaHeightAt(s32, s32);
+extern f32 pathGrid;  /* the grid's origin, x */
+extern f32 D_800A9218;  /* the grid's origin, z */
+extern s32 D_800A9230;  /* a cell's size */
+
+/* Tests the line between the centres of two grid cells, 20 above the ground. */
+s32 cellDistSq(s32 x0, s32 y0, s32 x1, s32 y1) {
+    V3f a;
+    V3f b;
+    s32 *cell;
+    s32 dx;
+    s32 dy;
+
+    cell = &D_800A9230;
+    a.x = (f32)x0 * *cell + pathGrid + (f32)(*cell / 2);
+    a.z = (f32)y0 * *cell + D_800A9218 + (f32)(*cell / 2);
+    a.y = areaHeightAt(a.x, a.z) + 20;
+    b.x = (f32)x1 * *cell + pathGrid + (f32)(*cell / 2);
+    b.z = (f32)y1 * *cell + D_800A9218 + (f32)(*cell / 2);
+    b.y = areaHeightAt(b.x, b.z) + 20;
+    dx = x0 - x1;
+    dy = y0 - y1;
+    return dx * dx + dy * dy;
+}

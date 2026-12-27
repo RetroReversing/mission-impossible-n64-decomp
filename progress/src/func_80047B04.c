@@ -5,7 +5,7 @@ f32 func_8000EC98();
 void func_80056A24();
 void func_80062AC0();
 void func_80063038();
-s32 func_800020E8();
+s32 updateObjects();
 s32 func_80002750();
 s32 func_80019198();
 s32 func_8001941C();
@@ -60,6 +60,6 @@ void func_80047B04(s32 arg0) {
     func_80045434(arg0);
     func_8002BE60(arg0);
     func_800360B8(arg0);
-    func_800020E8(arg0);
+    updateObjects(arg0);
     func_80019198();
 }

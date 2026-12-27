@@ -1,8 +1,8 @@
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0x12]; u8 kind; u8 p13[5]; V pos; u8 p24[0x20]; f32 ang; } Obj;
 typedef struct { V a; V b; V best; V cur; V p30; u8 p3C[0x10]; V out; V hit; u8 p64[0x24]; f32 ang; } R;
-Obj **func_80003620(void);
-s16 func_8000362C(void);
+Obj **getActorList(void);
+s16 getActorCount(void);
 u8 func_80022230(Obj *, R *, f32 *, s32);
 V func_800224A8(Obj *, R *, s32);
 f32 cosRad(f32);
@@ -17,8 +17,8 @@ s32 func_800246F4(R *r) {
     s32 found;
 
     found = 0;
-    list = func_80003620();
-    for (i = 0; i < func_8000362C(); i++) {
+    list = getActorList();
+    for (i = 0; i < getActorCount(); i++) {
         o = *list;
         if (o->kind == 1 && func_80022230(o, r, &r->ang, 0)) {
             r->cur = func_800224A8(o, r, 1);

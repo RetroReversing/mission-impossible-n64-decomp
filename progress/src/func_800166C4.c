@@ -63,11 +63,11 @@ extern Cam D_800BAA48;
 #define R D_800BAA48.recs
 #define sqrtf __builtin_sqrtf
 u16 func_8000E2EC(void);
-Obj **func_80003620(void);
-s16 func_8000362C(void);
+Obj **getActorList(void);
+s16 getActorCount(void);
 s32 func_80002624(Obj *, s32);
 void func_800040A0(Obj *, s32);
-Obj *func_8003D330(void);
+Obj *getPlayer(void);
 void func_80010710(void);
 void func_80010418(void);
 void func_80015834(void);
@@ -77,7 +77,7 @@ f32 func_80066FAC(f32, f32);
 f32 func_800673E0(f32);
 f32 func_800684CC(f32, f32, f32);
 void func_80068368(f32 *);
-void func_80067500(f32, f32 *, f32 *);
+void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 s32 getFrameCount(void);
 f32 func_80073A30(f32);
@@ -88,7 +88,7 @@ static inline void set_yaw(void) {
 static inline void rotate(f32 angle, f32 *x, f32 *z, f32 a, f32 b) {
     *x = a;
     *z = b;
-    func_80067500(angle, x, z);
+    rotateVec2Deg(angle, x, z);
 }
 #define ABS(x) (((x) < 0.0f) ? -(x) : (x))
 static inline f32 fabs1(f32 v) {
@@ -114,7 +114,7 @@ static inline void offset(Obj *obj, f32 *x, f32 *z, f32 a, f32 b) {
     C.yaw = wrapAngleDeg(C.yaw);
     *x = a;
     *z = b;
-    func_80067500(C.yaw, x, z);
+    rotateVec2Deg(C.yaw, x, z);
 }
 static inline void set_look(f32 x, f32 y, f32 z) {
     C.look.x = x;
@@ -161,9 +161,9 @@ void func_800166C4(void) {
             s32 i;
 
             C.b8C = 0;
-            list = func_80003620();
+            list = getActorList();
             i = 0;
-            while (i < func_8000362C()) {
+            while (i < getActorCount()) {
                 obj = *list;
                 if (obj->b12 == 0 && obj->b13 != 0 && !(u8) func_80002624(obj, 2)) {
                     func_800040A0(obj, 0xFF);
@@ -245,7 +245,7 @@ void func_800166C4(void) {
             func_80015834();
             C.flags = R[3].flags;
         } else if (C.mode & 0x40) {
-            func_800040A0(func_8003D330(), 0xFF);
+            func_800040A0(getPlayer(), 0xFF);
             C.b86 = 1;
             C.fov = C.fov68;
             hit = 0;
@@ -302,7 +302,7 @@ void func_800166C4(void) {
         } else {
             if (C.mode & 0x20) {
                 if (func_8000E2EC() & 0x10) {
-                    if (!(C.mode & 8) || R[4].obj == func_8003D330()) {
+                    if (!(C.mode & 8) || R[4].obj == getPlayer()) {
                         return;
                     }
                 } else {

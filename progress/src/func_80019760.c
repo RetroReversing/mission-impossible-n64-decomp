@@ -16,15 +16,15 @@ typedef struct {
     CamVec look;           /* A4 */
     CamVec target;         /* B0 */
 } Cam;
-extern Cam D_800BAB18;
-extern u16 D_800BAB08;
+extern Cam cameraState;
+extern u16 camFlags;
 void func_800040A0(void *, s32);
-void *func_8003D330(void);
+void *getPlayer(void);
 void func_8000EF90(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
 f32 func_800684CC(f32, f32, f32);
 f32 sqrtf(f32);
-#define C D_800BAB18
+#define C cameraState
 #define MODE(b) ((C.mode & (b)) && C.mode < (b) * 2)
 
 void func_80019760(u8 arg0, s16 arg1) {
@@ -37,7 +37,7 @@ void func_80019760(u8 arg0, s16 arg1) {
 
     C.found = 0;
     if (!MODE(0x20) && !MODE(0x100)) {
-        func_800040A0(func_8003D330(), 0xFF);
+        func_800040A0(getPlayer(), 0xFF);
     }
     if (arg0) {
         if (MODE(0x20) || MODE(0x100)) {
@@ -67,13 +67,13 @@ void func_80019760(u8 arg0, s16 arg1) {
                 if (d < 15000.0f) {
                     fade = sqrtf(d / 15000.0f);
                     if (!MODE(0x20) && !MODE(0x100)) {
-                        func_800040A0(func_8003D330(), (u8) ((s32) (fade * 355.0f) - 100));
+                        func_800040A0(getPlayer(), (u8) ((s32) (fade * 355.0f) - 100));
                     }
                 }
             }
         }
     }
-    if (D_800BAB08 & 2) {
+    if (camFlags & 2) {
         dx = (C.target.x - C.look.x) / arg1;
         dy = (C.target.y - C.look.y) / arg1;
         dz = (C.target.z - C.look.z) / arg1;

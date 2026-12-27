@@ -1,9 +1,9 @@
-extern s32 D_800A9274;
+extern s32 radarZMax;
 extern u32 areaCount;
 extern char *areaTable;
-extern s32 D_800B9950;
-extern s32 D_800BADCC;
-extern s32 D_800BADD0;
+extern s32 radarXMax;
+extern s32 radarZMin;
+extern s32 radarXMin;
 
 void func_80055D40(void) {
     char *base;
@@ -17,23 +17,23 @@ void func_80055D40(void) {
     m6 = *(s16 *)(base + 6);
     m4 = *(s16 *)(base + 4);
     m8 = *(s16 *)(base + 8);
-    D_800BADD0 = m0;
-    D_800B9950 = m6;
-    D_800BADCC = m4;
-    D_800A9274 = m8;
+    radarXMin = m0;
+    radarXMax = m6;
+    radarZMin = m4;
+    radarZMax = m8;
     for (i = 1; (u32)i < areaCount; i++) {
         s16 *e = (s16 *)(i * 16 + (s32) base);
-        if (e[0] < D_800BADD0) {
-            D_800BADD0 = e[0];
+        if (e[0] < radarXMin) {
+            radarXMin = e[0];
         }
-        if (D_800B9950 < e[3]) {
-            D_800B9950 = e[3];
+        if (radarXMax < e[3]) {
+            radarXMax = e[3];
         }
-        if (e[2] < D_800BADCC) {
-            D_800BADCC = e[2];
+        if (e[2] < radarZMin) {
+            radarZMin = e[2];
         }
-        if (D_800A9274 < e[4]) {
-            D_800A9274 = e[4];
+        if (radarZMax < e[4]) {
+            radarZMax = e[4];
         }
     }
 }

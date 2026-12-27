@@ -3,8 +3,8 @@ u16 func_8000E2E0(void);
 u32 getFrameCount(void);
 u16 func_8000D014(u16, void *, u16);
 s32 func_800462B8(void);
-void func_8004C644(u16);
-u8 func_8004D840(void);
+void drawMenuScreen(u16);
+u8 runSettingsMenu(void);
 u8 func_8004FB54(void);
 u8 func_8004FB9C(void);
 u8 func_8004FC24(void);
@@ -88,7 +88,7 @@ u8 func_8004DD18(void) {
             }
             if ((func_8000E2E0() & 0x8000) && sel == 4) {
                 menuButtonLatch = 1;
-                ret = func_8004D840();
+                ret = runSettingsMenu();
                 if (ret) {
                     break;
                 }
@@ -102,7 +102,7 @@ u8 func_8004DD18(void) {
                 break;
             }
         }
-        func_8004C644(sel);
+        drawMenuScreen(sel);
     }
     menuButtonLatch = 1;
     func_8006C2F0();

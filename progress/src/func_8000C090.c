@@ -1,6 +1,6 @@
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
-extern f32 D_800A9210;
+extern f32 pathGrid;
 extern f32 D_800A9218;
 extern s32 D_800A9228;
 extern s32 D_800A9230;
@@ -15,8 +15,8 @@ s32 func_8000C090(void *arg0) {
 
     temp_ft1 = *(f32 *) ((s8 *) arg0 + 0);
     var_v0 = 0;
-    if (!(temp_ft1 < D_800A9210) && !(*(f32 *) ((s8 *) arg0 + 8) < D_800A9218)) {
-        temp_fv1 = (temp_ft1 - D_800A9210) / (f32) D_800A9230;
+    if (!(temp_ft1 < pathGrid) && !(*(f32 *) ((s8 *) arg0 + 8) < D_800A9218)) {
+        temp_fv1 = (temp_ft1 - pathGrid) / (f32) D_800A9230;
         var_v1 = (u16)temp_fv1;
         do { temp_fv1_2 = (*(f32 *) ((s8 *) arg0 + 8) - D_800A9218) / (f32) D_800A9230; } while (0);
         temp_v1 = (u32) temp_fv1_2;

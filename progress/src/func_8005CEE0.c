@@ -1,0 +1,2 @@
+s32 getActor(void *); int func_80062734(char *); void turnToAngle(s32, s16, s16); void *func_8005A820(s32, s16); s32 func_800629E0(s32, s32);
+void func_8005CEE0(void *arg0, s32 arg1) { s32 a, b, c, d; a = func_80062734(*(char **)((u8 *)arg0 + 0xAC)); b = getActor(func_8005A820(a, (s16)func_800629E0(arg1, 2))); c = (s16)func_800629E0(arg1, 3); d = (s16)func_800629E0(arg1, 4); turnToAngle(b, c, d); }

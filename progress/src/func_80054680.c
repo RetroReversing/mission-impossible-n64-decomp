@@ -4,7 +4,7 @@ s32 func_80068820(void *, void *);
 void *func_8000E8F4(u16, s32);
 s32 func_80068B50(s32);
 Entry *func_80068CF0(s32, u32);
-void *func_8006B790(s32);
+void *taskAlloc(s32);
 extern u8 D_63E510[], D_785160[];
 extern s32 osTvType;
 extern void *D_8009C750;
@@ -37,7 +37,7 @@ void func_80054680(void) {
     D_8009C750 = func_8000E8F4(0xC, osTvType ? 0x2A30 : 0x2328);
     n = func_80068B50(D_800BA8E4);
     D_800BA97C = func_80068CF0(D_800BA8E4, n - 1);
-    D_800A9680 = func_8006B790((n - 1) * 4);
+    D_800A9680 = taskAlloc((n - 1) * 4);
     for (i = 0; i < n - 1; i++) {
         D_800BA97C[i].list = (Item *) ((s32) D_800BA97C[i].list + (s32) D_800BA97C);
         avg(i);

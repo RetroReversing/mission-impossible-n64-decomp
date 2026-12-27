@@ -12,7 +12,7 @@ typedef struct Actor {
 s32 func_80002624(void *, s32);
 u16 func_8000EB20(void);
 s32 func_8003C348(s32);
-s32 func_8003D330(void);
+s32 getPlayer(void);
 void func_800209A8(f32 *, f32 *);
 f32 cosRad(f32);
 f32 sinRad(f32);
@@ -65,7 +65,7 @@ u8 func_80021504(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
     d.z = next.z - mid.z;
     rnext.x = d.x * rot.z - d.z * rot.x;
     rnext.z = d.x * rot.x + d.z * rot.z;
-    if (arg0 == (Actor *) func_8003D330() && (u8) func_8003C348(0x100000)) {
+    if (arg0 == (Actor *) getPlayer() && (u8) func_8003C348(0x100000)) {
         k = 0;
     } else {
         k = 10;
@@ -94,7 +94,7 @@ u8 func_80021504(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
         }
         return 0;
     }
-    if ((u8) func_8003C348(0x100000) && arg0 == (Actor *) func_8003D330()) {
+    if ((u8) func_8003C348(0x100000) && arg0 == (Actor *) getPlayer()) {
         w = arg4->x * rot.z - arg4->z * rot.x;
         if (w < 0.0f) {
             w = -w;
@@ -117,7 +117,7 @@ u8 func_80021504(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
     out.x = arg3->x;
     out.z = arg3->z;
     if (gap.x < size.x && gap.z < size.z) {
-        if ((arg1->flags & 2) && (arg0 == (Actor *) func_8003D330() || (u8) func_80002624(arg0, 2))) {
+        if ((arg1->flags & 2) && (arg0 == (Actor *) getPlayer() || (u8) func_80002624(arg0, 2))) {
             if (gap.x > gap.z) {
                 if (rcur.x < 0.0f) {
                     f32 p = size.x + 3.0f - gap.x;

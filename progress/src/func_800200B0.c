@@ -7,7 +7,7 @@ typedef struct { s32 unk0; Body *body; u8 pad8[0xA]; u8 type; u8 active; u8 pad1
 s32 func_80002624(void *, s32);
 s32 func_80003B2C(void *);
 s32 func_8003C348(s32);
-s32 func_8003D330(void);
+s32 getPlayer(void);
 s32 func_8003DE34(void);
 s16 func_80053C0C(void *, u16);
 f32 func_80054560(u16);
@@ -53,8 +53,8 @@ s32 func_800200B0(Actor *arg0, Actor *arg1, V3 *arg2) {
         return 0;
     }
     body = arg0->body;
-    if (arg0 != (Actor *) func_8003D330() ||
-        (arg0 == (Actor *) func_8003D330() && !(u8) func_8003C348(0x10000) && !(u8) func_8003C348(0x20000))) {
+    if (arg0 != (Actor *) getPlayer() ||
+        (arg0 == (Actor *) getPlayer() && !(u8) func_8003C348(0x10000) && !(u8) func_8003C348(0x20000))) {
         if (body->blend != 0) {
             if (ABS(func_80054560(body->anim)) < 1.0f && ABS(func_80054560(body->anim2)) < 1.0f) {
                 return 0;
@@ -85,7 +85,7 @@ s32 func_800200B0(Actor *arg0, Actor *arg1, V3 *arg2) {
         b.x = (arg1->pos.x + body->x) / 2.0f;
         b.z = (arg1->pos.z + body->z) / 2.0f;
     }
-    if ((u8) func_80003B2C(arg1) && !(u8) func_80002624(arg1, 0x1000) && arg1 != (Actor *) func_8003D330()) {
+    if ((u8) func_80003B2C(arg1) && !(u8) func_80002624(arg1, 0x1000) && arg1 != (Actor *) getPlayer()) {
         body = arg1->body;
         id = body->id;
         if ((id == 0x2F || id == 0x17) || (id == 0x14 || id == 0x14) || (id == 0x18 || id == 0x19) || (id == 0x15 || id == 0x20) ||

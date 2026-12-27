@@ -3,7 +3,7 @@ u16 func_80027394(void);
 u8 func_80027778(void);
 u8 func_8003C348(s32);
 u8 func_8003D0F4(void);
-void *func_8003D330(void);
+void *getPlayer(void);
 void func_800638FC(s16, s16, s16);
 u32 getFrameCount(void);
 void func_8000D014(s32, s32, s32);
@@ -77,7 +77,7 @@ void drawHudMeter(void *arg0) {
     func_80063A10(arg0, icon, 0xFF);
     func_80056300(arg0, 0x3B, 0xD9, 0x124, 0xDD, 0xA, 0xA, 0xA, 0x32);
     func_80056300(arg0, 0x3C, 0xDA, 0x123, 0xDC, 0xFF, 0, 0, 0x4B);
-    if (func_8003C348(0x20) || func_80002624(func_8003D330(), 0x40) || D_800862B8 == 0) {
+    if (func_8003C348(0x20) || func_80002624(getPlayer(), 0x40) || D_800862B8 == 0) {
         D_800862B8 = 0;
         D_80093A80 = func_80027394() * 231 / D_800862B1;
         offset = D_80093A82 - D_80093A80;

@@ -9,7 +9,7 @@ void func_80054268(Anim *, V3 *);
 void func_80028934(Anim *);
 void objSetPosition(void *, V3 *);
 void func_80054FE8(Anim *);
-Ent *func_8003D330(void);
+Ent *getPlayer(void);
 void func_80004374(Ent *, S3 *);
 extern u8 *D_800A9238;
 
@@ -64,7 +64,7 @@ void func_80004640(Ent *a, Ent *b, s16 r) {
                     func_80054FE8(a->anim);
                 }
             }
-            if (b == func_8003D330()) {
+            if (b == getPlayer()) {
                 a->range = r * r;
             }
         } else {
@@ -99,7 +99,7 @@ void func_80004640(Ent *a, Ent *b, s16 r) {
                     func_80054FE8(b->anim);
                 }
             }
-            if (a == func_8003D330()) {
+            if (a == getPlayer()) {
                 b->range = r * r;
             }
         }

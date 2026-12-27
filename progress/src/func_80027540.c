@@ -28,7 +28,7 @@ M2C_UNK func_80027610();                            /* extern */
 M2C_UNK func_8003BC4C(s32);                         /* extern */
 M2C_UNK func_8003BF9C();                            /* extern */
 M2C_UNK func_800421BC(s32);                         /* extern */
-M2C_UNK func_80055E40(s32);                         /* extern */
+M2C_UNK drawRadar(s32);                         /* extern */
 extern u8 D_800862C5;
 extern u8 D_80093A90;
 
@@ -50,6 +50,6 @@ void func_80027540(s32 arg0) {
         func_8003BC4C(arg0);
     }
     if (func_800562F0() & 0xFF) {
-        func_80055E40(arg0);
+        drawRadar(arg0);
     }
 }

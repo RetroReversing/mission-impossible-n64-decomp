@@ -3,7 +3,7 @@ extern Entry *D_8008C524;
 extern u16 D_8009DCB0;
 extern s32 osTvType;
 s32 getFrameCount(void);
-void func_8006B8F8(s32);
+void taskPoolFree(s32);
 void func_80063324(void) {
     Entry *p = D_8008C524;
     s16 i = 0;
@@ -17,7 +17,7 @@ void func_80063324(void) {
                     if (age >= 0x259U) goto free_entry;
                 } else if (age >= 0x1F5U) {
 free_entry:
-                    func_8006B8F8(p->ptr);
+                    taskPoolFree(p->ptr);
                     p->ptr = 0;
                 }
             }

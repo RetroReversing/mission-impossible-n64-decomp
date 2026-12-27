@@ -13,7 +13,7 @@ typedef struct Msg {
 } Msg;
 extern Rect16 D_80089F5C[];
 extern Icon D_80089F6C[];
-extern Ent8 D_8008A0E0[];
+extern Ent8 settingsItems[];
 extern Msg menuItems[];
 extern u8 lastMenuPart;
 extern u8 lastMenuSel;
@@ -269,7 +269,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
             break;
         }
     }
-    for (i = 0; i < D_8008A0E0[i].f; i++) {
+    for (i = 0; i < settingsItems[i].f; i++) {
         if (i == sel) {
             func_8006C9BC(0xFF);
             func_8006C9A0(0x14, 0x14, 0x50);
@@ -277,7 +277,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
             func_8006C9BC(0xC8);
             func_8006C9A0(0x5A, 0x5A, 0x96);
         }
-        switch (D_8008A0E0[i].f) {
+        switch (settingsItems[i].f) {
         case 0x1CF:
             if (func_8003C2E4() == 1) {
                 str = func_8002882C(0x1E3);
@@ -293,7 +293,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
             }
             break;
         }
-        if (D_8008A0E0[i].f == 0x512) {
+        if (settingsItems[i].f == 0x512) {
             func_8005227C(&g, D_80089F5C[i].x0, D_80089F5C[i].y0, D_80089F5C[i].x1 - D_80089F5C[i].x0, D_80089F5C[i].y1 - D_80089F5C[i].y0, func_8002882C(0x512));
             if (i == sel) {
                 func_8006C9BC(0xC8);
@@ -304,7 +304,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
             }
             func_8006DB84(&g, center(0x99, str) + 0x80, D_80089F5C[i].y0 + 9, str, 0);
         } else {
-            func_8006DB84(&g, D_80089F5C[i].x0 + 7, D_80089F5C[i].y0 + 9, func_8002882C(D_8008A0E0[i].f), 0);
+            func_8006DB84(&g, D_80089F5C[i].x0 + 7, D_80089F5C[i].y0 + 9, func_8002882C(settingsItems[i].f), 0);
             if (i == sel) {
                 func_8006C9BC(0xC8);
                 func_8006C9A0(0xFF, 0xFF, 0xFF);

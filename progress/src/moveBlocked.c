@@ -5,8 +5,8 @@ typedef struct { f32 x, y, z; } V;
 typedef struct { V a; V b; V ab; V p24; V p30; V p3C; V p48; V p54; f32 p60; V d; f32 p70[6]; f32 ang; f32 len; } R;
 typedef struct { u8 p0[0x1D]; u8 flags; } Info;
 typedef struct { s32 p0; Info *info; u8 p8[0xA]; u8 kind; } Obj;
-Obj **func_80003620(void);
-s16 func_8000362C(void);
+Obj **getActorList(void);
+s16 getActorCount(void);
 u8 func_80022230(Obj *, R *, f32 *, s32);
 V func_800224A8(Obj *, R *, s32);
 u8 findSweepHit(s32, R *, s32, s32);
@@ -45,8 +45,8 @@ s32 moveBlocked(f32 *a, f32 *b, u8 flag) {
         return 1;
     }
     if (flag) {
-        list = func_80003620();
-        for (i = 0; i < func_8000362C(); i++) {
+        list = getActorList();
+        for (i = 0; i < getActorCount(); i++) {
             o = *list;
             if (o->kind == 1 && (o->info->flags & 2) && func_80022230(o, &r, &r.ang, 0)) {
                 r.p24 = func_800224A8(o, &r, 1);

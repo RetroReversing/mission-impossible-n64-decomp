@@ -1,7 +1,7 @@
 void func_800166C4(void);
 extern f32 viewOrigin;
 extern f32 D_800BABA8;
-extern f32 D_800BABAC;
+extern f32 viewOriginZ;
 extern f32 D_800BAB24;
 extern f32 D_800BAB28;
 extern f32 D_800BAB2C;
@@ -34,7 +34,7 @@ void func_8000FD40(s16 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     if (D_800BAB5C < 4 || pred_a() || pred_b()) {
     D_800BAB24 = viewOrigin;
     D_800BAB28 = D_800BABA8;
-    D_800BAB2C = D_800BABAC;
+    D_800BAB2C = viewOriginZ;
     }
     D_800BACD4 = (f32)arg2;
     D_800BACD8 = (f32)arg3;

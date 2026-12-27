@@ -7,11 +7,11 @@ extern Item selectMenuItems[];
 extern s16 D_80089DF2;
 extern u8 menuButtonLatch;
 typedef struct { f32 x, y, z; } Vec;
-extern Vec infoPosA;
+extern Vec cameras;
 extern Vec infoPosB;
 s32 func_8002864C(void);
 void func_8006BF10(s32);
-u8 func_80050A0C(s16 *, Info **, s32, s32);
+u8 moveMenuCursor(s16 *, Info **, s32, s32);
 void func_80052618(void *);
 s16 func_80050950(u8);
 void func_800277B4(s16, s16);
@@ -25,7 +25,7 @@ void func_80003B3C(Body *, s32);
 Cmd *func_8006C058(void);
 void func_8006C494(Cmd **);
 void func_8006C3A4(Cmd **);
-void func_8005010C(Cmd **, s32, s32, f32 *, s32, s32, f32);
+void emitCameraMatrices(Cmd **, s32, s32, f32 *, s32, s32, f32);
 void func_80063A10(Cmd **, s16, u8);
 void func_80051DD8(Cmd **, s16, s16, s16, s16);
 void func_80050538(Cmd **, Disp *);
@@ -50,7 +50,7 @@ void func_800526AC(void *);
 void func_80046958(void);
 #define PKT(cur, a, b) { Cmd *p = cur++; p->w0 = (a); p->w1 = (b); }
 
-static inline void setA(s32 x, s32 y, s32 z) { infoPosA.x = x; infoPosA.y = y; infoPosA.z = z; }
+static inline void setA(s32 x, s32 y, s32 z) { cameras.x = x; cameras.y = y; cameras.z = z; }
 static inline void setB(s32 x, s32 y, s32 z) { infoPosB.x = x; infoPosB.y = y; infoPosB.z = z; }
 static inline u8 ready(void) {
     if (menuButtonLatch != 0) {
@@ -88,7 +88,7 @@ s32 runSelectMenu(s16 arg0) {
     textHandle = func_8002864C();
     func_8006BF10(1);
     arg0 = 0;
-    func_80050A0C(&arg0, &item, 1, 1);
+    moveMenuCursor(&arg0, &item, 1, 1);
     func_80052618(selectMenuItems);
     finished = 0;
     count = func_80050950(1);
@@ -110,7 +110,7 @@ s32 runSelectMenu(s16 arg0) {
             dl = func_8006C058();
             func_8006C494(&dl);
             func_8006C3A4(&dl);
-            func_8005010C(&dl, 0, 0, &scale, 0, 0, 60.0f);
+            emitCameraMatrices(&dl, 0, 0, &scale, 0, 0, 60.0f);
             func_80063A10(&dl, selectMenuItems[0].id, 0xFF);
             func_80063A10(&dl, selectMenuItems[1].id, 0xFF);
             func_80063A10(&dl, selectMenuItems[2].id, 0xFF);
@@ -167,7 +167,7 @@ s32 runSelectMenu(s16 arg0) {
                     return 0;
                 }
             }
-            if (!iconMode && func_80050A0C(&arg0, &item, 0, 1)) {
+            if (!iconMode && moveMenuCursor(&arg0, &item, 0, 1)) {
                 func_8001D9B0(dispObj);
                 scrollPos = 0;
                 func_80046958();

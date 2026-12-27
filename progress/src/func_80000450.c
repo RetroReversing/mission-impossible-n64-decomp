@@ -1,6 +1,6 @@
 void func_80003B8C(void *, f32);
 s32 objClearFlags(void *, s32);
-extern s32 D_800A7B9C;
+extern s32 objFrameTime;
 
 void func_80000450(u8 *arg0) {
     s32 temp_v1;
@@ -10,7 +10,7 @@ void func_80000450(u8 *arg0) {
 
     temp_v1 = *(s32 *)(arg0 + 0x4C);
     if (temp_v1 != 0) {
-        var_v12 = D_800A7B9C - temp_v1;
+        var_v12 = objFrameTime - temp_v1;
     } else {
         var_v12 = 1;
     }

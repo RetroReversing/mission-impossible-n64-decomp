@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_800A9210;
+extern f32 pathGrid;
 extern f32 D_800A9218;
 extern s32 D_800A9228;
 extern s32 D_800A922C;
@@ -26,7 +26,7 @@ void worldToCell(void *arg0) {
     s32 temp_lo;
     s32 temp_lo_2;
 
-    M2C_FIELD(arg0, s16 *, 0) = (s16) (s32) ((f32) M2C_FIELD(arg0, s16 *, 0) - D_800A9210);
+    M2C_FIELD(arg0, s16 *, 0) = (s16) (s32) ((f32) M2C_FIELD(arg0, s16 *, 0) - pathGrid);
     M2C_FIELD(arg0, s16 *, 4) = (s16) (s32) ((f32) M2C_FIELD(arg0, s16 *, 4) - D_800A9218);
     if (M2C_FIELD(arg0, s16 *, 0) <= 0) {
         M2C_FIELD(arg0, s16 *, 0) = 1;

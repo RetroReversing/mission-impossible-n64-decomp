@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B8F8(s32);                         /* extern */
+M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 slotPool;
 extern s32 D_80093D0C;
 extern s32 D_80093D10;
 extern s32 D_80093D14;
 
 void func_80036070(void) {
-    func_8006B8F8(slotPool);
-    func_8006B8F8(D_80093D0C);
-    func_8006B8F8(D_80093D10);
-    func_8006B8F8(D_80093D14);
+    taskPoolFree(slotPool);
+    taskPoolFree(D_80093D0C);
+    taskPoolFree(D_80093D10);
+    taskPoolFree(D_80093D14);
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80062718(void *); /* matched callee */
+s32 getActor(void *); /* matched callee */
 int func_80062734(char *); /* matched callee */
 M2C_UNK objSetPosition(s32, f32 *);                  /* extern */
 void *func_8005A820(s32, s16);                      /* extern */
@@ -28,7 +28,7 @@ void func_8005E91C(void *arg0, M2C_UNK arg1) {
     s32 temp_s0_2;
 
     temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_s0_2 = func_80062718(func_8005A820(temp_s0, func_800629E0(arg1, 2)));
+    temp_s0_2 = getActor(func_8005A820(temp_s0, func_800629E0(arg1, 2)));
     sp10[0] = (f32) func_800629E0(arg1, 3);
     sp10[1] = M2C_FIELD(temp_s0_2, f32 *, 0x1C);
     sp10[2] = M2C_FIELD(temp_s0_2, f32 *, 0x20);

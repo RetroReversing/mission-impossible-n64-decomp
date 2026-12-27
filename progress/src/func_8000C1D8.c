@@ -1,7 +1,7 @@
 /* adapted from similar verified C in func_8000C090 in MISSION IMPOSSIBLE (matched), with its names changed by decompdecomp */
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
-extern f32 D_800A9210;
+extern f32 pathGrid;
 extern f32 D_800A9218;
 extern s32 D_800A9228;
 extern s32 D_800A9230;
@@ -14,8 +14,8 @@ s32 func_8000C1D8(f32 arg0, f32 arg1) {
     u16 var_v1;
 
     var_v0 = 0;
-    if (!(arg0 < D_800A9210) && !(arg1 < D_800A9218)) {
-        temp_fv1 = (arg0 - D_800A9210) / (f32) D_800A9230;
+    if (!(arg0 < pathGrid) && !(arg1 < D_800A9218)) {
+        temp_fv1 = (arg0 - pathGrid) / (f32) D_800A9230;
         var_v1 = (u16)temp_fv1;
         temp_fv1_2 = (arg1 - D_800A9218) / (f32) D_800A9230;
         temp_v1 = (u32) temp_fv1_2;

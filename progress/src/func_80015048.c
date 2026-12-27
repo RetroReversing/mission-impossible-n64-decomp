@@ -4,11 +4,11 @@ u16 func_8000E2E0(void);
 u16 func_8000E2EC(void);
 s8 func_8003C2E4(void);
 void func_8003C4EC(s32);
-void func_8003E788(s32);
+void fireWeapon(s32);
 f32 func_80066FAC(f32, f32);
 f32 cosRad(f32);
 f32 sinRad(f32);
-void func_80067500(f32, f32 *, f32 *);
+void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 s32 getFrameCount(void);
 void func_8006E5CC(s8 *, s8 *);
@@ -17,12 +17,12 @@ f32 func_80073A30(f32);
 extern s32 osTvType;
 extern T D_800BAC50[];
 
-extern Cam D_800BAB0C;
+extern Cam camState;
 static inline s16 frame_steps(s16 arg0) {
     u32 t;
     u32 d;
     s16 v;
-    d = getFrameCount() - D_800BAB0C.m90;
+    d = getFrameCount() - camState.m90;
     if (osTvType != 0) {
         t = d;
     } else {
@@ -39,7 +39,7 @@ static inline s16 frame_steps(s16 arg0) {
 }
 
 static inline void set_yaw(void) {
-    D_800BAB0C.m48 = wrapAngleDeg(func_80066FAC(D_800BAB0C.mAC - D_800BAB0C.m14, D_800BAB0C.m0C - D_800BAB0C.mA4) * 180.0f / 3.14159265358979323846 + 270.0);
+    camState.m48 = wrapAngleDeg(func_80066FAC(camState.mAC - camState.m14, camState.m0C - camState.mA4) * 180.0f / 3.14159265358979323846 + 270.0);
 }
 
 void func_80015048(void) {
@@ -52,25 +52,25 @@ void func_80015048(void) {
     func_8003C4EC(0);
     func_8006E5CC(&stick_x, &stick_y);
     yaw = 0.0f;
-    D_800BAB0C.m0C -= D_800BAB0C.mA4;
-    D_800BAB0C.m10 -= D_800BAB0C.mA8;
-    D_800BAB0C.m14 -= D_800BAB0C.mAC;
+    camState.m0C -= camState.mA4;
+    camState.m10 -= camState.mA8;
+    camState.m14 -= camState.mAC;
     if (func_8000E2EC() & 0x10) {
         rate = frame_steps(300);
     } else {
         rate = frame_steps(150);
     }
-    D_800BAB0C.m90 = getFrameCount();
+    camState.m90 = getFrameCount();
     if (stick_x < -5 || stick_x > 5) {
-        yaw = (f32) stick_x * -0.05 * D_800BAB0C.m60 / rate;
+        yaw = (f32) stick_x * -0.05 * camState.m60 / rate;
     }
-    if (D_800BAC50[D_800BAB0C.m96].type == 1.0f) {
-        if ((yaw > 0.0f && D_800BAB0C.m48 + yaw < D_800BAC50[D_800BAB0C.m96].hi) || (yaw < 0.0f && D_800BAB0C.m48 + yaw > D_800BAC50[D_800BAB0C.m96].lo)) {
-            func_80067500(yaw, &D_800BAB0C.m0C, &D_800BAB0C.m14);
+    if (D_800BAC50[camState.m96].type == 1.0f) {
+        if ((yaw > 0.0f && camState.m48 + yaw < D_800BAC50[camState.m96].hi) || (yaw < 0.0f && camState.m48 + yaw > D_800BAC50[camState.m96].lo)) {
+            rotateVec2Deg(yaw, &camState.m0C, &camState.m14);
         }
     } else {
-        if (D_800BAB0C.m48 + yaw > D_800BAC50[D_800BAB0C.m96].hi || D_800BAB0C.m48 + yaw < D_800BAC50[D_800BAB0C.m96].lo) {
-            func_80067500(yaw, &D_800BAB0C.m0C, &D_800BAB0C.m14);
+        if (camState.m48 + yaw > D_800BAC50[camState.m96].hi || camState.m48 + yaw < D_800BAC50[camState.m96].lo) {
+            rotateVec2Deg(yaw, &camState.m0C, &camState.m14);
         }
     }
     if (func_8003C2E4() == 1) {
@@ -87,46 +87,46 @@ void func_80015048(void) {
         f32 ny;
         f32 nz;
 
-        yaw = (f32) stick_y * -0.05 * D_800BAB0C.m60 * sign / rate;
+        yaw = (f32) stick_y * -0.05 * camState.m60 * sign / rate;
         angle = yaw * 3.14159265358979323846 / 180.0;
         c = cosRad(angle);
         s = sinRad(angle);
-        inv = 1.0f / sqrtf(10000.0f - D_800BAB0C.m10 * D_800BAB0C.m10);
-        ny = c * D_800BAB0C.m10 + s * (10000.0f - D_800BAB0C.m10 * D_800BAB0C.m10) * inv;
+        inv = 1.0f / sqrtf(10000.0f - camState.m10 * camState.m10);
+        ny = c * camState.m10 + s * (10000.0f - camState.m10 * camState.m10) * inv;
         if (ny >= -98.0f && ny <= 98.0f) {
-            nx = c * D_800BAB0C.m0C - s * D_800BAB0C.m0C * D_800BAB0C.m10 * inv;
-            nz = c * D_800BAB0C.m14 - s * ny * D_800BAB0C.m14 * inv;
-            D_800BAB0C.m10 = ny;
-            D_800BAB0C.m14 = nz;
-            D_800BAB0C.m0C = nx;
+            nx = c * camState.m0C - s * camState.m0C * camState.m10 * inv;
+            nz = c * camState.m14 - s * ny * camState.m14 * inv;
+            camState.m10 = ny;
+            camState.m14 = nz;
+            camState.m0C = nx;
         }
     }
     rate = 2.0f;
-    D_800BAB0C.m0C += D_800BAB0C.mA4;
-    D_800BAB0C.m10 += D_800BAB0C.mA8;
-    D_800BAB0C.m14 += D_800BAB0C.mAC;
+    camState.m0C += camState.mA4;
+    camState.m10 += camState.mA8;
+    camState.m14 += camState.mAC;
     if (func_8000E2EC() & 0x10) {
         rate = 1.0f;
     }
     if (func_8000E2EC() & 8) {
-        D_800BAB0C.m68 -= rate;
+        camState.m68 -= rate;
     }
     if (func_8000E2EC() & 4) {
-        D_800BAB0C.m68 += rate;
+        camState.m68 += rate;
     }
     if (func_8000E2E0() & 0x2000) {
-        func_8003E788(0x19);
+        fireWeapon(0x19);
     }
     {
-        s32 w = D_800BAC50[D_800BAB0C.m96].w;
-        if (D_800BAB0C.m68 > (w >> 16)) {
-            D_800BAB0C.m68 = w >> 16;
+        s32 w = D_800BAC50[camState.m96].w;
+        if (camState.m68 > (w >> 16)) {
+            camState.m68 = w >> 16;
         }
-        if (D_800BAB0C.m68 < (s16) w) {
-            D_800BAB0C.m68 = (s16) w;
+        if (camState.m68 < (s16) w) {
+            camState.m68 = (s16) w;
         }
     }
-    D_800BAB0C.m60 = D_800BAB0C.m68;
-    D_800BAB0C.m70 = (D_800BAB0C.m68 + 7.0f) / 62.0f;
+    camState.m60 = camState.m68;
+    camState.m70 = (camState.m68 + 7.0f) / 62.0f;
     set_yaw();
 }

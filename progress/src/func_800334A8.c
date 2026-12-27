@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B8F8(s32);                         /* extern */
+M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 D_80093CD0;
 extern s32 D_80093CD8;
 extern s32 areaCount;
 extern s32 D_800B9930;
 
 void func_800334A8(void) {
-    func_8006B8F8(D_80093CD0);
-    func_8006B8F8(D_800B9930);
+    taskPoolFree(D_80093CD0);
+    taskPoolFree(D_800B9930);
     if (D_80093CD8 != 0) {
-        func_8006B8F8(D_80093CD8);
+        taskPoolFree(D_80093CD8);
     }
     areaCount = 0;
 }

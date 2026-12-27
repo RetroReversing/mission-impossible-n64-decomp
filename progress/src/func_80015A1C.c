@@ -40,19 +40,19 @@ typedef struct {
     V lookTo;               /* B0 */
     V probe;                /* BC */
 } Cam;
-extern Cam D_800BAB08;
+extern Cam camFlags;
 extern s32 D_800BAD1C;
-#define C D_800BAB08
+#define C camFlags
 #define sqrtf __builtin_sqrtf
 u16 func_8000E2EC(void);
 void func_800166C4(void);
-void func_8001D4D8(s16);
+void moveCameraAlongPath(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
 s32 func_800334F8(s32, s32, s32, s32);
 f32 func_80066FAC(f32, f32);
 f32 cosRad(f32);
 f32 sinRad(f32);
-void func_80067500(f32, f32 *, f32 *);
+void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 s32 getFrameCount(void);
 f32 func_80073A30(f32);
@@ -67,7 +67,7 @@ static inline void offset(f32 *x, f32 *z, f32 a, f32 b) {
     }
     *x = a;
     *z = b;
-    func_80067500(C.yaw, x, z);
+    rotateVec2Deg(C.yaw, x, z);
 }
 
 static inline void set_eye(f32 x, f32 y, f32 z) {
@@ -173,9 +173,9 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
         C.look.y = C.probe.y;
         C.look.z = C.probe.z;
     } else if (C.b8B == 0) {
-        func_8001D4D8(arg0);
+        moveCameraAlongPath(arg0);
     } else {
-        func_8001D4D8(arg0 * 4);
+        moveCameraAlongPath(arg0 * 4);
     }
     if (C.actor->id == 0x93 || C.actor->id == 0x72 || C.actor->id == 0xAD || C.actor->id == 0x77) {
         if ((C.mode & 8) && D_800BAD1C != 0 && (C.mode & 1) && (C.b89 != 0 || C.b88 == 1)) {

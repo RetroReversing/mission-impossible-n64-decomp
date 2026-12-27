@@ -7,7 +7,7 @@ u8 func_80002624(void *, s32);
 f32 wrapAngleDeg(f32);
 f32 cosRad(f32);
 f32 sinRad(f32);
-void func_80067500(f32, f32 *, f32 *);
+void rotateVec2Deg(f32, f32 *, f32 *);
 void func_8006794C(f32, f32 *, f32 *);
 f32 sqrtf(f32);
 #define ABS(x) (((x) < 0.0f) ? -(x) : (x))
@@ -43,7 +43,7 @@ V sweepHitBodyCylinder(Obj *o, SweepState *sweep) {
     lo = topY - 7.0f;
     dx = c.x - sweep->start.x;
     dz = c.z - sweep->start.z;
-    func_80067500(-sweep->ang, &dx, &dz);
+    rotateVec2Deg(-sweep->ang, &dx, &dz);
     sweep->hit.y = dz * sweep->riseRate;
     sweep->hit.y += sweep->start.y;
     if (lo - bottomY < 10.0f) {
@@ -86,7 +86,7 @@ V sweepHitBodyCylinder(Obj *o, SweepState *sweep) {
     sweep->index = 0;
     q.x = sweep->hit.x;
     q.z = sweep->hit.z;
-    func_80067500(o->ang, &q.x, &q.z);
+    rotateVec2Deg(o->ang, &q.x, &q.z);
     q.x += c.x;
     q.z += c.z;
     out.x = ABS(q.x - sweep->start.x);

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_80008E44(s32); /* matched callee */
 s32 func_8000C434(s32, s32); /* matched callee */
-s32 func_80007768(void *, s32);                     /* extern */
+s32 nudgePathTarget(void *, s32);                     /* extern */
 s32 func_80008A88(void *);                          /* extern */
 extern s32 pathGridWidth;
 extern s32 pathSearchGen;
@@ -32,7 +32,7 @@ void func_80008D5C(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x10) = 0;
     M2C_FIELD(arg0, u16 *, 4) = (u16) temp_hi;
     M2C_FIELD(arg0, u16 *, 6) = (u16) ((s32) M2C_FIELD(arg0, u16 *, 0xA) / (s32) pathGridWidth);
-    if (func_80007768(arg0, temp_hi) != 0) {
+    if (nudgePathTarget(arg0, temp_hi) != 0) {
         M2C_FIELD(arg0, u16 *, 0xA) = func_8000C434((s32) M2C_FIELD(arg0, u16 *, 4), (s32) M2C_FIELD(arg0, u16 *, 6));
         pathSearchGen = 0;
         if (func_80008A88(arg0) & 0xFF) {
