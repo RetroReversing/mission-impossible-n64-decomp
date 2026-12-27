@@ -3,7 +3,7 @@ typedef struct { s16 id, x, y, z; } Spot;
 Spot *getSpot(void *, s32);
 s32 findInteractor(s32, s32);
 Actor *getActor(s32);
-s32 func_80062734(void *);
+s32 getInteractorList(void *);
 s16 scriptStackTop(s32, s32);
 f64 sqrt(f64);
 extern void *spotList;
@@ -20,15 +20,15 @@ s16 getRefDistance(void *arg0, s32 arg1) {
 
     switch (scriptStackTop(arg1, 4)) {
     case 1:
-        a = getActor(findInteractor(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
-        b = getActor(findInteractor(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 3)));
+        a = getActor(findInteractor(getInteractorList(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
+        b = getActor(findInteractor(getInteractorList(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 3)));
         dx = a->x - b->x;
         dx = dx * dx;
         dz = a->z - b->z;
         dz = dz * dz;
         return (u32) sqrt(dx + dz);
     case 2:
-        a = getActor(findInteractor(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
+        a = getActor(findInteractor(getInteractorList(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
         spot = getSpot(spotList, scriptStackTop(arg1, 3) & 0xFFFF);
         dx = a->x - spot->x;
         dx = dx * dx;
@@ -36,12 +36,12 @@ s16 getRefDistance(void *arg0, s32 arg1) {
         dz = dz * dz;
         return (u32) sqrt(dx + dz);
     case 0:
-        a = getActor(findInteractor(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
+        a = getActor(findInteractor(getInteractorList(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
         scriptStackTop(arg1, 3);
         return (u32) sqrt(a->dist);
     case 3:
-        a = getActor(findInteractor(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
-        b = getActor(findInteractor(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 3)));
+        a = getActor(findInteractor(getInteractorList(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
+        b = getActor(findInteractor(getInteractorList(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 3)));
         dx = a->x - b->x;
         dx = dx * dx;
         dy = a->y - b->y;
@@ -50,7 +50,7 @@ s16 getRefDistance(void *arg0, s32 arg1) {
         dz = dz * dz;
         return (u32) sqrt(dx + dy + dz);
     case 4:
-        a = getActor(findInteractor(func_80062734(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
+        a = getActor(findInteractor(getInteractorList(*(void **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
         spot = getSpot(spotList, scriptStackTop(arg1, 3) & 0xFFFF);
         dx = a->x - spot->x;
         dx = dx * dx;

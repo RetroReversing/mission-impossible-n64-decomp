@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 extern s32 pathGridWidth;
-extern s32 D_800A9238;
+extern s32 pathCellFlagGrid;
 
 void func_80006E9C(s32 arg0, s32 arg1, M2C_UNK arg2) {
     u8 *temp_v1;
 
-    temp_v1 = D_800A9238 + ((arg0 & 0xFFFF) + ((arg1 & 0xFFFF) * pathGridWidth));
+    temp_v1 = pathCellFlagGrid + ((arg0 & 0xFFFF) + ((arg1 & 0xFFFF) * pathGridWidth));
     *temp_v1 &= ~arg2;
 }

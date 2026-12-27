@@ -28,7 +28,7 @@ extern s32 D_80093EC4;
 extern s32 D_80093EE8;
 extern s16 screenShakeOn;
 extern s32 playerFlags;
-extern s32 D_800A9238;
+extern s32 pathCellFlagGrid;
 
 static inline u8 hasFlag(s32 f) { if (playerFlags & f) { return 1; } return 0; }
 
@@ -67,7 +67,7 @@ void func_8003CF00(s16 arg0) {
         func_8006EBC8(0);
         D_80093EE8 = 0;
         screenShakeOn = 0;
-        ((u8 *) D_800A9238)[*(u16 *) (getPlayer() + 0x78)] &= 0xFE;
+        ((u8 *) pathCellFlagGrid)[*(u16 *) (getPlayer() + 0x78)] &= 0xFE;
     }
     D_80093D50 = 0;
     D_80093D54 = 0;

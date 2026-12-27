@@ -12,7 +12,7 @@ s32 func_8003DE34(void);
 s16 func_80053C0C(void *, u16);
 f32 func_80054560(u16);
 f32 func_80066FAC(f32, f32);
-void func_8006794C(f32, f32 *, f32 *);
+void rotateVecXZ(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 f32 sqrtf(f32);
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
@@ -105,7 +105,7 @@ s32 func_800200B0(Actor *arg0, Actor *arg1, V3 *arg2) {
     d = wrapAngleDeg(func_80066FAC(dx, dz) * 180.0f / 3.14159265358979323846 - 90.0);
     dx = r + 1.0f;
     dz = 0.0f;
-    func_8006794C(d, &dx, &dz);
+    rotateVecXZ(d, &dx, &dz);
     dx += b.x;
     dz += b.z;
     arg2->x = dx - a.x;

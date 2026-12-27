@@ -10,7 +10,7 @@ typedef struct {
     s8 mB6;
     s8 mB7;
 } Rec;
-void func_8000ED7C(FV3 *);
+void getCamLookVec(FV3 *);
 f32 wrapAngleDeg(f32);
 u32 getFrameCount(void);
 void addDepthSortEntry(Rec *, s32);
@@ -52,7 +52,7 @@ void func_800306A4(Packet **arg0) {
     } else {
         D_80093BE8 = D_80093BE4;
     }
-    func_8000ED7C(&dir);
+    getCamLookVec(&dir);
     guLookAtF(&D_80093BF8, 0.0f, 0.0f, 0.0f, -dir.x, 0.0f, dir.z, 0.0f, 1.0f, 0.0f);
     ang = wrapAngleDeg(func_80066FAC(dir.y, __builtin_sqrtf(dir.x * dir.x + dir.z * dir.z)) * 180.0f / 3.14159265358979323846) * 3.14159265358979323846 / 180.0;
     s = sinRad(ang);

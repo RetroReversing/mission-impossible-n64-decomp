@@ -1,6 +1,6 @@
 s32 findInteractor(s32, s32);
 s32 getActor(s32);
-int func_80062734(char *);
+int getInteractorList(char *);
 s16 func_8001DBA0(s32, s32, s32 *, s16);
 s16 scriptStackTop(s32, s32);
 
@@ -13,9 +13,9 @@ s16 func_80058E74(void *arg0, s32 arg1) {
 
     sp10[0] = 0;
     sp10[2] = 0;
-    temp_s0_2 = func_80062734(*(s8 **)((s8 *)arg0 + 0xAC));
+    temp_s0_2 = getInteractorList(*(s8 **)((s8 *)arg0 + 0xAC));
     temp_s2 = getActor(findInteractor(temp_s0_2, (s32) scriptStackTop(arg1, 2)));
-    temp_s0_3 = func_80062734(*(s8 **)((s8 *)arg0 + 0xAC));
+    temp_s0_3 = getInteractorList(*(s8 **)((s8 *)arg0 + 0xAC));
     temp_s0 = getActor(findInteractor(temp_s0_3, (s32) scriptStackTop(arg1, 3)));
     return func_8001DBA0(temp_s2, temp_s0, sp10, scriptStackTop(arg1, 4));
 }

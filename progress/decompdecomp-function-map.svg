@@ -323,7 +323,7 @@
 <g><title>func_80009200: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80009444: {&#x27;matched&#x27;: 1}</title>
+<g><title>traceGridLine: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80009780: {&#x27;matched&#x27;: 1}</title>
@@ -572,7 +572,7 @@
 <g><title>func_8000EAC0: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EACC: {&#x27;matched&#x27;: 1}</title>
+<g><title>getViewDist: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000EAD8: {&#x27;matched&#x27;: 1}</title>
@@ -626,13 +626,13 @@
 <g><title>func_8000ED48: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000ED64: {&#x27;matched&#x27;: 1}</title>
+<g><title>getProjMatrix: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000ED70: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000ED7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getCamLookVec: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000EDDC: {&#x27;matched&#x27;: 1}</title>
@@ -812,7 +812,7 @@
 <g><title>func_8001940C: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001941C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCameraMatrices: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateCamera: {&#x27;matched&#x27;: 1}</title>
@@ -998,7 +998,7 @@
 <g><title>func_80024FAC: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002515C: {&#x27;matched&#x27;: 1}</title>
+<g><title>screenToRay: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002549C: {&#x27;matched&#x27;: 1}</title>
@@ -2729,7 +2729,7 @@
 <g><title>getRefDistance: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80058260: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkActorSight: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checkSightCondition: {&#x27;matched&#x27;: 1}</title>
@@ -3500,7 +3500,7 @@
 <g><title>func_8006272C: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062734: {&#x27;matched&#x27;: 1}</title>
+<g><title>getInteractorList: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006273C: {&#x27;matched&#x27;: 1}</title>
@@ -3674,7 +3674,7 @@
 <g><title>rotateVec2Deg: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006794C: {&#x27;matched&#x27;: 1}</title>
+<g><title>rotateVecXZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80067A18: {&#x27;matched&#x27;: 1}</title>

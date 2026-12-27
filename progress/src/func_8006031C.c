@@ -1,6 +1,6 @@
 s32 findInteractor(s32, s16);
 s32 getActor(void *);
-int func_80062734(char *);
+int getInteractorList(char *);
 s32 objSetPosition(s32, f32 *);
 s16 scriptStackTop(s32, s32);
 
@@ -31,10 +31,10 @@ void func_8006031C(void *arg0, s32 arg1) {
     s32 temp_s0_2;
     s32 v;
 
-    temp_s0 = func_80062734(((Rec_arg0 *)arg0)->mAC);
+    temp_s0 = getInteractorList(((Rec_arg0 *)arg0)->mAC);
     v = findInteractor(temp_s0, scriptStackTop(arg1, 2));
     temp_s1 = getActor((void *)v);
-    temp_s0_2 = func_80062734(((Rec_arg0 *)arg0)->mAC);
+    temp_s0_2 = getInteractorList(((Rec_arg0 *)arg0)->mAC);
     v = findInteractor(temp_s0_2, scriptStackTop(arg1, 3));
     temp_a0 = getActor((void *)v);
     if (((Rec_s1 *)temp_s1)->m12 == 0 && ((Rec_a0 *)temp_a0)->m12 == 1) {

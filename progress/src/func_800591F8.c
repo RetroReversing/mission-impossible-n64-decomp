@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 findInteractor(s32, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
-int func_80062734(char *); /* matched callee */
+int getInteractorList(char *); /* matched callee */
 f32 wrapAngleDeg(f32); /* matched callee */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 f32 func_80066FAC(f32, f32);                        /* extern */
@@ -31,9 +31,9 @@ s16 func_800591F8(void *arg0, M2C_UNK arg1) {
     s32 temp_s1;
     void *temp_v0;
 
-    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
+    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
     temp_s1 = getActor((void *)findInteractor(temp_s0, (s32) scriptStackTop(arg1, 2)));
-    temp_s0_2 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
+    temp_s0_2 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
     temp_v0 = (void *)getActor((void *)findInteractor(temp_s0_2, (s32) scriptStackTop(arg1, 3)));
     return (s16) (s32) wrapAngleDeg((f32) ((f64) (func_80066FAC(M2C_FIELD(temp_s1, f32 *, 0x18) - M2C_FIELD(temp_v0, f32 *, 0x18), M2C_FIELD(temp_s1, f32 *, 0x20) - M2C_FIELD(temp_v0, f32 *, 0x20)) * 180.0f) / D_800922D0));
 }

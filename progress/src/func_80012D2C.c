@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 f32 func_800673E0(f32);                             /* extern */
 M2C_UNK func_80068368(void *);                      /* extern */
-extern u8 D_800862A0;
+extern u8 aspectRatioIdx;
 extern u8 D_800862A1;
 extern f64 D_800913C0;
 extern f64 D_800913C8;
@@ -38,18 +38,18 @@ void func_80012D2C(void *arg0) {
     f32 temp_fv0_2;
     f32 var_fv1;
 
-    if ((D_800BAB60 != D_800BAB64) || (D_800862A1 != D_800862A0)) {
+    if ((D_800BAB60 != D_800BAB64) || (D_800862A1 != aspectRatioIdx)) {
         temp_fv0 = func_800673E0((f32) (((f64) (D_800BAB60 / 2.0f) * D_800913C0) / D_800913C8));
         var_fv1 = 2.7777777f;
         temp_fv0 = temp_fv0 * temp_fv0;
-        if (D_800862A0 != 0) {
+        if (aspectRatioIdx != 0) {
             var_fv1 = 4.160494f;
         }
 join_0:
         viewConeThreshold = 1.0f / ((temp_fv0 * var_fv1) + 1.0f);
         { u8 *pg_; do { pg_ = &D_800862A1; } while (0);
         D_800BAB64 = D_800BAB60;
-        *pg_ = D_800862A0; }
+        *pg_ = aspectRatioIdx; }
     do { once_0 = 0; } while (0); if (once_0) goto join_0;
     }
     M2C_FIELD(arg0, f32 *, 0) = (f32) (camState - viewOrigin);

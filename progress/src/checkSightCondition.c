@@ -5,7 +5,7 @@ typedef struct { s16 id, x, y, z; } Spot;
 Spot *getSpot(void *, s32);
 s32 findInteractor(s32, s32);
 Actor *getActor(s32);
-s32 func_80062734(void *);
+s32 getInteractorList(void *);
 u8 moveBlocked(VecF *, VecF *, s32);
 s16 scriptStackTop(s32, s32);
 u8 isInCone(f32, s16, s16, f32, s16, s16);
@@ -26,8 +26,8 @@ s32 checkSightCondition(void *script, s32 argBase) {
     condKind = scriptStackTop(argBase, 4);
     switch (condKind) {
     case 1:
-        actor = getActor(findInteractor(func_80062734(*(void **)((u8 *)script + 0xAC)), scriptStackTop(argBase, 2)));
-        target = getActor(findInteractor(func_80062734(*(void **)((u8 *)script + 0xAC)), scriptStackTop(argBase, 3)));
+        actor = getActor(findInteractor(getInteractorList(*(void **)((u8 *)script + 0xAC)), scriptStackTop(argBase, 2)));
+        target = getActor(findInteractor(getInteractorList(*(void **)((u8 *)script + 0xAC)), scriptStackTop(argBase, 3)));
         if (isInCone(90.0f, actor->x, actor->z, actor->angle + scriptStackTop(argBase, 5), target->x, target->z)) {
             place = actor->place;
             from.x = place->x;
@@ -47,7 +47,7 @@ s32 checkSightCondition(void *script, s32 argBase) {
         }
         return 0;
     case 2:
-        actor = getActor(findInteractor(func_80062734(*(void **)((u8 *)script + 0xAC)), scriptStackTop(argBase, 2)));
+        actor = getActor(findInteractor(getInteractorList(*(void **)((u8 *)script + 0xAC)), scriptStackTop(argBase, 2)));
         spot = getSpot(spotList, scriptStackTop(argBase, 3) & 0xFFFF);
         if (isInCone(90.0f, actor->x, actor->z, actor->angle + scriptStackTop(argBase, 5), spot->x, spot->z)) {
             from.x = actor->x;

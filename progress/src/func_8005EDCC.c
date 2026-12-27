@@ -2,7 +2,7 @@ void objSetFlags(void *, s32);
 void func_800040A0(void *, s32);
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
-int func_80062734(char *);
+int getInteractorList(char *);
 void objClearFlags(void *, s32);
 s16 scriptStackTop(s32, s32);
 
@@ -11,7 +11,7 @@ void func_8005EDCC(void *arg0, s32 arg1) {
     void *p;
     s32 r;
 
-    t0 = func_80062734(*(char **)((s8 *)arg0 + 0xAC));
+    t0 = getInteractorList(*(char **)((s8 *)arg0 + 0xAC));
     r = scriptStackTop(arg1, 2);
     p = (void *) getActor((void *) findInteractor(t0, (s16) r));
     if (*(u8 *)((s8 *)p + 0x12) == 1) {

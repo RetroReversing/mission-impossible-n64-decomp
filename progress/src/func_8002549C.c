@@ -16,12 +16,12 @@ void func_8002549C(s16 arg0, s32 arg1, s32 arg2, Ray *r, Obj *o, s32 spread) {
     u32 id;
 
     if (o == NULL) {
-        func_8002515C(arg1, arg2, r, spread);
+        screenToRay(arg1, arg2, r, spread);
         return;
     }
     id = (u16)arg0;
     if (o->h12 == 0 && (((id >> 5) & 1 & (arg0 < 0x40)) || ((id >> 8) & 1 & (arg0 < 0x200)))) {
-        func_8002515C(arg1, arg2, r, spread);
+        screenToRay(arg1, arg2, r, spread);
         if (spread == 0) return;
         a = (s16)func_8006BEC4() / 65535.0f * spread;
         b = (s16)func_8006BEC4() / 65535.0f * spread;

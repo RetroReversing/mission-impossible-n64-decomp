@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern s32 pathGridWidth;
-extern s32 D_800A9238;
+extern s32 pathCellFlagGrid;
 
 s32 func_80006ED8(s32 arg0, s32 arg1) {
     s32 var_t1;
@@ -25,9 +25,9 @@ s32 func_80006ED8(s32 arg0, s32 arg1) {
     void *temp_v1;
     void *temp_v1_2;
 
-    temp_a2 = D_800A9238 + arg0;
+    temp_a2 = pathCellFlagGrid + arg0;
     var_t1 = 0;
-    if ((M2C_FIELD(temp_a2, u8 *, 0) & arg1) || (temp_v1 = (arg0 - pathGridWidth) + D_800A9238, ((M2C_FIELD(temp_v1, u8 *, -1) & arg1) != 0)) || (M2C_FIELD(temp_v1, u8 *, 0) & arg1) || (M2C_FIELD(temp_v1, u8 *, 1) & arg1) || (M2C_FIELD(temp_a2, u8 *, -1) & arg1) || (M2C_FIELD(temp_a2, u8 *, 1) & arg1) || (temp_v1_2 = arg0 + pathGridWidth + D_800A9238, ((M2C_FIELD(temp_v1_2, u8 *, -1) & arg1) != 0)) || (M2C_FIELD(temp_v1_2, u8 *, 0) & arg1) || (M2C_FIELD(temp_v1_2, u8 *, 1) & arg1)) {
+    if ((M2C_FIELD(temp_a2, u8 *, 0) & arg1) || (temp_v1 = (arg0 - pathGridWidth) + pathCellFlagGrid, ((M2C_FIELD(temp_v1, u8 *, -1) & arg1) != 0)) || (M2C_FIELD(temp_v1, u8 *, 0) & arg1) || (M2C_FIELD(temp_v1, u8 *, 1) & arg1) || (M2C_FIELD(temp_a2, u8 *, -1) & arg1) || (M2C_FIELD(temp_a2, u8 *, 1) & arg1) || (temp_v1_2 = arg0 + pathGridWidth + pathCellFlagGrid, ((M2C_FIELD(temp_v1_2, u8 *, -1) & arg1) != 0)) || (M2C_FIELD(temp_v1_2, u8 *, 0) & arg1) || (M2C_FIELD(temp_v1_2, u8 *, 1) & arg1)) {
         var_t1 = 1;
     }
     return var_t1;

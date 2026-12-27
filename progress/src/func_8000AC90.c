@@ -22,7 +22,7 @@ extern s32 pathGridWidth;
 extern s32 pathSearchGen;
 extern s32 D_800A98C0;
 extern u8 blockedMask;
-extern u8 *D_800A9238;
+extern u8 *pathCellFlagGrid;
 extern f32 pathGrid;
 extern f32 D_800A9218;
 extern s32 D_800A9230;
@@ -149,7 +149,7 @@ void func_8000AC90(Ent *e) {
         }
         v = func_80008598(cell, e->angle, 4);
         if (v != -1 && v != p->route[p->cur] && v != p->route[p->n - 1]) {
-            if (!(D_800A9238[v] & 0x1E)) {
+            if (!(pathCellFlagGrid[v] & 0x1E)) {
                 insert(p, v);
             } else {
                 s32 w = func_80008834(cell, e->angle, 4);

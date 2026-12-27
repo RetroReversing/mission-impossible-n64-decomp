@@ -11,7 +11,7 @@ void objSetPosition(void *, V3 *);
 void func_80054FE8(Anim *);
 Ent *getPlayer(void);
 void func_80004374(Ent *, S3 *);
-extern u8 *D_800A9238;
+extern u8 *pathCellFlagGrid;
 
 void func_80004640(Ent *a, Ent *b, s16 r) {
     S3 t;
@@ -50,7 +50,7 @@ void func_80004640(Ent *a, Ent *b, s16 r) {
         if (!moveBlocked(&a->pos, &p, 1) && !moveBlocked(&c1, &e1, 1) && !moveBlocked(&c2, &e2, 1)
             && !moveBlocked(&c3, &e3, 1) && !moveBlocked(&c4, &e4, 1)) {
             if (a->type == 0) {
-                D_800A9238[func_8000C090(&a->pos)] &= ~4;
+                pathCellFlagGrid[func_8000C090(&a->pos)] &= ~4;
                 func_80054268(a->anim, &p);
                 a->pos.x = p.x; a->pos.y = p.y; a->pos.z = p.z;
             } else {
@@ -85,7 +85,7 @@ void func_80004640(Ent *a, Ent *b, s16 r) {
         if (!moveBlocked(&b->pos, &p, 1) && !moveBlocked(&c1, &e1, 1) && !moveBlocked(&c2, &e2, 1)
             && !moveBlocked(&c3, &e3, 1) && !moveBlocked(&c4, &e4, 1)) {
             if (b->type == 0) {
-                D_800A9238[func_8000C090(&b->pos)] &= ~4;
+                pathCellFlagGrid[func_8000C090(&b->pos)] &= ~4;
                 func_80054268(b->anim, &p);
                 b->pos.x = p.x; b->pos.y = p.y; b->pos.z = p.z;
             } else {

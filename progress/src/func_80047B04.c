@@ -8,7 +8,7 @@ void func_80063038();
 s32 updateObjects();
 s32 func_80002750();
 s32 func_80019198();
-s32 func_8001941C();
+s32 updateCameraMatrices();
 s32 func_8002BE60();
 s32 func_80033C6C();
 s32 func_80033F54();
@@ -34,7 +34,7 @@ void func_80047B04(s32 arg0) {
     s32 *var_v1;
     f32 temp_fv0;
 
-    func_8001941C();
+    updateCameraMatrices();
     func_8000EC48(&sp18, &sp1C, &sp20);
     temp_fv0 = func_8000EC98();
     func_8004717C((f64) temp_fv0);

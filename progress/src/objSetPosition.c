@@ -2,7 +2,7 @@ void func_80054FE8(void *);
 s32 func_8000C090(void *);
 void func_80028934(void *);
 void func_80054268(void *, void *);
-extern s32 D_800A9238;
+extern s32 pathCellFlagGrid;
 
 void objSetPosition(void *arg0, void *arg1) {
     u8 *temp_v1;
@@ -10,7 +10,7 @@ void objSetPosition(void *arg0, void *arg1) {
     void *temp_a0;
 
     if (*(u8 *)((s8 *)arg0 + 0x12) == 0) {
-        temp_v1 = (u8 *)(D_800A9238 + (func_8000C090((s8 *)arg0 + 0x18) & 0xFFFF));
+        temp_v1 = (u8 *)(pathCellFlagGrid + (func_8000C090((s8 *)arg0 + 0x18) & 0xFFFF));
         *temp_v1 &= 0xFB;
         func_80054268(*(void **)((s8 *)arg0 + 4), arg1);
         *(f32 *)((s8 *)arg0 + 0x18) = *(f32 *)arg1;

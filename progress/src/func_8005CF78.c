@@ -20,7 +20,7 @@ s32 getSpot(void *, s32); /* matched callee */
 s32 func_80046764(s32, s32); /* matched callee */
 s32 findInteractor(s32, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
-int func_80062734(char *); /* matched callee */
+int getInteractorList(char *); /* matched callee */
 M2C_UNK func_80009780(s32, s32, s16);               /* extern */
 M2C_UNK func_80009A88(s32, s32, s16);               /* extern */
 M2C_UNK initEntityPath(s32, s32, s16);               /* extern */
@@ -36,7 +36,7 @@ void func_8005CF78(void *arg0, M2C_UNK arg1) {
     s32 temp_s0_5;
     s32 temp_s2;
 
-    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
+    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
     temp_s2 = getActor(findInteractor(temp_s0, (s32) scriptStackTop(arg1, 2)));
     if ((scriptStackTop(arg1, 4) << 0x10) == 0) {
         temp_s0_2 = getSpot(spotList, scriptStackTop(arg1, 3) & 0xFFFF);
@@ -44,7 +44,7 @@ void func_8005CF78(void *arg0, M2C_UNK arg1) {
         return;
     }
     if (scriptStackTop(arg1, 4) == 1) {
-        temp_s0_3 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
+        temp_s0_3 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
         temp_s0_4 = getActor(findInteractor(temp_s0_3, (s32) scriptStackTop(arg1, 3)));
         func_80009A88(temp_s2, temp_s0_4, scriptStackTop(arg1, 5));
         return;

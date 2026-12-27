@@ -1,8 +1,8 @@
 extern s32 pathGridWidth;
 extern f64 D_80091270;
-extern s32 D_800A9238;
+extern s32 pathCellFlagGrid;
 
-#define BYTE_AT(i) (*((u8 *)D_800A9238 + (i)))
+#define BYTE_AT(i) (*((u8 *)pathCellFlagGrid + (i)))
 
 s32 func_80008834(s32 arg0, f32 arg1, s32 arg2) {
     s32 idx_1;

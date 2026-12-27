@@ -1,14 +1,14 @@
 s16 scriptStackTop(void *, s32);
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
-int func_80062734(char *);
+int getInteractorList(char *);
 s32 getFrameCount(void);
 s32 func_8000FD40(s16, s32, s16, s16, s16, s16, s16, s16, s32);
 extern s32 osTvType;
 void func_8005E0E4(void *arg0, void *arg1) {
     s32 obj;
     s32 p;
-    obj = getActor((void *) findInteractor(func_80062734(*(char **) ((u8 *) arg0 + 0xAC)), scriptStackTop(arg1, 3)));
+    obj = getActor((void *) findInteractor(getInteractorList(*(char **) ((u8 *) arg0 + 0xAC)), scriptStackTop(arg1, 3)));
     
     if (scriptStackTop(arg1, 0xA) != -1) {
         if (osTvType != 0) {

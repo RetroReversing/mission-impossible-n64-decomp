@@ -47,7 +47,7 @@ void func_80054268(void *, V3 *);
 void rotateVec2Deg(f32, f32 *, f32 *);
 extern s32 osTvType;
 extern u32 objFrameTime;
-extern Grid D_800A9238;
+extern Grid pathCellFlagGrid;
 extern Slot *D_800BA97C;
 
 void func_800007BC(Actor *a) {
@@ -64,7 +64,7 @@ void func_800007BC(Actor *a) {
 
     body = a->body;
     if (a->active != 0) {
-        D_800A9238.cells[func_8000C090(&a->pos)] &= 0xFB;
+        pathCellFlagGrid.cells[func_8000C090(&a->pos)] &= 0xFB;
     }
     func_80053DB4(body);
     func_80006D10(body, objFrameTime);
@@ -314,7 +314,7 @@ void func_800007BC(Actor *a) {
         } else {
             v.y += h;
         }
-        D_800A9238.cells[func_8000C090(&v)] |= 4;
+        pathCellFlagGrid.cells[func_8000C090(&v)] |= 4;
     }
     if (!func_800025F0(a, 2)) {
         func_80054268(body, &v);

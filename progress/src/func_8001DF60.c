@@ -26,7 +26,7 @@ f32 func_800684CC(f32, f32, f32);
 f32 sqrtf(f32);
 extern u8 D_800A7A50;
 typedef struct { u8 *cells; } Grid;
-extern Grid D_800A9238;
+extern Grid pathCellFlagGrid;
 extern u16 D_800A986A;
 typedef struct { Wall *walls; s16 **areas; } Walls;
 extern Walls collisionBoxes;
@@ -56,7 +56,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
 
     arg0->hit = 0;
     body = arg0->body;
-    D_800A9238.cells[arg0->cell] &= 0xFE;
+    pathCellFlagGrid.cells[arg0->cell] &= 0xFE;
     ret = 0;
     pts[0].x = (arg0->pos.x + body->p[0].x) / 2.0f;
     pts[0].y = arg0->pos.y;
@@ -237,7 +237,7 @@ list++;
     cell.z = (s16) pos.z + arg1->z;
     worldToCell(&cell);
     if (!func_8003DE34()) {
-        D_800A9238.cells[cell.y] |= 1;
+        pathCellFlagGrid.cells[cell.y] |= 1;
     }
     D_800BA8FA = 0;
     D_800A7A50 = 0;

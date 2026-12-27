@@ -15,7 +15,7 @@ typedef struct ScriptStack {
     s32 n;
 } ScriptStack;
 
-s32 func_80062734(Interactor *);
+s32 getInteractorList(Interactor *);
 Interactor *findInteractor(s32, s32);
 u16 func_8005B410(s32, u16, u16);
 void taskSetFlag(Interactor *, s32, s32);
@@ -40,7 +40,7 @@ extern void (*D_8008C514)(Interactor *, ScriptStack *, s32 *);
 #define STACK func_80062898(arg0)
 #define POP() func_80062924(stack)
 #define PUSH(x) func_800628C4(stack, x)
-#define OTHER(id) findInteractor(func_80062734(arg0), id)
+#define OTHER(id) findInteractor(getInteractorList(arg0), id)
 
 s32 func_80061314(Interactor *arg0, u16 *arg1) {
     switch (*CODE) {
@@ -100,7 +100,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         u16 id;
         stack = STACK;
         id = POP();
-        PUSH(func_8005B410(func_80062734(arg0), POP(), id));
+        PUSH(func_8005B410(getInteractorList(arg0), POP(), id));
         *arg1 += 1;
         break;
     }
@@ -109,7 +109,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         u16 id;
         stack = STACK;
         id = POP();
-        PUSH(func_8005B410(func_80062734(arg0), scriptStackTop(stack, 1), id));
+        PUSH(func_8005B410(getInteractorList(arg0), scriptStackTop(stack, 1), id));
         *arg1 += 1;
         break;
     }
@@ -120,8 +120,8 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         stack = STACK;
         var = POP();
         id = POP();
-        func_8006273C(OTHER(id), func_8005B410(func_80062734(arg0), id, var));
-        PUSH(*func_800627DC(OTHER(id), func_8005B410(func_80062734(arg0), id, var)));
+        func_8006273C(OTHER(id), func_8005B410(getInteractorList(arg0), id, var));
+        PUSH(*func_800627DC(OTHER(id), func_8005B410(getInteractorList(arg0), id, var)));
         *arg1 += 1;
         break;
     }

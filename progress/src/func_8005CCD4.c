@@ -3,7 +3,7 @@ s32 func_800025F0(void *, s32);
 s32 findInteractor(s32, s32);
 s8 func_800625DC(void *, s32);
 s32 getActor(void *);
-int func_80062734(char *);
+int getInteractorList(char *);
 s32 func_800536B0(s32, s16, s32);
 s32 taskSetFlag(void *, s32, s32);
 s16 scriptStackTop(s32, s32);
@@ -13,7 +13,7 @@ void func_8005CCD4(void *arg0, s32 arg1) {
     void *temp_a0;
     void *temp_v0;
 
-    temp_s0 = func_80062734(*(char **)((u8 *)arg0 + 0xAC));
+    temp_s0 = getInteractorList(*(char **)((u8 *)arg0 + 0xAC));
     temp_v0 = (void *) getActor((void *) findInteractor(temp_s0, (s32) scriptStackTop(arg1, 2)));
     if (*(s32 *)((u8 *)temp_v0 + 4) != 0) {
         temp_a0 = *(void **)temp_v0;

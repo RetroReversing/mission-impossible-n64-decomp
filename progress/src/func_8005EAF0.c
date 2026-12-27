@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void objSetFlags(void *, s32); /* matched callee */
 s32 findInteractor(s32, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
-int func_80062734(char *); /* matched callee */
+int getInteractorList(char *); /* matched callee */
 M2C_UNK objClearFlags(void *, M2C_UNK);             /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
@@ -32,7 +32,7 @@ void func_8005EAF0(void *arg0, M2C_UNK arg1) {
     void *temp_s4;
     void *temp_v0;
 
-    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
+    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
     temp_v0 = getActor(findInteractor(temp_s0, (s32) scriptStackTop(arg1, 2)));
     temp_v1 = M2C_FIELD(temp_v0, u8 *, 0x12);
     if (temp_v1 == 1) {
@@ -41,7 +41,7 @@ void func_8005EAF0(void *arg0, M2C_UNK arg1) {
             M2C_FIELD(temp_s4, s32 *, 0xAC) = 0;
             return;
         }
-        temp_s0_2 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
+        temp_s0_2 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
             M2C_FIELD(temp_s4, s32 *, 0xAC) = getActor(findInteractor(temp_s0_2, (s32) scriptStackTop(arg1, 3)));
         return;
     }
@@ -50,7 +50,7 @@ void func_8005EAF0(void *arg0, M2C_UNK arg1) {
             objClearFlags(temp_v0, 0x4000);
             return;
         }
-        temp_s0_3 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
+        temp_s0_3 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
             temp_v0_2 = getActor(findInteractor(temp_s0_3, (s32) scriptStackTop(arg1, 3)));
         M2C_FIELD(temp_s4, s32 *, 0xAC) = temp_v0_2;
         objSetFlags(temp_v0, 0x4000);

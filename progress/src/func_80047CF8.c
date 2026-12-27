@@ -32,7 +32,7 @@ void func_8000EE64(void);
 void func_80010FF0(Obj *, f32, f32, f32);
 void func_800136D4(s32);
 void func_80014080(void);
-void func_8001941C(Cmd **);
+void updateCameraMatrices(Cmd **);
 void func_8001DA88(s32);
 void func_8001DB74(void);
 void func_80026980(void);
@@ -158,7 +158,7 @@ static inline void drawBlank(void) {
 
     func_8006C494(&gfx);
     func_8006C3A4(&gfx);
-    func_8001941C(&gfx);
+    updateCameraMatrices(&gfx);
     func_8006C0D8(gfx);
 }
 

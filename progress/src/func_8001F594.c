@@ -5,7 +5,7 @@ extern V3 pathGrid;
 extern s32 D_800A9228;
 extern s32 D_800A922C;
 extern s32 D_800A9230;
-extern u8 *D_800A9238;
+extern u8 *pathCellFlagGrid;
 
 void func_8001F594(Actor *arg0) {
     SV3 v;
@@ -29,6 +29,6 @@ void func_8001F594(Actor *arg0) {
         v.z = D_800A922C - 1;
     }
     v.y = v.x + v.z * D_800A9228;
-    D_800A9238[arg0->cell] &= ~0x10;
+    pathCellFlagGrid[arg0->cell] &= ~0x10;
     arg0->cell = v.y;
 }

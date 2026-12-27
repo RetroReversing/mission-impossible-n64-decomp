@@ -8,7 +8,7 @@ f32 wrapAngleDeg(f32);
 f32 cosRad(f32);
 f32 sinRad(f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
-void func_8006794C(f32, f32 *, f32 *);
+void rotateVecXZ(f32, f32 *, f32 *);
 f32 sqrtf(f32);
 #define ABS(x) (((x) < 0.0f) ? -(x) : (x))
 
@@ -60,7 +60,7 @@ V sweepHitBodyCylinder(Obj *o, SweepState *sweep) {
     }
     dx = sweep->start.x - c.x;
     dz = sweep->start.z - c.z;
-    func_8006794C(-o->ang, &dx, &dz);
+    rotateVecXZ(-o->ang, &dx, &dz);
     ang = wrapAngleDeg(sweep->ang - o->ang) * 3.14159265358979323846 / 180.0;
     out.x = cosRad(ang);
     out.z = sinRad(ang);

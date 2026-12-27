@@ -3,7 +3,7 @@ void func_8005E6FC(void *arg0, s32 arg1) {
     s32 name;
     s32 *obj;
 
-    name = func_80062734(*(char **)((u8 *)arg0 + 0xAC));
+    name = getInteractorList(*(char **)((u8 *)arg0 + 0xAC));
     obj = (s32 *)getActor(findInteractor(name, (s16)scriptStackTop(arg1, 2)));
     if (osTvType != 0) {
         obj[0x1B] = getFrameCount() + (s16)scriptStackTop(arg1, 3) * 6;

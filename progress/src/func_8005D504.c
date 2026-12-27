@@ -1,4 +1,4 @@
-s32 func_80062734(char *);
+s32 getInteractorList(char *);
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
 s16 scriptStackTop(s32, s32);
@@ -14,7 +14,7 @@ void func_8005D504(void *arg0, s32 arg1) {
     s16 *rec;
     f32 temp_fs0;
 
-    temp_s0 = func_80062734(*(char **)((u8 *)arg0 + 0xAC));
+    temp_s0 = getInteractorList(*(char **)((u8 *)arg0 + 0xAC));
     temp_s0_2 = getActor((void *) findInteractor(temp_s0, scriptStackTop(arg1, 2)));
     rec = (s16 *) getSpot(spotList, (u16) scriptStackTop(arg1, 3));
     sp10[0] = rec[1];

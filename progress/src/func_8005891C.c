@@ -20,7 +20,7 @@ int func_80003618();
 s32 findInteractor();
 int taskIdOf();
 s32 getActor();
-int func_80062734();
+int getInteractorList();
 s16 scriptStackTop();
 
 s16 func_8005891C(void *arg0, s32 arg1) {
@@ -33,7 +33,7 @@ s16 func_8005891C(void *arg0, s32 arg1) {
     u16 temp_v1;
     u16 var_s0;
 
-    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
+    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
     unset_v0 = findInteractor(temp_s0, (s32) scriptStackTop(arg1, 2));
     temp_v0 = getActor(unset_v0);
     if (temp_v0 != 0) {

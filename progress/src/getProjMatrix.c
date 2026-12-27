@@ -16,17 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80068368();                            /* extern */
-extern f32 camState;
-extern f32 D_800BAB10;
-extern f32 D_800BAB14;
-extern f32 viewOrigin;
-extern f32 D_800BABA8;
-extern f32 viewOriginZ;
+extern M2C_UNK D_800BAA08;
 
-void func_8000ED7C(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) (viewOrigin - camState);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) (D_800BABA8 - D_800BAB10);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) (viewOriginZ - D_800BAB14);
-    func_80068368();
+M2C_UNK *getProjMatrix(void) {
+    return &D_800BAA08;
 }

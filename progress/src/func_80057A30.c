@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getActor(void *); /* matched callee */
-int func_80062734(char *); /* matched callee */
+int getInteractorList(char *); /* matched callee */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
@@ -26,7 +26,7 @@ s16 func_80057A30(void *arg0, M2C_UNK arg1) {
     s32 temp_v0_2;
     void *temp_v0;
 
-    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
+    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
     temp_v0_2 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
     if (temp_v0_2 == 0) {
         return -1;

@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 D_800A9238;
+extern s32 pathCellFlagGrid;
 extern s32 D_800861BC;
 extern s32 D_800861C0;
 
 void func_80007140(void) {
-    taskPoolFree(D_800A9238);
+    taskPoolFree(pathCellFlagGrid);
     taskPoolFree(D_800861BC);
     taskPoolFree(D_800861C0);
 }

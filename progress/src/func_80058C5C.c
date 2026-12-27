@@ -6,7 +6,7 @@ s32 getPlayer(void);
 s32 findInteractor(s32, s32);
 s16 taskIdOf(char *);
 Actor *getActor(s32);
-s32 func_80062734(char *);
+s32 getInteractorList(char *);
 s32 func_80004244(Item *, u16);
 s32 func_8000D014(s32, Actor *, s32);
 Item *spawnShot(Actor *, s16);
@@ -17,7 +17,7 @@ s16 func_80058C5C(void *arg0, s32 arg1) {
     Item *q;
     s32 snd;
 
-    p = getActor(findInteractor(func_80062734(*(char **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
+    p = getActor(findInteractor(getInteractorList(*(char **)((u8 *)arg0 + 0xAC)), scriptStackTop(arg1, 2)));
     objSetFlags(p, 0x200);
     if (p->kind == 0) {
         switch (p->info->type) {

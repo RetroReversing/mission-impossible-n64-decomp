@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798334217.984142,
- "revision": 1948,
+ "saved_at": 1798334390.586022,
+ "revision": 1952,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -873,10 +873,10 @@
    "matched_by": "manual-7571884291e14a5f",
    "readable": false
   },
-  "func_80009444": {
+  "traceGridLine": {
    "vram": 2147521604,
    "matched_by": "manual-3d7f086ebf734032",
-   "readable": false
+   "readable": true
   },
   "func_80009780": {
    "vram": 2147522432,
@@ -1326,26 +1326,22 @@
   "func_8000EA9C": {
    "vram": 2147543708,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EA9C.c"
+   "readable": false
   },
   "func_8000EAB4": {
    "vram": 2147543732,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EAB4.c"
+   "readable": false
   },
   "func_8000EAC0": {
    "vram": 2147543744,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EAC0.c"
+   "readable": false
   },
-  "func_8000EACC": {
+  "getViewDist": {
    "vram": 2147543756,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EACC.c"
+   "readable": false
   },
   "func_8000EAD8": {
    "vram": 2147543768,
@@ -1441,11 +1437,10 @@
    "readable": false,
    "build": "src/main/func_8000ED48.c"
   },
-  "func_8000ED64": {
+  "getProjMatrix": {
    "vram": 2147544420,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000ED64.c"
+   "readable": false
   },
   "func_8000ED70": {
    "vram": 2147544432,
@@ -1453,7 +1448,7 @@
    "readable": false,
    "build": "src/main/func_8000ED70.c"
   },
-  "func_8000ED7C": {
+  "getCamLookVec": {
    "vram": 2147544444,
    "matched_by": "autopilot",
    "readable": false
@@ -1763,10 +1758,10 @@
    "readable": false,
    "build": "src/main/func_8001940C.c"
   },
-  "func_8001941C": {
+  "updateCameraMatrices": {
    "vram": 2147587100,
    "matched_by": "manual-bf7236205789401c",
-   "readable": false
+   "readable": true
   },
   "updateCamera": {
    "vram": 2147587936,
@@ -2098,10 +2093,10 @@
    "readable": false,
    "build": "src/main/func_80024FAC.c"
   },
-  "func_8002515C": {
+  "screenToRay": {
    "vram": 2147635548,
    "matched_by": "manual-6b946a1f3fd943de",
-   "readable": false
+   "readable": true
   },
   "func_8002549C": {
    "vram": 2147636380,
@@ -2500,10 +2495,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80028D84": {
+  "requestBank": {
    "vram": 2147650948,
    "matched_by": "manual-7571884291e14a5f",
-   "readable": false
+   "readable": true
   },
   "func_800290CC": {
    "vram": 2147651788,
@@ -2577,8 +2572,7 @@
   "func_80029670": {
    "vram": 2147653232,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80029670.c"
+   "readable": false
   },
   "func_800296A0": {
    "vram": 2147653280,
@@ -5257,10 +5251,10 @@
    "matched_by": "manual-ecdc40e91a4b4772",
    "readable": true
   },
-  "func_80058260": {
+  "checkActorSight": {
    "vram": 2147844704,
    "matched_by": "manual-ecdc40e91a4b4772",
-   "readable": false
+   "readable": true
   },
   "checkSightCondition": {
    "vram": 2147845528,
@@ -6585,11 +6579,10 @@
    "readable": false,
    "build": "src/main/func_8006272C.c"
   },
-  "func_80062734": {
+  "getInteractorList": {
    "vram": 2147886900,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80062734.c"
+   "readable": false
   },
   "func_8006273C": {
    "vram": 2147886908,
@@ -6909,11 +6902,10 @@
    "matched_by": "manual-1dcc30f10ca64344",
    "readable": true
   },
-  "func_8006794C": {
+  "rotateVecXZ": {
    "vram": 2147907916,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8006794C.c"
+   "readable": false
   },
   "func_80067A18": {
    "vram": 2147908120,
@@ -9898,7 +9890,7 @@
    "status": "open"
   },
   {
-   "name": "func_80009444",
+   "name": "traceGridLine",
    "vram": 2147521604,
    "size": 828,
    "status": "open"
@@ -10396,7 +10388,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000EACC",
+   "name": "getViewDist",
    "vram": 2147543756,
    "size": 12,
    "status": "open"
@@ -10504,7 +10496,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000ED64",
+   "name": "getProjMatrix",
    "vram": 2147544420,
    "size": 12,
    "status": "open"
@@ -10516,7 +10508,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000ED7C",
+   "name": "getCamLookVec",
    "vram": 2147544444,
    "size": 96,
    "status": "open"
@@ -10876,7 +10868,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001941C",
+   "name": "updateCameraMatrices",
    "vram": 2147587100,
    "size": 836,
    "status": "open"
@@ -11248,7 +11240,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002515C",
+   "name": "screenToRay",
    "vram": 2147635548,
    "size": 832,
    "status": "open"
@@ -11686,7 +11678,7 @@
    "status": "open"
   },
   {
-   "name": "func_80028D84",
+   "name": "requestBank",
    "vram": 2147650948,
    "size": 840,
    "status": "open"
@@ -14710,7 +14702,7 @@
    "status": "open"
   },
   {
-   "name": "func_80058260",
+   "name": "checkActorSight",
    "vram": 2147844704,
    "size": 824,
    "status": "open"
@@ -16252,7 +16244,7 @@
    "status": "open"
   },
   {
-   "name": "func_80062734",
+   "name": "getInteractorList",
    "vram": 2147886900,
    "size": 8,
    "status": "open"
@@ -16600,7 +16592,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006794C",
+   "name": "rotateVecXZ",
    "vram": 2147907916,
    "size": 204,
    "status": "open"
@@ -19578,6 +19570,12 @@
    "kind": "func"
   },
   {
+   "name": "traceGridLine",
+   "address": 2147521604,
+   "size": 828,
+   "kind": "func"
+  },
+  {
    "name": "updatePathFollower",
    "address": 2147524040,
    "size": 1136,
@@ -19620,6 +19618,24 @@
    "kind": "func"
   },
   {
+   "name": "getViewDist",
+   "address": 2147543756,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "getProjMatrix",
+   "address": 2147544420,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "getCamLookVec",
+   "address": 2147544444,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "clearCameraMode",
    "address": 2147545328,
    "size": 944,
@@ -19647,6 +19663,12 @@
    "name": "updateCameraMode",
    "address": 2147564660,
    "size": 1036,
+   "kind": "func"
+  },
+  {
+   "name": "updateCameraMatrices",
+   "address": 2147587100,
+   "size": 836,
    "kind": "func"
   },
   {
@@ -19707,6 +19729,12 @@
    "name": "sweepHitBoxFace",
    "address": 2147633644,
    "size": 1472,
+   "kind": "func"
+  },
+  {
+   "name": "screenToRay",
+   "address": 2147635548,
+   "size": 832,
    "kind": "func"
   },
   {
@@ -19998,6 +20026,12 @@
    "kind": "func"
   },
   {
+   "name": "checkActorSight",
+   "address": 2147844704,
+   "size": 824,
+   "kind": "func"
+  },
+  {
    "name": "checkSightCondition",
    "address": 2147845528,
    "size": 900,
@@ -20037,6 +20071,12 @@
    "name": "getActor",
    "address": 2147886872,
    "size": 20,
+   "kind": "func"
+  },
+  {
+   "name": "getInteractorList",
+   "address": 2147886900,
+   "size": 8,
    "kind": "func"
   },
   {
@@ -20085,6 +20125,12 @@
    "name": "rotateVec2Deg",
    "address": 2147906816,
    "size": 1100,
+   "kind": "func"
+  },
+  {
+   "name": "rotateVecXZ",
+   "address": 2147907916,
+   "size": 204,
    "kind": "func"
   },
   {
@@ -21648,6 +21694,18 @@
    "kind": "data"
   },
   {
+   "name": "aspectRatios",
+   "address": 2148033176,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "aspectRatioIdx",
+   "address": 2148033184,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "partSetupDl",
    "address": 2148040024,
    "size": 4176,
@@ -22262,6 +22320,12 @@
   {
    "name": "pathGrid",
    "address": 2148176400,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "pathCellFlagGrid",
+   "address": 2148176440,
    "size": 8,
    "kind": "bss"
   },
@@ -26396,7 +26460,7 @@
   },
   {
    "address": 2148176440,
-   "type": "Grid",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -26556,7 +26620,7 @@
   },
   {
    "address": 2148178002,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -26816,7 +26880,7 @@
   },
   {
    "address": 2148247936,
-   "type": "CamTrail",
+   "type": "CamMtx",
    "source": "match"
   },
   {
@@ -27410,6 +27474,7 @@
   "applyWeaponSettings": "collision",
   "audioInit": "audio",
   "boxInViewCone": "collision",
+  "checkActorSight": "ai",
   "checkSightCondition": "ai",
   "clampCameraToWall": "camera",
   "clearCameraMode": "camera",
@@ -27440,6 +27505,7 @@
   "nudgePathTarget": "ai",
   "objHitsArea": "collision",
   "placeTwoShotCamera": "camera",
+  "requestBank": "disk",
   "resolveSweepPosition": "collision",
   "rotateVec2Deg": "camera",
   "runEntryMenu": "menu",
@@ -27453,15 +27519,18 @@
   "runSelectMenuTitle": "menu",
   "runSettingsMenu": "menu",
   "runSlideInText": "menu",
+  "screenToRay": "camera",
   "setEntryBounds": "collision",
   "setObjRotation": "ai",
   "snapCameraToRail": "camera",
   "sweepHitBodyCylinder": "collision",
   "sweepHitBoxFace": "collision",
+  "traceGridLine": "ai",
   "updateActorProximity": "collision",
   "updateAndDrawPart": "gfx",
   "updateArcProjectile": "collision",
   "updateCamera": "camera",
+  "updateCameraMatrices": "camera",
   "updateCameraMode": "camera",
   "updateObjVisibility": "camera",
   "updateObjects": "ai",
