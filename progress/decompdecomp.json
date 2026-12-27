@@ -316,6 +316,19 @@
    "timeout": 20,
    "function": "removeSlotOfKind",
    "vram": 2147752700
+  },
+  "474108:2147954684": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "alAudioFrame",
+   "vram": 2147954684
   }
  },
  "instructions": "",
@@ -8374,8 +8387,7 @@
   "alAudioFrame": {
    "vram": 2147954684,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alAudioFrame.c"
+   "readable": true
   },
   "__allocParam": {
    "vram": 2147955116,
