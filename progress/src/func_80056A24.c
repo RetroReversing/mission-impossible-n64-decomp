@@ -1,8 +1,8 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void * func_80056A50(void); /* matched callee */
+void * getPrevRectIds(void); /* matched callee */
 s16 collectActiveRects(void *);                          /* extern */
 extern s16 prevRectCount;
 
 void func_80056A24(void) {
-    prevRectCount = collectActiveRects(func_80056A50());
+    prevRectCount = collectActiveRects(getPrevRectIds());
 }

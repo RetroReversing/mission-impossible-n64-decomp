@@ -9,7 +9,7 @@ typedef V3 Dir;
 void getViewOrigin(f32 *, f32 *, f32 *);
 void cameraUpdateView(Dir *);
 Ent **getActorList(void);
-s16 *func_80056A50(void);
+s16 *getPrevRectIds(void);
 void setMenuFlagA(s32);
 void setMenuFlagB(s32);
 void taskSetFlag(void *, s32, s32);
@@ -58,7 +58,7 @@ void func_80002750(void) {
     cameraUpdateView(&dir);
     base = taskPool;
     out = getActorList();
-    ids = func_80056A50();
+    ids = getPrevRectIds();
     actorCount = 0;
     setMenuFlagA(0);
     setMenuFlagB(0);

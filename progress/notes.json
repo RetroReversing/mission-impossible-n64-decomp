@@ -1389,7 +1389,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:64c1086ca4fb0a12d74dd26d2a40632161e0a46914fdb658929a2457e09f555a"
  },
  {
-  "function": "_doModFunc",
+  "function": "runModulator",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 140-byte function fingerprint 8dbb37a75d9e0c81740a125128dda33e59a0c1b9; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795875432.7557309,
@@ -1740,7 +1740,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:cd43aaa38a19f7191e36ddfe788e5134bfd97cf9a7881fc475f57f11ea8550d4"
  },
  {
-  "function": "func_8006FBA8",
+  "function": "setSoundVolume",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2955 under its own settings (the saved C: 300); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797184057.54295,

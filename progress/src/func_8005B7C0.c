@@ -23,8 +23,8 @@ M2C_UNK func_8005C684(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005C704(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptMoveActorToSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaceActorOnSpot(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005C9D4(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005CA5C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptStartObjAnim(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptPlayInteractorAnim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlayObjAnim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CBCC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005CC50(s32, s32, M2C_UNK);           /* extern */
@@ -83,7 +83,7 @@ M2C_UNK func_8005EF98(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EFF0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F048(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F0A0(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005F118(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptRestartObjAnim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F1A0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F20C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F280(s32, s32, M2C_UNK);           /* extern */
@@ -188,10 +188,10 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptMoveActorToSpot(arg0, arg1, arg2);
         return;
     case 0x68:
-        func_8005C9D4(arg0, arg1, arg2);
+        scriptStartObjAnim(arg0, arg1, arg2);
         return;
     case 0x6A:
-        func_8005CA5C(arg0, arg1, arg2);
+        scriptPlayInteractorAnim(arg0, arg1, arg2);
         return;
     case 0x69:
         scriptPlayObjAnim(arg0, arg1, arg2);
@@ -326,7 +326,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005F0A0(arg0, arg1, arg2);
         return;
     case 0x97:
-        func_8005F118(arg0, arg1, arg2);
+        scriptRestartObjAnim(arg0, arg1, arg2);
         return;
     case 0x98:
         func_8005F1A0(arg0, arg1, arg2);

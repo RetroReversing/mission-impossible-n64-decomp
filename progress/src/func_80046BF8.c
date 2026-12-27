@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 s32 loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
-extern s32 D_800A9840;
+extern s32 sceneTable;
 extern M2C_UNK D_8FFCC0;
 extern M2C_UNK D_BCC710;
 
 void func_80046BF8(void) {
-    D_800A9840 = loadArchive(&D_8FFCC0, &D_BCC710);
+    sceneTable = loadArchive(&D_8FFCC0, &D_BCC710);
 }

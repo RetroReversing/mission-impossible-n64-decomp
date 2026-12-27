@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 rectList;
-extern u16 D_800A98A0;
+extern u16 prevRectIds;
 extern s16 prevRectCount;
 
 void func_80056700(void) {
     prevRectCount = 0;
-    D_800A98A0 = 0xFFFF;
+    prevRectIds = 0xFFFF;
     if (rectList != 0) {
         taskPoolFree(rectList);
         rectList = 0;

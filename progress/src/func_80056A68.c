@@ -1,4 +1,4 @@
-extern u16 D_800A98A0[];
+extern u16 prevRectIds[];
 extern s16 prevRectCount;
 extern void func_8005676C(void);
 
@@ -18,7 +18,7 @@ s32 func_80056A68(u16 *arg0) {
             i++;
             continue;
         }
-        key = D_800A98A0[(u16)i];
+        key = prevRectIds[(u16)i];
         j = 0;
         while (func_8005676C != NULL) {
             if (arg0[(u16)j] == key) {

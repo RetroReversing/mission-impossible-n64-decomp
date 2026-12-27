@@ -146,7 +146,7 @@ extern u8 D_8009C464;
 extern s16 D_800A7A52;
 extern s32 debugFont;
 extern s32 D_800A9654;
-extern s32 D_800A9840;
+extern s32 sceneTable;
 extern u8 D_800A98C8;
 extern s16 D_800B9948;
 extern s16 D_800BADC8;
@@ -225,7 +225,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     loadCollisionArea(D_800A9654);
     loadPathGrid(D_800A9654);
     func_80029974(D_800A9654);
-    sceneBase = loadBank(D_800A9840, (u8) stageNumber());
+    sceneBase = loadBank(sceneTable, (u8) stageNumber());
     if (sceneBase != NULL) {
         sceneRelocateSplitTree();
         if (sceneSplitTree != 0) {

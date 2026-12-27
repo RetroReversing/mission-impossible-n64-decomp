@@ -1586,7 +1586,7 @@
 <g><title>func_8003BE94: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003BEC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setStageTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003BF50: {&#x27;matched&#x27;: 1}</title>
@@ -2051,7 +2051,7 @@
 <g><title>sceneRelocateSplitTree: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046F38: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadSceneFromHeader: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getFacingSector: {&#x27;matched&#x27;: 1}</title>
@@ -2201,7 +2201,7 @@
 <g><title>func_8004FB54: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004FB9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncSlotSettings: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004FC24: {&#x27;matched&#x27;: 1}</title>
@@ -3014,10 +3014,10 @@
 <g><title>scriptPlaceActorOnSpot: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005C9D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStartObjAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005CA5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptPlayInteractorAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptPlayObjAnim: {&#x27;matched&#x27;: 1}</title>
@@ -3203,7 +3203,7 @@
 <g><title>func_8005F0A0: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F118: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptRestartObjAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005F1A0: {&#x27;matched&#x27;: 1}</title>
@@ -3311,7 +3311,7 @@
 <g><title>func_8005FE30: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FE58: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSelectObj: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetInteractorValue: {&#x27;matched&#x27;: 1}</title>
@@ -4043,7 +4043,7 @@
 <g><title>func_8006FB38: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006FBA8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSoundVolume: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setVoiceReverb: {&#x27;matched&#x27;: 1}</title>
@@ -4799,7 +4799,7 @@
 <g><title>_filterBuffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>_doModFunc: {&#x27;matched&#x27;: 1}</title>
+<g><title>runModulator: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alSavePull: {&#x27;matched&#x27;: 1}</title>
