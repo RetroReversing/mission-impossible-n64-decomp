@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798350245.849879,
- "revision": 2449,
+ "saved_at": 1798350292.9042401,
+ "revision": 2450,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "359320:2147839896": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "getTaskEntry",
+   "vram": 2147839896
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main": "common_main.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -33685,6 +33699,7 @@
   "initControllerPaks": "disk",
   "initControllers": "disk",
   "initEntityPath": "ai",
+  "initHeap": "disk",
   "initInodeCache": "save",
   "initItemBounds": "gfx",
   "initMessageState": "gfx",
@@ -33998,6 +34013,7 @@
   "setScriptRgb": "ai/script",
   "setSightAndAimObjs": "ai",
   "setSightTarget": "collision",
+  "setSoundHandleSpeed": "audio",
   "setSoundSlotParams": "audio",
   "setSoundSource": "audio",
   "setSoundVolume": "audio",
