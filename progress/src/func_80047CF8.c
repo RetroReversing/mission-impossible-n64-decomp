@@ -69,7 +69,7 @@ void clearRadarBlips(void);
 s32 runOptionMenu(s16);
 void showImageScreen(s16, s16, u8, s16, s32);
 void func_8003BE94(void);
-u8 func_8003C348(s32);
+u8 testPlayerFlag(s32);
 void func_8003C3B0(s16);
 u8 func_8003D0F4(void);
 Obj *getPlayer(void);
@@ -338,7 +338,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         drawWorldScene(&gfx);
         func_8005A35C();
         if (!(func_8003A6DC() & 1)) {
-            if ((((func_8003C348(4) && func_8003C348(2)) || func_8003C348(0x80000)) && !func_8003D0F4())
+            if ((((testPlayerFlag(4) && testPlayerFlag(2)) || testPlayerFlag(0x80000)) && !func_8003D0F4())
                 || ((func_8000EB20() & 0x40) && func_8000EB20() < 0x80)) {
                 drawCurrentAreaBlip(&gfx);
             }

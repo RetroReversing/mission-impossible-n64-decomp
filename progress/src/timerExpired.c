@@ -19,6 +19,6 @@ extern f32 m2c_fbits;
 s32 getFrameCount(void); /* matched callee */
 extern M2C_UNK timerDeadlines;
 
-s32 timerExpired(s32 arg0) {
-    return getFrameCount() >= (u32) *((M2C_UNK *)((s8 *)&timerDeadlines + ((s32) (arg0 << 0x10) >> 0xE)));
+/* Returns nonzero once the frame count has reached the deadline stored for this timer slot. */ s32 timerExpired(s32 timer) {
+    return getFrameCount() >= (u32) *((M2C_UNK *)((s8 *)&timerDeadlines + ((s32) (timer << 0x10) >> 0xE)));
 }

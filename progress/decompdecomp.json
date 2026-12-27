@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798354671.261209,
- "revision": 2561,
+ "saved_at": 1798354806.2219992,
+ "revision": 2564,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "431632:2147912208": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "getEntryHandle",
-   "vram": 2147912208
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -1770,11 +1756,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_8001D9B0": {
+  "freeActorWithBody": {
    "vram": 2147604912,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8001D9B0.c"
+   "readable": false
   },
   "spawnBodyObj": {
    "vram": 2147604976,
@@ -2213,7 +2198,7 @@
   "timerExpired": {
    "vram": 2147645480,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "encodeFontText": {
    "vram": 2147645552,
@@ -3129,11 +3114,10 @@
    "readable": false,
    "build": "src/main/func_8003C32C.c"
   },
-  "func_8003C348": {
+  "testPlayerFlag": {
    "vram": 2147730248,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003C348.c"
+   "readable": false
   },
   "func_8003C35C": {
    "vram": 2147730268,
@@ -3631,10 +3615,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_80046224": {
+  "selectSaveSlot": {
    "vram": 2147770916,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "loadCurrentSlot": {
    "vram": 2147770980,
@@ -3649,8 +3633,7 @@
   "clearSaveSlot": {
    "vram": 2147771148,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/clearSaveSlot.c"
+   "readable": true
   },
   "getCurrentSlot": {
    "vram": 2147771212,
@@ -3952,11 +3935,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80048C28": {
+  "isLastMenuItemSpecial": {
    "vram": 2147781672,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80048C28.c"
+   "readable": true
   },
   "menuInputReady": {
    "vram": 2147781736,
@@ -3975,11 +3957,10 @@
    "readable": false,
    "build": "src/main/func_80048CBC.c"
   },
-  "func_80048CC8": {
+  "getLastMenuSel": {
    "vram": 2147781832,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80048CC8.c"
+   "readable": false
   },
   "func_80048CD4": {
    "vram": 2147781844,
@@ -5245,11 +5226,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80059AEC": {
+  "hasEitherPlayerFlag": {
    "vram": 2147850988,
    "matched_by": "codex-gpt-6.1-terra-18",
-   "readable": false,
-   "build": "src/main/func_80059AEC.c"
+   "readable": true
   },
   "scriptGetInteractorActorField7E": {
    "vram": 2147851052,
@@ -5274,8 +5254,7 @@
   "func_80059CAC": {
    "vram": 2147851436,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80059CAC.c"
+   "readable": false
   },
   "func_80059CCC": {
    "vram": 2147851468,
@@ -5332,8 +5311,7 @@
   "func_8005A074": {
    "vram": 2147852404,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005A074.c"
+   "readable": false
   },
   "func_8005A094": {
    "vram": 2147852436,
@@ -5928,11 +5906,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005F680": {
+  "scriptLatchStackValue": {
    "vram": 2147874432,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F680.c"
+   "readable": true
   },
   "scriptSetInteractorBounds": {
    "vram": 2147874496,
@@ -7195,10 +7172,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8006E810": {
+  "setControllerCount": {
    "vram": 2147936272,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_8006E850": {
    "vram": 2147936336,
@@ -10513,7 +10490,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001D9B0",
+   "name": "freeActorWithBody",
    "vram": 2147604912,
    "size": 64,
    "status": "open"
@@ -12085,7 +12062,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C348",
+   "name": "testPlayerFlag",
    "vram": 2147730248,
    "size": 20,
    "status": "open"
@@ -12649,7 +12626,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046224",
+   "name": "selectSaveSlot",
    "vram": 2147770916,
    "size": 64,
    "status": "open"
@@ -13015,7 +12992,7 @@
    "status": "open"
   },
   {
-   "name": "func_80048C28",
+   "name": "isLastMenuItemSpecial",
    "vram": 2147781672,
    "size": 64,
    "status": "open"
@@ -13039,7 +13016,7 @@
    "status": "open"
   },
   {
-   "name": "func_80048CC8",
+   "name": "getLastMenuSel",
    "vram": 2147781832,
    "size": 12,
    "status": "open"
@@ -14491,7 +14468,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059AEC",
+   "name": "hasEitherPlayerFlag",
    "vram": 2147850988,
    "size": 64,
    "status": "open"
@@ -15289,7 +15266,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F680",
+   "name": "scriptLatchStackValue",
    "vram": 2147874432,
    "size": 64,
    "status": "open"
@@ -16741,7 +16718,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006E810",
+   "name": "setControllerCount",
    "vram": 2147936272,
    "size": 64,
    "status": "open"
@@ -20307,6 +20284,12 @@
    "kind": "func"
   },
   {
+   "name": "freeActorWithBody",
+   "address": 2147604912,
+   "size": 64,
+   "kind": "func"
+  },
+  {
    "name": "spawnBodyObj",
    "address": 2147604976,
    "size": 64,
@@ -21333,6 +21316,12 @@
    "kind": "func"
   },
   {
+   "name": "testPlayerFlag",
+   "address": 2147730248,
+   "size": 20,
+   "kind": "func"
+  },
+  {
    "name": "setGadgetActive",
    "address": 2147730416,
    "size": 252,
@@ -21645,6 +21634,12 @@
    "kind": "func"
   },
   {
+   "name": "selectSaveSlot",
+   "address": 2147770916,
+   "size": 64,
+   "kind": "func"
+  },
+  {
    "name": "loadCurrentSlot",
    "address": 2147770980,
    "size": 84,
@@ -21867,9 +21862,21 @@
    "kind": "func"
   },
   {
+   "name": "isLastMenuItemSpecial",
+   "address": 2147781672,
+   "size": 64,
+   "kind": "func"
+  },
+  {
    "name": "menuInputReady",
    "address": 2147781736,
    "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "getLastMenuSel",
+   "address": 2147781832,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -22794,6 +22801,12 @@
    "name": "scriptGetActorAnimPercent",
    "address": 2147850760,
    "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "hasEitherPlayerFlag",
+   "address": 2147850988,
+   "size": 64,
    "kind": "func"
   },
   {
@@ -24438,6 +24451,12 @@
    "name": "padThreadMain",
    "address": 2147936048,
    "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "setControllerCount",
+   "address": 2147936272,
+   "size": 64,
    "kind": "func"
   },
   {
@@ -30627,7 +30646,7 @@
   },
   {
    "address": 2148051752,
-   "type": "MenuSlot[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -34822,6 +34841,7 @@
   "clearMessageState": "gfx",
   "clearPathGrid": "ai/path",
   "clearRadarBlips": "menu",
+  "clearSaveSlot": "save",
   "clearTaskList": "ai",
   "clearTimedEvents": "menu",
   "closeMessage": "gfx",
@@ -35002,6 +35022,7 @@
   "handleAudioUnderrun": "audio",
   "handleEepromResult": "save",
   "hasActiveSpecialSlot": "menu",
+  "hasEitherPlayerFlag": "ai/script",
   "heapFreeBytes": "disk",
   "heapLargestFree": "disk",
   "heapTrimBlock": "disk",
@@ -35041,6 +35062,7 @@
   "isCellBlockedAtAngle": "ai",
   "isDrawEnabled": "gfx",
   "isInCone": "camera",
+  "isLastMenuItemSpecial": "menu",
   "isObjInFrontOfPlayer": "camera",
   "isObjInRect": "ai",
   "isPointInBox": "collision",
@@ -35310,6 +35332,7 @@
   "scriptIsInteractorInRect": "ai/script",
   "scriptIsInteractorLinkUnset": "ai/script",
   "scriptKeepInteractorsAtRange": "ai",
+  "scriptLatchStackValue": "ai/script",
   "scriptLoadInteractorBank": "ai/script",
   "scriptMenuDismissed": "ai/script",
   "scriptMoveActorToPoint": "ai",
@@ -35416,6 +35439,7 @@
   "scriptTurnToAngle": "ai",
   "scrollTextBox": "menu",
   "selectMenuSubItem": "menu",
+  "selectSaveSlot": "save",
   "seqLoadEnvelope": "audio",
   "seqPushCallFrame": "audio",
   "seqReadEnvelope": "audio",
@@ -35433,6 +35457,7 @@
   "setCameraTargets": "camera",
   "setCameraTrack": "camera",
   "setChannelValueByOwner": "audio",
+  "setControllerCount": "disk",
   "setCountScale": "camera",
   "setCurFont": "gfx",
   "setEntryBounds": "collision",
@@ -35546,6 +35571,7 @@
   "textWidth": "gfx",
   "timeToSamplesNoRound": "audio",
   "timeUsToSamples": "audio",
+  "timerExpired": "hud",
   "timerStart": "os",
   "traceGridLine": "ai",
   "trailDropOldest": "camera",

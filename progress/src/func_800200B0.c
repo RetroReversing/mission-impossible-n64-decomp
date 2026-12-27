@@ -6,7 +6,7 @@ typedef struct {
 typedef struct { s32 unk0; Body *body; u8 pad8[0xA]; u8 type; u8 active; u8 pad14[4]; V3 pos; } Actor;
 s32 objHasFlagBits(void *, s32);
 s32 func_80003B2C(void *);
-s32 func_8003C348(s32);
+s32 testPlayerFlag(s32);
 s32 getPlayer(void);
 s32 shooterIsFarAboveFloor(void);
 s16 getSlotAnimPercent(void *, u16);
@@ -54,7 +54,7 @@ s32 func_800200B0(Actor *arg0, Actor *arg1, V3 *arg2) {
     }
     body = arg0->body;
     if (arg0 != (Actor *) getPlayer() ||
-        (arg0 == (Actor *) getPlayer() && !(u8) func_8003C348(0x10000) && !(u8) func_8003C348(0x20000))) {
+        (arg0 == (Actor *) getPlayer() && !(u8) testPlayerFlag(0x10000) && !(u8) testPlayerFlag(0x20000))) {
         if (body->blend != 0) {
             if (ABS(getAnimSpeed(body->anim)) < 1.0f && ABS(getAnimSpeed(body->anim2)) < 1.0f) {
                 return 0;
@@ -65,10 +65,10 @@ s32 func_800200B0(Actor *arg0, Actor *arg1, V3 *arg2) {
     }
     r1 = 23.0f;
     r0 = 23.0f;
-    if ((u8) objHasFlagBits(arg0, 0x1000) || (arg0->active == 0 && ((u8) func_8003C348(8) || (u8) func_8003C348(0x4000)))) {
+    if ((u8) objHasFlagBits(arg0, 0x1000) || (arg0->active == 0 && ((u8) testPlayerFlag(8) || (u8) testPlayerFlag(0x4000)))) {
         r0 = 33.0f;
     }
-    if ((u8) objHasFlagBits(arg1, 0x1000) || (arg1->active == 0 && ((u8) func_8003C348(8) || (u8) func_8003C348(0x4000)))) {
+    if ((u8) objHasFlagBits(arg1, 0x1000) || (arg1->active == 0 && ((u8) testPlayerFlag(8) || (u8) testPlayerFlag(0x4000)))) {
         r1 = 33.0f;
     }
     a.x = arg0->pos.x;

@@ -1803,7 +1803,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:663166c5310ffa0310988d65fe801c199f5103f259cc313c3595f9cc78457e5b"
  },
  {
-  "function": "func_80059AEC",
+  "function": "hasEitherPlayerFlag",
   "text": "Target: r = func_8003C348(0x20000)&0xFF; if (r) return 1 (addiu v0=1 in branch delay slot); r = func_8003C348(0x10000)&0xFF; if (r) return 1; return 0 (move v0,zero). Best 400 with explicit if/return-1 chains. Remaining diff: the final return-0 path becomes sltu instead of branch with delay-slot 1 (same as func_8003C520). Next step: find a source shape that keeps the 1 in the delay slot of the second branch, e.g. a local var set to 1 before the second test.",
   "by": "claude-haiku-79",
   "created_at": 1797184435.897681,

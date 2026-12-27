@@ -6,7 +6,7 @@ typedef struct { Box box; u8 pC[0x11]; u8 type; } PB;
 typedef struct { u8 p0[0x80]; S3 pos; } PC;
 typedef struct { void *obj; f32 z; u16 kind; } DepthSortEntry;
 void getViewOrigin(f32 *, f32 *, f32 *);
-u8 func_8003C348(s32);
+u8 testPlayerFlag(s32);
 void *getPlayer(void);
 extern DepthSortEntry depthSortList[];
 extern u32 depthSortCount;
@@ -22,7 +22,7 @@ void addDepthSortEntry(void *obj, u16 kind) {
         case 0: {
             PObj *o = obj;
             if (o->kind != 1) {
-                if (o == getPlayer() && func_8003C348(4)) {
+                if (o == getPlayer() && testPlayerFlag(4)) {
                     x = camX; y = camY; z = camZ;
                 } else {
                     x = o->x; y = o->y; z = o->z;

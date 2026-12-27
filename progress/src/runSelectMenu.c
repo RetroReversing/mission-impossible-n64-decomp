@@ -44,7 +44,7 @@ s32 getFirstPadButtons(void);
 u16 getButtonsPressed(void);
 void playSoundAt(u16, void *, u16);
 void waitGfxTaskAcks(void);
-void func_8001D9B0(Disp *);
+void freeActorWithBody(Disp *);
 void func_800286B8(s32);
 void hideMenuBlips(void *);
 void freeCachesForHeap(void);
@@ -147,7 +147,7 @@ s32 runSelectMenu(s16 arg0) {
                     playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
                     waitGfxTaskAcks();
-                    func_8001D9B0(dispObj);
+                    freeActorWithBody(dispObj);
                     func_800286B8(textHandle);
                     hideMenuBlips(selectMenuItems);
                     freeCachesForHeap();
@@ -157,7 +157,7 @@ s32 runSelectMenu(s16 arg0) {
                     playSoundAt(7, 0, 0);
                     menuButtonLatch = 1;
                     waitGfxTaskAcks();
-                    func_8001D9B0(dispObj);
+                    freeActorWithBody(dispObj);
                     func_800286B8(textHandle);
                     hideMenuBlips(selectMenuItems);
                     freeCachesForHeap();
@@ -168,7 +168,7 @@ s32 runSelectMenu(s16 arg0) {
                 }
             }
             if (!iconMode && moveMenuCursor(&arg0, &item, 0, 1)) {
-                func_8001D9B0(dispObj);
+                freeActorWithBody(dispObj);
                 scrollPos = 0;
                 freeCachesForHeap();
                 break;

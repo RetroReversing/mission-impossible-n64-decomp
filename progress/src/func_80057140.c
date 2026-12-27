@@ -50,7 +50,7 @@ s16 scriptGetActorAnimPercent(s32, s32, s32);
 s16 func_80059A84(s32, s32, s32);
 s16 func_80059AA4(s32, s32, s32);
 s16 func_80059AC8(s32, s32, s32);
-s16 func_80059AEC(s32, s32, s32);
+s16 hasEitherPlayerFlag(s32, s32, s32);
 s16 scriptGetInteractorActorField7E(s32, s32, s32);
 s16 getInteractorTaskId(s32, s32, s32);
 s16 scriptInteractorHasFlag(s32, s32, s32);
@@ -127,7 +127,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x2F: r = func_80059AA4(arg0, arg1, arg2); break;
     case 0x30: r = func_80058C3C(arg0, arg1, arg2); break;
     case 0x31: r = func_80059AC8(arg0, arg1, arg2); break;
-    case 0x32: r = func_80059AEC(arg0, arg1, arg2); break;
+    case 0x32: r = hasEitherPlayerFlag(arg0, arg1, arg2); break;
     case 0x33: r = scriptGetInteractorActorField7E(arg0, arg1, arg2); break;
     case 0x34: r = getInteractorTaskId(arg0, arg1, arg2); break;
     case 0x35: r = scriptInteractorHasFlag(arg0, arg1, arg2); break;

@@ -93,7 +93,7 @@ M2C_UNK scriptSpawnEffect(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetMenuEntryBits2(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetMenuEntryBits(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F654(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005F680(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptLatchStackValue(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorBounds(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptRefreshStage(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorField50(s32, s32, M2C_UNK);           /* extern */
@@ -356,7 +356,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005F654(arg0, arg1, arg2);
         return;
     case 0xA0:
-        func_8005F680(arg0, arg1, arg2);
+        scriptLatchStackValue(arg0, arg1, arg2);
         return;
     case 0xA1:
         scriptSetInteractorBounds(arg0, arg1, arg2);

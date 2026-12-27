@@ -6,7 +6,7 @@ void func_80076B40(void *, s32);
 u8 isDrawEnabled(void);
 void func_80053BA0(void *, u16);
 u8 func_80053AFC(void *);
-u8 func_8003C348(s32);
+u8 testPlayerFlag(s32);
 void drawShooterSight(Cmd **);
 void drawObjShadow(Cmd **, Anim *);
 extern Cmd D_8008AC48[];
@@ -76,7 +76,7 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
             EMIT(0xBC000406, anim->extra);
             EMIT(0x06000000, anim->extra->dl);
         }
-        if (func_8003C348(0x100000) && obj->unk13 == 0 && anim->alpha == 0xFF) {
+        if (testPlayerFlag(0x100000) && obj->unk13 == 0 && anim->alpha == 0xFF) {
             drawShooterSight(&dl);
         }
         if (anim->unk5C != 0) {

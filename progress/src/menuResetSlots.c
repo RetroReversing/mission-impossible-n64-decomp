@@ -1,7 +1,7 @@
 s32 func_80035E9C(void);
 s32 getFrameCount(void);
 void addRadarSlot(u16, s32, s32, u16, s32);
-s32 func_80048C28(void);
+s32 isLastMenuItemSpecial(void);
 void memset(void *, s32, s32);
 
 extern u16 selectedSlot;
@@ -55,7 +55,7 @@ void menuResetSlots(s32 fullReset) {
     i = 0;
     do {
         off = (u16)i * 6;
-        if (*(s16 *)((s8 *)&timedEvents + off) != -1 && !(func_80048C28() & 0xFF)) {
+        if (*(s16 *)((s8 *)&timedEvents + off) != -1 && !(isLastMenuItemSpecial() & 0xFF)) {
             addRadarSlot(*(u16 *)((s8 *)&timedEvents + off), 0, 0x1E,
                           *(u16 *)((s8 *)&D_80093F22 + off), *(u16 *)((s8 *)&D_80093F24 + off));
         }

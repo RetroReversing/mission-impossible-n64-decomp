@@ -14,7 +14,7 @@ u16 func_8000EB20(void);
 s32 getFrameCount(void);
 u8 func_8003D0F4(void);
 u8 menuInputReady(void);
-u8 func_8003C348(s32);
+u8 testPlayerFlag(s32);
 s8 updateMenuInput(void);
 void objClearFlags(Obj *, s32);
 void objClearFlagBits(Obj *, s32);
@@ -299,7 +299,7 @@ void func_800421BC(s32 arg0) {
         if (menuInputReady() && (getButtonsPressed() & 0x4000) && !func_8003D0F4() && weaponCount > 1) {
             menuState = 1;
         }
-        if (!func_8003C348(0x80000)) {
+        if (!testPlayerFlag(0x80000)) {
             if (D_8008941E > 0x4B) {
                 if (elapsed(5)) {
                     D_8008941E -= 5;

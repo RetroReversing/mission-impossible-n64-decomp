@@ -11,7 +11,7 @@ void func_80004244(void *, u16);
 u16 playSoundAt(u16, void *, u16);
 s16 checkAttackHit(Actor *, Actor *, V3 *, s16);
 void func_800200B0(Actor *, Actor *, V3 *);
-s32 func_8003C348(s32);
+s32 testPlayerFlag(s32);
 Actor *getPlayer(void);
 void radarRemoveBody(void *);
 extern u8 mainThreadStack;
@@ -45,7 +45,7 @@ void updateActorProximity(Actor *arg0, V3 *arg1) {
             } else {
                 obj->dist = (pos.x - obj->pos.x) * (pos.x - obj->pos.x) + (pos.z - obj->pos.z) * (pos.z - obj->pos.z);
             }
-            if ((u8) func_8003C348(8) && (u8) func_80003B2C(obj) && obj->type != 1 && obj->active) {
+            if ((u8) testPlayerFlag(8) && (u8) func_80003B2C(obj) && obj->type != 1 && obj->active) {
                 if (checkAttackHit(arg0, obj, arg1, scriptVar)) {
                     arg0->hit = obj;
                 }

@@ -16,7 +16,7 @@ u8 checkActorBoxHits(Actor *, V3 *, V3 *, f32, s16, u8);
 void updateActorProximity(Actor *, V3 *);
 u8 moveBlocked(V3 *, V3 *, u8);
 s16 func_8003C234(void);
-u8 func_8003C348(s32);
+u8 testPlayerFlag(s32);
 Actor *getPlayer(void);
 u8 shooterIsFarAboveFloor(void);
 f32 atan2Rad(f32, f32);
@@ -197,7 +197,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                     }
                 }
             } else if (collisionBoxes.walls[*list].flags & 2) {
-                if (arg0 == getPlayer() && (func_8003C348(0x10000) || func_8003C348(0x20000))) {
+                if (arg0 == getPlayer() && (testPlayerFlag(0x10000) || testPlayerFlag(0x20000))) {
                     if (pts[0].y < collisionBoxes.walls[*list].y0) {
                         d = arg1->y + func_8003C234() - arg0->pos.y;
                         if (pts[2].y + d >= collisionBoxes.walls[*list].y0 - 10 && pts[2].y <= collisionBoxes.walls[*list].y0) {

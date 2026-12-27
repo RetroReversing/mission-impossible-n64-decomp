@@ -44,7 +44,7 @@ extern s32 camSnapFlag;
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 u16 getButtonsPressed(void);
 u16 func_8000E2EC(void);
-u8 func_8003C348(s32);
+u8 testPlayerFlag(s32);
 void updateCameraMode(void);
 void applyCameraMode(void);
 s32 moveBlocked(f32 *, f32 *, u8);
@@ -81,7 +81,7 @@ void func_80014080(void) {
     f32 dx, dz;
     s16 i;
 
-    if (!func_8003C348(0x100000)) {
+    if (!testPlayerFlag(0x100000)) {
         updateCameraMode();
     }
     if (C.mode & 1) {

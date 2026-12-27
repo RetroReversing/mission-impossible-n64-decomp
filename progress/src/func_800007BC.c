@@ -32,7 +32,7 @@ void func_8003C240(s16);
 s32 probeObjFloor(V3 *);
 void func_8003C314(s32);
 void func_8003C32C(s32);
-u8 func_8003C348(s32);
+u8 testPlayerFlag(s32);
 V3 *func_8003C540(void);
 void func_8003C728(u8);
 void updateShooterHeight(void);
@@ -68,7 +68,7 @@ void func_800007BC(Actor *a) {
     }
     advanceAnimTracks(body);
     updateObjAnims(body, objFrameTime);
-    if (a == getPlayer() && func_8003C348(0x800000)) {
+    if (a == getPlayer() && testPlayerFlag(0x800000)) {
         updateShooterHeight();
     } else if (objHasFlags(a, 0x2000)) {
         Body *b = a->body;
@@ -106,30 +106,30 @@ void func_800007BC(Actor *a) {
         }
         w = func_8003C540();
         ground = func_8003C234();
-        if (func_8003C348(0x10000) || func_8003C348(0x20000) || func_8003C348(0x100000)) {
+        if (testPlayerFlag(0x10000) || testPlayerFlag(0x20000) || testPlayerFlag(0x100000)) {
             f32 t = dt;
 
             t *= osTvType != 0 ? 0.5f : 0.6f;
 
-            if (func_8003C348(0x100000)) {
+            if (testPlayerFlag(0x100000)) {
                 func_8003DE10(&v);
             } else {
                 v.x += w->x * t;
                 v.z += w->z * t;
             }
         }
-        if (func_8003C348(0x2000)) {
+        if (testPlayerFlag(0x2000)) {
             applyDriftStep(&v, dt);
             func_8003C32C(0x2000);
         }
-        if (func_8003C348(0x800000)) {
+        if (testPlayerFlag(0x800000)) {
             p = v;
             func_8001DF60(body->owner, &p);
-        } else if (func_8003C348(0x1000)) {
+        } else if (testPlayerFlag(0x1000)) {
             old = a->plat;
             func_8003C728(func_8001DF60(body->owner, &v));
         }
-        if (func_8003C348(8) && a->hit != NULL) {
+        if (testPlayerFlag(8) && a->hit != NULL) {
             if (a->hit->type == 0) {
                 startPlayerRecover();
             }
@@ -140,8 +140,8 @@ void func_800007BC(Actor *a) {
         }
         v.x += a->pos.x;
         v.z += a->pos.z;
-        if (!func_8003C348(0x100000)) {
-            if (func_8003C348(0x800000)) {
+        if (!testPlayerFlag(0x100000)) {
+            if (testPlayerFlag(0x800000)) {
                 h = ground;
             } else {
                 s32 g = probeObjFloor(&v);
@@ -158,21 +158,21 @@ void func_800007BC(Actor *a) {
                     ground = h;
                 }
             }
-            if (func_8003C348(0x10000)) {
+            if (testPlayerFlag(0x10000)) {
                 if (h > ground && v.y + ground < animInfos->f4->y + h) {
                     v.y = animInfos->f4->y;
                 } else {
                     h = ground;
                 }
             }
-            if (func_8003C348(0x20000) || h < ground - 0x14) {
+            if (testPlayerFlag(0x20000) || h < ground - 0x14) {
                 if (w->y != 0.0f) {
                     w->y -= dt * 2;
                     if (w->y < -60.0f) {
                         w->y = -60.0f;
                     }
                 } else {
-                    if (!func_8003C348(0x10000)) {
+                    if (!testPlayerFlag(0x10000)) {
                         func_8003C21C();
                     }
                     w->y = -2.0f;
@@ -183,7 +183,7 @@ void func_800007BC(Actor *a) {
                 }
                 if (a->pos.y + w->y < v.y + h) {
                     v.y += h;
-                    if (!func_8003C348(0x10000)) {
+                    if (!testPlayerFlag(0x10000)) {
                         if (w->y < -60.0f) {
                             if (!func_8003D0F4()) {
                                 a->f7C = -(w->y * 0.1);
@@ -207,7 +207,7 @@ void func_800007BC(Actor *a) {
             } else {
                 v.y += h;
             }
-            if (!func_8003C348(0x10000)) {
+            if (!testPlayerFlag(0x10000)) {
                 func_8003C240(h);
             }
         } else {

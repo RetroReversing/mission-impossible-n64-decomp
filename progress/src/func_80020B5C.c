@@ -13,7 +13,7 @@ typedef struct {
     V3 a; V3 b; V3 ab; V3 hit; V3 p30; V3 p3C; V3 p48; f32 p54; V3 at; V3 d; f32 p70[6]; f32 ang; f32 len;
 } Ray;
 u16 func_8000EB20(void);
-s32 func_8003C348(s32);
+s32 testPlayerFlag(s32);
 s32 getPlayer(void);
 void updateAxisReversal(f32 *, f32 *);
 V3 func_800224A8(Actor *, Ray *, s32);
@@ -65,7 +65,7 @@ u8 func_80020B5C(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
     d.z = next.z - mid.z;
     rnext.x = d.x * rot.z - d.z * rot.x;
     rnext.z = d.x * rot.x + d.z * rot.z;
-    if (arg0 == (Actor *) getPlayer() && (u8) func_8003C348(0x100000)) {
+    if (arg0 == (Actor *) getPlayer() && (u8) testPlayerFlag(0x100000)) {
         k = 0;
     } else if (arg0 == (Actor *) getPlayer()) {
         k = 10;
@@ -106,7 +106,7 @@ u8 func_80020B5C(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
     if (arg0 != (Actor *) getPlayer()) {
         return 0;
     }
-    if ((u8) func_8003C348(0x100000)) {
+    if ((u8) testPlayerFlag(0x100000)) {
         return 0;
     }
     if (rcur.x > hx && rnext.x > hx) {

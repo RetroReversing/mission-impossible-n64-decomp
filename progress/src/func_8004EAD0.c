@@ -7,7 +7,7 @@ extern u8 menuButtonLatch;
 u16 playSoundAt(u16, void *, u16);
 void setMusicTrack(u16);
 void loadSaveSlots(void);
-s32 func_80046224(s16);
+s32 selectSaveSlot(s16);
 s32 saveCurrentSlot(void);
 void clearSaveSlot(s16);
 Save *getCurrentSlot(void);
@@ -134,7 +134,7 @@ void func_8004EAD0(void) {
             }
         }
         if (start || (menu && ask == 0 && accept && item == 0)) {
-            if (!func_800463AC(slot) && func_80046224(slot) != 0) {
+            if (!func_800463AC(slot) && selectSaveSlot(slot) != 0) {
                 break;
             }
             playSoundAt(7, 0, 0);
@@ -162,7 +162,7 @@ void func_8004EAD0(void) {
                     case 1:
                         if (src != slot) {
                             if (!func_800463AC(slot)) {
-                                err = func_80046224(slot);
+                                err = selectSaveSlot(slot);
                             }
                             if (err == 0) {
                                 *getCurrentSlot() = copy;

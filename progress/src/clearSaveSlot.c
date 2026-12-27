@@ -16,12 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK saveCurrentSlot();                            /* extern */
-M2C_UNK resetMenuState();                            /* extern */
+M2C_UNK writeSaveSlot(s16);                         /* extern */
 extern M2C_UNK saveSlotState;
 
-void func_80046224(s16 arg0) {
-    resetMenuState();
-    *(&saveSlotState + arg0) = (s32) arg0;
-    saveCurrentSlot();
+/* Writes save slot slot back to storage, then marks its entry in saveSlotState as empty (-1). */ void clearSaveSlot(s16 slot) {
+    writeSaveSlot(slot);
+    *(&saveSlotState + slot) = -1;
 }

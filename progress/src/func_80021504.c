@@ -11,7 +11,7 @@ typedef struct Actor {
 } Actor;
 s32 objHasFlagBits(void *, s32);
 u16 func_8000EB20(void);
-s32 func_8003C348(s32);
+s32 testPlayerFlag(s32);
 s32 getPlayer(void);
 void updateAxisReversal(f32 *, f32 *);
 f32 cosRad(f32);
@@ -65,7 +65,7 @@ u8 func_80021504(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
     d.z = next.z - mid.z;
     rnext.x = d.x * rot.z - d.z * rot.x;
     rnext.z = d.x * rot.x + d.z * rot.z;
-    if (arg0 == (Actor *) getPlayer() && (u8) func_8003C348(0x100000)) {
+    if (arg0 == (Actor *) getPlayer() && (u8) testPlayerFlag(0x100000)) {
         k = 0;
     } else {
         k = 10;
@@ -94,7 +94,7 @@ u8 func_80021504(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
         }
         return 0;
     }
-    if ((u8) func_8003C348(0x100000) && arg0 == (Actor *) getPlayer()) {
+    if ((u8) testPlayerFlag(0x100000) && arg0 == (Actor *) getPlayer()) {
         w = arg4->x * rot.z - arg4->z * rot.x;
         if (w < 0.0f) {
             w = -w;

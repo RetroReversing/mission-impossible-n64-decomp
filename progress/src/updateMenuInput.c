@@ -4,7 +4,7 @@ u16 getButtonsPressed(void);
 void setMenuFlagA(s32);
 void setMenuFlagB(s32);
 s32 hasMessage(void);
-s32 func_8003C348(s32);
+s32 testPlayerFlag(s32);
 s32 getPlayer(void);
 u8 getMenuState(void);
 void setMenuState(s8);
@@ -22,7 +22,7 @@ extern u8 menuPendingFlags;
     s32 sound;
     s32 choice;
 
-    if (func_8003C348(0x10) & 0xFF) {
+    if (testPlayerFlag(0x10) & 0xFF) {
         return 0;
     }
     if (!(getButtonsPressed() & 0x8000)) {

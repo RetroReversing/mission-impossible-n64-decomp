@@ -3,7 +3,7 @@
 typedef s32 M2C_UNK;
 #endif
 
-s32 func_8003C348(s32);
+s32 testPlayerFlag(s32);
 u16 func_8003C71C(void);
 void setBlipPos(s16, s16, s16);
 void radarGetBlipPos(s16, u16 *, u16 *);
@@ -39,7 +39,7 @@ void drawBlip(s32, s16, s32);
         blipId = 0xD6;
         break;
     default:
-        if (func_8003C348(0x80000) & 0xFF) {
+        if (testPlayerFlag(0x80000) & 0xFF) {
             blipId = 0xD8;
         }
         break;

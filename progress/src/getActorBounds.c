@@ -1,4 +1,4 @@
-s32 func_8003C348(s32);
+s32 testPlayerFlag(s32);
 s32 getPlayer(void);
 
 /* Gets an actor's collision bounds: half-sizes in ext (x, top y, z) and the bottom height in bottom. The player's body points padded by 20 are used when flag 0x100000 is set; otherwise the body's stored sizes. */ void getActorBounds(void *actor, void *ext, f32 *bottom, f32 radius) {
@@ -13,7 +13,7 @@ s32 getPlayer(void);
 
     body = *(u8 **)((u8 *)actor + 4);
     if (actor == (void *)getPlayer()) {
-        if (func_8003C348(0x100000) & 0xFF) {
+        if (testPlayerFlag(0x100000) & 0xFF) {
             u8 *pt;
             { pt = body; }
             bounds[0] = *(f32 *)((u8 *)actor + 0x18) - 20.0f;

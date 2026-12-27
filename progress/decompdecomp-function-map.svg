@@ -197,7 +197,7 @@
 <g><title>getObjAgeTenths: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004244: {&#x27;matched&#x27;: 1}</title>
+<g><title>resumeActiveInteractor: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>releaseActorResource: {&#x27;matched&#x27;: 1}</title>
@@ -845,7 +845,7 @@
 <g><title>allocMenuActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001D9B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeActorWithBody: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnBodyObj: {&#x27;matched&#x27;: 1}</title>
@@ -1631,7 +1631,7 @@
 <g><title>func_8003C32C: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C348: {&#x27;matched&#x27;: 1}</title>
+<g><title>testPlayerFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C35C: {&#x27;matched&#x27;: 1}</title>
@@ -1913,7 +1913,7 @@
 <g><title>loadSaveSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046224: {&#x27;matched&#x27;: 1}</title>
+<g><title>selectSaveSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadCurrentSlot: {&#x27;matched&#x27;: 1}</title>
@@ -2096,7 +2096,7 @@
 <g><title>setMenuButtonLatch: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048C28: {&#x27;matched&#x27;: 1}</title>
+<g><title>isLastMenuItemSpecial: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>menuInputReady: {&#x27;matched&#x27;: 1}</title>
@@ -2108,7 +2108,7 @@
 <g><title>func_80048CBC: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048CC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getLastMenuSel: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80048CD4: {&#x27;matched&#x27;: 1}</title>
@@ -2834,7 +2834,7 @@
 <g><title>func_80059AC8: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059AEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>hasEitherPlayerFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptGetInteractorActorField7E: {&#x27;matched&#x27;: 1}</title>
@@ -3233,7 +3233,7 @@
 <g><title>func_8005F654: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F680: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptLatchStackValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetInteractorBounds: {&#x27;matched&#x27;: 1}</title>
@@ -3959,7 +3959,7 @@
 <g><title>padThreadMain: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E810: {&#x27;matched&#x27;: 1}</title>
+<g><title>setControllerCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006E850: {&#x27;matched&#x27;: 1}</title>

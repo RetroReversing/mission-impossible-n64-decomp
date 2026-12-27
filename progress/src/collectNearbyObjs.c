@@ -1,6 +1,6 @@
 s32 getActorList(void);
 s16 getActorCount(void);
-s32 func_8003C348(s32);
+s32 testPlayerFlag(s32);
 s32 getPlayer(void);
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 pad0[2]; s16 x0, y0, z0, x1, y1, z1; s16 pad10[2]; f32 r; } Box;
@@ -27,7 +27,7 @@ extern Obj *nearbyObjs[];
             offset.x -= actor->pos.x;
             offset.z -= actor->pos.z;
             if (offset.x * offset.x + offset.z * offset.z < (box->r + 200.0f) * (box->r + 200.0f)) {
-                if (actor != (Actor *) getPlayer() || !((u8) func_8003C348(0x100000)) || (!(box->y1 + 100.0f < actor->pos.y) && !(actor->pos.y < box->y0 - 100.0f))) {
+                if (actor != (Actor *) getPlayer() || !((u8) testPlayerFlag(0x100000)) || (!(box->y1 + 100.0f < actor->pos.y) && !(actor->pos.y < box->y0 - 100.0f))) {
                     nearbyObjs[count] = obj;
                     count++;
                     if (count == 0x1E) {

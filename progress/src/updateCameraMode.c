@@ -2,7 +2,7 @@ u16 func_8000E2EC(void);
 u16 getMenuCursor(void);
 void func_8003C314(s32);
 void func_8003C32C(s32);
-u8 func_8003C348(s32);
+u8 testPlayerFlag(s32);
 u8 func_8003D0F4(void);
 void clearCameraMode(u16);
 void camFaceNearestTarget(void);
@@ -90,22 +90,22 @@ static inline void startCamLook(s16 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4
 
 /* Per-frame camera mode update: starts the default mode when the player's input and state allow it, and falls back to the queued look when the mode ends. */
 void updateCameraMode(void) {
-    if ((func_8000E2EC() & 0x10) && getMenuCursor() && !func_8003D0F4() && func_8003C348(0x80)) {
+    if ((func_8000E2EC() & 0x10) && getMenuCursor() && !func_8003D0F4() && testPlayerFlag(0x80)) {
         if ((camMode & 0x80) && camMode < 0x100 && camTargetExtra == -1) {
             clearCameraMode(0x80);
             D_800BAB0A |= 1;
         }
-        if (!func_8003C348(4)) {
+        if (!testPlayerFlag(4)) {
             u16 *p = &camMode;
             if (*p < 0x40) {
                 func_8003C314(4);
-                if ((*p == 1 || *p == 3) && func_8003C348(2) && D_800BAB89 == 0 && D_800BAB88 != 1) {
+                if ((*p == 1 || *p == 3) && testPlayerFlag(2) && D_800BAB89 == 0 && D_800BAB88 != 1) {
                     camFaceNearestTarget();
                 }
                 startCamMode(0x20);
             }
         }
-    } else if (func_8003C348(4) && (!(camMode & 0x100) || camMode >= 0x200)) {
+    } else if (testPlayerFlag(4) && (!(camMode & 0x100) || camMode >= 0x200)) {
         func_8003C32C(4);
         clearCameraMode(0x20);
         if (D_800BAB0A & 1) {
