@@ -12,7 +12,7 @@
 /* identical to func_8013EF68 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009C030 in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A2848 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000E100 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pollPadButtons in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F938 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000DDE0 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000EB10 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */

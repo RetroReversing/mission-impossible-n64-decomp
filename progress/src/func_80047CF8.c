@@ -22,12 +22,12 @@ void playPendingSound(void);
 void updateSoundVolumeAndPan(void);
 void updateSoundSlots(void);
 void stopSoundSlots(void);
-void func_8000E100(void);
+void pollPadButtons(void);
 void pollMenuButtons(void);
 u16 getButtonsPressed(void);
 void func_8000EAF0(s16);
 u16 func_8000EB20(void);
-void func_8000EDDC(void);
+void freeCamData(void);
 void cameraReset(void);
 void cameraSetTarget(Obj *, f32, f32, f32);
 void loadCamPathBank(s32);
@@ -395,7 +395,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             if (runEntryMenu()) {
                 break;
             }
-            func_8000E100();
+            pollPadButtons();
             setMenuButtonLatch(1);
             func_800279C4();
             resumeSoundSlots();
@@ -425,7 +425,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     freeItemBuffers();
     func_80007140();
     freeAreaData();
-    func_8000EDDC();
+    freeCamData();
     func_8001DB74();
     freeObjBuffers(D_800A9654);
     func_8006BF10(1);

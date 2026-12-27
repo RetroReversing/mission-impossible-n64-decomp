@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798354806.2219992,
- "revision": 2564,
+ "saved_at": 1798354957.4147131,
+ "revision": 2568,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -637,10 +637,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_80004244": {
+  "resumeActiveInteractor": {
    "vram": 2147500612,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "releaseActorResource": {
    "vram": 2147500676,
@@ -725,11 +725,10 @@
    "readable": false,
    "build": "src/main/func_80006E64.c"
   },
-  "func_80006E9C": {
+  "clearPathCellFlags": {
    "vram": 2147511964,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80006E9C.c"
+   "readable": true
   },
   "pathNeighborhoodHasFlags": {
    "vram": 2147512024,
@@ -1157,10 +1156,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8000E100": {
+  "pollPadButtons": {
    "vram": 2147541248,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "pollMenuButtons": {
    "vram": 2147541308,
@@ -1394,10 +1393,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8000EDDC": {
+  "freeCamData": {
    "vram": 2147544540,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8000EE18": {
    "vram": 2147544600,
@@ -1759,7 +1758,7 @@
   "freeActorWithBody": {
    "vram": 2147604912,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "spawnBodyObj": {
    "vram": 2147604976,
@@ -2757,17 +2756,17 @@
    "matched_by": "manual-912933cd6b45478d",
    "readable": false
   },
-  "func_80035CC0": {
+  "loadRadarBlips": {
    "vram": 2147704000,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80035CFC": {
    "vram": 2147704060,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80035D64": {
+  "getHudFont": {
    "vram": 2147704164,
    "matched_by": "autopilot",
    "readable": false
@@ -3024,10 +3023,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8003BE58": {
+  "resetStageTimer": {
    "vram": 2147728984,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8003BE94": {
    "vram": 2147729044,
@@ -7131,11 +7130,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8006E41C": {
+  "setActiveArchive": {
    "vram": 2147935260,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006E41C.c"
+   "readable": false
   },
   "getPadButtons": {
    "vram": 2147935280,
@@ -7986,8 +7984,7 @@
   "func_80076750": {
    "vram": 2147968848,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80076750.c"
+   "readable": false
   },
   "osPiStartDma": {
    "vram": 2147968896,
@@ -9194,7 +9191,7 @@
    "status": "open"
   },
   {
-   "name": "func_80004244",
+   "name": "resumeActiveInteractor",
    "vram": 2147500612,
    "size": 64,
    "status": "open"
@@ -9296,7 +9293,7 @@
    "status": "open"
   },
   {
-   "name": "func_80006E9C",
+   "name": "clearPathCellFlags",
    "vram": 2147511964,
    "size": 60,
    "status": "open"
@@ -9800,7 +9797,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000E100",
+   "name": "pollPadButtons",
    "vram": 2147541248,
    "size": 60,
    "status": "open"
@@ -10070,7 +10067,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000EDDC",
+   "name": "freeCamData",
    "vram": 2147544540,
    "size": 60,
    "status": "open"
@@ -11654,7 +11651,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035CC0",
+   "name": "loadRadarBlips",
    "vram": 2147704000,
    "size": 60,
    "status": "open"
@@ -11666,7 +11663,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035D64",
+   "name": "getHudFont",
    "vram": 2147704164,
    "size": 56,
    "status": "open"
@@ -11960,7 +11957,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003BE58",
+   "name": "resetStageTimer",
    "vram": 2147728984,
    "size": 60,
    "status": "open"
@@ -16670,7 +16667,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006E41C",
+   "name": "setActiveArchive",
    "vram": 2147935260,
    "size": 12,
    "status": "open"
@@ -19318,6 +19315,12 @@
    "kind": "func"
   },
   {
+   "name": "resumeActiveInteractor",
+   "address": 2147500612,
+   "size": 64,
+   "kind": "func"
+  },
+  {
    "name": "releaseActorResource",
    "address": 2147500676,
    "size": 120,
@@ -19399,6 +19402,12 @@
    "name": "pathCellFlags",
    "address": 2147511856,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "clearPathCellFlags",
+   "address": 2147511964,
+   "size": 60,
    "kind": "func"
   },
   {
@@ -19798,6 +19807,12 @@
    "kind": "func"
   },
   {
+   "name": "pollPadButtons",
+   "address": 2147541248,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "pollMenuButtons",
    "address": 2147541308,
    "size": 152,
@@ -19957,6 +19972,12 @@
    "name": "getCamLookVec",
    "address": 2147544444,
    "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "freeCamData",
+   "address": 2147544540,
+   "size": 60,
    "kind": "func"
   },
   {
@@ -21112,6 +21133,18 @@
    "kind": "func"
   },
   {
+   "name": "loadRadarBlips",
+   "address": 2147704000,
+   "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "getHudFont",
+   "address": 2147704164,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "getDefaultFont",
    "address": 2147704268,
    "size": 56,
@@ -21277,6 +21310,12 @@
    "name": "drawTimerHud",
    "address": 2147728460,
    "size": 512,
+   "kind": "func"
+  },
+  {
+   "name": "resetStageTimer",
+   "address": 2147728984,
+   "size": 60,
    "kind": "func"
   },
   {
@@ -24409,6 +24448,12 @@
    "name": "loadFont",
    "address": 2147935176,
    "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "setActiveArchive",
+   "address": 2147935260,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -27874,6 +27919,12 @@
    "kind": "bss"
   },
   {
+   "name": "radarBlipArchive",
+   "address": 2148089072,
+   "size": 16,
+   "kind": "bss"
+  },
+  {
    "name": "slotPoolCount",
    "address": 2148089088,
    "size": 4,
@@ -30181,7 +30232,7 @@
   },
   {
    "address": 2148045652,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -34306,7 +34357,7 @@
   },
   {
    "address": 2148248472,
-   "type": "BankRef",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -34839,6 +34890,7 @@
   "clearCameraMode": "camera",
   "clearMenuItemStates": "menu",
   "clearMessageState": "gfx",
+  "clearPathCellFlags": "ai/path",
   "clearPathGrid": "ai/path",
   "clearRadarBlips": "menu",
   "clearSaveSlot": "save",
@@ -34953,9 +35005,11 @@
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
   "flushAllCaches": "disk",
+  "freeActorWithBody": "camera",
   "freeAllTaskSlots": "ai",
   "freeAreaData": "collision",
   "freeCachesForHeap": "disk",
+  "freeCamData": "camera",
   "freeItemBuffers": "disk",
   "freeMessageFonts": "gfx",
   "freeObjBuffers": "disk",
@@ -35088,6 +35142,7 @@
   "loadPakEntryByName": "disk",
   "loadPathGrid": "ai",
   "loadRadarBlipArchive": "hud",
+  "loadRadarBlips": "hud",
   "loadRectList": "collision",
   "loadSaveSlot": "save",
   "loadSaveSlots": "save",
@@ -35192,6 +35247,7 @@
   "pointInVisibleArea": "collision",
   "pollMenuButtons": "menu",
   "pollMenuDirections": "menu",
+  "pollPadButtons": "menu",
   "probeObjFloor": "collision",
   "pushOutOfNearbyActors": "collision",
   "queueRumble": "os",
@@ -35235,10 +35291,12 @@
   "resetPlayerShooter": "ai",
   "resetRectList": "collision",
   "resetSoundState": "audio",
+  "resetStageTimer": "menu",
   "resetVoice": "audio",
   "resolveDispBanks": "disk",
   "resolveSweepPosition": "collision",
   "restartVoiceSlot": "audio",
+  "resumeActiveInteractor": "ai",
   "resumeSoundSlots": "audio",
   "romDmaRead": "disk",
   "rotateVec2Deg": "camera",

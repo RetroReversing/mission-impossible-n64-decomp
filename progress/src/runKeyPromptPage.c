@@ -3,7 +3,7 @@ typedef struct { u8 keys[10]; u16 title; s32 on; s32 pad; } Page;
 extern Icon keyPageIcons[];
 extern Page cheatCodes[];
 extern u8 menuButtonLatch;
-void func_8000E100(void);
+void pollPadButtons(void);
 u16 getButtonsPressed(void);
 char *getString(s32);
 void encodeFontText(char *);
@@ -60,7 +60,7 @@ void runKeyPromptPage(s16 page) {
     strcat(titleLine, getString(0x941));
     encodeFontText(titleLine);
     while (1) {
-        func_8000E100();
+        pollPadButtons();
         if (buttonReleased() && (getButtonsPressed() & 0x9000)) {
             break;
         }

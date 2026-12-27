@@ -1,5 +1,5 @@
 typedef struct { s32 (*fn)(s8); u16 flags; u16 pad; } SettingsItem;
-void func_8000E100(void);
+void pollPadButtons(void);
 u16 func_8000E2EC(void);
 u16 getButtonMapIndex(void);
 u8 timerExpired(s16);
@@ -65,7 +65,7 @@ u8 runSettingsMenu(void) {
     while (1) {
         getControllerStick(0, &stickX, &stickY);
         dx = 0;
-        func_8000E100();
+        pollPadButtons();
         dy = 0;
         if (held) {
             if (timerExpired(1)) {
@@ -140,13 +140,13 @@ u8 runSettingsMenu(void) {
     }
     if (getButtonMapIndex()) {
         timerStart(1, 50);
-        func_8000E100();
+        pollPadButtons();
         while (!timerExpired(1)) {
             if (buttonReleased() && (func_8000E2EC() & 0x1000)) {
                 break;
             }
             func_8004CA54(sel, &a, &b, &c, &d, 1);
-            func_8000E100();
+            pollPadButtons();
         }
     }
     menuButtonLatch = 1;

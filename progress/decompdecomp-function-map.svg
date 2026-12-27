@@ -248,7 +248,7 @@
 <g><title>func_80006E64: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006E9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearPathCellFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pathNeighborhoodHasFlags: {&#x27;matched&#x27;: 1}</title>
@@ -500,7 +500,7 @@
 <g><title>main: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E100: {&#x27;matched&#x27;: 1}</title>
+<g><title>pollPadButtons: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pollMenuButtons: {&#x27;matched&#x27;: 1}</title>
@@ -635,7 +635,7 @@
 <g><title>getCamLookVec: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EDDC: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeCamData: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000EE18: {&#x27;matched&#x27;: 1}</title>
@@ -1427,13 +1427,13 @@
 <g><title>sweepAreaHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035CC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadRadarBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80035CFC: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035D64: {&#x27;matched&#x27;: 1}</title>
+<g><title>getHudFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80035D9C: {&#x27;matched&#x27;: 1}</title>
@@ -1580,7 +1580,7 @@
 <g><title>func_8003BE4C: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003BE58: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetStageTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003BE94: {&#x27;matched&#x27;: 1}</title>
@@ -3935,7 +3935,7 @@
 <g><title>loadFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E41C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setActiveArchive: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getPadButtons: {&#x27;matched&#x27;: 1}</title>

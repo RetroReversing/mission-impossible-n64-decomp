@@ -17,7 +17,7 @@ extern Ent8 settingsItems[];
 extern Msg menuItems[];
 extern u8 lastMenuPart;
 extern u8 lastMenuSel;
-void func_8000E100(void);
+void pollPadButtons(void);
 void pollMenuButtons(void);
 u16 func_8000E2EC(void);
 u16 getButtonMapIndex(void);
@@ -64,7 +64,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
     drawBlip(&g, D_80089F6C[6].id, 0xFF);
     setBlipPos(D_80089F6C[7].id, D_80089F5C[sel].x0, D_80089F5C[sel].y0);
     drawBlip(&g, D_80089F6C[7].id, 0xFF);
-    func_8000E100();
+    pollPadButtons();
     keys = func_8000E2EC();
     if (keys & 0x10) {
         *iconA = 0xCD;

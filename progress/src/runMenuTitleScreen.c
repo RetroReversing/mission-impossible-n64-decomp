@@ -8,7 +8,7 @@ void radarLoadBlip(s16);
 void setBlipPos(s16, s16, s16);
 void timerStart(s32, s32);
 void startFadeIn(s32);
-void func_8000E100(void);
+void pollPadButtons(void);
 s32 beginFrameDl(void);
 void gfxClearColorBuffer(s32 *);
 void drawBlip(s32 *, s16, u8);
@@ -71,7 +71,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
     timerStart(0, 5);
     startFadeIn(0xF);
     do {
-        func_8000E100();
+        pollPadButtons();
         dl = beginFrameDl();
         gfxClearColorBuffer(&dl);
         drawBlip(&dl, menuScreenModels[5].id, 0xFF);
@@ -88,7 +88,7 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
     timerStart(0, 0x14);
     playSoundAt(0x4B, 0, 0);
     do {
-        func_8000E100();
+        pollPadButtons();
         dl = beginFrameDl();
         gfxClearColorBuffer(&dl);
         drawBlip(&dl, menuScreenModels[5].id, 0xFF);

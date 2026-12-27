@@ -2,7 +2,7 @@ s32 objHasFlagBits(void *, s32);
 s32 getActorList(void);
 s16 getActorCount(void);
 void objClearFlagBits(void *, s32);
-void func_80004244(void *, u16);
+void resumeActiveInteractor(void *, u16);
 void faceActorToward(void *, f32 *);
 void startRumble(s32);
 typedef struct { f32 x, y, z; } V301C0;
@@ -37,7 +37,7 @@ typedef struct { u8 p0[0x12]; union { u16 h; u8 b; } u; u8 p14[4]; V301C0 pos; u
                             faceActorToward(actor, (f32 *) &origin);
                         }
                         objClearFlagBits(actor, 0x20);
-                        func_80004244(actor, actor->f68);
+                        resumeActiveInteractor(actor, actor->f68);
                         actor->f64 = 0;
                     }
                 }

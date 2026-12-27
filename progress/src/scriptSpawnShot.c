@@ -7,7 +7,7 @@ s32 findInteractor(s32, s32);
 s16 taskIdOf(char *);
 Actor *getActor(s32);
 s32 getInteractorList(char *);
-s32 func_80004244(Item *, u16);
+s32 resumeActiveInteractor(Item *, u16);
 s32 playSoundAt(s32, Actor *, s32);
 Item *spawnShot(Actor *, s16);
 s16 scriptStackTop(s32, s32);
@@ -54,7 +54,7 @@ s16 scriptSpawnShot(void *obj, s32 stack) {
     if (shot == (Item *)getPlayer()) {
         shot->count = scriptStackTop(stack, 4);
         if (shot->sound != 0xFFFF) {
-            func_80004244(shot, shot->sound);
+            resumeActiveInteractor(shot, shot->sound);
         }
     } else {
         shot->target = actor;
@@ -66,7 +66,7 @@ s16 scriptSpawnShot(void *obj, s32 stack) {
             shot->count = scriptStackTop(stack, 4);
         }
         if (shot->sound != 0xFFFF) {
-            func_80004244(shot, shot->sound);
+            resumeActiveInteractor(shot, shot->sound);
         }
     }
     return taskIdOf(shot->name);

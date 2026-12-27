@@ -14,7 +14,7 @@
 /* identical to func_800A1F50 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000D020 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800960E0 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000E100 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pollPadButtons in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000E280 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80050F70 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004CE50 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */

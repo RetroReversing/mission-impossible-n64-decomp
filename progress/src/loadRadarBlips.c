@@ -16,12 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 loadFont(M2C_UNK);                         /* extern */
-extern s32 D_80088DB4;
+void setActiveArchive(s32); /* matched callee */
+s32 loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
+extern M2C_UNK radarBlipRomEnd;
+extern s32 radarBlipArchive;
+extern M2C_UNK D_801470;
 
-s32 func_80035D64(void) {
-    if (D_80088DB4 == 0) {
-        D_80088DB4 = loadFont(2);
-    }
-    return D_80088DB4;
+/* Loads the radar blip archive from ROM, keeps it in radarBlipArchive and makes it the active archive. */ void loadRadarBlips(void) {
+    s32 archive;
+
+    archive = loadArchive(&radarBlipRomEnd, &D_801470);
+    radarBlipArchive = archive;
+    setActiveArchive(archive);
 }

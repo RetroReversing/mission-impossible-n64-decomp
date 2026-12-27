@@ -7,7 +7,7 @@ s32 objHasFlagBits(void *, s32);
 Actor **getActorList(void);
 s16 getActorCount(void);
 s32 func_80003B2C(void *);
-void func_80004244(void *, u16);
+void resumeActiveInteractor(void *, u16);
 u16 playSoundAt(u16, void *, u16);
 s16 checkAttackHit(Actor *, Actor *, V3 *, s16);
 void func_800200B0(Actor *, Actor *, V3 *);
@@ -71,7 +71,7 @@ void updateActorProximity(Actor *arg0, V3 *arg1) {
                     setActorFlags(obj, 0x20);
                     if (obj->sound != 0xFFFF) {
                         objClearFlagBits(obj, 0x20);
-                        func_80004244(obj, obj->sound);
+                        resumeActiveInteractor(obj, obj->sound);
                     }
                 }
             }

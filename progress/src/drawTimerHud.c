@@ -1,7 +1,7 @@
 u8 func_80027778();
 u8 func_80027790();
 u8 func_8002779C();
-s32 func_80035D64();
+s32 getHudFont();
 void setTextColor();
 void setTextAlpha();
 s32 drawText();
@@ -19,7 +19,7 @@ void drawTimerHud(s32 gfxCtx) {
     u8 textR;
     u8 textG;
 
-    setCurFont(func_80035D64());
+    setCurFont(getHudFont());
     setTextAlpha(0x80);
     memset(timeText, 0, 0xA);
     if (timerMinutes != 0) {

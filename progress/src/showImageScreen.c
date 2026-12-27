@@ -1,4 +1,4 @@
-void func_8000E100(void);
+void pollPadButtons(void);
 u16 getButtonsPressed(void);
 s32 timerExpired(s32);
 void startFadeIn(s32);
@@ -74,7 +74,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
         startFadeIn(0xF);
         setMenuButtonLatch(1);
         for (;;) {
-            func_8000E100();
+            pollPadButtons();
             dl = beginFrameDl();
             gfxClearColorBuffer(&dl);
             drawBlip(&dl, (s32) curImage, 0xFF);

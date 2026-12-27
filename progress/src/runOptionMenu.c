@@ -1,4 +1,4 @@
-void func_8000E100(void);
+void pollPadButtons(void);
 u16 getButtonsPressed(void);
 u8 timerExpired(s16);
 s32 getDefaultFont(void);
@@ -41,7 +41,7 @@ s32 runOptionMenu(s16 timed) {
     current = (timed != 0) ? 0 : -1;
     timerStart(0, timed);
     while (1) {
-        func_8000E100();
+        pollPadButtons();
         frameDl = beginFrameDl();
         gfxClearColorBuffer(&frameDl);
         drawBlip(&frameDl, optionBlips[0], 0xFF);

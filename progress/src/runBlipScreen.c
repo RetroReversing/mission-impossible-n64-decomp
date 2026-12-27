@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000E100(void); /* matched callee */
+void pollPadButtons(void); /* matched callee */
 u16 getButtonsPressed(void); /* matched callee */
 s32 timerExpired(s32); /* matched callee */
 void startFadeIn(s32); /* matched callee */
@@ -45,7 +45,7 @@ M2C_UNK gfxClearColorBuffer(s32 *);                       /* extern */
     setMenuButtonLatch(1);
     timerStart(2, maxFrames);
     for (;;) {
-        func_8000E100();
+        pollPadButtons();
         dl = beginFrameDl();
         gfxClearColorBuffer(&dl);
         drawBlip(&dl, blipPos, 0xFF);

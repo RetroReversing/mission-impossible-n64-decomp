@@ -13,7 +13,7 @@ void setActorFlags(void *, s32);
 u8 objHasFlagBits(void *, s32);
 u8 func_80003B2C(void *);
 void setObjHeading(void *, f32);
-void func_80004244(void *, u16);
+void resumeActiveInteractor(void *, u16);
 void applyRootMotion(void *, V3 *);
 s32 updateObjAnims(void *, s32);
 u16 pathCellIndexAt(V3 *);
@@ -135,7 +135,7 @@ void func_800007BC(Actor *a) {
             }
             if (a->hit->sound != 0xFFFF) {
                 a->hit->owner = a;
-                func_80004244(a->hit, a->hit->sound);
+                resumeActiveInteractor(a->hit, a->hit->sound);
             }
         }
         v.x += a->pos.x;
@@ -188,7 +188,7 @@ void func_800007BC(Actor *a) {
                             if (!func_8003D0F4()) {
                                 a->f7C = -(w->y * 0.1);
                                 if (a->sound != 0xFFFF) {
-                                    func_80004244(a, a->sound);
+                                    resumeActiveInteractor(a, a->sound);
                                     a->owner = NULL;
                                 }
                             } else {

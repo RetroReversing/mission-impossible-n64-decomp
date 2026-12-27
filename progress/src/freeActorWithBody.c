@@ -1,14 +1,15 @@
 void taskPoolFree(s32 *arg0);
 s32 func_80054148(void *arg0);
 
-void freeActorWithBody(void *arg0) {
-    s32 *temp_a0;
+/* Frees an actor record, first freeing the body linked to it at offset 0xBC8 if there is one. */
+void freeActorWithBody(void *actor) {
+    s32 *body;
 
-    if (arg0 != NULL) {
-        temp_a0 = *(s32 **)((s8 *)arg0 + 0xBC8);
-        if (temp_a0 != NULL) {
-            taskPoolFree(temp_a0);
+    if (actor != NULL) {
+        body = *(s32 **)((s8 *)actor + 0xBC8);
+        if (body != NULL) {
+            taskPoolFree(body);
         }
-        func_80054148(arg0);
+        func_80054148(actor);
     }
 }

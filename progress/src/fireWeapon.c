@@ -12,7 +12,7 @@ void objSetFlags(void *, s32);
 u16 func_80043120(void);
 void func_8004313C(void);
 s32 getFrameCount(void);
-void func_80004244(Shot *, u16);
+void resumeActiveInteractor(Shot *, u16);
 void playSoundAt(s32, void *, s32);
 Shot *spawnShot(void *, s32);
 void showActiveSlotSubtitle(void);
@@ -131,7 +131,7 @@ void fireWeapon(u16 weapon) {
                 shot->power = 0x50;
             }
             if (shot->sound != 0xFFFF) {
-                func_80004244(shot, shot->sound);
+                resumeActiveInteractor(shot, shot->sound);
                 if (((shot->kind == 1) & !mounted) && nextShoutFrame < getFrameCount()) {
                     switch (randomU16() & 0xF) {
                     case 0:

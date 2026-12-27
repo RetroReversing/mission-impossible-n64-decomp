@@ -18,7 +18,7 @@ u8 testPlayerFlag(s32);
 s8 updateMenuInput(void);
 void objClearFlags(Obj *, s32);
 void objClearFlagBits(Obj *, s32);
-void func_80004244(Obj *, u16);
+void resumeActiveInteractor(Obj *, u16);
 void func_8003C4EC(s32);
 void clearCameraMode(u16);
 void setBlipPos(s16, s16, s16);
@@ -162,7 +162,7 @@ void func_800421BC(s32 arg0) {
                         objClearFlags(weaponRecords[selectedSlot].obj, 0x10);
                         objClearFlags(weaponRecords[selectedSlot].obj, 0x20);
                         objClearFlagBits(weaponRecords[selectedSlot].obj, 0x20);
-                        func_80004244(weaponRecords[selectedSlot].obj, weaponRecords[selectedSlot].obj->id);
+                        resumeActiveInteractor(weaponRecords[selectedSlot].obj, weaponRecords[selectedSlot].obj->id);
                         liveSlotRingPos = 0;
                         menuResetFrame = getFrameCount();
                         D_8008941E = 0xFF;

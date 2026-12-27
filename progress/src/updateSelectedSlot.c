@@ -1,6 +1,6 @@
 typedef struct { u8 pad0[0x6A]; u16 id; } Obj;
 typedef struct { Obj *obj; u16 kind; u8 pad6[10]; } Slot;
-void func_80004244(Obj *, u16);
+void resumeActiveInteractor(Obj *, u16);
 u16 func_8000EB20(void);
 void func_80023670(s32);
 void func_80023684(f32);
@@ -54,7 +54,7 @@ extern s32 savedCamState;
             objClearFlags(weaponRecords[selectedSlot].obj, 0x10);
             objClearFlags(weaponRecords[selectedSlot].obj, 0x20);
             objClearFlagBits(weaponRecords[selectedSlot].obj, 0x20);
-            func_80004244(weaponRecords[selectedSlot].obj, weaponRecords[selectedSlot].obj->id);
+            resumeActiveInteractor(weaponRecords[selectedSlot].obj, weaponRecords[selectedSlot].obj->id);
         } else {
             activeSlot = lastActiveSlot = selectedSlot;
             if (weaponRecords[selectedSlot].kind == 0x19) {

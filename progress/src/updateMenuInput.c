@@ -9,7 +9,7 @@ s32 getPlayer(void);
 u8 getMenuState(void);
 void setMenuState(s8);
 s32 hasSlotChanged(void);
-void func_80004244(s32, u16);
+void resumeActiveInteractor(s32, u16);
 void playSoundAt(s32, s32, s32);
 void showMessage(void);
 s32 closeMessage(void);
@@ -73,7 +73,7 @@ extern u8 menuPendingFlags;
         }
         obj = getMenuObjA();
         target = getMenuObjA();
-        func_80004244(obj, *(u16 *) ((s8 *) target + 0x6A));
+        resumeActiveInteractor(obj, *(u16 *) ((s8 *) target + 0x6A));
         return 0;
     }
     if (!(menuPendingFlags & 1)) {
@@ -91,7 +91,7 @@ extern u8 menuPendingFlags;
     }
     obj = getMenuObjB();
     target = getMenuObjB();
-    func_80004244(obj, *(u16 *) ((s8 *) target + 0x6A));
+    resumeActiveInteractor(obj, *(u16 *) ((s8 *) target + 0x6A));
     }
     return 0;
 }

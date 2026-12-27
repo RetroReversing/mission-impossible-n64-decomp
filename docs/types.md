@@ -25,7 +25,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_000BAA88` | 108 | 236 bytes | 13 | 18: `func_8000189C`, `func_80001DD0`, `func_80001F70`, `func_8000375C`, `func_800060E8`, … |
 | `S_D_800A9238_0` | 2 | 2 bytes | 0 | 18: [func\_800007BC](../src/main/func_800007BC.c "[[func_800007BC]]"), `func_80003A48`, `func_80004640`, `func_80006E30`, [func\_80006E64](../src/main/func_80006E64.c "[[func_80006E64]]"), … |
 | `S_func_8004518C_ret` | 165 | 704 bytes | 0 | 17: `func_8000189C`, `func_80001DD0`, `func_80001F70`, `func_8001941C`, `func_8002AF68`, … |
-| `S_D_8008A4E8` | 8 | 23 bytes | 0 | 17: [func\_80047CF8](../src/main/func_80047CF8.c "[[func_80047CF8]]"), [func\_80048C28](../src/main/func_80048C28.c "[[func_80048C28]]"), `func_80049274`, `func_80049960`, [func\_80049E30](../src/main/func_80049E30.c "[[func_80049E30]]"), … |
+| `S_D_8008A4E8` | 8 | 23 bytes | 0 | 17: [func\_80047CF8](../src/main/func_80047CF8.c "[[func_80047CF8]]"), `func_80048C28`, `func_80049274`, `func_80049960`, [func\_80049E30](../src/main/func_80049E30.c "[[func_80049E30]]"), … |
 | `S_D_800BABB0` | 5 | 200 bytes | 0 | 17: `func_8000EE64`, `func_8000F0F0`, `func_80010418`, `func_80010AF0`, `func_80010DB8`, … |
 | `S_D_800BAB0C` | 8 | 168 bytes | 0 | 16: `func_8000ECB0`, `func_8000ED7C`, `func_8000F0F0`, [func\_80011810](../src/main/func_80011810.c "[[func_80011810]]"), `func_80012D2C`, … |
 | `S_func_8000E380_arg0` | 3 | 12 bytes | 0 | 16: [func\_8000E380](../src/main/func_8000E380.c "[[func_8000E380]]"), `func_8000E388`, `func_8000E498`, `func_8000E61C`, `func_8000E74C`, … |
@@ -376,7 +376,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80068468_arg1` | 3 | 12 bytes | 0 | 1: `func_80068468` |
 | `S_func_80068468_arg2` | 3 | 12 bytes | 0 | 1: `func_80068468` |
 | `S_func_80068468_arg0` | 3 | 12 bytes | 0 | 1: `func_80068468` |
-| `S_func_80068A10_arg0` | 3 | 12 bytes | 0 | 1: [func\_80068A10](../src/main/func_80068A10.c "[[func_80068A10]]") |
+| `S_func_80068A10_arg0` | 3 | 12 bytes | 0 | 1: `func_80068A10` |
 | `S_func_80068A50_arg0` | 3 | 12 bytes | 0 | 1: `func_80068A50` |
 | `S_func_80068E98_arg0` | 3 | 12 bytes | 0 | 1: `func_80068E98` |
 | `S_func_80068FA0_arg0` | 3 | 12 bytes | 0 | 1: `func_80068FA0` |
@@ -412,7 +412,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8000264C_arg0` | 2 | 36 bytes | 0 | 1: `func_8000264C` |
 | `S_func_800026EC_arg0` | 2 | 36 bytes | 0 | 1: `func_800026EC` |
 | `S_func_800040A0_arg0` | 2 | 22 bytes | 0 | 1: `func_800040A0` |
-| `S_func_80004244_arg0` | 2 | 24 bytes | 0 | 1: [func\_80004244](../src/main/func_80004244.c "[[func_80004244]]") |
+| `S_func_80004244_arg0` | 2 | 24 bytes | 0 | 1: `func_80004244` |
 | `S_func_80004284_arg0` | 2 | 19 bytes | 0 | 1: `func_80004284` |
 
 The 400 most used of 517 layouts.

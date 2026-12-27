@@ -1,4 +1,4 @@
-void func_8000E100(void);
+void pollPadButtons(void);
 u16 getButtonsPressed(void);
 u8 timerExpired(s16);
 s32 func_80028694(void);
@@ -41,7 +41,7 @@ s8 runMenuChoice(s16 mode) {
         prevSelection = selection;
         runMenuDescription(&dl, menu, &phase, &selection, &anim);
         submitGfxTask(dl);
-        func_8000E100();
+        pollPadButtons();
         if (menuInputReady()) {
             if (getButtonsPressed() & 0x1000) { result = 1; break; }
             if (getButtonsPressed() & 0x8000) { result = 0; break; }

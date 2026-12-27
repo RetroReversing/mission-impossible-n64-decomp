@@ -1,4 +1,4 @@
-void func_8000E100(void);
+void pollPadButtons(void);
 u16 getButtonsPressed(void);
 s32 timerExpired(s32);
 s32 getString(s32);
@@ -53,7 +53,7 @@ void runSlideInText(void) {
             setBlipPos(0xED, 0, 0);
             rightEdge = 0x140;
 loop_5:
-            func_8000E100();
+            pollPadButtons();
             gfx = beginFrameDl();
             gfxClearColorBuffer(&gfx);
             setTextAlpha(0xFF);
@@ -89,7 +89,7 @@ loop_5:
         setBlipPos(0xED, 0, 0);
         rightEdge = 0x140;
 loop_11:
-        func_8000E100();
+        pollPadButtons();
         gfx = beginFrameDl();
         gfxClearColorBuffer(&gfx);
         setTextAlpha(0xFF);

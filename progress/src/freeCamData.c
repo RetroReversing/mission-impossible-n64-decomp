@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,7 +19,8 @@ M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 camTrackState;
 extern s32 camPathTable;
 
-void func_8000EDDC(void) {
+/* Frees the camera track state block, if one is loaded, and the camera path bank. */
+void freeCamData(void) {
     if (camTrackState != 0) {
         taskPoolFree(camTrackState);
     }
