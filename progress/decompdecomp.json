@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798349148.839095,
- "revision": 2424,
+ "saved_at": 1798349279.2469969,
+ "revision": 2427,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -648,17 +648,15 @@
    "readable": false,
    "build": "src/main/func_80004244.c"
   },
-  "func_80004284": {
+  "releaseActorResource": {
    "vram": 2147500676,
    "matched_by": "codex-gpt-6.1-terra-18",
-   "readable": false,
-   "build": "src/main/func_80004284.c"
+   "readable": true
   },
-  "func_800042FC": {
+  "loadActorBank": {
    "vram": 2147500796,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800042FC.c"
+   "readable": true
   },
   "startEntityMove": {
    "vram": 2147500916,
@@ -1029,10 +1027,10 @@
    "matched_by": "manual-224566795fea48f5",
    "readable": true
   },
-  "func_8000CCD0": {
+  "isSoundPlayingForObj": {
    "vram": 2147536080,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "updateSoundVolumeAndPan": {
    "vram": 2147536200,
@@ -2516,7 +2514,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80029670": {
+  "requestItemBank": {
    "vram": 2147653232,
    "matched_by": "autopilot",
    "readable": false
@@ -2689,10 +2687,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80033430": {
+  "loadAreaData": {
    "vram": 2147693616,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_800334A8": {
    "vram": 2147693736,
@@ -3014,10 +3012,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8003AA58": {
+  "runMenuFade": {
    "vram": 2147723864,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_8003AAD0": {
    "vram": 2147723984,
@@ -4878,7 +4876,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005676C": {
+  "getRectCount": {
    "vram": 2147837804,
    "matched_by": "autopilot",
    "readable": false
@@ -4908,10 +4906,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80056A68": {
+  "anyPrevRectInList": {
    "vram": 2147838568,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "getActorRectFlags": {
    "vram": 2147838688,
@@ -6203,8 +6201,7 @@
   "func_80060040": {
    "vram": 2147876928,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80060040.c"
+   "readable": false
   },
   "scriptMoveActorToPoint": {
    "vram": 2147877016,
@@ -9398,13 +9395,13 @@
    "status": "open"
   },
   {
-   "name": "func_80004284",
+   "name": "releaseActorResource",
    "vram": 2147500676,
    "size": 120,
    "status": "open"
   },
   {
-   "name": "func_800042FC",
+   "name": "loadActorBank",
    "vram": 2147500796,
    "size": 120,
    "status": "open"
@@ -9830,7 +9827,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000CCD0",
+   "name": "isSoundPlayingForObj",
    "vram": 2147536080,
    "size": 120,
    "status": "open"
@@ -11516,7 +11513,7 @@
    "status": "open"
   },
   {
-   "name": "func_80029670",
+   "name": "requestItemBank",
    "vram": 2147653232,
    "size": 48,
    "status": "open"
@@ -11720,7 +11717,7 @@
    "status": "open"
   },
   {
-   "name": "func_80033430",
+   "name": "loadAreaData",
    "vram": 2147693616,
    "size": 120,
    "status": "open"
@@ -12086,7 +12083,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003AA58",
+   "name": "runMenuFade",
    "vram": 2147723864,
    "size": 120,
    "status": "open"
@@ -14180,7 +14177,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005676C",
+   "name": "getRectCount",
    "vram": 2147837804,
    "size": 44,
    "status": "open"
@@ -14216,7 +14213,7 @@
    "status": "open"
   },
   {
-   "name": "func_80056A68",
+   "name": "anyPrevRectInList",
    "vram": 2147838568,
    "size": 120,
    "status": "open"
@@ -19450,6 +19447,12 @@
    "kind": "func"
   },
   {
+   "name": "releaseActorResource",
+   "address": 2147500676,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "loadActorBank",
    "address": 2147500796,
    "size": 120,
@@ -19759,6 +19762,12 @@
    "name": "getSoundVolumeAndPan",
    "address": 2147535364,
    "size": 716,
+   "kind": "func"
+  },
+  {
+   "name": "isSoundPlayingForObj",
+   "address": 2147536080,
+   "size": 120,
    "kind": "func"
   },
   {
@@ -20836,6 +20845,12 @@
    "kind": "func"
   },
   {
+   "name": "loadAreaData",
+   "address": 2147693616,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "findAreaHeight",
    "address": 2147693816,
    "size": 876,
@@ -21022,6 +21037,12 @@
    "kind": "func"
   },
   {
+   "name": "runMenuFade",
+   "address": 2147723864,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "runSelectMenuTitle",
    "address": 2147724100,
    "size": 964,
@@ -21121,6 +21142,12 @@
    "name": "updateShooterHeight",
    "address": 2147731564,
    "size": 280,
+   "kind": "func"
+  },
+  {
+   "name": "applyDriftStep",
+   "address": 2147731904,
+   "size": 116,
    "kind": "func"
   },
   {
@@ -22012,6 +22039,12 @@
    "kind": "func"
   },
   {
+   "name": "getRectCount",
+   "address": 2147837804,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "collectActiveRects",
    "address": 2147837860,
    "size": 640,
@@ -22027,6 +22060,12 @@
    "name": "getPrevRectCount",
    "address": 2147838556,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "anyPrevRectInList",
+   "address": 2147838568,
+   "size": 120,
    "kind": "func"
   },
   {
@@ -25318,6 +25357,18 @@
    "kind": "data"
   },
   {
+   "name": "menuFadeTimer",
+   "address": 2148045538,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "menuFadeAlpha",
+   "address": 2148045539,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "optionBlips",
    "address": 2148045544,
    "size": 44,
@@ -26230,6 +26281,18 @@
    "kind": "bss"
   },
   {
+   "name": "soundSlotOwner",
+   "address": 2148088068,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "soundSlotId",
+   "address": 2148088072,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "savedSoundSlots",
    "address": 2148088160,
    "size": 96,
@@ -26407,6 +26470,12 @@
    "name": "fadeStep",
    "address": 2148089028,
    "size": 12,
+   "kind": "bss"
+  },
+  {
+   "name": "areaBank",
+   "address": 2148089040,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -30351,7 +30420,7 @@
   },
   {
    "address": 2148088064,
-   "type": "Slot[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32091,7 +32160,7 @@
   },
   {
    "address": 2148177508,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32266,7 +32335,7 @@
   },
   {
    "address": 2148243760,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -33090,6 +33159,7 @@
   "amInit": "audio",
   "amStartDma": "audio",
   "angleToDirFlags": "collision",
+  "anyPrevRectInList": "collision",
   "appendObjDisplayList": "gfx",
   "applyRootMotion": "ai",
   "applySettingsSlot": "menu",
@@ -33308,11 +33378,14 @@
   "isInCone": "camera",
   "isObjInFrontOfPlayer": "camera",
   "isPrevRectId": "ai",
+  "isSoundPlayingForObj": "audio",
   "isSpanInBox": "collision",
   "isSpecialSlotItem": "ai",
   "isWithinAimCone": "collision",
   "lerpObjMovePos": "ai",
+  "loadActorBank": "ai",
   "loadArchive": "disk",
+  "loadAreaData": "collision",
   "loadBank": "disk",
   "loadBankByName": "disk",
   "loadCachedBank": "disk",
@@ -33420,6 +33493,7 @@
   "readSoolHeader": "disk",
   "rebuildSlotRings": "menu",
   "refreshMenuUnlocks": "menu",
+  "releaseActorResource": "ai",
   "releaseCollisionSlot": "collision",
   "releaseRadarBlips": "hud",
   "relocateSceneTree": "disk",
@@ -33447,6 +33521,7 @@
   "runMainMenu": "menu",
   "runMenuChoice": "menu",
   "runMenuDescription": "menu",
+  "runMenuFade": "menu",
   "runMenuInfoScreen": "menu",
   "runMenuLoop": "menu",
   "runMenuPage": "menu",

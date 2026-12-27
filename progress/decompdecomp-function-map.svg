@@ -200,10 +200,10 @@
 <g><title>func_80004244: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004284: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseActorResource: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800042FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadActorBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEntityMove: {&#x27;matched&#x27;: 1}</title>
@@ -416,7 +416,7 @@
 <g><title>getSoundVolumeAndPan: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000CCD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>isSoundPlayingForObj: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSoundVolumeAndPan: {&#x27;matched&#x27;: 1}</title>
@@ -1259,7 +1259,7 @@
 <g><title>func_80029638: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80029670: {&#x27;matched&#x27;: 1}</title>
+<g><title>requestItemBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>mtxFromAngles: {&#x27;matched&#x27;: 1}</title>
@@ -1361,7 +1361,7 @@
 <g><title>isFadeActive: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033430: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadAreaData: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800334A8: {&#x27;matched&#x27;: 1}</title>
@@ -1544,7 +1544,7 @@
 <g><title>drawRadarBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003AA58: {&#x27;matched&#x27;: 1}</title>
+<g><title>runMenuFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003AAD0: {&#x27;matched&#x27;: 1}</title>
@@ -1718,7 +1718,7 @@
 <g><title>func_8003C984: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C9C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyDriftStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>applyWeaponSettings: {&#x27;matched&#x27;: 1}</title>
@@ -2591,7 +2591,7 @@
 <g><title>func_80056744: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005676C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getRectCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80056798: {&#x27;matched&#x27;: 1}</title>
@@ -2609,7 +2609,7 @@
 <g><title>getPrevRectCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056A68: {&#x27;matched&#x27;: 1}</title>
+<g><title>anyPrevRectInList: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getActorRectFlags: {&#x27;matched&#x27;: 1}</title>

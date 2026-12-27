@@ -16,9 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK requestBank(s32);                         /* extern */
-extern s32 itemBoundsIdx;
+s32 getActor(void *); /* matched callee */
+int getInteractorList(char *); /* matched callee */
+M2C_UNK releaseActorResource(s32);                         /* extern */
+void *findInteractor(s32, s16);                      /* extern */
+s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_80029670(s32 arg0) {
-    requestBank(*(s32 *)(((arg0 & 0xFFFF) * 4) + itemBoundsIdx));
+void func_80060040(void *arg0, M2C_UNK arg1) {
+    s32 temp_s0;
+
+    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
+    releaseActorResource(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))));
 }

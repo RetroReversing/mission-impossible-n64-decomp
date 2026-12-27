@@ -1524,7 +1524,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:430a08cf1a49edc7b7828c7c83b3343f1124841b7a708b9229c3c1a273ee1683"
  },
  {
-  "function": "func_80004284",
+  "function": "releaseActorResource",
   "text": "Best saved candidate scores 1120 (revision c2aa8be1a458d7232e66). Target uses signed slti and beql/beqz layout; the candidate inverts branches (bnez/bne). Tried: u8 temp (1320, worse), ==1 / <2 / >=2 early-return chain (1280), ==1 / >=2 / ==0 chain (1620). Next step: try an if/else chain with the v1<2 test as the outer branch so the beql $v0,$zero layout is produced.\n(The best attempt is now C that does what the game does, score 1120: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-79",
   "created_at": 1797182593.153356,
@@ -1713,7 +1713,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:62c71920a27250f2f66bd1b0d29ae7b715cd9e2125f3532630f9277faab4d509"
  },
  {
-  "function": "func_8000CCD0",
+  "function": "isSoundPlayingForObj",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1690 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2000 under its own settings (the saved C: 1555); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797183975.304516,
@@ -5931,7 +5931,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ed27b1e9d2bf0efa336ac70faac30627a9d89e40a2b21f0ec197f141c44ae7bb"
  },
  {
-  "function": "func_800042FC",
+  "function": "loadActorBank",
   "text": "Best 1450 (51.6%). The target is a switch on the byte at arg0+0x12 (case 1 calls func_80029670 with the byte at +0x13; case 2 calls func_80054FA4; case 0 calls func_800541F8; other values return). The target uses a signed slti for the value >= 2 test and a beql (branch-likely) for it. The candidate tests with bnez and bne instead, so the branch order differs. Tried: u8 local (1650), s32 local with signed >= (1450, better). Next step (untested): write it as an explicit switch with case 2 first (so the beq against 2 comes first, matching the target's first beq to the FA4 call), and let the compiler pick the slti/beql form.",
   "by": "claude-haiku-79",
   "created_at": 1797230655.0038972,

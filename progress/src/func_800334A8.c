@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 D_80093CD0;
+extern s32 areaBank;
 extern s32 nodeAreaLists;
 extern s32 areaCount;
 extern s32 roomVisible;
 
 void func_800334A8(void) {
-    taskPoolFree(D_80093CD0);
+    taskPoolFree(areaBank);
     taskPoolFree(roomVisible);
     if (nodeAreaLists != 0) {
         taskPoolFree(nodeAreaLists);

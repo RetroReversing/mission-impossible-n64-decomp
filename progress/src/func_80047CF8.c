@@ -54,7 +54,7 @@ void func_80029B20(void);
 void func_80030454(void);
 void func_800331E0(s32);
 void updateFade(Cmd **);
-void func_80033430(s32);
+void loadAreaData(s32);
 void func_800334A8(void);
 void updateRoomVisibility(s32, s32);
 void buildNodeAreaLists(s32);
@@ -220,7 +220,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     } else {
         func_80035E04();
     }
-    func_80033430(D_800A9654);
+    loadAreaData(D_800A9654);
     loadCamPathBank(D_800A9654);
     loadCollisionArea(D_800A9654);
     loadPathGrid(D_800A9654);

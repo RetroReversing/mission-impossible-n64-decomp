@@ -11,7 +11,7 @@ s16 func_8000362C(void);
 u8 objHasFlags(void *, s32);
 void objClearFlags(void *, s32);
 void taskSetFlag(s32, s32, s32);
-u8 func_8000CCD0(Obj *);
+u8 isSoundPlayingForObj(Obj *);
 void playSoundAt(u16, Obj *, u16);
 void setObjHeading(void *, f32);
 void updateObjMove(Obj *);
@@ -58,7 +58,7 @@ void updateObjects(void *arg0) {
         if (objHasFlags(o, 0x20)) {
             continue;
         }
-        if (o->unk7A != 0 && !func_8000CCD0(o)) {
+        if (o->unk7A != 0 && !isSoundPlayingForObj(o)) {
             playSoundAt(o->unk7A, o, 0xFFFF);
         }
         if (o->type == 4) {

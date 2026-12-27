@@ -5,7 +5,7 @@ typedef struct { s32 idx; u8 pad4[0xC]; f32 m10; f32 m14; f32 m18; u8 m1C; s8 m1
 typedef struct Obj { s32 m0; Shape *m4; u8 pad8[0xB]; u8 m13; u8 pad14[4]; f32 m18; f32 m1C; f32 m20; u8 pad24[0x20]; f32 m44; } Obj;
 typedef struct { u8 pad0[0x14]; s32 x; s32 y; s32 z; u8 pad20[4]; f32 m24; u8 pad28[4]; } Item;
 typedef struct { s32 m0; Item *m4; } Level;
-void func_80029670(s32);
+void requestItemBank(s32);
 s32 updateObjBounds(Shape *);
 Level *func_80046C6C(void);
 void *taskAlloc(s32);
@@ -40,5 +40,5 @@ void initObjShape(Obj *obj) {
     shape->m1D = 0x43;
     shape->mAC = 0;
     updateObjBounds(shape);
-    func_80029670(id);
+    requestItemBank(id);
 }
