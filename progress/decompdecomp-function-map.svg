@@ -209,7 +209,7 @@
 <g><title>startEntityMove: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004640: {&#x27;matched&#x27;: 1}</title>
+<g><title>keepEntityAtRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorStartMove: {&#x27;matched&#x27;: 1}</title>
@@ -2234,7 +2234,7 @@
 <g><title>func_800508B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80050950: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuCountItems: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>moveMenuCursor: {&#x27;matched&#x27;: 1}</title>
@@ -2420,7 +2420,7 @@
 <g><title>func_80054560: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800545C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>computeAnimAverage: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initAnimBanks: {&#x27;matched&#x27;: 1}</title>
@@ -3392,7 +3392,7 @@
 <g><title>func_80060A28: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060AC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptKeepInteractorsAtRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80060B7C: {&#x27;matched&#x27;: 1}</title>

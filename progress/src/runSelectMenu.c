@@ -13,7 +13,7 @@ s32 func_8002864C(void);
 void func_8006BF10(s32);
 u8 moveMenuCursor(s16 *, Info **, s32, s32);
 void showMenuBlips(void *);
-s16 func_80050950(u8);
+s16 menuCountItems(u8);
 void timerStart(s16, s16);
 void func_8005368C(void);
 void func_80054A64(void);
@@ -91,7 +91,7 @@ s32 runSelectMenu(s16 arg0) {
     moveMenuCursor(&arg0, &item, 1, 1);
     showMenuBlips(selectMenuItems);
     finished = 0;
-    count = func_80050950(1);
+    count = menuCountItems(1);
     timerStart(1, 4);
     timerStart(0, 0xA);
     while (1) {

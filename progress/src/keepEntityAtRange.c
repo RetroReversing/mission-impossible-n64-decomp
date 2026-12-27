@@ -13,7 +13,7 @@ Ent *getPlayer(void);
 void startEntityMove(Ent *, S3 *);
 extern u8 *pathCellFlagGrid;
 
-void func_80004640(Ent *a, Ent *b, s16 r) {
+void keepEntityAtRange(Ent *a, Ent *b, s16 r) {
     S3 t;
     V3 d;
     V3 p;

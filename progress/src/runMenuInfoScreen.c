@@ -11,7 +11,7 @@ s32 func_80028670(void);
 void func_8006BF10(s32);
 u8 moveMenuCursor(s16 *, Info **, s32, s32);
 void showMenuBlips(Icon *);
-s16 func_80050950(u8);
+s16 menuCountItems(u8);
 void func_8005368C(void);
 void func_80054A64(void);
 void func_80054F58(void);
@@ -79,7 +79,7 @@ s32 runMenuInfoScreen(s16 index) {
     altExit = index == 2;
     index = 0;
     scroll = 0;
-    count = func_80050950(0);
+    count = menuCountItems(0);
     moveMenuCursor(&index, &entry, 1, 0);
     while (1) {
         alpha = 0xFF;

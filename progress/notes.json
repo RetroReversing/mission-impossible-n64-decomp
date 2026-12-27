@@ -1821,7 +1821,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:696c5e9fcce0b4e1902cb4f68b5a14dd6ce6997aeb4c183c725917bbecdae367"
  },
  {
-  "function": "func_80050950",
+  "function": "menuCountItems",
   "text": "Profile probe: this saved C scores 1660 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797184482.5119328,
@@ -2262,7 +2262,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ebf2a8b78428384a57ff8ad69065199ee633d7580ed8141e88532c9b7d3ff598"
  },
  {
-  "function": "func_80050950",
+  "function": "menuCountItems",
   "text": "Best 510 (89.1%), revision 3796cb854f527013b326 (keep this one). Structure correct: s16 index i (gives sll16/sra15), loop reads p[old i] then i = old+1, return (i-2) as s16. Branch 1 base = D_8008ABC4 + D_800BADD8*20 (u8 global); branch 2 base = D_8008AB14[D_800BADD8] + D_800A9868*20. Remaining diff is register/scheduling only: target does lbu into v0 and the D_8008ABC4 lui/addiu after the product; ours loads into v1 and emits lui first. Tried, all worse or equal: lui-first base (805), two-statement base (510 best), s32 offset temp `off` (805), s32 index (4460), n-variable form (2470). Next step: untested \u2014 swap the two loops' register use by declaring temp_v0 as s32 (keeps the s16 cast only on the index), or try_local_repairs(compare=true) on revision 3796cb854f527013b326.",
   "by": "claude-haiku-78",
   "created_at": 1797191755.686784,
@@ -5472,7 +5472,7 @@
   "score_after": 21730
  },
  {
-  "function": "func_80004640",
+  "function": "keepEntityAtRange",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed at low effort and released before any compile. The saved draft is a float-heavy function (about 40 sp slots, many sqrtf/func_800258E4 checks, branch on 1 vs 2 via func_80054FE8). It needs a fresh structured rewrite of the first two branches before any compile. Next step: read get_assembly for the first 60 lines and fix the sp28 vector and temp_fs4 (arg2 / sqrt) lifetimes first.",
   "by": "claude-haiku-79",
   "created_at": 1797226999.854295,
@@ -6328,7 +6328,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:720aeff385e889852a1c8379b1a30288573cc75eb144bd4c042022c4542150f1"
  },
  {
-  "function": "func_80004640",
+  "function": "keepEntityAtRange",
   "text": "Not matched. Best score 32045 (draft, revision 48c329dfce50b06423cd); 473 differing rows. Frame is wrong: target uses addiu $sp,-0x108 (saves s0-s4 and ra at 0xC8-0xDC, sdc1 fs3/fs4 at 0xF8/0x100), candidate uses -0x90. The draft's local set is far too small: the target has roughly 0xD0 bytes of f32 locals, more than the 3-float sp28 plus scalars the draft declares. Six try_local_repairs variants (split sp38, struct cast for the 0x54 field, u16 sp10, operand temp, separate sp38 temp) all left the score at 32045. None touched the frame, so local repairs cannot fix it. Not tried: rewriting the locals or the branch structure. Prior notes say the first two branches need a structured rewrite before compiling. Next step: enlarge the frame to 0x108 by declaring the f32 locals as a larger block, then check the first mismatch before touching registers.",
   "by": "claude-haiku-79",
   "created_at": 1797272320.149278,
@@ -7091,7 +7091,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9c9ab734dc2868ef8e07a4a49e518cea3e589648473bd7d6ffc44534d687d664"
  },
  {
-  "function": "func_800545C4",
+  "function": "computeAnimAverage",
   "text": "Separating float accumulator initialization and casting integer zero; loop scope and guard local repairs.\nScore 50 unchanged for initialization; local repairs scored 275\u2013645. Ten floating-point register differences remain.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798037254.522463,

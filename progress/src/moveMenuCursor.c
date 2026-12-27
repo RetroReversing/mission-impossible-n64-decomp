@@ -2,8 +2,8 @@ typedef struct { u16 m0; u16 m2; u16 m4; s16 m6; s16 m8; s16 mA; s16 mC; u16 mE;
 typedef struct { s16 m0; u16 m2; u16 m4; s16 m6; s16 m8; s16 mA; s16 mC; u16 mE; u16 m10; } Info2;
 extern Info2 D_8008A0F8[];
 extern Info2 D_8008A284[];
-extern s16 D_8008ABC4[][10];
-extern s16 (*D_8008AB14[])[10];
+extern s16 menuSelTable[][10];
+extern s16 (*menuPartTable[])[10];
 extern u8 lastMenuPart;
 extern u8 lastMenuSel;
 void func_8000E100(void);
@@ -55,16 +55,16 @@ s32 moveMenuCursor(s16 *index, Info2 **outItem, u8 reset, u8 useTableA) {
     }
     if (step == 1) {
         if (useTableA) {
-            if (D_8008ABC4[lastMenuSel][*index + 1] != -1) {
+            if (menuSelTable[lastMenuSel][*index + 1] != -1) {
                 *index += 1;
-                *outItem = findA(D_8008ABC4[lastMenuSel][*index]);
+                *outItem = findA(menuSelTable[lastMenuSel][*index]);
                 return 1;
             }
         } else {
             s32 k = lastMenuPart;
-            if (D_8008AB14[lastMenuSel][k][*index + 1] != -1) {
+            if (menuPartTable[lastMenuSel][k][*index + 1] != -1) {
                 *index += 1;
-                *outItem = findB(D_8008AB14[lastMenuSel][lastMenuPart][*index]);
+                *outItem = findB(menuPartTable[lastMenuSel][lastMenuPart][*index]);
                 return 1;
             }
         }
@@ -75,9 +75,9 @@ s32 moveMenuCursor(s16 *index, Info2 **outItem, u8 reset, u8 useTableA) {
             return 0;
         }
         if (useTableA) {
-            *outItem = findA(D_8008ABC4[lastMenuSel][*index]);
+            *outItem = findA(menuSelTable[lastMenuSel][*index]);
         } else {
-            *outItem = findB(D_8008AB14[lastMenuSel][lastMenuPart][*index]);
+            *outItem = findB(menuPartTable[lastMenuSel][lastMenuPart][*index]);
         }
         return 1;
     }

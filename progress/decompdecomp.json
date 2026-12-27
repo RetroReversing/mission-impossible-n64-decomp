@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798344833.734525,
- "revision": 2304,
+ "saved_at": 1798345015.469766,
+ "revision": 2306,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -670,7 +670,7 @@
    "matched_by": "manual-7367f20ce22a4541",
    "readable": true
   },
-  "func_80004640": {
+  "keepEntityAtRange": {
    "vram": 2147501632,
    "matched_by": "manual-e9e6e7d04ef54e87",
    "readable": false
@@ -4302,11 +4302,10 @@
    "matched_by": "claude-haiku-78",
    "readable": false
   },
-  "func_80050950": {
+  "menuCountItems": {
    "vram": 2147813712,
    "matched_by": "manual-ecde735958e84f61",
-   "readable": false,
-   "build": "src/main/func_80050950.c"
+   "readable": true
   },
   "moveMenuCursor": {
    "vram": 2147813900,
@@ -4635,10 +4634,10 @@
    "matched_by": "claude-haiku-78",
    "readable": false
   },
-  "func_800545C4": {
+  "computeAnimAverage": {
    "vram": 2147829188,
    "matched_by": "manual-6e6192ab36d04991",
-   "readable": false
+   "readable": true
   },
   "initAnimBanks": {
    "vram": 2147829376,
@@ -6428,10 +6427,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80060AC0": {
+  "scriptKeepInteractorsAtRange": {
    "vram": 2147879616,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80060B7C": {
    "vram": 2147879804,
@@ -9592,7 +9591,7 @@
    "status": "open"
   },
   {
-   "name": "func_80004640",
+   "name": "keepEntityAtRange",
    "vram": 2147501632,
    "size": 1828,
    "status": "open"
@@ -13642,7 +13641,7 @@
    "status": "open"
   },
   {
-   "name": "func_80050950",
+   "name": "menuCountItems",
    "vram": 2147813712,
    "size": 188,
    "status": "open"
@@ -14014,7 +14013,7 @@
    "status": "open"
   },
   {
-   "name": "func_800545C4",
+   "name": "computeAnimAverage",
    "vram": 2147829188,
    "size": 188,
    "status": "open"
@@ -15958,7 +15957,7 @@
    "status": "open"
   },
   {
-   "name": "func_80060AC0",
+   "name": "scriptKeepInteractorsAtRange",
    "vram": 2147879616,
    "size": 188,
    "status": "open"
@@ -21438,6 +21437,12 @@
    "kind": "func"
   },
   {
+   "name": "menuCountItems",
+   "address": 2147813712,
+   "size": 188,
+   "kind": "func"
+  },
+  {
    "name": "moveMenuCursor",
    "address": 2147813900,
    "size": 1128,
@@ -21579,6 +21584,12 @@
    "name": "setObjBoxFromBody",
    "address": 2147828864,
    "size": 212,
+   "kind": "func"
+  },
+  {
+   "name": "computeAnimAverage",
+   "address": 2147829188,
+   "size": 188,
    "kind": "func"
   },
   {
@@ -24606,6 +24617,12 @@
    "kind": "data"
   },
   {
+   "name": "menuPartTable",
+   "address": 2148051732,
+   "size": 20,
+   "kind": "data"
+  },
+  {
    "name": "menuItems",
    "address": 2148051752,
    "size": 2,
@@ -24621,6 +24638,12 @@
    "name": "menuTitles",
    "address": 2148051872,
    "size": 36,
+   "kind": "data"
+  },
+  {
+   "name": "menuSelTable",
+   "address": 2148051908,
+   "size": 100,
    "kind": "data"
   },
   {
@@ -25023,6 +25046,12 @@
    "name": "saveGameId",
    "address": 2148081664,
    "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "animSumScale",
+   "address": 2148082000,
+   "size": 8,
    "kind": "data"
   },
   {
@@ -30992,7 +31021,7 @@
   },
   {
    "address": 2148177536,
-   "type": "f32 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -31302,7 +31331,7 @@
   },
   {
    "address": 2148247932,
-   "type": "s32",
+   "type": "Entry *",
    "source": "match"
   },
   {
@@ -31904,6 +31933,7 @@
   "__osInsertTimer": "os",
   "__osLeoAbnormalResume": "disk",
   "__osLeoInterrupt": "disk",
+  "__osPackRequestData": "os",
   "__osPfsGetStatus": "os",
   "__osSpRawStartDma": "os",
   "__osTimerInterrupt": "gfx",
@@ -32009,6 +32039,7 @@
   "collectVisibleActors": "ai",
   "collideNodeCollectAreas": "collision",
   "collisionSlotsInit": "collision",
+  "computeAnimAverage": "audio",
   "computeRampRate": "audio",
   "computeSweepBounds": "collision",
   "cordicAtanVectoring": "math",
@@ -32134,6 +32165,7 @@
   "mathSin": "math",
   "mathTan": "math",
   "memCompare": "save",
+  "menuCountItems": "menu",
   "menuResetSlots": "menu",
   "menuRunScreen": "menu",
   "menuSetEntryBits": "menu",
@@ -32249,6 +32281,7 @@
   "scriptDeactivateActor": "ai",
   "scriptEntityPath": "ai",
   "scriptFindActorTask": "ai",
+  "scriptKeepInteractorsAtRange": "ai",
   "scriptMoveActorToSpot": "ai",
   "scriptNextActorTask": "ai",
   "scriptPlaceAtSpawn": "ai",
