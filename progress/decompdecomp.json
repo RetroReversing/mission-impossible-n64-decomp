@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337951.594382,
- "revision": 2107,
+ "saved_at": 1798337972.457789,
+ "revision": 2108,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "356560:2147837136": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "drawMenuBox",
+   "vram": 2147837136
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main": "common_main.h"
  },
  "functions": {
   "func_80000450": {
@@ -29966,6 +29980,7 @@
   "isInCone": "camera",
   "isWithinAimCone": "collision",
   "loadCachedBank": "disk",
+  "loadPakEntryByName": "disk",
   "loadSaveSlot": "save",
   "makeRotYMtxF": "gfx",
   "makeShotRay": "collision",

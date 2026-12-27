@@ -3375,15 +3375,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d9b3074425853134e12524988ecd85206e6836fd91525ddb9211429aecc263fa"
  },
  {
-  "function": "drawMenuBox",
-  "text": "Best revision 7f15a8fbe337371a9769 (score 1836, 113 vs 117 insns). Display-list writer: gDPSetCombine/gRawWords packets, gfx pointer loaded from *arg0, eight 8-byte words. Changing arg1/arg2 from s16 to s32 helped (2236 -> 1836). Remaining diff: target has sll/sra 16 pairs on the arg1/arg2 clamp terms (suggests the original applies (s16) casts there) and a different register allocation for the gfx cursor (target loads it into t0 and copies to v0/v1/t1/t3/...; ours keeps it in v1). Next step: write the clamp terms with explicit (s16) casts, e.g. ((s16)arg1 & ((s16)~(s16)arg1 >> 15)) style, and check the t0 cursor by declaring gfx after the first gRawWords.",
-  "by": "claude-haiku-79",
-  "created_at": 1797204505.979863,
-  "score_before": 2236,
-  "score_after": 1836,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:463c9c25e52accb67bd9a9d885acbcd00a3cbe96cb1fa87c1b3a4ea5ae7ba3dc"
- },
- {
   "function": "updateClipModes",
   "text": "Float range-test function: calls func_80067D04(f32) with cvt.s.d, then four tests of the form x = t + K; if (HI <= x) x -= HI; in = (x >= 0) && (x <= LIM), storing 0/1/2 bytes to D_80096015 / D_80096016. Best is the machine draft (saved best 780); my rewrite with && and ternary folding scored 6555 (control flow wrong: target uses bc1t/bc1tl chains with 'addiu v0,1' materialisation per compare, not short-circuit). Next step: keep the m2c draft's explicit if/else flags (var_v0 = 1; if (!(cond)) var_v0 = 0; then and) and only fix the constant register order (target loads D_80092070 into $f10 and reuses it; D_80092078 into $f2).",
   "by": "claude-haiku-79",
@@ -6780,15 +6771,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:73459fbf40f5c68d3082b678a0e8dc9a4d30182ec799f971e771005fb6f9449e"
  },
  {
-  "function": "drawMenuBox",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 15382 under its own settings (the saved C: 1836); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797703417.433265,
-  "score_before": 1836,
-  "score_after": 12700,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:463c9c25e52accb67bd9a9d885acbcd00a3cbe96cb1fa87c1b3a4ea5ae7ba3dc"
- },
- {
   "function": "snapCameraToTarget",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8205 under its own settings (the saved C: 450); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7436,5 +7418,23 @@
   "created_at": 1798337313.351552,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "drawMenuBox",
+  "text": "Best revision 7f15a8fbe337371a9769 (score 1836, 113 vs 117 insns). Display-list writer: gDPSetCombine/gRawWords packets, gfx pointer loaded from *arg0, eight 8-byte words. Changing arg1/arg2 from s16 to s32 helped (2236 -> 1836). Remaining diff: target has sll/sra 16 pairs on the arg1/arg2 clamp terms (suggests the original applies (s16) casts there) and a different register allocation for the gfx cursor (target loads it into t0 and copies to v0/v1/t1/t3/...; ours keeps it in v1). Next step: write the clamp terms with explicit (s16) casts, e.g. ((s16)arg1 & ((s16)~(s16)arg1 >> 15)) style, and check the t0 cursor by declaring gfx after the first gRawWords.",
+  "by": "claude-haiku-79",
+  "created_at": 1797204505.979863,
+  "score_before": 2236,
+  "score_after": 1836,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:463c9c25e52accb67bd9a9d885acbcd00a3cbe96cb1fa87c1b3a4ea5ae7ba3dc"
+ },
+ {
+  "function": "drawMenuBox",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 15382 under its own settings (the saved C: 1836); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797703417.433265,
+  "score_before": 1836,
+  "score_after": 12700,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:463c9c25e52accb67bd9a9d885acbcd00a3cbe96cb1fa87c1b3a4ea5ae7ba3dc"
  }
 ]
