@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798347423.412576,
- "revision": 2377,
+ "saved_at": 1798347603.772842,
+ "revision": 2382,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -963,7 +963,7 @@
   "worldToCellZ": {
    "vram": 2147533732,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "pathCellIndex": {
    "vram": 2147533876,
@@ -3573,10 +3573,10 @@
    "readable": false,
    "build": "src/main/func_800432D8.c"
   },
-  "func_800432E4": {
+  "isSpecialSlotItem": {
    "vram": 2147758820,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "hasActiveSpecialSlot": {
    "vram": 2147758964,
@@ -3881,11 +3881,10 @@
    "readable": false,
    "build": "src/main/getEntryInitials.c"
   },
-  "func_80046BA0": {
+  "storePendingParams": {
    "vram": 2147773344,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046BA0.c"
+   "readable": false
   },
   "func_80046BD0": {
    "vram": 2147773392,
@@ -5179,11 +5178,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80058A88": {
+  "scriptCheckActorValue": {
    "vram": 2147846792,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_80058A88.c"
+   "readable": true
   },
   "scriptFindActorTask": {
    "vram": 2147846936,
@@ -6285,11 +6283,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_80060590": {
+  "scriptStorePendingParams": {
    "vram": 2147878288,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80060590.c"
+   "readable": true
   },
   "scriptSetSightAndAim": {
    "vram": 2147878432,
@@ -8042,8 +8039,7 @@
   "alSynSetPitch": {
    "vram": 2147956512,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alSynSetPitch.c"
+   "readable": true
   },
   "alSynSetVol": {
    "vram": 2147956656,
@@ -8053,8 +8049,7 @@
   "alSynSetFXMix": {
    "vram": 2147956848,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alSynSetFXMix.c"
+   "readable": true
   },
   "alSynSetPan": {
    "vram": 2147956992,
@@ -8361,8 +8356,7 @@
   "osScRemoveClient": {
    "vram": 2147973728,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osScRemoveClient.c"
+   "readable": true
   },
   "func_80077AF0": {
    "vram": 2147973872,
@@ -8484,8 +8478,7 @@
   "__osPfsRequestOneChannel": {
    "vram": 2147981280,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osPfsRequestOneChannel.c"
+   "readable": true
   },
   "__osPfsGetOneChannelData": {
    "vram": 2147981424,
@@ -8771,10 +8764,10 @@
    "best_score": 1911,
    "best_by": "autopilot"
   },
-  "func_8007E840": {
+  "siReadWordChecked": {
    "vram": 2148001856,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "siWriteWordChecked": {
    "vram": 2148002000,
@@ -8946,11 +8939,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800818C0": {
+  "siIsBusy": {
    "vram": 2148014272,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800818C0.c"
+   "readable": false
   },
   "_Litob": {
    "vram": 2148014304,
@@ -12746,7 +12738,7 @@
    "status": "open"
   },
   {
-   "name": "func_800432E4",
+   "name": "isSpecialSlotItem",
    "vram": 2147758820,
    "size": 144,
    "status": "open"
@@ -13082,7 +13074,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046BA0",
+   "name": "storePendingParams",
    "vram": 2147773344,
    "size": 48,
    "status": "open"
@@ -14534,7 +14526,7 @@
    "status": "open"
   },
   {
-   "name": "func_80058A88",
+   "name": "scriptCheckActorValue",
    "vram": 2147846792,
    "size": 144,
    "status": "open"
@@ -15752,7 +15744,7 @@
    "status": "open"
   },
   {
-   "name": "func_80060590",
+   "name": "scriptStorePendingParams",
    "vram": 2147878288,
    "size": 144,
    "status": "open"
@@ -18764,7 +18756,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8007E840",
+   "name": "siReadWordChecked",
    "vram": 2148001856,
    "size": 144,
    "status": "open"
@@ -19046,7 +19038,7 @@
    "status": "open"
   },
   {
-   "name": "func_800818C0",
+   "name": "siIsBusy",
    "vram": 2148014272,
    "size": 24,
    "status": "open"
@@ -21166,6 +21158,12 @@
    "kind": "func"
   },
   {
+   "name": "isSpecialSlotItem",
+   "address": 2147758820,
+   "size": 144,
+   "kind": "func"
+  },
+  {
    "name": "hasActiveSpecialSlot",
    "address": 2147758964,
    "size": 224,
@@ -21325,6 +21323,12 @@
    "name": "getEntryInitials",
    "address": 2147773304,
    "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "storePendingParams",
+   "address": 2147773344,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -21553,6 +21557,12 @@
    "name": "buildModelDl",
    "address": 2147812664,
    "size": 608,
+   "kind": "func"
+  },
+  {
+   "name": "findSpawnRecord",
+   "address": 2147813272,
+   "size": 144,
    "kind": "func"
   },
   {
@@ -21937,6 +21947,12 @@
    "name": "scriptNextActorTask",
    "address": 2147846428,
    "size": 244,
+   "kind": "func"
+  },
+  {
+   "name": "scriptCheckActorValue",
+   "address": 2147846792,
+   "size": 144,
    "kind": "func"
   },
   {
@@ -22333,6 +22349,12 @@
    "name": "scriptPlaceAtSpawn",
    "address": 2147878100,
    "size": 188,
+   "kind": "func"
+  },
+  {
+   "name": "scriptStorePendingParams",
+   "address": 2147878288,
+   "size": 144,
    "kind": "func"
   },
   {
@@ -24412,6 +24434,12 @@
    "kind": "func"
   },
   {
+   "name": "siReadWordChecked",
+   "address": 2148001856,
+   "size": 144,
+   "kind": "func"
+  },
+  {
    "name": "siWriteWordChecked",
    "address": 2148002000,
    "size": 108,
@@ -24655,6 +24683,12 @@
    "name": "viGetCurrentContext",
    "address": 2148014256,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "siIsBusy",
+   "address": 2148014272,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -25171,6 +25205,12 @@
    "name": "settingsItems",
    "address": 2148049120,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "spawnTable",
+   "address": 2148049540,
+   "size": 612,
    "kind": "data"
   },
   {
@@ -27643,6 +27683,12 @@
    "name": "__osPfsPifRam",
    "address": 2148249488,
    "size": 60,
+   "kind": "bss"
+  },
+  {
+   "name": "pifRequestFlag",
+   "address": 2148249548,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -31503,7 +31549,7 @@
   },
   {
    "address": 2148175518,
-   "type": "u16[]",
+   "type": "Slot_800A8E9E[]",
    "source": "match"
   },
   {
@@ -32586,6 +32632,7 @@
   "__osPackRequestData": "os",
   "__osPfsGetInitData": "os",
   "__osPfsGetStatus": "os",
+  "__osPfsRequestOneChannel": "os",
   "__osSiRawStartDma": "os",
   "__osSpRawStartDma": "os",
   "__osTimerInterrupt": "gfx",
@@ -32635,6 +32682,9 @@
   "alSynAllocFX": "audio",
   "alSynAllocVoice": "audio",
   "alSynNew": "audio",
+  "alSynSetFXMix": "audio",
+  "alSynSetPan": "audio",
+  "alSynSetPitch": "audio",
   "alSynSetVol": "audio",
   "alSynStartVoice": "audio",
   "allocActor": "ai",
@@ -32845,6 +32895,7 @@
   "isCellBlockedAtAngle": "ai",
   "isInCone": "camera",
   "isObjInFrontOfPlayer": "camera",
+  "isSpecialSlotItem": "ai",
   "isWithinAimCone": "collision",
   "lerpObjMovePos": "ai",
   "loadArchive": "disk",
@@ -32901,6 +32952,7 @@
   "osPiRawReadIo": "disk",
   "osPiStartDma": "os",
   "osRecvMesg": "disk",
+  "osScRemoveClient": "os",
   "osSendMesg": "os",
   "osSetThreadPri": "os",
   "osSetTimer": "os",
@@ -33003,6 +33055,7 @@
   "scriptCamTransition": "camera",
   "scriptCameraFollowInteractor": "ai",
   "scriptCameraSetFollowGoal": "ai",
+  "scriptCheckActorValue": "ai/script",
   "scriptCheckAttackHit": "ai",
   "scriptDeactivateActor": "ai",
   "scriptEntityPath": "ai",
@@ -33047,6 +33100,7 @@
   "scriptStartInteractorMove": "ai",
   "scriptStartMoveToSpot": "ai",
   "scriptStopInteractorActor": "ai/script",
+  "scriptStorePendingParams": "ai/script",
   "scriptStorePoint": "ai",
   "scriptStorePoint2": "ai",
   "scriptTurnActorToPoint": "ai",
@@ -33092,6 +33146,7 @@
   "showMenuBlips": "menu",
   "showSubtitle": "gfx",
   "showTimedMessage": "hud",
+  "siReadWordChecked": "os",
   "sinRad": "math",
   "sinf": "math",
   "smoothPathRoute": "ai",
@@ -33184,6 +33239,7 @@
   "waitMilliseconds": "save",
   "walkSplitTree": "collision",
   "worldToCell": "collision",
+  "worldToCellZ": "ai",
   "wrappedTextHeight": "gfx",
   "writeAndVerifySave": "save",
   "writeSaveSlot": "save"

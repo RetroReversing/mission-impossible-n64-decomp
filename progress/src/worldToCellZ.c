@@ -2,18 +2,18 @@ extern s32 pathGridHeight;
 extern f32 pathGridOriginZ;
 extern s32 pathCellSize;
 
-s32 worldToCellZ(f32 arg0) {
-    f32 temp_fv1;
-    s32 temp_v1;
-    s32 var_v0;
-    s32 var_v1;
+/* Converts a world Z coordinate to a path grid row. Returns 0 for points before the grid origin or past the grid height. */ s32 worldToCellZ(f32 worldZ) {
+    f32 cellFloat;
+    s32 cellIndex;
+    s32 result;
+    s32 cell;
 
-    var_v0 = 0;
-    if (!(arg0 < pathGridOriginZ)) {
-        temp_fv1 = (arg0 - pathGridOriginZ) / (f32) pathCellSize;
-        var_v1 = (u32)temp_fv1;
-        temp_v1 = var_v1 & 0xFFFF;
-        var_v0 = temp_v1 & -(temp_v1 < pathGridHeight);
+    result = 0;
+    if (!(worldZ < pathGridOriginZ)) {
+        cellFloat = (worldZ - pathGridOriginZ) / (f32) pathCellSize;
+        cell = (u32)cellFloat;
+        cellIndex = cell & 0xFFFF;
+        result = cellIndex & -(cellIndex < pathGridHeight);
     }
-    return var_v0;
+    return result;
 }

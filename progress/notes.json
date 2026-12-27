@@ -2046,7 +2046,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:cd43aaa38a19f7191e36ddfe788e5134bfd97cf9a7881fc475f57f11ea8550d4"
  },
  {
-  "function": "func_80058A88",
+  "function": "scriptCheckActorValue",
   "text": "Stalls at score 700. Best shape: u16 val = *(u16*)(obj+0x6C); if (val == func_800629E0(arg1,3)) return 1; return -1; inside if (obj[0x6E]!=0). Using u16 (lhu) instead of s16 fixed sign extension, 805->700. Target sets $v0=-1 in the bne delay slot (ret=-1 pre-set, ret=1 when equal, shared exit). Tried and failed: if(val!=r) return -1; return 1 (700, same diff); ret=-1; if(eq) ret=1; shared return (1160, extra beqz/j); ternary (700, same diff). Remaining diff: target uses bne + addiu -1/addiu 1; candidate builds xor/sltu/negu boolean. Next step: try_local_repairs(branch_orientation) on the 700 shape, or make the comparison feed a branch directly (e.g. compare through an s32 temp).",
   "by": "claude-haiku-78",
   "created_at": 1797189496.328634,

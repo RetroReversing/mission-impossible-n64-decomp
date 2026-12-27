@@ -46,7 +46,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK debugAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-s32 func_800818C0();                                /* extern */
+s32 siIsBusy();                                /* extern */
 extern M2C_UNK D_800934F0;
 extern M2C_UNK D_800934F4;
 extern M2C_UNK D_A0000000;
@@ -55,7 +55,7 @@ s32 siWriteWordChecked(s32 arg0, s32 arg1) {
     if (arg0 & 3) {
         debugAssertFail(&D_800934F0, &D_800934F4, 0x34);
     }
-    if (func_800818C0() != 0) {
+    if (siIsBusy() != 0) {
         return -1;
     }
     *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;

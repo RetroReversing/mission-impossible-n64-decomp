@@ -19,7 +19,7 @@ s16 checkActorSight(s32, s32, s32);
 s16 checkSightCondition(s32, s32, s32);
 s16 scriptNextActorTask(s32, s32, s32);
 s16 func_80058A10(s32, s32, s32);
-s16 func_80058A88(s32, s32, s32);
+s16 scriptCheckActorValue(s32, s32, s32);
 s16 scriptFindActorTask(s32, s32, s32);
 s16 func_80058C18(s32, s32, s32);
 s16 func_80058C3C(s32, s32, s32);
@@ -93,7 +93,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0xB: r = checkActorSight(arg0, arg1, arg2); break;
     case 0xC: r = scriptNextActorTask(arg0, arg1, arg2); break;
     case 0xD: r = func_80058A10(arg0, arg1, arg2); break;
-    case 0xF: r = func_80058A88(arg0, arg1, arg2); break;
+    case 0xF: r = scriptCheckActorValue(arg0, arg1, arg2); break;
     case 0x10: r = scriptFindActorTask(arg0, arg1, arg2); break;
     case 0x11: r = func_80058C18(arg0, arg1, arg2); break;
     case 0x12: r = scriptSpawnShot(arg0, arg1, arg2); break;

@@ -132,7 +132,7 @@ M2C_UNK func_8006040C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060428(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060450(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaceAtSpawn(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80060590(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptStorePendingParams(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetSightAndAim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800606C4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800606CC(s32, s32, M2C_UNK);           /* extern */
@@ -503,7 +503,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptPlaceAtSpawn(arg0, arg1, arg2);
         return;
     case 0xD1:
-        func_80060590(arg0, arg1, arg2);
+        scriptStorePendingParams(arg0, arg1, arg2);
         return;
     case 0xD2:
         scriptSetSightAndAim(arg0, arg1, arg2);
