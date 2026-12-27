@@ -29,7 +29,7 @@ static inline void avg(u16 id) {
     D_800A9680[id] = sum;
 }
 
-void func_80054680(void) {
+void initAnimBanks(void) {
     u32 n;
     u32 i;
 

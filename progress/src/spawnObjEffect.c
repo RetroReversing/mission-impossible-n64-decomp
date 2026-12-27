@@ -7,9 +7,9 @@ typedef struct { s32 pad0; Box3s *box; u8 pad8[0xA]; u8 type; u8 pad13[5]; V3 po
 void getViewOrigin(f32 *, f32 *, f32 *);
 void func_800294C0(Box3s *, u16);
 void spawnPuff(Pt3s *, f32, f32, s16, s16, s32);
-void func_8002CC74(Obj *, s16, s16);
+void spawnBoxSmallPuffGrid(Obj *, s16, s16);
 void spawnBoxPuffs(Obj *, s16, s16);
-void func_8002CF7C(Obj *, s16, s16);
+void spawnBoxPuffGrid(Obj *, s16, s16);
 void func_8002D100(Pt3s *, s16, s32);
 void blastNearbyActors(Obj *, s16);
 void spawnParticle(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
@@ -53,10 +53,10 @@ void spawnObjEffect(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
     if (arg0->type == 1 && (arg1 >= 0)) {
         func_800294C0(arg0->box, arg1);
     } else if (arg0->type == 1 && (arg1 == -2)) {
-        func_8002CC74(arg0, arg2, arg3);
+        spawnBoxSmallPuffGrid(arg0, arg2, arg3);
         return;
     } else if (arg0->type == 1 && (arg1 == -3)) {
-        func_8002CF7C(arg0, arg2, arg3);
+        spawnBoxPuffGrid(arg0, arg2, arg3);
         return;
     } else if (arg0->type == 1 && (arg1 == -4)) {
         spawnBoxPuffs(arg0, arg2, arg3);

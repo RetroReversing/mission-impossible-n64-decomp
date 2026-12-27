@@ -6,27 +6,30 @@ void spawnPuff(Pt3s *, f32, f32, s16, u16, s32);
 
 #define ABSD(a, b) (((a) - (b)) > 0 ? ((a) - (b)) : ((b) - (a)))
 #define MINV(a, b) ((a) <= (b) ? (a) : (b))
+#define PUFF_SPACING 0x28
 
-void func_8002CC74(BoxOwner *arg0) {
+/* Fills the box owned by obj with small puffs, one every PUFF_SPACING units.
+   The grid runs along the longer horizontal side, and up the box's height. */
+void spawnBoxSmallPuffGrid(BoxOwner *obj) {
     Pt3s min;
     Pt3s pos;
-    Box3s *r = arg0->box;
+    Box3s *box = obj->box;
     s32 dx;
     s32 dy;
     s32 dz;
-    s32 w;
+    s32 span;
     s32 i;
     s32 j;
 
-    dx = ABSD(r->a.x, r->b.x);
-    dy = ABSD(r->a.y, r->b.y);
-    dz = ABSD(r->a.z, r->b.z);
-    w = dz <= dx ? dx : dz;
-    min.x = MINV(r->a.x, r->b.x);
-    min.y = MINV(r->a.y, r->b.y);
-    min.z = MINV(r->a.z, r->b.z);
-    for (i = 0; i < dy; i += 0x28) {
-        for (j = 0; j < w; j += 0x28) {
+    dx = ABSD(box->a.x, box->b.x);
+    dy = ABSD(box->a.y, box->b.y);
+    dz = ABSD(box->a.z, box->b.z);
+    span = dz <= dx ? dx : dz;
+    min.x = MINV(box->a.x, box->b.x);
+    min.y = MINV(box->a.y, box->b.y);
+    min.z = MINV(box->a.z, box->b.z);
+    for (i = 0; i < dy; i += PUFF_SPACING) {
+        for (j = 0; j < span; j += PUFF_SPACING) {
             if (dz < dx) {
                 pos.x = min.x + j;
                 pos.z = min.z;

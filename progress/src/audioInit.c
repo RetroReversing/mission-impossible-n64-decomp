@@ -24,13 +24,13 @@ extern Heap audioHeap;
 extern s32 audioVoiceCount;
 extern Voice *audioVoices;
 extern Chan *audioChans;
-extern s32 D_800A3164;
+extern s32 sampleAddrTable;
 extern s32 D_800A3168;
 extern s32 audioFrameRate;
 extern s32 audioFrameUsec;
-extern s32 D_800A3178;
+extern s32 nextVoiceId;
 extern s32 D_800A317C;
-extern void *D_800A3180;
+extern void *voiceDefaultParam;
 extern void *D_800A3184;
 extern u8 audioSynth[];
 extern s32 amDmaDisabled;
@@ -45,7 +45,7 @@ s32 audioInit(Config *config) {
 
     amDmaDisabled = config->f0;
     audioVoiceCount = config->channels;
-    D_800A3164 = config->f20;
+    sampleAddrTable = config->f20;
     D_800A3168 = config->f24;
     if (osTvType == 0) {
         audioFrameRate = 50;
@@ -61,7 +61,7 @@ s32 audioInit(Config *config) {
     func_8007160C(audioChans, 0, audioVoiceCount * sizeof(Chan));
     if (config->ptr != 0) {
         relocateSoundBank(config->ptr, config->wbk);
-        D_800A3184 = D_800A3180 = config->ptr;
+        D_800A3184 = voiceDefaultParam = config->ptr;
     } else {
         D_800A3184 = 0;
     }
@@ -77,7 +77,7 @@ s32 audioInit(Config *config) {
     amc.maxACMDSize = config->acmd;
     amInit(config->sched, &c, config->priority, &amc, config->f38, config->f3C, audioFrameRate);
     func_8006F568(3, 0x7FFF);
-    D_800A3178 = 1;
+    nextVoiceId = 1;
     D_800A317C = 0x12345678;
     audioPlayer.next = 0;
     audioPlayer.handler = updateAudioVoices;

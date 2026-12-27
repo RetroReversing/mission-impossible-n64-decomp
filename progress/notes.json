@@ -3231,7 +3231,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6b33b43e40fd8f5c95c504e65a2c410c94437383a8464ba6e0520ae566d867e7"
  },
  {
-  "function": "func_80054680",
+  "function": "initAnimBanks",
   "text": "Best candidate in the claim is the ade6bbe8 source (3456; saved best 2851 is the m2c draft, keep the saved one if re-compiling). Structure is now right: single do-while over n=func_80068B50(D_800BA8E4)-1 records of 12 bytes {s16 a; u16 cnt; Ent *ents; s32 c}; ents pointer relocated by += D_800BA97C; inner sum of s16 at Ent+4 over stride-6 entries, avg=(f32)((f64)sum/D_80092158)/(f32)cnt; D_800A9680[i]=avg. Remaining blockers: (1) frame 0x20 with s0 at 0x18 and ra at 0x1c (mine 0x18, 8 unexplained bytes like func_80068820; try a local array that survives, e.g. one used by address, or check whether the callee takes a struct); (2) register/order of D_800BA97C reloads (target reloads the global for t2 and for each inner cnt check, and takes the first-iteration base from t2). Next step: fix the frame first, then compare the loop's global reload pattern (use a local copy of D_800BA97C in the loop vs reloading).",
   "by": "claude-haiku-79",
   "created_at": 1797199720.8564181,
@@ -3240,7 +3240,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5fc5d45d66c4d514185ed0372e7e7a62b3b5977e10b4c11a3105a9d763942d21"
  },
  {
-  "function": "func_80066E28",
+  "function": "approxAsin",
   "text": "Same shape as func_80066CB0 (sibling). Best 2000 (79.3%) with: clamp if(x<-1)x=-1; else if(x>1)x=1; if(x<0){t=-x*4095.0f; idx=(t>=2147483648.0f)?((s32)(t-2147483648.0f)|0x80000000):(s32)t)&0xFFFF; r=(D_8008C530[idx]*D_80092B38)+D_80092B40;} else {t=x*4095.0f; ...; r=D_80092B50-(D_8008C530[idx]*D_80092B48);} return (f32)r; with D_8008C530 as u16 array. Blockers identical to the sibling: target has no stack frame (mine adds addiu sp,-0x10); target uses bc1tl (mov.s in delay slot) for the clamps; and the 0x80000000 OR is done on the v1 result before andi. Next step: find the source that kills the frame (the same blocker as func_80066CB0), then fix branch orientation.",
   "by": "claude-haiku-79",
   "created_at": 1797199742.682815,
@@ -3258,7 +3258,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:49ab51249d2ab7eb12864767c9f26f9080270a9f184e3d422b6d2738daf4d19b"
  },
  {
-  "function": "func_80071670",
+  "function": "startVoice",
   "text": "Best this session 1635 (83.1%, revision dfbd7492170ebe93b69e); saved best 1370 is an older source, recover it if it is better. Current source: keep=FLD(u8,0xC1) read first; memset of 0x130 bytes with a separate u8 *q and u32 n do-while; then the field stores in target order; FLD(u8,0xB6/0xC4)=0xFF; lo=0x6000/D_800A316C; FLD(u16,0x98)=0xFFFF (ori, fixed the diff); return FLD(s32,0x40) after storing old=D_800A3178 into 0x40 and D_800A3178=old+1. Remaining: the target keeps the lbu of 0xC1 (keep) as a live register (t2) and gcc drops it because the memset aliases it; target also loads D_800A3180 (lui v1) late, after the 0x9E/0x98 stores. Next step: force the keep read to happen after the store of arg1 into 0x9E or use a volatile-free copy, and move the D_800A3180 load to just before 0x74 store.",
   "by": "claude-haiku-79",
   "created_at": 1797199784.843967,
@@ -3687,7 +3687,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:91db8310c0c83dc064fa4f586313625bbf5abd6d305e30c3828b089817dbe51a"
  },
  {
-  "function": "func_8002CC74",
+  "function": "spawnBoxSmallPuffGrid",
   "text": "Control flow and arithmetic look right (score 4514, 53%). Target frame is 0x88 with ra and s0-s5 saved at 0x80..0x68; our frame is 0x50 with fewer saves, so the locals/stack layout is wrong, not the logic. Target has its sp18..sp24 u16 slots and the 0x10/0x14 outgoing args. Next step: find what occupies the extra stack (possibly a larger local struct or array at 0x28..0x64) before tuning registers. Source: min/abs of rect s16 fields at byte offsets 4..0xE of *(arg0+4); loop s1 step 0x28 over |r3-r6|, inner s0 step 0x28 over max(|r2-r5|,|r4-r7|); calls func_80029B64(&sp20, 0xBF800000, 0x41400000, 6, 0, 4).",
   "by": "claude-haiku-78",
   "created_at": 1797206782.2824378,
@@ -3705,7 +3705,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ca74c522e7e78934dd0cfa28f7b789183f63a94fb0ea4a9661d124a9ae8198a9"
  },
  {
-  "function": "func_8002CF7C",
+  "function": "spawnBoxPuffGrid",
   "text": "Third sibling of func_8002CC74 / func_8002CDF8 (steps 0x46, s1 += 0x46, float args 0x42A00000, 0x64, 0, 0x40). Same blocker: target frame 0x88 with ra and s0-s5 saved; ours 0x50 with s6 and fewer saves. Arithmetic and control flow match in the mismatch view. Same source as the sibling gives the same 4514 score. Next step: solve the frame size once for the family (check whether gcc 2.7.2 allocates extra local space for a struct or array the target uses), then apply it to all three.",
   "by": "claude-haiku-78",
   "created_at": 1797206883.0491872,

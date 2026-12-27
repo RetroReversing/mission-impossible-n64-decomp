@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798339188.880955,
- "revision": 2152,
+ "saved_at": 1798339256.2180989,
+ "revision": 2156,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2704,20 +2704,20 @@
    "readable": false,
    "build": "src/main/func_8002BE60.c"
   },
-  "func_8002CC74": {
+  "spawnBoxSmallPuffGrid": {
    "vram": 2147667060,
    "matched_by": "manual-c259eb1c89cc48b3",
-   "readable": false
+   "readable": true
   },
   "spawnBoxPuffs": {
    "vram": 2147667448,
    "matched_by": "manual-c259eb1c89cc48b3",
    "readable": true
   },
-  "func_8002CF7C": {
+  "spawnBoxPuffGrid": {
    "vram": 2147667836,
    "matched_by": "manual-c259eb1c89cc48b3",
-   "readable": false
+   "readable": true
   },
   "func_8002D100": {
    "vram": 2147668224,
@@ -4753,7 +4753,7 @@
    "readable": false,
    "build": "src/main/func_800545C4.c"
   },
-  "func_80054680": {
+  "initAnimBanks": {
    "vram": 2147829376,
    "matched_by": "manual-a0bfa2612039464b",
    "readable": false
@@ -7115,10 +7115,10 @@
    "matched_by": "manual-4dd7b9b7afdf4f0c",
    "readable": false
   },
-  "func_80066E28": {
+  "approxAsin": {
    "vram": 2147905064,
    "matched_by": "manual-4dd7b9b7afdf4f0c",
-   "readable": false
+   "readable": true
   },
   "atan2Rad": {
    "vram": 2147905452,
@@ -7780,14 +7780,12 @@
   "func_8006F6F0": {
    "vram": 2147940080,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8006F6F0.c"
+   "readable": false
   },
   "func_8006F79C": {
    "vram": 2147940252,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006F79C.c"
+   "readable": false
   },
   "func_8006F8A4": {
    "vram": 2147940516,
@@ -7850,20 +7848,17 @@
   "MusBankStartSong": {
    "vram": 2147941592,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/MusBankStartSong.c"
+   "readable": false
   },
   "func_8006FD1C": {
    "vram": 2147941660,
    "matched_by": "manual-305f0a1dd6d540a3",
-   "readable": false,
-   "build": "src/main/func_8006FD1C.c"
+   "readable": false
   },
   "func_8006FDF0": {
    "vram": 2147941872,
    "matched_by": "manual-e9639d44530c4c80",
-   "readable": false,
-   "build": "src/main/func_8006FDF0.c"
+   "readable": false
   },
   "func_8006FF10": {
    "vram": 2147942160,
@@ -7965,8 +7960,7 @@
   "func_80071358": {
    "vram": 2147947352,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80071358.c"
+   "readable": false
   },
   "func_8007148C": {
    "vram": 2147947660,
@@ -7985,11 +7979,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80071670": {
+  "startVoice": {
    "vram": 2147948144,
    "matched_by": "manual-d9590317ff334746",
-   "readable": false,
-   "build": "src/main/func_80071670.c"
+   "readable": true
   },
   "func_800717F4": {
    "vram": 2147948532,
@@ -12088,7 +12081,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002CC74",
+   "name": "spawnBoxSmallPuffGrid",
    "vram": 2147667060,
    "size": 388,
    "status": "open"
@@ -12100,7 +12093,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002CF7C",
+   "name": "spawnBoxPuffGrid",
    "vram": 2147667836,
    "size": 388,
    "status": "open"
@@ -14314,7 +14307,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054680",
+   "name": "initAnimBanks",
    "vram": 2147829376,
    "size": 384,
    "status": "open"
@@ -16780,7 +16773,7 @@
    "status": "open"
   },
   {
-   "name": "func_80066E28",
+   "name": "approxAsin",
    "vram": 2147905064,
    "size": 388,
    "status": "open"
@@ -17716,7 +17709,7 @@
    "status": "open"
   },
   {
-   "name": "func_80071670",
+   "name": "startVoice",
    "vram": 2147948144,
    "size": 388,
    "status": "open"
@@ -20568,6 +20561,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnBoxSmallPuffGrid",
+   "address": 2147667060,
+   "size": 388,
+   "kind": "func"
+  },
+  {
    "name": "spawnBoxPuffs",
    "address": 2147667448,
    "size": 388,
@@ -21222,6 +21221,12 @@
    "kind": "func"
   },
   {
+   "name": "initAnimBanks",
+   "address": 2147829376,
+   "size": 384,
+   "kind": "func"
+  },
+  {
    "name": "acquireAnimBank",
    "address": 2147829772,
    "size": 520,
@@ -21459,6 +21464,12 @@
    "name": "drawSpriteRect",
    "address": 2147895576,
    "size": 4576,
+   "kind": "func"
+  },
+  {
+   "name": "approxAsin",
+   "address": 2147905064,
+   "size": 388,
    "kind": "func"
   },
   {
@@ -21813,6 +21824,12 @@
    "name": "relocateOffsetTable",
    "address": 2147948088,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "startVoice",
+   "address": 2147948144,
+   "size": 388,
    "kind": "func"
   },
   {
@@ -23940,6 +23957,30 @@
    "kind": "data"
   },
   {
+   "name": "arccosScaleNeg",
+   "address": 2148084536,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "negHalfPi",
+   "address": 2148084544,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "arccosScalePos",
+   "address": 2148084552,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "halfPi",
+   "address": 2148084560,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "musDetuneScale",
    "address": 2148085752,
    "size": 8,
@@ -24660,6 +24701,12 @@
    "kind": "bss"
   },
   {
+   "name": "sampleAddrTable",
+   "address": 2148151652,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "audioFrameRate",
    "address": 2148151660,
    "size": 4,
@@ -24668,6 +24715,18 @@
   {
    "name": "audioFrameUsec",
    "address": 2148151664,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "nextVoiceId",
+   "address": 2148151672,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "voiceDefaultParam",
+   "address": 2148151680,
    "size": 4,
    "kind": "bss"
   },
@@ -29082,7 +29141,7 @@
   },
   {
    "address": 2148151652,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -29122,7 +29181,7 @@
   },
   {
    "address": 2148151680,
-   "type": "V *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30385,6 +30444,7 @@
   "amDmaGetPhysAddr": "audio",
   "amInit": "audio",
   "applyWeaponSettings": "collision",
+  "approxAsin": "math",
   "approxSpecialFunc": "audio",
   "atan2Rad": "ai",
   "audioInit": "audio",
@@ -30554,7 +30614,9 @@
   "snapAimToActor": "collision",
   "snapCameraToRail": "camera",
   "snapCameraToTarget": "camera",
+  "spawnBoxPuffGrid": "gfx",
   "spawnBoxPuffs": "gfx",
+  "spawnBoxSmallPuffGrid": "gfx",
   "spawnParticle": "gfx",
   "spawnTask": "ai",
   "sqrt": "ai",
@@ -30564,6 +30626,7 @@
   "startCameraPathTo": "camera",
   "startEntityMove": "camera",
   "startSfxVoices": "audio",
+  "startVoice": "audio",
   "stepAnim": "ai",
   "submitGfxTask": "gfx",
   "sweepHitBodyCylinder": "collision",

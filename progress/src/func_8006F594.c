@@ -20,7 +20,7 @@ void func_80071358(u8 *); /* matched callee */
 void relocateOffsetTable(s32 *, s32, s32); /* matched callee */
 s32 func_8007148C(void *, s32);                     /* extern */
 extern s32 audioChans;
-extern s32 D_800A3178;
+extern s32 nextVoiceId;
 
 s32 func_8006F594(void *arg0) {
     volatile u64 scratch;
@@ -41,7 +41,7 @@ s32 func_8006F594(void *arg0) {
         relocateOffsetTable(M2C_FIELD(arg0, s32 **, 0xC), (s32) arg0, temp_s4);
     }
     var_s3 = 0;
-    temp_v1 = D_800A3178++;
+    temp_v1 = nextVoiceId++;
     if (temp_s4 > 0) {
         __repair_rows: {
             temp_s2 = var_s3 * 4;

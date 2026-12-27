@@ -1310,13 +1310,13 @@
 <g><title>func_8002BE60: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002CC74: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnBoxSmallPuffGrid: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnBoxPuffs: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002CF7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnBoxPuffGrid: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002D100: {&#x27;matched&#x27;: 1}</title>
@@ -2423,7 +2423,7 @@
 <g><title>func_800545C4: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054680: {&#x27;matched&#x27;: 1}</title>
+<g><title>initAnimBanks: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80054800: {&#x27;matched&#x27;: 1}</title>
@@ -3656,7 +3656,7 @@
 <g><title>func_80066CB0: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066E28: {&#x27;matched&#x27;: 1}</title>
+<g><title>approxAsin: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>atan2Rad: {&#x27;matched&#x27;: 1}</title>
@@ -4124,7 +4124,7 @@
 <g><title>relocateOffsetTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80071670: {&#x27;matched&#x27;: 1}</title>
+<g><title>startVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800717F4: {&#x27;matched&#x27;: 1}</title>
