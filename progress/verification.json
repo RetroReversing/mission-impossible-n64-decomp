@@ -135759,6 +135759,91 @@
    "vram": 2148023888,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_800360B8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
+   },
+   "symbols_sha256": "2e06a91866a4883afc7b869624d43a2d798cb053fa13ff7362157944e4e402d4",
+   "recorded_at": 1798330356.055709,
+   "attempt_id": 1267015362593,
+   "source_sha256": "a3f5075df4a5e35078a6fe76adfc33e3f795d062f4de262b8ffbbc4c0e383309",
+   "header_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7546d5df1fc93fed8205a066f1333fd7dd50c1e1",
+     "game_code": "NMIE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10"
+   },
+   "target_sha256": "6594f9458721acc18cfde218f2c7e80019bce6064622644b7d0db156c387d07c",
+   "relocations_sha256": "a19065a1086cdee4a47cbfadedf6734d6ec5025250a618f635daf4e7ee1acbf7",
+   "vram": 2147705016,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -137358,7 +137443,8 @@
   "88b7cfc7015322a209ccc34b7c40aa2a86b83737b56b70b59ad3195db301df9c": "/* adapted from similar verified C in func_80083D50 in TOM AND JERRY (matched), with its names changed by decompdecomp */\n/* identical to stringCompare in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8004AB70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80083610 in TWINE (local match library) (matched), with its names changed by decompdecomp */\n/* Compares two NUL-terminated strings like strcmp, scanning a word at a time once aligned. */ s32 func_80083610(const u8 *lhs, const u8 *rhs)\n{\n  s32 diff;\n  u32 ch;\n  u32 lhsWord;\n  u32 rhsWord;\n\n  if (((u32) lhs - (u32) rhs) & 3)\n  {\n    for (;;)\n    {\n      ch = *lhs++;\n      diff = ch - *rhs++;\n      if (diff != 0 || ch == 0)\n        return diff;\n    }\n  }\n  while ((u32) lhs & 3)\n  {\n    ch = *lhs++;\n    diff = ch - *rhs++;\n    if (diff != 0 || ch == 0)\n      return diff;\n  }\n  for (;;)\n  {\n    lhsWord = *(const u32 *) lhs;\n    lhs += 4;\n    rhsWord = *(const u32 *) rhs;\n    diff = lhsWord - rhsWord;\n    rhs += 4;\n    if (diff != 0)\n    {\n      if (!(lhsWord & 0xFF000000))\n        diff = 0xFF000000;\n      else if (!(lhsWord & 0xFF0000))\n        diff = 0xFFFF0000;\n      else if (!(lhsWord & 0xFF00))\n        diff = 0xFFFFFF00;\n      else\n        return diff;\n      return (lhsWord & diff) - (rhsWord & diff);\n    }\n    if ((lhsWord << 24) == 0 || !(lhsWord & 0xFF00) || !(lhsWord & 0xFF0000) || !(lhsWord & 0xFF000000))\n      return diff;\n  }\n}\n",
   "7dc3f7e4579ca856255b1fe1f37685543649344403ba78d44d07049e66148041": "/* adapted from similar verified C in func_80071300 in Monaco Grand Prix (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in strcpy in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\n/* Same-name source lead: strcpy in Mario Party 3; donor defaults. Destination verification required. */\nchar *strcpy(char *dst, const char *src) {\n    char *cursor = dst;\n\n    if (((src - dst) & 3) != 0) {\n        *dst = *src;\n        src++;\n        cursor = dst + 1;\n        if (*dst == '\\0') {\n            return dst;\n        }\n        do {\n            *cursor = *src++;\n        } while (*cursor++ != '\\0');\n        return dst;\n    }\n\n    while (((s32)cursor & 3) != 0) {\n        *cursor = *src++;\n        if (*cursor++ == '\\0') {\n            return dst;\n        }\n    }\n\n    for (;;) {\n        u32 word = *(const u32 *)src;\n\n        src += 4;\n        if ((word & 0xFF000000) == 0) {\n            cursor[0] = '\\0';\n            return dst;\n        }\n        if ((word & 0x00FF0000) == 0) {\n            *(u16 *)cursor = (u16)(word >> 16);\n            return dst;\n        }\n        if ((word & 0x0000FF00) == 0) {\n            *(u16 *)cursor = (u16)(word >> 16);\n            cursor[2] = '\\0';\n            return dst;\n        }\n\n        *(u32 *)cursor = word;\n        cursor += 4;\n        if ((word & 0xFF) == 0) {\n            return dst;\n        }\n    }\n}\n",
   "8bf134a4b893c0f38a22a370933bc23b36ea58c17b4e0cdb23a960d7e923eaf2": "/* adapted from similar verified C in func_800823F0 in Supercross (matched), with its names changed by decompdecomp */\n/* identical to func_8008D390 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_800BBF60 in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */\n/* identical to libmMathError in TWINE (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80083E50();\nextern s32 D_800A9208;\n\nf64 func_800837F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {\n    struct {\n        s32 f10;\n        s32 f14;\n        s32 f18;\n        s32 f1C;\n        f64 f20;\n        f64 f28;\n    } __repair_frame;\n\n    __repair_frame.f10 = arg0;\n    __repair_frame.f14 = arg1;\n    __repair_frame.f18 = arg2;\n    __repair_frame.f1C = arg3;\n    __repair_frame.f20 = arg4;\n    __repair_frame.f28 = arg6;\n    if (func_80083E50(&__repair_frame) == 0) {\n        D_800A9208 = ((u32) (arg0 - 3) < 2U) ? 0x22 : 0x21;\n    }\n    return __repair_frame.f28;\n}\n",
-  "12f037cb4a08d39f528d1d136c5c7ea9048e976928f5f6286a3bb1c8731640de": "unsigned int func_80083E50(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + 0; }"
+  "12f037cb4a08d39f528d1d136c5c7ea9048e976928f5f6286a3bb1c8731640de": "unsigned int func_80083E50(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + 0; }",
+  "a3f5075df4a5e35078a6fe76adfc33e3f795d062f4de262b8ffbbc4c0e383309": "typedef struct { s16 x, y, z; } Pt3s;\ntypedef struct { u8 r, g, b; } Trio;\ntypedef struct { f32 x, y, z; } V3;\ntypedef struct { u32 w0, w1; } Packet;\ntypedef struct { s16 pad0[2]; Pt3s a; Pt3s b; u8 pad10[0x26]; Pt3s c; Pt3s d; } Box3s;\ntypedef struct { s32 pad0; Box3s *box; u8 pad8[0xA]; u8 type; } Obj;\ntypedef struct { Pt3s a; Pt3s b; Trio col; s32 time; u8 pad14[2]; s16 tex; Obj *obj; u8 pad1C; u8 kind; u8 sub; u8 pad1F[5]; s16 size; u8 pad26[3]; s8 state; u8 pad2A[2]; } Slot;\n\nvoid func_80030490(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);\nu8 func_800344B8(s16, s16, s16, s16);\nu8 func_800345A8(s16, s16);\nvoid func_800378B8(Packet **, Slot *);\nvoid func_80062AD8(void *, u16);\nu16 func_8006395C(s16);\nf32 func_800671E0(f32);\nf32 func_800672E0(f32);\nu32 func_8006C364(void);\nvoid guNormalize(f32 *, f32 *, f32 *);\ns32 guRandom(void);\nf32 sqrtf(f32);\nextern s32 D_80000300;\nextern s32 D_80093D00;\nextern Slot *D_80093D04;\nextern s32 D_80093D10;\nextern s32 D_80093D14;\nextern s32 D_80093D18;\nextern s32 D_80093D1C;\nextern u8 D_80093D20;\n\n#define TV(a, b) (D_80000300 ? (a) : (b))\n\nvoid func_800360B8(Packet **arg0) {\n    V3 v;\n    V3 dir;\n    Pt3s pos;\n    V3 d;\n    Packet *gfx = *arg0;\n    Slot *p = D_80093D04;\n    s32 i;\n\n    D_80093D1C = 0;\n    if (D_80093D20) {\n        D_80093D18 = D_80093D10;\n    } else {\n        D_80093D18 = D_80093D14;\n    }\n    { Packet *g = gfx++; g->w0 = 0xBC003006; g->w1 = D_80093D18; }\n    for (i = 0; i < D_80093D00; i++) {\n        if (p->state == 1) {\n            switch (p->kind) {\n            case 30: {\n                Obj *o = p->obj;\n                Box3s *box;\n\n                if (o->type == 0) {\n                    box = o->box;\n                    v.x = (box->c.x + box->d.x) / 2;\n                    v.y = (box->c.y + box->d.y) / 2;\n                    v.z = (box->c.z + box->d.z) / 2;\n                } else {\n                    box = o->box;\n                    v.x = (box->a.x + box->b.x) / 2;\n                    v.y = (box->a.y + box->b.y) / 2;\n                    v.z = (box->a.z + box->b.z) / 2;\n                }\n                dir.x = (guRandom() % 200 - 100) / 100.0f;\n                dir.y = (guRandom() % 200 - 100) / 100.0f;\n                dir.z = (guRandom() % 200 - 100) / 100.0f;\n                guNormalize(&dir.x, &dir.y, &dir.z);\n                pos.x = v.x + dir.x * 30.0f;\n                pos.y = v.y + dir.y * 30.0f;\n                pos.z = v.z + dir.z * 30.0f;\n                func_80030490(0x19, 0x19, &pos, NULL, 0xFF, 60.0f, 0, 1, 1);\n                break;\n            }\n            case 2:\n                switch (p->sub) {\n                case 0:\n                    if (func_800345A8(p->a.x, p->a.z) && TV(180, 150) + guRandom() % TV(60, 50) < func_8006C364() - p->time) {{\n                            func_80030490(0x22, 0x22, &p->a, &p->col, p->size * 3 < 0x100 ? (s16) (p->size * 3) : 0xFF, p->size, 0, TV(1200, 1000), p->sub);\n                            p->time = func_8006C364();\n                        }\n                    }\n                    break;\n                case 3:\n                    if (func_800345A8(p->a.x, p->a.z) && TV(120, 100) + guRandom() % TV(120, 100) < func_8006C364() - p->time) {{\n                            func_80030490(0x22, 0x22, &p->a, &p->col, p->size * 10 < 0x100 ? (s16) (p->size * 10) : 0xFF, p->size, 0, TV(600, 500), p->sub);\n                            p->time = func_8006C364();\n                        }\n                    }\n                    break;\n                case 7:\n                    if (func_800345A8(p->a.x, p->a.z) && TV(30, 25) + guRandom() % TV(30, 25) < func_8006C364() - p->time) {{\n                            p->time = func_8006C364();\n                            pos = p->a;\n                            pos.x += 100 - guRandom() % 200;\n                            pos.z += 100 - guRandom() % 200;\n                            func_80030490(p->tex, p->tex, &pos, &p->col, 0xFF, p->size, 0, TV(600, 500), 6);\n                        }\n                    }\n                    break;\n                }\n                break;\n            case 45: {\n                Pt3s q;\n                s32 n = 0;\n                f32 len;\n                f32 t;\n                f32 step;\n\n                d.x = p->b.x - p->a.x;\n                d.y = p->b.y - p->a.y;\n                d.z = p->b.z - p->a.z;\n                len = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);\n                if (len > 0.0001) {\n                    d.x /= len;\n                    d.y /= len;\n                    d.z /= len;\n                    step = len / 10.0f;\n                    for (t = 0.0f; t < len; t += step, n++) {\n                        q.x = p->a.x + t * d.x;\n                        q.y = p->a.y + t * d.y;\n                        q.z = p->a.z + t * d.z;\n                        func_80030490(0x23, 0x23, &q, &p->col, 0xFF, n * 30.0f, n * 2, TV(600, 500), 6);\n                    }\n                }\n                p->state = 0;\n                break;\n            }\n            case 31: {\n                Pt3s q;\n                s32 n = 0;\n                f32 len;\n                f32 t;\n                f32 step;\n\n                d.x = p->b.x - p->a.x;\n                d.y = p->b.y - p->a.y;\n                d.z = p->b.z - p->a.z;\n                len = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);\n                if (len > 0.0001) {\n                    d.x /= len;\n                    d.y /= len;\n                    d.z /= len;\n                    step = len / 10.0f;\n                    for (t = 0.0f; t < len; t += step, n++) {\n                        q.x = p->a.x + t * d.x;\n                        q.y = p->a.y + t * d.y;\n                        q.z = p->a.z + t * d.z;\n                        func_80030490(0x19, 0x19, &q, &p->col, 0xFF, 30.0f, n * 2, TV(15, 12), 7);\n                    }\n                }\n                p->state = 0;\n                break;\n            }\n            case 33: {\n                Trio col;\n                Pt3s q;\n                s32 n = 5;\n                f32 len;\n                f32 t;\n                f32 step;\n                s16 r;\n                f32 da;\n                f32 ang;\n                f32 c;\n                f32 s;\n\n                d.x = p->b.x - p->a.x;\n                d.y = p->b.y - p->a.y;\n                d.z = p->b.z - p->a.z;\n                len = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);\n                if (len > 0.0001) {\n                    d.x /= len;\n                    d.y /= len;\n                    d.z /= len;\n                    r = 30.0f / (1.0f - d.y * d.y);\n                    step = len / 30.0f;\n                    da = 0.62831853f;\n                    ang = 0.0f;\n                    for (t = 0.0f; t < len; t += step, n++, ang += da) {\n                        col.r = guRandom() % 100 + 155;\n                        col.g = guRandom() % 100;\n                        col.b = guRandom() % 100;\n                        c = r * func_800671E0(ang);\n                        s = r * func_800672E0(ang);\n                        q.x = p->a.x + c * -d.z + s * d.x * d.y + t * d.x;\n                        q.y = p->a.y + s * (d.y * d.y - 1.0f) + t * d.y;\n                        q.z = p->a.z + c * d.x + s * d.y * d.z + t * d.z;\n                        func_80030490(0x23, 0x23, &q, &col, 0xFF, 2.0f, n, TV(60, 50), 4);\n                    }\n                    ang = 0.0f;\n                }\n                p->state = 0;\n                break;\n            }\n            case 32: {\n                Pt3s q;\n                s32 n = 0;\n                f32 len;\n                f32 t;\n                f32 step;\n\n                d.x = p->b.x - p->a.x;\n                d.y = p->b.y - p->a.y;\n                d.z = p->b.z - p->a.z;\n                len = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);\n                if (len > 0.0001) {\n                    d.x /= len;\n                    d.y /= len;\n                    d.z /= len;\n                    step = len / 10.0f;\n                    for (t = 0.0f; t < len; t += step, n++) {\n                        q.x = p->a.x + t * d.x;\n                        q.y = p->a.y + t * d.y;\n                        q.z = p->a.z + t * d.z;\n                        func_80030490(0x23, 0x23, &q, &p->col, 0xFF, n * 5.0f, n * 2, TV(120, 100), 4);\n                    }\n                }\n                p->state = 0;\n                break;\n            }\n            case 34: {\n                Pt3s q;\n                s32 n = 0;\n                f32 len;\n                f32 t;\n                f32 step;\n\n                d.x = p->b.x - p->a.x;\n                d.y = p->b.y - p->a.y;\n                d.z = p->b.z - p->a.z;\n                len = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);\n                if (len > 0.0001) {\n                    d.x /= len;\n                    d.y /= len;\n                    d.z /= len;\n                    step = len / 10.0f;\n                    for (t = 0.0f; t < len; t += step, n++) {\n                        q.x = p->a.x + t * d.x;\n                        q.y = p->a.y + t * d.y;\n                        q.z = p->a.z + t * d.z;\n                        func_80030490(0x23, 0x23, &q, &p->col, 100, 5.0f, n * 2, TV(60, 50), 4);\n                    }\n                }\n                p->state = 0;\n                break;\n            }\n            case 35: {\n                Pt3s q;\n                s32 n = 0;\n                f32 len;\n                f32 t;\n                f32 step;\n\n                d.x = p->b.x - p->a.x;\n                d.y = p->b.y - p->a.y;\n                d.z = p->b.z - p->a.z;\n                len = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);\n                if (len > 0.0001) {\n                    d.x /= len;\n                    d.y /= len;\n                    d.z /= len;\n                    step = len / 10.0f;\n                    for (t = 0.0f; t < len; t += step, n++) {\n                        q.x = p->b.x;\n                        q.y = p->b.y;\n                        q.z = p->b.z;\n                        func_80030490(0x23, 0x23, &q, &p->col, 0xFF, n * 10.0f, n * 2, TV(120, 100), 4);\n                    }\n                }\n                p->state = 0;\n                break;\n            }\n            case 1:\n            case 5:\n            case 6:\n            case 13:\n                if (func_800344B8(p->a.x, p->a.z, p->b.x, p->b.z)) {\n                    if ((func_8006395C(p->tex) & 8) || (func_8006395C(p->tex) & 2)) {\n                        func_80062AD8(p, 3);\n                    } else {\n                        func_800378B8(&gfx, p);\n                    }\n                    p->state = 1;\n                }\n                break;\n            case 15:\n            case 20:\n            case 40:\n                if (func_800344B8(p->a.x, p->a.z, p->b.x, p->b.z)) {\n                    func_80062AD8(p, 3);\n                }\n                break;\n            case 10:\n                func_800378B8(&gfx, p);\n                break;\n            }\n        }\n        p++;\n    }\n    D_80093D20 ^= 1;\n    *arg0 = gfx;\n}\n"
  },
  "headers": {
   "1853f30838ba3d2bec8b8214c6fb5b82ab2c2c84213d4ac1ebd35677d75a7d10": "/* context.h for MISSION IMPOSSIBLE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

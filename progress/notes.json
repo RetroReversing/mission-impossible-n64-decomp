@@ -5815,15 +5815,6 @@
   "score_after": 113334
  },
  {
-  "function": "func_800360B8",
-  "text": "Not near a match. Measured: inherited m2c draft (candidate c7d28f2cd96f595cce5c) scores 93662 with ~1380 mismatched rows; the first row already differs (target frame -0x128 vs candidate -0x120). Local repairs (signedness, declaration order, split lifetimes, switch layout) moved the score by at most +260 and none improved it. The draft has crossing goto labels across switch cases (block_27/40/46/47/55/130) and undeclared M2C_UNALIGNED32, so it needs a full restructure. Next step: rewrite the switch on the byte at offset 0x13 as separate per-case blocks with no cross-case gotos, then match the frame size and prologue order before the float sections.",
-  "by": "claude-haiku-78",
-  "created_at": 1797229056.120204,
-  "score_before": 93662,
-  "score_after": 93662,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c76662edceff41926b3650f537c63ed5f2a64eb3d7fae5116f15351b0a897177"
- },
- {
   "function": "func_800178D0",
   "text": "Very large function (~1586-1662 insns), dense D_800BAB5C flag dispatch, shared goto tails, many f32/f64 temps. Saved m2c draft (rev 6da0bd8ddee1bdbbf7d7, score 59800) is the best start but does not compile as written (undeclared temps, goto labels inside nested blocks). A prologue-only stub scored 157902, worse. No full rewrite attempted.\nPrologue-only stub\n157902, worse than 59800",
   "by": "claude-haiku-79",
@@ -7412,5 +7403,14 @@
   "score_before": 31121,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9b87e6b672aeed22d41bca6a5ebb540000ffd3123a971161f90068a9c16f0c24"
+ },
+ {
+  "function": "func_800360B8",
+  "text": "Not near a match. Measured: inherited m2c draft (candidate c7d28f2cd96f595cce5c) scores 93662 with ~1380 mismatched rows; the first row already differs (target frame -0x128 vs candidate -0x120). Local repairs (signedness, declaration order, split lifetimes, switch layout) moved the score by at most +260 and none improved it. The draft has crossing goto labels across switch cases (block_27/40/46/47/55/130) and undeclared M2C_UNALIGNED32, so it needs a full restructure. Next step: rewrite the switch on the byte at offset 0x13 as separate per-case blocks with no cross-case gotos, then match the frame size and prologue order before the float sections.",
+  "by": "claude-haiku-78",
+  "created_at": 1797229056.120204,
+  "score_before": 93662,
+  "score_after": 93662,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c76662edceff41926b3650f537c63ed5f2a64eb3d7fae5116f15351b0a897177"
  }
 ]
