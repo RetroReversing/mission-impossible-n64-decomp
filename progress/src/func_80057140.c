@@ -41,7 +41,7 @@ s16 func_80059478(s32, s32, s32);
 s16 func_80059560(s32, s32, s32);
 s16 func_800596B8(s32, s32, s32);
 s16 func_800596EC(s32, s32, s32);
-s16 func_80059770(s32, s32, s32);
+s16 scriptAddEffect(s32, s32, s32);
 s16 func_800598D8(s32, s32, s32);
 s16 func_8005990C(s32, s32, s32);
 s16 func_80059988(s32, s32, s32);
@@ -115,7 +115,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x23: r = func_800596EC(arg0, arg1, arg2); break;
     case 0x24: r = func_80057898(arg0, arg1, arg2); break;
     case 0x25: r = func_800578B8(arg0, arg1, arg2); break;
-    case 0x26: r = func_80059770(arg0, arg1, arg2); break;
+    case 0x26: r = scriptAddEffect(arg0, arg1, arg2); break;
     case 0x27: r = func_800598D8(arg0, arg1, arg2); break;
     case 0x28: r = func_800578D8(arg0, arg1, arg2); break;
     case 0x29: r = func_800578F8(arg0, arg1, arg2); break;

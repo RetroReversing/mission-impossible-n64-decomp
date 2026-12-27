@@ -23,14 +23,15 @@ extern s16 D_800862E0;
 extern s16 D_800A9648;
 extern s8 *messageSrc;
 
-void func_800283C0(s8 *arg0, s16 arg1) {
-    s8 *p = arg0;
-    u8 on = 0;
+/* Prepares a message string: '~' starts and ends a markup span whose letters are shifted (uppercase by +0x4A, lowercase by +0x2A), '$' becomes a newline (0xA). A message that is only a newline clears the box; otherwise it is shown with a sound and the duration arg1. */
+void setMessage(s8 *text, s16 duration) {
+    s8 *p = text;
+    u8 markup = 0;
     while (*p != 0) {
         if (*p == '~') {
-            on ^= 1;
+            markup ^= 1;
             *p++ = -1;
-            if (on) {
+            if (markup) {
                 while (*p != 0 && *p != 0x7E) {
                     u8 c = *p;
                     if (c >= 'A' && c <= 'Z') { *p = c + 0x4A; }
@@ -43,15 +44,15 @@ void func_800283C0(s8 *arg0, s16 arg1) {
             p++;
         }
     }
-    if ((strlen(arg0) == 1) && (*(u8 *) arg0 == 0xA)) {
+    if ((strlen(text) == 1) && (*(u8 *) text == 0xA)) {
         func_8002727C(0);
         messageSrc = NULL;
         D_800A9648 = -1;
     } else {
         func_8002727C(1);
-        messageSrc = arg0;
+        messageSrc = text;
         func_80026A24();
-        D_800A9648 = arg1;
+        D_800A9648 = duration;
         playSoundAt(5, 0, 2);
     }
     D_800862E0 = -1;

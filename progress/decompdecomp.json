@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798339735.495435,
- "revision": 2172,
+ "saved_at": 1798339892.9382138,
+ "revision": 2177,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -134,7 +134,7 @@
    ]
   },
   "541680:2148022256": {
-   "function": "func_800837F0",
+   "function": "mathLibError",
    "vram": 2148022256,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -146,7 +146,7 @@
    ]
   },
   "537912:2148018488": {
-   "function": "func_80082938",
+   "function": "atan",
    "vram": 2148018488,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -2266,11 +2266,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80027610": {
+  "updateBlinkTimers": {
    "vram": 2147644944,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_80027610.c"
+   "readable": true
   },
   "func_80027778": {
    "vram": 2147645304,
@@ -2397,10 +2396,10 @@
    "readable": false,
    "build": "src/main/func_800283B4.c"
   },
-  "func_800283C0": {
+  "setMessage": {
    "vram": 2147648448,
    "matched_by": "manual-b10fc60add344366",
-   "readable": false
+   "readable": true
   },
   "showMessage": {
    "vram": 2147648808,
@@ -3024,7 +3023,7 @@
    "readable": true,
    "build": "src/collision/addCollisionSlots.c"
   },
-  "func_80039CC0": {
+  "addEffectSlot": {
    "vram": 2147720384,
    "matched_by": "manual-968aac0129244f11",
    "readable": false
@@ -4939,7 +4938,7 @@
   "shellSort": {
    "vram": 2147834352,
    "matched_by": "manual-3d7f086ebf734032",
-   "readable": false
+   "readable": true
   },
   "func_80055B60": {
    "vram": 2147834720,
@@ -5453,10 +5452,10 @@
    "readable": false,
    "build": "src/main/func_800596EC.c"
   },
-  "func_80059770": {
+  "scriptAddEffect": {
    "vram": 2147850096,
    "matched_by": "manual-a713365c9d074a00",
-   "readable": false
+   "readable": true
   },
   "func_800598D8": {
    "vram": 2147850456,
@@ -5762,11 +5761,10 @@
    "readable": false,
    "build": "src/main/func_8005B0A8.c"
   },
-  "func_8005B14C": {
+  "setInteractorField": {
    "vram": 2147856716,
    "matched_by": "manual-b7257a8351594eba",
-   "readable": false,
-   "build": "src/main/func_8005B14C.c"
+   "readable": true
   },
   "func_8005B2B4": {
    "vram": 2147857076,
@@ -5936,8 +5934,7 @@
   "func_8005D28C": {
    "vram": 2147865228,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005D28C.c"
+   "readable": false
   },
   "func_8005D2F0": {
    "vram": 2147865328,
@@ -7361,8 +7358,7 @@
   "taskAlloc": {
    "vram": 2147923856,
    "matched_by": "manual-6ec72f8f5c0e44d9",
-   "readable": false,
-   "build": "src/main/taskAlloc.c"
+   "readable": true
   },
   "taskPoolFree": {
    "vram": 2147924216,
@@ -9205,11 +9201,10 @@
    "readable": false,
    "build": "src/main/corrupted_init.c"
   },
-  "corrupted": {
+  "countInodeCopies": {
    "vram": 2148006868,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/corrupted.c"
+   "readable": true
   },
   "osPiRawReadIo": {
    "vram": 2148007232,
@@ -9341,7 +9336,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80082938": {
+  "atan": {
    "vram": 2148018488,
    "matched_by": "autopilot",
    "readable": false
@@ -9349,8 +9344,7 @@
   "atan2": {
    "vram": 2148018768,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/atan2.c"
+   "readable": true
   },
   "func_80082BC0": {
    "vram": 2148019136,
@@ -9434,11 +9428,10 @@
    "readable": false,
    "build": "src/main/strcpy.c"
   },
-  "func_800837F0": {
+  "mathLibError": {
    "vram": 2148022256,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800837F0.c"
+   "readable": false
   },
   "func_80083BD0": {
    "vram": 2148023248,
@@ -11579,7 +11572,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027610",
+   "name": "updateBlinkTimers",
    "vram": 2147644944,
    "size": 360,
    "status": "open"
@@ -11723,7 +11716,7 @@
    "status": "open"
   },
   {
-   "name": "func_800283C0",
+   "name": "setMessage",
    "vram": 2147648448,
    "size": 360,
    "status": "open"
@@ -12407,7 +12400,7 @@
    "status": "open"
   },
   {
-   "name": "func_80039CC0",
+   "name": "addEffectSlot",
    "vram": 2147720384,
    "size": 1688,
    "status": "open"
@@ -15041,7 +15034,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059770",
+   "name": "scriptAddEffect",
    "vram": 2147850096,
    "size": 360,
    "status": "open"
@@ -15359,7 +15352,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005B14C",
+   "name": "setInteractorField",
    "vram": 2147856716,
    "size": 360,
    "status": "open"
@@ -19247,7 +19240,7 @@
    "status": "open"
   },
   {
-   "name": "corrupted",
+   "name": "countInodeCopies",
    "vram": 2148006868,
    "size": 360,
    "status": "open"
@@ -19469,7 +19462,7 @@
    "status": "open"
   },
   {
-   "name": "func_80082938",
+   "name": "atan",
    "vram": 2148018488,
    "size": 280,
    "status": "open"
@@ -19571,7 +19564,7 @@
    "status": "open"
   },
   {
-   "name": "func_800837F0",
+   "name": "mathLibError",
    "vram": 2148022256,
    "size": 108,
    "status": "open"
@@ -20473,6 +20466,12 @@
    "kind": "func"
   },
   {
+   "name": "updateBlinkTimers",
+   "address": 2147644944,
+   "size": 360,
+   "kind": "func"
+  },
+  {
    "name": "timerStart",
    "address": 2147645364,
    "size": 116,
@@ -20500,6 +20499,12 @@
    "name": "drawTimedHudMessages",
    "address": 2147647256,
    "size": 984,
+   "kind": "func"
+  },
+  {
+   "name": "setMessage",
+   "address": 2147648448,
+   "size": 360,
    "kind": "func"
   },
   {
@@ -20710,6 +20715,12 @@
    "name": "addCollisionSlots",
    "address": 2147718792,
    "size": 1592,
+   "kind": "func"
+  },
+  {
+   "name": "addEffectSlot",
+   "address": 2147720384,
+   "size": 1688,
    "kind": "func"
   },
   {
@@ -21385,6 +21396,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptAddEffect",
+   "address": 2147850096,
+   "size": 360,
+   "kind": "func"
+  },
+  {
    "name": "findInteractor",
    "address": 2147854368,
    "size": 164,
@@ -21400,6 +21417,12 @@
    "name": "runTaskScheduler",
    "address": 2147855736,
    "size": 660,
+   "kind": "func"
+  },
+  {
+   "name": "setInteractorField",
+   "address": 2147856716,
+   "size": 360,
    "kind": "func"
   },
   {
@@ -23137,7 +23160,7 @@
    "kind": "func"
   },
   {
-   "name": "corrupted",
+   "name": "countInodeCopies",
    "address": 2148006868,
    "size": 360,
    "kind": "func"
@@ -25929,7 +25952,7 @@
   },
   {
    "address": 2148033248,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -29629,7 +29652,7 @@
   },
   {
    "address": 2148177480,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -30609,6 +30632,7 @@
   "applyWeaponSettings": "collision",
   "approxAsin": "math",
   "approxSpecialFunc": "audio",
+  "atan2": "math",
   "atan2Rad": "ai",
   "audioInit": "audio",
   "audioSystemInit": "audio",
@@ -30628,6 +30652,7 @@
   "checkActorSight": "ai",
   "checkAttackHit": "collision",
   "checkCheatInput": "menu",
+  "checkMenuEntries": "menu",
   "checkSightCondition": "ai",
   "clampCameraToWall": "camera",
   "clearCameraMode": "camera",
@@ -30639,6 +30664,7 @@
   "computeRampRate": "audio",
   "cordicAtanVectoring": "math",
   "cordicSinCos": "audio",
+  "countInodeCopies": "save",
   "decodeChunk": "audio",
   "drawAnimatedObj": "gfx",
   "drawBoxQuad": "gfx",
@@ -30763,6 +30789,7 @@
   "runTaskScheduler": "ai",
   "saveMenuCursor": "menu",
   "screenToRay": "camera",
+  "scriptAddEffect": "ai",
   "scriptAttachActor": "ai",
   "scriptCamTransition": "camera",
   "scriptEntityPath": "ai",
@@ -30778,10 +30805,13 @@
   "setCameraTargets": "camera",
   "setCameraTrack": "camera",
   "setEntryBounds": "collision",
+  "setInteractorField": "ai",
+  "setMessage": "hud",
   "setMusicTrack": "audio",
   "setObjRotation": "ai",
   "setSightTarget": "collision",
   "setSubtitle": "gfx",
+  "shellSort": "math",
   "shooterTryAltAnim": "ai",
   "showImageScreen": "menu",
   "showSubtitle": "gfx",
@@ -30809,6 +30839,7 @@
   "sweepHitBoxFace": "collision",
   "sweepHitBoxTop": "collision",
   "syncObjBoxToBody": "collision",
+  "taskAlloc": "disk",
   "taskRealloc": "disk",
   "traceGridLine": "ai",
   "turnToAngle": "ai",

@@ -2,7 +2,7 @@
 /* adapted from similar verified C in sqrt in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
 /* identical to sqrt in RUGRATS IN PARIS, a same-name donor (verified ROM source) (matched), with its names changed by decompdecomp */
 /* Same-name source lead: sqrt in RUGRATS IN PARIS; verified ROM source. Destination verification required. */
-double func_800837F0(int, char *, double, double, double);
+double mathLibError(int, char *, double, double, double);
 
 /* Square root of a double: bit-level initial guess, then two Newton iterations; a negative input reports a libm error. */ /* Square root of a double: bit-level initial estimate, then two Newton iterations; negative input reports a libm error. */ double sqrt( double x ) {
     DoubleBits root;
@@ -18,7 +18,7 @@ double func_800837F0(int, char *, double, double, double);
     fraction.d = x;
     root.d = x;
     if ( (int)root.w.hi < 0 ) {
-        return func_800837F0( 1 , "sqrt", x, 0.0, 0.0 );
+        return mathLibError( 1 , "sqrt", x, 0.0, 0.0 );
     }
     exponent = ( root.w.hi >> 20 ) & 0x7FF;
     if ( exponent == 0 ) {

@@ -1076,7 +1076,7 @@
 <g><title>func_80027540: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027610: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateBlinkTimers: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80027778: {&#x27;matched&#x27;: 1}</title>
@@ -1148,7 +1148,7 @@
 <g><title>func_800283B4: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800283C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMessage: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>showMessage: {&#x27;matched&#x27;: 1}</title>
@@ -1490,7 +1490,7 @@
 <g><title>addCollisionSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80039CC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>addEffectSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>releaseCollisionSlot: {&#x27;matched&#x27;: 1}</title>
@@ -2807,7 +2807,7 @@
 <g><title>func_800596EC: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059770: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptAddEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800598D8: {&#x27;matched&#x27;: 1}</title>
@@ -2966,7 +2966,7 @@
 <g><title>func_8005B0A8: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B14C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setInteractorField: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005B2B4: {&#x27;matched&#x27;: 1}</title>
@@ -4910,7 +4910,7 @@
 <g><title>corrupted_init: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>corrupted: {&#x27;matched&#x27;: 1}</title>
+<g><title>countInodeCopies: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osPiRawReadIo: {&#x27;matched&#x27;: 1}</title>
@@ -5021,7 +5021,7 @@
 <g><title>cordicAtanVectoring: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80082938: {&#x27;matched&#x27;: 1}</title>
+<g><title>atan: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>atan2: {&#x27;matched&#x27;: 1}</title>
@@ -5072,7 +5072,7 @@
 <g><title>strcpy: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800837F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>mathLibError: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>mul64_low_first: {&#x27;aside&#x27;: 1}</title>

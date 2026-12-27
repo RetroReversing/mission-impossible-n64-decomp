@@ -14,7 +14,7 @@ extern Flashes boxEntries;
 void spawnPuff(void *, f32, f32, s16, s16, s32);
 void spawnObjEffect(Obj *, s32, s16, s16, s16);
 void *spawnParticle(s16, s16, S3 *, Trio *, s16, f32, s16, s16, s8);
-s16 func_80039CC0(Src *, s16, s16, s16, s16, s16);
+s16 addEffectSlot(Src *, s16, s16, s16, s16, s16);
 void func_8003A4D8(S3 *, s16);
 Obj *getPlayer(void);
 f32 cosRad(f32);
@@ -102,22 +102,22 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
             src.b.z = r->dir.z * r->best.x + r->a.z;
         }
         if (id == 0x41) {
-            func_80039CC0(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x2D);
+            addEffectSlot(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x2D);
             return;
         } else if (id == 0x4E || id == 0x9E) {
-            func_80039CC0(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x1F);
+            addEffectSlot(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x1F);
             return;
         } else if (id == 0x57) {
-            func_80039CC0(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x20);
+            addEffectSlot(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x20);
         } else if (id == 0x58) {
-            func_80039CC0(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x21);
+            addEffectSlot(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x21);
         } else if (id == 0x71) {
             return;
         } else if (id == 0x74) {
-            func_80039CC0(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x22);
+            addEffectSlot(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x22);
             return;
         } else if (id == 0x65 || id == 0x9D) {
-            func_80039CC0(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x23);
+            addEffectSlot(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x23);
             return;
         } else if (id == 0xFFFF) {
             s16 i;
@@ -139,7 +139,7 @@ void func_80043914(Obj *o, Hit *h, R *r, f32 dist) {
                 pos.z += 25;
             }
         } else if (id != 0x20 && id != 0x15) {
-            func_80039CC0(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x28);
+            addEffectSlot(&src, 0x74, r->dir.x > 0.0f, r->dir.z > 0.0f, hit, 0x28);
         }
     }
     if (id == 0xFFFF && o == getPlayer() && (h->side & 0xF0) && h->obj != (Obj *) -1) {

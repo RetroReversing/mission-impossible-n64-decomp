@@ -34,7 +34,7 @@ static inline Slot *getFree(s16 *out) {
     return &slotPool[i];
 }
 
-s16 func_80039CC0(Src *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
+s16 addEffectSlot(Src *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
     s16 ia;
     Slot *a;
 

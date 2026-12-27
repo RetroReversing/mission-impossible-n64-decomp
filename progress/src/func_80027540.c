@@ -24,7 +24,7 @@ u8 func_8003BE4C(void); /* matched callee */
 void func_800562E4(s8); /* matched callee */
 u8 func_800562F0(void); /* matched callee */
 M2C_UNK drawHudMeter(s32);                         /* extern */
-M2C_UNK func_80027610();                            /* extern */
+M2C_UNK updateBlinkTimers();                            /* extern */
 M2C_UNK drawTimerHud(s32);                         /* extern */
 M2C_UNK updateStageTimer();                            /* extern */
 M2C_UNK func_800421BC(s32);                         /* extern */
@@ -40,7 +40,7 @@ void func_80027540(s32 arg0) {
         setMenuFlagB(0);
         func_800562E4(1);
     }
-    func_80027610();
+    updateBlinkTimers();
     updateStageTimer();
     drawHudMeter(arg0);
     if ((D_80093A90 != 0) && !(hasMessage() & 0xFF)) {

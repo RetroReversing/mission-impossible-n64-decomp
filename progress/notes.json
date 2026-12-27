@@ -3143,7 +3143,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5ecab435fc2334251fdda2de2651927a1b61bb0fc8a20b73406f7a10ab6e72f6"
  },
  {
-  "function": "func_80059770",
+  "function": "scriptAddEffect",
   "text": "Best 490 (94.5%) at revision 725f5e35bc701ecab210: s16 return; func_8005A820 return value fed to func_80062718 (same pattern as func_8005C77C); func_80046748 and func_8005A820 declared s32. Remaining: register allocation only. Target keeps arg1 in s5 and saves s5 at 0x2c before s4 at 0x28; ours saves s4 first and holds arg1 in s4. Tried: swapping declaration order of var_v0/temp_s0_2 (no change); try_local_repairs families (prototype width, volatile pad, disjunct else-if, pointer param reuse): equal or worse (504-1735). Next step: make the first-used temp a separate local declared after arg1's copy, e.g. `s32 arg1s = arg1;` at the top, so arg1 gets the higher-numbered saved register.\ndeclaration order swap; try_local_repairs families\nno change (490); variants 504-1735",
   "by": "claude-haiku-78",
   "created_at": 1797199046.659303,
@@ -3152,7 +3152,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:eb069bd50ef5c8bac8e778f6f38cb9f0bee8b399fe05caf11d423e56bd2543ff"
  },
  {
-  "function": "func_8005B14C",
+  "function": "setInteractorField",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending the session with this claim unworked. The m2c draft has a compile error at line 36 (unary * on an integer) and two pointer-from-integer warnings. Next step: compile the draft with the string literal passed as a char* and the arg0+0x24 field as a pointer, then compare the loop structure (two identical search loops, the second writing through the returned pointer as s32).",
   "by": "claude-haiku-78",
   "created_at": 1797199058.4306629,
@@ -3624,7 +3624,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:111b73816313c161e0d8cc6ffdec9f9ecd231872e081eb0af23fe0c68dea3114"
  },
  {
-  "function": "func_800283C0",
+  "function": "setMessage",
   "text": "Best 1490 at revision 8f74d5f6fb8dbec60ac9 (draft with u32 var_v0_2 and (u8) casts, s8 temps). Target frame is -0x30 with ra at 0x28, s0 at 0x20, s1 at 0x24: our versions get -0x38 or -0x18 depending on the variant, so the extra locals must be trimmed. Target reads chars with signed lb and tests the letter ranges with sltiu on (c - 0x41) and (c - 0x61) as unsigned. Tried and worse: all-signed s8 variant (2448, frame -0x38), the draft with s8 var_a0 unchanged. Next step: keep the (u8) version and drop the var_a1/temp_s1 duplicates so the frame becomes -0x30; then compare the lb/lbu choice for the three reads of *var_a2.\nall-signed char variant\n2448, worse than saved 1490",
   "by": "claude-haiku-78",
   "created_at": 1797206371.467333,
@@ -3991,7 +3991,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e4b88dae1daa573028cd56beec7f0d8f1f776a3ee9543d46ac180b7a0547523d"
  },
  {
-  "function": "corrupted",
+  "function": "countInodeCopies",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 360-byte function fingerprint d88f6a13e36c8f075b7f308ac0da7eb52e99c3e6; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1797208104.3850508,
@@ -5859,7 +5859,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:17a94a76c8f0fb8f50596db13b414ca4391529334ce5bd569ee2e024de2cff86"
  },
  {
-  "function": "func_8005B14C",
+  "function": "setInteractorField",
   "text": "Best candidate revision 431df56227e5c5b6bb35 scores 557 (93.8%); this is the one to start from. Remaining diff is register allocation and frame layout, not a single local: the target keeps s0-s6 (frame 0x30) with arg0 in s4, arg2 in s5, arg3 in s6, arg1 in s3, andi $s2,$s3,0xffff hoisted and reused by beq. Every variant tried in this claim was worse or equal: hoisting arg2&0xFFFF into a local (1076), reordering the arg3/arg2 locals (1247), u16 sp1 with (u16)arg2 at calls (742), storing arg3 to a local before the loops (557, same diff). Neither a hoisted arg2 nor a sp3 local reproduces the target's save order. Next step: try the source with arg0 declared as a typed struct pointer (struct with the 0x24 interactor array) so the 0x24 address is computed as a field, which may change which values stay live across calls; then recheck save order against s4/s5/s6.",
   "by": "claude-haiku-79",
   "created_at": 1797229325.842498,
