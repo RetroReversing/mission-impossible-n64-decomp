@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80046778(s32);                         /* extern */
+M2C_UNK relocateSpotList(s32);                         /* extern */
 M2C_UNK func_80056700();                            /* extern */
 s32 loadBank(s32, s16);                        /* extern */
 extern s32 rectList;
@@ -27,5 +27,5 @@ void func_800566B0(s32 arg0, s16 arg1) {
     func_80056700();
     temp_v0 = loadBank(arg0, arg1);
     rectList = temp_v0;
-    func_80046778(temp_v0);
+    relocateSpotList(temp_v0);
 }

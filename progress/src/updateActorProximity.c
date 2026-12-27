@@ -14,7 +14,7 @@ void func_800200B0(Actor *, Actor *, V3 *);
 s32 func_8003C348(s32);
 Actor *getPlayer(void);
 void radarRemoveBody(void *);
-extern u8 D_800A7A50;
+extern u8 mainThreadStack;
 extern u32 D_800A9200;
 extern u32 D_800A9844;
 extern s16 D_800A984A;
@@ -55,7 +55,7 @@ void updateActorProximity(Actor *arg0, V3 *arg1) {
                     func_800200B0(arg0, obj, arg1);
                 }
                 if (!(u8) objHasFlagBits(obj, 2)) {
-                    if ((D_800BA8FA && obj->dist < D_800A9844) || (D_800A7A50 && obj->dist < 900) ||
+                    if ((D_800BA8FA && obj->dist < D_800A9844) || (mainThreadStack && obj->dist < 900) ||
                         ((u8) objHasFlagBits((void *) getPlayer(), 1) && obj->dist < D_800A9200)) {
                         setActorFlags(obj, 0x40);
                     }

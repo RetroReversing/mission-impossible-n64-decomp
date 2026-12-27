@@ -24,7 +24,7 @@ void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 f32 vec3LengthSq(f32, f32, f32);
 f32 sqrtf(f32);
-extern u8 D_800A7A50;
+extern u8 mainThreadStack;
 typedef struct { u8 *cells; } Grid;
 extern Grid pathCellFlagGrid;
 extern u16 axisDirFlags;
@@ -240,7 +240,7 @@ list++;
         pathCellFlagGrid.cells[cell.y] |= 1;
     }
     D_800BA8FA = 0;
-    D_800A7A50 = 0;
+    mainThreadStack = 0;
     arg0->cell = cell.y;
     return ret;
 }

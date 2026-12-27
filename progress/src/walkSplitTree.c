@@ -1,6 +1,6 @@
 typedef struct Node { struct Node *a; struct Node *b; s16 axis; s16 limit; } Node;
 typedef struct { u8 pad0[0x10]; u16 flags; } Model;
-u8 func_800340F0(void *);
+u8 getNodeVisibility(void *);
 void drawSplitModel(void *, void *);
 void addDepthSortEntry(void *, u16);
 extern u16 splitTolerance;
@@ -21,7 +21,7 @@ void walkSplitTree(void *ctx, Node *node, s16 x, s16 y, s16 z) {
     belowChild = node->b;
     switch (node->axis) {
     case 3:
-        if (func_800340F0(aboveChild)) {
+        if (getNodeVisibility(aboveChild)) {
             if (((Model *) aboveChild)->flags & 1) {
                 addDepthSortEntry(aboveChild, 1);
             } else {

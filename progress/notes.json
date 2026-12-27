@@ -1920,7 +1920,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c179711de3074ef375907cb31ea5ae4b7316c6f1ccdb272e0c7367b5ca3d3cdd"
  },
  {
-  "function": "func_80046778",
+  "function": "relocateSpotList",
   "text": "Not matched. Best saved is 210 (revision 50948a8d7378e3fa01ad, uses `i += 2; i--;` which is a probe, not clean C). Clean loop forms (do/while with i++ or i = i + 1, p = p + 1) score 245. Unresolved: target has an 8-byte stack frame (addiu $sp,-8 at entry, addiu $sp,8 before jr) with no visible spill, and the loop pointer/counter registers are swapped ($t0 holds p, $a3 holds i in target). A volatile sink local raised the frame question but scored 985, so it is not the cause. Next agent should look for a local whose address is taken or a call-like side effect that forces the frame.\nlocal repairs on 78bfef9a; volatile sink local; clean i=i+1 / p=p+1 loop\n210 best; 245 clean; 985 with sink",
   "by": "claude-haiku-78",
   "created_at": 1797187214.0141912,
@@ -2613,7 +2613,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8fc612e01cfc818573d0ccb1cd6e1545c16168d9214643eab3627bec1a84e6fb"
  },
  {
-  "function": "func_8000C55C",
+  "function": "vec3Length",
   "text": "Target inlines sqrt.s (no call to sqrtf) and calls func_80073A30 only on NaN. Best C (score 977) calls sqrtf, which is not a known symbol, and has an extra $f20 spill (frame 0x20 vs target 0x18). __builtin_sqrtf gave the same score. search_flags shows no flag difference. Next step: find a C form that makes GCC 2.7.2 emit sqrt.s inline without a call, then remove the $f20 spill.",
   "by": "claude-haiku-79",
   "created_at": 1797195202.741492,
@@ -2622,7 +2622,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:64e2ff6a59b720426c9940ae009282bcc60e4e71a2318e21e758d95193159fdd"
  },
  {
-  "function": "func_800340F0",
+  "function": "getNodeVisibility",
   "text": "Not close (best saved 1975 ~24%). Target shape: a2=0, a1=0, row base = D_80093CD8 + (u16 arg0[0x12] << 4) computed into a3 (after lui/lw of D_800B9930 into a3), 0xFF hoisted into $t0; loop top: c = base[a1]; beq c,0xFF exit; a2 = D_800B9930[c]; a1++; continue while (a2==0 && a1<16) via sltiu/and/bnel. Tried: goto-loop with u8 temps (2000), while-loop with break (2475), do-while (1975). Compiler keeps re-deriving 0xFF compare and reloads D_800B9930 inside the loop, unlike target. Next step: try declaring D_800B9930 as u8 array (extern u8 D_800B9930[]) and a single pointer local for the row base, with the c==0xFF test as the loop condition.",
   "by": "claude-haiku-78",
   "created_at": 1797195242.933305,
@@ -2640,7 +2640,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:182fa00fb2a833f3a447f78333cd81eb2182bc0277a0630c8c38eb79fa9ac9df"
  },
  {
-  "function": "func_8003A56C",
+  "function": "getWallSlotEndpoints",
   "text": "Best C scores 410 (revision b183404077ff958596f4): packed struct `typedef struct { s32 w; } __attribute__((packed)) U32P;`, copies `*arg1 = *(U32P *)temp_v1;` produce lwl/lwr/swl/swr correctly. Remaining diff: the 16-bit field copies (`*(s16*)(arg+4) = *(s16*)(temp+4)`) compile to lhu + sh, target has lh + sh and lh before the word store. Tried: s16 locals in several orders, try_local_repairs families (no gain), packed struct with embedded s16 (3655, worse). Next step: find a source form that yields signed lh loads for the 16-bit fields, e.g. signed int locals or a different base-pointer type for the temp_v1 record.",
   "by": "claude-haiku-79",
   "created_at": 1797195288.535,

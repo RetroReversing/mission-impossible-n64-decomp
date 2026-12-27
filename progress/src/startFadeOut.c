@@ -5,13 +5,13 @@ extern f64 D_800918F8;
 extern s32 fadeAlpha;
 extern f32 fadeStep;
 
-void startFadeOut(s32 arg0) {
-    f32 temp_fv0;
+/* Starts a fade-out over the given frame count: resets the alpha and sets the per-frame step, scaled up on PAL. Mirror of startFadeIn. */ void startFadeOut(s32 frames) {
+    f32 step;
 
     fadeAlpha = 0;
-    temp_fv0 = (f32) (D_800918F0 / (f64) (f32) (arg0 & 0xFFFF));
-    fadeStep = temp_fv0;
+    step = (f32) (D_800918F0 / (f64) (f32) (frames & 0xFFFF));
+    fadeStep = step;
     if (osTvType == 0) {
-        fadeStep = (f32) ((f64) temp_fv0 * D_800918F8);
+        fadeStep = (f32) ((f64) step * D_800918F8);
     }
 }

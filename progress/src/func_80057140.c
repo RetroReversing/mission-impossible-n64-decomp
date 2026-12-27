@@ -4,7 +4,7 @@ s16 func_800578B8(s32, s32, s32);
 s16 func_800578D8(s32, s32, s32);
 s16 func_800578F8(s32, s32, s32);
 s16 scriptRandomInRange(s32, s32, s32);
-s16 func_800579C8(s32, s32, s32);
+s16 scriptGetInteractorLinkField4(s32, s32, s32);
 s16 scriptGetInteractorLinkValue(s32, s32, s32);
 s16 scriptGetInteractorValue(s32, s32, s32);
 s16 scriptGetInteractorActorValue(s32, s32, s32);
@@ -79,7 +79,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     switch (op) {
     case 0x1B: r = func_80057878(arg0, arg1, arg2); break;
     case 0x0: r = scriptRandomInRange(arg0, arg1, arg2); break;
-    case 0x1: r = func_800579C8(arg0, arg1, arg2); break;
+    case 0x1: r = scriptGetInteractorLinkField4(arg0, arg1, arg2); break;
     case 0x2: r = scriptGetInteractorLinkValue(arg0, arg1, arg2); break;
     case 0x3: r = scriptGetInteractorValue(arg0, arg1, arg2); break;
     case 0x4: r = scriptGetInteractorActorValue(arg0, arg1, arg2); break;

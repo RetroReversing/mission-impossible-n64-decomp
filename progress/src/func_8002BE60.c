@@ -44,7 +44,7 @@ void addDepthSortEntry(void *, u16);
 void *spawnParticle(s16, s16, SV3 *, Trio *, s16, f32, u16, u16, s8);
 void buildCameraMatrices(Cmd **);
 s8 func_8003A560(void);
-void func_8003A56C(s32, SV3 *, SV3 *);
+void getWallSlotEndpoints(s32, SV3 *, SV3 *);
 void spawnObjParticle(void *, s16);
 extern s32 osTvType;
 extern Part *partDlBuf;
@@ -157,7 +157,7 @@ void func_8002BE60(Cmd **arg0) {
             h = areaHeightAt(tmp[3][0], tmp[3][0]);
             if (dy + p->y < h) {
                 for (n = 0; n < func_8003A560(); n++) {
-                    func_8003A56C(n, &lo, &hi);
+                    getWallSlotEndpoints(n, &lo, &hi);
                     if (hi.y >= h && lo.x <= tmp[3][0] && hi.x >= tmp[3][0] && lo.z <= tmp[3][2] && hi.z >= tmp[3][2]) {
                         lo.x = tmp[3][0];
                         lo.y = h;
@@ -225,7 +225,7 @@ void func_8002BE60(Cmd **arg0) {
             h = floorHeightAt(tmp[3][0], tmp[3][2], tmp[3][1]);
             if (dy + p->y < h) {
                 for (n = 0; n < func_8003A560(); n++) {
-                    func_8003A56C(n, &lo, &hi);
+                    getWallSlotEndpoints(n, &lo, &hi);
                     if (hi.y >= h && lo.x <= tmp[3][0] && hi.x >= tmp[3][0] && lo.z <= tmp[3][2] && hi.z >= tmp[3][2]) {
                         lo.x = tmp[3][0];
                         lo.y = h;

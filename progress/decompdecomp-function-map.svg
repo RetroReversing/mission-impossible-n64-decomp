@@ -386,7 +386,7 @@
 <g><title>distSqXZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C55C: {&#x27;matched&#x27;: 1}</title>
+<g><title>vec3Length: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pointDistance: {&#x27;matched&#x27;: 1}</title>
@@ -1388,7 +1388,7 @@
 <g><title>updateRoomVisibilityBit: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800340F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getNodeVisibility: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>isPointInBox: {&#x27;matched&#x27;: 1}</title>
@@ -1502,7 +1502,7 @@
 <g><title>func_8003A560: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A56C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getWallSlotEndpoints: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003A5D4: {&#x27;matched&#x27;: 1}</title>
@@ -1967,7 +1967,7 @@
 <g><title>func_80046764: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046778: {&#x27;matched&#x27;: 1}</title>
+<g><title>relocateSpotList: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pointInRect: {&#x27;matched&#x27;: 1}</title>

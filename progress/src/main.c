@@ -2,12 +2,12 @@
 void osStartThread(void *); /* matched callee */
 s32 osCreateThread();
 s32 osInitialize();
-extern char D_800A7A50[];
-extern char D_800A9690[];
+extern char mainThreadStack[];
+extern char mainThread[];
 extern s32 startGameThread;
 
-void main(s32 arg0) {
+/* Boot entry: initializes libultra and creates the start thread (startGameThread) at priority 1, then starts it. */ void main(s32 arg) {
     osInitialize();
-    osCreateThread(D_800A9690, 1, &startGameThread, arg0, D_800A7A50, 1);
-    osStartThread(D_800A9690);
+    osCreateThread(mainThread, 1, &startGameThread, arg, mainThreadStack, 1);
+    osStartThread(mainThread);
 }

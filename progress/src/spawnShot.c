@@ -7,7 +7,7 @@ typedef struct { V a; V b; V best; V cur; V p30; u8 p3C[0x10]; V out; V hit; V d
 typedef struct { s16 x, y, z; void *obj; s16 area; u8 side; } Hit;
 #define ABS(x) (((x) < 0.0f) ? -(x) : (x))
 extern u8 D_800BA8FA;
-extern u8 D_800A7A50;
+extern u8 mainThreadStack;
 extern f32 D_800BA978;
 extern Obj *D_800A9684;
 u8 objHasFlagBits(void *, s32);
@@ -22,7 +22,7 @@ V sweepHitBodyCylinder(Obj *, R *);
 u8 findSweepHit(u8, R *, u8, u8);
 void makeShotRay(s16, s16 *, s16 *, R *, Obj *, s32);
 s8 func_8003A560(void);
-void func_8003A56C(u16, S3 *, S3 *);
+void getWallSlotEndpoints(u16, S3 *, S3 *);
 void func_8003C3C8(S2 *);
 Obj *getPlayer(void);
 void func_80043914(Obj *, Hit *, R *, f32);
@@ -69,7 +69,7 @@ Obj *spawnShot(Obj *o, s32 spread) {
         if (o->h13 == 0) {
             D_800BA8FA = 1;
         } else {
-            D_800A7A50 = 1;
+            mainThreadStack = 1;
         }
         if (o->kind == 1) {
             dir.y = o->ang * 3.14159265358979323846 / 180.0;
@@ -195,7 +195,7 @@ Obj *spawnShot(Obj *o, s32 spread) {
         n = func_8003A560();
         if (n != 0 && r.dir.y != 0.0f) {
             for (j = 0; j < n; j++) {
-                func_8003A56C(j, &c0, &c1);
+                getWallSlotEndpoints(j, &c0, &c1);
                 p.x = (c0.y - r.a.y) / r.dir.y;
                 r.hit.x = r.a.x + p.x * r.dir.x;
                 if (r.hit.x >= c0.x && r.hit.x <= c1.x) {

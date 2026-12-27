@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798350870.718508,
- "revision": 2465,
+ "saved_at": 1798351102.956595,
+ "revision": 2468,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -971,11 +971,10 @@
    "readable": false,
    "build": "src/main/distSqXZ.c"
   },
-  "func_8000C55C": {
+  "vec3Length": {
    "vram": 2147534172,
    "matched_by": "manual-d0ed06889fc44324",
-   "readable": false,
-   "build": "src/main/func_8000C55C.c"
+   "readable": true
   },
   "pointDistance": {
    "vram": 2147534276,
@@ -1164,7 +1163,7 @@
   "main": {
    "vram": 2147541136,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8000E100": {
    "vram": 2147541248,
@@ -2662,7 +2661,7 @@
   "startFadeOut": {
    "vram": 2147693168,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateFade": {
    "vram": 2147693268,
@@ -2720,10 +2719,10 @@
    "matched_by": "manual-6e6192ab36d04991",
    "readable": true
   },
-  "func_800340F0": {
+  "getNodeVisibility": {
    "vram": 2147696880,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "isPointInBox": {
    "vram": 2147696984,
@@ -2922,11 +2921,10 @@
    "readable": false,
    "build": "src/main/func_8003A560.c"
   },
-  "func_8003A56C": {
+  "getWallSlotEndpoints": {
    "vram": 2147722604,
    "matched_by": "manual-69565bf1bc23432d",
-   "readable": false,
-   "build": "src/main/func_8003A56C.c"
+   "readable": true
   },
   "func_8003A5D4": {
    "vram": 2147722708,
@@ -3763,11 +3761,10 @@
    "readable": false,
    "build": "src/main/func_80046764.c"
   },
-  "func_80046778": {
+  "relocateSpotList": {
    "vram": 2147772280,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/main/func_80046778.c"
+   "readable": true
   },
   "pointInRect": {
    "vram": 2147772384,
@@ -5051,11 +5048,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_800579C8": {
+  "scriptGetInteractorLinkField4": {
    "vram": 2147842504,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800579C8.c"
+   "readable": true
   },
   "scriptGetInteractorLinkValue": {
    "vram": 2147842608,
@@ -9713,7 +9709,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000C55C",
+   "name": "vec3Length",
    "vram": 2147534172,
    "size": 104,
    "status": "open"
@@ -11717,7 +11713,7 @@
    "status": "open"
   },
   {
-   "name": "func_800340F0",
+   "name": "getNodeVisibility",
    "vram": 2147696880,
    "size": 104,
    "status": "open"
@@ -11945,7 +11941,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003A56C",
+   "name": "getWallSlotEndpoints",
    "vram": 2147722604,
    "size": 104,
    "status": "open"
@@ -12875,7 +12871,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046778",
+   "name": "relocateSpotList",
    "vram": 2147772280,
    "size": 104,
    "status": "open"
@@ -14333,7 +14329,7 @@
    "status": "open"
   },
   {
-   "name": "func_800579C8",
+   "name": "scriptGetInteractorLinkField4",
    "vram": 2147842504,
    "size": 104,
    "status": "open"
@@ -19699,6 +19695,12 @@
    "kind": "func"
   },
   {
+   "name": "vec3Length",
+   "address": 2147534172,
+   "size": 104,
+   "kind": "func"
+  },
+  {
    "name": "pointDistance",
    "address": 2147534276,
    "size": 168,
@@ -20905,6 +20907,12 @@
    "kind": "func"
   },
   {
+   "name": "getNodeVisibility",
+   "address": 2147696880,
+   "size": 104,
+   "kind": "func"
+  },
+  {
    "name": "isPointInBox",
    "address": 2147696984,
    "size": 104,
@@ -21034,6 +21042,12 @@
    "name": "spawnObjParticle",
    "address": 2147722456,
    "size": 136,
+   "kind": "func"
+  },
+  {
+   "name": "getWallSlotEndpoints",
+   "address": 2147722604,
+   "size": 104,
    "kind": "func"
   },
   {
@@ -21460,6 +21474,12 @@
    "name": "rectListEntry",
    "address": 2147772232,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "relocateSpotList",
+   "address": 2147772280,
+   "size": 104,
    "kind": "func"
   },
   {
@@ -31083,7 +31103,7 @@
   },
   {
    "address": 2148089024,
-   "type": "f32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -31103,7 +31123,7 @@
   },
   {
    "address": 2148089048,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -31133,7 +31153,7 @@
   },
   {
    "address": 2148089092,
-   "type": "s8 *",
+   "type": "Rec2C *",
    "source": "match"
   },
   {
@@ -31143,7 +31163,7 @@
   },
   {
    "address": 2148089100,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -32368,7 +32388,7 @@
   },
   {
    "address": 2148170320,
-   "type": "s8",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -32773,7 +32793,7 @@
   },
   {
    "address": 2148243760,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -33782,6 +33802,7 @@
   "getInteractorTaskId": "ai/script",
   "getInteractorVar": "ai",
   "getMenuDirection": "menu",
+  "getNodeVisibility": "collision",
   "getObjAgeSeconds": "ai",
   "getObjAgeTenths": "ai",
   "getPadStick": "menu",
@@ -33793,6 +33814,7 @@
   "getSlotAnimPercent": "ai",
   "getSoundVolumeAndPan": "audio",
   "getTaskEntry": "ai",
+  "getWallSlotEndpoints": "collision",
   "gfxClearColorBuffer": "gfx",
   "gfxClearZBuffer": "gfx",
   "gfxFreeTaskBuffers": "gfx",
@@ -33855,6 +33877,7 @@
   "loadSaveSlots": "save",
   "loadSceneFromHeader": "disk",
   "loadStageBanks": "ai",
+  "main": "os",
   "makeRotYMtxF": "gfx",
   "makeShotRay": "collision",
   "makeYRotMatrix": "gfx",
@@ -33961,6 +33984,7 @@
   "releaseRadarBlips": "hud",
   "relocateSceneTree": "disk",
   "relocateSoundBank": "audio",
+  "relocateSpotList": "collision",
   "removeSlotOfKind": "camera",
   "requestBank": "disk",
   "resetCameraView": "camera",
@@ -34034,6 +34058,7 @@
   "scriptGetInteractorField20": "ai/script",
   "scriptGetInteractorField44": "ai/script",
   "scriptGetInteractorFlag": "ai/script",
+  "scriptGetInteractorLinkField4": "ai/script",
   "scriptGetInteractorLinkValue": "ai/script",
   "scriptGetInteractorValue": "ai/script",
   "scriptGetObjFloorHeight": "ai/script",
@@ -34190,6 +34215,7 @@
   "startCameraPathTo": "camera",
   "startEntityMove": "camera",
   "startFadeIn": "collision",
+  "startFadeOut": "collision",
   "startGameThread": "os",
   "startPathSearch": "ai",
   "startSfxVoices": "audio",
@@ -34267,6 +34293,7 @@
   "updateSoundVolumeAndPan": "audio",
   "updateStageTimer": "menu",
   "updateVoicePitch": "audio",
+  "vec3Length": "math",
   "viMgrMain": "gfx",
   "voiceVolumeRampStep": "audio",
   "waitMilliseconds": "save",
