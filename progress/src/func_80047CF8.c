@@ -121,7 +121,7 @@ void setTextAlpha(u8);
 void drawText(Cmd **, s16, s16, char *, s32);
 void setCurFont(s32);
 void startRumble(s8);
-void func_8006EBC8(s8);
+void queueRumble(s8);
 void initRumblePak(s32);
 s32 strToInt(char *);
 s32 func_800768C0(char *, char *, ...);
@@ -324,7 +324,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             CMD(gfx, 0xF8000000, (D_80096012 << 24) | (D_80096013 << 16) | (D_80096014 << 8) | 0xFF);
             CMD(gfx, 0xBC000008, ((128000 / (D_8009600E - D_80096010)) << 16) | (((500 - D_80096010) * 256 / (D_8009600E - D_80096010)) & 0xFFFF));
         }
-        func_8006EBC8(0);
+        queueRumble(0);
         if (D_8009C464 != 0) {
             startRumble(0);
         }

@@ -69,7 +69,7 @@ void func_80053A58(Model *, s32);
 void func_80053A60(Model *, s32);
 void setActorTargetPos(Model *, s16, s16, s16);
 s16 getSlotAnimPercent(Model *, s32);
-f32 func_80054560(s32);
+f32 getAnimSpeed(s32);
 f32 atan2Rad(f32, f32);
 f32 cosRad(f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
@@ -134,9 +134,9 @@ static inline u8 test(s32 mask) {
 static inline u8 level(void) {
     f32 rate;
 
-    rate = func_80054560(D_80093D5C->t[0].id) * D_80093D5C->t[0].f8;
+    rate = getAnimSpeed(D_80093D5C->t[0].id) * D_80093D5C->t[0].f8;
     if (D_80093D5C->t[1].id != 0xFFFF) {
-        rate = (rate + func_80054560(D_80093D5C->t[1].id) * D_80093D5C->t[1].f8) * 0.5;
+        rate = (rate + getAnimSpeed(D_80093D5C->t[1].id) * D_80093D5C->t[1].f8) * 0.5;
     }
     if (rate >= 14.5) {
         return 3;
@@ -183,7 +183,7 @@ static inline void launch(s16 dir, s16 turn) {
         }
     }
     D_80093D70.x = 0.0f;
-    D_80093D70.z = func_80054560(id);
+    D_80093D70.z = getAnimSpeed(id);
     rotateVec2Deg(D_80093D7C, &D_80093D70.x, &D_80093D70.z);
 }
 

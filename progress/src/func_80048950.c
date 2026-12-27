@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK playSoundAt(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-extern u8 D_800899C8;
+extern u8 animSpeedDouble;
 
 void func_80048950(void) {
-    D_800899C8 ^= 1;
+    animSpeedDouble ^= 1;
     playSoundAt(0x1A, 0, 0);
 }

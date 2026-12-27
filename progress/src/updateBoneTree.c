@@ -31,11 +31,11 @@ f32 func_8003C374(void);
 f32 func_8003C380(void);
 f32 func_8003C35C(void);
 f32 func_80035F1C(u16);
-f32 func_80035F48(u16);
+f32 getAnimBankValue(u16);
 void func_80004FCC(void *, void *, u16, f32, Quat *);
 void setObjRotation(void *, u16, Quat *);
 void func_800742D0(f32 (*)[4], FixMtx *);
-extern u16 D_800892A0;
+extern u16 animBankIndex;
 extern f32 limbBendHi;
 extern f32 limbBendLo;
 extern f32 tiltAngle;
@@ -161,7 +161,7 @@ void updateBoneTree(Model *arg0, u16 arg1, Vec *arg2) {
         f32 *d = &out[0][0];
         f32 *s = &m[0][0];
 
-        if (D_800892A0 != 0) {
+        if (animBankIndex != 0) {
             f32 k = func_80035F1C(arg1);
 
             *d++ = *s++ * k;
@@ -199,8 +199,8 @@ void updateBoneTree(Model *arg0, u16 arg1, Vec *arg2) {
     if (child != 0) {
         pos.x = pos.y = 0.0f;
         pos.z = arg0->skel->bones[arg1].len;
-        if (D_800892A0 != 0) {
-            pos.z *= func_80035F48(arg1);
+        if (animBankIndex != 0) {
+            pos.z *= getAnimBankValue(arg1);
         }
         mtxApply(m, &pos);
         pos.x += arg2->x;

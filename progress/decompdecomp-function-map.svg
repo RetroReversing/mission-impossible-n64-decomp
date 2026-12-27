@@ -1463,7 +1463,7 @@
 <g><title>func_80035F1C: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035F48: {&#x27;matched&#x27;: 1}</title>
+<g><title>getAnimBankValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>collisionSlotsInit: {&#x27;matched&#x27;: 1}</title>
@@ -1841,7 +1841,7 @@
 <g><title>func_8004321C: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043274: {&#x27;matched&#x27;: 1}</title>
+<g><title>findWeaponRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800432D8: {&#x27;matched&#x27;: 1}</title>
@@ -2213,7 +2213,7 @@
 <g><title>cameraSetOffset: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80050044: {&#x27;matched&#x27;: 1}</title>
+<g><title>setCameraPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setInfoPosB: {&#x27;matched&#x27;: 1}</title>
@@ -2417,7 +2417,7 @@
 <g><title>setObjBoxFromBody: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054560: {&#x27;matched&#x27;: 1}</title>
+<g><title>getAnimSpeed: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>computeAnimAverage: {&#x27;matched&#x27;: 1}</title>
@@ -2615,7 +2615,7 @@
 <g><title>getActorRectFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056BC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>initShadowVerts: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawObjShadow: {&#x27;matched&#x27;: 1}</title>
@@ -3974,7 +3974,7 @@
 <g><title>startRumble: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006EBC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueRumble: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006EC2C: {&#x27;matched&#x27;: 1}</title>

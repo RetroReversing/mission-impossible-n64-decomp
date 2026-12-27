@@ -3,7 +3,7 @@ s32 getPlayer(void);
 s32 getFrameCount(void);
 void objClearFlags(s32, s32);
 void applyWeaponSettings(void);
-void func_8006EBC8(s32);
+void queueRumble(s32);
 extern s16 camPathActive;
 extern s32 D_80093D50;
 extern s16 D_80093D54;
@@ -66,7 +66,7 @@ void setCameraPathActive(s16 active) {
             D_80093EC4 = 0;
             D_80093EB8 = 0;
         }
-        func_8006EBC8(0);
+        queueRumble(0);
         D_80093EE8 = 0;
         screenShakeOn = 0;
         ((u8 *) pathCellFlagGrid)[*(u16 *) (getPlayer() + 0x78)] &= 0xFE;

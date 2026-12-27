@@ -1,6 +1,6 @@
 void *taskAlloc(s32);
 void memset(void *, s32, s32);
-extern u8 D_800899C8;
+extern u8 animSpeedDouble;
 
 typedef struct {
     char pad0[0x4];
@@ -34,7 +34,7 @@ void *allocActor(s16 id) {
         ((ActorRec *)actor)->m5D = 0xFF;
         ((ActorRec *)actor)->mC = 0xFFFF;
         ((ActorRec *)actor)->m14 = 0xFFFF;
-        defaultScale = (f32)D_800899C8 + 1.0f;
+        defaultScale = (f32)animSpeedDouble + 1.0f;
         ((ActorRec *)actor)->id = id;
         ((ActorRec *)actor)->m42 = 0x7FFF;
         ((ActorRec *)actor)->m70 = defaultScale;

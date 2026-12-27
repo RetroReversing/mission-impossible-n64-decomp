@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK getAnimRootMotion();               /* extern */
 M2C_UNK lerpObjMovePos(void *);                      /* extern */
-f32 func_80035F48(M2C_UNK);                         /* extern */
+f32 getAnimBankValue(M2C_UNK);                         /* extern */
 M2C_UNK rotateVec2Deg(f32, void *, void *);         /* extern */
-extern u16 D_800892A0;
+extern u16 animBankIndex;
 
 /* Applies the object's root motion to pos (x, y, z at pos[0..2]): blends from the current motion toward the
  * next one by frame / duration (fields 0x60 and 0x62), rotates the result by the object's heading, and scales
- * it when D_800892A0 is set. */
+ * it when animBankIndex is set. */
 void applyRootMotion(void *obj, void *pos) {
     f32 motion[3];
     f32 frac;
@@ -44,8 +44,8 @@ void applyRootMotion(void *obj, void *pos) {
     }
     rotateVec2Deg(M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0xBC8), f32 *, 0x44), pos, pos + 8);
     lerpObjMovePos(obj);
-    if (D_800892A0 != 0) {
-        scale = func_80035F48(0);
+    if (animBankIndex != 0) {
+        scale = getAnimBankValue(0);
         M2C_FIELD(pos, f32 *, 0) = (f32) (M2C_FIELD(pos, f32 *, 0) * scale);
         M2C_FIELD(pos, f32 *, 4) = (f32) (M2C_FIELD(pos, f32 *, 4) * scale);
         M2C_FIELD(pos, f32 *, 8) = (f32) (M2C_FIELD(pos, f32 *, 8) * scale);

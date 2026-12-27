@@ -1,12 +1,12 @@
 s32 objHasFlags(void *, s32);
-extern u8 D_800899C8;
+extern u8 animSpeedDouble;
 
 /* Resets an actor's task state for taskId and mode, unless the object's flags block it. Clears movement and timing fields and sets two target slots to -1 (none). */ void actorInitTask(void *obj, s16 taskId, s8 mode) {
     f32 timer;
     u16 noTarget;
 
     if (!(objHasFlags(*(void **)((s8 *)obj + 0xBC8), 1) & 0xFF)) {
-        timer = (f32) D_800899C8 + 1.0f;
+        timer = (f32) animSpeedDouble + 1.0f;
         *(s32 *)((s8 *)obj + 0x68) = 0;
         *(s16 *)((s8 *)obj + 0x6C) = taskId;
         *(s32 *)((s8 *)obj + 0x78) = 0;

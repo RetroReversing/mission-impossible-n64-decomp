@@ -1,8 +1,8 @@
 typedef struct { char pad[0x6A]; u16 state6A; } SlotObj;
 typedef struct { SlotObj *obj; char pad[12]; } SlotEntry;
-extern u16 slotCount;
+extern u16 weaponCount;
 extern u16 emptySlotRingLen;
-extern SlotEntry slotTable[];
+extern SlotEntry weaponRecords[];
 extern s16 emptySlotRing[];
 extern s16 liveSlotRing[];
 extern u16 liveSlotRingLen;
@@ -13,8 +13,8 @@ void rebuildSlotRings(void) {
 
     emptySlotRingLen = 0;
     liveSlotRingLen = 0;
-    for (i = 0; i < slotCount; i++) {
-        if (slotTable[i].obj != NULL && slotTable[i].obj->state6A != 0xFFFF) {
+    for (i = 0; i < weaponCount; i++) {
+        if (weaponRecords[i].obj != NULL && weaponRecords[i].obj->state6A != 0xFFFF) {
             *(liveSlotRing + liveSlotRingLen) = i; liveSlotRingLen++;
         } else {
             *(emptySlotRing + emptySlotRingLen) = i; emptySlotRingLen++;

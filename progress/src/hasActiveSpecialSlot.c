@@ -1,4 +1,4 @@
-extern u16 slotCount;
+extern u16 weaponCount;
 extern s16 slotState[];
 extern u16 slotItem[];
 
@@ -10,8 +10,8 @@ extern u16 slotItem[];
 
     u16 total;
     i = 0;
-    if (slotCount != 0) {
-        total = slotCount;
+    if (weaponCount != 0) {
+        total = weaponCount;
         loop_1: {
             itemId = slotItem[i * 8];
             isSpecial = (itemId == 0x29) || (itemId == 0x69) || (itemId == 0x79) || (itemId == 0x8D) || (itemId == 0xA3) || (itemId == 0xF) || (itemId == 0xB3) || (itemId == 0xA4);

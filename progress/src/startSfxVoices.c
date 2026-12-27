@@ -29,7 +29,7 @@ extern u16 D_80086230;
 extern u16 D_80086232;
 extern s8 D_80086234;
 extern u8 D_80086235;
-extern u8 D_800899C8;
+extern u8 animSpeedDouble;
 extern void *D_800938D4;
 extern void *sfxBank;
 extern s32 sfxWorkBuffer;
@@ -81,7 +81,7 @@ void startSfxVoices(u16 arg0, s32 arg1, u16 arg2) {
     setChannelValueByOwner(temp_v0, vol);
     setVoiceChannelsByOwner(D_800938E8, 0x80U);
     setVoiceChannelsByOwner(soundHandle, pan);
-    if (D_800899C8 != 0) {
+    if (animSpeedDouble != 0) {
         setSoundVolume(D_800938E8, 0xC0);
         setSoundVolume(soundHandle, 0xC0);
     }

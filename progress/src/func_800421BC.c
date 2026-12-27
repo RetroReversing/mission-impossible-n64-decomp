@@ -30,7 +30,7 @@ int sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
 extern s32 osTvType;
 extern u16 selectedSlot;
-extern u16 slotCount;
+extern u16 weaponCount;
 extern u8 menuState;
 extern s16 emptySlotRingPos;
 extern s16 liveSlotRingPos;
@@ -45,7 +45,7 @@ extern u16 D_80093F12[3];
 extern u16 D_80093F18[3];
 extern u8 menuRestartReq;
 extern u16 emptySlotRingLen;
-extern Slot slotTable[];
+extern Slot weaponRecords[];
 extern u16 emptySlotRing[];
 extern s32 menuResetFrame;
 extern u16 liveSlotRing[];
@@ -57,8 +57,8 @@ static inline void sort_slots(void) {
 
     emptySlotRingLen = 0;
     liveSlotRingLen = 0;
-    for (i = 0; i < slotCount; i++) {
-        if (slotTable[i].obj != NULL && slotTable[i].obj->id != 0xFFFF) {
+    for (i = 0; i < weaponCount; i++) {
+        if (weaponRecords[i].obj != NULL && weaponRecords[i].obj->id != 0xFFFF) {
             *(liveSlotRing + liveSlotRingLen) = i; liveSlotRingLen++;
         } else {
             *(emptySlotRing + emptySlotRingLen) = i; emptySlotRingLen++;
@@ -158,11 +158,11 @@ void func_800421BC(s32 arg0) {
             }
             if (getButtonsPressed() & 0x8000) {
                 if (updateMenuInput() == 1) {
-                    if (slotTable[selectedSlot].obj != NULL && slotTable[selectedSlot].obj->id != 0xFFFF && slotTable[selectedSlot].count > 0) {
-                        objClearFlags(slotTable[selectedSlot].obj, 0x10);
-                        objClearFlags(slotTable[selectedSlot].obj, 0x20);
-                        objClearFlagBits(slotTable[selectedSlot].obj, 0x20);
-                        func_80004244(slotTable[selectedSlot].obj, slotTable[selectedSlot].obj->id);
+                    if (weaponRecords[selectedSlot].obj != NULL && weaponRecords[selectedSlot].obj->id != 0xFFFF && weaponRecords[selectedSlot].count > 0) {
+                        objClearFlags(weaponRecords[selectedSlot].obj, 0x10);
+                        objClearFlags(weaponRecords[selectedSlot].obj, 0x20);
+                        objClearFlagBits(weaponRecords[selectedSlot].obj, 0x20);
+                        func_80004244(weaponRecords[selectedSlot].obj, weaponRecords[selectedSlot].obj->id);
                         liveSlotRingPos = 0;
                         menuResetFrame = getFrameCount();
                         D_8008941E = 0xFF;
@@ -175,7 +175,7 @@ void func_800421BC(s32 arg0) {
                         D_8008941E = 0xFF;
                         D_80089420 = 1;
                         menuState = 0;
-                        if (slotTable[lastActiveSlot].kind == 0x19) {
+                        if (weaponRecords[lastActiveSlot].kind == 0x19) {
                             func_80023670(0);
                             func_80023684(16000.0f);
                             if (savedCamState == 0) {
@@ -183,7 +183,7 @@ void func_800421BC(s32 arg0) {
                             }
                             func_80055B7C(0);
                             setCameraTrack(1);
-                        } else if (slotTable[lastActiveSlot].kind == 0x26) {
+                        } else if (weaponRecords[lastActiveSlot].kind == 0x26) {
                             func_80023670(0);
                             func_80023684(16000.0f);
                             if (savedCamState == 0) {
@@ -232,26 +232,26 @@ void func_800421BC(s32 arg0) {
         if (liveSlotRingLen != 0) {
             n = (liveSlotRingLen < 3) ? liveSlotRingLen : 3;
             for (i = 0; i < n; i++) {
-                radarLoadBlip(slotTable[D_80093F18[i]].icon);
+                radarLoadBlip(weaponRecords[D_80093F18[i]].icon);
                 pos = 0xAD - (n - i) * 32;
-                setBlipPos(slotTable[D_80093F18[i]].icon, 0x103, pos);
+                setBlipPos(weaponRecords[D_80093F18[i]].icon, 0x103, pos);
                 if (D_80093F18[i] == selectedSlot) {
                     setBlipPos(0x67, 0x103, pos);
                     drawBlip(arg0, 0x67, 0x7F);
-                    drawBlip(arg0, slotTable[D_80093F18[i]].icon, 0xFF);
+                    drawBlip(arg0, weaponRecords[D_80093F18[i]].icon, 0xFF);
                     setTextColor(0xD2, 0xD2, 0xD2);
                 } else {
                     setBlipPos(2, 0x103, pos);
                     drawBlip(arg0, 2, 0x7F);
-                    drawBlip(arg0, slotTable[D_80093F18[i]].icon, 0x7F);
+                    drawBlip(arg0, weaponRecords[D_80093F18[i]].icon, 0x7F);
                     setTextColor(0x96, 0x96, 0x96);
                 }
-                if (slotTable[D_80093F18[i]].count < 100) {
-                    sprintf(buf, "%02d", slotTable[D_80093F18[i]].count);
+                if (weaponRecords[D_80093F18[i]].count < 100) {
+                    sprintf(buf, "%02d", weaponRecords[D_80093F18[i]].count);
                 } else {
                     strcpy(buf, "99");
                 }
-                if (slotTable[D_80093F18[i]].count != 0) {
+                if (weaponRecords[D_80093F18[i]].count != 0) {
                     drawText(arg0, 0x103, 0xCD - (n - i) * 32, buf, 0);
                 }
             }
@@ -259,27 +259,27 @@ void func_800421BC(s32 arg0) {
         if (emptySlotRingLen != 0) {
             n = (emptySlotRingLen < 3) ? emptySlotRingLen : 3;
             for (i = 0; i < n; i++) {
-                radarLoadBlip(slotTable[D_80093F12[i]].icon);
+                radarLoadBlip(weaponRecords[D_80093F12[i]].icon);
                 pos = 0xFE - (n - i) * 32;
-                setBlipPos(slotTable[D_80093F12[i]].icon, pos, 0xB2);
+                setBlipPos(weaponRecords[D_80093F12[i]].icon, pos, 0xB2);
                 if (D_80093F12[i] == selectedSlot) {
                     setBlipPos(0x67, pos, 0xB2);
                     drawBlip(arg0, 0x67, 0x7F);
-                    drawBlip(arg0, slotTable[D_80093F12[i]].icon, 0xFF);
+                    drawBlip(arg0, weaponRecords[D_80093F12[i]].icon, 0xFF);
                     setTextColor(0xD2, 0xD2, 0xD2);
                 } else {
                     setBlipPos(2, pos, 0xB2);
                     drawBlip(arg0, 2, 0x7F);
-                    drawBlip(arg0, slotTable[D_80093F12[i]].icon, 0x7F);
+                    drawBlip(arg0, weaponRecords[D_80093F12[i]].icon, 0x7F);
                     setTextColor(0x96, 0x96, 0x96);
                 }
-                if (slotTable[D_80093F12[i]].count < 100) {
-                    sprintf(buf, "%02d", slotTable[D_80093F12[i]].count);
+                if (weaponRecords[D_80093F12[i]].count < 100) {
+                    sprintf(buf, "%02d", weaponRecords[D_80093F12[i]].count);
                 } else {
                     strcpy(buf, "99");
                 }
-                if (slotTable[D_80093F12[i]].count != 0) {
-                    kind = slotTable[D_80093F12[i]].kind;
+                if (weaponRecords[D_80093F12[i]].count != 0) {
+                    kind = weaponRecords[D_80093F12[i]].kind;
                     if (kind != 0x19 && kind != 0x26 && kind != 0x36 && kind != 0x34) {
                         drawText(arg0, 0x100 - (n - i) * 32, 0xD0, buf, 0);
                     }
@@ -296,7 +296,7 @@ void func_800421BC(s32 arg0) {
             menuRestartReq = 0;
         }
         selectedSlot = activeSlot;
-        if (menuInputReady() && (getButtonsPressed() & 0x4000) && !func_8003D0F4() && slotCount > 1) {
+        if (menuInputReady() && (getButtonsPressed() & 0x4000) && !func_8003D0F4() && weaponCount > 1) {
             menuState = 1;
         }
         if (!func_8003C348(0x80000)) {
@@ -307,17 +307,17 @@ void func_800421BC(s32 arg0) {
                 radarLoadBlip(0x21);
                 setBlipPos(0x21, 0x103, 0xB2);
                 drawBlip(arg0, 0x21, D_8008941E - 0x4B);
-                radarLoadBlip(slotTable[lastActiveSlot].icon);
-                setBlipPos(slotTable[lastActiveSlot].icon, 0x103, 0xB2);
-                drawBlip(arg0, slotTable[lastActiveSlot].icon, D_8008941E);
+                radarLoadBlip(weaponRecords[lastActiveSlot].icon);
+                setBlipPos(weaponRecords[lastActiveSlot].icon, 0x103, 0xB2);
+                drawBlip(arg0, weaponRecords[lastActiveSlot].icon, D_8008941E);
             }
-            if (slotTable[lastActiveSlot].count < 100) {
-                sprintf(buf, "%02d", slotTable[lastActiveSlot].count);
+            if (weaponRecords[lastActiveSlot].count < 100) {
+                sprintf(buf, "%02d", weaponRecords[lastActiveSlot].count);
             } else {
                 strcpy(buf, "99");
             }
-            if (slotTable[lastActiveSlot].count != 0) {
-                kind = slotTable[lastActiveSlot].kind;
+            if (weaponRecords[lastActiveSlot].count != 0) {
+                kind = weaponRecords[lastActiveSlot].kind;
                 if (kind != 0x19 && kind != 0x26 && kind != 0x36 && kind != 0x34) {
                     setTextColor(0xD2, 0xD2, 0xD2);
                     drawFillRect(arg0, 0x112, 0xCB, 0x121, 0xD3, 1, 1, 1, 0x50);

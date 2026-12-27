@@ -46,7 +46,7 @@ f32 distSqXZ(void *, void *);
 s32 getPlayer(void);
 s32 shooterIsFarAboveFloor(void);
 void playAnim(void *, s32, u8, u16);
-f32 func_80054560(s32);
+f32 getAnimSpeed(s32);
 f32 atan2Rad(f32, f32);
 f32 wrapAngleDeg(f32);
 u8 isInCone(f32, s16, s16, f32, s16, s16);
@@ -198,7 +198,7 @@ void func_8000AC90(Ent *e) {
         }
         if (a.x != b.x || a.z != b.z) {
             sp = 10;
-            if (func_80054560(e->anim->f6C) < 4.0f) {
+            if (getAnimSpeed(e->anim->f6C) < 4.0f) {
                 sp = 20;
             }
             if (!(u8)objHasFlags(e, 4)) {

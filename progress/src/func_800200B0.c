@@ -10,7 +10,7 @@ s32 func_8003C348(s32);
 s32 getPlayer(void);
 s32 shooterIsFarAboveFloor(void);
 s16 getSlotAnimPercent(void *, u16);
-f32 func_80054560(u16);
+f32 getAnimSpeed(u16);
 f32 atan2Rad(f32, f32);
 void rotateVecXZ(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
@@ -56,10 +56,10 @@ s32 func_800200B0(Actor *arg0, Actor *arg1, V3 *arg2) {
     if (arg0 != (Actor *) getPlayer() ||
         (arg0 == (Actor *) getPlayer() && !(u8) func_8003C348(0x10000) && !(u8) func_8003C348(0x20000))) {
         if (body->blend != 0) {
-            if (ABS(func_80054560(body->anim)) < 1.0f && ABS(func_80054560(body->anim2)) < 1.0f) {
+            if (ABS(getAnimSpeed(body->anim)) < 1.0f && ABS(getAnimSpeed(body->anim2)) < 1.0f) {
                 return 0;
             }
-        } else if (ABS(func_80054560(body->anim)) < 1.0f) {
+        } else if (ABS(getAnimSpeed(body->anim)) < 1.0f) {
             return 0;
         }
     }

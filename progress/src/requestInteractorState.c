@@ -16,27 +16,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void requestInteractorState(void *arg0, u16 arg1) {
-    u16 temp_v1;
-    u32 temp_a2;
-    void *temp_a3;
-    void *var_v0;
+/* Script VM state request for interactor obj: if state is a valid index into its state table and that state's entry byte is zero, it becomes obj's next state (the changed flag is set when it differs from the pending one). */
+void requestInteractorState(void *obj, u16 state) {
+    u16 count;
+    u32 index;
+    void *codeBlock;
+    void *entry;
 
-    temp_a3 = M2C_FIELD(arg0, M2C_UNK **, 0xB8);
-    temp_v1 = M2C_FIELD(temp_a3, u16 *, 0xE);
-    temp_a2 = arg1 & 0xFFFF;
-    if (temp_a2 < temp_v1) {
-        if (temp_a2 == (temp_v1 - 1)) {
-            var_v0 = M2C_FIELD(temp_a3, u16 *, 0xC) + temp_a3;
+    codeBlock = M2C_FIELD(obj, M2C_UNK **, 0xB8);
+    count = M2C_FIELD(codeBlock, u16 *, 0xE);
+    index = state & 0xFFFF;
+    if (index < count) {
+        if (index == (count - 1)) {
+            entry = M2C_FIELD(codeBlock, u16 *, 0xC) + codeBlock;
         } else {
-            { long long phantom_wide = arg1; }
-            var_v0 = M2C_FIELD(((temp_a2 * 2) + M2C_FIELD(arg0, s32 *, 0xBC)), u16 *, 2) + (s32)temp_a3;
+            { long long phantom_wide = state; }
+            entry = M2C_FIELD(((index * 2) + M2C_FIELD(obj, s32 *, 0xBC)), u16 *, 2) + (s32)codeBlock;
         }
-        if (M2C_FIELD(var_v0, u8 *, -1) == 0) {
-            if (M2C_FIELD(arg0, u16 *, 0xA6) != (arg1 & 0xFFFF)) {
-                M2C_FIELD(arg0, s32 *, 0xA8) = 1;
+        if (M2C_FIELD(entry, u8 *, -1) == 0) {
+            if (M2C_FIELD(obj, u16 *, 0xA6) != (state & 0xFFFF)) {
+                M2C_FIELD(obj, s32 *, 0xA8) = 1;
             }
-            M2C_FIELD(arg0, u16 *, 0xA6) = arg1;
+            M2C_FIELD(obj, u16 *, 0xA6) = state;
         }
     }
 }

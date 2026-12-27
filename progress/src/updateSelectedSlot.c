@@ -12,13 +12,13 @@ void objClearFlagBits(Obj *, s32);
 void clearCameraMode(u16);
 void setCameraTrack(s32);
 extern u16 selectedSlot;
-extern u16 slotCount;
+extern u16 weaponCount;
 extern s16 liveSlotRingPos;
 extern s16 emptySlotRingPos;
 extern u16 lastActiveSlot;
 extern u16 activeSlot;
 extern u16 emptySlotRingLen;
-extern Slot slotTable[];
+extern Slot weaponRecords[];
 extern u16 emptySlotRing[];
 extern u16 liveSlotRing[];
 extern u16 liveSlotRingLen;
@@ -28,13 +28,13 @@ extern s32 savedCamState;
     s16 slotIndex;
 
     selectedSlot = 0;
-    for (slotIndex = 0; slotIndex < slotCount; slotIndex++) {
-        if (slotTable[slotIndex].obj == obj) {
+    for (slotIndex = 0; slotIndex < weaponCount; slotIndex++) {
+        if (weaponRecords[slotIndex].obj == obj) {
             selectedSlot = slotIndex;
             break;
         }
     }
-    if (slotTable[selectedSlot].obj != NULL && slotTable[selectedSlot].obj->id != 0xFFFF) {
+    if (weaponRecords[selectedSlot].obj != NULL && weaponRecords[selectedSlot].obj->id != 0xFFFF) {
         while (liveSlotRing[liveSlotRingPos] != selectedSlot) {
             liveSlotRingPos++;
             if (liveSlotRingPos >= liveSlotRingLen) {
@@ -50,14 +50,14 @@ extern s32 savedCamState;
         }
     }
     if (activeSlot != selectedSlot) {
-        if (slotTable[selectedSlot].obj != NULL && slotTable[selectedSlot].obj->id != 0xFFFF) {
-            objClearFlags(slotTable[selectedSlot].obj, 0x10);
-            objClearFlags(slotTable[selectedSlot].obj, 0x20);
-            objClearFlagBits(slotTable[selectedSlot].obj, 0x20);
-            func_80004244(slotTable[selectedSlot].obj, slotTable[selectedSlot].obj->id);
+        if (weaponRecords[selectedSlot].obj != NULL && weaponRecords[selectedSlot].obj->id != 0xFFFF) {
+            objClearFlags(weaponRecords[selectedSlot].obj, 0x10);
+            objClearFlags(weaponRecords[selectedSlot].obj, 0x20);
+            objClearFlagBits(weaponRecords[selectedSlot].obj, 0x20);
+            func_80004244(weaponRecords[selectedSlot].obj, weaponRecords[selectedSlot].obj->id);
         } else {
             activeSlot = lastActiveSlot = selectedSlot;
-            if (slotTable[selectedSlot].kind == 0x19) {
+            if (weaponRecords[selectedSlot].kind == 0x19) {
                 func_80023670(0);
                 func_80023684(16000.0f);
                 if (savedCamState == 0) {
@@ -65,7 +65,7 @@ extern s32 savedCamState;
                 }
                 func_80055B7C(0);
                 setCameraTrack(1);
-            } else if (slotTable[selectedSlot].kind == 0x26) {
+            } else if (weaponRecords[selectedSlot].kind == 0x26) {
                 func_80023670(0);
                 func_80023684(16000.0f);
                 if (savedCamState == 0) {

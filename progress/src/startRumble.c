@@ -1,19 +1,20 @@
 extern u8 numControllers;
 extern u8 rumblePakMask;
-extern u8 D_800A3110[];
-extern s8 D_800A312C;
-extern u8 D_800A312D;
+extern u8 rumbleMsgQ[];
+extern s8 rumbleSlot;
+extern u8 rumblePending;
 void osSendMesg(void *mq, void *msg, s32 flags);
 
-void startRumble(s8 arg0) {
+/* Queues a rumble start on controller `channel` if it has a rumble pak; the message goes to the rumble thread. */
+void startRumble(s8 channel) {
     u32 idx;
     s8 *msg;
 
-    idx = (u8)arg0;
+    idx = (u8)channel;
     if (((rumblePakMask >> idx) & 1) && (idx < numControllers)) {
-        msg = &D_800A312C;
-        *msg = arg0;
-        D_800A312D = 1;
-        osSendMesg(&D_800A3110, msg, 1);
+        msg = &rumbleSlot;
+        *msg = channel;
+        rumblePending = 1;
+        osSendMesg(&rumbleMsgQ, msg, 1);
     }
 }

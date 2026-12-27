@@ -25,7 +25,7 @@ M2C_UNK setSoundVolume(s32, M2C_UNK);                /* extern */
 extern u16 D_80086230;
 extern u16 D_80086232;
 extern s8 D_80086234;
-extern u8 D_800899C8;
+extern u8 animSpeedDouble;
 extern void *D_800938D4;
 extern s32 sfxBank;
 extern s32 sfxWorkBuffer;
@@ -74,7 +74,7 @@ block_11:
         songHandle = MusBankStartSong(D_800938D4, D_800938E4);
         D_800938E8 = songHandle;
         setVoiceChannelsByOwner(songHandle, 0x80);
-        if (D_800899C8 != 0) {
+        if (animSpeedDouble != 0) {
             setSoundVolume(D_800938E8, 0xC0);
         }
     }

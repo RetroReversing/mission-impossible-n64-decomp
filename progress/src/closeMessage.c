@@ -21,14 +21,15 @@ extern u16 D_800862E0;
 extern u16 D_800A9648;
 extern s32 messageText;
 
+/* Closes the current message: resets the message state, clears messageText, and returns 1 when the text ended with a newline. */
 s32 closeMessage(void) {
-    u8 var_v1;
+    u8 endsWithNewline;
 
     D_800862E0 = D_800A9648;
-    var_v1 = 0;
+    endsWithNewline = 0;
     if (messageText != 0) {
-        var_v1 = M2C_FIELD((strlen(messageText) + messageText), u8 *, -1) == 0xA;
+        endsWithNewline = M2C_FIELD((strlen(messageText) + messageText), u8 *, -1) == 0xA;
     }
     messageText = 0;
-    return var_v1;
+    return endsWithNewline;
 }

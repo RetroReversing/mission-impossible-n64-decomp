@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798351533.573875,
- "revision": 2478,
+ "saved_at": 1798351667.6484668,
+ "revision": 2483,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2328,7 +2328,7 @@
   "closeMessage": {
    "vram": 2147648928,
    "matched_by": "manual-f1a19b78d3cd40d3",
-   "readable": false
+   "readable": true
   },
   "func_80028604": {
    "vram": 2147649028,
@@ -2840,20 +2840,17 @@
   "func_80035F10": {
    "vram": 2147704592,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80035F10.c"
+   "readable": false
   },
   "func_80035F1C": {
    "vram": 2147704604,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80035F1C.c"
+   "readable": false
   },
-  "func_80035F48": {
+  "getAnimBankValue": {
    "vram": 2147704648,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80035F48.c"
+   "readable": false
   },
   "collisionSlotsInit": {
    "vram": 2147704704,
@@ -3321,8 +3318,7 @@
   "applyWeaponSettings": {
    "vram": 2147732020,
    "matched_by": "permuter",
-   "readable": true,
-   "build": "src/collision/applyWeaponSettings.c"
+   "readable": true
   },
   "equipWeapon": {
    "vram": 2147733000,
@@ -3508,8 +3504,7 @@
   "func_80043184": {
    "vram": 2147758468,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80043184.c"
+   "readable": false
   },
   "hasSlotChanged": {
    "vram": 2147758496,
@@ -3519,26 +3514,22 @@
   "func_800431BC": {
    "vram": 2147758524,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_800431BC.c"
+   "readable": false
   },
   "func_8004321C": {
    "vram": 2147758620,
    "matched_by": "manual-25b90d90684442be",
-   "readable": false,
-   "build": "src/main/func_8004321C.c"
+   "readable": false
   },
-  "func_80043274": {
+  "findWeaponRecord": {
    "vram": 2147758708,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80043274.c"
+   "readable": true
   },
   "func_800432D8": {
    "vram": 2147758808,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800432D8.c"
+   "readable": false
   },
   "isSpecialSlotItem": {
    "vram": 2147758820,
@@ -4187,11 +4178,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_80050044": {
+  "setCameraPos": {
    "vram": 2147811396,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80050044.c"
+   "readable": true
   },
   "setInfoPosB": {
    "vram": 2147811496,
@@ -4367,8 +4357,7 @@
   "func_800539E4": {
    "vram": 2147826148,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800539E4.c"
+   "readable": false
   },
   "setActorValue": {
    "vram": 2147826188,
@@ -4547,10 +4536,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80054560": {
+  "getAnimSpeed": {
    "vram": 2147829088,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "computeAnimAverage": {
    "vram": 2147829188,
@@ -4892,10 +4881,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_80056BC0": {
+  "initShadowVerts": {
    "vram": 2147838912,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "drawObjShadow": {
    "vram": 2147839012,
@@ -6453,7 +6442,7 @@
   "requestInteractorState": {
    "vram": 2147886620,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "checkMethodAccess": {
    "vram": 2147886720,
@@ -7296,9 +7285,9 @@
   "startRumble": {
    "vram": 2147937124,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
-  "func_8006EBC8": {
+  "queueRumble": {
    "vram": 2147937224,
    "matched_by": "claude-haiku-79",
    "readable": false
@@ -11857,7 +11846,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035F48",
+   "name": "getAnimBankValue",
    "vram": 2147704648,
    "size": 44,
    "status": "open"
@@ -12613,7 +12602,7 @@
    "status": "open"
   },
   {
-   "name": "func_80043274",
+   "name": "findWeaponRecord",
    "vram": 2147758708,
    "size": 100,
    "status": "open"
@@ -13357,7 +13346,7 @@
    "status": "open"
   },
   {
-   "name": "func_80050044",
+   "name": "setCameraPos",
    "vram": 2147811396,
    "size": 100,
    "status": "open"
@@ -13765,7 +13754,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054560",
+   "name": "getAnimSpeed",
    "vram": 2147829088,
    "size": 100,
    "status": "open"
@@ -14161,7 +14150,7 @@
    "status": "open"
   },
   {
-   "name": "func_80056BC0",
+   "name": "initShadowVerts",
    "vram": 2147838912,
    "size": 100,
    "status": "open"
@@ -16879,7 +16868,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006EBC8",
+   "name": "queueRumble",
    "vram": 2147937224,
    "size": 100,
    "status": "open"
@@ -20997,6 +20986,12 @@
    "kind": "func"
   },
   {
+   "name": "getAnimBankValue",
+   "address": 2147704648,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "collisionSlotsInit",
    "address": 2147704704,
    "size": 240,
@@ -21342,6 +21337,12 @@
    "name": "hasSlotChanged",
    "address": 2147758496,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "findWeaponRecord",
+   "address": 2147758708,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -21777,6 +21778,12 @@
    "kind": "func"
   },
   {
+   "name": "setCameraPos",
+   "address": 2147811396,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "setInfoPosB",
    "address": 2147811496,
    "size": 100,
@@ -21999,6 +22006,12 @@
    "kind": "func"
   },
   {
+   "name": "getAnimSpeed",
+   "address": 2147829088,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "computeAnimAverage",
    "address": 2147829188,
    "size": 188,
@@ -22170,6 +22183,12 @@
    "name": "getActorRectFlags",
    "address": 2147838688,
    "size": 220,
+   "kind": "func"
+  },
+  {
+   "name": "initShadowVerts",
+   "address": 2147838912,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -23723,6 +23742,12 @@
   {
    "name": "startRumble",
    "address": 2147937124,
+   "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "queueRumble",
+   "address": 2147937224,
    "size": 100,
    "kind": "func"
   },
@@ -25743,6 +25768,12 @@
    "kind": "data"
   },
   {
+   "name": "animBankIndex",
+   "address": 2148045472,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "titleAnimStep",
    "address": 2148045536,
    "size": 2,
@@ -25839,7 +25870,7 @@
    "kind": "data"
   },
   {
-   "name": "slotCount",
+   "name": "weaponCount",
    "address": 2148045842,
    "size": 2,
    "kind": "data"
@@ -25897,6 +25928,12 @@
    "address": 2148047096,
    "size": 8,
    "kind": "string"
+  },
+  {
+   "name": "animSpeedDouble",
+   "address": 2148047304,
+   "size": 8,
+   "kind": "data"
   },
   {
    "name": "viewports",
@@ -27603,6 +27640,24 @@
    "kind": "bss"
   },
   {
+   "name": "rumbleMsgQ",
+   "address": 2148151568,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
+   "name": "rumbleSlot",
+   "address": 2148151596,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "rumblePending",
+   "address": 2148151597,
+   "size": 3,
+   "kind": "bss"
+  },
+  {
    "name": "audioPlayer",
    "address": 2148151600,
    "size": 4,
@@ -27783,7 +27838,7 @@
    "kind": "bss"
   },
   {
-   "name": "slotTable",
+   "name": "weaponRecords",
    "address": 2148175504,
    "size": 4,
    "kind": "bss"
@@ -28134,6 +28189,12 @@
    "name": "liveSlotRing",
    "address": 2148243800,
    "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "shadowVertBuf",
+   "address": 2148243898,
+   "size": 3830,
    "kind": "bss"
   },
   {
@@ -28954,7 +29015,7 @@
   },
   {
    "address": 2148033248,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -32294,7 +32355,7 @@
   },
   {
    "address": 2148151597,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -32519,12 +32580,12 @@
   },
   {
    "address": 2148175504,
-   "type": "SlotEntry[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
    "address": 2148175508,
-   "type": "Slot_800A8E94[]",
+   "type": "WeaponRecordSlot[]",
    "source": "match"
   },
   {
@@ -32654,7 +32715,7 @@
   },
   {
    "address": 2148177480,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -33759,6 +33820,7 @@
   "clearPathGrid": "ai/path",
   "clearRadarBlips": "menu",
   "clearTaskList": "ai",
+  "closeMessage": "gfx",
   "cmdStreamStep": "audio",
   "collectActiveRects": "collision",
   "collectAreaBoxes": "collision",
@@ -33848,6 +33910,7 @@
   "findTaskListIndex": "ai",
   "findTaskVirtualValue": "ai",
   "findVirtualElement": "ai",
+  "findWeaponRecord": "ai",
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
   "freeCachesForHeap": "disk",
@@ -33859,6 +33922,7 @@
   "getActorBounds": "collision",
   "getActorRectFlags": "collision",
   "getAnimRootMotion": "ai",
+  "getAnimSpeed": "audio",
   "getBoneEuler": "ai",
   "getCamTrackDirection": "camera",
   "getControllerStick": "menu",
@@ -33917,6 +33981,7 @@
   "initRomDma": "disk",
   "initRumblePak": "disk",
   "initSegment": "collision",
+  "initShadowVerts": "gfx",
   "initStageSystems": "collision",
   "initStageTask": "ai",
   "initTaskPools": "ai",
@@ -34058,6 +34123,7 @@
   "relocateSpotList": "collision",
   "removeSlotOfKind": "camera",
   "requestBank": "disk",
+  "requestInteractorState": "ai/script",
   "resetCameraView": "camera",
   "resetIdleActors": "ai",
   "resetMenuCursor": "menu",
@@ -34224,6 +34290,7 @@
   "setBoxFromPos": "gfx",
   "setCamFollowGoal": "camera",
   "setCameraPathActive": "camera",
+  "setCameraPos": "camera",
   "setCameraRail": "camera",
   "setCameraSnapTarget": "camera",
   "setCameraTargets": "camera",
@@ -34294,6 +34361,7 @@
   "startFadeOut": "collision",
   "startGameThread": "os",
   "startPathSearch": "ai",
+  "startRumble": "disk",
   "startSfxVoices": "audio",
   "startSongVoices": "audio",
   "startVoice": "audio",

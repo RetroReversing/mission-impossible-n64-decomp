@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_800899C8;
+extern u8 animSpeedDouble;
 
 void setActorValue(void *arg0, f32 arg1) {
     f32 var_fv0;
 
     var_fv0 = arg1;
-    if (D_800899C8 != 0) {
+    if (animSpeedDouble != 0) {
         var_fv0 = (f32) (2.0 * (f64) var_fv0);
     }
     if (M2C_FIELD(arg0, u16 *, 0x64) != 0) {

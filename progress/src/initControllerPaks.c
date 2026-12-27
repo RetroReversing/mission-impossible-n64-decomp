@@ -20,7 +20,7 @@ extern u8 rumblePakMask;
 extern u8 badPakMask;
 extern u8 pakInitDone;
 extern s32 rumbleInitResult[];
-extern u8 D_800A3110[];
+extern u8 rumbleMsgQ[];
 extern u8 D_800A3128[];
 extern void pakStatusThread(void *);
 
@@ -61,7 +61,7 @@ extern void pakStatusThread(void *);
         osSendMesg(padSyncQueue, 0, 0);
     }
     if ((rumblePakMask != 0) && (motorThreadStarted == 0)) {
-        osCreateMesgQueue(D_800A3110, D_800A3128, 1);
+        osCreateMesgQueue(rumbleMsgQ, D_800A3128, 1);
         osCreateThread(D_800A2BA0, 8, pakStatusThread, 0, &motorThreadStarted, 0xA);
         osStartThread(D_800A2BA0);
         motorThreadStarted = 1;

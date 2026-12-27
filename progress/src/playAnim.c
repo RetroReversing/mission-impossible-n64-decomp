@@ -4,11 +4,11 @@ typedef struct {
 typedef struct { u8 pad0[0x60]; s16 f60; u16 f62; u16 f64; s16 pad66; Trk t[3]; u8 padC8[0xB00]; void *fBC8; } Obj;
 typedef struct { u16 f0; u16 f2; s32 f4; s32 f8; } Slot;
 s32 objHasFlags(void *, s32);
-extern u8 D_800899C8;
+extern u8 animSpeedDouble;
 extern Slot *animInfos;
 
 static inline void initTrack(Trk *t, u16 id, u8 flags) {
-    t->f8 = D_800899C8 + 1.0f;
+    t->f8 = animSpeedDouble + 1.0f;
     t->f0 = 0;
     t->id = id;
     t->f10 = 0;

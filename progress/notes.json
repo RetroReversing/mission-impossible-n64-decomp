@@ -1668,7 +1668,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:46ff50d56f05d7ff2314f92c2d54ed6ca68c049f92fb1da0d7ccbf43689d57da"
  },
  {
-  "function": "func_80056BC0",
+  "function": "initShadowVerts",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 1650 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797183872.357534,

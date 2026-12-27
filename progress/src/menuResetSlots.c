@@ -5,7 +5,7 @@ s32 func_80048C28(void);
 void memset(void *, s32, s32);
 
 extern u16 selectedSlot;
-extern s16 slotCount;
+extern s16 weaponCount;
 extern s8 menuState;
 extern s16 emptySlotRingPos;
 extern s16 liveSlotRingPos;
@@ -16,7 +16,7 @@ extern s16 timedEvents;
 extern s16 D_80093F22;
 extern s16 D_80093F24;
 extern s16 emptySlotRingLen;
-extern u16 slotTable;
+extern u16 weaponRecords;
 extern u16 emptySlotRing;
 extern s32 menuResetFrame;
 extern u16 liveSlotRing;
@@ -47,8 +47,8 @@ void menuResetSlots(s32 fullReset) {
         lastActiveSlot = 0;
         activeSlot = 0;
         selectedSlot = 0;
-        slotCount = 0;
-        memset(&slotTable, 0, 0x320);
+        weaponCount = 0;
+        memset(&weaponRecords, 0, 0x320);
         memset(&emptySlotRing, 0, 0x14);
         addRadarSlot(0xFFFF, 0, 0, 0, 0);
     }
