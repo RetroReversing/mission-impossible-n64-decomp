@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8008BB08 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004E6F8 in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D8EC in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
@@ -26,4 +26,3 @@ void *Fdrums(void *arg0, u8 *arg1) {
     M2C_FIELD(arg0, void **, 124) = (void *) (temp_v1 + *(s32 *)((*arg1 * 4) + M2C_FIELD(temp_v1, s32 *, 0x14)));
     return arg1 + 1;
 }
-

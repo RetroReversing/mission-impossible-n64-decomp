@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,32 +18,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000F0F0(M2C_UNK);                     /* extern */
+M2C_UNK clearCameraMode(M2C_UNK);                     /* extern */
 s32 func_8006BEC4();                                /* extern */
 M2C_UNK func_8006EB64(M2C_UNK);                     /* extern */
 extern s32 D_80086284;
-extern f32 D_800BAB0C;
+extern f32 camState;
 extern f32 D_800BAB10;
 extern f32 D_800BAB14;
-extern f32 D_800BAB18;
+extern f32 cameraState;
 extern f32 D_800BAB1C;
 extern f32 D_800BAB20;
-extern u16 D_800BAB5C;
-extern f32 D_800BABA4;
+extern u16 camMode;
+extern f32 viewOrigin;
 extern f32 D_800BABA8;
-extern f32 D_800BABAC;
-extern f32 D_800BABB0;
-extern f32 D_800BABB4;
-extern f32 D_800BABB8;
+extern f32 viewOriginZ;
+extern f32 camSnapX;
+extern f32 camRailParam;
+extern f32 camSnapZ;
 
 void func_80014E74(void) {
     s32 temp_v0;
 
-    if (D_800BAB5C & 0x10) {
-        D_800BABA4 = D_800BABB0 + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        D_800BABA8 = D_800BABB4 + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        D_800BABAC = D_800BABB8 + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
-        D_800BAB0C = D_800BAB18 + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+    if (camMode & 0x10) {
+        viewOrigin = camSnapX + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        D_800BABA8 = camRailParam + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        viewOriginZ = camSnapZ + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
+        camState = cameraState + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         D_800BAB10 = D_800BAB1C + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         D_800BAB14 = D_800BAB20 + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         func_8006EB64(0);
@@ -51,8 +51,7 @@ void func_80014E74(void) {
         D_80086284 = temp_v0;
         if (temp_v0 == 0x29) {
             D_80086284 = 0;
-            func_8000F0F0(0x10);
+            clearCameraMode(0x10);
         }
     }
 }
-

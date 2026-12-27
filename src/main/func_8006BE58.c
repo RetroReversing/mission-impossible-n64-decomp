@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void osCreateScheduler(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4);
 u32 func_80077AF0(void *arg0);
 extern u8 D_8009FBB0[];

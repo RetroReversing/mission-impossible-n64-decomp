@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void *D_800BAB98;
 inline static int inline_fn(s32 *arg0, int arg1)
 {
@@ -28,5 +28,3 @@ void func_80013778(void)
     while (var_a1 < (*((s32 *) (((char *) D_800BAB98) + 8))));
   }
 }
-
-

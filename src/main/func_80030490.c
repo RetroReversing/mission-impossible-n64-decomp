@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { u8 r, g, b; } Trio;
 typedef struct {
@@ -22,7 +22,7 @@ typedef struct {
     s8 mB6;
     s8 mB7;
 } Rec;
-s32 func_8006C364(void);
+s32 getFrameCount(void);
 s32 guRandom(void);
 extern s32 D_80088DA8;
 extern s32 D_80093AE0;
@@ -59,11 +59,10 @@ Rec *func_80030490(s16 arg0, s16 arg1, SV3 *arg2, Trio *arg3, s16 arg4, f32 arg5
     p->mAE = guRandom() % 360;
     p->mB7 = arg8;
     p->mB0 = 0;
-    p->mA0 = func_8006C364();
+    p->mA0 = getFrameCount();
     D_80088DA8++;
     if (D_80088DA8 >= D_80093AE0 - 1) {
         D_80088DA8 = 0;
     }
     return p;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern f64 D_80092140;
-extern s32 D_800BA97C;
+extern s32 animInfos;
 
 s16 func_80053C0C(void *arg0, s32 arg1) {
     f32 var_fv1;
@@ -46,7 +46,7 @@ s16 func_80053C0C(void *arg0, s32 arg1) {
     {
         var_a1 = arg0 + 0xA8;
 block_6:
-        var_fv1 = (f32) (((f64) M2C_FIELD(var_a1, f32 *, 0xC) * D_80092140) / (f64) (f32) (M2C_FIELD(((M2C_FIELD(var_a1, u16 *, 4) * 0xC) + D_800BA97C), u16 *, 2) - 1));
+        var_fv1 = (f32) (((f64) M2C_FIELD(var_a1, f32 *, 0xC) * D_80092140) / (f64) (f32) (M2C_FIELD(((M2C_FIELD(var_a1, u16 *, 4) * 0xC) + animInfos), u16 *, 2) - 1));
         if (M2C_FIELD(var_a1, f32 *, 8) < 0.0f)
         {
             var_fv1 = (f32) (D_80092140 - (f64) var_fv1);
@@ -55,4 +55,3 @@ block_6:
     }
     return var_v0;
 }
-

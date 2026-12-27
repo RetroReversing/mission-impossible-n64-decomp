@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to corrupted in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to corrupted in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80020824 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -141,4 +141,3 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
     }
     return hits;
 }
-

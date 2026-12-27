@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osContGetReadData in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007B718 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetReadData in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -84,4 +84,3 @@ void osContGetReadData(OSContPad *pad) {
         pad->stick_y = readformat.stick_y;
     }
 }
-

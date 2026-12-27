@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __scHandleRetrace in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRetrace in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002803C in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -107,4 +107,3 @@ block_7:
         } while (var_s0_2 != NULL);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 chan; u8 on; } Msg;
 typedef struct { u8 b[0x68]; } PfsRec;
 s32 osRecvMesg(void *, void *, s32);
@@ -41,4 +41,3 @@ void func_8006EA04(void *arg0) {
         if (D_8008E722 != 0) { osSendMesg(D_800A2B80, 0, 0); }
     }
 }
-

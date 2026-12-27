@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Blk { struct Blk *next; struct Blk *prev; unsigned used:8; unsigned size:24; u32 padding; } Blk;
-void *func_8006B790(s32);
+void *taskAlloc(s32);
 void *memcpy(void *, const void *, u32);
 void func_8006B9E8(Blk *, s32);
 
-/* func_8006B8F8, inlined here */
+/* taskPoolFree, inlined here */
 static inline s32 heap_free(Blk *arg0) {
     Blk *b;
     Blk *next;
@@ -60,7 +60,7 @@ void *func_8006BB88(Blk *arg0, u32 arg1) {
     }
     if (arg1 != b->size) {
         if (b->size < arg1) {
-            p = func_8006B790(arg1);
+            p = taskAlloc(arg1);
             if (p != 0) {
                 memcpy(p, arg0, b->size);
                 heap_free(arg0);
@@ -74,4 +74,3 @@ void *func_8006BB88(Blk *arg0, u32 arg1) {
     }
     return p;
 }
-

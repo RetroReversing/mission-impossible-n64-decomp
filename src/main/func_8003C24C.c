@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,16 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800334F8(s32, s32, s32, M2C_UNK);      /* extern */
-M2C_UNK func_80033864(s32, s32, s32);               /* extern */
-extern void *D_80093D58;
+M2C_UNK findAreaHeight(s32, s32, s32, M2C_UNK);      /* extern */
+M2C_UNK floorHeightAt(s32, s32, s32);               /* extern */
+extern void *shooterObj;
 extern s16 D_80093F0A;
 
 void func_8003C24C(void *arg0) {
     if (D_80093F0A == 0x7FFF) {
-        func_80033864((s32) M2C_FIELD(arg0, f32 *, 0), (s32) M2C_FIELD(arg0, f32 *, 8), (s32) M2C_FIELD(D_80093D58, f32 *, 0x1C));
+        floorHeightAt((s32) M2C_FIELD(arg0, f32 *, 0), (s32) M2C_FIELD(arg0, f32 *, 8), (s32) M2C_FIELD(shooterObj, f32 *, 0x1C));
         return;
     }
-    func_800334F8((s32) M2C_FIELD(arg0, f32 *, 0), (s32) M2C_FIELD(arg0, f32 *, 8), (s32) M2C_FIELD(D_80093D58, f32 *, 0x1C), 0xA);
+    findAreaHeight((s32) M2C_FIELD(arg0, f32 *, 0), (s32) M2C_FIELD(arg0, f32 *, 8), (s32) M2C_FIELD(shooterObj, f32 *, 0x1C), 0xA);
 }
-

@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { u8 pad0[0x18]; SV3 pts[14]; u16 id; } Anim;
 typedef struct { u8 pad0[4]; Anim *anim; u8 pad8[0xA]; u8 type; u8 pad13[5]; V3 pos; u8 pad24[0x20]; f32 yaw; u8 pad48[0x36]; s8 state; } Actor;
 void func_8001DEAC(Actor *, Actor *, s16);
 s16 func_80053C0C(Anim *, s32);
-void func_80067500(f32, f32 *, f32 *);
+void rotateVec2Deg(f32, f32 *, f32 *);
 
 s32 func_8001DBA0(Actor *arg0, Actor *arg1, V3 *arg2, s16 arg3) {
     V3 d;
@@ -55,11 +55,10 @@ s32 func_8001DBA0(Actor *arg0, Actor *arg1, V3 *arg2, s16 arg3) {
         }
             d.x = arg0->pos.x - arg1->pos.x;
             d.z = arg0->pos.z - arg1->pos.z;
-            func_80067500(-arg1->yaw, &d.x, &d.z);
+            rotateVec2Deg(-arg1->yaw, &d.x, &d.z);
             if (d.z < 0.0f) { arg1->state = 0x48; } else { arg1->state = 8; }
             func_8001DEAC(arg1, arg0, arg3);
             return 1;
     }
     return 0;
 }
-

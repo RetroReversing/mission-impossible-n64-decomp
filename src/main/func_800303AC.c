@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006B790(s32);                             /* extern */
-M2C_UNK func_80082DC0(s32, M2C_UNK, s32);           /* extern */
+s32 taskAlloc(s32);                             /* extern */
+M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
 extern s32 D_80088DA8;
 extern s32 D_80093AE0;
 extern s8 D_80093AE6;
@@ -31,12 +31,11 @@ void func_800303AC(s32 arg0) {
     s32 temp_v0;
 
     D_80093AE0 = arg0;
-    temp_v0 = func_8006B790(arg0 * 0xB8);
+    temp_v0 = taskAlloc(arg0 * 0xB8);
     D_80093BEC = temp_v0;
-    func_80082DC0(temp_v0, 0, D_80093AE0 * 0xB8);
-    D_80093BE0 = func_8006B790(D_80093AE0 << 6);
-    D_80093BE4 = func_8006B790(D_80093AE0 << 6);
+    memset(temp_v0, 0, D_80093AE0 * 0xB8);
+    D_80093BE0 = taskAlloc(D_80093AE0 << 6);
+    D_80093BE4 = taskAlloc(D_80093AE0 << 6);
     D_80088DA8 = 0;
     D_80093AE6 = 0;
 }
-

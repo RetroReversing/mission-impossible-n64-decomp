@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void osCreateMesgQueue(void *, s32, s32);
 void osStartThread(void *);
-s32 func_8006B790();
-s32 func_8006B8F8(s32);
+s32 taskAlloc();
+s32 taskPoolFree(s32);
 s32 func_8006BD28();
 void osCreateThread(void *, s32, void *, void *, void *, s32);
 extern u16 D_8008E6D2;
@@ -50,22 +50,22 @@ void func_8006C58C(void) {
     } else {
         var_s2 = temp_lo * 4;
     }
-    D_800A1F44 = func_8006B790((var_s2 * 2) + 0x40);
+    D_800A1F44 = taskAlloc((var_s2 * 2) + 0x40);
     temp_a = func_8006BD28() - 0x50;
-    temp_s0 = func_8006B790(temp_a - var_s2);
-    D_800A1F48 = func_8006B790(var_s2 + 0x40);
-    func_8006B8F8(temp_s0);
-    temp_v0 = func_8006B790(0x8010);
+    temp_s0 = taskAlloc(temp_a - var_s2);
+    D_800A1F48 = taskAlloc(var_s2 + 0x40);
+    taskPoolFree(temp_s0);
+    temp_v0 = taskAlloc(0x8010);
     D_8008E6E4 = temp_v0;
     D_8008E6E8 = (temp_v0 + 0xF) & ~0xF;
-    temp_v0_2 = func_8006B790(0xC10);
+    temp_v0_2 = taskAlloc(0xC10);
     D_8008E6EC = temp_v0_2;
     D_8008E6F0 = (temp_v0_2 + 0xF) & ~0xF;
     temp_v1 = (D_800A1F44 + 0x3F) & ~0x3F;
     D_800A1F18 = temp_v1;
     D_800A1F1C = temp_v1 + var_s2;
     D_800A1F20 = (D_800A1F48 + 0x3F) & ~0x3F;
-    temp_v0_3 = func_8006B790(D_8008E6DC[0] * 0x10);
+    temp_v0_3 = taskAlloc(D_8008E6DC[0] * 0x10);
     D_800A1F24 = temp_v0_3;
     D_800A1F38 = 0;
     D_800A1F39[0] = 0;
@@ -80,5 +80,3 @@ void func_8006C58C(void) {
         D_8008E6F4 = 1;
     }
 }
-
-

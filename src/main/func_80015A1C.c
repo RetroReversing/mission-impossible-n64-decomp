@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0xC]; s16 y; } Floor;
 typedef struct { s32 p0; Floor *floor; } Stand;
@@ -42,34 +42,34 @@ typedef struct {
     V lookTo;               /* B0 */
     V probe;                /* BC */
 } Cam;
-extern Cam D_800BAB08;
+extern Cam camFlags;
 extern s32 D_800BAD1C;
-#define C D_800BAB08
+#define C camFlags
 #define sqrtf __builtin_sqrtf
 u16 func_8000E2EC(void);
 void func_800166C4(void);
-void func_8001D4D8(s16);
-s32 func_80025BD4(s16 *, f32 *, f32 *, f32 *, void **, u8);
-s32 func_800334F8(s32, s32, s32, s32);
-f32 func_80066FAC(f32, f32);
-f32 func_800671E0(f32);
-f32 func_800672E0(f32);
-void func_80067500(f32, f32 *, f32 *);
-f32 func_80067D04(f32);
-s32 func_8006C364(void);
+void moveCameraAlongPath(s16);
+s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
+s32 findAreaHeight(s32, s32, s32, s32);
+f32 atan2Rad(f32, f32);
+f32 cosRad(f32);
+f32 sinRad(f32);
+void rotateVec2Deg(f32, f32 *, f32 *);
+f32 wrapAngleDeg(f32);
+s32 getFrameCount(void);
 f32 func_80073A30(f32);
 
 static inline void set_yaw(void) {
-    C.yaw = func_80067D04(func_80066FAC(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
+    C.yaw = wrapAngleDeg(atan2Rad(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
 }
 static inline void offset(f32 *x, f32 *z, f32 a, f32 b) {
     if (C.kind == 0 || ((C.mode & 0x20) && C.mode < 0x40) || ((C.mode & 0x100) && C.mode < 0x200)) {
         C.yaw = C.obj->yaw + 180.0f;
-        C.yaw = func_80067D04(C.yaw);
+        C.yaw = wrapAngleDeg(C.yaw);
     }
     *x = a;
     *z = b;
-    func_80067500(C.yaw, x, z);
+    rotateVec2Deg(C.yaw, x, z);
 }
 
 static inline void set_eye(f32 x, f32 y, f32 z) {
@@ -101,12 +101,12 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
     if (C.obj->stand != NULL) {
         h = C.obj->stand->floor->y;
     } else {
-        h = func_800334F8(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10);
+        h = findAreaHeight(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10);
     }
     C.probe.y = h + arg2;
     if (!(func_8000E2EC() & 0x200) && !(func_8000E2EC() & 0x100)) {
         if (C.b8A != 0) {
-            a = func_800334F8(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + C.actor->height + 155.0f;
+            a = findAreaHeight(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + C.actor->height + 155.0f;
             b = C.obj->pos.y + C.actor->height + 70.0f;
             if (b <= a) {
                 a = b;
@@ -135,11 +135,11 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
             C.probe.z = C.obj->pos.z - v[0];
         }
         if (C.b8A != 0) {
-            set_eye(C.actor->x, func_800334F8(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + C.actor->height + 155.0f, C.actor->z);
+            set_eye(C.actor->x, findAreaHeight(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + C.actor->height + 155.0f, C.actor->z);
         } else {
             set_eye(C.actor->x, C.obj->pos.y + C.actor->height + 70.0f, C.actor->z);
         }
-        if ((u8) func_80025BD4(&C.kind, &C.eyeTo.x, &C.probe.x, out, &box, 1)) {
+        if ((u8) resolveSweepPosition(&C.kind, &C.eyeTo.x, &C.probe.x, out, &box, 1)) {
             C.probe.x = out[0];
             C.probe.y = out[1];
             C.probe.z = out[2];
@@ -148,15 +148,15 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
         dz = C.probe.z - C.actor->z;
         v[0] = dx;
         v[1] = dz;
-        s = func_800672E0(C.fov / 2.0f * 3.14159265358979323846 / 180.0);
-        c = func_800671E0(C.fov / 2.0f * 3.14159265358979323846 / 180.0);
+        s = sinRad(C.fov / 2.0f * 3.14159265358979323846 / 180.0);
+        c = cosRad(C.fov / 2.0f * 3.14159265358979323846 / 180.0);
         offset(&v[0], &v[1], 0.0f, sqrtf(v[0] * v[0] + v[1] * v[1]) * s / c);
         if (C.b8A != 0) {
-            set_eye(C.actor->x - v[0], func_800334F8(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + 155, C.actor->z - v[1]);
+            set_eye(C.actor->x - v[0], findAreaHeight(C.obj->pos.x, C.obj->pos.z, C.obj->pos.y, 10) + 155, C.actor->z - v[1]);
         } else {
             set_eye(C.actor->x - v[0], C.obj->pos.y + 70.0f, C.actor->z - v[1]);
         }
-        if ((u8) func_80025BD4(&C.kind, &C.probe.x, &C.eyeTo.x, out, &box, 1)) {
+        if ((u8) resolveSweepPosition(&C.kind, &C.probe.x, &C.eyeTo.x, out, &box, 1)) {
             set_eye(out[0], out[1], out[2]);
         }
         move_eye(C.eyeTo.x, C.eyeTo.y, C.eyeTo.z, 5);
@@ -166,7 +166,7 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
         void *box;
 
         C.flags |= 3;
-        if ((u8) func_80025BD4(&C.kind, &C.eyeTo.x, &C.probe.x, out, &box, 1)) {
+        if ((u8) resolveSweepPosition(&C.kind, &C.eyeTo.x, &C.probe.x, out, &box, 1)) {
             C.probe.x = out[0];
             C.probe.y = out[1];
             C.probe.z = out[2];
@@ -175,9 +175,9 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
         C.look.y = C.probe.y;
         C.look.z = C.probe.z;
     } else if (C.b8B == 0) {
-        func_8001D4D8(arg0);
+        moveCameraAlongPath(arg0);
     } else {
-        func_8001D4D8(arg0 * 4);
+        moveCameraAlongPath(arg0 * 4);
     }
     if (C.actor->id == 0x93 || C.actor->id == 0x72 || C.actor->id == 0xAD || C.actor->id == 0x77) {
         if ((C.mode & 8) && D_800BAD1C != 0 && (C.mode & 1) && (C.b89 != 0 || C.b88 == 1)) {
@@ -186,7 +186,6 @@ void func_80015A1C(s16 arg0, f32 arg1, f32 arg2, f32 arg3) {
         }
         C.b88 = 2;
     }
-    C.time = func_8006C364();
+    C.time = getFrameCount();
     set_yaw();
 }
-

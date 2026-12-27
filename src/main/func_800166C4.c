@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0x12]; u8 b12; u8 b13; u8 p14[4]; V pos; u8 p24[0x20]; f32 yaw; } Obj;
 typedef struct { u8 p0[0x18]; s16 x; s16 y; s16 z; } Actor;
@@ -65,32 +65,32 @@ extern Cam D_800BAA48;
 #define R D_800BAA48.recs
 #define sqrtf __builtin_sqrtf
 u16 func_8000E2EC(void);
-Obj **func_80003620(void);
-s16 func_8000362C(void);
+Obj **getActorList(void);
+s16 getActorCount(void);
 s32 func_80002624(Obj *, s32);
 void func_800040A0(Obj *, s32);
-Obj *func_8003D330(void);
+Obj *getPlayer(void);
 void func_80010710(void);
 void func_80010418(void);
 void func_80015834(void);
-void func_80019760(u8, s16);
-void func_8000F0F0(u16);
-f32 func_80066FAC(f32, f32);
+void updateCamera(u8, s16);
+void clearCameraMode(u16);
+f32 atan2Rad(f32, f32);
 f32 func_800673E0(f32);
 f32 func_800684CC(f32, f32, f32);
 void func_80068368(f32 *);
-void func_80067500(f32, f32 *, f32 *);
-f32 func_80067D04(f32);
-s32 func_8006C364(void);
+void rotateVec2Deg(f32, f32 *, f32 *);
+f32 wrapAngleDeg(f32);
+s32 getFrameCount(void);
 f32 func_80073A30(f32);
 
 static inline void set_yaw(void) {
-    C.yaw = func_80067D04(func_80066FAC(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
+    C.yaw = wrapAngleDeg(atan2Rad(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
 }
 static inline void rotate(f32 angle, f32 *x, f32 *z, f32 a, f32 b) {
     *x = a;
     *z = b;
-    func_80067500(angle, x, z);
+    rotateVec2Deg(angle, x, z);
 }
 #define ABS(x) (((x) < 0.0f) ? -(x) : (x))
 static inline f32 fabs1(f32 v) {
@@ -113,10 +113,10 @@ static inline void pos_abs(f32 *p) {
 }
 static inline void offset(Obj *obj, f32 *x, f32 *z, f32 a, f32 b) {
     C.yaw = obj->yaw + 180.0f;
-    C.yaw = func_80067D04(C.yaw);
+    C.yaw = wrapAngleDeg(C.yaw);
     *x = a;
     *z = b;
-    func_80067500(C.yaw, x, z);
+    rotateVec2Deg(C.yaw, x, z);
 }
 static inline void set_look(f32 x, f32 y, f32 z) {
     C.look.x = x;
@@ -155,7 +155,7 @@ void func_800166C4(void) {
     u8 hit;
     f32 k;
 
-    C.time = func_8006C364();
+    C.time = getFrameCount();
     if (C.mode & 0x400) {
         func_800040A0(R[1].obj, 0xFF);
         func_800040A0(R[1].obj2, 0xFF);
@@ -163,9 +163,9 @@ void func_800166C4(void) {
             s32 i;
 
             C.b8C = 0;
-            list = func_80003620();
+            list = getActorList();
             i = 0;
-            while (i < func_8000362C()) {
+            while (i < getActorCount()) {
                 obj = *list;
                 if (obj->b12 == 0 && obj->b13 != 0 && !(u8) func_80002624(obj, 2)) {
                     func_800040A0(obj, 0xFF);
@@ -217,7 +217,7 @@ void func_800166C4(void) {
             rotate(R[0].obj->yaw - 7.0f, &v[0], &v[1], 0.0f, 70.0f);
             move_eye(3, C.lookTo.x + v[0], C.lookTo.y, C.lookTo.z + v[1]);
         }
-        func_80019760(1, 3);
+        updateCamera(1, 3);
         C.b88 = 1;
         func_800040A0(R[0].obj, 0xAA);
         set_yaw();
@@ -236,7 +236,7 @@ void func_800166C4(void) {
         C.flags = R[2].flags;
         set_look_to(R[2].a.x, R[2].a.y, R[2].a.z);
         if (!(C.flags & 2)) {
-            func_80019760(0, 0x1E);
+            updateCamera(0, 0x1E);
             move_eye(0, R[2].lo, R[2].type, R[2].hi);
         }
         set_yaw();
@@ -247,7 +247,7 @@ void func_800166C4(void) {
             func_80015834();
             C.flags = R[3].flags;
         } else if (C.mode & 0x40) {
-            func_800040A0(func_8003D330(), 0xFF);
+            func_800040A0(getPlayer(), 0xFF);
             C.b86 = 1;
             C.fov = C.fov68;
             hit = 0;
@@ -267,12 +267,12 @@ void func_800166C4(void) {
             set_yaw();
             if (R[C.h96].type == 1.0f) {
                 if (C.yaw < R[C.h96].lo || C.yaw > R[C.h96].hi) {
-                    C.yaw = func_80067D04((R[C.h96].lo + R[C.h96].hi) / 2.0f);
+                    C.yaw = wrapAngleDeg((R[C.h96].lo + R[C.h96].hi) / 2.0f);
                     hit = 1;
                 }
             } else {
                 if (C.yaw > R[C.h96].lo && C.yaw < R[C.h96].hi) {
-                    C.yaw = func_80067D04((R[C.h96].lo - R[C.h96].hi) / 2.0f);
+                    C.yaw = wrapAngleDeg((R[C.h96].lo - R[C.h96].hi) / 2.0f);
                     hit = 1;
                 }
             }
@@ -304,11 +304,11 @@ void func_800166C4(void) {
         } else {
             if (C.mode & 0x20) {
                 if (func_8000E2EC() & 0x10) {
-                    if (!(C.mode & 8) || R[4].obj == func_8003D330()) {
+                    if (!(C.mode & 8) || R[4].obj == getPlayer()) {
                         return;
                     }
                 } else {
-                    func_8000F0F0(0x20);
+                    clearCameraMode(0x20);
                 }
             }
             if ((C.mode & 8) && (R[4].w == 0 || !(C.mode & 1) || (C.b89 == 0 && C.b88 != 1))) {
@@ -316,7 +316,7 @@ void func_800166C4(void) {
                 C.flags = R[4].flags;
                 n = 5;
                 if (!(C.flags & 2)) {
-                    func_80019760(0, 0x1E);
+                    updateCamera(0, 0x1E);
                     n = 0;
                 }
                 if (R[4].obj->b12 == 0) {
@@ -333,4 +333,3 @@ void func_800166C4(void) {
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800863F0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to memset in MGAH VOL1 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095910 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -19,13 +19,13 @@
 /* identical to func_8004DCC0 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800224A0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80057D30 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_80082DC0 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in memset in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Sets n bytes at dst to the low byte of c. Writes the unaligned head and tail a byte or
    halfword at a time and the aligned middle a word at a time. Returns dst. */
 #ifdef PORT
-void *func_80082DC0(void *dst, s32 c, u32 n)
+void *memset(void *dst, s32 c, u32 n)
 #else
-s32 func_80082DC0(s32 dst, s32 c, u32 n)
+s32 memset(s32 dst, s32 c, u32 n)
 #endif
 {
     u32 pat;
@@ -83,4 +83,3 @@ s32 func_80082DC0(s32 dst, s32 c, u32 n)
     }
     return dst;
 }
-

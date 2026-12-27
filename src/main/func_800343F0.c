@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,8 +21,8 @@ extern f32 m2c_fbits;
 void func_8003433C(void *); /* matched callee */
 void func_800343A0(void *); /* matched callee */
 M2C_UNK func_8003423C(void *);                      /* extern */
-s32 func_8006B790(s32);                             /* extern */
-M2C_UNK func_80082DC0(s32, M2C_UNK, s32);           /* extern */
+s32 taskAlloc(s32);                             /* extern */
+M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
 extern s32 D_80093CD8;
 extern s32 D_80093CDC;
 extern u16 D_80093CE4;
@@ -45,9 +45,9 @@ void func_800343F0(void *arg0) {
         func_8003433C((((Rec_func_800343F0_arg0 *) arg0)->m4));
     }
     D_80093CDC = (s32) D_80093CE4;
-    temp_v0 = func_8006B790(D_80093CE4 * 0x10);
+    temp_v0 = taskAlloc(D_80093CE4 * 0x10);
     D_80093CD8 = temp_v0;
-    func_80082DC0(temp_v0, 0xFF, D_80093CDC * 0x10);
+    memset(temp_v0, 0xFF, D_80093CDC * 0x10);
     if ((((Rec_func_800343F0_arg0 *) arg0)->m8) == 3) {
         func_8003423C((((Rec_func_800343F0_arg0 *) arg0)->m0));
         return;
@@ -55,4 +55,3 @@ void func_800343F0(void *arg0) {
     func_800343A0((((Rec_func_800343F0_arg0 *) arg0)->m0));
     func_800343A0((((Rec_func_800343F0_arg0 *) arg0)->m4));
 }
-

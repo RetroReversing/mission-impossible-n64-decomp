@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0x40];
     u32 handle;
@@ -8,8 +8,8 @@ typedef struct {
     u8 old_reverb;
     u8 padC5[0x130 - 0xC5];
 } ChanC34;
-extern s32 D_800A3158;
-extern ChanC34 *D_800A3160;
+extern s32 audioVoiceCount;
+extern ChanC34 *audioChans;
 
 s32 func_8006FC34(u32 handle, s32 reverb) {
     ChanC34 *cp;
@@ -23,7 +23,7 @@ s32 func_8006FC34(u32 handle, s32 reverb) {
     } else if (reverb > 127) {
         reverb = 127;
     }
-    for (i = 0, cp = D_800A3160, count = 0; i < D_800A3158; ++i, ++cp) {
+    for (i = 0, cp = audioChans, count = 0; i < audioVoiceCount; ++i, ++cp) {
         if (cp->handle == handle) {
             cp->reverb = reverb;
             cp->old_reverb = 0xff;
@@ -32,4 +32,3 @@ s32 func_8006FC34(u32 handle, s32 reverb) {
     }
     return count;
 }
-

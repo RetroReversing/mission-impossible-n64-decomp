@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -52,4 +52,3 @@ void func_80012224(s16 arg0) {
     (((Rec_func_80012224_temp_v1 *) temp_v1)->m18) = (f32) ((sp28 - sp1C) / (f32) (((Rec_func_80012224_temp_a0 *) temp_a0)->m10));
     (((Rec_func_80012224_temp_v1 *) temp_v1)->m1C) = (f32) ((sp2C - sp20) / (f32) (((Rec_func_80012224_temp_a0 *) temp_a0)->m10));
 }
-

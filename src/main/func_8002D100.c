@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y, z; } Pt3s;
 typedef struct { u8 r, g, b; } Trio;
 
 void func_80030490(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
 s32 guRandom(void);
-extern s32 D_80000300;
+extern s32 osTvType;
 
-#define TV(a, b) (D_80000300 ? (a) : (b))
+#define TV(a, b) (osTvType ? (a) : (b))
 
 void func_8002D100(Pt3s *arg0, s16 arg1, s16 arg2) {
     Pt3s p2;
@@ -125,4 +125,3 @@ void func_8002D100(Pt3s *arg0, s16 arg1, s16 arg2) {
         break;
     }
 }
-

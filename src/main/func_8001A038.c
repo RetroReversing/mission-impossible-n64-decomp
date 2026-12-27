@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } CamVec;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } CamWall;
 typedef struct { u8 pad0[0x18]; CamVec pos; } CamOwner;
@@ -26,10 +26,10 @@ typedef struct {
     CamVec target;         /* B0 */
     CamVec targetB;        /* BC */
 } Cam;
-extern Cam D_800BAB18;
-CamActor *func_8003D330(void);
-s32 func_80033864(s32, s32, s32);
-#define C D_800BAB18
+extern Cam cameraState;
+CamActor *getPlayer(void);
+s32 floorHeightAt(s32, s32, s32);
+#define C cameraState
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 
 s32 func_8001A038(CamWall *w) {
@@ -38,13 +38,13 @@ s32 func_8001A038(CamWall *w) {
     s32 y;
     f32 h;
 
-    if (func_8003D330()->floor != NULL) {
-        h = func_8003D330()->floor->info->y + C.h;
+    if (getPlayer()->floor != NULL) {
+        h = getPlayer()->floor->info->y + C.h;
     } else {
-        h = func_80033864(C.owner->pos.x, C.owner->pos.z, C.owner->pos.y) + C.h;
+        h = floorHeightAt(C.owner->pos.x, C.owner->pos.z, C.owner->pos.y) + C.h;
     }
     if (C.look.y - h > 50.0f) {
-        if (func_80033864(C.owner->pos.x, C.owner->pos.z, C.owner->pos.y) != func_80033864(C.look.x, C.look.z, C.look.y)) {
+        if (floorHeightAt(C.owner->pos.x, C.owner->pos.z, C.owner->pos.y) != floorHeightAt(C.look.x, C.look.z, C.look.y)) {
             return 3;
         }
     }
@@ -98,4 +98,3 @@ s32 func_8001A038(CamWall *w) {
     }
     return 1;
 }
-

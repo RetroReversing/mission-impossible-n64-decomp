@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct Node { struct Node *a; struct Node *b; s16 axis; s16 limit; } Node;
 typedef struct { u8 pad0[0xC]; Node *root; u16 flags; u16 pad12; s16 x; s16 y; s16 z; } Model;
 void func_8000EC48(f32 *, f32 *, f32 *);
-void func_80068358(void *, f32, f32, f32);
+void mtxSetTranslate(void *, f32, f32, f32);
 void func_80047358(Gfx **, Node *, s16, s16, s16);
 void guMtxF2L(void *, void *);
 void osWritebackDCache(void *, s32);
@@ -44,7 +44,7 @@ static inline void walk(Gfx **arg0, Node *arg1, s16 arg2, s16 arg3, s16 arg4) {
 
 static inline void setm(Gfx **p, Model *m) {
     Gfx *g = *p;
-    func_80068358(D_80096018, m->x, m->y, m->z);
+    mtxSetTranslate(D_80096018, m->x, m->y, m->z);
     guMtxF2L(D_80096018, D_8009C460);
     g->w0 = 0x01040040; g->w1 = (u32)D_8009C460 - 0x80000000; osWritebackDCache(D_8009C460, 0x40);
     g++; *p = g; D_8009C460 += 0x40;
@@ -73,4 +73,3 @@ setm(&gfx, arg1);
     }
     *arg0 = gfx;
 }
-

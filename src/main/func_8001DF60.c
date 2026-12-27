@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } Wall;
@@ -12,26 +12,26 @@ u8 func_8001EE44(V3 *, Wall *, f32);
 u8 func_8001EFC0(V3 *, Wall *, V3 *);
 u8 func_8001F050(V3 *, Wall *, f32);
 s16 func_8001F1CC(V3 *, s16 *, V3 *);
-void func_8001F43C(SV3 *);
+void worldToCell(SV3 *);
 s16 func_8001F738(Actor *);
 u8 func_8001F91C(Actor *, V3 *, V3 *, f32, s16, u8);
-void func_8001FC18(Actor *, V3 *);
-u8 func_800258E4(V3 *, V3 *, u8);
+void updateActorProximity(Actor *, V3 *);
+u8 moveBlocked(V3 *, V3 *, u8);
 s16 func_8003C234(void);
 u8 func_8003C348(s32);
-Actor *func_8003D330(void);
+Actor *getPlayer(void);
 u8 func_8003DE34(void);
-f32 func_80066FAC(f32, f32);
-void func_80067500(f32, f32 *, f32 *);
-f32 func_80067D04(f32);
+f32 atan2Rad(f32, f32);
+void rotateVec2Deg(f32, f32 *, f32 *);
+f32 wrapAngleDeg(f32);
 f32 func_800684CC(f32, f32, f32);
 f32 sqrtf(f32);
 extern u8 D_800A7A50;
 typedef struct { u8 *cells; } Grid;
-extern Grid D_800A9238;
+extern Grid pathCellFlagGrid;
 extern u16 D_800A986A;
 typedef struct { Wall *walls; s16 **areas; } Walls;
-extern Walls D_800B9938;
+extern Walls collisionBoxes;
 extern u8 D_800BA8FA;
 
 s8 func_8001DF60(Actor *arg0, V3 *arg1) {
@@ -58,7 +58,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
 
     arg0->hit = 0;
     body = arg0->body;
-    D_800A9238.cells[arg0->cell] &= 0xFE;
+    pathCellFlagGrid.cells[arg0->cell] &= 0xFE;
     ret = 0;
     pts[0].x = (arg0->pos.x + body->p[0].x) / 2.0f;
     pts[0].y = arg0->pos.y;
@@ -96,7 +96,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
     }
     D_800A986A = 0;
     func_8001EBBC(arg0, &ext, &bottom, pos.y);
-    func_8001FC18(arg0, arg1);
+    updateActorProximity(arg0, arg1);
     objs = func_8001F738(arg0);
     if (func_8001F91C(arg0, arg1, &ext, bottom, objs, 0)) {
         ret |= 0x20;
@@ -107,13 +107,13 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
         still = 1;
     }
     for (i = 0; i < n; i++) {
-        list = D_800B9938.areas[areas[i]];
+        list = collisionBoxes.areas[areas[i]];
         count = *list++;
         for (j = 0; j < count; j++) {
-            if (D_800B9938.walls[*list].flags & 1) {
+            if (collisionBoxes.walls[*list].flags & 1) {
                 if (arg1->z < 0.0f) {
-                    d = pos.z - D_800B9938.walls[*list].z0;
-                    if (d >= 0.0f && d <= pos.y - arg1->z && func_8001F050(pts, &D_800B9938.walls[*list], 0.0f)) {
+                    d = pos.z - collisionBoxes.walls[*list].z0;
+                    if (d >= 0.0f && d <= pos.y - arg1->z && func_8001F050(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         D_800A986A |= 8;
                         if (D_800A986A & 4) {
@@ -127,8 +127,8 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                         }
                     }
                 } else if (arg1->z > 0.0f) {
-                    d = D_800B9938.walls[*list].z0 - pos.z;
-                    if (d >= 0.0f && d <= pos.y + arg1->z && func_8001F050(pts, &D_800B9938.walls[*list], 0.0f)) {
+                    d = collisionBoxes.walls[*list].z0 - pos.z;
+                    if (d >= 0.0f && d <= pos.y + arg1->z && func_8001F050(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         D_800A986A |= 4;
                         if (D_800A986A & 8) {
@@ -142,8 +142,8 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                         }
                     }
                 } else if (still) {
-                    d = D_800B9938.walls[*list].z0 - pos.z;
-                    if (d >= -pos.y && d <= pos.y && func_8001F050(pts, &D_800B9938.walls[*list], 0.0f)) {
+                    d = collisionBoxes.walls[*list].z0 - pos.z;
+                    if (d >= -pos.y && d <= pos.y && func_8001F050(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         if (d < 0.0f) {
                             d += pos.y;
@@ -154,10 +154,10 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                         ret |= 0x10;
                     }
                 }
-            } else if (!(D_800B9938.walls[*list].flags & 3)) {
+            } else if (!(collisionBoxes.walls[*list].flags & 3)) {
                 if (arg1->x < 0.0f) {
-                    d = pos.x - D_800B9938.walls[*list].x0;
-                    if (d >= 0.0f && d <= pos.y - arg1->x && func_8001EE44(pts, &D_800B9938.walls[*list], 0.0f)) {
+                    d = pos.x - collisionBoxes.walls[*list].x0;
+                    if (d >= 0.0f && d <= pos.y - arg1->x && func_8001EE44(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         D_800A986A |= 2;
                         if (D_800A986A & 1) {
@@ -171,8 +171,8 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                         }
                     }
                 } else if (arg1->x > 0.0f) {
-                    d = D_800B9938.walls[*list].x0 - pos.x;
-                    if (d >= 0.0f && d <= pos.y + arg1->x && func_8001EE44(pts, &D_800B9938.walls[*list], 0.0f)) {
+                    d = collisionBoxes.walls[*list].x0 - pos.x;
+                    if (d >= 0.0f && d <= pos.y + arg1->x && func_8001EE44(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         D_800A986A |= 1;
                         if (D_800A986A & 2) {
@@ -186,8 +186,8 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                         }
                     }
                 } else if (still) {
-                    d = D_800B9938.walls[*list].x0 - pos.x;
-                    if (d >= -pos.y && d <= pos.y && func_8001EE44(pts, &D_800B9938.walls[*list], 0.0f)) {
+                    d = collisionBoxes.walls[*list].x0 - pos.x;
+                    if (d >= -pos.y && d <= pos.y && func_8001EE44(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
                         if (d < 0.0f) {
                             d += pos.y;
@@ -198,13 +198,13 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                         ret |= 2;
                     }
                 }
-            } else if (D_800B9938.walls[*list].flags & 2) {
-                if (arg0 == func_8003D330() && (func_8003C348(0x10000) || func_8003C348(0x20000))) {
-                    if (pts[0].y < D_800B9938.walls[*list].y0) {
+            } else if (collisionBoxes.walls[*list].flags & 2) {
+                if (arg0 == getPlayer() && (func_8003C348(0x10000) || func_8003C348(0x20000))) {
+                    if (pts[0].y < collisionBoxes.walls[*list].y0) {
                         d = arg1->y + func_8003C234() - arg0->pos.y;
-                        if (pts[2].y + d >= D_800B9938.walls[*list].y0 - 10 && pts[2].y <= D_800B9938.walls[*list].y0) {
-                            if (func_8001EFC0(pts, &D_800B9938.walls[*list], arg1)) {
-                                d = pts[2].y + d - (D_800B9938.walls[*list].y0 - 10);
+                        if (pts[2].y + d >= collisionBoxes.walls[*list].y0 - 10 && pts[2].y <= collisionBoxes.walls[*list].y0) {
+                            if (func_8001EFC0(pts, &collisionBoxes.walls[*list], arg1)) {
+                                d = pts[2].y + d - (collisionBoxes.walls[*list].y0 - 10);
                                 arg1->y -= d;
                                 hit = 1;
                                 ret |= 4;
@@ -227,23 +227,22 @@ list++;
     if (arg1->x != 0.0f && arg1->z != 0.0f) {
         dx = pos.y;
         dz = 0.0f;
-        func_80067500(func_80067D04(func_80066FAC(arg1->x, arg1->z) * 180.0f / 3.14159265358979323846 - 90.0), &dx, &dz);
+        rotateVec2Deg(wrapAngleDeg(atan2Rad(arg1->x, arg1->z) * 180.0f / 3.14159265358979323846 - 90.0), &dx, &dz);
         to.x = pos.x + arg1->x + dx;
         to.z = pos.z + arg1->z + dz;
         to.y = pos.y = arg0->pos.y;
-        if (func_800258E4(&pos, &to, 0)) {
+        if (moveBlocked(&pos, &to, 0)) {
             arg1->x = arg1->z = 0.0f;
         }
     }
     cell.x = (s16) pos.x + arg1->x;
     cell.z = (s16) pos.z + arg1->z;
-    func_8001F43C(&cell);
+    worldToCell(&cell);
     if (!func_8003DE34()) {
-        D_800A9238.cells[cell.y] |= 1;
+        pathCellFlagGrid.cells[cell.y] |= 1;
     }
     D_800BA8FA = 0;
     D_800A7A50 = 0;
     arg0->cell = cell.y;
     return ret;
 }
-

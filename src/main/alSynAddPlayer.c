@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alSynAddPlayer in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BB70 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001B2C0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -61,4 +61,3 @@ void alSynAddPlayer(void *arg0, void *arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = arg1;
     func_80076AA0(temp_v0);
 }
-

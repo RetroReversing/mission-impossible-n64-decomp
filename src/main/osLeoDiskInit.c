@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80022080 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -22,7 +22,7 @@
 extern u8 D_800BA904[];
 extern s32 D_800BA90C;
 extern s32 D_800BA910;
-extern s32 D_800A967C;
+extern s32 leoDiskBuffer;
 extern s32 __osPiTable;
 s32 bzero(void *, s32);
 s32 __osDisableInt(void);
@@ -49,9 +49,8 @@ void *osLeoDiskInit(void) {
     v = __osDisableInt();
     old = __osPiTable;
     __osPiTable = (s32)(p - 4);
-    D_800A967C = (s32)(p - 4);
+    leoDiskBuffer = (s32)(p - 4);
     *(s32 *)(p - 4) = old;
     __osRestoreInt(v);
     return p - 4;
 }
-

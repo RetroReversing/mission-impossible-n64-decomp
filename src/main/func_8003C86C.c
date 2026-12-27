@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 func_800334F8(s32, s32, s32, s32);          /* extern */
-u16 func_80033864(s32, s32, s32);                   /* extern */
-extern void *D_80093D58;
+u16 findAreaHeight(s32, s32, s32, s32);          /* extern */
+u16 floorHeightAt(s32, s32, s32);                   /* extern */
+extern void *shooterObj;
 extern void *D_80093D5C;
 extern u16 D_80093D8C;
-extern s32 D_80093EF4;
+extern s32 playerFlags;
 extern u16 D_80093F0A;
 
 void func_8003C86C(void) {
@@ -32,20 +32,19 @@ void func_8003C86C(void) {
     void *temp_a1;
 
     if (((*(u16 *)((s8 *)D_80093D5C + 0x6C)) == D_80093D8C) && ((*(u8 *)((s8 *)D_80093D5C + 0x6E)) != 0)) {
-        temp_a1 = (*(s32 **)((s8 *)D_80093D58 + 0x60));
-        D_80093EF4 &= 0xFF7FFFFF;
+        temp_a1 = (*(s32 **)((s8 *)shooterObj + 0x60));
+        playerFlags &= 0xFF7FFFFF;
         temp_s0 = D_80093F0A;
         do { if (temp_a1 != NULL) {
             D_80093F0A = ((*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_a1 + 4)) + 0xC)));
         } else if ((s16) temp_s0 == 0x7FFF) {
-            var_v0 = func_80033864((s32) (*(f32 *)((s8 *)D_80093D58 + 0x18)), (s32) (*(f32 *)((s8 *)D_80093D58 + 0x20)), (s32) (*(f32 *)((s8 *)D_80093D58 + 0x1C)));
+            var_v0 = floorHeightAt((s32) (*(f32 *)((s8 *)shooterObj + 0x18)), (s32) (*(f32 *)((s8 *)shooterObj + 0x20)), (s32) (*(f32 *)((s8 *)shooterObj + 0x1C)));
             D_80093F0A = var_v0;
         } else {
-            var_v0 = func_800334F8((s32) (*(f32 *)((s8 *)D_80093D58 + 0x18)), (s32) (*(f32 *)((s8 *)D_80093D58 + 0x20)), (s32) (*(f32 *)((s8 *)D_80093D58 + 0x1C)), 0xA);
+            var_v0 = findAreaHeight((s32) (*(f32 *)((s8 *)shooterObj + 0x18)), (s32) (*(f32 *)((s8 *)shooterObj + 0x20)), (s32) (*(f32 *)((s8 *)shooterObj + 0x1C)), 0xA);
             D_80093F0A = var_v0;
         } } while (0);
         temp_s0 -= D_80093F0A;
         (*(s16 *)((s8 *)D_80093D5C + 0x82)) = temp_s0;
     }
 }
-

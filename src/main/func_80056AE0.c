@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 int func_80046700(char *);
 s32 func_80046748(void *, s32);
-s32 func_8003D330();
+s32 getPlayer();
 s32 func_800467E0(s16, s16, s32);
 extern s8 *D_8008AF40;
 extern u16 D_800A91B4;
@@ -12,7 +12,7 @@ u16 func_80056AE0(void *arg0) {
     s32 p;
     u16 ret;
 
-    if (arg0 == (void *) func_8003D330()) {
+    if (arg0 == (void *) getPlayer()) {
         return D_800A91B4;
     }
     ret = 0;
@@ -26,4 +26,3 @@ u16 func_80056AE0(void *arg0) {
     }
     return ret;
 }
-

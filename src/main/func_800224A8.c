@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V3;
 struct Actor;
 typedef struct {
@@ -10,8 +10,8 @@ typedef struct Actor { s32 unk0; Box *box; u8 pad8[0x10]; V3 pos; u8 pad24[0x20]
 typedef struct {
     V3 a; V3 b; V3 ab; V3 hit; V3 p30; V3 p3C; V3 p48; f32 p54; V3 at; V3 d; f32 p70[4]; u16 kind; u16 p82; f32 p84; f32 ang; f32 len;
 } Ray;
-f32 func_800671E0(f32);
-f32 func_800672E0(f32);
+f32 cosRad(f32);
+f32 sinRad(f32);
 f32 sqrtf(f32);
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 #define TO_WORLD() \
@@ -99,8 +99,8 @@ V3 func_800224A8(Actor *arg0, Ray *ray, u8 arg2) {
     off.z = mid.z - owner->pos.z;
     mid.y = owner->pos.y;
     a = owner->angle * 3.14159265358979323846 / 180.0;
-    rot.x = func_800672E0(a);
-    rot.z = func_800671E0(a);
+    rot.x = sinRad(a);
+    rot.z = cosRad(a);
     rel.x = ray->a.x - mid.x;
     rel.z = ray->a.z - mid.z;
     p.x = rel.x * rot.z - rel.z * rot.x;
@@ -135,4 +135,3 @@ V3 func_800224A8(Actor *arg0, Ray *ray, u8 arg2) {
     }
     return ret;
 }
-

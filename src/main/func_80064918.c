@@ -1,17 +1,17 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { u16 count; u16 flags; s32 off[1]; } Hdr;
 typedef struct { Hdr *h; s32 time; u16 x; u16 y; } Rec;
 typedef struct { u16 w; u16 h; u16 x; u16 y; u8 data[1]; } Image;
-s32 *func_800689E0(void *, u32);
-s32 func_8006C364(void);
-Hdr *func_80068CF0(void *, s16);
+s32 *getBankInfo(void *, u32);
+s32 getFrameCount(void);
+Hdr *loadBank(void *, s16);
 void osWritebackDCache(void *, s32);
 u16 func_800635E0(s16);
 void func_80063858(s16, u16, Image **);
 extern void *D_8008C520;
-extern Rec *D_8008C524;
+extern Rec *radarBlips;
 
 #define PKT(p, a, b) { Gfx *_g = (p); _g->w0 = (a); _g->w1 = (b); }
 #define SHL(v, s, w) (((u32)(v) & ((1 << (w)) - 1)) << (s))
@@ -35,15 +35,15 @@ extern Rec *D_8008C524;
     SETTILESIZE(p, w, h); }
 
 static inline void touch(s16 id) {
-    D_8008C524[id].time = func_8006C364();
-    if (D_8008C524[id].h == 0) {
-        D_8008C524[id].h = func_80068CF0(D_8008C520, id);
-        osWritebackDCache(D_8008C524[id].h, *func_800689E0(D_8008C520, id));
+    radarBlips[id].time = getFrameCount();
+    if (radarBlips[id].h == 0) {
+        radarBlips[id].h = loadBank(D_8008C520, id);
+        osWritebackDCache(radarBlips[id].h, *getBankInfo(D_8008C520, id));
     }
 }
 static inline u16 getFlags(s16 id) {
     touch(id);
-    { Rec *r = &D_8008C524[id]; return r->h->flags; }
+    { Rec *r = &radarBlips[id]; return r->h->flags; }
 }
 static inline void getSize(s16 id, u16 *w, u16 *h) {
     Image *p;
@@ -59,18 +59,18 @@ static inline void getSize(s16 id, u16 *w, u16 *h) {
     }
 }
 static inline void getPos(s16 id, u16 *x, u16 *y) {
-    Rec *r = &D_8008C524[id];
+    Rec *r = &radarBlips[id];
     *x = r->x;
     *y = r->y;
 }
 static inline void getPalette(s16 id, Image **out) {
-    Rec *r = &D_8008C524[id];
+    Rec *r = &radarBlips[id];
     Hdr *h = r->h;
     *out = (Image *)((u8 *)h + h->off[0]);
 }
 static inline void getImage(s16 id, u16 i, Image **out) {
     Rec *r; Hdr *h; u16 n; s32 *t;
-    r = &D_8008C524[id]; h = r->h;
+    r = &radarBlips[id]; h = r->h;
     n = i;
     if (h->flags & 0x30) n++;
     t = h->off;
@@ -150,4 +150,3 @@ void func_80064918(Gfx **gfxp, s16 id, s16 x0, s16 y0, s16 x1, s16 y1, s16 alpha
     PKT(gfx++, 0xBA000602, 0);
     *gfxp = gfx;
 }
-

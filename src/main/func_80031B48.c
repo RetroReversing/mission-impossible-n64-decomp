@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Packet;
 typedef struct { f32 m[4][4]; } FMtx;
 typedef struct { s32 m[16]; } MtxL;
@@ -29,14 +29,14 @@ typedef struct {
     s8 type;
 } Rec;
 f32 func_8000EC98(void);
-void func_80067D7C(FMtx *, f32);
+void makeRotYMtxF(FMtx *, f32);
 u16 func_800635E0(s16);
 void func_80063764(s16);
 void func_80063928(s16, s16 *, s16 *);
 u16 func_8006395C(s16);
 void func_800638C8(s16, Tex **);
 void func_80063858(s16, s32, Tex **);
-void func_80068358(FMtx *, f32, f32, f32);
+void mtxSetTranslate(FMtx *, f32, f32, f32);
 void guMtxF2L(FMtx *, MtxL *);
 void osWritebackDCache(void *, s32);
 extern u8 D_80093AE6;
@@ -130,8 +130,8 @@ void func_80031B48(Packet **arg0, Rec *p) {
         PKT(0xBA000E02, 0x8000);
     }
     i = 0;
-    func_80067D7C(&m, func_8000EC98() - 180.0f);
-    func_80068358(&m, p->x, p->y, p->z);
+    makeRotYMtxF(&m, func_8000EC98() - 180.0f);
+    mtxSetTranslate(&m, p->x, p->y, p->z);
     guMtxF2L(&m, &p->mtx[D_80093AE6]);
     PKT(0x01040040, (u32) &p->mtx[D_80093AE6] - 0x80000000);
     osWritebackDCache(&p->mtx[D_80093AE6], 0x40);
@@ -184,4 +184,3 @@ void func_80031B48(Packet **arg0, Rec *p) {
     osWritebackDCache(v, (vp - v) * 0x40);
     *arg0 = gfx;
 }
-

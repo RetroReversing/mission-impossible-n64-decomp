@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } FV3;
 typedef struct { u32 w0, w1; } Packet;
 typedef struct { f32 m[4][4]; } FMtx;
@@ -12,13 +12,13 @@ typedef struct {
     s8 mB6;
     s8 mB7;
 } Rec;
-void func_8000ED7C(FV3 *);
-f32 func_80067D04(f32);
-u32 func_8006C364(void);
-void func_80062AD8(Rec *, s32);
-f32 func_80066FAC(f32, f32);
-f32 func_800671E0(f32);
-f32 func_800672E0(f32);
+void getCamLookVec(FV3 *);
+f32 wrapAngleDeg(f32);
+u32 getFrameCount(void);
+void addDepthSortEntry(Rec *, s32);
+f32 atan2Rad(f32, f32);
+f32 cosRad(f32);
+f32 sinRad(f32);
 void guLookAtF(FMtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void guMtxCatF(FMtx *, FMtx *, FMtx *);
 void guMtxIdentF(FMtx *);
@@ -54,11 +54,11 @@ void func_800306A4(Packet **arg0) {
     } else {
         D_80093BE8 = D_80093BE4;
     }
-    func_8000ED7C(&dir);
+    getCamLookVec(&dir);
     guLookAtF(&D_80093BF8, 0.0f, 0.0f, 0.0f, -dir.x, 0.0f, dir.z, 0.0f, 1.0f, 0.0f);
-    ang = func_80067D04(func_80066FAC(dir.y, __builtin_sqrtf(dir.x * dir.x + dir.z * dir.z)) * 180.0f / 3.14159265358979323846) * 3.14159265358979323846 / 180.0;
-    s = func_800672E0(ang);
-    c = func_800671E0(ang);
+    ang = wrapAngleDeg(atan2Rad(dir.y, __builtin_sqrtf(dir.x * dir.x + dir.z * dir.z)) * 180.0f / 3.14159265358979323846) * 3.14159265358979323846 / 180.0;
+    s = sinRad(ang);
+    c = cosRad(ang);
     guMtxIdentF(&D_80093C38);
     D_80093C38.m[0][0] = 1.0f;
     D_80093C38.m[1][1] = c;
@@ -75,7 +75,7 @@ void func_800306A4(Packet **arg0) {
     for (i = 0; i < D_80093AE0; p++, i++) {
         if (p->mB6 == 1) {
             if (p->mB4 > 0) {
-                u32 now = func_8006C364();
+                u32 now = getFrameCount();
                 u32 dt = now - p->mA0;
                 if (dt > p->mB2) {
                     dt = p->mB2;
@@ -83,11 +83,10 @@ void func_800306A4(Packet **arg0) {
                 p->mB4 -= dt;
                 p->mA0 = now;
             } else {
-                func_80062AD8(p, 2);
+                addDepthSortEntry(p, 2);
             }
         }
     }
     *arg0 = gfx;
     D_80093AE6 ^= 1;
 }
-

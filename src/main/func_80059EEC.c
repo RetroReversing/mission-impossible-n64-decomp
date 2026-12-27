@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80046710();
-s32 func_800629E0();
-extern void *D_800A98CC;
+s32 getSpot();
+s32 scriptStackTop();
+extern void *spotList;
 
 s16 func_80059EEC(s32 arg0, s32 arg1) {
-    return M2C_FIELD(func_80046710(D_800A98CC, func_800629E0(arg1, 2) & 0xFFFF), s16 *, 0xA);
+    return M2C_FIELD(getSpot(spotList, scriptStackTop(arg1, 2) & 0xFFFF), s16 *, 0xA);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B8F8(void *);                      /* extern */
+M2C_UNK taskPoolFree(void *);                      /* extern */
 
 typedef struct {
     u16 m0;
@@ -37,7 +37,7 @@ void func_8000E818(void *arg0) {
             do {
                 temp_a0 = M2C_FIELD((((var_s2 & 0xFFFF) * 0x10) + (((Rec_func_8000E818_arg0 *) arg0)->m8)), M2C_UNK **, 8);
                 if (temp_a0 != NULL) {
-                    func_8006B8F8(temp_a0);
+                    taskPoolFree(temp_a0);
                     *(s16 *)(((var_s2 & 0xFFFF) * 0x10) + (((Rec_func_8000E818_arg0 *) arg0)->m8)) = 0;
                     M2C_FIELD((((var_s2 & 0xFFFF) * 0x10) + (((Rec_func_8000E818_arg0 *) arg0)->m8)), s8 *, 2) = 0;
                     M2C_FIELD((((var_s2 & 0xFFFF) * 0x10) + (((Rec_func_8000E818_arg0 *) arg0)->m8)), s8 *, 3) = 0;
@@ -48,8 +48,7 @@ void func_8000E818(void *arg0) {
                 var_s2 += 1;
             } while ((u32) (var_s2 & 0xFFFF) < (u16) (((Rec_func_8000E818_arg0 *) arg0)->m0));
         }
-        func_8006B8F8((((Rec_func_8000E818_arg0 *) arg0)->m8));
+        taskPoolFree((((Rec_func_8000E818_arg0 *) arg0)->m8));
     }
-    func_8006B8F8(arg0);
+    taskPoolFree(arg0);
 }
-

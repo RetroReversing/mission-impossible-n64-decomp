@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,9 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8006CA34(s32);                             /* extern */
-M2C_UNK func_8006DB84(s32, s16, s16, s32, s32);     /* extern */
+M2C_UNK drawText(s32, s16, s16, s32, s32);     /* extern */
 
 void func_8005233C(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5) {
-    func_8006DB84(arg0, (s16) (arg1 + ((s32) (arg3 - (func_8006CA34(arg5) & 0xFFFF)) / 2)), (s16) (arg2 + ((s32) ((s16) arg4 + 7) / 2) + 1), arg5, 0);
+    drawText(arg0, (s16) (arg1 + ((s32) (arg3 - (func_8006CA34(arg5) & 0xFFFF)) / 2)), (s16) (arg2 + ((s32) ((s16) arg4 + 7) / 2) + 1), arg5, 0);
 }
-

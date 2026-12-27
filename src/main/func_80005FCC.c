@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80005B7C();               /* extern */
+M2C_UNK getAnimRootMotion();               /* extern */
 M2C_UNK func_80005E94(void *);                      /* extern */
 f32 func_80035F48(M2C_UNK);                         /* extern */
-M2C_UNK func_80067500(f32, void *, void *);         /* extern */
+M2C_UNK rotateVec2Deg(f32, void *, void *);         /* extern */
 extern u16 D_800892A0;
 
 void func_80005FCC(void *arg0, void *arg1) {
@@ -31,17 +31,17 @@ void func_80005FCC(void *arg0, void *arg1) {
     f32 temp_fv0;
     u16 temp_v1;
 
-    func_80005B7C(arg0 + 0x68);
+    getAnimRootMotion(arg0 + 0x68);
     temp_v1 = M2C_FIELD(arg0, u16 *, 0x62);
     if (temp_v1 != 0) {
         temp_fs0 = (f32) M2C_FIELD(arg0, u16 *, 0x60) / (f32) temp_v1;
-        func_80005B7C(arg0 + 0x88, sp10);
+        getAnimRootMotion(arg0 + 0x88, sp10);
         temp_ft0 = 1.0f - temp_fs0;
         M2C_FIELD(arg1, f32 *, 0) = (f32) ((temp_ft0 * M2C_FIELD(arg1, f32 *, 0)) + (temp_fs0 * sp10[0]));
         M2C_FIELD(arg1, f32 *, 4) = (f32) ((temp_ft0 * M2C_FIELD(arg1, f32 *, 4)) + (temp_fs0 * sp10[1]));
         M2C_FIELD(arg1, f32 *, 8) = (f32) ((temp_ft0 * M2C_FIELD(arg1, f32 *, 8)) + (temp_fs0 * sp10[2]));
     }
-    func_80067500(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xBC8), f32 *, 0x44), arg1, arg1 + 8);
+    rotateVec2Deg(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xBC8), f32 *, 0x44), arg1, arg1 + 8);
     func_80005E94(arg0);
     if (D_800892A0 != 0) {
         temp_fv0 = func_80035F48(0);
@@ -50,4 +50,3 @@ void func_80005FCC(void *arg0, void *arg1) {
         M2C_FIELD(arg1, f32 *, 8) = (f32) (M2C_FIELD(arg1, f32 *, 8) * temp_fv0);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_8000D4B4();
 s32 func_80027828();
 void func_80027A78();
@@ -13,22 +13,22 @@ void func_8006C9C8();
 s32 func_8000D014();
 s32 func_800277B4();
 s32 func_80047CF8();
-s32 func_80048CEC();
+s32 runSlideInText();
 s32 func_80052618();
 s32 func_800526AC();
 s32 func_80063A10();
-s32 func_8006C058();
+s32 beginFrameDl();
 s32 func_8006C0D8();
 s32 func_8006C2F0();
 s32 func_8006C3A4();
 s32 func_8006CA34();
-s32 func_8006DB84();
+s32 drawText();
 s32 func_8006E35C();
 s32 func_8006E530();
 extern char D_80089C98[];
 extern char D_8008A020[];
 extern char D_8008A880[];
-extern s8 D_8008AC2A;
+extern s8 menuButtonLatch;
 
 void func_8004E47C(void) {
     s32 sp18;
@@ -44,7 +44,7 @@ void func_8004E47C(void) {
     var_s2 = 1;
     func_8006E35C(func_80035DCC());
     var_s1 = 0x50;
-    func_80048CEC();
+    runSlideInText();
     var_s3 = 0;
     func_8000D4B4();
     func_80027A78();
@@ -82,7 +82,7 @@ block_5:
         func_8000D014(7, 0, 0);
         func_8006C2F0();
         func_800526AC(D_80089C98);
-        D_8008AC2A = 1;
+        menuButtonLatch = 1;
         if (*(s32 (**)())(D_8008A020 + var_s3) != NULL) {
             (*(s32 (**)())(D_8008A020 + var_s3))();
         }
@@ -92,7 +92,7 @@ block_5:
         func_800277B4(1, 0xA);
         var_s2 = 1;
     }
-    sp18 = func_8006C058();
+    sp18 = beginFrameDl();
     func_8006C3A4(&sp18);
     func_80063A10(&sp18, 0x34, 0xFF);
     func_8006C9A0(0xFF, 0xFF, 0xFF);
@@ -100,7 +100,7 @@ block_5:
         func_8006C9BC(var_s1);
         temp_s0 = 0x140 - (func_8006CA34(func_8002882C(0x29B)) & 0xFFFF);
         temp_s0_2 = (s32) ((temp_s0 + (temp_s0 >> 0x1F)) << 0xF) >> 0x10;
-        func_8006DB84(&sp18, temp_s0_2, 0xAF, func_8002882C(0x29B), 0);
+        drawText(&sp18, temp_s0_2, 0xAF, func_8002882C(0x29B), 0);
     }
     func_8006C0D8(sp18);
     if (!(func_80027828(2) & 0xFF)) {

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
 s32 f0;
 u8 pad4[8];
@@ -49,7 +49,7 @@ u8 padC5[5];
 u8 fCA;
 u8 fCB;
 } Obj;
-extern s32 D_800A316C;
+extern s32 audioFrameRate;
 extern s32 D_800A3178;
 extern s32 *D_800A3164;
 extern s32 D_800A3180;
@@ -73,7 +73,7 @@ s32 func_80071670(Obj *p, s32 number, s32 vol, s32 pan, s32 pri)
  p->fC4 = 0xFF;
  p->fB6 = 0xFF;
  p->f24 = 99.9f;
- p->f94 = p->fA0 = 0x6000 / D_800A316C;
+ p->f94 = p->fA0 = 0x6000 / audioFrameRate;
  p->fCA = 0;
  p->f92 = 1;
  p->fCB = 127;
@@ -105,4 +105,3 @@ s32 func_80071670(Obj *p, s32 number, s32 vol, s32 pan, s32 pri)
     p->f0 = p->f78 = D_800A3164[number];
     return p->f40;
 }
-

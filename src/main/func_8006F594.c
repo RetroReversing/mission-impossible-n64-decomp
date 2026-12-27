@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 void func_80071358(u8 *); /* matched callee */
 void func_80071638(s32 *, s32, s32); /* matched callee */
 s32 func_8007148C(void *, s32);                     /* extern */
-extern s32 D_800A3160;
+extern s32 audioChans;
 extern s32 D_800A3178;
 
 s32 func_8006F594(void *arg0) {
@@ -48,7 +48,7 @@ s32 func_8006F594(void *arg0) {
         __repair_rows: {
             temp_s2 = var_s3 * 4;
             if (*(s32 *)(temp_s2 + M2C_FIELD(arg0, u32 *, 4)) != 0) {
-                temp_s0 = D_800A3160 + (func_8007148C(arg0, var_s3) * 0x130);
+                temp_s0 = audioChans + (func_8007148C(arg0, var_s3) * 0x130);
                 func_80071358(temp_s0);
                 M2C_FIELD(temp_s0, M2C_UNK **, 0x70) = arg0;
                 temp_v0 = M2C_FIELD(arg0, s32 **, 8)[var_s3];
@@ -68,4 +68,3 @@ if (var_s3 < temp_s4) goto __repair_rows;
     }
     return temp_v1;
 }
-

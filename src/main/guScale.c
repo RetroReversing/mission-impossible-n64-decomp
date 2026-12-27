@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guScale in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guScale in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C910 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -48,4 +48,3 @@ void guScale(void *arg0, f32 arg1, f32 arg2, f32 arg3)
     m[15] = 1.0f;
     guMtxF2L(m, arg0);
 }
-

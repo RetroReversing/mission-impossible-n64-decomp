@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_8000E100(void);
 u16 func_8000E2E0(void);
 u8 func_80027828(s16);
@@ -12,10 +12,10 @@ void func_8006C9BC(u8);
 void func_800277B4(s16, s16);
 s32 func_80052618(s16 *);
 s32 func_800526AC(s16 *);
-s32 func_8005553C(s32 *, s8, s8);
+s32 drawOptionMenu(s32 *, s8, s8);
 s8 func_80055904(void);
 s32 func_80063A10(s32 *, s16, s32);
-s32 func_8006C058(void);
+s32 beginFrameDl(void);
 s32 func_8006C0D8(s32);
 s32 func_8006C2F0(void);
 s32 func_8006C3A4(s32 *);
@@ -43,12 +43,12 @@ s32 func_8003B390(s16 arg0) {
     func_800277B4(0, arg0);
     while (1) {
         func_8000E100();
-        sp10 = func_8006C058();
+        sp10 = beginFrameDl();
         func_8006C3A4(&sp10);
         func_80063A10(&sp10, D_800892E8[0], 0xFF);
         func_80063A10(&sp10, D_800892E8[3], 0xFF);
         func_80063A10(&sp10, D_800892E8[6], 0xFF);
-        func_8005553C(&sp10, n, i);
+        drawOptionMenu(&sp10, n, i);
         func_8006C0D8(sp10);
         if (arg0 != 0 && func_80027828(0)) {
             func_800277B4(0, arg0);
@@ -66,4 +66,3 @@ if (func_80048C68()) { if ((func_8000E2E0() & 0x8000) || (func_8000E2E0() & 0x40
     func_80048C1C(1);
     return ret;
 }
-

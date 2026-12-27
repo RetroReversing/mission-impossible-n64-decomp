@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern f64 D_80091138;
-extern s32 D_800A7B9C;
+extern s32 objFrameTime;
 
 void func_80001D68(void *arg0) {
     f64 var_fv1;
@@ -30,7 +30,7 @@ void func_80001D68(void *arg0) {
     temp_a1 = M2C_FIELD(arg0, M2C_UNK **, 4);
     temp_a2 = M2C_FIELD(temp_a1, u16 *, 0x1E);
     if (temp_a2 != 0) {
-        temp_v0 = D_800A7B9C - M2C_FIELD(arg0, s32 *, 0x4C);
+        temp_v0 = objFrameTime - M2C_FIELD(arg0, s32 *, 0x4C);
         var_fv1 = (f64) temp_v0;
         if (temp_v0 < 0) {
             var_fv1 += D_80091138;
@@ -38,4 +38,3 @@ void func_80001D68(void *arg0) {
         M2C_FIELD(temp_a1, f32 *, 0x20) = (f32) (M2C_FIELD(temp_a1, f32 *, 0x20) + ((f32) var_fv1 / (f32) temp_a2));
     }
 }
-

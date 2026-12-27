@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80056EB4(void *); /* matched callee */
-int func_80056F14(char *); /* matched callee */
+int listCount(char *); /* matched callee */
 void func_80056FFC(void *); /* matched callee */
 M2C_UNK func_8005A71C(s32, s32);                    /* extern */
 
@@ -30,7 +30,7 @@ void func_8005A5C8(s32 arg0) {
     var_s0 = 0;
     temp_s2 = arg0 + 0x24;
 loop_1:
-    if (var_s0 < func_80056F14(temp_s2)) {
+    if (var_s0 < listCount(temp_s2)) {
         func_8005A71C(arg0, var_s0 + 1);
         var_s0++;
         goto loop_1;
@@ -38,4 +38,3 @@ loop_1:
     func_80056EB4(temp_s2);
     func_80056FFC(arg0 + 8);
 }
-

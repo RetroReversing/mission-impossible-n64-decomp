@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8004E0CC in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D27C in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005301C in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -14,4 +14,3 @@ unsigned char *func_80071840(char *obj, unsigned char *src) {
     }
     return src;
 }
-

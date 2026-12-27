@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80053BBC(u8 *arg0, s16 arg1, s16 arg2, s16 arg3) {
     u8 *var_a0;
 
@@ -14,4 +14,3 @@ void func_80053BBC(u8 *arg0, s16 arg1, s16 arg2, s16 arg3) {
     *(s16 *)(var_a0 + 0x1A) = arg2;
     *(s16 *)(var_a0 + 0x1C) = arg3;
 }
-

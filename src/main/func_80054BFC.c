@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80005CCC in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F06C in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80005454 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
@@ -22,4 +22,3 @@ extern void *D_8009C760;
 void func_80054BFC(void) {
     func_8000E61C(D_8009C760);
 }
-

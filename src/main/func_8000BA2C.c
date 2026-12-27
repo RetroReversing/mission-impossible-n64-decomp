@@ -1,5 +1,4 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
 
 s32 func_8000BA2C(void *arg0)
 {
@@ -21,5 +20,3 @@ s32 func_8000BA2C(void *arg0)
   }
   return var_v0 == 0;
 }
-
-

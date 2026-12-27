@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8005AD90 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007DB70 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077D40 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -97,4 +97,3 @@ void func_80076690(void) {
     osCreateMesgQueue(&__osPiAccessQueue, &D_800A63B0, 1);
     osSendMesg(&__osPiAccessQueue, 0, 0);
 }
-

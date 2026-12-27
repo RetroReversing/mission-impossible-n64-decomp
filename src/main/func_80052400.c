@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 pad0[3]; u16 text; u16 padE; s32 pad10; } Item;
 typedef struct { Item *items; s32 pad4[4]; } Menu;
 typedef struct { u16 title; u16 pad2[2]; } Title;
 extern Menu D_8008AB38[];
-extern Title D_8008ABA0[];
-extern u8 D_800A9868;
-extern u8 D_800BADD8;
+extern Title menuTitles[];
+extern u8 lastMenuPart;
+extern u8 lastMenuSel;
 s32 func_80028820(s32, s32);
 void func_8006C9A0(u8, u8, u8);
 void func_8006C9BC(u8);
@@ -33,12 +33,12 @@ s32 func_80052400(s32 arg0, s32 arg1, s16 *arg2, u8 arg3) {
     s32 menu;
     s32 item;
 
-    func_800527D4(arg0, func_80028820(arg1, D_8008ABA0[D_800BADD8].title));
+    func_800527D4(arg0, func_80028820(arg1, menuTitles[lastMenuSel].title));
     func_8006C9A0(0x86, 0x9A, 0xFE);
     func_8006C9BC(arg3);
-    func_80027870(func_80028820(arg1, itemText(D_800BADD8, D_800A9868)));
-    menu = D_800BADD8;
-    item = D_800A9868;
+    func_80027870(func_80028820(arg1, itemText(lastMenuSel, lastMenuPart)));
+    menu = lastMenuSel;
+    item = lastMenuPart;
     if (hasText(menu, item)) {
         text = func_80028820(arg1, itemText(menu, item));
         func_8006E5CC(&x, &y);
@@ -62,4 +62,3 @@ s32 func_80052400(s32 arg0, s32 arg1, s16 *arg2, u8 arg3) {
     }
     return 1;
 }
-

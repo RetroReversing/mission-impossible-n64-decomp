@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8000E9E4 in NFL BLITZ (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80059D04 in NITRO64 (matched), with its names changed by decompdecomp */
 /* identical to func_80072FC4 in Wipeout 64 (local match library) (matched), with its names changed by decompdecomp */

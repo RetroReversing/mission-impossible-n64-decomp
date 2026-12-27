@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osSetGlobalIntMask in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80080280 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80084A50 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -59,13 +59,12 @@ typedef s32 M2C_UNK32;
 
 s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
-extern s32 D_8008F0F0;
+extern s32 leoIntrFlags;
 
 /* Adds mask to the global interrupt mask with interrupts disabled, then restores the previous interrupt state. */ void __osSetGlobalIntMask(s32 mask) {
     s32 saved;
 
     saved = __osDisableInt();
-    D_8008F0F0 |= mask;
+    leoIntrFlags |= mask;
     __osRestoreInt(saved);
 }
-

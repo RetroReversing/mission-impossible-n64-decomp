@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8002AF68();
-s32 func_8002B5CC();
-s32 func_8002BACC();
+s32 updateAndDrawPart();
+s32 drawParticle();
 
 void func_8002A8A8(s32 arg0, void *arg1) {
     u16 temp_v1;
@@ -31,11 +31,10 @@ void func_8002A8A8(s32 arg0, void *arg1) {
         return;
     }
     if (temp_v1 & 0x20) {
-        func_8002BACC();
+        drawParticle();
         return;
     }
     if (temp_v1 & 0x40) {
-        func_8002B5CC();
+        updateAndDrawPart();
     }
 }
-

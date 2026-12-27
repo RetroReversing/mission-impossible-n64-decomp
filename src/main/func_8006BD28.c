@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Node { struct Node *next; struct Node *prev; unsigned flag:8; unsigned size:24; s32 extra; } Node;
 extern s32 D_80000318;
 extern Node *D_8008E6B0;
@@ -28,4 +28,3 @@ u32 func_8006BD28(void) {
     }
     return best;
 }
-

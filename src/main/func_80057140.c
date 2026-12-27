@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s16 func_80057878(s32, s32, s32);
 s16 func_80057898(s32, s32, s32);
 s16 func_800578B8(s32, s32, s32);
@@ -16,9 +16,9 @@ s16 func_80057C38(s32, s32, s32);
 s16 func_80057C94(s32, s32, s32);
 s16 func_80057CE8(s32, s32, s32);
 s16 func_80057D3C(s32, s32, s32);
-s16 func_80057DB8(s32, s32, s32);
-s16 func_80058260(s32, s32, s32);
-s16 func_80058598(s32, s32, s32);
+s16 getRefDistance(s32, s32, s32);
+s16 checkActorSight(s32, s32, s32);
+s16 checkSightCondition(s32, s32, s32);
 s16 func_8005891C(s32, s32, s32);
 s16 func_80058A10(s32, s32, s32);
 s16 func_80058A88(s32, s32, s32);
@@ -72,11 +72,11 @@ s16 func_8005A074(s32, s32, s32);
 s16 func_8005A094(s32, s32, s32);
 s16 func_8005A0B4(s32, s32, s32);
 s16 func_8005A0D8(s32, s32, s32);
-s16 func_800629E0(s32, s32);
+s16 scriptStackTop(s32, s32);
 
 s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     s16 r = 0;
-    u16 op = func_800629E0(arg1, 1);
+    u16 op = scriptStackTop(arg1, 1);
 
     switch (op) {
     case 0x1B: r = func_80057878(arg0, arg1, arg2); break;
@@ -91,8 +91,8 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x8: r = func_80057C94(arg0, arg1, arg2); break;
     case 0x9: r = func_80057CE8(arg0, arg1, arg2); break;
     case 0x7: r = func_80057D3C(arg0, arg1, arg2); break;
-    case 0xA: r = func_80057DB8(arg0, arg1, arg2); break;
-    case 0xB: r = func_80058260(arg0, arg1, arg2); break;
+    case 0xA: r = getRefDistance(arg0, arg1, arg2); break;
+    case 0xB: r = checkActorSight(arg0, arg1, arg2); break;
     case 0xC: r = func_8005891C(arg0, arg1, arg2); break;
     case 0xD: r = func_80058A10(arg0, arg1, arg2); break;
     case 0xF: r = func_80058A88(arg0, arg1, arg2); break;
@@ -149,9 +149,8 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x43: r = func_8005A074(arg0, arg1, arg2); break;
     case 0x44: r = func_8005A094(arg0, arg1, arg2); break;
     case 0x45: r = func_8005A0B4(arg0, arg1, arg2); break;
-    case 0x46: r = func_80058598(arg0, arg1, arg2); break;
+    case 0x46: r = checkSightCondition(arg0, arg1, arg2); break;
     case 0x47: r = func_8005A0D8(arg0, arg1, arg2); break;
     }
     return r;
 }
-

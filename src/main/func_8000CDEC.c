@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 id; void *pos; u16 sound; u16 delay; } Slot;
 extern Slot D_80093900[];
 extern u8 D_80086237;
@@ -57,4 +57,3 @@ func_8006FA68(D_80093900[i].id, vol);
         }
     }
 }
-

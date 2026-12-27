@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s8 func_8003B1A8(s32);
-s32 func_80051294(s32);
-s8 func_8005186C(s32);
+s32 runSelectMenu(s32);
+s8 runMenuInfoScreen(s32);
 
 s32 func_80049870(void) {
     s16 n = 0;
@@ -22,7 +22,7 @@ s32 func_80049870(void) {
             }
             break;
         case 1:
-            r = func_80051294(2);
+            r = runSelectMenu(2);
             if (r & 0x4000) {
                 n--;
             } else if (r & 0x8000) {
@@ -32,7 +32,7 @@ s32 func_80049870(void) {
             }
             break;
         case 2:
-            if (func_8005186C(2) == -1) {
+            if (runMenuInfoScreen(2) == -1) {
                 n--;
                 break;
             }
@@ -40,4 +40,3 @@ s32 func_80049870(void) {
         }
     }
 }
-

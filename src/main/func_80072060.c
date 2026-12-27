@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in stream_op_read in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct { u8 pad40[0x40]; s32 x40; s32 x44; u8 pad48[0x2c]; s32 x74; u8 pad78[0x3c]; u8 b4; u8 b5; } OpState;
 extern s32 func_8006F79C(s32, s32, s32, s32, s32);
 extern u8 D_8009B0C0[];
-extern s32 D_800A3158;
+extern s32 audioVoiceCount;
 
 /* Reads one opcode from m (two bytes when the top bit of the first is set),
  * runs it through func_8006F79C with this state's b4/b5 bytes, and if that
@@ -29,7 +29,7 @@ void *func_80072060(OpState *op, u8 *m)
  handle = func_8006F79C(code, b4, b5, 0, old);
  op->x44--;
  if (handle) {
-  count = D_800A3158;
+  count = audioVoiceCount;
   p = *(u8 **)(D_8009B0C0 + 0x80a0);
   i = 0;
   if (count > 0) {
@@ -46,4 +46,3 @@ void *func_80072060(OpState *op, u8 *m)
  }
  return m;
 }
-

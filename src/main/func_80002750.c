@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x; f32 y; f32 z; } V3;
 typedef struct { s16 x; s16 y; s16 z; } S3;
 typedef struct { s32 unk0; S3 bmin; S3 bmax; u8 p10[0x26]; S3 amin; S3 amax; u8 p42[0x46]; S3 cmin; S3 cmax; } Anim;
@@ -10,23 +10,23 @@ typedef struct Ent {
 typedef V3 Dir;
 void func_8000EC48(f32 *, f32 *, f32 *);
 void func_80012D2C(Dir *);
-Ent **func_80003620(void);
+Ent **getActorList(void);
 s16 *func_80056A50(void);
 void func_800272B0(s32);
 void func_800272E4(s32);
-void func_800627F4(void *, s32, s32);
+void taskSetFlag(void *, s32, s32);
 void func_8000375C(Ent *);
 u16 func_80003A04(Ent *);
 s16 func_80056A5C(void);
 s16 *func_80056744(s16);
 s16 func_8005A168(void *);
-void func_80062818(void *);
-u32 func_8006C364(void);
-void func_80026390(Ent *, f32);
+void taskReset(void *);
+u32 getFrameCount(void);
+void updateArcProjectile(Ent *, f32);
 u8 func_800344B8(s16, s16, s16, s16);
-Ent *func_8003D330(void);
+Ent *getPlayer(void);
 u8 func_80026874(Ent *);
-u8 func_80012E74(s32, V3 *, V3 *, Dir *);
+u8 boxInViewCone(s32, V3 *, V3 *, Dir *);
 extern Ent *D_80086190;
 extern Ent *D_80086198;
 extern Ent *D_8008619C;
@@ -59,7 +59,7 @@ void func_80002750(void) {
     func_8000EC48(&cam.x, &cam.y, &cam.z);
     func_80012D2C(&dir);
     base = D_80086190;
-    out = func_80003620();
+    out = getActorList();
     ids = func_80056A50();
     D_80093844 = 0;
     func_800272B0(0);
@@ -73,7 +73,7 @@ void func_80002750(void) {
         }
         if (flag(o, 0x20)) {
             if (!flag(o, 0x10)) {
-                func_800627F4(o->id, 1, 1);
+                taskSetFlag(o->id, 1, 1);
                 o->flags |= 0x10;
                 if (!flag2(o, 2)) {
                     o->flags2 |= 2;
@@ -99,13 +99,13 @@ void func_80002750(void) {
             }
         }
         if (!flag2(o, 0x20) && !flag(o, 1) && found == 1) {
-            func_800627F4(o->id, 1, 0);
+            taskSetFlag(o->id, 1, 0);
             if (func_8005A168(o->id) == 1 && flag(o, 0x10)) {
-                func_80062818(o->id);
+                taskReset(o->id);
             }
             o->flags &= 0xFFEF;
         } else {
-            func_800627F4(o->id, 1, 1);
+            taskSetFlag(o->id, 1, 1);
             o->flags |= 0x10;
             if (!found) {
                 continue;
@@ -133,7 +133,7 @@ void func_80002750(void) {
                 }
             case 2:
                 if (flag(o, 0x40)) {
-                    func_80026390(o, func_8006C364() - o->time);
+                    updateArcProjectile(o, getFrameCount() - o->time);
                 }
                 { Anim *an = o->anim;
                 lo.x = an->cmin.x; lo.y = an->cmin.y; lo.z = an->cmin.z;
@@ -156,7 +156,7 @@ void func_80002750(void) {
                 if (d.y < o->range) {
                     if (flag2(o, 0x100)) {
                         if ((o->type == 1 || o->type == 4) && o->dist < o->near) {
-                            if (ABS(func_8003D330()->pos.y - o->pos.y) < 150.0f && func_80026874(o)) {
+                            if (ABS(getPlayer()->pos.y - o->pos.y) < 150.0f && func_80026874(o)) {
                                 func_800272B0(1);
                                 if (D_80086198 == NULL || o->dist < D_80086198->dist) {
                                     D_80086198 = o;
@@ -175,7 +175,7 @@ void func_80002750(void) {
                     }
                     d.x = lo.x; d.y = lo.y; d.z = lo.z;
                     e.x = hi.x; e.y = hi.y; e.z = hi.z;
-                    if (func_80012E74(full, &d, &e, &dir) && !(o->type == 2 && flag2(o, 0x200)) && !(o->type == 1 && flag2(o, 0x200)) && !(o->type == 0 && flag2(o, 0x200))) {
+                    if (boxInViewCone(full, &d, &e, &dir) && !(o->type == 2 && flag2(o, 0x200)) && !(o->type == 1 && flag2(o, 0x200)) && !(o->type == 0 && flag2(o, 0x200))) {
                         o->flags |= 2;
                     } else { clr(o, 2); }
                 } else { clr(o, 2); }
@@ -183,4 +183,3 @@ void func_80002750(void) {
         } else { clr(o, 2); }
     }
 }
-

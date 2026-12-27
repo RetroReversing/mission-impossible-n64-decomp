@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8005CBDC in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80023934 in Supercross (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8040E964 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
@@ -25,13 +25,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B8F8(s32);                         /* extern */
+M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 D_80088DB8;
 
 void func_80035E04(void) {
     if (D_80088DB8 != 0) {
-        func_8006B8F8(D_80088DB8);
+        taskPoolFree(D_80088DB8);
         D_80088DB8 = 0;
     }
 }
-

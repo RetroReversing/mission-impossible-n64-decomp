@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y, z; } V3;
 typedef struct { V3 a; V3 b; } Box;
 struct Obj;
@@ -10,9 +10,9 @@ typedef struct { s32 m0; Item *m4; } Level;
 void func_80029670(s32);
 s32 func_80028934(Shape *);
 Level *func_80046C6C(void);
-void *func_8006B790(s32);
+void *taskAlloc(s32);
 f32 sqrtf(f32);
-void func_80082DC0(void *, s32, s32);
+void memset(void *, s32, s32);
 extern s32 *D_80093AC8;
 extern Box *D_80093AD0;
 
@@ -24,8 +24,8 @@ void func_80029284(Obj *arg0) {
 
     id = arg0->m13;
     item = &func_80046C6C()->m4[id];
-    s = func_8006B790(0xB0);
-    func_80082DC0(s, 0, 0xB0);
+    s = taskAlloc(0xB0);
+    memset(s, 0, 0xB0);
     s->idx = D_80093AC8[id];
     arg0->m4 = s;
     s->mA8 = arg0;
@@ -42,4 +42,3 @@ void func_80029284(Obj *arg0) {
     func_80028934(s);
     func_80029670(id);
 }
-

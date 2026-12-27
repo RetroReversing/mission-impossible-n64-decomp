@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_554a40ea2961faf692d9.h"
-#line 1 "func.c"
+#include "common_local_source_1267015354002.h"
+
 /* adapted from similar verified C in sqrt in CruisnExotica (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in sqrt in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
 /* identical to sqrt in RUGRATS IN PARIS, a same-name donor (verified ROM source) (matched), with its names changed by decompdecomp */
@@ -54,4 +54,3 @@ double func_800837F0(int, char *, double, double, double);
     result.w.hi = ( result.w.hi & 0x800FFFFF  ) | ( ( ( resultExp + 0x3FF  ) & 0x7FF ) << 20 );
     return result.d;
 }
-

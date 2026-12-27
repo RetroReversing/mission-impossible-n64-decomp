@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80028820(s32, s32);
 s32 func_8002882C(s32);
 void func_8005227C(s32, s32, s32, s16, s32, s32);
@@ -9,7 +9,7 @@ void func_8006C9BC(u8);
 s32 func_8004C1E0(s32 *, s16, s32);
 s32 func_800527D4(s32 *, s32);
 s32 func_80063A10(s32 *, s16, s32);
-s32 func_8006C058();
+s32 beginFrameDl();
 s32 func_8006C0D8(s32);
 s32 func_8006C3A4(s32 *);
 s32 func_8006C494(s32 *);
@@ -24,8 +24,8 @@ extern s16 D_80089BBC;
 extern s16 D_80089BC2;
 extern s16 D_80089BC8;
 extern s16 D_80089BCE;
-extern s32 D_8008ABA0;
-extern u8 D_800BADD8;
+extern s32 menuTitles;
+extern u8 lastMenuSel;
 
 void func_8004C3FC(u8 *arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4) {
     s32 sp18;
@@ -34,7 +34,7 @@ void func_8004C3FC(u8 *arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4) {
     s32 off;
     s32 t;
 
-    sp18 = func_8006C058();
+    sp18 = beginFrameDl();
     func_8006C494(&sp18);
     func_8006C3A4(&sp18);
     func_80063A10(&sp18, D_80089BCE, 0xFF);
@@ -66,7 +66,6 @@ void func_8004C3FC(u8 *arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4) {
     if (arg2 & 0xFF) {
         func_8004C1E0(&sp18, arg3, 0x1FA);
     }
-    func_800527D4(&sp18, func_80028820(arg4, *(u16 *)((u8 *)&D_8008ABA0 + (D_800BADD8 * 6))));
+    func_800527D4(&sp18, func_80028820(arg4, *(u16 *)((u8 *)&menuTitles + (lastMenuSel * 6))));
     func_8006C0D8(sp18);
 }
-

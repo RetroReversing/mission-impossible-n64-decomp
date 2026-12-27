@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,23 +21,22 @@ extern f32 m2c_fbits;
 s32 func_800299D8();
 s32 func_800303AC();
 s32 func_80035F80();
-void *func_80068CF0();
-s32 func_8006B8F8();
-extern s32 D_800A98C0;
+void *loadBank();
+s32 taskPoolFree();
+extern s32 pathMaxLen;
 
 void func_80029974(s32 arg0) {
     u16 temp_v0_2;
     void *temp_v0;
 
-    temp_v0 = func_80068CF0(arg0, 0xA);
+    temp_v0 = loadBank(arg0, 0xA);
     func_800299D8(M2C_FIELD(temp_v0, u16 *, 0));
     func_80035F80(M2C_FIELD(temp_v0, u16 *, 4));
     func_800303AC(M2C_FIELD(temp_v0, u16 *, 2));
     temp_v0_2 = M2C_FIELD(temp_v0, u16 *, 0xA);
-    D_800A98C0 = (s32) temp_v0_2;
+    pathMaxLen = (s32) temp_v0_2;
     if (temp_v0_2 == 0) {
-        D_800A98C0 = 0x32;
+        pathMaxLen = 0x32;
     }
-    func_8006B8F8(temp_v0);
+    taskPoolFree(temp_v0);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _freePVoice in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C364 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80017E94 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -46,4 +46,3 @@ void _freePVoice(void *pool, void *voice) {
     alUnlink(voice);
     alLink(voice, (void **)((s8 *)pool + 0x14));
 }
-

@@ -1,16 +1,15 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
-extern s32 D_80093EF4;
+#include "common.h"
+
+extern s32 playerFlags;
 
 void func_8003C4EC(s32 arg0) {
     s32 var_v0;
     s32 mask = ~0x80;
 
     if (arg0 & 0xFF) {
-        var_v0 = D_80093EF4 | 0x80;
+        var_v0 = playerFlags | 0x80;
     } else {
-        var_v0 = D_80093EF4 & mask;
+        var_v0 = playerFlags & mask;
     }
-    D_80093EF4 = var_v0;
+    playerFlags = var_v0;
 }
-

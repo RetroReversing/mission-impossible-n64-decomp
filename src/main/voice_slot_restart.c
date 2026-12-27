@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8008E3C4 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80054B04 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80065B7C in Gex 3 Deep Cover Gec (matched), with its names changed by decompdecomp */
@@ -21,15 +21,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK alSynStartVoice(M2C_UNK *, s32, s32);       /* extern */
 M2C_UNK alSynStopVoice(M2C_UNK *, s32);             /* extern */
-extern s32 D_800A315C;
-extern M2C_UNK D_800A94B8;
+extern s32 audioVoices;
+extern M2C_UNK audioSynth;
 
 void voice_slot_restart(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 193) != 0) {
-        alSynStopVoice(&D_800A94B8, D_800A315C + (arg1 * 0x1C));
+        alSynStopVoice(&audioSynth, audioVoices + (arg1 * 0x1C));
     }
     M2C_FIELD(arg0, u8 *, 193) = 1U;
-    alSynStartVoice(&D_800A94B8, D_800A315C + (arg1 * 0x1C), M2C_FIELD(arg0, s32 *, 4));
+    alSynStartVoice(&audioSynth, audioVoices + (arg1 * 0x1C), M2C_FIELD(arg0, s32 *, 4));
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
-

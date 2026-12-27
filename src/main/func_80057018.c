@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef s32 (*ReadFn)(s32, void *, s32, s32);
 extern ReadFn D_8008C518;
 void func_80057138(const char *);
@@ -26,4 +26,3 @@ s32 func_80057018(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x14) = *(s32 *)(arg0 + 0x18) + *(u16 *)(arg0 + 8) * 4 + *(u16 *)(arg0 + 8) * 2;
     return 1;
 }
-

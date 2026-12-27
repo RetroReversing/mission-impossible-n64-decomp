@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s32 m[16]; } MtxL;
 typedef struct { u32 *dl; u32 pad4; MtxL mtx[2]; u8 pad88[0xC]; u16 cur; } Anim;
@@ -7,7 +7,7 @@ typedef struct { s32 unk0; Anim *anim; u8 pad8[0xB]; u8 id; u8 pad14[4]; f32 x; 
 u8 func_800025F0(void *, s32);
 void offsetObjectPosition(void *, f32, f32, f32);
 u32 *func_80054F14(u8);
-void func_80067D7C(void *, void *);
+void makeRotYMtxF(void *, void *);
 void guMtxF2L(void *, void *);
 void osWritebackDCache(void *, s32);
 
@@ -18,7 +18,7 @@ void func_80001F70(Cmd **arg0, Obj *arg1) {
 
     if ((anim->dl = func_80054F14(arg1->id)) != NULL) {
         g = *arg0;
-        func_80067D7C(m, arg1->rot);
+        makeRotYMtxF(m, arg1->rot);
         offsetObjectPosition(m, arg1->x, arg1->y, arg1->z);
         guMtxF2L(m, &anim->mtx[anim->cur]);
         osWritebackDCache(&anim->mtx[anim->cur], 0x40);
@@ -35,4 +35,3 @@ void func_80001F70(Cmd **arg0, Obj *arg1) {
         *arg0 = g;
     }
 }
-

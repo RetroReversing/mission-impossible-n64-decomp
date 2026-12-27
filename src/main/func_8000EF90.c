@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_8003A688(void);
 void func_8003C314(s32);
 void func_800166C4(void);
-extern u16 D_800BAB08;
+extern u16 camFlags;
 extern f32 D_800BAB50;
-extern u16 D_800BAB5C;
+extern u16 camMode;
 extern f32 D_800BAB60;
 extern s8 D_800BAB85;
 extern s8 D_800BAB88;
@@ -13,18 +13,18 @@ extern s8 D_800BAB88;
 void func_8000EF90(s16 arg0) {
     u16 *p;
 
-    if ((D_800BAB5C & 0x40) && (D_800BAB5C < 0x80)) {
+    if ((camMode & 0x40) && (camMode < 0x80)) {
         if (arg0 >= 0x41) {
             func_8003A688();
         }
     }
-    if (arg0 == 1 && D_800BAB5C == 0) {
+    if (arg0 == 1 && camMode == 0) {
         D_800BAB88 = 1;
     }
     D_800BAB85 = 0;
-    p = &D_800BAB5C;
+    p = &camMode;
     *p |= arg0;
-    D_800BAB08 |= 3;
+    camFlags |= 3;
     D_800BAB60 = 55.0f;
     if (arg0 == 0x20 || arg0 == 0x100) {
         func_8003C314(4);
@@ -32,4 +32,3 @@ void func_8000EF90(s16 arg0) {
     }
     func_800166C4();
 }
-

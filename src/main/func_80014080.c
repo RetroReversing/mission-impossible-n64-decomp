@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V;
 typedef struct {
     V eye;                  /* 0C */
@@ -36,21 +36,21 @@ typedef struct {
     V lookTo;               /* B0 */
     V probe;                /* BC */
 } Cam;
-extern Cam D_800BAB0C;
-extern u16 D_800BAB08;
+extern Cam camState;
+extern u16 camFlags;
 extern s16 D_800862A2;
 extern s16 D_800862A4;
 extern s16 D_800862A6;
 extern s32 D_800BAD1C;
-#define C D_800BAB0C
+#define C camState
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 u16 func_8000E2E0(void);
 u16 func_8000E2EC(void);
 u8 func_8003C348(s32);
-void func_80013C74(void);
+void updateCameraMode(void);
 void func_800166C4(void);
-s32 func_800258E4(f32 *, f32 *, u8);
-void func_80067500(f32, f32 *, f32 *);
+s32 moveBlocked(f32 *, f32 *, u8);
+void rotateVec2Deg(f32, f32 *, f32 *);
 void func_8006E5CC(s8 *, s8 *);
 void func_8003A688(void);
 void func_8003C314(s32);
@@ -69,7 +69,7 @@ static inline void start_mode(s16 arg0) {
     C.b85 = 0;
     p = &C.mode;
     *p |= arg0;
-    D_800BAB08 |= 3;
+    camFlags |= 3;
     C.fov = 55.0f;
     if (arg0 == 0x20 || arg0 == 0x100) {
         func_8003C314(4);
@@ -84,7 +84,7 @@ void func_80014080(void) {
     s16 i;
 
     if (!func_8003C348(0x100000)) {
-        func_80013C74();
+        updateCameraMode();
     }
     if (C.mode & 1) {
         if (C.b88 != 1 && (func_8000E2E0() & 0x20)) {
@@ -121,11 +121,11 @@ void func_80014080(void) {
                         i++;
                         dx = C.probe.x - C.eyeTo.x;
                         dz = C.probe.z - C.eyeTo.z;
-                        func_80067500(-10.0f, &dx, &dz);
+                        rotateVec2Deg(-10.0f, &dx, &dz);
                         C.probe.x = C.eyeTo.x + dx;
                         C.probe.y = C.look.y;
                         C.probe.z = C.eyeTo.z + dz;
-                    } while ((u8) func_800258E4(&C.probe.x, &C.eyeTo.x, 0) && i < 36);
+                    } while ((u8) moveBlocked(&C.probe.x, &C.eyeTo.x, 0) && i < 36);
                     if (i < 36) {
                         C.look.x = C.lookTo.x = C.probe.x;
                         C.look.z = C.lookTo.z = C.probe.z;
@@ -152,11 +152,11 @@ void func_80014080(void) {
                         i++;
                         dx = C.probe.x - C.eyeTo.x;
                         dz = C.probe.z - C.eyeTo.z;
-                        func_80067500(10.0f, &dx, &dz);
+                        rotateVec2Deg(10.0f, &dx, &dz);
                         C.probe.x = C.eyeTo.x + dx;
                         C.probe.y = C.look.y;
                         C.probe.z = C.eyeTo.z + dz;
-                    } while ((u8) func_800258E4(&C.probe.x, &C.eyeTo.x, 0) && i < 36);
+                    } while ((u8) moveBlocked(&C.probe.x, &C.eyeTo.x, 0) && i < 36);
                     if (i < 36) {
                         C.look.x = C.lookTo.x = C.probe.x;
                         C.look.z = C.lookTo.z = C.probe.z;
@@ -165,11 +165,11 @@ void func_80014080(void) {
                 if (func_8000E2EC() & 0x200) {
                     dx = C.look.x - C.eyeTo.x;
                     dz = C.look.z - C.eyeTo.z;
-                    func_80067500(-10.0f, &dx, &dz);
+                    rotateVec2Deg(-10.0f, &dx, &dz);
                     C.probe.x = C.eyeTo.x + dx;
                     C.probe.y = C.look.y;
                     C.probe.z = C.eyeTo.z + dz;
-                    if (!(u8) func_800258E4(&C.probe.x, &C.eyeTo.x, 0)) {
+                    if (!(u8) moveBlocked(&C.probe.x, &C.eyeTo.x, 0)) {
                         C.lookTo.x = C.probe.x;
                         C.lookTo.z = C.probe.z;
                         C.h5A = 2;
@@ -179,11 +179,11 @@ void func_80014080(void) {
                 if (func_8000E2EC() & 0x100) {
                     dx = C.look.x - C.eyeTo.x;
                     dz = C.look.z - C.eyeTo.z;
-                    func_80067500(10.0f, &dx, &dz);
+                    rotateVec2Deg(10.0f, &dx, &dz);
                     C.probe.x = C.eyeTo.x + dx;
                     C.probe.y = C.look.y;
                     C.probe.z = C.eyeTo.z + dz;
-                    if (!(u8) func_800258E4(&C.probe.x, &C.eyeTo.x, 0)) {
+                    if (!(u8) moveBlocked(&C.probe.x, &C.eyeTo.x, 0)) {
                         C.lookTo.x = C.probe.x;
                         C.lookTo.z = C.probe.z;
                         C.h5A = 2;
@@ -194,4 +194,3 @@ void func_80014080(void) {
         }
     }
 }
-

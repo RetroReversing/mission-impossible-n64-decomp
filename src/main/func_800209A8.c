@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u16 D_800A986A;
 
 void func_800209A8(f32 *arg0, f32 *arg1) {

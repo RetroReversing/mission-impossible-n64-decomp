@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V3;
 typedef struct { u8 pad0[0x18]; s16 x; s16 y; s16 z; } Body;
 struct Actor;
@@ -14,10 +14,10 @@ typedef struct Actor {
 s32 func_80002624(void *, s32);
 u16 func_8000EB20(void);
 s32 func_8003C348(s32);
-s32 func_8003D330(void);
+s32 getPlayer(void);
 void func_800209A8(f32 *, f32 *);
-f32 func_800671E0(f32);
-f32 func_800672E0(f32);
+f32 cosRad(f32);
+f32 sinRad(f32);
 
 static inline f32 beyond(f32 v, f32 h) {
     if (v < 0.0f) {
@@ -61,13 +61,13 @@ u8 func_80021504(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
     next.x = cur.x + arg3->x;
     next.z = cur.z + arg3->z;
     a = arg1->owner->angle * 3.14159265358979323846 / 180.0;
-    rot.x = func_800672E0(a);
-    rot.z = func_800671E0(a);
+    rot.x = sinRad(a);
+    rot.z = cosRad(a);
     d.x = next.x - mid.x;
     d.z = next.z - mid.z;
     rnext.x = d.x * rot.z - d.z * rot.x;
     rnext.z = d.x * rot.x + d.z * rot.z;
-    if (arg0 == (Actor *) func_8003D330() && (u8) func_8003C348(0x100000)) {
+    if (arg0 == (Actor *) getPlayer() && (u8) func_8003C348(0x100000)) {
         k = 0;
     } else {
         k = 10;
@@ -96,7 +96,7 @@ u8 func_80021504(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
         }
         return 0;
     }
-    if ((u8) func_8003C348(0x100000) && arg0 == (Actor *) func_8003D330()) {
+    if ((u8) func_8003C348(0x100000) && arg0 == (Actor *) getPlayer()) {
         w = arg4->x * rot.z - arg4->z * rot.x;
         if (w < 0.0f) {
             w = -w;
@@ -119,7 +119,7 @@ u8 func_80021504(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
     out.x = arg3->x;
     out.z = arg3->z;
     if (gap.x < size.x && gap.z < size.z) {
-        if ((arg1->flags & 2) && (arg0 == (Actor *) func_8003D330() || (u8) func_80002624(arg0, 2))) {
+        if ((arg1->flags & 2) && (arg0 == (Actor *) getPlayer() || (u8) func_80002624(arg0, 2))) {
             if (gap.x > gap.z) {
                 if (rcur.x < 0.0f) {
                     f32 p = size.x + 3.0f - gap.x;
@@ -150,4 +150,3 @@ u8 func_80021504(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
     }
     return 0;
 }
-

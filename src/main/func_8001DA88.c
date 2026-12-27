@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
-void *func_80068CF0(s32, s32);
+#include "common.h"
+
+void *loadBank(s32, s32);
 extern s32 D_800A9684;
 extern s16 D_800A984A;
 extern s32 D_800B9934;
-extern s32 D_800B9938;
-extern s32 *D_800B993C;
+extern s32 collisionBoxes;
+extern s32 *areaBoxLists;
 extern s8 D_800BA8FA;
 extern s8 D_800A7A50;
 extern s32 D_800A9844;
@@ -21,13 +21,13 @@ void func_8001DA88(s32 arg0) {
 
     D_800A9684 = -1;
     D_800A984A = 4;
-    temp = func_80068CF0(arg0, 9);
+    temp = loadBank(arg0, 9);
     p = &D_800B9934;
     *p = (s32) temp;
-    D_800B993C = temp + 3;
+    areaBoxLists = temp + 3;
     g = (s32 *) D_800B9934;
-    D_800B9938 = (s32) temp + g[2];
-    arr = D_800B993C;    i = 0;
+    collisionBoxes = (s32) temp + g[2];
+    arr = areaBoxLists;    i = 0;
     if (g[0] > 0) {
         do {
             *arr = *p + *arr;

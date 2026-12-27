@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0x54];
     f32 slope[3];
@@ -44,4 +44,3 @@ u8 *func_8007186C(SeqEnvelope *env, u8 *bytes) {
     env->slope[2] = 1.0 / (f64)(f32)count;
     return bytes;
 }
-

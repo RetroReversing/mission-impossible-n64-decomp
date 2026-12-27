@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alResampleParam in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E90C in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001A4EC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -106,4 +106,3 @@ s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
     }
     return 0;
 }
-

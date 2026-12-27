@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osResetGlobalIntMask in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800802C0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800849A0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -43,7 +43,7 @@
 /* adapted from similar verified C in __osResetGlobalIntMask in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 s32 __osDisableInt();
 s32 __osRestoreInt(s32);
-extern s32 D_8008F0F0;
+extern s32 leoIntrFlags;
 
 /* Clears the given interrupt bits in the global interrupt mask (keeping bits
  * 0x401 set), with interrupts disabled while the mask is changed. */
@@ -51,7 +51,6 @@ void __osResetGlobalIntMask(s32 mask) {
     s32 saved;
 
     saved = __osDisableInt();
-    D_8008F0F0 &= ~mask | 0x401;
+    leoIntrFlags &= ~mask | 0x401;
     __osRestoreInt(saved);
 }
-

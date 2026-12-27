@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osYieldThread in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007DF80 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80085210 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -64,4 +64,3 @@ void osYieldThread(void)
   func_8007A314(&__osRunQueue, 2);
   __osRestoreInt(saved);
 }
-

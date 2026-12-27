@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x; f32 y; f32 z; } V3f;
 typedef struct {
     u16 x0, y0, x1, y1;
@@ -16,26 +16,26 @@ typedef struct {
 } Path;
 typedef struct { s32 f0; s32 f4; Path *path; s32 fC; s16 f10; u8 f12; } Ent;
 typedef struct { f32 ox; s32 p1; f32 oz; s32 p2[5]; s32 size; } Grid;
-extern Grid D_800A9210;
-extern s32 D_800861B0;
-extern s32 D_8008620C;
-extern s32 D_800A98C0;
+extern Grid pathGrid;
+extern s32 pathGridWidth;
+extern s32 pathSearchGen;
+extern s32 pathMaxLen;
 extern s32 D_800B9928;
-void *func_8006B790(s32);
-void func_80082DC0(void *, s32, s32);
-f32 func_80003A14(void *);
-f32 func_80003A24(void *);
-s32 func_8000C314(f32);
-s32 func_8000C3A4(f32);
-s32 func_8000C434(s32, s32);
-void func_80008E44(s32);
-s32 func_80007768(Path *);
-u8 func_80008A88(Path *);
-void func_8000C488(s32, u16 *, u16 *);
-f32 func_80066FAC(f32, f32);
-f32 func_80067D04(f32);
-void func_80003C28(void *, s16, s16);
-void func_8000C00C(void *, Path *);
+void *taskAlloc(s32);
+void memset(void *, s32, s32);
+f32 getObjX(void *);
+f32 getObjZ(void *);
+s32 worldToCellX(f32);
+s32 worldToCellZ(f32);
+s32 pathCellIndex(s32, s32);
+void clearPathGrid(s32);
+s32 nudgePathTarget(Path *);
+u8 findPathRoute(Path *);
+void pathCellToXY(s32, u16 *, u16 *);
+f32 atan2Rad(f32, f32);
+f32 wrapAngleDeg(f32);
+void turnToAngle(void *, s16, s16);
+void stopPathing(void *, Path *);
 
 void func_80009A88(Ent *e, void *g, s32 arg2) {
     V3f a;
@@ -46,46 +46,45 @@ void func_80009A88(Ent *e, void *g, s32 arg2) {
 
     if (e->f12 == 0) {
         if (e->path == NULL) {
-            p = func_8006B790(sizeof(Path));
+            p = taskAlloc(sizeof(Path));
             e->path = p;
-            func_80082DC0(p, 0, sizeof(Path));
-            p->route = func_8006B790(D_800A98C0 * 2);
+            memset(p, 0, sizeof(Path));
+            p->route = taskAlloc(pathMaxLen * 2);
         }
         p = e->path;
         p->f18 = g;
         p->f1C = 0;
-        a.x = func_80003A14(e);
-        a.z = func_80003A24(e);
-        p->x0 = func_8000C314(a.x);
-        p->y0 = func_8000C3A4(a.z);
-        p->x1 = func_8000C314(func_80003A14(g));
-        p->y1 = func_8000C3A4(func_80003A24(g));
+        a.x = getObjX(e);
+        a.z = getObjZ(e);
+        p->x0 = worldToCellX(a.x);
+        p->y0 = worldToCellZ(a.z);
+        p->x1 = worldToCellX(getObjX(g));
+        p->y1 = worldToCellZ(getObjZ(g));
         if (e->f4 != 0) {
             p->f20 = arg2;
         } else {
             p->f20 = 0;
         }
         p->f24 = -1;
-        p->cell = func_8000C434(p->x1, p->y1);
-        func_80008E44(D_800B9928);
-        p->x1 = p->cell % D_800861B0;
-        p->y1 = p->cell / D_800861B0;
+        p->cell = pathCellIndex(p->x1, p->y1);
+        clearPathGrid(D_800B9928);
+        p->x1 = p->cell % pathGridWidth;
+        p->y1 = p->cell / pathGridWidth;
         p->n = 0;
-        if (func_80007768(p)) {
-            p->cell = func_8000C434(p->x1, p->y1);
-            D_8008620C = 0;
-            if (func_80008A88(p)) {
+        if (nudgePathTarget(p)) {
+            p->cell = pathCellIndex(p->x1, p->y1);
+            pathSearchGen = 0;
+            if (findPathRoute(p)) {
                 p->full = 1;
             }
         }
         if (p->n != 0) {
-            func_8000C488(p->route[1], &cx, &cy);
-            b.x = (f32)(cx * D_800A9210.size) + D_800A9210.ox + (f32)(D_800A9210.size / 2);
-            b.z = (f32)(cy * D_800A9210.size) + D_800A9210.oz + (f32)(D_800A9210.size / 2);
-            func_80003C28(e, func_80067D04(-(func_80066FAC(b.z - a.z, b.x - a.x) * 180.0f / 3.14159265358979323846) + 90.0), 0);
+            pathCellToXY(p->route[1], &cx, &cy);
+            b.x = (f32)(cx * pathGrid.size) + pathGrid.ox + (f32)(pathGrid.size / 2);
+            b.z = (f32)(cy * pathGrid.size) + pathGrid.oz + (f32)(pathGrid.size / 2);
+            turnToAngle(e, wrapAngleDeg(-(atan2Rad(b.z - a.z, b.x - a.x) * 180.0f / 3.14159265358979323846) + 90.0), 0);
         } else {
-            func_8000C00C(e, p);
+            stopPathing(e, p);
         }
     }
 }
-

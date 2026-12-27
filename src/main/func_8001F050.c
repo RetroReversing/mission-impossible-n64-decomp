@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 cx, cy, cz; f32 x0, y0, z0, x1, y1, z1; } B;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } S;
 s32 func_8001F050(B *p, S *s, f32 r) {
@@ -20,4 +20,3 @@ s32 func_8001F050(B *p, S *s, f32 r) {
     }
     return 1;
 }
-

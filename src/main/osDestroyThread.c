@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800840F0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
@@ -9,7 +9,7 @@
 /* identical to osDestroyThread in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009AB30 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80006E30 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pathCellFlags in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800106A0 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80048940 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80275838 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -106,4 +106,3 @@ done:
   }
   __osRestoreInt(savedIntLevel);
 }
-

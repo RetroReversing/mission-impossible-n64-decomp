@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guPerspectiveF in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007BED0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guPerspectiveF in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -31,8 +31,8 @@
 /* identical to func_8000DEC0 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007B410 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 extern void guMtxIdentF(float mf[4][4]);
-extern float func_80073A40(float angle);
-extern float func_80074BF0(float angle);
+extern float cosf(float angle);
+extern float sinf(float angle);
 void guPerspectiveF(float mf[4][4], u16 *perspNorm, float fovy, float aspect, float near, float far, float scale)
 {
 	float	cot;
@@ -41,7 +41,7 @@ void guPerspectiveF(float mf[4][4], u16 *perspNorm, float fovy, float aspect, fl
 	guMtxIdentF(mf);
 
 	fovy *= 3.1415926 / 180.0;
-	cot = func_80073A40 (fovy/2) / func_80074BF0 (fovy/2);
+	cot = cosf (fovy/2) / sinf (fovy/2);
 
 	mf[0][0] = cot / aspect;
 	mf[1][1] = cot;
@@ -64,4 +64,3 @@ void guPerspectiveF(float mf[4][4], u16 *perspNorm, float fovy, float aspect, fl
 	    }
 	}
 }
-

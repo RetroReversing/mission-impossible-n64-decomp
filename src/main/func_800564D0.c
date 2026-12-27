@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Packet;
 #define SH(v, s, w) ((u32) (((u32) (v) & ((1 << (w)) - 1)) << (s)))
 #define PKT(a, b) { Packet *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }
@@ -22,4 +22,3 @@ void func_800564D0(Packet **arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u8 r, 
     PKT(0xBA000602, 0);
     *arg0 = gfx;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80005CCC in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F06C in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80005454 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
@@ -16,10 +16,9 @@
 /* identical to func_800264FC in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80046234 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_8006B8F8(void *); /* matched callee */
+void taskPoolFree(void *); /* matched callee */
 extern void *D_8009DCF8;
 
 void func_80068614(void) {
-    func_8006B8F8(D_8009DCF8);
+    taskPoolFree(D_8009DCF8);
 }
-

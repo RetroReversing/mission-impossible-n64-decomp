@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Sub { u16 key; u8 flags; u8 pad[17]; } Sub;
 typedef struct Ent { u16 key; u8 flags; u8 pad[13]; Sub *subs; } Ent;
 
-extern Ent D_8008AB28[];
+extern Ent menuItems[];
 
 void *func_8004634C(void);
 void func_8000D9E0(u8, u8);
@@ -27,10 +27,10 @@ void func_8004F5B4(void) {
     s16 j;
 
     p = func_8004634C();
-    for (i = 0; D_8008AB28[i].key != 0; i++) {
-        D_8008AB28[i].flags &= 0xF8;
-        for (j = 0; D_8008AB28[i].subs[j].key != 0; j++) {
-            D_8008AB28[i].subs[j].flags &= 0xF8;
+    for (i = 0; menuItems[i].key != 0; i++) {
+        menuItems[i].flags &= 0xF8;
+        for (j = 0; menuItems[i].subs[j].key != 0; j++) {
+            menuItems[i].subs[j].flags &= 0xF8;
         }
     }
     func_8000D9E0(7, 7);
@@ -57,4 +57,3 @@ void func_8004F5B4(void) {
     p[0x10] = func_8003C2E4();
     *(B4 *)(p + 0x12) = D_80092124;
 }
-

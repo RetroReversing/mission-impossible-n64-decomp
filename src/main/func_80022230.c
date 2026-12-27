@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80002624(void *, s32);
-f32 func_80067D04(f32);
-f32 func_80066FAC(f32, f32);
-f32 func_800672E0(f32);
-s32 func_80067500(f32, f32 *, f32 *);
+f32 wrapAngleDeg(f32);
+f32 atan2Rad(f32, f32);
+f32 sinRad(f32);
+s32 rotateVec2Deg(f32, f32 *, f32 *);
 extern f64 D_800915B8;
 extern f64 D_800915C0;
 
@@ -60,16 +60,15 @@ s32 func_80022230(void *arg0, void *arg1, f32 *arg2, s32 arg3) {
     if (fs2 <= fs1) {
         return 1;
     }
-    ang = func_80066FAC(sp[0], sp[2]) * 180.0f;
+    ang = atan2Rad(sp[0], sp[2]) * 180.0f;
     k = D_800915B8;
-    t = func_800672E0((f32)(((f64)func_80067D04(func_80067D04((f32)((f64)ang / k)) - *arg2) * k) / D_800915C0));
+    t = sinRad((f32)(((f64)wrapAngleDeg(wrapAngleDeg((f32)((f64)ang / k)) - *arg2) * k) / D_800915C0));
     if (fs1 < fs2 * t * t) {
         return 0;
     }
-    func_80067500(-*arg2, &sp[0], &sp[2]);
+    rotateVec2Deg(-*arg2, &sp[0], &sp[2]);
     if (sp[2] < 0.0f) {
         return 0;
     }
     return 1;
 }
-

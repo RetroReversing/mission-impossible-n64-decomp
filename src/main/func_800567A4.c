@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 idx[16];
 } IdList;
 
 void func_8000EC48(f32 *, f32 *, f32 *);
-s32 func_8003D330(void);
+s32 getPlayer(void);
 s16 func_80046700(char *);
 s32 func_80046748(void *, u16);
 s16 func_80056A5C(void);
@@ -28,7 +28,7 @@ u16 func_800567A4(IdList *arg0) {
     s16 n;
     s16 old;
 
-    pos = (f32 *) func_8003D330();
+    pos = (f32 *) getPlayer();
     func_8000EC48(&x, &y, &z);
     D_800A91B4 = 0;
     saved = *arg0;
@@ -48,4 +48,3 @@ u16 func_800567A4(IdList *arg0) {
     }
     return n;
 }
-

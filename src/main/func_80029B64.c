@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y, z; } Pt3s;
 typedef struct {
     s32 pad0[0x20];
@@ -25,10 +25,10 @@ typedef struct {
     u16 flags;
 } Puff;
 
-f32 func_80067D04(f32);
-s32 func_8006C364(void);
+f32 wrapAngleDeg(f32);
+s32 getFrameCount(void);
 s32 guRandom(void);
-extern s32 D_80000300;
+extern s32 osTvType;
 extern Puff *D_800862F0;
 extern s32 D_800862F4;
 extern s32 D_80093AF8;
@@ -46,7 +46,7 @@ void func_80029B64(Pt3s *arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5)
     p->radius = arg2;
     p->pos = *arg0;
     p->size = arg3;
-    p->start = func_8006C364();
+    p->start = getFrameCount();
     p->used = 1;
     if (flags & 0x20) {
         p->life = 100;
@@ -108,9 +108,9 @@ void func_80029B64(Pt3s *arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5)
         f32 r = guRandom() % 90;
 
         if (r > 45.0f) {
-            p->angle = func_80067D04(arg1 + 90.0f + r);
+            p->angle = wrapAngleDeg(arg1 + 90.0f + r);
         } else {
-            p->angle = func_80067D04(arg1 + 90.0f - r);
+            p->angle = wrapAngleDeg(arg1 + 90.0f - r);
         }
     }
     p->rand1 = a;
@@ -129,7 +129,7 @@ void func_80029B64(Pt3s *arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5)
         s32 old;
         s32 j;
 
-        p->life = D_80000300 ? t * 6000 : t * 5000;
+        p->life = osTvType ? t * 6000 : t * 5000;
         old = D_800862F4;
         for (j = 0; j < 4; j++) {
             NEXT();
@@ -143,4 +143,3 @@ void func_80029B64(Pt3s *arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5)
     p->life = -1;
     NEXT();
 }
-

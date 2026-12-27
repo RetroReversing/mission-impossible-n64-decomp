@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y, z, flag, s, t; u8 r, g, b, a; } Vertex;
 typedef struct { u32 w0, w1; } Cmd;
 typedef struct { s16 x, y, z; } Pos;
@@ -9,7 +9,7 @@ extern Vertex *D_800B9954;
 extern Vertex D_800BA8B0[];
 extern u8 D_8008C480[];
 extern u8 D_8008C3F0[];
-s32 func_80033864(s32, s32, s32);
+s32 floorHeightAt(s32, s32, s32);
 u8 func_80046C78(void);
 void func_80076B40(void *, s32);
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (u32) (b); }
@@ -20,7 +20,7 @@ static inline s16 groundAt(Obj *o, s16 x, s16 z) {
     s16 r;
 
     if (h - g > 85.0f) {
-        r = func_80033864(x, z, h);
+        r = floorHeightAt(x, z, h);
     } else {
         r = g;
     }
@@ -63,4 +63,3 @@ void func_80056C24(Cmd **arg0, Obj *arg1) {
     D_800B9954 = (v < D_800BA8B0) ? v : D_800BA8B0 - 0xF0;
     *arg0 = g;
 }
-

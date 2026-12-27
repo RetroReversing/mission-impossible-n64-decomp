@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u16 D_8008C530[];
 
 static inline f32 arccos(f32 a) {
@@ -14,7 +14,7 @@ static inline f32 arccos(f32 a) {
     return D_8008C530[(u16)(u32)(a * 4095.0f)] * (1.0 / 32767.0);
 }
 
-f32 func_80066FAC(f32 arg0, f32 arg1) {
+f32 atan2Rad(f32 arg0, f32 arg1) {
     f32 v;
 
     if (arg1 == 0.0f && arg0 == 0.0f) {
@@ -26,4 +26,3 @@ f32 func_80066FAC(f32 arg0, f32 arg1) {
     }
     return v;
 }
-

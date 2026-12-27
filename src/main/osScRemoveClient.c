@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osScRemoveClient in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osScRemoveClient in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80027EA0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -79,5 +79,3 @@ void osScRemoveClient(void *arg0, s32 arg1)
   }
   func_80076AA0(temp_a0);
 }
-
-

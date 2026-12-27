@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,8 +22,8 @@ void alSynSetPitch(void *, void *, f32); /* matched callee */
 f32 func_80070F98(f32); /* matched callee */
 extern f64 D_80092F70;
 extern f64 D_80092F78;
-extern s32 D_800A315C;
-extern M2C_UNK D_800A94B8;
+extern s32 audioVoices;
+extern M2C_UNK audioSynth;
 
 typedef struct {
     char pad0[0x20];
@@ -67,7 +67,6 @@ void func_800708C8(void *arg0, s32 arg1, f32 arg2) {
             var_ft1_2 = 2.0f;
             (((Rec_func_800708C8_arg0 *) arg0)->mB3) = 0;
         }
-        alSynSetPitch(&D_800A94B8, D_800A315C + (arg1 * 0x1C), var_ft1_2);
+        alSynSetPitch(&audioSynth, audioVoices + (arg1 * 0x1C), var_ft1_2);
     }
 }
-

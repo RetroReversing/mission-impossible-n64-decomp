@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 id; s16 y; } Ent;
 extern Ent D_800A9870[];
 void func_8000E1D4(void);
@@ -13,15 +13,15 @@ void func_8006C9BC(s32);
 void func_800277B4(s16, s16);
 void func_80063480(s32);
 void func_80063A10(s32 *, s32, s32);
-s32 func_8006C058(void);
+s32 beginFrameDl(void);
 void func_8006C0D8(s32);
 void func_8006C2F0(void);
 void func_8006C3A4(s32 *);
 u16 func_8006CA34(void *);
-void func_8006DB84(s32 *, s16, s16, void *, s32);
+void drawText(s32 *, s16, s16, void *, s32);
 u16 func_8006E530(void);
 
-void func_800463CC(s16 arg0, u8 arg1, s16 arg2) {
+void runSaveMenu(s16 arg0, u8 arg1, s16 arg2) {
     s32 gfx;
     s16 i;
     s16 half;
@@ -41,15 +41,15 @@ void func_800463CC(s16 arg0, u8 arg1, s16 arg2) {
     }
     for (;;) {
         func_8000E1D4();
-        gfx = func_8006C058();
+        gfx = beginFrameDl();
         func_8006C3A4(&gfx);
         if (arg1) {
             func_80063A10(&gfx, 0xED, 0xFF);
         }
         for (i = 0; i < arg0; i++) {
-            func_8006DB84(&gfx, (0x140 - func_8006CA34(func_8002882C(D_800A9870[i].id))) / 2, D_800A9870[i].y, func_8002882C(D_800A9870[i].id), 0);
+            drawText(&gfx, (0x140 - func_8006CA34(func_8002882C(D_800A9870[i].id))) / 2, D_800A9870[i].y, func_8002882C(D_800A9870[i].id), 0);
         }
-        func_8006DB84(&gfx, (0x140 - func_8006CA34(func_8002882C(0x29B))) / 2, 0xB4, func_8002882C(0x29B), 0);
+        drawText(&gfx, (0x140 - func_8006CA34(func_8002882C(0x29B))) / 2, 0xB4, func_8002882C(0x29B), 0);
         if ((func_8000E2E0() & 0x1000) || (func_80027828(0) && arg2 != 0)) {
             func_8006C0D8(gfx);
             break;
@@ -63,4 +63,3 @@ void func_800463CC(s16 arg0, u8 arg1, s16 arg2) {
         func_80063520(0xED);
     }
 }
-

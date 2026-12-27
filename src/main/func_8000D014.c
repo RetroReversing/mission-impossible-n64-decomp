@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 id; void *pos; u16 sound; u16 delay; } Slot;
 extern Slot D_80093900[];
 extern u8 D_80086237;
-void *func_8003D330(void);
+void *getPlayer(void);
 s32 func_8006F79C(s32, s32, s32, s32, s16);
 void func_8000CA04(void *, u8 *, u8 *);
 void func_8006F9A0(s32, s32);
@@ -45,7 +45,7 @@ static inline u16 find_slot(u16 sound) {
 }
 
 static inline s16 prio(void *pos, u16 delay) {
-    if (delay == 0xFFFF || pos == func_8003D330() || pos == NULL) {
+    if (delay == 0xFFFF || pos == getPlayer() || pos == NULL) {
         return 0xFF;
     }
     return -1;
@@ -90,4 +90,3 @@ u16 func_8000D014(u16 arg0, void *arg1, u16 arg2) {
     }
     return slot;
 }
-

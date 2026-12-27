@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 button; s8 x; s8 y; u8 errno; } PadRec;
 typedef struct { u8 b[0x68]; } PfsRec;
 void osCreateMesgQueue(void *, void *, s32);
@@ -70,4 +70,3 @@ void func_8006ED4C(void) {
     }
     D_800A30FE = 1;
 }
-

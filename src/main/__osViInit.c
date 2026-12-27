@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osViInit in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80081E20 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osViInit in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -74,7 +74,7 @@
 /* identical to func_8003F210 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 unk0; s32 unk4; } R8;
 typedef struct { s16 unk0; s16 pad2; s32 pad4; R8 *unk8; s32 unkC; } V;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern u8 D_8008F3B0[];
 extern s16 D_8008F3B2;
 extern s32 D_8008F3B4;
@@ -97,9 +97,9 @@ extern void bzero(void *, s32);
     D_8008F3B2 = 1;
     D_8008F3E4 = 0x80000000;
     D_8008F3B4 = 0x80000000;
-    if (D_80000300 == 0) {
+    if (osTvType == 0) {
         D_8008F3E8 = (V *)D_800901C0;
-    } else if (D_80000300 == 2) {
+    } else if (osTvType == 2) {
         D_8008F3E8 = (V *)D_80090210;
     } else {
         D_8008F3E8 = (V *)D_80090170;
@@ -110,4 +110,3 @@ extern void bzero(void *, s32);
     *(volatile u32 *)0xA4400000 = 0;
     __osViSwapContext();
 }
-

@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 D_80086236;
 extern f32 D_800939C4;
 void func_8000EC48(f32 *, f32 *, f32 *);
 f32 func_8000EC98(void);
-f32 func_80067D04(f32);
-f32 func_80066FAC(f32, f32);
-void func_80067500(f32, f32 *, f32 *);
+f32 wrapAngleDeg(f32);
+f32 atan2Rad(f32, f32);
+void rotateVec2Deg(f32, f32 *, f32 *);
 
 typedef struct {
     u8 pad[0x18];
@@ -34,9 +34,9 @@ void func_8000CA04(PosObj *arg0, u8 *arg1, u8 *arg2) {
     }
     if (*arg1 != 0) {
         if ((D_80086236 == 0) && ((x != 0.0f) || (z != 0.0f))) {
-            func_80067500(-func_80067D04(func_8000EC98() - 180.0f), &x, &z);
-            ang = (func_80066FAC(x, z) * 180.0f) / 3.141592653589793;
-            ang = func_80067D04(ang - 90.0f);
+            rotateVec2Deg(-wrapAngleDeg(func_8000EC98() - 180.0f), &x, &z);
+            ang = (atan2Rad(x, z) * 180.0f) / 3.141592653589793;
+            ang = wrapAngleDeg(ang - 90.0f);
             if (ang > 180.0f) {
                 ang = 360.0f - ang;
             }
@@ -46,4 +46,3 @@ void func_8000CA04(PosObj *arg0, u8 *arg1, u8 *arg2) {
         }
     }
 }
-

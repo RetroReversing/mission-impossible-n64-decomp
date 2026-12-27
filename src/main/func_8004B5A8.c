@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 #define SET_ALPHA(a) do { func_8006C9BC(a); } while (0)
 typedef struct { u16 id; u8 flags; u8 pad[0x11]; } Ent;
 s32 func_8002882C(s32);
@@ -8,7 +8,7 @@ void func_80056300(s32, s16, s16, s16, s16, s32, s32, s32, s32);
 void func_8006C9A0(u8, u8, u8);
 void func_8006C9BC(u8);
 u16 func_8006CA34(s32);
-void func_8006DB84(s32, s16, s16, s32, s32);
+void drawText(s32, s16, s16, s32, s32);
 
 void func_8004B5A8(s32 arg0, Ent *arg1, u8 arg2, s16 arg3) {
     u16 i;
@@ -44,8 +44,7 @@ void func_8004B5A8(s32 arg0, Ent *arg1, u8 arg2, s16 arg3) {
         }
         if (!(arg1[i].flags & 0xE0)) {
             n++;
-            func_8006DB84(arg0, (0x8F - func_8006CA34(func_8002882C(arg1[i].id))) / 2 + 0x32, y, func_8002882C(arg1[i].id), 1);
+            drawText(arg0, (0x8F - func_8006CA34(func_8002882C(arg1[i].id))) / 2 + 0x32, y, func_8002882C(arg1[i].id), 1);
         }
     }
 }
-

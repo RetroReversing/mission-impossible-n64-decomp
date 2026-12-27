@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,12 +25,12 @@ s32 func_80028584(void); /* matched callee */
 u8 func_8003BE4C(void); /* matched callee */
 void func_800562E4(s8); /* matched callee */
 u8 func_800562F0(void); /* matched callee */
-M2C_UNK func_80026A68(s32);                         /* extern */
+M2C_UNK drawHudMeter(s32);                         /* extern */
 M2C_UNK func_80027610();                            /* extern */
 M2C_UNK func_8003BC4C(s32);                         /* extern */
 M2C_UNK func_8003BF9C();                            /* extern */
 M2C_UNK func_800421BC(s32);                         /* extern */
-M2C_UNK func_80055E40(s32);                         /* extern */
+M2C_UNK drawRadar(s32);                         /* extern */
 extern u8 D_800862C5;
 extern u8 D_80093A90;
 
@@ -44,7 +44,7 @@ void func_80027540(s32 arg0) {
     }
     func_80027610();
     func_8003BF9C();
-    func_80026A68(arg0);
+    drawHudMeter(arg0);
     if ((D_80093A90 != 0) && !(func_80028584() & 0xFF)) {
         func_800421BC(arg0);
     }
@@ -52,7 +52,6 @@ void func_80027540(s32 arg0) {
         func_8003BC4C(arg0);
     }
     if (func_800562F0() & 0xFF) {
-        func_80055E40(arg0);
+        drawRadar(arg0);
     }
 }
-

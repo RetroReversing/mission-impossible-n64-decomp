@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Ent {
     s32 active;
     u8 pad04[8];
@@ -10,8 +10,8 @@ typedef struct Ent {
     u16 h9E;
     u8 padA0[304 - 0xA0];
 } Ent;
-extern s32 D_800A3158;
-extern Ent *D_800A3160;
+extern s32 audioVoiceCount;
+extern Ent *audioChans;
 
 void func_8006F8A4(s32 flags, s32 speed) {
     u8 pad[1]; s32 old; s32 i; Ent *e;
@@ -21,8 +21,8 @@ void func_8006F8A4(s32 flags, s32 speed) {
         speed = 1;
     }
     i = 0;
-    e = D_800A3160;
-    for (; i < D_800A3158; i++, e++) {
+    e = audioChans;
+    for (; i < audioVoiceCount; i++, e++) {
         if (e->h9E != 0) {
             if (flags & 1) {
                 goto hit;
@@ -36,4 +36,3 @@ void func_8006F8A4(s32 flags, s32 speed) {
         e->h18 = speed;
     }
 }
-

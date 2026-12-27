@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s16 coss(s32);
 s16 sins(s32);
 
@@ -55,4 +55,3 @@ static inline void body(f32 *arg0, f32 arg1, f32 arg2) {
 void func_80068020(f32 *arg0, f32 arg1, f32 arg2) {
     body(arg0, arg1, arg2);
 }
-

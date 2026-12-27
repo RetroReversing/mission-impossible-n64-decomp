@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 void *func_800540A8(s32);                           /* extern */
-void *func_8006B790(M2C_UNK);                       /* extern */
-M2C_UNK func_80082DC0(void *, M2C_UNK, M2C_UNK);    /* extern */
+void *taskAlloc(M2C_UNK);                       /* extern */
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);    /* extern */
 
 void *func_8001D940(s32 arg0) {
     void *temp_v0;
@@ -30,11 +30,11 @@ void *func_8001D940(s32 arg0) {
     temp_v0 = func_800540A8(arg0 & 0xFFFF);
     if (temp_v0 != NULL)
     {
-        temp_v0_2 = func_8006B790(0x80);
+        temp_v0_2 = taskAlloc(0x80);
         M2C_FIELD(temp_v0, M2C_UNK **, 0xBC8) = temp_v0_2;
         if (temp_v0_2 != NULL)
         {
-            func_80082DC0(temp_v0_2, 0, 0x80);
+            memset(temp_v0_2, 0, 0x80);
             M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xBC8), M2C_UNK **, 4) = temp_v0;
             M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xBC8), s8 *, 0x12) = 0;
             M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xBC8), s8 *, 0x13) = 1;
@@ -47,4 +47,3 @@ void *func_8001D940(s32 arg0) {
     }
     return var_v0;
 }
-

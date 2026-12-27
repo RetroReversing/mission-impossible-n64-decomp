@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80003B3C(void *, s32);
 void func_8001D9F0(void *);
 void func_8005509C(void *);
-void func_800612E0(void *);
+void taskDeinit(void *);
 s32 func_80029284(void *, s32);
 s32 func_8003D100(void *);
-s32 func_800627F4(void *, s32, s32);
-s32 func_80082DC0(void *, s32, s32);
+s32 taskSetFlag(void *, s32, s32);
+s32 memset(void *, s32, s32);
 extern u8 *D_800861A0;
 extern u8 *D_80086190;
 extern s16 D_80093840;
@@ -23,7 +23,7 @@ void func_8000382C(u8 *arg0, s32 arg1, s32 arg2) {
     m = (s16)arg2;
     if (*(u8 **)(arg0 + 4) == NULL) {
         if (D_800861A0 != NULL) {
-            func_800612E0(D_800861A0);
+            taskDeinit(D_800861A0);
             D_800861A0 = NULL;
         }
         s0 = D_80086190 + (D_80093840 << 7);
@@ -68,9 +68,9 @@ void func_8000382C(u8 *arg0, s32 arg1, s32 arg2) {
             func_80003B3C(s0, 1);
             return;
         case 3:
-            func_800627F4(*(void **)s0, 1, 1);
+            taskSetFlag(*(void **)s0, 1, 1);
             D_800861A0 = *(u8 **)s0;
-            func_80082DC0(s0, 0, 0x80);
+            memset(s0, 0, 0x80);
             D_80093840 -= 1;
             return;
         case 4:

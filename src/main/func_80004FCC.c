@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z, w; } Quat;
-float func_80073A40(float);
-float func_80074BF0(float);
+float cosf(float);
+float sinf(float);
 void func_80004E40(s32, u16, f32 *);
-extern f32 D_80093858;
+extern f32 tiltAngle;
 
 static inline void quatSetZ(Quat *q, f32 angle) {
     f32 half = angle * 0.5;
 
-    q->w = func_80073A40(half);
-    q->z = func_80074BF0(half);
+    q->w = cosf(half);
+    q->z = sinf(half);
     q->y = 0.0f;
     q->x = 0.0f;
 }
@@ -18,16 +18,16 @@ static inline void quatSetZ(Quat *q, f32 angle) {
 static inline void quatSetX(Quat *q, f32 angle) {
     f32 half = angle * 0.5;
 
-    q->w = func_80073A40(half);
-    q->x = func_80074BF0(half);
+    q->w = cosf(half);
+    q->x = sinf(half);
     q->z = 0.0f;
     q->y = 0.0f;
 }
 
 static inline void quatRotX(Quat *out, f32 angle) {
     f32 half = angle * 0.5;
-    f32 c = func_80073A40(half);
-    f32 s = func_80074BF0(half);
+    f32 c = cosf(half);
+    f32 s = sinf(half);
     Quat q = *out;
 
     out->w = c * q.w - s * q.x;
@@ -38,8 +38,8 @@ static inline void quatRotX(Quat *out, f32 angle) {
 
 static inline void quatRotY(Quat *out, f32 angle) {
     f32 half = angle * 0.5;
-    f32 c = func_80073A40(half);
-    f32 s = func_80074BF0(half);
+    f32 c = cosf(half);
+    f32 s = sinf(half);
     Quat q = *out;
 
     out->w = c * q.w - s * q.y;
@@ -50,8 +50,8 @@ static inline void quatRotY(Quat *out, f32 angle) {
 
 static inline void quatRotZ(Quat *out, f32 angle) {
     f32 half = angle * 0.5;
-    f32 c = func_80073A40(half);
-    f32 s = func_80074BF0(half);
+    f32 c = cosf(half);
+    f32 s = sinf(half);
     Quat q = *out;
 
     out->w = c * q.w - s * q.z;
@@ -75,11 +75,11 @@ void func_80004FCC(s32 arg0, s32 arg1, u16 arg2, f32 arg3, Quat *arg4) {
     u8 flip;
 
     func_80004E40(arg0, arg2, rot);
-    if (D_80093858 != 0.0f && arg2 >= 10 && arg2 < 14) {
-        quatSetZ(&a, (D_80093858 < 0.0f) ? D_80093858 : -D_80093858);
+    if (tiltAngle != 0.0f && arg2 >= 10 && arg2 < 14) {
+        quatSetZ(&a, (tiltAngle < 0.0f) ? tiltAngle : -tiltAngle);
         quatRotX(&a, rot[0]);
-    } else if (D_80093858 != 0.0f && arg2 >= 5 && arg2 < 9) {
-        quatSetZ(&a, (D_80093858 < 0.0f) ? -D_80093858 : D_80093858);
+    } else if (tiltAngle != 0.0f && arg2 >= 5 && arg2 < 9) {
+        quatSetZ(&a, (tiltAngle < 0.0f) ? -tiltAngle : tiltAngle);
         quatRotX(&a, rot[0]);
     } else {
         quatSetX(&a, rot[0]);
@@ -87,11 +87,11 @@ void func_80004FCC(s32 arg0, s32 arg1, u16 arg2, f32 arg3, Quat *arg4) {
     quatRotY(&a, rot[1]);
     quatRotZ(&a, rot[2]);
     func_80004E40(arg1, arg2, rot);
-    if (D_80093858 != 0.0f && arg2 >= 10 && arg2 < 14) {
-        quatSetZ(&b, (D_80093858 < 0.0f) ? D_80093858 : -D_80093858);
+    if (tiltAngle != 0.0f && arg2 >= 10 && arg2 < 14) {
+        quatSetZ(&b, (tiltAngle < 0.0f) ? tiltAngle : -tiltAngle);
         quatRotX(&b, rot[0]);
-    } else if (D_80093858 != 0.0f && arg2 >= 5 && arg2 < 9) {
-        quatSetZ(&b, (D_80093858 < 0.0f) ? -D_80093858 : D_80093858);
+    } else if (tiltAngle != 0.0f && arg2 >= 5 && arg2 < 9) {
+        quatSetZ(&b, (tiltAngle < 0.0f) ? -tiltAngle : tiltAngle);
         quatRotX(&b, rot[0]);
     } else {
         quatSetX(&b, rot[0]);
@@ -106,10 +106,10 @@ void func_80004FCC(s32 arg0, s32 arg1, u16 arg2, f32 arg3, Quat *arg4) {
     }
     if (__builtin_fabs(dot - 1.0f) > D_800911C8) {
         theta = func_80066CB0(dot);
-        inv = 1.0f / func_80074BF0(theta);
+        inv = 1.0f / sinf(theta);
         s1 = arg3;
-        s0 = func_80074BF0((1.0f - s1) * theta) * inv;
-        s1 = (flip ? -func_80074BF0(s1 * theta) : func_80074BF0(s1 * theta)) * inv;
+        s0 = sinf((1.0f - s1) * theta) * inv;
+        s1 = (flip ? -sinf(s1 * theta) : sinf(s1 * theta)) * inv;
         arg4->x = a.x * s0 + s1 * b.x;
         arg4->y = a.y * s0 + s1 * b.y;
         arg4->z = a.z * s0 + s1 * b.z;
@@ -121,4 +121,3 @@ void func_80004FCC(s32 arg0, s32 arg1, u16 arg2, f32 arg3, Quat *arg4) {
         arg4->w = b.w;
     }
 }
-

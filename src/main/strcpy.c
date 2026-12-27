@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80071300 in Monaco Grand Prix (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in strcpy in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 /* Same-name source lead: strcpy in Mario Party 3; donor defaults. Destination verification required. */
@@ -51,4 +51,3 @@ char *strcpy(char *dst, const char *src) {
         }
     }
 }
-

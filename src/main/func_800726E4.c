@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0, w1; } Acmd_;
 typedef struct { u32 type, flags; u64 *ucode_boot; u32 ucode_boot_size; u64 *ucode; u32 ucode_size; u64 *ucode_data; u32 ucode_data_size; u64 *dram_stack; u32 dram_stack_size; u64 *output_buff; u64 *output_buff_size; u64 *data_ptr; u32 data_size; u64 *yield_data_ptr; u32 yield_data_size; } Task_;
 typedef struct ScTask_s { struct ScTask_s *next; u32 state; u32 flags; void *framebuffer; Task_ list; void *msgQ; void *msg; } ScTask_;
 typedef struct { s16 *data; s16 frameSamples; ScTask_ task; s32 pad[4]; s32 msg[2]; } AudioInfo_;
 typedef struct { Acmd_ *ACMDList[2]; AudioInfo_ *info[3]; s32 pad; u8 thread[0x1B0]; s32 frameQ[6]; s32 frameMsg[8]; s32 replyQ[6]; } AMgr_;
-extern AMgr_ D_800A9280;
+extern AMgr_ amMgr;
 extern s32 D_8008E7E8;
 extern u32 D_800A519C;
 extern u32 D_800A51A0;
 extern s32 D_800A51DC;
-extern void *D_800A51C8;
+extern void *amSched;
 extern u64 D_80083E60[], D_80083F30[], D_80085360[], D_80090DE0[];
 Acmd_ *alAudioFrame();
 void __clearAudioDMA();
@@ -37,17 +37,17 @@ s32 func_800726E4(AudioInfo_ *info, AudioInfo_ *last) {
     if (info->frameSamples < D_800A519C) {
         info->frameSamples = D_800A519C;
     }
-    cmdlp = alAudioFrame(D_800A9280.ACMDList[D_8008E7E8], &cmdLen, audioPtr, info->frameSamples);
+    cmdlp = alAudioFrame(amMgr.ACMDList[D_8008E7E8], &cmdLen, audioPtr, info->frameSamples);
     if (cmdLen == 0) {
         return 0;
     }
     t = &info->task;
     t->next = 0;
-    t->msgQ = D_800A9280.replyQ;
+    t->msgQ = amMgr.replyQ;
     t->msg = info->msg;
     t->flags = 2;
-    t->list.data_ptr = (u64 *) D_800A9280.ACMDList[D_8008E7E8];
-    t->list.data_size = (cmdlp - D_800A9280.ACMDList[D_8008E7E8]) * sizeof(Acmd_);
+    t->list.data_ptr = (u64 *) amMgr.ACMDList[D_8008E7E8];
+    t->list.data_size = (cmdlp - amMgr.ACMDList[D_8008E7E8]) * sizeof(Acmd_);
     t->list.type = 2;
     t->list.ucode_boot = D_80083E60;
     t->list.ucode_boot_size = (s32) D_80083F30 - (s32) D_80083E60;
@@ -61,8 +61,7 @@ s32 func_800726E4(AudioInfo_ *info, AudioInfo_ *last) {
     t->list.output_buff_size = 0;
     t->list.yield_data_ptr = 0;
     t->list.yield_data_size = 0;
-    osSendMesg(func_80077AF0(D_800A51C8), t, 1);
+    osSendMesg(func_80077AF0(amSched), t, 1);
     D_8008E7E8 ^= 1;
     return 1;
 }
-

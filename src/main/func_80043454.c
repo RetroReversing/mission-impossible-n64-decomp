@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8002882C(s32);
 void func_80027B8C(s32);
 u8 func_80043374(void);
-extern u16 D_80093F10;
+extern u16 activeSlot;
 typedef struct { u16 f0; u16 pad[7]; } Row16;
 extern Row16 D_800A8E96[];
 extern Row16 D_800A8E9E[];
@@ -17,8 +17,8 @@ static inline u8 chk(u16 c) {
 void func_80043454(void) {
     u16 t;
 
-    if (chk(D_800A8E9E[D_80093F10].f0)) {
-        t = D_800A8E96[D_80093F10].f0;
+    if (chk(D_800A8E9E[activeSlot].f0)) {
+        t = D_800A8E96[activeSlot].f0;
         if (t == 0) {
             if (func_80043374()) {
                 func_80027B8C(func_8002882C(0x5AF));
@@ -26,10 +26,9 @@ void func_80043454(void) {
                 func_80027B8C(func_8002882C(0x5CB));
             }
         } else if (t == 5) {
-            if (D_800A8E9E[D_80093F10].f0 != 0xB3) {
+            if (D_800A8E9E[activeSlot].f0 != 0xB3) {
                 func_80027B8C(func_8002882C(0x5E6));
             }
         }
     }
 }
-

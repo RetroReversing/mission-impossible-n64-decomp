@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct E8D72C {
     u8 pad0[0x40];
     s32 f40;
@@ -7,8 +7,8 @@ typedef struct E8D72C {
     s16 f96;
     u8 padA0[0x130 - 0x98];
 } E8D72C;
-extern s32 D_800A3158;
-extern E8D72C *D_800A3160;
+extern s32 audioVoiceCount;
+extern E8D72C *audioChans;
 
 s32 func_8006FA68(s32 owner, s16 value) {
     E8D72C *channel;
@@ -20,8 +20,8 @@ s32 func_8006FA68(s32 owner, s16 value) {
     }
     index = 0;
     matchCount = 0;
-    channel = D_800A3160;
-    for (; index < D_800A3158; index++, channel++) {
+    channel = audioChans;
+    for (; index < audioVoiceCount; index++, channel++) {
         if (channel->f40 == owner) {
             channel->f96 = value;
             matchCount++;
@@ -29,4 +29,3 @@ s32 func_8006FA68(s32 owner, s16 value) {
     }
     return matchCount;
 }
-

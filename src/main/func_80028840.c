@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 f32 sqrtf(f32);
 typedef struct { s16 x, y, z; } V3;
 typedef struct { V3 a; V3 b; } Box;
@@ -14,4 +14,3 @@ void func_80028840(Shape *s) {
     s->m18 = ((f32) q->b.z - (f32) q->a.z) / 2.0f;
     s->m14 = sqrtf(s->m10 * s->m10 + s->m18 * s->m18);
 }
-

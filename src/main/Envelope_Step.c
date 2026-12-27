@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8002EFE0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in ctrlTrackAdvance in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern f64 D_80092F80;
@@ -64,4 +64,3 @@ void Envelope_Step(S88 *track) {
         }
     } while ((u32)track->cur < (u32)track->end);
 }
-

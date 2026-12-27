@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80056EEC(void *, s32); /* matched callee */
-void func_80056F00(void *, s32, s32); /* matched callee */
-void func_800612E0(void *); /* matched callee */
-M2C_UNK func_8006B8F8(s32);                         /* extern */
+s32 listGet(void *, s32); /* matched callee */
+void listSet(void *, s32, s32); /* matched callee */
+void taskDeinit(void *); /* matched callee */
+M2C_UNK taskPoolFree(s32);                         /* extern */
 
 s32 func_8005A71C(s32 arg0, s32 arg1) {
     s32 temp_s1;
@@ -30,12 +30,11 @@ s32 func_8005A71C(s32 arg0, s32 arg1) {
 
     temp_s2 = arg0 + 0x24;
     temp_s1 = arg1 - 1;
-    temp_v0 = func_80056EEC(temp_s2, temp_s1);
+    temp_v0 = listGet(temp_s2, temp_s1);
     if (temp_v0 != 0) {
-        func_800612E0((void *) temp_v0);
-        func_8006B8F8(temp_v0);
-        func_80056F00(temp_s2, temp_s1, 0);
+        taskDeinit((void *) temp_v0);
+        taskPoolFree(temp_v0);
+        listSet(temp_s2, temp_s1, 0);
     }
     return 1;
 }
-

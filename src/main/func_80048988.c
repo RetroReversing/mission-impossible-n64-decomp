@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -41,7 +41,7 @@ M2C_UNK func_8006BF4C(s32, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_8006C58C();                            /* extern */
 M2C_UNK func_8006E85C(M2C_UNK);                     /* extern */
 M2C_UNK func_8006ED4C();                            /* extern */
-extern s32 D_80000300;
+extern s32 osTvType;
 extern M2C_UNK D_80083F30;
 extern M2C_UNK D_80089930;
 extern M2C_UNK D_800905E0;
@@ -51,8 +51,8 @@ void func_80048988(void) {
     func_8006C84C((s32) &D_80083F30, (s32) &D_800905E0);
     func_8006858C(0x4000);
     func_800685A4(0xC8);
-    func_8006BE58((-(D_80000300 == 2) & 0x1E) | 2, 1);
-    func_8006BF4C((-(D_80000300 == 2) & 0x1E) | 2, 1, &D_80089930, 0x1194);
+    func_8006BE58((-(osTvType == 2) & 0x1E) | 2, 1);
+    func_8006BF4C((-(osTvType == 2) & 0x1E) | 2, 1, &D_80089930, 0x1194);
     func_8006C58C();
     func_8006E85C(1);
     func_8006ED4C();
@@ -74,4 +74,3 @@ loop_1:
     func_8004E47C();
     goto loop_1;
 }
-

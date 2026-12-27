@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,10 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80028D84(s32);                         /* extern */
+M2C_UNK requestBank(s32);                         /* extern */
 extern s32 D_80093AC8;
 
 void func_80029670(s32 arg0) {
-    func_80028D84(*(s32 *)(((arg0 & 0xFFFF) * 4) + D_80093AC8));
+    requestBank(*(s32 *)(((arg0 & 0xFFFF) * 4) + D_80093AC8));
 }
-

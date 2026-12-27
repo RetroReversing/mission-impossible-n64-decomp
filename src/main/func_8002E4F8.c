@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y, z; } Pt3s;
 typedef struct { u8 r, g, b; } Trio;
 typedef struct { f32 x, y, z; } V3;
@@ -15,17 +15,17 @@ void func_8002CF7C(Obj *, s16, s16);
 void func_8002D100(Pt3s *, s16, s32);
 void func_800301C0(Obj *, s16);
 void func_80030490(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
-s32 func_80033A14(s16, s16);
+s32 areaHeightAt(s16, s16);
 void func_80054214(void);
 void func_80054BFC(void);
 u32 func_8006BD28(void);
 s32 func_80082E90(void);
 void guNormalize(f32 *, f32 *, f32 *);
 s32 guRandom(void);
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_80093AF8;
 
-#define TV(a, b) (D_80000300 ? (a) : (b))
+#define TV(a, b) (osTvType ? (a) : (b))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 void func_8002E4F8(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
@@ -161,12 +161,12 @@ void func_8002E4F8(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             pos.x = pos.x + v.x * 200.0f;
             pos.y = pos.y + v.y * 200.0f;
             pos.z = pos.z + v.z * 200.0f;
-            pos.y = func_80033A14(pos.x, pos.z);
+            pos.y = areaHeightAt(pos.x, pos.z);
             func_8002D100(&pos, arg2, 0);
             col.r = col.g = col.b = 200;
             func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
             func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            pos.y = func_80033A14(pos.x, pos.z);
+            pos.y = areaHeightAt(pos.x, pos.z);
         } else if (arg4 == 4) {
             func_8000EC48(&v.x, &v.y, &v.z);
             v.x -= pos.x;
@@ -177,12 +177,12 @@ void func_8002E4F8(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
             pos.x = pos.x + v.x * d;
             d = ABS(pos.z - arg0->box->a.z);
             pos.z = pos.z + v.z * d;
-            pos.y = func_80033A14(pos.x, pos.z);
+            pos.y = areaHeightAt(pos.x, pos.z);
             func_8002D100(&pos, arg2, 0);
             col.r = col.g = col.b = 200;
             func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
             func_80030490(0x23, 0x23, &pos, &col, 100, arg2, TV(30, 25), TV(300, 250), 4);
-            pos.y = func_80033A14(pos.x, pos.z);
+            pos.y = areaHeightAt(pos.x, pos.z);
         } else if (arg4 == 5) {
             func_8000EC48(&v.x, &v.y, &v.z);
             v.x -= pos.x;
@@ -276,4 +276,3 @@ void func_8002E4F8(Obj *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
         func_800301C0(arg0, arg3);
     }
 }
-

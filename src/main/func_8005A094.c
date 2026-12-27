@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80068458 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80227298_code_80222D60 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003EA28 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -30,4 +30,3 @@ s32 func_80027F08();                                /* extern */
 s32 func_8005A094(void) {
     return func_80027F08() & 255;
 }
-

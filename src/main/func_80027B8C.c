@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
-s32 func_8006C364(void);
+#include "common.h"
+
+s32 getFrameCount(void);
 void func_8006CA10(s16, s16, s16, s16);
 s16 func_8006CCB8(s32, s8 *);
 s32 func_8006E35C(s32);
 s32 strlen(s8 *);
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_800A950C;
 extern u16 D_800A9650;
 extern s32 D_800B9940;
@@ -43,9 +43,8 @@ void func_80027B8C(s8 *arg0) {
             D_800BADD4 = NULL;
             D_800B9940 = 0;
         } else {
-            D_800B9940 = func_8006C364() + ((D_80000300 != 0) ? 0x12C : 0xFA);
+            D_800B9940 = getFrameCount() + ((osTvType != 0) ? 0x12C : 0xFA);
             D_800B9940 += strlen(D_800BADD4) * 2;
         }
     }
 }
-

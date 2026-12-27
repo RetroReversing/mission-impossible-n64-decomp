@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 D_80089350;
 extern s16 D_80089352;
 extern u8 D_80089354;
@@ -46,4 +46,3 @@ s16 *q = &D_80093D40; if (*q > 0 && D_80093D42 <= 0) { D_80093D42 = 0x3B; (*q)--
 { s32 x = (func_8006BEC4() & 1) + 2; s16 *p = &D_80093D44; *p += x; if (*p >= 0x63) { *p = 0; } }
     }
 }
-

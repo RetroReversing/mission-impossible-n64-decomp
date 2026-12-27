@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,13 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80055D40();                            /* extern */
-s32 func_8006B790(M2C_UNK);                         /* extern */
-extern s32 D_8008AF30;
-extern s16 D_8008AF34;
+s32 taskAlloc(M2C_UNK);                         /* extern */
+extern s32 radarBodies;
+extern s16 radarBodyCount;
 
 void func_80055BA0(void) {
-    D_8008AF30 = func_8006B790(0x78);
+    radarBodies = taskAlloc(0x78);
     func_80055D40();
-    D_8008AF34 = 0;
+    radarBodyCount = 0;
 }
-

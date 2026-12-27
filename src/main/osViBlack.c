@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osViBlack in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007EEA0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViBlack in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -95,4 +95,3 @@ void osViBlack(s32 active)
     }
     __osRestoreInt(saved_int);
 }
-

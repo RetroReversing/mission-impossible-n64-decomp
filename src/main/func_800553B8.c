@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80055524(void);
 extern u8 D_8008AF20;
-extern s8 *D_8009C770;
+extern s8 *menuEntries;
 static inline s32 sel(void) { s32 mask; switch (D_8008AF20) {
         case 0: mask = 1; break;
         case 1: mask = 2; break;
@@ -16,7 +16,7 @@ s32 func_800553B8(void) {
     u8 all = 1;
     u8 c;
     if (func_80055524() & 0xFF) { return 1; }
-    p = D_8009C770;
+    p = menuEntries;
     c = *p;
     if (sel() & (s8) c) {
         if (!(c & 0x20)) {
@@ -36,4 +36,3 @@ s32 func_800553B8(void) {
         }
         }
 }
-

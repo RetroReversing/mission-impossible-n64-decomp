@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
-extern s32 D_80093EF4;
+#include "common.h"
+
+extern s32 playerFlags;
 extern u8 D_80093F08;
 
 void func_8003C648(u8 arg0) {
     if (arg0) {
-        D_80093EF4 |= 0x40;
+        playerFlags |= 0x40;
         if (arg0 & 2) {
             D_80093F08 |= 2;
         } else {
@@ -18,7 +18,6 @@ void func_8003C648(u8 arg0) {
         }
     } else {
         D_80093F08 = 0;
-        D_80093EF4 &= ~0x40;
+        playerFlags &= ~0x40;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 a; s32 b; s32 c; } Ent;
 s32 func_8006F79C(s32, s32, s32, s32, s32);
 void func_8000D37C(void);
@@ -24,4 +24,3 @@ void func_8000C860(void) {
     } while (i < 8);
     D_80086237 = D_800939C0;
 }
-

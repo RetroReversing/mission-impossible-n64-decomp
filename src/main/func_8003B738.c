@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_8000E100(void);
 u16 func_8000E2E0(void);
 s32 func_80027828(s32);
@@ -18,7 +18,7 @@ s32 func_80062E84(s32 *);
 s32 func_80063480(s32);
 s32 func_80063A10(s32 *, s32, s32);
 s32 func_8006BF10(s32);
-s32 func_8006C058(void);
+s32 beginFrameDl(void);
 s32 func_8006C0D8(s32);
 s32 func_8006C2F0(void);
 s32 func_8006C3A4(s32 *);
@@ -39,7 +39,7 @@ var_s0 = var_s2;
             temp_s0 = var_s0;
             func_80063480(temp_s0);
             func_800638FC((s16) temp_s0, arg3, (s16) arg4);
-            sp28 = func_8006C058();
+            sp28 = beginFrameDl();
             func_8006BF10(5);
             func_8006C3A4(&sp28);
             func_80063A10(&sp28, temp_s0, 0xFF);
@@ -58,7 +58,7 @@ var_s0 = var_s2;
         } while (var_s2 < 0x113);
         while (1) {
             if (func_800333FC() & 0xFF) {
-                sp28 = func_8006C058();
+                sp28 = beginFrameDl();
                 func_8006C3A4(&sp28);
                 func_800332D4(&sp28);
                 func_8006C0D8(sp28);
@@ -74,7 +74,7 @@ var_s0 = var_s2;
         func_80048C1C(1);
         for (;;) {
             func_8000E100();
-            sp28 = func_8006C058();
+            sp28 = beginFrameDl();
             func_8006C3A4(&sp28);
             func_80063A10(&sp28, (s32) var_s2, 0xFF);
             func_800332D4(&sp28);
@@ -89,7 +89,7 @@ var_s0 = var_s2;
         func_80033270(5);
         while (1) {
             if (func_800333FC() & 0xFF) {
-                sp28 = func_8006C058();
+                sp28 = beginFrameDl();
                 func_8006C3A4(&sp28);
                 func_80063A10(&sp28, (s32) var_s2, 0xFF);
                 func_800332D4(&sp28);
@@ -103,4 +103,3 @@ var_s0 = var_s2;
         func_80048C1C(1);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80068638(s32, M2C_UNK, s32, M2C_UNK);  /* extern */
+M2C_UNK romDmaRead(s32, M2C_UNK, s32, M2C_UNK);  /* extern */
 
 s32 func_80068B58(void *arg0, u32 arg1, M2C_UNK arg2) {
     s32 var_v0;
@@ -31,9 +31,8 @@ s32 func_80068B58(void *arg0, u32 arg1, M2C_UNK arg2) {
     }
     var_v0 = 0;
     if (var_v1 != NULL) {
-        func_80068638(M2C_FIELD(var_v1, s32 *, 0xC), arg2, M2C_FIELD(var_v1, s32 *, 4), arg2);
+        romDmaRead(M2C_FIELD(var_v1, s32 *, 0xC), arg2, M2C_FIELD(var_v1, s32 *, 4), arg2);
         var_v0 = 1;
     }
     return var_v0;
 }
-

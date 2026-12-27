@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to atan2 in CruisnExotica (matched), with its names changed by decompdecomp */
 /* identical to atan2 in Monaco Grand Prix (matched), with its names changed by decompdecomp */
 /* identical to atan2 in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
@@ -28,4 +28,3 @@ f64 func_800837F0(s32, char *, f64, f64, f64);
     }
     return angle - 3.141592653589793;
 }
-

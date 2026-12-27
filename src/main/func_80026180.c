@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_800025CC(void *, s32); /* matched callee */
-s16 func_80033864(s32, s32, s32);                   /* extern */
+void objSetFlags(void *, s32); /* matched callee */
+s16 floorHeightAt(s32, s32, s32);                   /* extern */
 extern f64 D_80091650;
 extern f64 D_80091658;
-extern s8 D_800A8E88;
+extern s8 arcHorizLock;
 extern s8 D_800A927C;
-extern s8 D_800A9851;
+extern s8 arcHorizLockEnabled;
 
 typedef struct {
     char pad0[0x4];
@@ -51,13 +51,12 @@ void func_80026180(void *arg0, void *arg1, s8 arg2) {
     (((Rec_func_80026180_arg1 *) arg1)->m28) = temp_fv0_2;
     (((Rec_func_80026180_arg1 *) arg1)->m1C) = temp_fv0_2;
     D_800A927C = 0;
-    D_800A9851 = arg2;
+    arcHorizLockEnabled = arg2;
     temp_fv0_3 = (f32) (((Rec_func_80026180_temp_v1 *) temp_v1)->m28);
     (((Rec_func_80026180_arg1 *) arg1)->m2C) = temp_fv0_3;
     (((Rec_func_80026180_arg1 *) arg1)->m20) = temp_fv0_3;
-    func_800025CC(arg1, 0x40);
+    objSetFlags(arg1, 0x40);
     (((Rec_func_80026180_arg1 *) arg1)->m3C) = 0;
-    (((Rec_func_80026180_arg1 *) arg1)->m30) = func_80033864((s32) (((Rec_func_80026180_arg1 *) arg1)->m18), (s32) (((Rec_func_80026180_arg1 *) arg1)->m20), (s32) (((Rec_func_80026180_arg1 *) arg1)->m1C));
-    D_800A8E88 = 0;
+    (((Rec_func_80026180_arg1 *) arg1)->m30) = floorHeightAt((s32) (((Rec_func_80026180_arg1 *) arg1)->m18), (s32) (((Rec_func_80026180_arg1 *) arg1)->m20), (s32) (((Rec_func_80026180_arg1 *) arg1)->m1C));
+    arcHorizLock = 0;
 }
-

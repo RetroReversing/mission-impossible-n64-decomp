@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80087798 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to func_80186B28 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8005410C in GEX: ENTER THE GECKO (matched), with its names changed by decompdecomp */
@@ -21,8 +21,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A3158;
-extern u8 *D_800A3160;
+extern s32 audioVoiceCount;
+extern u8 *audioChans;
 
 /* Counts the voice channels whose +0x44 field equals soundId; returns 0 for soundId 0. */ s32 func_8006FA10(s32 soundId) {
     u8 *channel;
@@ -33,9 +33,9 @@ extern u8 *D_800A3160;
         return 0;
     }
     i = 0;
-    channel = D_800A3160;
+    channel = audioChans;
     count = 0;
-    for (; i < D_800A3158; i++) {
+    for (; i < audioVoiceCount; i++) {
         if (*(s32 *)(channel + 64) == soundId) {
             count++;
         }
@@ -43,4 +43,3 @@ extern u8 *D_800A3160;
     }
     return count;
 }
-

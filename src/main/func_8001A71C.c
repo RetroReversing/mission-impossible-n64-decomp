@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } CamVec;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } CamWall;
 typedef struct {
@@ -15,10 +15,10 @@ typedef struct {
     CamVec b[5];           /* 0x800BAC04 */
     s16 n;                 /* 0x800BAC40 */
 } CamTrail;
-extern CamTrail D_800BA980;
-s32 func_80025BD4(s16 *, CamVec *, CamVec *, f32 *, CamWall **, u8);
-void func_80019B34(u8, CamWall *, CamVec *);
-#define T D_800BA980
+extern CamTrail cameraTrail;
+s32 resolveSweepPosition(s16 *, CamVec *, CamVec *, f32 *, CamWall **, u8);
+void clampCameraToWall(u8, CamWall *, CamVec *);
+#define T cameraTrail
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 
 void func_8001A71C(s16 side, CamVec *pos, CamWall *w, CamVec *to) {
@@ -52,9 +52,9 @@ void func_8001A71C(s16 side, CamVec *pos, CamWall *w, CamVec *to) {
         }
     } else {
         if (w->flags & 0x800) {
-            func_80025BD4(&T.kind, &T.b[T.n], to, out, &box, 0);
+            resolveSweepPosition(&T.kind, &T.b[T.n], to, out, &box, 0);
             if (box->flags & 0x400) {
-                func_80019B34(0, box, pos);
+                clampCameraToWall(0, box, pos);
             }
         }
         if ((w->flags & 3) == 0) {
@@ -104,7 +104,7 @@ void func_8001A71C(s16 side, CamVec *pos, CamWall *w, CamVec *to) {
                 }
             }
             if (w->flags & 0x400) {
-                func_80019B34(1, w, pos);
+                clampCameraToWall(1, w, pos);
             }
         }
         if ((w->flags & 3) == 1) {
@@ -128,4 +128,3 @@ void func_8001A71C(s16 side, CamVec *pos, CamWall *w, CamVec *to) {
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,22 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80062718(void *); /* matched callee */
-int func_80062734(char *); /* matched callee */
-M2C_UNK func_80003A48(void *, f32 *);               /* extern */
-void *func_8005A820(s32, s16);                      /* extern */
-s16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */
+s32 getActor(void *); /* matched callee */
+int getInteractorList(char *); /* matched callee */
+M2C_UNK objSetPosition(void *, f32 *);               /* extern */
+void *findInteractor(s32, s16);                      /* extern */
+s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
 void func_8005EA54(void *arg0, M2C_UNK arg1) {
     f32 sp10[3];
     s32 temp_s0;
     void *temp_v0;
 
-    temp_s0 = func_80062734(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_v0 = func_80062718(func_8005A820(temp_s0, func_800629E0(arg1, 2)));
+    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
+    temp_v0 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
     sp10[0] = M2C_FIELD(temp_v0, f32 *, 0x18);
     sp10[1] = M2C_FIELD(temp_v0, f32 *, 0x1C);
-    sp10[2] = (f32) func_800629E0(arg1, 3);
-    func_80003A48(temp_v0, sp10);
+    sp10[2] = (f32) scriptStackTop(arg1, 3);
+    objSetPosition(temp_v0, sp10);
 }
-

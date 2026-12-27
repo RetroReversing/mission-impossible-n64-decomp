@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x; s16 y; s16 z; s16 pad; } Cell;
 typedef struct Actor { u8 pad0[0x44]; f32 angle; } Actor;
@@ -8,20 +8,20 @@ typedef struct {
     u8 pad1C; u8 flags; u8 pad1E[0x8A]; Actor *owner;
 } Box;
 typedef struct { f32 ox, oy, oz; s32 unkC; s32 unk10; s32 unk14; s32 w; s32 h; s32 size; s32 count; u8 *cells; } Grid;
-extern Grid D_800A9210;
-f32 func_800671E0(f32);
-f32 func_800672E0(f32);
+extern Grid pathGrid;
+f32 cosRad(f32);
+f32 sinRad(f32);
 
 static inline void toCell(Cell *c) {
-    c->x = c->x - D_800A9210.ox;
-    c->z = c->z - D_800A9210.oz;
+    c->x = c->x - pathGrid.ox;
+    c->z = c->z - pathGrid.oz;
     if (c->x <= 0) c->x = 1;
     if (c->z <= 0) c->z = 1;
-    c->x /= D_800A9210.size;
-    if (c->x >= D_800A9210.w) c->x = D_800A9210.w - 1;
-    c->z /= D_800A9210.size;
-    if (c->z >= D_800A9210.h) c->z = D_800A9210.h - 1;
-    c->y = c->x + c->z * D_800A9210.w;
+    c->x /= pathGrid.size;
+    if (c->x >= pathGrid.w) c->x = pathGrid.w - 1;
+    c->z /= pathGrid.size;
+    if (c->z >= pathGrid.h) c->z = pathGrid.h - 1;
+    c->y = c->x + c->z * pathGrid.w;
 }
 
 void func_80021B54(Box *arg0, u8 arg1) {
@@ -61,20 +61,20 @@ void func_80021B54(Box *arg0, u8 arg1) {
         if (arg1) {
             mid.x = (arg0->x0 + arg0->x1) / 2.0f;
             mid.z = (arg0->z0 + arg0->z1) / 2.0f;
-            pos.x = lo.x * D_800A9210.size + D_800A9210.ox - mid.x;
-            pos.z = lo.z * D_800A9210.size + D_800A9210.oz - mid.z;
-            rot.x = func_800672E0(arg0->owner->angle * 3.14159265358979323846 / 180.0);
-            rot.z = func_800671E0(arg0->owner->angle * 3.14159265358979323846 / 180.0);
+            pos.x = lo.x * pathGrid.size + pathGrid.ox - mid.x;
+            pos.z = lo.z * pathGrid.size + pathGrid.oz - mid.z;
+            rot.x = sinRad(arg0->owner->angle * 3.14159265358979323846 / 180.0);
+            rot.z = cosRad(arg0->owner->angle * 3.14159265358979323846 / 180.0);
             if (arg0->half.z > arg0->half.x) {
                 r = arg0->half.x;
-                dx = D_800A9210.size * rot.z;
-                dd = dx - D_800A9210.size * rot.x;
+                dx = pathGrid.size * rot.z;
+                dd = dx - pathGrid.size * rot.x;
                 start = pos.x * rot.z - pos.z * rot.x;
-                dz = -D_800A9210.size * rot.x;
+                dz = -pathGrid.size * rot.x;
             } else {
                 r = arg0->half.z;
-                dz = D_800A9210.size * rot.z;
-                dx = D_800A9210.size * rot.x;
+                dz = pathGrid.size * rot.z;
+                dx = pathGrid.size * rot.x;
                 dd = dx + dz;
                 start = pos.x * rot.x + pos.z * rot.z;
             }
@@ -108,12 +108,12 @@ void func_80021B54(Box *arg0, u8 arg1) {
             pos.x = start;
             for (z = lo.z; z <= hi.z; z++) {
                 start = pos.x;
-                row = z * D_800A9210.w;
+                row = z * pathGrid.w;
                 for (x = lo.x; x <= hi.x; x++) {
                     a = start + min;
                     b = start + max;
                     if (a <= r && b >= -r) {
-                        D_800A9210.cells[x + row] |= 2;
+                        pathGrid.cells[x + row] |= 2;
                     }
                     start += dx;
                 }
@@ -121,12 +121,11 @@ void func_80021B54(Box *arg0, u8 arg1) {
             }
         } else {
             for (z = lo.z; z <= hi.z; z++) {
-                row = z * D_800A9210.w;
+                row = z * pathGrid.w;
                 for (x = lo.x; x <= hi.x; x++) {
-                    D_800A9210.cells[x + row] &= ~2;
+                    pathGrid.cells[x + row] &= ~2;
                 }
             }
         }
     }
 }
-

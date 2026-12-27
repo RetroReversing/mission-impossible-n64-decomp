@@ -1,17 +1,17 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 id; s16 x; s16 y; } Icon;
 typedef struct { s32 w[8]; } Save;
 extern Icon D_80089CFC[];
 extern Icon D_80089D2C[];
 extern void (*D_8008A030)(void);
-extern u8 D_8008AC2A;
+extern u8 menuButtonLatch;
 u16 func_8000D014(u16, void *, u16);
 void func_8000D5B0(u16);
 void func_80046184(void);
 s32 func_80046224(s16);
 s32 func_800462B8(void);
-void func_8004630C(s16);
+void clearSaveSlot(s16);
 Save *func_8004634C(void);
 u8 func_80046368(void);
 void func_80046398(s16);
@@ -26,9 +26,9 @@ void func_8006C2F0(void);
 u16 func_8006E530(void);
 
 static inline u8 released(void) {
-    if (D_8008AC2A != 0) {
+    if (menuButtonLatch != 0) {
         if (!(func_8006E530() & 0xD000)) {
-            D_8008AC2A = 0;
+            menuButtonLatch = 0;
             return 1;
         }
         return 0;
@@ -144,7 +144,7 @@ void func_8004EAD0(void) {
             func_8006C2F0();
             func_800526AC(D_80089CFC);
             func_800526AC(D_80089D2C);
-            D_8008AC2A = 1;
+            menuButtonLatch = 1;
             if (D_8008A030 != NULL) {
                 D_8008A030();
             }
@@ -175,7 +175,7 @@ void func_8004EAD0(void) {
                         item = 0;
                         break;
                     case 2:
-                        func_8004630C(slot);
+                        clearSaveSlot(slot);
                         menu = 0;
                         item = 0;
                         break;
@@ -223,14 +223,14 @@ void func_8004EAD0(void) {
                     menu = 1;
                 }
             }
-            D_8008AC2A = 1;
+            menuButtonLatch = 1;
         } else if (released() && (func_8006E530() & 0x4000)) {
             if (menu || ask != 0 || copying) {
                 menu = 0;
                 item = 0;
                 copying = 0;
                 ask = 0;
-                D_8008AC2A = 1;
+                menuButtonLatch = 1;
             } else {
                 return;
             }
@@ -244,4 +244,3 @@ void func_8004EAD0(void) {
     }
     }
 }
-

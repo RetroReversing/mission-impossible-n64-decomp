@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V3;
 typedef struct { V3 a[5]; V3 b[5]; s16 n; } Trail;
 extern Trail D_800BABC8;
@@ -17,4 +17,3 @@ void func_8001CB2C(void) {
         D_800BABC8.b[i].z = D_800BABC8.b[i + 1].z;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800602A8 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8015B7F0 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001B228 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -30,4 +30,3 @@ void func_8001DA30(void *arg0) {
         M2C_FIELD(arg0, s32 *, 4) = 0;
     }
 }
-

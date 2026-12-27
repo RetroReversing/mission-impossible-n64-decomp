@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800911E0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 s32 func_8007DC20(void);
 s32 osVirtualToPhysical(s32);
@@ -25,4 +25,3 @@ s32 piStartDma(s32 arg0, s32 arg1) {
     *(volatile s32 *)0xA4500004 = arg1;
     return 0;
 }
-

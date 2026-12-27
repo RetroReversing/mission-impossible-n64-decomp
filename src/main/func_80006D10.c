@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_800025F0(void *, s32); /* matched callee */
-M2C_UNK func_800025DC(s32 *, M2C_UNK);              /* extern */
+M2C_UNK objClearFlags(s32 *, M2C_UNK);              /* extern */
 s32 func_80006AC0();                     /* extern */
-M2C_UNK func_800627F4(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK taskSetFlag(s32, M2C_UNK, M2C_UNK);       /* extern */
 
 s32 func_80006D10(void *arg0, s32 arg1) {
     s32 *temp_a0;
@@ -36,8 +36,8 @@ s32 func_80006D10(void *arg0, s32 arg1) {
         if (temp_a0 != NULL) {
             temp_a0_2 = *temp_a0;
             if (temp_a0_2 != 0) {
-                func_800627F4(temp_a0_2, 1, 0);
-                func_800025DC(M2C_FIELD(arg0, s32 **, 0xBC8), 1);
+                taskSetFlag(temp_a0_2, 1, 0);
+                objClearFlags(M2C_FIELD(arg0, s32 **, 0xBC8), 1);
                 M2C_FIELD(arg0, u8 *, 0x6F) = (u8) (M2C_FIELD(arg0, u8 *, 0x6F) & 0xFB);
             }
         }
@@ -61,4 +61,3 @@ s32 func_80006D10(void *arg0, s32 arg1) {
     }
     return var_s3 & 0xFF;
 }
-

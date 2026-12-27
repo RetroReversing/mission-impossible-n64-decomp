@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8002EB7C in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in stepFadeRamp in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct RampState

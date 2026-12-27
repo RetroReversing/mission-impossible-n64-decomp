@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
-extern s32 D_80000300;
+#include "common.h"
+
+extern s32 osTvType;
 
 typedef struct {
     char pad0[0x14];
@@ -32,7 +32,7 @@ void func_80003E4C(void *arg0, void *arg1, s16 arg2) {
         a->m24 = (f32) b->m0;
         a->m28 = (f32) b->m2;
         a->m2C = (f32) b->m4;
-        if (D_80000300 != 0) {
+        if (osTvType != 0) {
             a->m30 = (arg2 * 0x3C) / 100;
         } else {
             a->m30 = arg2 / 2;
@@ -46,4 +46,3 @@ void func_80003E4C(void *arg0, void *arg1, s16 arg2) {
         a->m14 |= 8;
     }
 }
-

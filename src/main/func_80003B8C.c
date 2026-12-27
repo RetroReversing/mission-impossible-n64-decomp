@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80028934(void *);                      /* extern */
-f32 func_80067D04(f32);                             /* extern */
+f32 wrapAngleDeg(f32);                             /* extern */
 
 void func_80003B8C(void *arg0, f32 arg1) {
     void *temp_a0;
 
-    M2C_FIELD(arg0, f32 *, 0x44) = func_80067D04(arg1);
+    M2C_FIELD(arg0, f32 *, 0x44) = wrapAngleDeg(arg1);
     if (M2C_FIELD(arg0, u8 *, 0x12) == 1) {
         func_80028934(M2C_FIELD(arg0, M2C_UNK **, 4));
         temp_a0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), M2C_UNK **, 0xAC);
@@ -33,4 +33,3 @@ void func_80003B8C(void *arg0, f32 arg1) {
         }
     }
 }
-

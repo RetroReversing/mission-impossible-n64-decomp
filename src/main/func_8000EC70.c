@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_802615D0 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,13 +15,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_800BAB18;
+extern f32 cameraState;
 extern f32 D_800BAB1C;
 extern f32 D_800BAB20;
 
 void func_8000EC70(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) D_800BAB18;
+    M2C_FIELD(arg0, f32 *, 0) = (f32) cameraState;
     M2C_FIELD(arg0, f32 *, 4) = (f32) D_800BAB1C;
     M2C_FIELD(arg0, f32 *, 8) = (f32) D_800BAB20;
 }
-

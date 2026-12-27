@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alSynSetPitch in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F800 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001B840 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -83,4 +83,3 @@ void alSynSetPitch(void *synth, void *voice, f32 pitch)
     }
   }
 }
-

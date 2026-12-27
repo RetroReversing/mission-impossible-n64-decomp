@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osEPiRawWriteIo in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEPiRawWriteIo in MK_MYTHOLOGIES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEPiRawWriteIo in OFFROAD (local match library) (matched), with its names changed by decompdecomp */
@@ -29,4 +29,3 @@ s32 osEPiRawWriteIo(void *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(M2C_FIELD(arg0, s32 *, 0xC) | arg1 | 0xA0000000) = arg2;
     return 0;
 }
-

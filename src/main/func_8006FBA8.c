@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0x40];
     s32 i40;
@@ -12,8 +12,8 @@ typedef struct {
     u8 padA2[0x130 - 0xA2];
 } Rec;
 
-extern s32 D_800A3158;
-extern Rec *D_800A3160;
+extern s32 audioVoiceCount;
+extern Rec *audioChans;
 
 s32 func_8006FBA8(s32 soundId, s32 volume) {
     s32 ch;
@@ -29,8 +29,8 @@ s32 func_8006FBA8(s32 soundId, s32 volume) {
         volume = 0x100;
     }
     count = 0;
-    channel = D_800A3160;
-    for (ch = 0; ch < D_800A3158; ch++, channel++) {
+    channel = audioChans;
+    for (ch = 0; ch < audioVoiceCount; ch++, channel++) {
         if (channel->i40 == soundId) {
             count++;
             channel->h90 = volume;
@@ -39,4 +39,3 @@ s32 func_8006FBA8(s32 soundId, s32 volume) {
     }
     return count;
 }
-

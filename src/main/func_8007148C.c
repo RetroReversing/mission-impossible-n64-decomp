@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in voice_pick_slot in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct { s32 used; u8 pad4[0x40]; s32 prio; u8 pad48[0x28]; void *owner; s32 pad74; s32 key; u8 pad7c[0x22]; u16 active; u8 rest[0x130 - 0xA0]; } Ent;
 typedef struct { s32 pad0; s32 *keys; } Owner;
 extern u8 D_8009B0C0[];
-extern s32 D_800A3158;
+extern s32 audioVoiceCount;
 #define gEnts (*(Ent **)(D_8009B0C0 + 0x80A0))
 
 /* Picks the entry to use for owner's key slot `index`: the first unused entry, else the
@@ -19,13 +19,13 @@ s32 func_8007148C(Owner *owner, s32 index)
     s32 bestPrio;
 
     e = gEnts;
-    for (i = 0; i < D_800A3158; i++, e++) {
+    for (i = 0; i < audioVoiceCount; i++, e++) {
         if (e->used == 0) return i;
     }
     e = gEnts;
     bestPrio = 0x7FFFFFFF;
     best = -1;
-    for (i = 0; i < D_800A3158; i++, e++) {
+    for (i = 0; i < audioVoiceCount; i++, e++) {
         if (e->active != 0 && e->prio <= bestPrio) {
             bestPrio = e->prio;
             best = i;
@@ -33,13 +33,12 @@ s32 func_8007148C(Owner *owner, s32 index)
     }
     if (best != -1) return best;
     e = gEnts;
-    for (i = 0; i < D_800A3158; i++) {
+    for (i = 0; i < audioVoiceCount; i++) {
         if (e->active == 0 && e->owner != owner) return i;
     }
     e = gEnts;
-    for (i = 0; i < D_800A3158; i++, e++) {
+    for (i = 0; i < audioVoiceCount; i++, e++) {
         if (e->owner == owner && owner->keys[index] == e->key) return i;
     }
-    return index % D_800A3158;
+    return index % audioVoiceCount;
 }
-

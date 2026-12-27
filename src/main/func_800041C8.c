@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006C364(void); /* matched callee */
-extern s32 D_80000300;
+s32 getFrameCount(void); /* matched callee */
+extern s32 osTvType;
 
 s16 func_800041C8(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = func_8006C364() - M2C_FIELD(arg0, s32 *, 0x70);
-    return (D_80000300 == 0) ? (s16) (temp_v1 / 5) : (s16) (temp_v1 / 6);
+    temp_v1 = getFrameCount() - M2C_FIELD(arg0, s32 *, 0x70);
+    return (osTvType == 0) ? (s16) (temp_v1 / 5) : (s16) (temp_v1 / 6);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80054600 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80080310 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800778B0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -90,4 +90,3 @@ s32 func_8007FDE0(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
     *lenReg = length - 1;
     return 0;
 }
-

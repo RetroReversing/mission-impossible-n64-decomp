@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 int func_80068B50(char *); /* matched callee */
 s32 func_8000E8F4(M2C_UNK, M2C_UNK);                /* extern */
 s8 *func_80068820(M2C_UNK *, M2C_UNK *);            /* extern */
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8009C760;
 extern s8 *D_8009C764;
 extern s16 D_8009C768;
@@ -36,9 +36,8 @@ void func_80054B70(void) {
     D_8009C764 = temp_v0;
     D_8009C768 = func_80068B50(temp_v0);
     var_a1 = 0xBB8;
-    if (D_80000300 != 0) {
+    if (osTvType != 0) {
         var_a1 = 0xE10;
     }
     D_8009C760 = func_8000E8F4(0xA, var_a1);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0, w1; } Cmd;
 typedef struct { u8 col[3]; char pad1; u8 colc[3]; char pad2; } AmbientC;
 typedef struct { u8 col[3]; char pad1; u8 colc[3]; char pad2; s8 dir[3]; char pad3; } LightC;
@@ -34,7 +34,7 @@ void func_8000EE64(void);
 void func_80010FF0(Obj *, f32, f32, f32);
 void func_800136D4(s32);
 void func_80014080(void);
-void func_8001941C(Cmd **);
+void updateCameraMatrices(Cmd **);
 void func_8001DA88(s32);
 void func_8001DB74(void);
 void func_80026980(void);
@@ -47,7 +47,7 @@ void func_8002794C(void);
 void func_800279C4(void);
 void func_80027EE8(void);
 u8 func_80027EFC(void);
-void func_80027F18(Cmd **);
+void drawTimedHudMessages(Cmd **);
 void func_80028CEC(void);
 void func_8002913C(void);
 void func_80029454(void);
@@ -74,7 +74,7 @@ void func_8003BE94(void);
 u8 func_8003C348(s32);
 void func_8003C3B0(s16);
 u8 func_8003D0F4(void);
-Obj *func_8003D330(void);
+Obj *getPlayer(void);
 void func_8003EC10(s16);
 void func_80041878(s8);
 void func_80041E28(s32);
@@ -84,7 +84,7 @@ void func_80046DF4(void);
 void func_80047B04(Cmd **);
 void func_80048C1C(s8);
 u8 func_80048C68(void);
-u8 func_8004E738(void);
+u8 runEntryMenu(void);
 void func_80053364(void);
 void func_80054A88(void);
 void func_80054BD8(void);
@@ -103,16 +103,16 @@ void func_80063324(void);
 void func_800633E4(void);
 s32 func_80068820(s32, s32);
 void func_80068990(s32);
-void *func_80068CF0(s32, u32);
-void func_8006B8F8(void *);
+void *loadBank(s32, u32);
+void taskPoolFree(void *);
 u32 func_8006BD28(void);
 s32 func_8006BDEC(void);
 void func_8006BF10(s32);
-Cmd *func_8006C058(void);
+Cmd *beginFrameDl(void);
 void func_8006C0D8(Cmd *);
 void func_8006C2F0(void);
 void func_8006C31C(void);
-s32 func_8006C364(void);
+s32 getFrameCount(void);
 void func_8006C370(void);
 void func_8006C384(void);
 void func_8006C3A4(Cmd **);
@@ -120,7 +120,7 @@ void func_8006C494(Cmd **);
 s32 func_8006C840(void);
 void func_8006C9A0(u8, u8, u8);
 void func_8006C9BC(u8);
-void func_8006DB84(Cmd **, s16, s16, char *, s32);
+void drawText(Cmd **, s16, s16, char *, s32);
 void func_8006E35C(s32);
 void func_8006EB64(s8);
 void func_8006EBC8(s8);
@@ -129,7 +129,7 @@ s32 func_80082BDC(char *);
 s32 func_800768C0(char *, char *, ...);
 extern u8 D_800898F0;
 extern u8 D_800898F2;
-extern Lights1C D_800898F8;
+extern Lights1C ambientLight;
 extern Lights1C D_80089910;
 extern u8 D_80089928;
 extern u8 D_80089929;
@@ -137,7 +137,7 @@ extern char D_80092010[];
 extern Scene *D_80096000;
 extern s32 D_80096004;
 extern u8 D_80096008;
-extern s16 D_8009600A;
+extern s16 splitTolerance;
 extern s16 D_8009600C;
 extern u16 D_8009600E;
 extern u16 D_80096010;
@@ -156,11 +156,11 @@ extern s8 D_800BAF80;
 extern s16 D_800BB064;
 
 static inline void drawBlank(void) {
-    Cmd *gfx = func_8006C058();
+    Cmd *gfx = beginFrameDl();
 
     func_8006C494(&gfx);
     func_8006C3A4(&gfx);
-    func_8001941C(&gfx);
+    updateCameraMatrices(&gfx);
     func_8006C0D8(gfx);
 }
 
@@ -169,12 +169,12 @@ static inline s32 stageNumber(void) {
     char *text;
     s32 index;
 
-    text = func_80068CF0(D_800A9654, 0);
+    text = loadBank(D_800A9654, 0);
     num[0] = text[0];
     num[1] = text[1];
     num[2] = 0;
     index = func_80082BDC(num);
-    func_8006B8F8(text);
+    taskPoolFree(text);
     return index;
 }
 
@@ -191,7 +191,7 @@ static inline void drawFps(Cmd **gfx, s32 frames) {
     a = func_8006BD28();
     b = func_8006BDEC();
     func_800768C0(buf, D_80092010, a, b, fps, func_8006C840());
-    func_8006DB84(gfx, 0x20, 0x10, buf, 0);
+    drawText(gfx, 0x20, 0x10, buf, 0);
 }
 
 s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
@@ -202,7 +202,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
 
     D_800BAF80 = 1;
     D_8009600C = 10;
-    D_8009600A = 5000;
+    splitTolerance = 5000;
     func_800331E0(0xFF);
     func_8006C2F0();
     func_800633E4();
@@ -227,7 +227,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_8001DA88(D_800A9654);
     func_80006FB0(D_800A9654);
     func_80029974(D_800A9654);
-    D_80096000 = func_80068CF0(D_800A9840, (u8) stageNumber());
+    D_80096000 = loadBank(D_800A9840, (u8) stageNumber());
     if (D_80096000 != NULL) {
         func_80046DF4();
         if (D_80096004 != 0) {
@@ -251,7 +251,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         FogInfo *info;
 
         D_80096008 = 1;
-        info = func_80068CF0(D_800A9654, 10);
+        info = loadBank(D_800A9654, 10);
         if (info->near != 0) {
             D_80096010 = info->near;
         } else {
@@ -262,7 +262,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         } else {
             D_8009600E = 1000;
         }
-        func_8006B8F8(info);
+        taskPoolFree(info);
     }
     {
         u8 r = D_80096000->fog.c.r;
@@ -282,25 +282,25 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_800279C4();
     func_8000EE64();
     func_8005A35C();
-    func_80033C6C((s32) func_8003D330()->x, (s32) func_8003D330()->z);
+    func_80033C6C((s32) getPlayer()->x, (s32) getPlayer()->z);
     func_8000EAF0(5);
     if (func_8000EB20() == 0) {
-        func_80010FF0(func_8003D330(), 0.0f, 180.0f, 200.0f);
+        func_80010FF0(getPlayer(), 0.0f, 180.0f, 200.0f);
     }
     drawBlank();
     func_8005A35C();
     drawBlank();
     D_80089928 = 0;
-    last = func_8006C364() - 1;
-    func_80055B7C(func_8003D330());
+    last = getFrameCount() - 1;
+    func_80055B7C(getPlayer());
     while (1) {
         func_8000E13C();
         func_8000CDEC();
         func_8000CD48();
         func_80063324();
         func_8006BF10(((D_80096012 << 8) & 0xF800) | ((D_80096013 << 3) & 0x7C0) | ((D_80096014 >> 2) & 0x3E) | 1);
-        gfx = func_8006C058();
-        frame = func_8006C364();
+        gfx = beginFrameDl();
+        frame = getFrameCount();
         while (last + 1 >= frame) {
             func_8006C31C();
             frame++;
@@ -311,8 +311,8 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         switch (func_8003A60C()) {
         case 0:
             CMD(gfx, 0xBC000002, 0x80000040);
-            CMD(gfx, 0x03860010, &D_800898F8.l[0]);
-            CMD(gfx, 0x03880010, &D_800898F8.a);
+            CMD(gfx, 0x03860010, &ambientLight.l[0]);
+            CMD(gfx, 0x03880010, &ambientLight.a);
             break;
         case 1:
             CMD(gfx, 0xBC000002, 0x80000040);
@@ -349,7 +349,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         if (arg2 & 1) {
             func_80027540(&gfx);
         }
-        func_80027F18(&gfx);
+        drawTimedHudMessages(&gfx);
         func_800332D4(&gfx);
         if (D_800898F0 != 0) {
             drawFps(&gfx, frame - last);
@@ -394,7 +394,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             func_8000C764();
             func_8000C948();
             func_80048C1C(1);
-            if (func_8004E738()) {
+            if (runEntryMenu()) {
                 break;
             }
             func_8000E100();
@@ -423,7 +423,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_80055BD0();
     func_800036B4();
     func_8005A44C();
-    func_8006B8F8(D_80096000);
+    taskPoolFree(D_80096000);
     func_80029454();
     func_80007140();
     func_800334A8();
@@ -450,4 +450,3 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_80048C1C(1);
     return ret;
 }
-

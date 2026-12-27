@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V3;
 typedef struct { u8 pad0[0x18]; s16 x; s16 y; s16 z; } Body;
 struct Actor;
@@ -16,12 +16,12 @@ typedef struct {
 } Ray;
 u16 func_8000EB20(void);
 s32 func_8003C348(s32);
-s32 func_8003D330(void);
+s32 getPlayer(void);
 void func_800209A8(f32 *, f32 *);
 V3 func_800224A8(Actor *, Ray *, s32);
 void func_8002575C(Ray *, f32 *, f32 *);
-f32 func_800671E0(f32);
-f32 func_800672E0(f32);
+f32 cosRad(f32);
+f32 sinRad(f32);
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 
 u8 func_80020B5C(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
@@ -61,15 +61,15 @@ u8 func_80020B5C(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
     next.x = cur.x + arg3->x;
     next.z = cur.z + arg3->z;
     a = arg1->owner->angle * 3.14159265358979323846 / 180.0;
-    rot.x = func_800672E0(a);
-    rot.z = func_800671E0(a);
+    rot.x = sinRad(a);
+    rot.z = cosRad(a);
     d.x = next.x - mid.x;
     d.z = next.z - mid.z;
     rnext.x = d.x * rot.z - d.z * rot.x;
     rnext.z = d.x * rot.x + d.z * rot.z;
-    if (arg0 == (Actor *) func_8003D330() && (u8) func_8003C348(0x100000)) {
+    if (arg0 == (Actor *) getPlayer() && (u8) func_8003C348(0x100000)) {
         k = 0;
-    } else if (arg0 == (Actor *) func_8003D330()) {
+    } else if (arg0 == (Actor *) getPlayer()) {
         k = 10;
     } else {
         k = 20;
@@ -105,7 +105,7 @@ u8 func_80020B5C(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
     d.z = cur.z - mid.z;
     rcur.x = d.x * rot.z - d.z * rot.x;
     rcur.z = d.x * rot.x + d.z * rot.z;
-    if (arg0 != (Actor *) func_8003D330()) {
+    if (arg0 != (Actor *) getPlayer()) {
         return 0;
     }
     if ((u8) func_8003C348(0x100000)) {
@@ -177,4 +177,3 @@ u8 func_80020B5C(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
     }
     return 0;
 }
-

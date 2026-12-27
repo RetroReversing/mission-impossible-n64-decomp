@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80046710(void *, s32); /* matched callee */
+s32 getSpot(void *, s32); /* matched callee */
 M2C_UNK func_8003D844(u16 *);                       /* extern */
-s16 func_800629E0(M2C_UNK, M2C_UNK);                /* extern */
-extern void *D_800A98CC;
+s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
+extern void *spotList;
 
 void func_80060450(s32 arg0, M2C_UNK arg1) {
     u16 sp10[3];
     u16 *var_a0;
     void *temp_v0;
 
-    if (arg0, func_800629E0(arg1, 2) == -1) {
+    if (arg0, scriptStackTop(arg1, 2) == -1) {
         var_a0 = NULL;
     } else {
-        temp_v0 = func_80046710(D_800A98CC, func_800629E0(arg1, 2) & 0xFFFF);
+        temp_v0 = getSpot(spotList, scriptStackTop(arg1, 2) & 0xFFFF);
         sp10[0] = M2C_FIELD(temp_v0, u16 *, 2);
         sp10[1] = M2C_FIELD(temp_v0, u16 *, 4);
         var_a0 = sp10;
@@ -39,4 +39,3 @@ void func_80060450(s32 arg0, M2C_UNK arg1) {
     }
     func_8003D844(var_a0);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 unk0; u8 unk4; u8 unk5; } Font_;
 u8 *func_800287E0(void);
 void func_80028804(u8 *);
@@ -9,19 +9,19 @@ void func_8006C9BC(u8);
 void func_8006CA10(s16, s16, s16, s16);
 u8 **func_800286D4(u8 *, u16 *);
 void func_8003B590(s16, s16, s16);
-void func_8006B8F8(u8 **);
+void taskPoolFree(u8 **);
 void func_8006BF10(s32);
-s32 func_8006C058(void);
+s32 beginFrameDl(void);
 void func_8006C0D8(s32);
 void func_8006C2F0(void);
 void func_8006C31C(void);
 void func_8006C3A4(s32 *);
 u16 func_8006CA34(u8 *);
 void func_8006CFA8(s32 *, s32, s32, u8 *);
-void func_8006DB84(s32 *, s16, s16, u8 *, s32);
+void drawText(s32 *, s16, s16, u8 *, s32);
 void func_8006E35C(Font_ *);
 u32 strlen(u8 *);
-extern s8 D_8008AC2A;
+extern s8 menuButtonLatch;
 extern u8 D_80092138[];
 
 void func_8005200C(void) {
@@ -42,7 +42,7 @@ void func_8005200C(void) {
     func_8006CA10(0x14, 0x23, 0x118, 0xAA);
     func_8006BF10(1);
     do {
-        gfx = func_8006C058();
+        gfx = beginFrameDl();
         func_8006C3A4(&gfx);
         func_8006CFA8(&gfx, 0, 0, D_80092138);
         for (i = 0; i < count; i++) {
@@ -55,7 +55,7 @@ void func_8005200C(void) {
                 } else {
                     func_8006C9A0(0xFF, 0xFF, 0xFF);
                 }
-                func_8006DB84(&gfx, 0xA0 - w, y + i * h, s, 0);
+                drawText(&gfx, 0xA0 - w, y + i * h, s, 0);
             }
         }
         func_8006C0D8(gfx);
@@ -63,9 +63,8 @@ void func_8005200C(void) {
         func_8006C31C();
         y--;
     } while (y >= 0x23 - (count + 1) * h);
-    func_8006B8F8(lines);
+    taskPoolFree(lines);
     func_80028804(text);
     func_8003B590(0x113, 0x1E, 0x46);
-    D_8008AC2A = 1;
+    menuButtonLatch = 1;
 }
-

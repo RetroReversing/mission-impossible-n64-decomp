@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80071670(void *, s32, s32, s32, s32);
-extern s32 D_800A3158;
-extern void *D_800A3160;
+extern s32 audioVoiceCount;
+extern void *audioChans;
 extern s32 D_800A3168;
 
 s32 func_8006F6F0(s32 arg0) {
@@ -14,11 +14,11 @@ s32 func_8006F6F0(s32 arg0) {
     s32 lim;
     s32 v;
 
-    p = D_800A3160;
+    p = audioChans;
     t0 = *(s32 *)((arg0 * 4) + D_800A3168);
     n = 0;
     lim = t0 + 1;
-    if (D_800A3158 > 0) {
+    if (audioVoiceCount > 0) {
         do {
             if (*(s32 *)p == 0) {
                 return func_80071670(p, arg0, 0x80, 0x80, t0);
@@ -32,11 +32,10 @@ s32 func_8006F6F0(s32 arg0) {
             }
             p = (s8 *)p + 0x130;
             n++;
-        } while (n < D_800A3158);
+        } while (n < audioVoiceCount);
     }
     if (lim < t0) {
         return func_80071670(best, arg0, 0x80, 0x80, t0);
     }
     return 0;
 }
-

@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 int func_80068B50(char *);
 s32 func_8000E8F4(u16, s32);
 void *func_80046C6C(void);
 s32 func_80068A50(s8 *, void *);
-s32 func_80068CF0(s8 *, s32);
-s32 func_8006B790(s32);
-extern s8 *D_80093AC0;
+s32 loadBank(s8 *, s32);
+s32 taskAlloc(s32);
+extern s8 *bankArchive;
 extern u16 D_80093AC4;
 extern s32 D_80093AC8;
-extern s32 D_80093ACC;
+extern s32 bankCache;
 extern s32 D_80093AD0;
 struct __rows_D_80093AC8_4
 {
@@ -38,22 +38,20 @@ void func_8002913C(void)
   }
   if (D_80093AC4 != 0)
   {
-    D_80093ACC = func_8000E8F4(D_80093AC4, 0);
+    bankCache = func_8000E8F4(D_80093AC4, 0);
     var_s1 = 0;
-    D_80093AD0 = func_80068CF0(D_80093AC0, func_80068B50(D_80093AC0) - 1);
-    D_80093AC8 = func_8006B790(D_80093AC4 * 4);
+    D_80093AD0 = loadBank(bankArchive, func_80068B50(bankArchive) - 1);
+    D_80093AC8 = taskAlloc(D_80093AC4 * 4);
     if (D_80093AC4 != 0)
     {
       do
       {
         temp_s0 = var_s1 & 0xFFFF;
         ;
-        (&((struct __rows_D_80093AC8_4 *) D_80093AC8)->e[temp_s0])->m0 = func_80068A50(D_80093AC0, temp_s2 + (temp_s0 * 0x2C));
+        (&((struct __rows_D_80093AC8_4 *) D_80093AC8)->e[temp_s0])->m0 = func_80068A50(bankArchive, temp_s2 + (temp_s0 * 0x2C));
         var_s1 += 1;
       }
       while (((u32) (var_s1 & 0xFFFF)) < ((u16) D_80093AC4));
     }
   }
 }
-
-

@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80002624(void *, s32);
-s32 func_80003620(void);
-s16 func_8000362C(void);
+s32 getActorList(void);
+s16 getActorCount(void);
 void func_80002610(void *, s32);
 void func_80004244(void *, u16);
 void func_8002626C(void *, f32 *);
@@ -24,8 +24,8 @@ void func_800301C0(O301C0 *arg0, s32 arg1) {
     sp10.z = arg0->pos.z;
     if (arg1 != 0) {
         r = arg1 * arg1;
-        list = (O301C0 **) func_80003620();
-        for (i = 0; i < func_8000362C(); list++, i++) {
+        list = (O301C0 **) getActorList();
+        for (i = 0; i < getActorCount(); list++, i++) {
             o = *list;
             if (o->u.b < 2 && !(func_80002624(o, 2) & 0xFF) && o->f68 != 0xFFFF && o != arg0) {
                 dx = o->pos.x - sp10.x;
@@ -47,4 +47,3 @@ void func_800301C0(O301C0 *arg0, s32 arg1) {
         }
     }
 }
-

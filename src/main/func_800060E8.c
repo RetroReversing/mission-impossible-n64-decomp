@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } Vec;
 typedef struct { f32 x, y, z, w; } Quat;
 typedef struct { s16 x, y, z; } SVec;
@@ -26,8 +26,8 @@ typedef struct {
     u8 to[0x40];
     FixMtx mtx[2][22];
 } Model;
-float func_80073A40(float);
-float func_80074BF0(float);
+float cosf(float);
+float sinf(float);
 f32 func_8003C368(void);
 f32 func_8003C374(void);
 f32 func_8003C380(void);
@@ -35,18 +35,18 @@ f32 func_8003C35C(void);
 f32 func_80035F1C(u16);
 f32 func_80035F48(u16);
 void func_80004FCC(void *, void *, u16, f32, Quat *);
-void func_80005804(void *, u16, Quat *);
+void setObjRotation(void *, u16, Quat *);
 void func_800742D0(f32 (*)[4], FixMtx *);
 extern u16 D_800892A0;
 extern f32 D_80093850;
 extern f32 D_80093854;
-extern f32 D_80093858;
+extern f32 tiltAngle;
 extern f32 D_8009385C;
 
 static inline void quatPreX(Quat *out, f32 angle) {
     f32 half = angle * 0.5;
-    f32 c = func_80073A40(half);
-    f32 s = func_80074BF0(half);
+    f32 c = cosf(half);
+    f32 s = sinf(half);
     Quat q = *out;
 
     out->w = c * q.w - s * q.x;
@@ -57,8 +57,8 @@ static inline void quatPreX(Quat *out, f32 angle) {
 
 static inline void quatPreY(Quat *out, f32 angle) {
     f32 half = angle * 0.5;
-    f32 c = func_80073A40(half);
-    f32 s = func_80074BF0(half);
+    f32 c = cosf(half);
+    f32 s = sinf(half);
     Quat q = *out;
 
     out->w = c * q.w - s * q.y;
@@ -137,12 +137,12 @@ void func_800060E8(Model *arg0, u16 arg1, Vec *arg2) {
         if (!(*(Owner **)((u8 *)arg0 + 0xBC8))->dead) {
             D_80093850 = func_8003C368();
             D_80093854 = func_8003C374();
-            D_80093858 = func_8003C380();
+            tiltAngle = func_8003C380();
             D_8009385C = func_8003C35C();
         } else {
             D_80093850 = 0.0f;
             D_80093854 = 0.0f;
-            D_80093858 = 0.0f;
+            tiltAngle = 0.0f;
             D_8009385C = 0.0f;
         }
     }
@@ -151,7 +151,7 @@ void func_800060E8(Model *arg0, u16 arg1, Vec *arg2) {
     if (arg0->steps != 0) {
         func_80004FCC(arg0->from, arg0->to, arg1, (f32)arg0->step / (f32)arg0->steps, &q);
     } else {
-        func_80005804(arg0->from, arg1, &q);
+        setObjRotation(arg0->from, arg1, &q);
     }
     if (D_8009385C != 0.0f) {
         quatPreX(&q, D_8009385C);
@@ -238,4 +238,3 @@ void func_800060E8(Model *arg0, u16 arg1, Vec *arg2) {
         }
     }
 }
-

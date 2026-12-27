@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80275690_code_8026FBC8 in TOP GEAR RALLY 2 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,4 +24,3 @@ s32 func_8006F924(M2C_UNK);                         /* extern */
 s32 func_8000D494(void) {
     return func_8006F924(2) & 65535;
 }
-

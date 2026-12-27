@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 f32 func_8000EC98(void);
-f32 func_80067D04(f32);
+f32 wrapAngleDeg(f32);
 extern f64 D_80091918;
 extern s8 D_800A9898;
 
@@ -9,7 +9,7 @@ void func_80033F54(void) {
     f32 a;
     s32 r;
 
-    a = func_80067D04(func_8000EC98()) + 90.0f;
+    a = wrapAngleDeg(func_8000EC98()) + 90.0f;
     while (a > 360.0f) {
         a -= 360.0f;
     }
@@ -32,4 +32,3 @@ void func_80033F54(void) {
     }
     D_800A9898 = r;
 }
-

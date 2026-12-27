@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80086490 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80062270 in MGAH VOL1 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800959B0 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -22,8 +22,7 @@
 /* identical to func_8003D0C0 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80057DD0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in bufFill in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-void func_80082DC0(void *dst, s32 value, s32 size);
+void memset(void *dst, s32 value, s32 size);
 
 /* Fill size bytes at dst with the low byte of value. */
-void func_80082E60(void *dst, s32 size, s32 value) { func_80082DC0(dst, value, size); }
-
+void func_80082E60(void *dst, s32 size, s32 value) { memset(dst, value, size); }

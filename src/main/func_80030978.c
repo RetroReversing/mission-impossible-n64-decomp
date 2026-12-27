@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Packet;
 typedef struct { f32 m[4][4]; } FMtx;
 typedef struct { s32 m[16]; } MtxL;
@@ -33,17 +33,17 @@ u16 func_800635E0(s16);
 void func_80063764(s16);
 void func_80063928(s16, u16 *, u16 *);
 s32 guRandom(void);
-f32 func_800672E0(f32);
-f32 func_800671E0(f32);
+f32 sinRad(f32);
+f32 cosRad(f32);
 void guMtxIdentF(FMtx *);
 void guMtxCatF(FMtx *, FMtx *, FMtx *);
 u16 func_8006395C(s16);
 void func_800638C8(s16, Tex **);
 void func_80063858(s16, s32, Tex **);
-void func_80068358(FMtx *, f32, f32, f32);
+void mtxSetTranslate(FMtx *, f32, f32, f32);
 void guMtxF2L(FMtx *, MtxL *);
 void osWritebackDCache(void *, s32);
-u32 func_8006C364(void);
+u32 getFrameCount(void);
 extern u8 D_80093AE6;
 extern Vtx *D_80093BE8;
 extern s32 D_80093BF0;
@@ -68,8 +68,8 @@ extern s16 D_800B994C;
 
 static inline void rotate(Rec *p, FMtx *rot) {
     f32 a = (f32) p->ang * 3.14159265358979323846 / 180.0;
-    f32 s = func_800672E0(a);
-    f32 c = func_800671E0(a);
+    f32 s = sinRad(a);
+    f32 c = cosRad(a);
     guMtxIdentF(rot);
     rot->m[0][0] = c;
     rot->m[2][1] = 0.0f;
@@ -189,7 +189,7 @@ void func_80030978(Packet **arg0, Rec *p) {
         PKT(0xE7000000, 0);
         PKT(0xBA000E02, 0x8000);
     }
-    func_80068358(&m, p->x, p->y + p->yoff, p->z);
+    mtxSetTranslate(&m, p->x, p->y + p->yoff, p->z);
     guMtxF2L(&m, &p->mtx[D_80093AE6]);
     PKT(0x01040040, (u32) &p->mtx[D_80093AE6] - 0x80000000);
     osWritebackDCache(&p->mtx[D_80093AE6], 0x40);
@@ -223,9 +223,9 @@ void func_80030978(Packet **arg0, Rec *p) {
             if (p->type == 15) {
                 if (p->size > p->max) {
                     p->alpha -= 20;
-                    p->size += p->speed * (func_8006C364() - p->time) / 2.0f;
+                    p->size += p->speed * (getFrameCount() - p->time) / 2.0f;
                 } else {
-                    p->size += p->speed * (func_8006C364() - p->time);
+                    p->size += p->speed * (getFrameCount() - p->time);
                 }
                 if (p->alpha < 0) {
                     p->mB6 = 0;
@@ -269,7 +269,7 @@ void func_80030978(Packet **arg0, Rec *p) {
     PKT(0xBD000000, 0);
     p->id++;
     if (p->id > p->last) {
-        u32 now = func_8006C364();
+        u32 now = getFrameCount();
         u32 dt = now - p->time;
         if (dt > p->life) {
             dt = p->life;
@@ -285,4 +285,3 @@ void func_80030978(Packet **arg0, Rec *p) {
     osWritebackDCache(v, (vp - v) * 0x40);
     *arg0 = gfx;
 }
-

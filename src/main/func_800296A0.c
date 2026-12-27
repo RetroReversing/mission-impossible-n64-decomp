@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_800671E0(f32);                             /* extern */
-f32 func_800672E0(f32);                             /* extern */
+f32 cosRad(f32);                             /* extern */
+f32 sinRad(f32);                             /* extern */
 M2C_UNK guMtxIdentF(void *);                        /* extern */
 extern f64 D_80091770;
 extern f64 D_80091778;
@@ -34,10 +34,10 @@ void func_800296A0(void *arg0, f32 arg1, f32 arg2) {
 
     temp_fs0 = (f32) (((f64) arg1 * D_80091770) / D_80091778);
     temp_fs1 = (f32) (((f64) arg2 * D_80091770) / D_80091778);
-    temp_fs3 = func_800672E0(temp_fs0);
-    temp_fs2 = func_800671E0(temp_fs0);
-    temp_fs1_2 = func_800672E0(temp_fs1);
-    temp_fs0_2 = func_800671E0(temp_fs1);
+    temp_fs3 = sinRad(temp_fs0);
+    temp_fs2 = cosRad(temp_fs0);
+    temp_fs1_2 = sinRad(temp_fs1);
+    temp_fs0_2 = cosRad(temp_fs1);
     guMtxIdentF(arg0);
     M2C_FIELD(arg0, f32 *, 0) = temp_fs0_2;
     M2C_FIELD(arg0, f32 *, 4) = temp_fs1_2;
@@ -49,4 +49,3 @@ void func_800296A0(void *arg0, f32 arg1, f32 arg2) {
     M2C_FIELD(arg0, f32 *, 0x10) = (f32) (-temp_fs2 * temp_fs1_2);
     M2C_FIELD(arg0, f32 *, 0x24) = (f32) (-temp_fs3 * temp_fs0_2);
 }
-

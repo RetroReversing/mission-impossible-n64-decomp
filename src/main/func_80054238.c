@@ -1,10 +1,9 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8000E580(s32);                             /* extern */
+s32 cacheEvictOldest(s32);                             /* extern */
 extern s32 D_8009C740;
 
 s32 func_80054238(void) {
-    return func_8000E580(D_8009C740) & 0xFFFF;
+    return cacheEvictOldest(D_8009C740) & 0xFFFF;
 }
-

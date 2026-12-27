@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void * func_8006BE40(void);
 s32 osRecvMesg(void *, void *, s32);
 void osScAddClient(void *, void *, s32);
@@ -34,4 +34,3 @@ void func_8006C86C(void) {
         }
     }
 }
-

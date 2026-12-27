@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Slot {
     u8 pad0[0x18];
     void *p18;
@@ -13,31 +13,29 @@ typedef struct Slot {
     u8 pad4[2];
 } Slot;
 
-extern Slot *D_80093D04;
-extern u8 D_800BA974;
+extern Slot *slotPool;
+extern u8 wallSlotCount;
 
 void func_8003A358(s16 arg0) {
 
     if (arg0 != -1) {
-        if (((Slot *)((s8 *)D_80093D04 + (arg0 * 0x2C)))->state == 1) {
-            D_800BA974 -= 1;
-            D_80093D04[((Slot *)((s8 *)D_80093D04 + (arg0 * 0x2C)))->idx].f29 = 0;
+        if (((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->state == 1) {
+            wallSlotCount -= 1;
+            slotPool[((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->idx].f29 = 0;
         }
-        if (((Slot *)((s8 *)D_80093D04 + (arg0 * 0x2C)))->state == 5 || ((Slot *)((s8 *)D_80093D04 + (arg0 * 0x2C)))->state == 6) {
-            D_80093D04[((Slot *)((s8 *)D_80093D04 + (arg0 * 0x2C)))->idx].f24 = 0xFE;
-            ((Slot *)((s8 *)D_80093D04 + (arg0 * 0x2C)))->f24 = 0xFE;
+        if (((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->state == 5 || ((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->state == 6) {
+            slotPool[((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->idx].f24 = 0xFE;
+            ((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->f24 = 0xFE;
             return;
         }
-        if (((Slot *)((s8 *)D_80093D04 + (arg0 * 0x2C)))->state == 10 || ((Slot *)((s8 *)D_80093D04 + (arg0 * 0x2C)))->state == 5 || ((Slot *)((s8 *)D_80093D04 + (arg0 * 0x2C)))->state == 6) {
-            D_80093D04[((Slot *)((s8 *)D_80093D04 + (arg0 * 0x2C)))->idx].f29 = 0;
+        if (((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->state == 10 || ((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->state == 5 || ((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->state == 6) {
+            slotPool[((Slot *)((s8 *)slotPool + (arg0 * 0x2C)))->idx].f29 = 0;
         }
-        if (D_80093D04[arg0].state == 0x14) {
-            if (D_80093D04[arg0].p18 != NULL) {
-                *((s8 *)D_80093D04[arg0].p18 + 0xB6) = 0;
+        if (slotPool[arg0].state == 0x14) {
+            if (slotPool[arg0].p18 != NULL) {
+                *((s8 *)slotPool[arg0].p18 + 0xB6) = 0;
             }
         }
-        D_80093D04[arg0].f29 = 0;
+        slotPool[arg0].f29 = 0;
     }
 }
-
-

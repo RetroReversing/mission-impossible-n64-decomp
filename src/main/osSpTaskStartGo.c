@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osSpTaskStartGo in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80081B4C in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -65,4 +65,3 @@ void osSpTaskStartGo(void) {
     } while (func_80081740() != 0);
     func_80081770(0x125);
 }
-

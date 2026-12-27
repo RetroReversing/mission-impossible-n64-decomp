@@ -1,25 +1,25 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 ptr; s32 time; s32 other; } Entry;
-extern Entry *D_8008C524;
+extern Entry *radarBlips;
 extern u16 D_8009DCB0;
-extern s32 D_80000300;
-s32 func_8006C364(void);
-void func_8006B8F8(s32);
+extern s32 osTvType;
+s32 getFrameCount(void);
+void taskPoolFree(s32);
 void func_80063324(void) {
-    Entry *p = D_8008C524;
+    Entry *p = radarBlips;
     s16 i = 0;
     s32 next;
-    s32 now = func_8006C364();
+    s32 now = getFrameCount();
     if (D_8009DCB0) {
         do {
             if (p->ptr) {
                 u32 age = now - p->time;
-                if (D_80000300) {
+                if (osTvType) {
                     if (age >= 0x259U) goto free_entry;
                 } else if (age >= 0x1F5U) {
 free_entry:
-                    func_8006B8F8(p->ptr);
+                    taskPoolFree(p->ptr);
                     p->ptr = 0;
                 }
             }

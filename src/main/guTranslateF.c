@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guTranslateF in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E600 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guTranslateF in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
@@ -43,4 +43,3 @@ void guTranslateF(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     M2C_FIELD(arg0, f32 *, 0x34) = arg2;
     M2C_FIELD(arg0, f32 *, 0x38) = arg3;
 }
-

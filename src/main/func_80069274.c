@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef unsigned char uch;
 typedef unsigned short ush;
 struct huft {
@@ -12,8 +12,8 @@ struct huft {
 };
 #define BMAX 16
 #define N_MAX 288
-void func_80082DC0(void *, s32, s32);  /* memset */
-void *func_8006B790(s32);              /* malloc */
+void memset(void *, s32, s32);  /* memset */
+void *taskAlloc(s32);              /* malloc */
 void huft_free(struct huft *);
 extern u32 D_8008E6AC;          /* bytes used of the static table pool */
 extern u8 D_8009EB20[];         /* the pool */
@@ -42,7 +42,7 @@ s32 func_80069274(u32 *b, u32 n, u32 s, u16 *d, u16 *e, struct huft **t, s32 *m,
     u32 z;
 
     el = n > 256 ? b[256] : BMAX;
-    func_80082DC0(c, 0, sizeof(c));
+    memset(c, 0, sizeof(c));
     p = b;
     i = n;
     do {
@@ -111,7 +111,7 @@ s32 func_80069274(u32 *b, u32 n, u32 s, u16 *d, u16 *e, struct huft **t, s32 *m,
                 z = 1 << j;
                 l[h] = j;
                 if (!useStatic) {
-                    if ((q = (struct huft *)func_8006B790((z + 1) * sizeof(struct huft))) == (struct huft *)0) {
+                    if ((q = (struct huft *)taskAlloc((z + 1) * sizeof(struct huft))) == (struct huft *)0) {
                         if (h)
                             huft_free(u[0]);
                         return 3;
@@ -155,4 +155,3 @@ s32 func_80069274(u32 *b, u32 n, u32 s, u16 *d, u16 *e, struct huft **t, s32 *m,
     *m = l[0];
     return y != 0 && g != 1;
 }
-

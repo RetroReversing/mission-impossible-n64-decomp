@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800602A8 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8015B7F0 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001B228 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -19,15 +19,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B8F8(s32);                         /* extern */
+M2C_UNK taskPoolFree(s32);                         /* extern */
 
 void func_800551A4(void *arg0) {
     s32 temp_a0;
 
     temp_a0 = M2C_FIELD(arg0, s32 *, 4);
     if (temp_a0 != 0) {
-        func_8006B8F8(temp_a0);
+        taskPoolFree(temp_a0);
         M2C_FIELD(arg0, s32 *, 4) = 0;
     }
 }
-

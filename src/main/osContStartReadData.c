@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osContStartReadData in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007B690 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -68,4 +68,3 @@ s32 osContStartReadData(s32 mq)
     func_8007EAC0();
     return ret;
 }
-

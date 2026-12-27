@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_8000EC48(f32 *, f32 *, f32 *);
 typedef struct { void *obj; f32 dist; s32 pad; } Near;
 extern Near D_8009D7F0[100];
@@ -13,4 +13,3 @@ void func_80063044(void *arg0) {
 D_8009D7F0[D_8009DCA0].obj = arg0; D_8009D7F0[D_8009DCA0].dist = dx * dx + dy * dy + dz * dz; D_8009DCA0++;
     }
 }
-

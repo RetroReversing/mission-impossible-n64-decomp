@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 a; s16 b; s16 c; } Rec;
 extern Rec D_8008932C[];
 
@@ -23,4 +23,3 @@ void func_8003A990(s32 arg0) {
         } while (D_8008932C[count & 0xFF].a != 0);
     }
 }
-

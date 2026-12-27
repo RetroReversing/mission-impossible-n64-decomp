@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { void (*fn)(void); u16 id; u16 pad; } Item;
 extern Item D_8008A060[];
-extern u8 D_8008AC2A;
+extern u8 menuButtonLatch;
 extern s16 D_80089CA4[];
 void func_80041740(void);
 void func_8006C9BC(s32);
@@ -20,11 +20,11 @@ void func_8004FCA8(void);
 void func_8004B334(u16);
 
 static inline u8 released(void) {
-    if (D_8008AC2A) {
+    if (menuButtonLatch) {
         if (func_8006E530() & 0xD000) {
             return 0;
         }
-        D_8008AC2A = 0;
+        menuButtonLatch = 0;
     }
     return 1;
 }
@@ -61,18 +61,17 @@ void func_800490AC(void) {
                 fn = D_8008A060[cur].fn;
                 func_800526AC(D_80089CA4);
                 func_8004FCA8();
-                D_8008AC2A = 1;
+                menuButtonLatch = 1;
                 if (fn) {
                     fn();
                 }
             } else if (func_8000E2E0() & 0x4000) {
                 func_8006C2F0();
                 func_800526AC(D_80089CA4);
-                D_8008AC2A = 1;
+                menuButtonLatch = 1;
                 return;
             }
         }
         func_8004B334(cur);
     }
 }
-

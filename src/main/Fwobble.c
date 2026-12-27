@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8008BA88 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004E678 in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D86C in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
@@ -15,4 +15,3 @@ unsigned char *Fwobble(char *obj, unsigned char *src) {
     obj[0xC7] = *src;
     return src + 1;
 }
-

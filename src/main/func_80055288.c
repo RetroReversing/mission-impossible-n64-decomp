@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 D_8008AF20;
-extern s32 D_8009C770;
+extern s32 menuEntries;
 void func_800282F0(void *, s32);
 
 void func_80055288(s32 arg0, s32 arg1) {
@@ -10,7 +10,7 @@ void func_80055288(s32 arg0, s32 arg1) {
     u8 *temp_s0;
 
     var_s1 = arg1;
-    temp_s0 = (u8 *)(D_8009C770 + arg0);
+    temp_s0 = (u8 *)(menuEntries + arg0);
 
     if (arg1 & 0xF0) {
         *temp_s0 &= 0xF;

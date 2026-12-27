@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,18 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B8F8(s32);                         /* extern */
+M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 D_80093CD0;
 extern s32 D_80093CD8;
-extern s32 D_800A9664;
+extern s32 areaCount;
 extern s32 D_800B9930;
 
 void func_800334A8(void) {
-    func_8006B8F8(D_80093CD0);
-    func_8006B8F8(D_800B9930);
+    taskPoolFree(D_80093CD0);
+    taskPoolFree(D_800B9930);
     if (D_80093CD8 != 0) {
-        func_8006B8F8(D_80093CD8);
+        taskPoolFree(D_80093CD8);
     }
-    D_800A9664 = 0;
+    areaCount = 0;
 }
-

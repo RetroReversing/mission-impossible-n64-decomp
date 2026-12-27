@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8003C348(s32);
-s32 func_8003D330(void);
+s32 getPlayer(void);
 
 void func_8001EBBC(void *arg0, void *arg1, f32 *arg2, f32 arg3) {
     f32 sp10[6];
@@ -14,7 +14,7 @@ void func_8001EBBC(void *arg0, void *arg1, f32 *arg2, f32 arg3) {
     u8 *temp_s1;
 
     temp_s1 = *(u8 **)((u8 *)arg0 + 4);
-    if (arg0 == (void *)func_8003D330()) {
+    if (arg0 == (void *)getPlayer()) {
         if (func_8003C348(0x100000) & 0xFF) {
             u8 *var_v1;
             { var_v1 = temp_s1; }
@@ -69,4 +69,3 @@ void func_8001EBBC(void *arg0, void *arg1, f32 *arg2, f32 arg3) {
         *(f32 *)((u8 *)arg1 + 4) = (f32)*(s16 *)(temp_s1 + 0x3E);
     }
 }
-

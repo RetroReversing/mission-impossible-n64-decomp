@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; } Rec;
 typedef struct { u32 count; Rec *recs; s32 unk8; } Tab;
 s32 func_80083610(s32, s32);
-void func_80068638(s32, s32, u32);
+void romDmaRead(s32, s32, u32);
 static inline s32 get(Tab *t, u32 i) {
     if (t->unk8 != 0) {
         if (i < t->count) {
@@ -31,10 +31,9 @@ s32 func_80068E98(Tab *arg0, s32 arg1, s32 arg2) {
     if (i != -1) {
         r = rec(arg0, i);
         if (r != 0) {
-            func_80068638(r->unkC, arg2, r->unk4);
+            romDmaRead(r->unkC, arg2, r->unk4);
             return 1;
         }
     }
     return 0;
 }
-

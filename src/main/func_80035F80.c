@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,32 +18,31 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006B790(s32);                             /* extern */
-M2C_UNK func_80082DC0(s32, M2C_UNK, s32);           /* extern */
-extern s32 D_80093D00;
-extern s32 D_80093D04;
+s32 taskAlloc(s32);                             /* extern */
+M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
+extern s32 slotPoolCount;
+extern s32 slotPool;
 extern s32 D_80093D08;
-extern s32 D_80093D0C;
+extern s32 wallSlotList;
 extern s32 D_80093D10;
 extern s32 D_80093D14;
 extern s32 D_80093D18;
 extern s8 D_80093D20;
-extern s8 D_800BA974;
+extern s8 wallSlotCount;
 
 void func_80035F80(s32 arg0) {
     s32 temp_v0;
 
-    D_80093D00 = arg0;
-    D_80093D04 = func_8006B790(arg0 * 0x2C);
-    D_80093D0C = func_8006B790(D_80093D00 * 4);
-    func_80082DC0(D_80093D04, 0, D_80093D00 * 0x2C);
-    func_80082DC0(D_80093D0C, 0, D_80093D00 * 4);
-    D_80093D10 = func_8006B790(D_80093D00 << 6);
-    temp_v0 = func_8006B790(D_80093D00 << 6);
+    slotPoolCount = arg0;
+    slotPool = taskAlloc(arg0 * 0x2C);
+    wallSlotList = taskAlloc(slotPoolCount * 4);
+    memset(slotPool, 0, slotPoolCount * 0x2C);
+    memset(wallSlotList, 0, slotPoolCount * 4);
+    D_80093D10 = taskAlloc(slotPoolCount << 6);
+    temp_v0 = taskAlloc(slotPoolCount << 6);
     D_80093D14 = temp_v0;
     D_80093D08 = 0;
     D_80093D20 = 0;
     D_80093D18 = temp_v0;
-    D_800BA974 = 0;
+    wallSlotCount = 0;
 }
-

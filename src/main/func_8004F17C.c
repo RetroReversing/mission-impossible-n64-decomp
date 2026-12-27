@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 a; u8 flags; u8 pad[0x11]; } Ent;
 s32 func_8004F17C(Ent *arg0) {
     s16 i;
@@ -12,4 +12,3 @@ s32 func_8004F17C(Ent *arg0) {
     }
     return i;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to sinh in Monaco Grand Prix (matched), with its names changed by decompdecomp */
 /* identical to func_800830F0 in NBA LIVE 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_800830F0 in NHL 99 (matched), with its names changed by decompdecomp */
@@ -27,4 +27,3 @@ f64 func_800830F0(f64 x) {
     }
     return y;
 }
-

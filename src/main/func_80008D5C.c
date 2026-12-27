@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,28 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80008E44(s32); /* matched callee */
-s32 func_8000C434(s32, s32); /* matched callee */
-s32 func_80007768(void *, s32);                     /* extern */
-s32 func_80008A88(void *);                          /* extern */
-extern s32 D_800861B0;
-extern s32 D_8008620C;
+void clearPathGrid(s32); /* matched callee */
+s32 pathCellIndex(s32, s32); /* matched callee */
+s32 nudgePathTarget(void *, s32);                     /* extern */
+s32 findPathRoute(void *);                          /* extern */
+extern s32 pathGridWidth;
+extern s32 pathSearchGen;
 extern s32 D_800B9928;
 
 void func_80008D5C(void *arg0) {
     s32 temp_hi;
 
-    func_80008E44(D_800B9928);
-    temp_hi = (s32) M2C_FIELD(arg0, u16 *, 0xA) % (s32) D_800861B0;
+    clearPathGrid(D_800B9928);
+    temp_hi = (s32) M2C_FIELD(arg0, u16 *, 0xA) % (s32) pathGridWidth;
     M2C_FIELD(arg0, s16 *, 0x10) = 0;
     M2C_FIELD(arg0, u16 *, 4) = (u16) temp_hi;
-    M2C_FIELD(arg0, u16 *, 6) = (u16) ((s32) M2C_FIELD(arg0, u16 *, 0xA) / (s32) D_800861B0);
-    if (func_80007768(arg0, temp_hi) != 0) {
-        M2C_FIELD(arg0, u16 *, 0xA) = func_8000C434((s32) M2C_FIELD(arg0, u16 *, 4), (s32) M2C_FIELD(arg0, u16 *, 6));
-        D_8008620C = 0;
-        if (func_80008A88(arg0) & 0xFF) {
+    M2C_FIELD(arg0, u16 *, 6) = (u16) ((s32) M2C_FIELD(arg0, u16 *, 0xA) / (s32) pathGridWidth);
+    if (nudgePathTarget(arg0, temp_hi) != 0) {
+        M2C_FIELD(arg0, u16 *, 0xA) = pathCellIndex((s32) M2C_FIELD(arg0, u16 *, 4), (s32) M2C_FIELD(arg0, u16 *, 6));
+        pathSearchGen = 0;
+        if (findPathRoute(arg0) & 0xFF) {
             M2C_FIELD(arg0, s16 *, 0x12) = 1;
         }
     }
 }
-

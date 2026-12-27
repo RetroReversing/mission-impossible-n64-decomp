@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80002610(void *, M2C_UNK);             /* extern */
-void *func_8006B790(M2C_UNK);                       /* extern */
+void *taskAlloc(M2C_UNK);                       /* extern */
 
 void func_8005509C(void *arg0) {
     void *temp_v0;
 
-    temp_v0 = func_8006B790(0x98);
+    temp_v0 = taskAlloc(0x98);
     M2C_FIELD(temp_v0, s32 *, 0) = 0;
     M2C_FIELD(temp_v0, M2C_UNK **, 4) = arg0;
     M2C_FIELD(temp_v0, s16 *, 0x94) = 0;
@@ -41,4 +41,3 @@ void func_8005509C(void *arg0) {
     M2C_FIELD(temp_v0, s16 *, 0x90) = (s16) (s32) (M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), f32 *, 0x1C) + 10.0f);
     M2C_FIELD(temp_v0, s16 *, 0x92) = (s16) (s32) (M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), f32 *, 0x20) + 10.0f);
 }
-

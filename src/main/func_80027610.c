@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8006C364(void); /* matched callee */
-extern s32 D_80000300;
+s32 getFrameCount(void); /* matched callee */
+extern s32 osTvType;
 extern u8 D_800862C0;
 extern s8 D_800862C1;
 extern u8 D_800862C2;
@@ -21,11 +21,11 @@ void func_80027610(void) {
     u32 var_v1;
     u32 var_v1_2;
 
-    temp_v0 = func_8006C364();
+    temp_v0 = getFrameCount();
     if ((u32) D_800862C8 < temp_v0)
     {
         var_v1 = temp_v0 + 0x3C;
-        if (D_80000300 == 0)
+        if (osTvType == 0)
         {
             var_v1 = temp_v0 + 0x32;
         }
@@ -43,7 +43,7 @@ join_0:
     }
     if ((u32) D_800862CC < temp_v0)
     {
-        if (D_80000300 == 0)
+        if (osTvType == 0)
         {
             var_v0 = temp_v0 + 0x32;
         }
@@ -62,7 +62,7 @@ join_1:
     if ((u32) D_800862D0 < temp_v0)
     {
         D_800862C3 = 1;
-        if (D_80000300 == 0)
+        if (osTvType == 0)
         {
             var_v1_2 = temp_v0 + 0x19;
         }
@@ -89,7 +89,7 @@ join_2:
     if ((u32) D_800862D4 < temp_v0)
     {
         D_800862C4 = 1;
-        if (D_80000300 == 0)
+        if (osTvType == 0)
         {
             var_v0_2 = temp_v0 + 0xC;
         }
@@ -104,4 +104,3 @@ join_3:
     }
     D_800862C4 = 0;
 }
-

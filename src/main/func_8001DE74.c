@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80006E30(u16, u16, M2C_UNK);               /* extern */
-M2C_UNK func_8001F43C();                            /* extern */
+s32 pathCellFlags(u16, u16, M2C_UNK);               /* extern */
+M2C_UNK worldToCell();                            /* extern */
 
 s32 func_8001DE74(void *arg0) {
-    func_8001F43C();
-    return func_80006E30(M2C_FIELD(arg0, u16 *, 0), M2C_FIELD(arg0, u16 *, 4), 0xA) & 0xFF;
+    worldToCell();
+    return pathCellFlags(M2C_FIELD(arg0, u16 *, 0), M2C_FIELD(arg0, u16 *, 4), 0xA) & 0xFF;
 }
-

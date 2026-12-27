@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_800559F0(u8 *base, s32 n, s32 size, s32 (*cmp)(void *, void *)) {
     s32 gap, i, j, k, wgap;
     u8 *a;
@@ -25,4 +25,3 @@ void func_800559F0(u8 *base, s32 n, s32 size, s32 (*cmp)(void *, void *)) {
         }
     }
 }
-

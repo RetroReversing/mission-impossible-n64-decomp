@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,4 +30,3 @@ static inline s32 get(void *arg0, u32 arg1) {
 s32 func_80068A50(void *arg0, M2C_UNK arg1) {
 u32 i; i = 0; while (i < M2C_FIELD(arg0, u32 *, 0) && func_80083610(arg1, get(arg0, i)) != 0) i++; if (i < M2C_FIELD(arg0, u32 *, 0)) return i; return -1;
 }
-

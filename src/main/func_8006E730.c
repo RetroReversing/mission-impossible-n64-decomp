@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void *func_8006BE40(void);
 void osContGetReadData(void *);
 s32 osContStartReadData(s32);
@@ -34,4 +34,3 @@ void func_8006E730(void) {
         }
     }
 }
-

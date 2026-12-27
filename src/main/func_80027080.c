@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_800025A8(void);
 s32 func_800025C0(void);
 u16 func_8000E2E0(void);
@@ -7,7 +7,7 @@ void func_800272B0(s32);
 void func_800272E4(s32);
 s32 func_80028584(void);
 s32 func_8003C348(s32);
-s32 func_8003D330(void);
+s32 getPlayer(void);
 u8 func_80041940(void);
 void func_8004194C(s8);
 s32 func_800431A0(void);
@@ -61,7 +61,7 @@ s32 func_80027080(void) {
         if (v == 0) {
             return 0;
         }
-        func_8000D014(v, func_8003D330(), 0);
+        func_8000D014(v, getPlayer(), 0);
         return 0;
     }
     if (D_800862B0 & 2) {
@@ -97,4 +97,3 @@ s32 func_80027080(void) {
     }
     return 0;
 }
-

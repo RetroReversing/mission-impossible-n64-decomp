@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
-extern u8 *D_8008C524;
+#include "common.h"
+
+extern u8 *radarBlips;
 
 void func_800638C8(s16 arg0, void **arg1) {
     s32 *temp_v0;
@@ -8,7 +8,7 @@ void func_800638C8(s16 arg0, void **arg1) {
     u8 *elem;
 
     idx = (arg0 * 2) + arg0;
-    elem = D_8008C524 + (idx * 4);
+    elem = radarBlips + (idx * 4);
     temp_v0 = *(s32 **)elem;
     *arg1 = (void *) ((s32) temp_v0 + temp_v0[1]);
 }

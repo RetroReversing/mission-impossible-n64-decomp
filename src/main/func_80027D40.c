@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
-s32 func_8006C364(void);
-extern s32 D_80000300;
+#include "common.h"
+
+s32 getFrameCount(void);
+extern s32 osTvType;
 extern s8 *D_800A91B0;
 extern s32 D_800B9940;
 extern s8 D_800BAF5A;
@@ -33,6 +33,5 @@ void func_80027D40(s8 *arg0, s8 arg1) {
     arg0 += (*arg0 == 0xA);
     D_800BAF5A = arg1;
     D_800A91B0 = arg0;
-    D_800B9940 = func_8006C364() + ((D_80000300 != 0) ? 0x258 : 0x1F4);
+    D_800B9940 = getFrameCount() + ((osTvType != 0) ? 0x258 : 0x1F4);
 }
-

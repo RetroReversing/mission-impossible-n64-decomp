@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s16 id; s16 x; s16 y; } Icon;
 typedef struct { s16 x0; s16 x1; s16 y0; s16 y1; } Rect16;
@@ -15,10 +15,10 @@ typedef struct Msg {
 } Msg;
 extern Rect16 D_80089F5C[];
 extern Icon D_80089F6C[];
-extern Ent8 D_8008A0E0[];
-extern Msg D_8008AB28[];
-extern u8 D_800A9868;
-extern u8 D_800BADD8;
+extern Ent8 settingsItems[];
+extern Msg menuItems[];
+extern u8 lastMenuPart;
+extern u8 lastMenuSel;
 void func_8000E100(void);
 void func_8000E13C(void);
 u16 func_8000E2EC(void);
@@ -32,22 +32,22 @@ void func_80052728(Cmd **, s32);
 void func_80056300(Cmd **, s16, s16, s16, s16, u8, u8, u8, u8);
 void func_800638FC(s16, s16, s16);
 void func_80063A10(Cmd **, s16, u8);
-Cmd *func_8006C058(void);
+Cmd *beginFrameDl(void);
 void func_8006C0D8(Cmd *);
 void func_8006C3A4(Cmd **);
 void func_8006C494(Cmd **);
 void func_8006C9A0(u8, u8, u8);
 void func_8006C9BC(u8);
 u16 func_8006CA34(char *);
-void func_8006DB84(Cmd **, s16, s16, char *, u8);
+void drawText(Cmd **, s16, s16, char *, u8);
 
 static inline s32 center(s32 width, char *str) {
     return (width - func_8006CA34(str)) / 2;
 }
 
-static inline u8 getMenu(void) { return D_800BADD8; }
-static inline u8 getItem(void) { return D_800A9868; }
-static inline u16 itemText(s32 menu, s32 item) { return D_8008AB28[menu].subs[item].key; }
+static inline u8 getMenu(void) { return lastMenuSel; }
+static inline u8 getItem(void) { return lastMenuPart; }
+static inline u16 itemText(s32 menu, s32 item) { return menuItems[menu].subs[item].key; }
 #define KEY itemText(getMenu(), getItem())
 
 void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held) {
@@ -57,7 +57,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
     u16 i;
     char *str;
 
-    g = func_8006C058();
+    g = beginFrameDl();
     msg = -1;
     func_8006C494(&g);
     func_8006C3A4(&g);
@@ -271,7 +271,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
             break;
         }
     }
-    for (i = 0; i < D_8008A0E0[i].f; i++) {
+    for (i = 0; i < settingsItems[i].f; i++) {
         if (i == sel) {
             func_8006C9BC(0xFF);
             func_8006C9A0(0x14, 0x14, 0x50);
@@ -279,7 +279,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
             func_8006C9BC(0xC8);
             func_8006C9A0(0x5A, 0x5A, 0x96);
         }
-        switch (D_8008A0E0[i].f) {
+        switch (settingsItems[i].f) {
         case 0x1CF:
             if (func_8003C2E4() == 1) {
                 str = func_8002882C(0x1E3);
@@ -295,7 +295,7 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
             }
             break;
         }
-        if (D_8008A0E0[i].f == 0x512) {
+        if (settingsItems[i].f == 0x512) {
             func_8005227C(&g, D_80089F5C[i].x0, D_80089F5C[i].y0, D_80089F5C[i].x1 - D_80089F5C[i].x0, D_80089F5C[i].y1 - D_80089F5C[i].y0, func_8002882C(0x512));
             if (i == sel) {
                 func_8006C9BC(0xC8);
@@ -304,9 +304,9 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
                 func_8006C9BC(0xFF);
                 func_8006C9A0(0x80, 0x80, 0x80);
             }
-            func_8006DB84(&g, center(0x99, str) + 0x80, D_80089F5C[i].y0 + 9, str, 0);
+            drawText(&g, center(0x99, str) + 0x80, D_80089F5C[i].y0 + 9, str, 0);
         } else {
-            func_8006DB84(&g, D_80089F5C[i].x0 + 7, D_80089F5C[i].y0 + 9, func_8002882C(D_8008A0E0[i].f), 0);
+            drawText(&g, D_80089F5C[i].x0 + 7, D_80089F5C[i].y0 + 9, func_8002882C(settingsItems[i].f), 0);
             if (i == sel) {
                 func_8006C9BC(0xC8);
                 func_8006C9A0(0xFF, 0xFF, 0xFF);
@@ -314,16 +314,15 @@ void func_8004CA54(s16 sel, u8 *step, s16 *last, s16 *iconA, s16 *iconB, u8 held
                 func_8006C9BC(0xFF);
                 func_8006C9A0(0x80, 0x80, 0x80);
             }
-            func_8006DB84(&g, center(0x99, str) + 0x80, D_80089F5C[i].y0 + 9, str, 0);
+            drawText(&g, center(0x99, str) + 0x80, D_80089F5C[i].y0 + 9, str, 0);
         }
     }
     func_80052728(&g, 0x59A);
     if (held) {
         func_80056300(&g, 0x3C, 0x60, 0x104, 0x8C, 0, 0, 0, 0xC8);
-        func_8006DB84(&g, (0x140 - func_8006CA34(func_8002882C(0x868))) / 2, 0x6A, func_8002882C(0x868), 0);
-        func_8006DB84(&g, (0x140 - func_8006CA34(func_8002882C(0x870))) / 2, 0x78, func_8002882C(0x870), 0);
-        func_8006DB84(&g, (0x140 - func_8006CA34(func_8002882C(0x889))) / 2, 0x86, func_8002882C(0x889), 0);
+        drawText(&g, (0x140 - func_8006CA34(func_8002882C(0x868))) / 2, 0x6A, func_8002882C(0x868), 0);
+        drawText(&g, (0x140 - func_8006CA34(func_8002882C(0x870))) / 2, 0x78, func_8002882C(0x870), 0);
+        drawText(&g, (0x140 - func_8006CA34(func_8002882C(0x889))) / 2, 0x86, func_8002882C(0x889), 0);
     }
     func_8006C0D8(g);
 }
-

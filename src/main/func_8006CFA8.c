@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0, w1; } Gfx;
 #define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -189,4 +189,3 @@ s32 func_8006CFA8(Gfx **arg0, s16 x, s16 y, u8 *str) {
     *arg0 = gfx;
     return (s16) ((cy + D_800A2774->ascent + D_800A2774->descent) - (s16) (y - 1));
 }
-

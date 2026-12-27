@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8006E530();
 extern char D_80086240[];
 extern u16 D_800939D0;
@@ -32,4 +32,3 @@ void func_8000E13C(void) {
     D_800939D0 = var_a2;
     D_800939D2 = var_a2 & ~temp_v0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 u8 *func_80071CC4(void *track, u8 *readPos) {
     s8 *t;
     s32 depth;
@@ -20,4 +20,3 @@ u8 *func_80071CC4(void *track, u8 *readPos) {
     *(u8 *)(t + 0xD3) = *(u8 *)(t + 0xD3) + 1;
     return readPos;
 }
-

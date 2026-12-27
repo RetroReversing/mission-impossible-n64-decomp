@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 type; } GenMsg_;
 typedef struct { s16 type; void *info; } DoneMsg_;
 typedef union { GenMsg_ gen; DoneMsg_ done; } AudioMsg_;
@@ -10,7 +10,7 @@ void osScAddClient();
 s32 func_800726E4();
 void handleAudioUnderrun();
 void alClose();
-extern void *D_800A51C8;
+extern void *amSched;
 extern u32 D_8008E7E0;
 extern void *D_8008E7F0;
 
@@ -19,7 +19,7 @@ void __amMain(void *arg) {
     AudioMsg_ *msg;
     s32 client[2];
 
-    osScAddClient(D_800A51C8, client, &D_800A9288.frameQ);
+    osScAddClient(amSched, client, &D_800A9288.frameQ);
     while (!done) {
         osRecvMesg(&D_800A9288.frameQ, &msg, 1);
         switch (msg->gen.type) {
@@ -39,4 +39,3 @@ void __amMain(void *arg) {
     }
     alClose(&D_800A9288.g);
 }
-

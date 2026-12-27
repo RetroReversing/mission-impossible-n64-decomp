@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Slot {
     s16 id;
     s16 val;
@@ -37,4 +37,3 @@ void func_80041784(s16 arg0, s16 arg1) {
         D_80093F38 = 0;
     }
 }
-

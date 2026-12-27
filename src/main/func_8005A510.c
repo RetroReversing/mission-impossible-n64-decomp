@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80056E70(void *);
 s32 func_80056E7C(void *, s32);
-void func_80056F00(void *, s32, s32);
-int func_80056F14(char *);
+void listSet(void *, s32, s32);
+int listCount(char *);
 void func_80056FD0(void *);
 s32 func_80057018(void *, s32);
 
@@ -31,8 +31,8 @@ void func_8005A510(u8 *arg0, s32 arg1, s32 arg2) {
     }
     func_80056E7C(arg0 + 0x24, *(s32 *)(arg0 + 4));
     var_s0 = 0;
-    while (var_s0 < func_80056F14(arg0 + 0x24)) {
-        func_80056F00(arg0 + 0x24, var_s0, 0);
+    while (var_s0 < listCount(arg0 + 0x24)) {
+        listSet(arg0 + 0x24, var_s0, 0);
         var_s0 += 1;
     }
 }

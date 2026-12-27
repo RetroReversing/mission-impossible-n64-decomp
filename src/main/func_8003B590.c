@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,7 +32,7 @@ M2C_UNK func_800277B4(M2C_UNK, s16);                /* extern */
 M2C_UNK func_800332D4(s32 *);                       /* extern */
 M2C_UNK func_80063480(s16);                         /* extern */
 M2C_UNK func_80063A10(s32 *, s16, M2C_UNK);         /* extern */
-s32 func_8006C058();                                /* extern */
+s32 beginFrameDl();                                /* extern */
 M2C_UNK func_8006C0D8(s32);                         /* extern */
 M2C_UNK func_8006C2F0();                            /* extern */
 M2C_UNK func_8006C3A4(s32 *);                       /* extern */
@@ -48,7 +48,7 @@ void func_8003B590(s16 arg0, s16 arg1, s16 arg2) {
     func_800277B4(2, arg2);
     for (;;) {
         func_8000E100();
-        sp10 = func_8006C058();
+        sp10 = beginFrameDl();
         func_8006C3A4(&sp10);
         func_80063A10(&sp10, arg0, 0xFF);
         func_800332D4(&sp10);
@@ -62,7 +62,7 @@ void func_8003B590(s16 arg0, s16 arg1, s16 arg2) {
     }
     func_80033270(5);
     while (func_800333FC() & 0xFF) {
-        sp10 = func_8006C058();
+        sp10 = beginFrameDl();
         func_8006C3A4(&sp10);
         func_80063A10(&sp10, arg0, 0xFF);
         func_800332D4(&sp10);
@@ -72,4 +72,3 @@ void func_8003B590(s16 arg0, s16 arg1, s16 arg2) {
     func_80063520(arg0);
     func_80048C1C(1);
 }
-

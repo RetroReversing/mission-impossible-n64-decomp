@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8004E30C in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D4DC in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80053268 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -11,4 +11,3 @@
 /* identical to read_be16_field_aa in V-RALLY (matched), with its names changed by decompdecomp */
 
 unsigned char *read_be16_field_aa(char *obj, unsigned char *src) { unsigned int b0 = *src++; unsigned int b1 = *src; *(short *)(obj + 172) = 0; *(short *)(obj + 170) = b1 | (b0 << 8); return src + 1; }
-

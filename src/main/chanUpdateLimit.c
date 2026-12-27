@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8004D258 in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EBB8 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80054E34 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -28,4 +28,3 @@ void chanUpdateLimit(char *obj)
     *(u8 *)(obj + 0xBC) = *(u8 *)(obj + 0xB8);
     *(u8 *)(obj + 0xBD) = *(u8 *)(obj + 0xB7);
 }
-

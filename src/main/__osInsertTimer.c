@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osInsertTimer in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007E398 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80084FD8 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -82,4 +82,3 @@ OSTime __osInsertTimer(OSTimer* t) {
     __osRestoreInt(savedMask);
     return tim;
 }
-

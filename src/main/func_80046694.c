@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u32 D_800894E4[];
 
-u32 func_80046694(s8 *arg0, s32 arg1) {
+u32 saveCrc(s8 *arg0, s32 arg1) {
     s32 i;
     u32 crc;
     s8 *p;

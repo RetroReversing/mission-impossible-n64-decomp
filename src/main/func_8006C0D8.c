@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0, w1; } Gfx_;
 typedef struct {
     s32 type; u32 flags;
@@ -81,4 +81,3 @@ void func_8006C0D8(Gfx_ *gfx) {
     }
     D_800A1F38 ^= 1;
 }
-

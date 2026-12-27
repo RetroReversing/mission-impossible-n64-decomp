@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
-extern s8 *D_8009C770;
+#include "common.h"
+
+extern s8 *menuEntries;
 extern u8 D_8008AF20;
 s8 func_80055904(void) {
-    s8 *p = D_8009C770;
+    s8 *p = menuEntries;
     s8 count = 0;
     s32 mask;
 
@@ -34,4 +34,3 @@ s8 func_80055904(void) {
         }
     }
 }
-

@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 (*fn)(s8); u16 f; u16 pad; } Ent8;
 u16 func_8000E2E0(void);
-u32 func_8006C364(void);
+u32 getFrameCount(void);
 u16 func_8000D014(u16, void *, u16);
 s32 func_800462B8(void);
-void func_8004C644(u16);
-u8 func_8004D840(void);
+void drawMenuScreen(u16);
+u8 runSettingsMenu(void);
 u8 func_8004FB54(void);
 u8 func_8004FB9C(void);
 u8 func_8004FC24(void);
@@ -17,12 +17,12 @@ s32 func_8006C2F0(void);
 u16 func_8006E530(void);
 extern s32 D_80089C74;
 extern Ent8 D_8008A0B0[];
-extern u8 D_8008AC2A;
+extern u8 menuButtonLatch;
 
 static inline u8 released(void) {
-    if (D_8008AC2A != 0) {
+    if (menuButtonLatch != 0) {
         if (!(func_8006E530() & 0xD000)) {
-            D_8008AC2A = 0;
+            menuButtonLatch = 0;
             return 1;
         }
         return 0;
@@ -58,16 +58,16 @@ u8 func_8004DD18(void) {
     }
     sel = 0;
     func_80052618(&D_80089C74);
-    time = func_8006C364();
+    time = getFrameCount();
     while (1) {
         dir = func_800508B8(1);
         fn = D_8008A0B0[sel].fn;
         if ((fn != 0 && dir != 0) && (!held && sel != 4)) {
             func_8000D014(0x53, 0, 0);
-            D_8008AC2A = 1;
+            menuButtonLatch = 1;
             fn(dir);
-            time = func_8006C364() + 0x14;
-        } else if (time < func_8006C364()) {
+            time = getFrameCount() + 0x14;
+        } else if (time < getFrameCount()) {
             if ((func_8000E2E0() & 0x400) && prev == 0) {
                 held = 1;
                 if (++sel >= count) {
@@ -89,8 +89,8 @@ u8 func_8004DD18(void) {
                 break;
             }
             if ((func_8000E2E0() & 0x8000) && sel == 4) {
-                D_8008AC2A = 1;
-                ret = func_8004D840();
+                menuButtonLatch = 1;
+                ret = runSettingsMenu();
                 if (ret) {
                     break;
                 }
@@ -104,9 +104,9 @@ u8 func_8004DD18(void) {
                 break;
             }
         }
-        func_8004C644(sel);
+        drawMenuScreen(sel);
     }
-    D_8008AC2A = 1;
+    menuButtonLatch = 1;
     func_8006C2F0();
     func_800526AC(&D_80089C74);
     changed = func_8004FC24();
@@ -117,4 +117,3 @@ u8 func_8004DD18(void) {
     }
     return ret;
 }
-

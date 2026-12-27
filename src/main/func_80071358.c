@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_800AECE4 in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */
 /* identical to func_80067594 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in voice_reset in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -48,7 +48,7 @@ u8 padC5[5];
 u8 fCA;
 u8 fCB;
 } Obj;
-extern s32 D_800A316C;
+extern s32 audioFrameRate;
 extern s32 D_800A3180;
 /* Resets one voice block to its default state: zeroes the whole block (0x134
    bytes) and then sets the default levels, rates and timing, keeping the
@@ -72,7 +72,7 @@ void func_80071358(u8 *voice)
  p->fC4 = 0xFF;
  p->fB6 = 0xFF;
  p->f24 = 99.9f;
- p->f94 = p->fA0 = 0x6000 / D_800A316C;
+ p->f94 = p->fA0 = 0x6000 / audioFrameRate;
  p->fCA = 0;
  p->f92 = 1;
  p->fCB = 127;
@@ -97,4 +97,3 @@ void func_80071358(u8 *voice)
  p->f74 = D_800A3180;
  p->fC1 = save;
 }
-

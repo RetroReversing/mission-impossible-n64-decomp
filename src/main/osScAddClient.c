@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osScAddClient in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osScAddClient in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80027E48 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -57,4 +57,3 @@ void osScAddClient(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, M2C_UNK **, 0x260) = arg1;
     func_80076AA0(temp_v0);
 }
-

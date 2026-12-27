@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800427FC in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800C15D4 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -20,16 +20,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B8F8(s32);                         /* extern */
-extern s32 D_80093D04;
-extern s32 D_80093D0C;
+M2C_UNK taskPoolFree(s32);                         /* extern */
+extern s32 slotPool;
+extern s32 wallSlotList;
 extern s32 D_80093D10;
 extern s32 D_80093D14;
 
 void func_80036070(void) {
-    func_8006B8F8(D_80093D04);
-    func_8006B8F8(D_80093D0C);
-    func_8006B8F8(D_80093D10);
-    func_8006B8F8(D_80093D14);
+    taskPoolFree(slotPool);
+    taskPoolFree(wallSlotList);
+    taskPoolFree(D_80093D10);
+    taskPoolFree(D_80093D14);
 }
-

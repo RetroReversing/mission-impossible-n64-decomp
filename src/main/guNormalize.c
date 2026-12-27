@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800AD240 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000A240 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009D290 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,4 +32,3 @@ void guNormalize(f32 *x, f32 *y, f32 *z) {
     *y *= inv_len;
     *z *= inv_len;
 }
-

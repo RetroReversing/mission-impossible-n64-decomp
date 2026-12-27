@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V;
 typedef struct {
     V eye;                  /* 0C */
@@ -34,31 +34,31 @@ typedef struct {
     V look;                 /* A4 */
     V lookTo;               /* B0 */
 } Cam;
-extern Cam D_800BAB0C;
+extern Cam camState;
 extern u16 D_800BAB0A;
 extern u8 D_800BAD1A;
-#define C D_800BAB0C
+#define C camState
 void func_800040A0(void *, s32);
 u16 func_8000E2EC(void);
-void *func_8003D330(void);
-f32 func_80067D04(f32);
-void func_8000F0F0(u16);
-void func_80019760(u8, s16);
-s32 func_80025BD4(s16 *, f32 *, f32 *, f32 *, void **, u8);
-f32 func_80066FAC(f32, f32);
-void func_80067500(f32, f32 *, f32 *);
+void *getPlayer(void);
+f32 wrapAngleDeg(f32);
+void clearCameraMode(u16);
+void updateCamera(u8, s16);
+s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
+f32 atan2Rad(f32, f32);
+void rotateVec2Deg(f32, f32 *, f32 *);
 
 static inline void set_yaw(void) {
-    C.yaw = func_80067D04(func_80066FAC(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
+    C.yaw = wrapAngleDeg(atan2Rad(C.look.z - C.eye.z, C.eye.x - C.look.x) * 180.0f / 3.14159265358979323846 + 270.0);
 }
 static inline void offset(f32 *x, f32 *z, f32 a, f32 b) {
     if (C.kind == 0 || ((C.mode & 0x20) && C.mode < 0x40) || ((C.mode & 0x100) && C.mode < 0x200)) {
         C.yaw = ((f32 *) C.obj)[17] + 180.0f;
-        C.yaw = func_80067D04(C.yaw);
+        C.yaw = wrapAngleDeg(C.yaw);
     }
     *x = a;
     *z = b;
-    func_80067500(C.yaw, x, z);
+    rotateVec2Deg(C.yaw, x, z);
 }
 
 static inline void move_eye(f32 x, f32 y, f32 z, s16 n) {
@@ -78,15 +78,15 @@ void func_80014778(void) {
     f32 out[3];
     void *box;
 
-    func_800040A0(func_8003D330(), 0x64);
+    func_800040A0(getPlayer(), 0x64);
     C.b85 = 0;
     C.kind = 0;
     C.h94 = -1;
     if ((C.mode & 8) && D_800BAD1A == 0) {
-        func_8000F0F0(8);
+        clearCameraMode(8);
     }
     if ((C.mode & 4) && C.b86 == 0) {
-        func_8000F0F0(4);
+        clearCameraMode(4);
     }
     offset(&v[0], &v[1], -20.0f, 60.0f);
     if (C.mode & 0x100) {
@@ -100,13 +100,13 @@ void func_80014778(void) {
     }
     offset(&v[0], &v[1], 0.0f, 100.0f);
     if (C.mode < 0x40 && !(D_800BAB0A & 1)) {
-        func_80019760(1, 1);
+        updateCamera(1, 1);
         move_eye(C.pos[12] - v[0], C.pos[13] + 10.0f - (C.height - 10.0f) * 5.0f / 3.0f, C.pos[14] - v[1], 1);
     } else {
         C.eye.x = C.eyeTo.x = C.pos[12] - v[0];
         C.eye.y = C.eyeTo.y = C.pos[13] + 10.0f - (C.height - 10.0f) * 5.0f / 3.0f;
         C.eye.z = C.eyeTo.z = C.pos[14] - v[1];
-        if ((u8) func_80025BD4(&C.kind, &C.eyeTo.x, &C.lookTo.x, out, &box, 1)) {
+        if ((u8) resolveSweepPosition(&C.kind, &C.eyeTo.x, &C.lookTo.x, out, &box, 1)) {
             C.lookTo.x = out[0];
             C.lookTo.y = out[1];
             C.lookTo.z = out[2];
@@ -132,4 +132,3 @@ void func_80014778(void) {
     }
     C.zoom = (C.fov + 25.0f) / 80.0f;
 }
-

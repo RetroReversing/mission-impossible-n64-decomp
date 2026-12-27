@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Chan {
     u8 pad0[0x40];
     s32 key;
@@ -7,8 +7,8 @@ typedef struct Chan {
     s32 id;
     u8 pad78[0x130 - 0x78];
 } Chan;
-extern s32 D_800A3158;
-extern Chan *D_800A3160;
+extern s32 audioVoiceCount;
+extern Chan *audioChans;
 
 s32 func_8006FF10(s32 key) {
     Chan *chan;
@@ -18,12 +18,11 @@ s32 func_8006FF10(s32 key) {
     if (key == 0) {
         return 0;
     }
-    chan = D_800A3160;
-    for (i = 0; i < (n = D_800A3158); i++, chan++) {
+    chan = audioChans;
+    for (i = 0; i < (n = audioVoiceCount); i++, chan++) {
         if (chan->key == key) {
             return chan->id;
         }
     }
     return 0;
 }
-

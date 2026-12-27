@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80015EFC in Donald Duck Goin' Qu (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8005385C in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #687194769505 in project #160; rechecked locally. */
@@ -35,4 +35,3 @@ s32 func_80082BDC(u8 *arg0) {
     }
     return var_a2;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,9 +22,9 @@ void func_80056700(void); /* matched callee */
 void func_8005B6D0(s32); /* matched callee */
 M2C_UNK func_8005B500();                            /* extern */
 M2C_UNK func_8005B740(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_8006B8F8(s32);                         /* extern */
+M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 D_800A98C4;
-extern s32 D_800A98CC;
+extern s32 spotList;
 extern s32 D_800BA8FC;
 extern s32 D_800BB068;
 extern M2C_UNK func_8005A29C;
@@ -37,16 +37,15 @@ void func_8005A44C(void) {
     func_8005B500();
     func_80056700();
     if (D_800A98C4 != 0) {
-        func_8006B8F8(D_800A98C4);
+        taskPoolFree(D_800A98C4);
         D_800A98C4 = 0;
     }
-    if (D_800A98CC != 0) {
-        func_8006B8F8(D_800A98CC);
-        D_800A98CC = 0;
+    if (spotList != 0) {
+        taskPoolFree(spotList);
+        spotList = 0;
     }
     if (D_800BA8FC != 0) {
-        func_8006B8F8(D_800BA8FC);
+        taskPoolFree(D_800BA8FC);
         D_800BA8FC = 0;
     }
 }
-

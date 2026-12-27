@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
-s32 func_80068638(s32, s32, s32);
+#include "common.h"
+
+s32 romDmaRead(s32, s32, s32);
 s32 func_8006B5FC(s32, s32, u32, s32, u32);
-s32 func_8006B790(u32);
-s32 func_8006B8F8(s32);
+s32 taskAlloc(u32);
+s32 taskPoolFree(s32);
 u32 func_8006BD28(void);
 s32 func_80083610(s32, s32);
 
@@ -56,17 +56,17 @@ static inline u8 load(PakTable *t, u32 i, s32 dst) {
         if (f == NULL) {
             return 0;
         }
-        func_80068638(f->data, dst, f->size);
+        romDmaRead(f->data, dst, f->size);
         return 1;
     }
     room = func_8006BD28();
     if (room > 0x8800U) {
         room -= 0x8000;
         if (e->size >= room) { n = room; } else { n = (e->size + 1) & ~1; } room = n;
-        buf = func_8006B790(room);
+        buf = taskAlloc(room);
         if (buf != 0) {
             func_8006B5FC(e->data, dst, e->size, buf, room);
-            return func_8006B8F8(buf);
+            return taskPoolFree(buf);
         }
     }
     return 0;
@@ -80,4 +80,3 @@ s32 func_80068FA0(PakTable *arg0, s32 arg1, s32 arg2) {
     }
     return 0;
 }
-

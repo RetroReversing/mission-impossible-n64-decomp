@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80087850 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to func_8007D5B0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80096010 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -13,8 +13,8 @@ typedef struct E8D790 {
     u8 fBE;
     u8 padBF[0x130 - 0xBF];
 } E8D790;
-extern s32 D_800A3158;
-extern E8D790 *D_800A3160;
+extern s32 audioVoiceCount;
+extern E8D790 *audioChans;
 
 /* Sets the value of every voice channel owned by ownerId and marks those channels dirty. Returns how many channels matched. */
 s32 func_8006FAC8(s32 ownerId, s16 value) {
@@ -27,8 +27,8 @@ s32 func_8006FAC8(s32 ownerId, s16 value) {
     }
     i = 0;
     count = 0;
-    channel = (E8D790 *) ((u8 *) D_800A3160 - 8);
-    for (; i < D_800A3158; i++, channel++) {
+    channel = (E8D790 *) ((u8 *) audioChans - 8);
+    for (; i < audioVoiceCount; i++, channel++) {
         if (channel->f44 == ownerId) {
             count++;
             channel->fB0 = value;

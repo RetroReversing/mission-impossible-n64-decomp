@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0x2C];
     f32 f2c;
@@ -9,8 +9,8 @@ typedef struct {
     f32 f88;
     u8 pad8c[0x130 - 0x8C];
 } Chan;
-extern s32 D_800A3158;
-extern Chan *D_800A3160;
+extern s32 audioVoiceCount;
+extern Chan *audioChans;
 
 s32 func_8006FB38(s32 owner, f32 value) {
     Chan *channel;
@@ -22,8 +22,8 @@ s32 func_8006FB38(s32 owner, f32 value) {
     }
     index = 0;
     matchCount = 0;
-    channel = D_800A3160;
-    for (; index < D_800A3158; index++, channel++) {
+    channel = audioChans;
+    for (; index < audioVoiceCount; index++, channel++) {
         if (channel->f40 == owner) {
             channel->f2c = value + channel->f88;
             matchCount++;
@@ -31,4 +31,3 @@ s32 func_8006FB38(s32 owner, f32 value) {
     }
     return matchCount;
 }
-

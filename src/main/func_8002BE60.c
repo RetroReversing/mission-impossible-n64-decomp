@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vert;
 typedef struct { s32 m[16]; } MtxL;
@@ -29,48 +29,48 @@ typedef struct {
     s8 delay;
     u16 flags;
 } Part;
-f32 func_800671E0(f32);
-f32 func_800672E0(f32);
-f32 func_80067D04(f32);
-s32 func_8006C364(void);
+f32 cosRad(f32);
+f32 sinRad(f32);
+f32 wrapAngleDeg(f32);
+s32 getFrameCount(void);
 s32 guRandom(void);
 void guTranslateF(void *, f32, f32, f32);
-s32 func_80033A14(s32, s32);
-s32 func_80033864(s32, s32, s32);
-void func_80067D7C(void *, f32);
+s32 areaHeightAt(s32, s32);
+s32 floorHeightAt(s32, s32, s32);
+void makeRotYMtxF(void *, f32);
 void guMtxCatF(void *, void *, void *);
 void guMtxF2L(void *, void *);
 void guMtxIdentF(void *);
 void osWritebackDCache(void *, s32);
-void func_80062AD8(void *, u16);
+void addDepthSortEntry(void *, u16);
 void *func_80030490(s16, s16, SV3 *, Trio *, s16, f32, u16, u16, s8);
 void func_800306A4(Cmd **);
 s8 func_8003A560(void);
 void func_8003A56C(s32, SV3 *, SV3 *);
 void func_8003A4D8(void *, s16);
-extern s32 D_80000300;
+extern s32 osTvType;
 extern Part *D_800862F0;
 extern u32 D_80087B20[];
 extern u32 D_80087B60[];
 extern u32 D_80087BB0[];
 extern u32 D_80087C00[];
 extern u32 D_80087C70[];
-extern s8 D_80093AE4;
-extern u8 D_80093AE5;
+extern s8 partDlState;
+extern u8 partMtxSlot;
 extern Vert *D_80093AE8;
 extern Vert *D_80093AEC;
-extern Vert *D_80093AF0;
-extern s32 D_80093AF4;
+extern Vert *vertBuf;
+extern s32 vertBufUsed;
 extern s32 D_80093AF8;
 #define PKT(a, b) { Cmd *q = g++; q->w0 = (a); q->w1 = (u32) (b); }
 
 static inline void rotate(f32 m[4][4], f32 a, f32 b) {
     f32 sa, ca, sb, cb;
 
-    sa = func_800672E0(a);
-    ca = func_800671E0(a);
-    sb = func_800672E0(b);
-    cb = func_800671E0(b);
+    sa = sinRad(a);
+    ca = cosRad(a);
+    sb = sinRad(b);
+    cb = cosRad(b);
     guMtxIdentF(m);
     m[0][0] = cb;
     m[0][1] = sb;
@@ -109,14 +109,14 @@ void func_8002BE60(Cmd **arg0) {
     s16 dz;
     f32 a, b;
 
-    D_80093AE4 = 0;
-    if (D_80093AE5 != 0) {
-        D_80093AF0 = D_80093AE8;
+    partDlState = 0;
+    if (partMtxSlot != 0) {
+        vertBuf = D_80093AE8;
     } else {
-        D_80093AF0 = D_80093AEC;
+        vertBuf = D_80093AEC;
     }
-    D_80093AF4 = 0;
-    v = D_80093AF0;
+    vertBufUsed = 0;
+    v = vertBuf;
     PKT(0xBC003806, v);
     for (i = 0, p = D_800862F0; i < D_80093AF8; i++, p++) {
         if (p->alive != 1) {
@@ -127,7 +127,7 @@ void func_8002BE60(Cmd **arg0) {
             continue;
         }
         if ((p->flags & 4) || (p->flags & 0x20) || (p->flags & 0x40)) {
-            func_80062AD8(p, 4);
+            addDepthSortEntry(p, 4);
         } else if ((p->flags & 0x80) || (p->flags & 0x200)) {
             t1 = p->tick;
             p->tick += p->step;
@@ -136,7 +136,7 @@ void func_8002BE60(Cmd **arg0) {
             dz = 0;
             guTranslateF(m, dx, dy, dz);
             guTranslateF(pos, p->x, p->y, p->z);
-            func_80067D7C(yaw, p->yaw);
+            makeRotYMtxF(yaw, p->yaw);
             guMtxCatF(m, yaw, rot);
             guMtxCatF(rot, pos, tmp);
             at.x = tmp[3][0];
@@ -149,14 +149,14 @@ void func_8002BE60(Cmd **arg0) {
                 col.r = guRandom() % 100 + 155;
                 col.g = guRandom() % 100;
                 col.b = guRandom() % 100;
-                func_80030490(0x23, 0x23, &at, &col, 0xFF, 200.0f, 0, D_80000300 ? 120 : 100, 4);
+                func_80030490(0x23, 0x23, &at, &col, 0xFF, 200.0f, 0, osTvType ? 120 : 100, 4);
             } else {
                 col.r = guRandom() % 200 + 55;
                 col.g = guRandom() % 200 + 55;
                 col.b = guRandom() % 200 + 55;
-                func_80030490(0x25, 0x25, &at, &col, 0xFF, 20.0f, 0, D_80000300 ? 120 : 100, 4);
+                func_80030490(0x25, 0x25, &at, &col, 0xFF, 20.0f, 0, osTvType ? 120 : 100, 4);
             }
-            h = func_80033A14(tmp[3][0], tmp[3][0]);
+            h = areaHeightAt(tmp[3][0], tmp[3][0]);
             if (dy + p->y < h) {
                 for (n = 0; n < func_8003A560(); n++) {
                     func_8003A56C(n, &lo, &hi);
@@ -170,21 +170,21 @@ void func_8002BE60(Cmd **arg0) {
                 p->alive = 0;
             }
         } else {
-            if (D_80093AE4 != 3 || D_80093AE4 != 4 || D_80093AE4 != 5) {
+            if (partDlState != 3 || partDlState != 4 || partDlState != 5) {
                 PKT(0x06000000, D_80087B20);
             }
-            if ((p->flags & 0x10) && D_80093AE4 != 3) {
+            if ((p->flags & 0x10) && partDlState != 3) {
                 PKT(0x06000000, D_80087C70);
-                D_80093AE4 = 3;
-            } else if ((p->flags & 2) && D_80093AE4 != 4) {
+                partDlState = 3;
+            } else if ((p->flags & 2) && partDlState != 4) {
                 PKT(0x06000000, D_80087C00);
-                D_80093AE4 = 4;
-            } else if ((p->flags & 0x100) && D_80093AE4 != 7) {
+                partDlState = 4;
+            } else if ((p->flags & 0x100) && partDlState != 7) {
                 PKT(0x06000000, D_80087BB0);
-                D_80093AE4 = 7;
-            } else if (D_80093AE4 != 5) {
+                partDlState = 7;
+            } else if (partDlState != 5) {
                 PKT(0x06000000, D_80087B60);
-                D_80093AE4 = 5;
+                partDlState = 5;
             }
             t = p->tick;
             p->tick += p->step;
@@ -194,19 +194,19 @@ void func_8002BE60(Cmd **arg0) {
             size = p->size;
             neg = -size;
             { Vert *w = v; u16 *c = &p->x0;
-            w->x = *c++ + neg; w->y = *c++ + neg; w->z = 0; w->s = 0; w->t = 0; w++; D_80093AF4++;
-            w->x = size + *c++; w->y = *c++ + neg; w->z = 0; w->s = 0x1E0; w->t = 0; w++; D_80093AF4++;
-            w->x = *c++ + neg; w->y = size + *c++; w->z = 0; w->s = 0; w->t = 0x1E0; w++; D_80093AF4++;
-            w->x = size + *c++; w->y = size + *c++; w->z = 0; w->s = 0x1E0; w->t = 0x1E0; w++; D_80093AF4++;
+            w->x = *c++ + neg; w->y = *c++ + neg; w->z = 0; w->s = 0; w->t = 0; w++; vertBufUsed++;
+            w->x = size + *c++; w->y = *c++ + neg; w->z = 0; w->s = 0x1E0; w->t = 0; w++; vertBufUsed++;
+            w->x = *c++ + neg; w->y = size + *c++; w->z = 0; w->s = 0; w->t = 0x1E0; w++; vertBufUsed++;
+            w->x = size + *c++; w->y = size + *c++; w->z = 0; w->s = 0x1E0; w->t = 0x1E0; w++; vertBufUsed++;
             v = w; }
             a = p->rx * 3.14159265358979323846 / 180.0;
             b = p->ry * 3.14159265358979323846 / 180.0;
             rotate(rot, a, b);
-            p->rx = func_80067D04(p->rx + p->dx);
-            p->ry = func_80067D04(p->ry + p->dy);
+            p->rx = wrapAngleDeg(p->rx + p->dx);
+            p->ry = wrapAngleDeg(p->ry + p->dy);
             guTranslateF(m, dx, dy, 0.0f);
             guTranslateF(pos, p->x, p->y, p->z);
-            func_80067D7C(yaw, p->yaw);
+            makeRotYMtxF(yaw, p->yaw);
             guMtxCatF(m, yaw, tmp);
             guMtxCatF(rot, tmp, m);
             guMtxCatF(m, pos, tmp);
@@ -215,16 +215,16 @@ void func_8002BE60(Cmd **arg0) {
                 v = start;
                 continue;
             }
-            guMtxF2L(tmp, &p->mtx[D_80093AE5]);
-            osWritebackDCache(&p->mtx[D_80093AE5], 0x40);
-            PKT(0x01040040, (u32) &p->mtx[D_80093AE5] - 0x80000000);
+            guMtxF2L(tmp, &p->mtx[partMtxSlot]);
+            osWritebackDCache(&p->mtx[partMtxSlot], 0x40);
+            PKT(0x01040040, (u32) &p->mtx[partMtxSlot] - 0x80000000);
             PKT(0x0400103F, start);
             PKT(0xB1000204, 0x20604);
             PKT(0xBD000000, 0);
             if (dy < 0) {
                 p->step++;
             }
-            h = func_80033864(tmp[3][0], tmp[3][2], tmp[3][1]);
+            h = floorHeightAt(tmp[3][0], tmp[3][2], tmp[3][1]);
             if (dy + p->y < h) {
                 for (n = 0; n < func_8003A560(); n++) {
                     func_8003A56C(n, &lo, &hi);
@@ -239,19 +239,18 @@ void func_8002BE60(Cmd **arg0) {
             }
         }
         if (p->life >= 0) {
-            p->life -= func_8006C364() - p->time;
+            p->life -= getFrameCount() - p->time;
             if (p->life == -1) {
                 p->life = -2;
             }
-            p->time = func_8006C364();
+            p->time = getFrameCount();
         }
         if (p->life < -1) {
             p->alive = 0;
         }
     }
-    osWritebackDCache(D_80093AF0, D_80093AF8 * 4 * sizeof(Vert));
-    D_80093AE5 ^= 1;
+    osWritebackDCache(vertBuf, D_80093AF8 * 4 * sizeof(Vert));
+    partMtxSlot ^= 1;
     *arg0 = g;
     func_800306A4(arg0);
 }
-

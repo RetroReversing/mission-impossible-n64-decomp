@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8013B28C_code_80138BF8 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80371224_code_8036FAD0 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -20,14 +20,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B8F8(s32);                         /* extern */
+M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 D_80093BEC;
 extern s32 D_80093BE0;
 extern s32 D_80093BE4;
 
 void func_80030454(void) {
-    func_8006B8F8(D_80093BEC);
-    func_8006B8F8(D_80093BE0);
-    func_8006B8F8(D_80093BE4);
+    taskPoolFree(D_80093BEC);
+    taskPoolFree(D_80093BE0);
+    taskPoolFree(D_80093BE4);
 }
-

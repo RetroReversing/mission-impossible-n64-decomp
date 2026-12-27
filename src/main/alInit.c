@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alInit in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BDA0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80014F00 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -81,4 +81,3 @@ void alInit(s32 arg0) {
         alSynNew();
     }
 }
-

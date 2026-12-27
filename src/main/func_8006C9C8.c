@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_801A6BD8 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -27,4 +27,3 @@ void func_8006C9C8(s8 arg0, s8 arg1, s8 arg2, s8 arg3) {
     M2C_FIELD(&D_8008C904, s8 *, 0x1E02) = arg2;
     M2C_FIELD(&D_8008C904, s8 *, 0x1E03) = arg3;
 }
-

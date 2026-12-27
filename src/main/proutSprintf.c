@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to proutSprintf in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007C818 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to proutSprintf in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -51,5 +51,3 @@ s32 proutSprintf(s32 arg0, s32 arg1, s32 arg2)
   memcpy();
   return arg0 + arg2;
 }
-
-

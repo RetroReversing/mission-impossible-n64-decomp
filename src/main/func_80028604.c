@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80068820(M2C_UNK *, M2C_UNK *);            /* extern */
-s32 func_80068CF0(s32, M2C_UNK);                    /* extern */
+s32 loadBank(s32, M2C_UNK);                    /* extern */
 extern M2C_UNK D_30D890;
 extern M2C_UNK D_310280;
 extern s32 D_80093AB0;
@@ -30,6 +30,5 @@ void func_80028604(void) {
 
     temp_v0 = func_80068820(&D_30D890, &D_310280);
     D_80093AB0 = temp_v0;
-    D_800A9508 = func_80068CF0(temp_v0, 0);
+    D_800A9508 = loadBank(temp_v0, 0);
 }
-

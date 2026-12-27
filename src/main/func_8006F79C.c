@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_8008C540 in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to soundPickVoice in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 func_80071670(u8 *arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4);
 #define func_80071670 ((s32 (*)(u8 *, s32, s32, s32, s32))func_80071670)
 extern s32 *D_800A3168;
-extern u8 *D_800A3160;
-extern s32 D_800A3158;
+extern u8 *audioChans;
+extern s32 audioVoiceCount;
 
-/* Picks a voice in the D_800A3160 pool (0x134-byte entries, active flag at +0, voice id at +0x9E,
+/* Picks a voice in the audioChans pool (0x134-byte entries, active flag at +0, voice id at +0x9E,
  * age at +0x44) for sound id, then starts the sound on it. If steal is set, a voice already
  * playing id is reused first. Otherwise a free voice is used, or else the oldest voice whose
  * priority is below the threshold. */
@@ -35,8 +35,8 @@ s32 func_8006F79C(s32 id, s32 param1, s32 param2, s32 steal, s32 priority)
   minVal = bestPriority + 1;
   if (steal)
   {
-    count = D_800A3158;
-    p = D_800A3160;
+    count = audioVoiceCount;
+    p = audioChans;
     i = 0;
     nameField = p + 0x9e;
     if (count > 0)
@@ -56,8 +56,8 @@ s32 func_8006F79C(s32 id, s32 param1, s32 param2, s32 steal, s32 priority)
       minVal = bestPriority + 1;
     }
   }
-  count = D_800A3158;
-  p = D_800A3160;
+  count = audioVoiceCount;
+  p = audioChans;
   i = 0;
   if (count > 0)
   {

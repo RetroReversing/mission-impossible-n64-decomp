@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80056FB0 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80079C60 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800086E0 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -63,4 +63,3 @@ s32 siWriteWordChecked(s32 arg0, s32 arg1) {
     *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;
     return 0;
 }
-

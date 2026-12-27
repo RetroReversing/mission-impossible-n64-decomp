@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _timeToSamplesNoRound in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C3A4 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80017ED4 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -85,4 +85,3 @@ extern f64 D_80093058;
 s32 _timeToSamplesNoRound(void *arg0, s32 arg1) {
     return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_80093050) + D_80093058);
 }
-

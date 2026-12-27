@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osVirtualToPhysical in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007BBE0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800850F0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -60,4 +60,3 @@ s32 osVirtualToPhysical(s32 vaddr)
   }
   return vaddr & 0x1FFFFFFF;
 }
-

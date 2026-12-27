@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y, z; } V3s;
 typedef struct {
     V3s p0; V3s p1;
@@ -13,10 +13,10 @@ typedef struct {
 } Slot;
 typedef struct { u16 id; V3s a; V3s b; } Src;
 typedef struct { char pad[0x18]; f32 x, y, z; } Obj;
-extern s32 D_80093D00;
-extern Slot *D_80093D04;
-extern s32 D_80000300;
-s32 func_8006C364(void);
+extern s32 slotPoolCount;
+extern Slot *slotPool;
+extern s32 osTvType;
+s32 getFrameCount(void);
 s32 func_80082E90(void);
 void func_80029B64(V3s *, f32, f32, s16, u16, s32);
 void *func_80030490(s16, s16, V3s *, void *, s16, f32, u16, u16, s8);
@@ -24,16 +24,16 @@ void *func_80030490(s16, s16, V3s *, void *, s16, f32, u16, u16, s8);
 static inline Slot *getFree(s16 *out) {
     s32 i;
 
-    for (i = 0; i < D_80093D00; i++) {
-        if (D_80093D04[i].f29 == 0 || D_80093D04[i].f1D == 0x28) {
+    for (i = 0; i < slotPoolCount; i++) {
+        if (slotPool[i].f29 == 0 || slotPool[i].f1D == 0x28) {
             break;
         }
     }
-    if (i == D_80093D00) {
+    if (i == slotPoolCount) {
         return NULL;
     }
     *out = i;
-    return &D_80093D04[i];
+    return &slotPool[i];
 }
 
 s16 func_80039CC0(Src *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
@@ -96,7 +96,7 @@ s16 func_80039CC0(Src *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
  } else {
  a->f24 = 0; a->fC = 0; a->fD = 0; a->fE = 0; a->f27 = arg3; a->f28 = 1;
 }
-    a->f10 = func_8006C364();
+    a->f10 = getFrameCount();
     if (arg5 == 0xA || arg5 == 0xB) {
         s16 ib;
         Slot *b;
@@ -130,7 +130,7 @@ s16 func_80039CC0(Src *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
         b->fD = 0;
         b->fE = 0;
         b->f29 = 1;
-        b->f10 = func_8006C364();
+        b->f10 = getFrameCount();
     }
     if (arg5 == 0x14) {
         V3s v;
@@ -147,7 +147,7 @@ s16 func_80039CC0(Src *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
         } else {
 s32 k;            a->f26 = a->p1.x;
             a->f1C = 0;
-k = arg3; *step = (f32)(a->p1.x - a->p0.x) / (f32)(D_80000300 ? k * 6 : k * 5);
+k = arg3; *step = (f32)(a->p1.x - a->p0.x) / (f32)(osTvType ? k * 6 : k * 5);
             v = a->p0;
             v.y = (a->p0.y + a->p1.y) / 2;
             v.z += 5;
@@ -156,4 +156,3 @@ k = arg3; *step = (f32)(a->p1.x - a->p0.x) / (f32)(D_80000300 ? k * 6 : k * 5);
     }
     return ia;
 }
-

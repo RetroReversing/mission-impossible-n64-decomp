@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 *D_80093CD8;
 extern u8 *D_800B9930;
 
@@ -21,4 +21,3 @@ u8 func_800340F0(u8 *arg0) {
     } while (var_a2 == 0 && var_a1 < 0x10);
     return var_a2;
 }
-

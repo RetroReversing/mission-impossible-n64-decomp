@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8005F200 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007BA0C in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007E650 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -107,4 +107,3 @@ void func_80079590(u8 *pattern, OSContStatus *data)
     }
     *pattern = bits;
 }
-

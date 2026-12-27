@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,9 +24,9 @@ M2C_UNK func_80046778(s32);                         /* extern */
 M2C_UNK func_8005B55C(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 s32 func_8005B610(s32, M2C_UNK);                    /* extern */
 M2C_UNK func_8005B740(s32, M2C_UNK, M2C_UNK *);     /* extern */
-s32 func_80068CF0(s32, M2C_UNK);                    /* extern */
+s32 loadBank(s32, M2C_UNK);                    /* extern */
 extern s32 D_800A98C4;
-extern s32 D_800A98CC;
+extern s32 spotList;
 extern s32 D_800BA8FC;
 extern s32 D_800BB068;
 extern M2C_UNK func_80057140;
@@ -41,19 +41,18 @@ void func_8005A384(s32 arg0) {
 
     func_8005B4E0();
     func_8005B55C(1, &func_80057140, &func_8005B7C0, &func_8005A268);
-    temp_v0 = func_80068CF0(arg0, 1);
+    temp_v0 = loadBank(arg0, 1);
     D_800A98C4 = temp_v0;
     if (temp_v0 != 0) {
         func_800566B0(arg0, 2);
-        temp_v0_2 = func_80068CF0(arg0, 3);
-        D_800A98CC = temp_v0_2;
+        temp_v0_2 = loadBank(arg0, 3);
+        spotList = temp_v0_2;
         if (temp_v0_2 != 0) {
             func_80046778(temp_v0_2);
-            D_800BA8FC = func_80068CF0(arg0, 7);
+            D_800BA8FC = loadBank(arg0, 7);
         }
     }
     temp_v0_3 = func_8005B610(D_800A98C4, 0);
     D_800BB068 = temp_v0_3;
     func_8005B740(temp_v0_3, 0, &func_8005A29C);
 }
-

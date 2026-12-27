@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alSndpDelete in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80028D18 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80028D18 in Supercross (local match library) (matched), with its names changed by decompdecomp */
@@ -23,9 +23,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8000E380(s32, s32);      /* extern */
-extern s32 D_80093ACC;
+extern s32 bankCache;
 
 void func_80028D18(s32 arg0) {
-    func_8000E380(D_80093ACC, arg0);
+    func_8000E380(bankCache, arg0);
 }
-

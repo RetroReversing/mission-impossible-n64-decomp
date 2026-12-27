@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8003D4F8(M2C_UNK);                     /* extern */
-extern void *D_80093D58;
+extern void *shooterObj;
 extern void *D_80093EC8;
 extern f32 D_80093ECC;
 extern void *D_80093ED0;
@@ -51,16 +51,15 @@ typedef struct {
 } Rec_func_8003D7C8_arg1;
 
 void func_8003D7C8(void *arg0, void *arg1) {
-    (((Rec_func_8003D7C8_arg0 *) arg0)->m44) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) D_80093D58)->m44);
-    (((Rec_func_8003D7C8_arg0 *) arg0)->m18) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) D_80093D58)->m18);
-    (((Rec_func_8003D7C8_arg0 *) arg0)->m20) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) D_80093D58)->m20);
-    (((Rec_func_8003D7C8_arg1 *) arg1)->m44) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) D_80093D58)->m44);
-    (((Rec_func_8003D7C8_arg1 *) arg1)->m18) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) D_80093D58)->m18);
+    (((Rec_func_8003D7C8_arg0 *) arg0)->m44) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m44);
+    (((Rec_func_8003D7C8_arg0 *) arg0)->m18) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m18);
+    (((Rec_func_8003D7C8_arg0 *) arg0)->m20) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m20);
+    (((Rec_func_8003D7C8_arg1 *) arg1)->m44) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m44);
+    (((Rec_func_8003D7C8_arg1 *) arg1)->m18) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m18);
     D_80093EC8 = arg0;
     D_80093ED0 = arg1;
     D_80093ECC = 85.0f;
     D_80093ED4 = 85.0f;
-    (((Rec_func_8003D7C8_arg1 *) arg1)->m20) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) D_80093D58)->m20);
+    (((Rec_func_8003D7C8_arg1 *) arg1)->m20) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m20);
     func_8003D4F8(0);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000F0F0(M2C_UNK);                     /* extern */
+M2C_UNK clearCameraMode(M2C_UNK);                     /* extern */
 extern s8 D_800BAB87;
 extern s16 D_800BAB94;
 
@@ -30,8 +30,7 @@ void func_8000F090(s32 arg0) {
     D_800BAB87 = 0;
     if (D_800BAB94 != -1) {
         D_800BAB94 = -1;
-        func_8000F0F0(8);
-        func_8000F0F0(4);
+        clearCameraMode(8);
+        clearCameraMode(4);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Blk { struct Blk *next; struct Blk *prev; unsigned used:8; unsigned size:24; u32 padding; } Blk;
 
 /* Shrinks an allocated block to arg1 bytes and gives the rest back to the heap. */
@@ -49,4 +49,3 @@ void func_8006B9E8(Blk *arg0, s32 arg1) {
         q->used = 0;
     }
 }
-

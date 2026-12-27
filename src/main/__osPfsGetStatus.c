@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80020B80 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsGetStatus in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsGetStatus in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -49,4 +49,3 @@ s32 __osPfsGetStatus(s32 arg0, s32 arg1) {
     }
     return temp_s0;
 }
-

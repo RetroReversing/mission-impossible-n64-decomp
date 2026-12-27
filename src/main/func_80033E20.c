@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern f64 D_80091910;
 
 s32 func_80033E20(f32 arg0) {
@@ -28,4 +28,3 @@ s32 func_80033E20(f32 arg0) {
     }
     return 0x10;
 }
-

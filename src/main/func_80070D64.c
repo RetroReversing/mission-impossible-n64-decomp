@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-float func_80074BF0(float); /* matched callee */
+float sinf(float); /* matched callee */
 f32 func_80070D64(void *arg0) {
     s32 temp_v1;
 
     temp_v1 = M2C_FIELD(arg0, u16 *, 0xA2) - M2C_FIELD(arg0, u8 *, 0xAE);
     if (temp_v1 > 0) {
-        M2C_FIELD(arg0, f32 *, 0x64) = (f32) (func_80074BF0((f32) temp_v1 * M2C_FIELD(arg0, f32 *, 0xD4)) * M2C_FIELD(arg0, f32 *, 0x1C));
+        M2C_FIELD(arg0, f32 *, 0x64) = (f32) (sinf((f32) temp_v1 * M2C_FIELD(arg0, f32 *, 0xD4)) * M2C_FIELD(arg0, f32 *, 0x1C));
     }
     return M2C_FIELD(arg0, f32 *, 0x64);
 }
-

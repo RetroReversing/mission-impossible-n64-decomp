@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alEnvmixerNew in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C9CC in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800184FC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -66,4 +66,3 @@ void alEnvmixerNew(void *envmix, s32 nVoices) {
     *(s32 *)((s8 *)envmix + 0x40) = 0;
     *(s32 *)((s8 *)envmix + 0x44) = 0;
 }
-

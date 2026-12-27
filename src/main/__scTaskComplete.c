@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __scTaskComplete in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scTaskComplete in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scTaskComplete in Starshot (local match library) (matched), with its names changed by decompdecomp */
@@ -54,4 +54,3 @@ s32 __scTaskComplete(s32 arg0, void *arg1) {
     }
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void osCreateMesgQueue(void *, s32, s32); /* matched callee */
-s32 func_8006B790(s32);                             /* extern */
+s32 taskAlloc(s32);                             /* extern */
 M2C_UNK osCreatePiManager(M2C_UNK, M2C_UNK *, s32, s32); /* extern */
 extern M2C_UNK D_8009DCC0;
 extern s32 D_8009DCD8;
@@ -29,7 +29,7 @@ extern s32 D_8009DCF8;
 s32 func_800685A4(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_8006B790(arg0 * 4);
+    temp_v0 = taskAlloc(arg0 * 4);
     D_8009DCF8 = temp_v0;
     if (temp_v0 != 0) {
         osCreatePiManager(0x96, &D_8009DCE0, temp_v0, arg0);
@@ -37,4 +37,3 @@ s32 func_800685A4(s32 arg0) {
     }
     return D_8009DCD8 != 0;
 }
-

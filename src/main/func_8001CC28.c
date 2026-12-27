@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } CamVec;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } CamWall;
 typedef struct { s16 x0, y, z0, x1, z1; } CamFloor;
@@ -18,11 +18,11 @@ typedef struct {
     CamVec b[5];           /* 0x800BAC04 */
     s16 n;                 /* 0x800BAC40 */
 } CamTrail;
-extern CamTrail D_800BA980;
-u8 func_80025BD4(s16 *, CamVec *, CamVec *, f32 *, CamWall **, u8);
-u8 func_8003504C(CamVec *, CamVec *, CamFloor **);
+extern CamTrail cameraTrail;
+u8 resolveSweepPosition(s16 *, CamVec *, CamVec *, f32 *, CamWall **, u8);
+u8 sweepAreaHit(CamVec *, CamVec *, CamFloor **);
 void func_8001BCA0(CamWall *, CamVec *);
-#define T D_800BA980
+#define T cameraTrail
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 
 void func_8001CC28(CamVec *from) {
@@ -37,13 +37,13 @@ void func_8001CC28(CamVec *from) {
     T.b[0].x = from->x;
     T.b[0].y = from->y;
     T.b[0].z = from->z;
-    if (func_80025BD4(&T.kind, &T.eye, &T.targetB, (f32 *)&pos, &w, 1)) {
+    if (resolveSweepPosition(&T.kind, &T.eye, &T.targetB, (f32 *)&pos, &w, 1)) {
         T.targetB.x = pos.x;
         T.targetB.y = pos.y;
         T.targetB.z = pos.z;
     }
     while ((T.n != 3) & !done) {
-        if (func_80025BD4(&T.kind, &T.b[T.n - 1], &T.targetB, (f32 *)&pos, &w, 0)) {
+        if (resolveSweepPosition(&T.kind, &T.b[T.n - 1], &T.targetB, (f32 *)&pos, &w, 0)) {
             if (w->flags & 0xC) {
                 CamWall box;
 
@@ -96,7 +96,7 @@ void func_8001CC28(CamVec *from) {
         } else {
             if (T.n == 1) {
                 if (ABS(T.targetB.y - T.look.y) > 150.0f) {
-                    if (func_8003504C(&T.look, &T.targetB, &r)) {
+                    if (sweepAreaHit(&T.look, &T.targetB, &r)) {
                         T.floor = 1;
                         T.b[1].y = r->y;
                         if (r->y <= T.look.y) {
@@ -131,4 +131,3 @@ void func_8001CC28(CamVec *from) {
     T.a[T.n].z = T.targetB.z;
     T.n++;
 }
-

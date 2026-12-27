@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,18 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006B790(s32);                             /* extern */
-M2C_UNK func_80082DC0(s32, M2C_UNK, s32);           /* extern */
-extern s32 D_8008C524;
+s32 taskAlloc(s32);                             /* extern */
+M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
+extern s32 radarBlips;
 extern u16 D_8009DCB0;
 
 void func_80063580(void) {
     s32 temp_v0;
 
-    if (D_8008C524 == 0) {
-        temp_v0 = func_8006B790(D_8009DCB0 * 0xC);
-        D_8008C524 = temp_v0;
-        func_80082DC0(temp_v0, 0, D_8009DCB0 * 0xC);
+    if (radarBlips == 0) {
+        temp_v0 = taskAlloc(D_8009DCB0 * 0xC);
+        radarBlips = temp_v0;
+        memset(temp_v0, 0, D_8009DCB0 * 0xC);
     }
 }
-

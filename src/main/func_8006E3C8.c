@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800689E0(void *, u32); /* matched callee */
-s32 func_80068CF0(void *, u32);                     /* extern */
+s32 getBankInfo(void *, u32); /* matched callee */
+s32 loadBank(void *, u32);                     /* extern */
 M2C_UNK osWritebackDCache(s32, s32);                /* extern */
 extern void *D_800A2770;
 
@@ -28,8 +28,7 @@ s32 func_8006E3C8(s32 arg0) {
     u32 temp_s0_2;
 
     temp_s0_2 = arg0 & 0xFFFF;
-    temp_s0 = func_80068CF0(D_800A2770, temp_s0_2);
-    osWritebackDCache(temp_s0, *(s32 *)func_800689E0(D_800A2770, temp_s0_2));
+    temp_s0 = loadBank(D_800A2770, temp_s0_2);
+    osWritebackDCache(temp_s0, *(s32 *)getBankInfo(D_800A2770, temp_s0_2));
     return temp_s0;
 }
-

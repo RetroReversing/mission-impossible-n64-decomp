@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8005BA00 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007E5A0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007BAB0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -63,4 +63,3 @@ extern s32 *D_8008F414;
     __osRestoreInt(savedInterrupts);
     return counter;
 }
-
