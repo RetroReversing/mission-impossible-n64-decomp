@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798343646.2970922,
- "revision": 2269,
+ "saved_at": 1798343670.944531,
+ "revision": 2270,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "500480:2147981056": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "__osPfsGetStatus",
+   "vram": 2147981056
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main": "common_main.h"
  },
  "functions": {
   "func_80000450": {
@@ -31615,7 +31629,7 @@
   "camSetPathPoint": "camera",
   "camStepTracks": "camera",
   "cameraReset": "camera",
-  "cameraSetOffset": "menu",
+  "cameraSetOffset": "camera",
   "cameraUpdateView": "camera",
   "cellDistSq": "ai",
   "checkActorBoxHits": "collision",
@@ -31802,6 +31816,7 @@
   "resetMenuState": "menu",
   "resetPlayerShooter": "ai",
   "resetVoice": "audio",
+  "resolveDispBanks": "disk",
   "resolveSweepPosition": "collision",
   "resumeSoundSlots": "audio",
   "romDmaRead": "disk",

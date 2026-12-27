@@ -1137,15 +1137,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:501bbd0750667a556303d3a160a050624877ed1f355b3a275000ebf5a74384c8"
  },
  {
-  "function": "__osPfsGetStatus",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 224-byte function fingerprint b74a811f88dc42e76f4ae915d0d7f9b0b9843d56; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795875429.178924,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce69703e69697eeb250ebd58b9c15f2359037cec3140f95c7406c995c9111147"
- },
- {
   "function": "__osPfsRequestOneChannel",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 144-byte function fingerprint 4f496956d911c9fa69dc40eef06f563d24bbc8d2; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -7460,5 +7451,14 @@
   "created_at": 1798342089.1842828,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "__osPfsGetStatus",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 224-byte function fingerprint b74a811f88dc42e76f4ae915d0d7f9b0b9843d56; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795875429.178924,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce69703e69697eeb250ebd58b9c15f2359037cec3140f95c7406c995c9111147"
  }
 ]
