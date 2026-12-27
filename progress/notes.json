@@ -4196,15 +4196,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f3634b0d3e11adaa62f4d2bea569b2dd179b98b85fee77eeaf428873d023b4ff"
  },
  {
-  "function": "drawChoiceMenu",
-  "text": "Best revision 2418554728a45dea3cb6, score 2860 (from 5185). Gains: func_80056300 takes 9 args (arg0, 0, 0, 0x140, 0xF0, 0, 0, 0, 0x46); func_8006C9A0 takes u8 args with 0xFF/0x3C; shared local `base = 0xA5` keeps s3 live across calls. Remaining: target has `move $a1,$zero` x4 and the 0x1F3/0x1F7 chains are ordered differently (target reuses s3, sra then move a1 after jal 8002882C; a0 = s2 reloads after jal). Tried and worse: signed-char prototype for func_8006C9A0 (4465); arm-local var_a declarations (no change); try_local_repairs on 2de4b31 (no better).",
-  "by": "claude-haiku-79",
-  "created_at": 1797210622.019376,
-  "score_before": 5185,
-  "score_after": 2860,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e4e6e5449d15b867a982e4463c115981fa8dc8db3537512613f381fbf13d5715"
- },
- {
   "function": "atan2Rad",
   "text": "Blocked: the target computes sqrt inline (sqrt.s), but every C spelling I tried calls sqrtf, which does not link at this address (\"sqrtf is not a known symbol\"), so no candidate can be verified until the compiler provides an inline sqrt or the sqrtf symbol is named. Best saved 2487 (sqrtf call form, 82%); the idx-conversion variant from func_80066CB0 scored 4195 (worse). Next step: find how the game spells sqrt.s elsewhere (search matched functions with sqrt.s), or try_compiler on the game's other compilers for a builtin sqrt; do not tune the FP scheduling until the sqrt link is fixed.",
   "by": "claude-haiku-78",
@@ -7420,5 +7411,14 @@
   "created_at": 1798333709.765418,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "drawChoiceMenu",
+  "text": "Best revision 2418554728a45dea3cb6, score 2860 (from 5185). Gains: func_80056300 takes 9 args (arg0, 0, 0, 0x140, 0xF0, 0, 0, 0, 0x46); func_8006C9A0 takes u8 args with 0xFF/0x3C; shared local `base = 0xA5` keeps s3 live across calls. Remaining: target has `move $a1,$zero` x4 and the 0x1F3/0x1F7 chains are ordered differently (target reuses s3, sra then move a1 after jal 8002882C; a0 = s2 reloads after jal). Tried and worse: signed-char prototype for func_8006C9A0 (4465); arm-local var_a declarations (no change); try_local_repairs on 2de4b31 (no better).",
+  "by": "claude-haiku-79",
+  "created_at": 1797210622.019376,
+  "score_before": 5185,
+  "score_after": 2860,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e4e6e5449d15b867a982e4463c115981fa8dc8db3537512613f381fbf13d5715"
  }
 ]
