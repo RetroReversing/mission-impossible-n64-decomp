@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798336926.632458,
- "revision": 2063,
+ "saved_at": 1798336944.452784,
+ "revision": 2064,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "366684:2147847260": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "scriptSpawnShot",
+   "vram": 2147847260
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main": "common_main.h"
  },
  "functions": {
   "func_80000450": {
@@ -22943,6 +22957,12 @@
    "kind": "data"
   },
   {
+   "name": "particleNext",
+   "address": 2148044200,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "titleAnimStep",
    "address": 2148045536,
    "size": 2,
@@ -23411,6 +23431,12 @@
    "kind": "bss"
   },
   {
+   "name": "particleCount",
+   "address": 2148088544,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "partDlState",
    "address": 2148088548,
    "size": 1,
@@ -23431,6 +23457,12 @@
   {
    "name": "vertBufUsed",
    "address": 2148088564,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "particlePool",
+   "address": 2148088812,
    "size": 4,
    "kind": "bss"
   },
@@ -29349,6 +29381,7 @@
   "startEntityMove": "camera",
   "startSfxVoices": "audio",
   "stepAnim": "ai",
+  "submitGfxTask": "gfx",
   "sweepHitBodyCylinder": "collision",
   "sweepHitBoxFace": "collision",
   "syncObjBoxToBody": "collision",
