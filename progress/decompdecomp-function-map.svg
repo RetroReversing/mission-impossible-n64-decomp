@@ -104,7 +104,7 @@
 <g><title>collectVisibleActors: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003618: {&#x27;matched&#x27;: 1}</title>
+<g><title>getObjField0C: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getActorList: {&#x27;matched&#x27;: 1}</title>
@@ -161,7 +161,7 @@
 <g><title>getObjHeading: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003C04: {&#x27;matched&#x27;: 1}</title>
+<g><title>setActorField48: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getObjPitch: {&#x27;matched&#x27;: 1}</title>
@@ -866,7 +866,7 @@
 <g><title>freeCollisionBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001DB98: {&#x27;matched&#x27;: 1}</title>
+<g><title>emptyCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checkAttackHit: {&#x27;matched&#x27;: 1}</title>
@@ -944,7 +944,7 @@
 <g><title>setActorMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80020890: {&#x27;matched&#x27;: 1}</title>
+<g><title>getActorTaskRef: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>findActorBelow: {&#x27;matched&#x27;: 1}</title>
@@ -1286,7 +1286,7 @@
 <g><title>spawnPuff: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002A8A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawPartByFlags: {&#x27;matched&#x27;: 1}</title>
@@ -1883,7 +1883,7 @@
 <g><title>drawEntryBoxGroup: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800456AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>emptyBoxCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>waitMilliseconds: {&#x27;matched&#x27;: 1}</title>
@@ -1943,16 +1943,16 @@
 <g><title>saveCrc: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800466F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getSpotBankHeader: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800466F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getObjField10: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>rectListCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046708: {&#x27;matched&#x27;: 1}</title>
+<g><title>getObjField18: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getSpot: {&#x27;matched&#x27;: 1}</title>
@@ -2324,7 +2324,7 @@
 <g><title>setActorSpeed: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053A58: {&#x27;matched&#x27;: 1}</title>
+<g><title>setModelTrack0Flags: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setModelTrackFlags: {&#x27;matched&#x27;: 1}</title>
@@ -2336,7 +2336,7 @@
 <g><title>pickObjStateValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053AC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getObjByte6F: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getObjStateByte: {&#x27;matched&#x27;: 1}</title>
@@ -2351,7 +2351,7 @@
 <g><title>setLinkedSlotByte: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>getObjByte5D: {&#x27;matched&#x27;: 1}</title>
+<g><title>getObjAnimSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setActorPairValue: {&#x27;matched&#x27;: 1}</title>
@@ -2408,7 +2408,7 @@
 <g><title>evictBankSlotTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054260: {&#x27;matched&#x27;: 1}</title>
+<g><title>setRecordByte5C: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>syncObjBoxToBody: {&#x27;matched&#x27;: 1}</title>
@@ -3536,7 +3536,7 @@
 <g><title>func_80062898: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800628A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearObjField98b: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>isTaskStateCode4B: {&#x27;matched&#x27;: 1}</title>

@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 getObjY(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x1C);
+/* Returns the Y position stored at offset 0x1C of an object. */ f32 getObjY(void *obj) {
+    return M2C_FIELD(obj, f32 *, 0x1C);
 }

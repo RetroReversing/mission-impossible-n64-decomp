@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-int getObjByte5D(char *); /* matched callee */
+int getObjAnimSlot(char *); /* matched callee */
 /* Returns byte 0x5D of the object that link points to (the object pointer is at link+4). */ s32 getLinkedObjByte5D(void *link) {
-    return getObjByte5D(M2C_FIELD(link, s8 **, 4)) & 0xFF;
+    return getObjAnimSlot(M2C_FIELD(link, s8 **, 4)) & 0xFF;
 }

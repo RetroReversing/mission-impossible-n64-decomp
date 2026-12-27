@@ -69,7 +69,7 @@ void actorInitTask(Model *, s16, s8);
 void playAnim(Model *, s32, u8, u16);
 void setActorAnimSpeed(Model *, f32);
 void setActorSpeed(Model *, f32);
-void func_80053A58(Model *, s32);
+void setModelTrack0Flags(Model *, s32);
 void setModelTrackFlags(Model *, s32);
 void setActorTargetPos(Model *, s16, s16, s16);
 s16 getSlotAnimPercent(Model *, s32);
@@ -844,7 +844,7 @@ void updateShooterPlayer(s16 arg0) {
         }
     } else if (animId == curAnim) {
         setActorAnimSpeed(shooterModel, speed);
-        func_80053A58(shooterModel, animFlags | blendKind);
+        setModelTrack0Flags(shooterModel, animFlags | blendKind);
     } else {
         setActorSpeed(shooterModel, speed);
         setModelTrackFlags(shooterModel, animFlags | blendKind);

@@ -64,12 +64,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800733C0();                            /* extern */
+M2C_UNK zeroAudioWord();                            /* extern */
 extern s32 audioInitialized;
 
 /* Shuts down audio if it was initialised: runs the audio teardown callee, then clears the audioInitialized flag. */ void alClose(void) {
     if (audioInitialized != 0) {
-        func_800733C0();
+        zeroAudioWord();
         audioInitialized = 0;
     }
 }

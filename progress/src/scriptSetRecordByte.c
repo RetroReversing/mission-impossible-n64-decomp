@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80054260(char *, int); /* matched callee */
+void setRecordByte5C(char *, int); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
 void *findInteractor(s32, s16);                      /* extern */
@@ -28,5 +28,5 @@ s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
     interactors = getInteractorList(M2C_FIELD(ctx, s8 **, 0xAC));
     actor = getActor(findInteractor(interactors, scriptStackTop(stack, 2)));
-    func_80054260(M2C_FIELD(actor, s8 **, 4), scriptStackTop(stack, 3) & 0xFF);
+    setRecordByte5C(M2C_FIELD(actor, s8 **, 4), scriptStackTop(stack, 3) & 0xFF);
 }

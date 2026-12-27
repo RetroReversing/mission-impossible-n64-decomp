@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-int func_80003618();
+int getObjField0C();
 s32 findInteractor();
 int taskIdOf();
 s32 getActor();
@@ -38,7 +38,7 @@ s16 scriptStackTop();
     actor = getActor(interactorIdx);
     if (actor != 0) {
         cursor = M2C_FIELD(actor, u16 *, 0x10);
-        entries = func_80003618((s8 *) actor);
+        entries = getObjField0C((s8 *) actor);
         wantKind = scriptStackTop(stack, 3);
         entry = *(s32 *)(((s32) (cursor << 0x10) >> 0xE) + entries);
         if (entry != NULL) {

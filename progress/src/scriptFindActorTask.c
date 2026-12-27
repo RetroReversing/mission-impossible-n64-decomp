@@ -9,7 +9,7 @@
     actor = (u8 *)getActor((void *)findInteractor(interactorList, (s16)scriptStackTop(script, 2)));
     taskRef = NULL;
     if (actor[0x12] == 0) {
-        taskRef = (s32 *)func_80020890((char *)actor);
+        taskRef = (s32 *)getActorTaskRef((char *)actor);
         if (taskRef == NULL) {
             return -1;
         }
@@ -19,7 +19,7 @@ done:
     if (actor[0x12] == 1) {
         entry = (u8 **)getActorList();
         for (i = 0; i < (s16)getActorCount(); i++, entry++) {
-            if ((*entry)[0x12] == 0 && actor == (u8 *)func_80020890((char *)*entry)) {
+            if ((*entry)[0x12] == 0 && actor == (u8 *)getActorTaskRef((char *)*entry)) {
                 goto done;
             }
         }

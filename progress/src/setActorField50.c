@@ -1,1 +1,4 @@
-void setActorField50(char *p, int value) { *(int *)(p + (80)) = value; }
+/* Stores value in the actor's word at +0x50, the field the script command scriptSetActorField50 writes. */
+void setActorField50(char *actor, int value) {
+    *(int *)(actor + (80)) = value;
+}

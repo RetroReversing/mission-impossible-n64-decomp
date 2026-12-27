@@ -1,6 +1,6 @@
 typedef struct { f32 x; f32 y; f32 z; } V3;
 typedef struct { s32 unk0; u8 pad4[8]; void **list; u8 pad10[2]; u8 type; u8 pad13[5]; V3 pos; u8 pad24[0x20]; s32 rot; u8 pad48[0x10]; u32 range; } Ent;
-void **func_80003618(Ent *);
+void **getObjField0C(Ent *);
 Ent **getActorList(void);
 s16 getActorCount(void);
 u8 moveBlocked(V3 *, V3 *, s32);
@@ -21,7 +21,7 @@ void *taskAlloc(s32);
             viewer->list = taskAlloc(0x50);
         }
         actors = getActorList();
-        seenList = (Ent **) func_80003618(viewer);
+        seenList = (Ent **) getObjField0C(viewer);
         p.x = viewer->pos.x;
         p.y = viewer->pos.y;
         p.z = viewer->pos.z;
