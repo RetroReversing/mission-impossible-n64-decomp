@@ -2595,7 +2595,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e5164b68c6e1f2643629ebd716efaf557ed9cc27225650b66ff7d6c4c9888bd8"
  },
  {
-  "function": "func_8000EA2C",
+  "function": "markBankSlotById",
   "text": "Best 70 (rev 92e64dae67d248a61d9e). Loop structure matches; remaining diff is register allocation only: target keeps base ptr in $a3, q=base+3 in $a2, counter in $t0; mine puts base in $t0. Tried: declaration order swap, u16 counter, s32 counter with ++ : all 70. Next step: try an index-based loop (base + i*0x10 with i as loop variable) or a single pointer with offsets (e.g. *(u8*)(base+3+i*16)).",
   "by": "claude-haiku-78",
   "created_at": 1797195151.056028,

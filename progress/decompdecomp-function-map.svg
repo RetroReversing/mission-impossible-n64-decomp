@@ -557,7 +557,7 @@
 <g><title>countTableEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EA2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>markBankSlotById: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000EA90: {&#x27;matched&#x27;: 1}</title>
@@ -896,7 +896,7 @@
 <g><title>collectNearbyAreas: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001F3E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>pathGridCellIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>worldToCell: {&#x27;matched&#x27;: 1}</title>
@@ -2717,10 +2717,10 @@
 <g><title>scriptOtherActorValueZero: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80057C94: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptGetInteractorActorField12: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80057CE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptGetInteractorActorField13: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptIsInteractorInRect: {&#x27;matched&#x27;: 1}</title>
@@ -2789,7 +2789,7 @@
 <g><title>scriptInteractorHasWeapon: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059404: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptOtherActorGetInteractorValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80059458: {&#x27;matched&#x27;: 1}</title>
@@ -2837,7 +2837,7 @@
 <g><title>func_80059AEC: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059B2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptGetInteractorActorField7E: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getInteractorTaskId: {&#x27;matched&#x27;: 1}</title>
@@ -3587,7 +3587,7 @@
 <g><title>drawSortedObjs: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80063260: {&#x27;matched&#x27;: 1}</title>
+<g><title>ceilLog2: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800632B8: {&#x27;matched&#x27;: 1}</title>

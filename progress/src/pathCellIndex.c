@@ -3,12 +3,12 @@ extern s32 pathGridWidth;
 extern s32 pathGridHeight;
 extern s32 pathGridCols;
 
-s32 pathCellIndex(s32 arg0, s32 arg1) {
-    s32 temp_a1;
+/* Returns the path-grid index of cell (cellX, cellY), or 0 when the cell lies outside the grid. */ s32 pathCellIndex(s32 cellX, s32 cellY) {
+    s32 cellYu16;
 
-    temp_a1 = arg1 & 0xFFFF;
-    if (((arg0 & 0xFFFF) >= pathGridWidth) || (temp_a1 >= pathGridHeight)) {
+    cellYu16 = cellY & 0xFFFF;
+    if (((cellX & 0xFFFF) >= pathGridWidth) || (cellYu16 >= pathGridHeight)) {
         return 0;
     }
-    return (arg0 + (temp_a1 * pathGridCols)) & 0xFFFF;
+    return (cellX + (cellYu16 * pathGridCols)) & 0xFFFF;
 }

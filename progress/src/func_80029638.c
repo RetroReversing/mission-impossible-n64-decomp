@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000EA2C(s32, s32);                    /* extern */
+M2C_UNK markBankSlotById(s32, s32);                    /* extern */
 extern s32 itemBoundsIdx;
 extern s32 bankCache;
 
 void func_80029638(s32 arg0) {
-    func_8000EA2C(bankCache, *(s32 *)(((arg0 & 0xFFFF) * 4) + itemBoundsIdx));
+    markBankSlotById(bankCache, *(s32 *)(((arg0 & 0xFFFF) * 4) + itemBoundsIdx));
 }

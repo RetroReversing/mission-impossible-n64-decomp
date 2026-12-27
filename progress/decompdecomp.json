@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798352871.321075,
- "revision": 2519,
+ "saved_at": 1798352985.524412,
+ "revision": 2522,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -952,7 +952,7 @@
   "pathCellIndex": {
    "vram": 2147533876,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "pathCellToXY": {
    "vram": 2147533960,
@@ -1255,11 +1255,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8000EA2C": {
+  "markBankSlotById": {
    "vram": 2147543596,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8000EA2C.c"
+   "readable": true
   },
   "func_8000EA90": {
    "vram": 2147543696,
@@ -1852,10 +1851,10 @@
    "matched_by": "manual-4a2b792f1b7f4e78",
    "readable": true
   },
-  "func_8001F3E8": {
+  "pathGridCellIndex": {
    "vram": 2147611624,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "worldToCell": {
    "vram": 2147611708,
@@ -5050,17 +5049,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80057C94": {
+  "scriptGetInteractorActorField12": {
    "vram": 2147843220,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80057C94.c"
+   "readable": true
   },
-  "func_80057CE8": {
+  "scriptGetInteractorActorField13": {
    "vram": 2147843304,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80057CE8.c"
+   "readable": true
   },
   "scriptIsInteractorInRect": {
    "vram": 2147843388,
@@ -5176,11 +5173,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80059404": {
+  "scriptOtherActorGetInteractorValue": {
    "vram": 2147849220,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80059404.c"
+   "readable": true
   },
   "func_80059458": {
    "vram": 2147849304,
@@ -5264,11 +5260,10 @@
    "readable": false,
    "build": "src/main/func_80059AEC.c"
   },
-  "func_80059B2C": {
+  "scriptGetInteractorActorField7E": {
    "vram": 2147851052,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80059B2C.c"
+   "readable": true
   },
   "getInteractorTaskId": {
    "vram": 2147851136,
@@ -6581,11 +6576,10 @@
    "matched_by": "manual-aa27772e5bdf4e10",
    "readable": true
   },
-  "func_80063260": {
+  "ceilLog2": {
    "vram": 2147889760,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_80063260.c"
+   "readable": true
   },
   "func_800632B8": {
    "vram": 2147889848,
@@ -9983,7 +9977,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000EA2C",
+   "name": "markBankSlotById",
    "vram": 2147543596,
    "size": 88,
    "status": "open"
@@ -10661,7 +10655,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001F3E8",
+   "name": "pathGridCellIndex",
    "vram": 2147611624,
    "size": 84,
    "status": "open"
@@ -14303,13 +14297,13 @@
    "status": "open"
   },
   {
-   "name": "func_80057C94",
+   "name": "scriptGetInteractorActorField12",
    "vram": 2147843220,
    "size": 84,
    "status": "open"
   },
   {
-   "name": "func_80057CE8",
+   "name": "scriptGetInteractorActorField13",
    "vram": 2147843304,
    "size": 84,
    "status": "open"
@@ -14447,7 +14441,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059404",
+   "name": "scriptOtherActorGetInteractorValue",
    "vram": 2147849220,
    "size": 84,
    "status": "open"
@@ -14543,7 +14537,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059B2C",
+   "name": "scriptGetInteractorActorField7E",
    "vram": 2147851052,
    "size": 84,
    "status": "open"
@@ -16043,7 +16037,7 @@
    "status": "open"
   },
   {
-   "name": "func_80063260",
+   "name": "ceilLog2",
    "vram": 2147889760,
    "size": 88,
    "status": "open"
@@ -19897,6 +19891,12 @@
    "kind": "func"
   },
   {
+   "name": "markBankSlotById",
+   "address": 2147543596,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "setAspectRatio",
    "address": 2147543732,
    "size": 12,
@@ -20332,6 +20332,12 @@
    "name": "collectNearbyAreas",
    "address": 2147611084,
    "size": 540,
+   "kind": "func"
+  },
+  {
+   "name": "pathGridCellIndex",
+   "address": 2147611624,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -22387,6 +22393,18 @@
    "kind": "func"
   },
   {
+   "name": "scriptGetInteractorActorField12",
+   "address": 2147843220,
+   "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "scriptGetInteractorActorField13",
+   "address": 2147843304,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "scriptIsInteractorInRect",
    "address": 2147843388,
    "size": 124,
@@ -22501,6 +22519,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptOtherActorGetInteractorValue",
+   "address": 2147849220,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "scriptAddWall",
    "address": 2147849336,
    "size": 232,
@@ -22540,6 +22564,12 @@
    "name": "scriptGetActorAnimPercent",
    "address": 2147850760,
    "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "scriptGetInteractorActorField7E",
+   "address": 2147851052,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -23518,6 +23548,12 @@
    "name": "drawSortedObjs",
    "address": 2147889460,
    "size": 292,
+   "kind": "func"
+  },
+  {
+   "name": "ceilLog2",
+   "address": 2147889760,
+   "size": 88,
    "kind": "func"
   },
   {
@@ -34183,6 +34219,7 @@
   "cameraSetOffset": "camera",
   "cameraSetTarget": "camera",
   "cameraUpdateView": "camera",
+  "ceilLog2": "math",
   "cellDistSq": "ai",
   "chanUpdateLimit": "audio",
   "checkActorBoxHits": "collision",
@@ -34412,6 +34449,7 @@
   "makeRotYMtxF": "gfx",
   "makeShotRay": "collision",
   "makeYRotMatrix": "gfx",
+  "markBankSlotById": "disk",
   "markVisibleRooms": "camera",
   "mathCos": "math",
   "mathLibError": "math",
@@ -34473,10 +34511,12 @@
   "partInit": "gfx",
   "pathCellContains": "ai",
   "pathCellCost": "ai",
+  "pathCellIndex": "ai/path",
   "pathCellIndexAt": "ai",
   "pathCellIndexXZ": "ai",
   "pathCellToXY": "ai",
   "pathCellsBlocked": "ai",
+  "pathGridCellIndex": "ai/path",
   "pathInsertCell": "ai",
   "pathNeighborhoodHasFlags": "ai",
   "pauseSoundSlots": "audio",
@@ -34597,6 +34637,9 @@
   "scriptEntityPath": "ai",
   "scriptFindActorTask": "ai",
   "scriptGetActorAnimPercent": "ai/script",
+  "scriptGetInteractorActorField12": "ai/script",
+  "scriptGetInteractorActorField13": "ai/script",
+  "scriptGetInteractorActorField7E": "ai/script",
   "scriptGetInteractorActorValue": "ai/script",
   "scriptGetInteractorAge": "ai/script",
   "scriptGetInteractorAgeTenths": "ai/script",
