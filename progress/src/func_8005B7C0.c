@@ -100,7 +100,7 @@ M2C_UNK func_8005F7D0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F848(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F8C0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F8E8(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005F994(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractorVelocity(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FA4C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FA78(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FAA0(s32, s32, M2C_UNK);           /* extern */
@@ -138,7 +138,7 @@ M2C_UNK func_800606C4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800606CC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060730(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800607A4(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_800607FC(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptPlaySfx(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800608B4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_800608DC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060980(s32, s32, M2C_UNK);           /* extern */
@@ -377,7 +377,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005F8E8(arg0, arg1, arg2);
         return;
     case 0xA7:
-        func_8005F994(arg0, arg1, arg2);
+        scriptSetInteractorVelocity(arg0, arg1, arg2);
         return;
     case 0xA8:
         func_8005FA4C(arg0, arg1, arg2);
@@ -527,7 +527,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_800607A4(arg0, arg1, arg2);
         return;
     case 0xD9:
-        func_800607FC(arg0, arg1, arg2);
+        scriptPlaySfx(arg0, arg1, arg2);
         return;
     case 0xDA:
         func_800608B4(arg0, arg1, arg2);

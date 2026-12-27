@@ -5,7 +5,7 @@ extern s32 gfxDlBuf[];
 extern s32 D_800A1F44;
 extern s32 D_800A1F48;
 
-void func_8006C788(void) {
+void gfxFreeTaskBuffers(void) {
     if (D_8008E6E4 != 0) {
         taskPoolFree(D_8008E6E4);
     }

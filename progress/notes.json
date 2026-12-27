@@ -642,6 +642,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dabdeaba1ced0a77adbd549ce16ce3064c6b9f27f213319f1ed6a6d4825e9f5e"
  },
  {
+  "function": "alSynSetVol",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 184-byte function fingerprint 66a0b72af7099c7ff87227f878d38cf671b9fa47; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795875422.153975,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f4e4f88b74be82bd4070788922411cc7bce455bd84a026228b2f589076abb88b"
+ },
+ {
   "function": "alSynSetFXMix",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 144-byte function fingerprint 24d606dfc4a65ada206b317028e0e35e8bbdcb1e; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -1162,6 +1171,15 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:298cc5d1ecbb250b6759532de97f00549ecaac4e40ba6d199895f3a761046b02"
+ },
+ {
+  "function": "alEnvmixerNew",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 184-byte function fingerprint 76ce94af24a508f7d2e8b208543fbbd481be8496; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795875429.684872,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:69447c631e1c212a365d44898b54181f079d56573c6801f5c9655959cd3f2c7c"
  },
  {
   "function": "alLoadNew",
@@ -2226,7 +2244,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:27aa8e9efe6adc1192ec50c733697822a141497539bcce84618b2052c63e8841"
  },
  {
-  "function": "func_8005F994",
+  "function": "scriptSetInteractorVelocity",
   "text": "Target asm: prologue saves ra,s0-s3 (frame 0x28); arg1 kept in s2. Call order: 80062734(arg0->0xAC) result discarded; r=800629E0(arg1,2) in s0; 8005A820(r,(s16)r) return fed to 80062718 (result discarded); s3=800629E0(arg1,3) (full value, used as first arg of 80003F98); s1=(s16)800629E0(arg1,4); s0=(s16)800629E0(arg1,5); 80003F98(s3, s1, s0, (s16) call5). Current source (score 2197, saved best 1020) gets the call order but compiles with a 0x20 frame and only s0 saved: the callee-saved set for arg1/p/c4/c5 is not reproduced. Same frame/saved-register problem as func_8005F8E8 and func_8005EC8C (families share this pattern). Next step: keep arg1 in a named variable reused after the 80062718 call and see whether the compiler then saves s1..s3.",
   "by": "claude-haiku-79",
   "created_at": 1797191524.955741,
@@ -7442,23 +7460,5 @@
   "created_at": 1798342089.1842828,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "alEnvmixerNew",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 184-byte function fingerprint 76ce94af24a508f7d2e8b208543fbbd481be8496; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795875429.684872,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:69447c631e1c212a365d44898b54181f079d56573c6801f5c9655959cd3f2c7c"
- },
- {
-  "function": "alSynSetVol",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 184-byte function fingerprint 66a0b72af7099c7ff87227f878d38cf671b9fa47; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795875422.153975,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f4e4f88b74be82bd4070788922411cc7bce455bd84a026228b2f589076abb88b"
  }
 ]

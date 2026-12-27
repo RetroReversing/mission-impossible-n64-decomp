@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798345309.143799,
- "revision": 2311,
+ "saved_at": 1798345408.551897,
+ "revision": 2314,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,45 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "399040:2147879616": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "scriptKeepInteractorsAtRange",
-   "vram": 2147879616
-  },
-  "506444:2147987020": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "alEnvmixerNew",
-   "vram": 2147987020
-  },
-  "476080:2147956656": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "alSynSetVol",
-   "vram": 2147956656
   }
  },
  "instructions": "",
@@ -358,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "func_80000450": {
@@ -6208,10 +6168,10 @@
    "readable": false,
    "build": "src/main/func_8005F8E8.c"
   },
-  "func_8005F994": {
+  "scriptSetInteractorVelocity": {
    "vram": 2147875220,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false
+   "readable": true
   },
   "func_8005FA4C": {
    "vram": 2147875404,
@@ -6423,10 +6383,10 @@
    "readable": false,
    "build": "src/main/func_800607A4.c"
   },
-  "func_800607FC": {
+  "scriptPlaySfx": {
    "vram": 2147878908,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_800608B4": {
    "vram": 2147879092,
@@ -7349,7 +7309,7 @@
    "matched_by": "manual-921bb9f2afe74e77",
    "readable": true
   },
-  "func_8006C788": {
+  "gfxFreeTaskBuffers": {
    "vram": 2147927944,
    "matched_by": "claude-haiku-78",
    "readable": false
@@ -7717,8 +7677,7 @@
   "voiceVolumeRampStep": {
    "vram": 2147945556,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/voiceVolumeRampStep.c"
+   "readable": true
   },
   "blinkTick": {
    "vram": 2147945740,
@@ -8153,8 +8112,7 @@
   "_allocatePVoice": {
    "vram": 2147956040,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/_allocatePVoice.c"
+   "readable": true
   },
   "alSynStopVoice": {
    "vram": 2147956224,
@@ -8937,8 +8895,7 @@
   "__osSiRawStartDma": {
    "vram": 2148002112,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osSiRawStartDma.c"
+   "readable": true
   },
   "func_8007EA00": {
    "vram": 2148002304,
@@ -15719,7 +15676,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F994",
+   "name": "scriptSetInteractorVelocity",
    "vram": 2147875220,
    "size": 184,
    "status": "open"
@@ -15947,7 +15904,7 @@
    "status": "open"
   },
   {
-   "name": "func_800607FC",
+   "name": "scriptPlaySfx",
    "vram": 2147878908,
    "size": 184,
    "status": "open"
@@ -16973,7 +16930,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C788",
+   "name": "gfxFreeTaskBuffers",
    "vram": 2147927944,
    "size": 184,
    "status": "open"
@@ -22045,6 +22002,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptPlaySfx",
+   "address": 2147878908,
+   "size": 184,
+   "kind": "func"
+  },
+  {
    "name": "scriptKeepInteractorsAtRange",
    "address": 2147879616,
    "size": 188,
@@ -22504,6 +22467,12 @@
    "name": "gfxInit",
    "address": 2147927436,
    "size": 508,
+   "kind": "func"
+  },
+  {
+   "name": "gfxFreeTaskBuffers",
+   "address": 2147927944,
+   "size": 184,
    "kind": "func"
   },
   {
@@ -32335,11 +32304,13 @@
   "scriptPlaceAtSpawn": "ai",
   "scriptPlaceOnSurface": "ai",
   "scriptPlayObjAnim": "ai",
+  "scriptPlaySfx": "ai",
   "scriptPlaySound": "audio",
   "scriptSetActorWait": "ai",
   "scriptSetCameraTargets": "camera",
   "scriptSetInteractorBounds": "ai",
   "scriptSetInteractorPos": "ai",
+  "scriptSetInteractorVelocity": "ai",
   "scriptSnapActorHeight": "ai",
   "scriptSnapActorToFloor": "ai",
   "scriptSpawnEffect": "gfx",
@@ -32459,6 +32430,7 @@
   "updateStageTimer": "menu",
   "updateVoicePitch": "audio",
   "viMgrMain": "gfx",
+  "voiceVolumeRampStep": "audio",
   "waitMilliseconds": "save",
   "walkSplitTree": "collision",
   "worldToCell": "collision",

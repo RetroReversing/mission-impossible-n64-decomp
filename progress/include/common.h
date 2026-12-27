@@ -70,8 +70,45 @@ typedef struct AlEnvmix {
     s16 unk28;
     u8 pad2A[4];
     s16 unk2E;
-    u8 pad30[0x8];
+    s32 unk30;
+    s32 unk34;
     s32 unk38;
-    u8 pad3C[0xC];
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
     s32 unk48;
 } AlEnvmix;
+
+/* Synth voice pool: reserve and free lists are singly linked through each voice's first word; active is the list of voices in use. */
+typedef struct SynVoicePool {
+    u8 pad0[4];
+    void *reserveVoices;
+    u8 pad8[4];
+    void *activeVoices;
+    u8 pad10[4];
+    void *freeVoices;
+} SynVoicePool;
+
+/* Synth voice. next links it into a pool list; wave is the sample it plays; idle is nonzero when it can be taken over. */
+typedef struct SynVoice {
+    void *next;
+    u8 pad4[4];
+    void *wave;
+    u8 padC[0xD8 - 0xC];
+    s32 idle;
+} SynVoice;
+
+/* Volume ramp kept in a voice record: each pass adds step to accum, carrying whole 64-unit steps into level. */
+typedef struct VolumeRamp {
+    u8 pad0[8];
+    u32 endTime;
+    u8 pad0C[0x8C - 0xC];
+    u32 time;
+    u8 pad90[0xB5 - 0x90];
+    u8 level;
+    u8 padB6[0xCC - 0xB6];
+    u8 step;
+    u8 padCD[0xD1 - 0xCD];
+    u8 accum;
+    u8 direction;
+} VolumeRamp;
