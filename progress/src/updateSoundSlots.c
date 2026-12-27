@@ -4,7 +4,7 @@ extern u8 soundReverb;
 u8 objHasFlags(void *, s32);
 void stopSoundSlot(u16);
 s32 pickVoiceAndStart(s32, s32, s32, s32, s32);
-s32 func_8006FA10(s32);
+s32 countSoundVoices(s32);
 void getSoundVolumeAndPan(void *, u8 *, u8 *);
 void setChannelValueByOwner(s32, u8);
 void setVoiceChannelsByOwner(s32, u8);
@@ -17,7 +17,7 @@ void setVoiceReverb(s32, u8);
 
     for (slot = 0; slot < 8; slot++) {
         if (soundSlots[slot].id != 0) {
-            if (func_8006FA10(soundSlots[slot].id) != 0) {
+            if (countSoundVoices(soundSlots[slot].id) != 0) {
                 if (soundSlots[slot].pos != NULL) {
                     if (objHasFlags(soundSlots[slot].pos, 0x20)) {
                         stopSoundSlot(slot);

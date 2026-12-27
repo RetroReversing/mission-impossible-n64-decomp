@@ -1,4 +1,4 @@
-void func_8001DA70(void *);
+void setCurrentActor(void *);
 s32 getFrameCount(void);
 void objClearFlags(void *, s32);
 void func_80053B7C(s32, s32);
@@ -66,7 +66,7 @@ void resetPlayerShooter(Rec_func_8003D100_arg0 *shooter) {
     playerFlags &= ~0x200000;
     playerFlags &= ~0x400000;
     objClearFlags(shooter, 0x200);
-    func_8001DA70(shooter);
+    setCurrentActor(shooter);
     savedShooterY = 0x7FFF;
     shooterAnimMask = 0;
     D_80093D60 = 0xFFFF;

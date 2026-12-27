@@ -1,5 +1,5 @@
 void *loadBank(s32, s32);
-extern s32 D_800A9684;
+extern s32 currentActor;
 extern s16 D_800A984A;
 extern s32 collisionBank;
 extern s32 collisionBoxes;
@@ -19,7 +19,7 @@ void loadCollisionArea(s32 arg0) {
     s32 *g;
     s32 *p;
 
-    D_800A9684 = -1;
+    currentActor = -1;
     D_800A984A = 4;
     temp = loadBank(arg0, 9);
     p = &collisionBank;

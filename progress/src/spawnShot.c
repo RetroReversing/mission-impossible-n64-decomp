@@ -9,7 +9,7 @@ typedef struct { s16 x, y, z; void *obj; s16 area; u8 side; } Hit;
 extern u8 D_800BA8FA;
 extern u8 mainThreadStack;
 extern f32 D_800BA978;
-extern Obj *D_800A9684;
+extern Obj *currentActor;
 u8 objHasFlagBits(void *, s32);
 Obj **getActorList(void);
 s16 getActorCount(void);
@@ -120,15 +120,15 @@ Obj *spawnShot(Obj *o, s32 spread) {
     list = getActorList();
     for (i = 0; i < getActorCount(); i++) {
         t = *list;
-        if ((func_80003B2C(t) || D_800A9684 == t) && t->kind < 2 && t != o && isWithinAimCone(t, &r, &r.ang, 1)) {
+        if ((func_80003B2C(t) || currentActor == t) && t->kind < 2 && t != o && isWithinAimCone(t, &r, &r.ang, 1)) {
             if (t->kind == 1) {
                 hitA = func_800224A8(t, &r, 1);
                 r.cur = hitA;
             } else {
                 if (objHasFlagBits(t, 0x400) && o->h13 != 0) continue;
-                if (getMenuMode() == 1 && D_800A9684 == t && o != NULL) {
-                    r.cur.x = ABS(D_800A9684->pos.x - r.a.x);
-                    r.cur.z = ABS(D_800A9684->pos.z - r.a.z);
+                if (getMenuMode() == 1 && currentActor == t && o != NULL) {
+                    r.cur.x = ABS(currentActor->pos.x - r.a.x);
+                    r.cur.z = ABS(currentActor->pos.z - r.a.z);
                     r.hit.x = 0.0f;
                     r.hit.y = t->pos.y;
                     r.hit.z = 0.0f;

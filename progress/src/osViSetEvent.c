@@ -92,12 +92,12 @@ s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
 extern void *__osViNext;
 
-void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
-    s32 saved;
+/* Sets the message queue and message sent at the next vertical retrace, with a retrace count, with interrupts disabled. */ void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
+    s32 intState;
 
-    saved = __osDisableInt();
+    intState = __osDisableInt();
     M2C_FIELD(__osViNext, s32 *, 0x10) = mq;
     M2C_FIELD(__osViNext, s32 *, 0x14) = msg;
     M2C_FIELD(__osViNext, s16 *, 2) = retraceCount;
-    __osRestoreInt(saved);
+    __osRestoreInt(intState);
 }

@@ -854,7 +854,7 @@
 <g><title>func_8001DA30: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001DA70: {&#x27;matched&#x27;: 1}</title>
+<g><title>setCurrentActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001DA7C: {&#x27;matched&#x27;: 1}</title>
@@ -938,7 +938,7 @@
 <g><title>actorClearBoxFlag1: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80020864: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjFlagBit1: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setActorMode: {&#x27;matched&#x27;: 1}</title>
@@ -3428,10 +3428,10 @@
 <g><title>scriptSetDrawColor: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060FD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptOtherActorSetInteractorFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80061028: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptOtherActorSelectInteractor: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptStopInteractorActor: {&#x27;matched&#x27;: 1}</title>
@@ -4031,7 +4031,7 @@
 <g><title>setSoundHandleSpeed: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006FA10: {&#x27;matched&#x27;: 1}</title>
+<g><title>countSoundVoices: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setChannelValueByOwner: {&#x27;matched&#x27;: 1}</title>
@@ -4172,7 +4172,7 @@
 <g><title>func_80071C24: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>Fdistort: {&#x27;matched&#x27;: 1}</title>
+<g><title>decodeDeltaSample: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80071C8C: {&#x27;matched&#x27;: 1}</title>

@@ -153,13 +153,13 @@ M2C_UNK scriptOtherActorClearPathFlag(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptMoveActorToSpotPos(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060D48(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorParam(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80060DD4(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractorRadarCenter(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSnapActorToFloor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060EF0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060F18(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetDrawColor(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80060FD0(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80061028(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptOtherActorSetInteractorFlag(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptOtherActorSelectInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStopInteractorActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80061110(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8006113C(s32, s32, M2C_UNK);           /* extern */
@@ -575,7 +575,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetInteractorParam(arg0, arg1, arg2);
         return;
     case 0xEA:
-        func_80060DD4(arg0, arg1, arg2);
+        scriptSetInteractorRadarCenter(arg0, arg1, arg2);
         return;
     case 0xEB:
         scriptSnapActorToFloor(arg0, arg1, arg2);
@@ -590,13 +590,13 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetDrawColor(arg0, arg1, arg2);
         return;
     case 0xEF:
-        func_80060FD0(arg0, arg1, arg2);
+        scriptOtherActorSetInteractorFlag(arg0, arg1, arg2);
         return;
     case 0xF0:
         scriptPlaceActorOnSpot(arg0, arg1, arg2);
         return;
     case 0xF1:
-        func_80061028(arg0, arg1, arg2);
+        scriptOtherActorSelectInteractor(arg0, arg1, arg2);
         return;
     case 0xF2:
         scriptStopInteractorActor(arg0, arg1, arg2);
