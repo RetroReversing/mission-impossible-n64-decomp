@@ -13,7 +13,7 @@ s32 objHasFlagBits(void *, s32);
 u16 func_8000EB20(void);
 s32 func_8003C348(s32);
 s32 getPlayer(void);
-void func_800209A8(f32 *, f32 *);
+void updateAxisReversal(f32 *, f32 *);
 f32 cosRad(f32);
 f32 sinRad(f32);
 
@@ -123,24 +123,24 @@ u8 func_80021504(Actor *arg0, Box *arg1, f32 arg2, V3 *arg3, V3 *arg4) {
                     f32 p = size.x + 3.0f - gap.x;
                     out.x = out.x - p * rot.z;
                     out.z = out.z + p * rot.x;
-                    func_800209A8(&out.x, &arg3->x);
+                    updateAxisReversal(&out.x, &arg3->x);
                 } else {
                     f32 p = size.x + 3.0f - gap.x;
                     out.x = out.x + p * rot.z;
                     out.z = out.z - p * rot.x;
-                    func_800209A8(&out.x, &arg3->x);
+                    updateAxisReversal(&out.x, &arg3->x);
                 }
             } else {
                 if (rcur.z < 0.0f) {
                     f32 p = size.z + 3.0f - gap.z;
                     out.x = out.x - p * rot.x;
                     out.z = out.z - p * rot.z;
-                    func_800209A8(&out.x, &arg3->x);
+                    updateAxisReversal(&out.x, &arg3->x);
                 } else {
                     f32 p = size.z + 3.0f - gap.z;
                     out.x = out.x + p * rot.x;
                     out.z = out.z + p * rot.z;
-                    func_800209A8(&out.x, &arg3->x);
+                    updateAxisReversal(&out.x, &arg3->x);
                 }
             }
         }

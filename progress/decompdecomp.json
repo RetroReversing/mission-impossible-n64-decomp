@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798338131.7095098,
- "revision": 2116,
+ "saved_at": 1798338278.3447838,
+ "revision": 2121,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2066,17 +2066,15 @@
    "readable": false,
    "build": "src/main/func_80020898.c"
   },
-  "func_800209A8": {
+  "updateAxisReversal": {
    "vram": 2147617192,
    "matched_by": "manual-422f40c6e1e64cc9",
-   "readable": false,
-   "build": "src/main/func_800209A8.c"
+   "readable": true
   },
   "func_80020B5C": {
    "vram": 2147617628,
    "matched_by": "manual-dc77c27519cd4815",
-   "readable": false,
-   "build": "src/main/func_80020B5C.c"
+   "readable": false
   },
   "func_80021504": {
    "vram": 2147620100,
@@ -2386,29 +2384,25 @@
    "readable": false,
    "build": "src/main/func_80027B5C.c"
   },
-  "func_80027B8C": {
+  "showSubtitle": {
    "vram": 2147646348,
    "matched_by": "manual-bf9adbf044bb4eee",
-   "readable": false,
-   "build": "src/main/func_80027B8C.c"
+   "readable": true
   },
   "func_80027D40": {
    "vram": 2147646784,
    "matched_by": "manual-aa0394a9a5624018",
-   "readable": false,
-   "build": "src/main/func_80027D40.c"
+   "readable": false
   },
   "func_80027EC0": {
    "vram": 2147647168,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80027EC0.c"
+   "readable": false
   },
   "func_80027EE8": {
    "vram": 2147647208,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80027EE8.c"
+   "readable": false
   },
   "func_80027EFC": {
    "vram": 2147647228,
@@ -2798,8 +2792,7 @@
   "func_80030978": {
    "vram": 2147682680,
    "matched_by": "manual-d28fb4c4afec4876",
-   "readable": false,
-   "build": "src/main/func_80030978.c"
+   "readable": false
   },
   "func_80031B48": {
    "vram": 2147687240,
@@ -2866,10 +2859,10 @@
    "matched_by": "manual-d394532b2c1a4463",
    "readable": false
   },
-  "func_80033C6C": {
+  "updateRoomVisibility": {
    "vram": 2147695724,
    "matched_by": "manual-912933cd6b45478d",
-   "readable": false
+   "readable": true
   },
   "func_80033E20": {
    "vram": 2147696160,
@@ -2880,8 +2873,7 @@
   "func_80033F54": {
    "vram": 2147696468,
    "matched_by": "manual-6e6192ab36d04991",
-   "readable": false,
-   "build": "src/main/func_80033F54.c"
+   "readable": false
   },
   "func_800340F0": {
    "vram": 2147696880,
@@ -2948,14 +2940,12 @@
   "collectAreaBoxes": {
    "vram": 2147699484,
    "matched_by": "manual-912933cd6b45478d",
-   "readable": true,
-   "build": "src/collision/collectAreaBoxes.c"
+   "readable": true
   },
   "sweepAreaHit": {
    "vram": 2147700812,
    "matched_by": "manual-912933cd6b45478d",
-   "readable": false,
-   "build": "src/main/sweepAreaHit.c"
+   "readable": false
   },
   "func_80035CC0": {
    "vram": 2147704000,
@@ -3658,7 +3648,7 @@
   "removeSlotOfKind": {
    "vram": 2147752700,
    "matched_by": "manual-bdb94524c03d448f",
-   "readable": false
+   "readable": true
   },
   "func_80041CB8": {
    "vram": 2147753144,
@@ -5013,11 +5003,10 @@
    "readable": false,
    "build": "src/main/func_80055904.c"
   },
-  "func_800559F0": {
+  "shellSort": {
    "vram": 2147834352,
    "matched_by": "manual-3d7f086ebf734032",
-   "readable": false,
-   "build": "src/main/func_800559F0.c"
+   "readable": false
   },
   "func_80055B60": {
    "vram": 2147834720,
@@ -6010,8 +5999,7 @@
   "func_8005D248": {
    "vram": 2147865160,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005D248.c"
+   "readable": false
   },
   "func_8005D28C": {
    "vram": 2147865228,
@@ -7004,24 +6992,22 @@
   "func_80062AC0": {
    "vram": 2147887808,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80062AC0.c"
+   "readable": false
   },
   "addDepthSortEntry": {
    "vram": 2147887832,
    "matched_by": "manual-e9e6e7d04ef54e87",
    "readable": true
   },
-  "func_80062E44": {
+  "compareDepthZ": {
    "vram": 2147888708,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80062E44.c"
+   "readable": false
   },
-  "func_80062E84": {
+  "drawDepthSorted": {
    "vram": 2147888772,
    "matched_by": "manual-fe3a218a71c445da",
-   "readable": false
+   "readable": true
   },
   "func_80063038": {
    "vram": 2147889208,
@@ -7043,8 +7029,7 @@
   "func_80063134": {
    "vram": 2147889460,
    "matched_by": "manual-aa27772e5bdf4e10",
-   "readable": false,
-   "build": "src/main/func_80063134.c"
+   "readable": false
   },
   "func_80063260": {
    "vram": 2147889760,
@@ -11456,7 +11441,7 @@
    "status": "open"
   },
   {
-   "name": "func_800209A8",
+   "name": "updateAxisReversal",
    "vram": 2147617192,
    "size": 436,
    "status": "open"
@@ -11798,7 +11783,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027B8C",
+   "name": "showSubtitle",
    "vram": 2147646348,
    "size": 436,
    "status": "open"
@@ -12314,7 +12299,7 @@
    "status": "open"
   },
   {
-   "name": "func_80033C6C",
+   "name": "updateRoomVisibility",
    "vram": 2147695724,
    "size": 436,
    "status": "open"
@@ -14630,7 +14615,7 @@
    "status": "open"
   },
   {
-   "name": "func_800559F0",
+   "name": "shellSort",
    "vram": 2147834352,
    "size": 360,
    "status": "open"
@@ -16694,13 +16679,13 @@
    "status": "open"
   },
   {
-   "name": "func_80062E44",
+   "name": "compareDepthZ",
    "vram": 2147888708,
    "size": 64,
    "status": "open"
   },
   {
-   "name": "func_80062E84",
+   "name": "drawDepthSorted",
    "vram": 2147888772,
    "size": 436,
    "status": "open"
@@ -20386,6 +20371,12 @@
    "kind": "func"
   },
   {
+   "name": "updateAxisReversal",
+   "address": 2147617192,
+   "size": 436,
+   "kind": "func"
+  },
+  {
    "name": "isWithinAimCone",
    "address": 2147623472,
    "size": 632,
@@ -20497,6 +20488,12 @@
    "name": "timerExpired",
    "address": 2147645480,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "showSubtitle",
+   "address": 2147646348,
+   "size": 436,
    "kind": "func"
   },
   {
@@ -20629,6 +20626,12 @@
    "name": "areaHeightAt",
    "address": 2147695124,
    "size": 332,
+   "kind": "func"
+  },
+  {
+   "name": "updateRoomVisibility",
+   "address": 2147695724,
+   "size": 436,
    "kind": "func"
   },
   {
@@ -21178,6 +21181,12 @@
    "kind": "func"
   },
   {
+   "name": "shellSort",
+   "address": 2147834352,
+   "size": 360,
+   "kind": "func"
+  },
+  {
    "name": "drawRadar",
    "address": 2147835456,
    "size": 1188,
@@ -21337,6 +21346,18 @@
    "name": "addDepthSortEntry",
    "address": 2147887832,
    "size": 876,
+   "kind": "func"
+  },
+  {
+   "name": "compareDepthZ",
+   "address": 2147888708,
+   "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "drawDepthSorted",
+   "address": 2147888772,
+   "size": 436,
    "kind": "func"
   },
   {
@@ -23926,7 +23947,7 @@
    "kind": "bss"
   },
   {
-   "name": "areaOctantMasks",
+   "name": "roomVisibilityMasks",
    "address": 2148089044,
    "size": 4,
    "kind": "bss"
@@ -24490,6 +24511,12 @@
    "kind": "bss"
   },
   {
+   "name": "roomsAtPoint",
+   "address": 2148170694,
+   "size": 266,
+   "kind": "bss"
+  },
+  {
    "name": "arcHorizLock",
    "address": 2148175496,
    "size": 4,
@@ -24574,6 +24601,12 @@
    "kind": "bss"
   },
   {
+   "name": "subtitleHeight",
+   "address": 2148177488,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "messageText",
    "address": 2148177504,
    "size": 4,
@@ -24628,9 +24661,21 @@
    "kind": "bss"
   },
   {
+   "name": "axisDirFlags",
+   "address": 2148178026,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "saveMenuItems",
    "address": 2148178032,
    "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "roomVisibilityBit",
+   "address": 2148178072,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -24682,9 +24727,21 @@
    "kind": "bss"
   },
   {
+   "name": "subtitleExpireFrame",
+   "address": 2148243776,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "areaTable",
    "address": 2148243780,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "lastDepthKind",
+   "address": 2148243786,
+   "size": 2,
    "kind": "bss"
   },
   {
@@ -25032,6 +25089,12 @@
   {
    "name": "radarXMin",
    "address": 2148249040,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "subtitleText",
+   "address": 2148249044,
    "size": 4,
    "kind": "bss"
   },
@@ -28280,7 +28343,7 @@
   },
   {
    "address": 2148124544,
-   "type": "DepthSortEntry[]",
+   "type": "PEnt[]",
    "source": "match"
   },
   {
@@ -29240,7 +29303,7 @@
   },
   {
    "address": 2148243776,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30010,6 +30073,7 @@
   "collectNearbyObjs": "collision",
   "collectVisibleActors": "ai",
   "computeRampRate": "audio",
+  "cordicAtanVectoring": "math",
   "cordicSinCos": "audio",
   "drawAnimatedObj": "gfx",
   "drawBoxQuad": "gfx",
@@ -30079,6 +30143,7 @@
   "playAnim": "ai",
   "playSoundAt": "audio",
   "refreshMenuUnlocks": "menu",
+  "removeSlotOfKind": "camera",
   "requestBank": "disk",
   "resetCameraView": "camera",
   "resetMenuState": "menu",
@@ -30122,6 +30187,7 @@
   "setSightTarget": "collision",
   "shooterTryAltAnim": "ai",
   "showImageScreen": "menu",
+  "showSubtitle": "gfx",
   "smoothPathRoute": "ai",
   "snapAimToActor": "collision",
   "snapCameraToRail": "camera",
@@ -30147,6 +30213,7 @@
   "updateAndDrawPart": "gfx",
   "updateArcProjectile": "collision",
   "updateAudioVoices": "audio",
+  "updateAxisReversal": "collision",
   "updateCamera": "camera",
   "updateCameraMatrices": "camera",
   "updateCameraMode": "camera",
@@ -30162,6 +30229,7 @@
   "updateObjVisibility": "camera",
   "updateObjects": "ai",
   "updatePathFollower": "ai",
+  "updateRoomVisibility": "collision",
   "updateSelectedSlot": "camera",
   "updateSeqChannel": "audio",
   "updateShooterAim": "ai",

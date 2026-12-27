@@ -3134,7 +3134,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a7cbd13a4d9ef2d1a5ff7e5867f31438e03f52104edcc37bf6dacdb08aa5f355"
  },
  {
-  "function": "func_800559F0",
+  "function": "shellSort",
   "text": "Not matched. Best saved is 1595 (historical, from the m2c-draft family); my rewrite as a clean insertion-sort-with-gap (h = 2h+1 sequence, h /= 3, swap of arg2-byte records when cmp > 0) scored 3278 (63.5%). Target frame is 0x50 with s0-s7 and fp saved; the target keeps arg1 (n) in s7 and arg2 (size) in s6 and compares `slt $v0,$s2,$s7` at loop head, i.e. the outer do-while tests h < n directly. Ours uses slti on size, so the argument roles are swapped: arg1 is the record size and arg2 is the count, or the reverse. Next step: swap the roles of arg1/arg2 in the source (size = a2, count = a1) and restore the m2c draft's do/while structure for the gap loop; the 0x55555556 magic for h/3 must be a signed divide by 3 (h / 3 with s32), not a shift.\nclean gap-sort rewrite with arguments in draft order\n3278 (63.5%), worse than saved 1595",
   "by": "claude-haiku-78",
   "created_at": 1797199007.7774231,
@@ -3830,7 +3830,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3088d1f0beca05cb8da9ae3c1ad7734cad5414905bd534a95cb5089d6c902bab"
  },
  {
-  "function": "func_800209A8",
+  "function": "updateAxisReversal",
   "text": "Best 640 (94.1%) at revision 3eafb8c00e582dc72653: pointer params f32 *arg0, f32 *arg1; the 0.0f stores go through a local f32 zf = 0.0f (this is what turned integer sw into swc1). Remaining diff: target keeps zero in $f0 and compares against it (c.lt.s $f2,$f0), candidate materializes zero into $f4 at the top (mtc1 $zero,$f4) and stores from $f4. Tried: arg0 alias copy, literal 0.0f inline (2000), split conv temp (845), volatile D_800A986A (2560), statement swap (3605). Next step (untested): compare against zf directly in the first if (e.g. (arg0[0]-arg1[0]) > 0.001f written as arg0[0]-arg1[0] > zf+0.001f ordering), or move zf assignment after the first compare so it is allocated to $f0.",
   "by": "claude-haiku-79",
   "created_at": 1797207545.907264,
@@ -3839,7 +3839,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af735d071c215c3b8aa5d593c6f49c4e143f80949d4b80ae1d5689ae1f52c9b5"
  },
  {
-  "function": "func_80033C6C",
+  "function": "updateRoomVisibility",
   "text": "Saved best 3855 (51.5% vs my 5285) is from an earlier attempt; my rewrite with index-based pointers scored worse. Target first loads D_800A9664 (lui/lw) before D_800B9944, and uses a 0x10-byte record with the counter cnt in a byte; the do-while uses (u32)(cnt & 0xFFFF) < D_800A9664. Candidate compares records with p[0]/p[4]/p[2]/p[8] but the target's loop body keeps a2 = t1+8 and increments by 0x10. Next step (untested): start from saved_best and reorder the D_800A9664 load before D_800B9944 load, and use a2 = base+8 pointer.",
   "by": "claude-haiku-79",
   "created_at": 1797207567.6176472,
@@ -3857,7 +3857,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:e03fa044a02f10e5b55e23886387763c3cc614dc024e19aaa5906e7e68f00023"
  },
  {
-  "function": "func_80027B8C",
+  "function": "showSubtitle",
   "text": "Best 1910 (82.4%). Overall shape right: a text-scan over the string arg0 with a toggle (a2) on '~' (0x7E) that sets *p=-1, then for the quoted run maps letters (upper: +0x4A, lower: +0x2A) until the next 0 or '~'; '$' (0x24) becomes 0xA outside quotes; afterwards a strlen/==0xA check, then the tail calling func_8006E35C, func_8006CA10, func_8006CCB8 and the D_800B9940 length computation. Remaining diff: branch layout of the if(c==0x7E) / else arms (target tests the '~' case with bne and falls into the else arm first; ours puts the else after). Tried: '&' in the inner loop test (kept, no score change), moving a1=arg0 before the first test (no change), inverting the if so the '$' arm comes first (3640, worse). Next step: write the else arm as a goto-free block after the loop body with the '$' test on the lb value c (not *a1), so the compiler reuses the loaded byte.\n(The best attempt is now C that does what the game does, score 1910: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797207614.285552,
@@ -6753,7 +6753,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7e083cfe8b3375c8abc38c376087db24bcbc667974c50930aebfcccc6f1866f5"
  },
  {
-  "function": "func_80062E84",
+  "function": "drawDepthSorted",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4308 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 4808 under its own settings (the saved C: 4203); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703414.6285388,
@@ -6950,7 +6950,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5f114d419459b997c3b60bba5168216b2ce53c900bd4f562a8069661b55b2d5e"
  },
  {
-  "function": "func_80062E84",
+  "function": "drawDepthSorted",
   "text": "Target traverses 12-byte entries rooted at &D_8009C780, with halfword at +8. Nested switch improved score to 2938; typed func_800474A4 prototype had unchanged output. Target uses a saved register for constant 1 and has a larger frame; jump-table labels still differ.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1797893286.201951,
@@ -7288,7 +7288,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:73459fbf40f5c68d3082b678a0e8dc9a4d30182ec799f971e771005fb6f9449e"
  },
  {
-  "function": "func_80062E84",
+  "function": "drawDepthSorted",
   "text": "Profile probe: this saved C scores 2198 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2938 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798107561.072682,

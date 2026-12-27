@@ -11,7 +11,7 @@ void setBlipPos(s16, s16, s16);
 s32 timerStart(s32, s16);
 s32 updateFade(s32 *);
 s32 drawFillRect(s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_80062E84(s32 *);
+s32 drawDepthSorted(s32 *);
 s32 func_80063480(s32);
 s32 drawBlip(s32 *, s32, s32);
 s32 func_8006BF10(s32);
@@ -47,7 +47,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
             drawFillRect(&dl, 0, 0, 0x140, 0x23, 0, 0, 0, 0xFF);
             drawFillRect(&dl, 0, 0xCD, 0x140, 0xF0, 0, 0, 0, 0xFF);
             func_80047B04((s32) &dl);
-            func_80062E84(&dl);
+            drawDepthSorted(&dl);
             submitGfxTask(dl);
             func_8006C2F0();
             holdBits = holdFrames << 0x18;

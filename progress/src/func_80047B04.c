@@ -10,7 +10,7 @@ s32 func_80002750();
 s32 updateCameraView();
 s32 updateCameraMatrices();
 s32 func_8002BE60();
-s32 func_80033C6C();
+s32 updateRoomVisibility();
 s32 func_80033F54();
 s32 func_800360B8();
 s32 drawEntryBoxes();
@@ -48,7 +48,7 @@ void func_80047B04(s32 arg0) {
     }
     modelMtxCursor = var_v1;
     func_80033F54();
-    func_80033C6C((s16) (s32) sp18, (s16) (s32) sp20);
+    updateRoomVisibility((s16) (s32) sp18, (s16) (s32) sp20);
     func_80056A24();
     func_80002750();
     func_80062AC0();

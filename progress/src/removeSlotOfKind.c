@@ -1,19 +1,20 @@
-typedef struct { u16 id; s16 val; u8 pad[12]; } Slot_800A8E94;
-typedef struct { s32 w[4]; } Row16;
+typedef struct { void *obj; u16 kind; u8 pad[10]; } Slot;
 extern u16 slotCount;
 extern u16 lastActiveSlot;
 extern u16 activeSlot;
 extern u16 selectedSlot;
-extern Slot_800A8E94 D_800A8E94[];
-extern u8 slotTable[];
+extern Slot slotTable[];
 void updateSelectedSlot(s32);
 void rebuildSlotRings(void);
-void func_80076894(void *, void *, s32);
-void removeSlotOfKind(u16 arg0) {
+void memcpy(void *, void *, s32);
+
+/* Removes the first slot of the given kind (slot 0 is never removed), shifts the later slots down and fixes the saved slot indices. */
+void removeSlotOfKind(u16 kind) {
     u16 i;
-    u16 s1;
+    u16 keptKind;
+
     for (i = 0; i < slotCount; i++) {
-        if (D_800A8E94[i].id == arg0) break;
+        if (slotTable[i].kind == kind) break;
     }
     if (i < slotCount) if (i != 0) {
         if (lastActiveSlot == i) updateSelectedSlot(0);
@@ -21,14 +22,14 @@ void removeSlotOfKind(u16 arg0) {
         else if (activeSlot > i) activeSlot--;
         if (selectedSlot == i) selectedSlot = 0;
         else if (selectedSlot > i) selectedSlot--;
-        s1 = D_800A8E94[lastActiveSlot].id;
+        keptKind = slotTable[lastActiveSlot].kind;
         slotCount--;
         if (i != slotCount) {
-            func_80076894(&slotTable[i * 16], &slotTable[i * 16 + 16], (slotCount - i) * 16);
+            memcpy(&slotTable[i], &slotTable[i + 1], (slotCount - i) * sizeof(Slot));
         }
         rebuildSlotRings();
         for (i = 0; i < slotCount; i++) {
-            if (D_800A8E94[i].id == s1) { lastActiveSlot = i; break; }
+            if (slotTable[i].kind == keptKind) { lastActiveSlot = i; break; }
         }
     }
 }

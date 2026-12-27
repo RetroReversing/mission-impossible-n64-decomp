@@ -6,7 +6,7 @@ s32 getPlayer(void);
 u8 func_80020B5C(Actor *, Box *, f32, void *, void *);
 u8 func_80021504(Actor *, Box *, f32, void *, void *);
 extern Obj *nearbyObjs[];
-extern u16 D_800A986A;
+extern u16 axisDirFlags;
 
 /* Tests the actor against the first n nearby collision boxes between fromPos and toPos. Records
  * the owner of the first hit box and returns 1 on a hit. The player retries up to 10 times when
@@ -31,7 +31,7 @@ u8 checkActorBoxHits(Actor *actor, void *fromPos, void *toPos, f32 radius, s16 n
                 box = obj->box;
                 if (mode == 0) { hit = func_80020B5C(actor, box, radius, fromPos, toPos); } else { hit = func_80021504(actor, box, radius, fromPos, toPos); }
                 if (hit) {
-                    if ((box->flags & 2) && actor == (Actor *) getPlayer() && !(D_800A986A & 0x10)) {
+                    if ((box->flags & 2) && actor == (Actor *) getPlayer() && !(axisDirFlags & 0x10)) {
                         again = 1;
                     }
                     if (!((u8) objHasFlagBits(box->owner, 0x200))) {

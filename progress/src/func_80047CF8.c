@@ -56,7 +56,7 @@ void func_800331E0(s32);
 void updateFade(Cmd **);
 void func_80033430(s32);
 void func_800334A8(void);
-void func_80033C6C(s32, s32);
+void updateRoomVisibility(s32, s32);
 void func_800343F0(s32);
 void func_80035E04(void);
 void func_80036070(void);
@@ -280,7 +280,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_800279C4();
     func_8000EE64();
     func_8005A35C();
-    func_80033C6C((s32) getPlayer()->x, (s32) getPlayer()->z);
+    updateRoomVisibility((s32) getPlayer()->x, (s32) getPlayer()->z);
     func_8000EAF0(5);
     if (func_8000EB20() == 0) {
         func_80010FF0(getPlayer(), 0.0f, 180.0f, 200.0f);

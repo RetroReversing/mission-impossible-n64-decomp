@@ -950,7 +950,7 @@
 <g><title>func_80020898: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800209A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateAxisReversal: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80020B5C: {&#x27;matched&#x27;: 1}</title>
@@ -1121,7 +1121,7 @@
 <g><title>func_80027B5C: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027B8C: {&#x27;matched&#x27;: 1}</title>
+<g><title>showSubtitle: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80027D40: {&#x27;matched&#x27;: 1}</title>
@@ -1379,7 +1379,7 @@
 <g><title>func_80033B60: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033C6C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRoomVisibility: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80033E20: {&#x27;matched&#x27;: 1}</title>
@@ -2537,7 +2537,7 @@
 <g><title>func_80055904: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800559F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>shellSort: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80055B60: {&#x27;matched&#x27;: 1}</title>
@@ -3569,10 +3569,10 @@
 <g><title>addDepthSortEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062E44: {&#x27;matched&#x27;: 1}</title>
+<g><title>compareDepthZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062E84: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawDepthSorted: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80063038: {&#x27;matched&#x27;: 1}</title>

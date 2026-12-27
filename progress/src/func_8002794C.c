@@ -25,17 +25,17 @@ extern s32 messageDeadline;
 extern s32 messageText;
 extern s32 messageSrc;
 extern s8 D_800A9848;
-extern s32 D_800B9940;
+extern s32 subtitleExpireFrame;
 extern s32 D_800BA8B8;
-extern s32 D_800BADD4;
+extern s32 subtitleText;
 
 void func_8002794C(void) {
     func_8006E35C(D_800A950C);
     messageSrc = 0;
-    D_800BADD4 = 0;
+    subtitleText = 0;
     D_800A91B0 = 0;
     D_800A9848 = 0;
-    D_800B9940 = 0;
+    subtitleExpireFrame = 0;
     messageText = 0;
     messageDeadline = 0;
     D_800BA8B8 = 0;

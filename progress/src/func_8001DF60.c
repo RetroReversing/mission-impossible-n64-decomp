@@ -27,7 +27,7 @@ f32 sqrtf(f32);
 extern u8 D_800A7A50;
 typedef struct { u8 *cells; } Grid;
 extern Grid pathCellFlagGrid;
-extern u16 D_800A986A;
+extern u16 axisDirFlags;
 typedef struct { Wall *walls; s16 **areas; } Walls;
 extern Walls collisionBoxes;
 extern u8 D_800BA8FA;
@@ -92,7 +92,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
         pos.x = (arg0->pos.x + body->p[0].x) / 2.0f;
         pos.z = (arg0->pos.z + body->p[0].z) / 2.0f;
     }
-    D_800A986A = 0;
+    axisDirFlags = 0;
     getActorBounds(arg0, &ext, &bottom, pos.y);
     updateActorProximity(arg0, arg1);
     objs = collectNearbyObjs(arg0);
@@ -113,10 +113,10 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                     d = pos.z - collisionBoxes.walls[*list].z0;
                     if (d >= 0.0f && d <= pos.y - arg1->z && func_8001F050(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
-                        D_800A986A |= 8;
-                        if (D_800A986A & 4) {
+                        axisDirFlags |= 8;
+                        if (axisDirFlags & 4) {
                             still = 1;
-                            D_800A986A |= 0x10;
+                            axisDirFlags |= 0x10;
                             arg1->x = arg1->z = 0.0f;
                         } else {
                             d -= pos.y;
@@ -128,10 +128,10 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                     d = collisionBoxes.walls[*list].z0 - pos.z;
                     if (d >= 0.0f && d <= pos.y + arg1->z && func_8001F050(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
-                        D_800A986A |= 4;
-                        if (D_800A986A & 8) {
+                        axisDirFlags |= 4;
+                        if (axisDirFlags & 8) {
                             still = 1;
-                            D_800A986A |= 0x10;
+                            axisDirFlags |= 0x10;
                             arg1->x = arg1->z = 0.0f;
                         } else {
                             d -= pos.y;
@@ -157,10 +157,10 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                     d = pos.x - collisionBoxes.walls[*list].x0;
                     if (d >= 0.0f && d <= pos.y - arg1->x && func_8001EE44(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
-                        D_800A986A |= 2;
-                        if (D_800A986A & 1) {
+                        axisDirFlags |= 2;
+                        if (axisDirFlags & 1) {
                             still = 1;
-                            D_800A986A |= 0x10;
+                            axisDirFlags |= 0x10;
                             arg1->x = arg1->z = 0.0f;
                         } else {
                             d -= pos.y;
@@ -172,10 +172,10 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
                     d = collisionBoxes.walls[*list].x0 - pos.x;
                     if (d >= 0.0f && d <= pos.y + arg1->x && func_8001EE44(pts, &collisionBoxes.walls[*list], 0.0f)) {
                         hit = 1;
-                        D_800A986A |= 1;
-                        if (D_800A986A & 2) {
+                        axisDirFlags |= 1;
+                        if (axisDirFlags & 2) {
                             still = 1;
-                            D_800A986A |= 0x10;
+                            axisDirFlags |= 0x10;
                             arg1->x = arg1->z = 0.0f;
                         } else {
                             d -= pos.y;

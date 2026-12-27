@@ -1,5 +1,5 @@
 s32 getString(s32);
-void func_80027B8C(s32);
+void showSubtitle(s32);
 u8 func_80043374(void);
 extern u16 activeSlot;
 typedef struct { u16 f0; u16 pad[7]; } Row16;
@@ -19,13 +19,13 @@ void func_80043454(void) {
         t = D_800A8E96[activeSlot].f0;
         if (t == 0) {
             if (func_80043374()) {
-                func_80027B8C(getString(0x5AF));
+                showSubtitle(getString(0x5AF));
             } else {
-                func_80027B8C(getString(0x5CB));
+                showSubtitle(getString(0x5CB));
             }
         } else if (t == 5) {
             if (D_800A8E9E[activeSlot].f0 != 0xB3) {
-                func_80027B8C(getString(0x5E6));
+                showSubtitle(getString(0x5E6));
             }
         }
     }
