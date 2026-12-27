@@ -11,7 +11,7 @@ extern s32 D_800A51DC;
 extern void *amSched;
 extern u64 D_80083E60[], D_80083F30[], D_80085360[], D_80090DE0[];
 Acmd_ *alAudioFrame();
-void __clearAudioDMA();
+void clearAudioDmaQueue();
 u32 func_80074EF0();
 void *func_80077AF0();
 s32 osVirtualToPhysical();
@@ -28,7 +28,7 @@ s32 amBuildFrame(AudioInfo_ *info, AudioInfo_ *last) {
     s32 samplesLeft;
     ScTask_ *t;
 
-    __clearAudioDMA();
+    clearAudioDmaQueue();
     audioPtr = (s16 *) osVirtualToPhysical(info->data);
     if (last) {
         piStartDma(last->data, last->frameSamples << 2);

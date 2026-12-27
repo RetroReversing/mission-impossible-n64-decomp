@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798342189.223496,
- "revision": 2232,
+ "saved_at": 1798342343.179831,
+ "revision": 2235,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -7022,8 +7022,7 @@
   "cosRad": {
    "vram": 2147906016,
    "matched_by": "codex-gpt-6.1-terra-18",
-   "readable": false,
-   "build": "src/main/cosRad.c"
+   "readable": true
   },
   "sinRad": {
    "vram": 2147906272,
@@ -8129,10 +8128,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "__clearAudioDMA": {
+  "clearAudioDmaQueue": {
    "vram": 2147953392,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alInit": {
    "vram": 2147953648,
@@ -8919,8 +8918,7 @@
   "alSavePull": {
    "vram": 2147998384,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alSavePull.c"
+   "readable": true
   },
   "alSaveParam": {
    "vram": 2147998640,
@@ -17833,7 +17831,7 @@
    "status": "open"
   },
   {
-   "name": "__clearAudioDMA",
+   "name": "clearAudioDmaQueue",
    "vram": 2147953392,
    "size": 256,
    "status": "open"
@@ -24513,6 +24511,12 @@
    "kind": "data"
   },
   {
+   "name": "radTrigConsts",
+   "address": 2148084592,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "musDetuneScale",
    "address": 2148085752,
    "size": 8,
@@ -27550,7 +27554,7 @@
   },
   {
    "address": 2148067300,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
@@ -29940,7 +29944,7 @@
   },
   {
    "address": 2148159920,
-   "type": "s32[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -31219,6 +31223,7 @@
   "checkMenuEntries": "menu",
   "checkSightCondition": "ai",
   "clampCameraToWall": "camera",
+  "clearAudioDmaQueue": "audio",
   "clearCameraMode": "camera",
   "collectActiveRects": "collision",
   "collectAreaBoxes": "collision",

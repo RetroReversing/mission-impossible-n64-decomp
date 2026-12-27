@@ -22,41 +22,41 @@ extern u32 amDmaMesgIndex;
 extern char D_800A5194[];
 extern char amDmaMesgQueue[];
 
-void __clearAudioDMA(void) {
-    u8 sp10[0x10];
-    u32 var_s0;
-    void *temp_s1;
-    void *var_s0_2;
+/* Drains the audio DMA message queue, then moves DMA nodes that have been idle for a few frames from the active list back to the free list, and advances the frame counter. */ void clearAudioDmaQueue(void) {
+    u8 msgBuf[0x10];
+    u32 i;
+    void *nextNode;
+    void *node;
 
-    var_s0 = 0;
+    i = 0;
     if (amDmaMesgIndex != 0) {
         do {
-            osRecvMesg(amDmaMesgQueue, sp10, 0);
-            var_s0 += 1;
-        } while (var_s0 < (u32) amDmaMesgIndex);
+            osRecvMesg(amDmaMesgQueue, msgBuf, 0);
+            i += 1;
+        } while (i < (u32) amDmaMesgIndex);
     }
-    var_s0_2 = M2C_FIELD(D_800A5194, void **, 0);
-    if (var_s0_2 != NULL) {
+    node = M2C_FIELD(D_800A5194, void **, 0);
+    if (node != NULL) {
         do {
-            temp_s1 = M2C_FIELD(var_s0_2, void **, 0);
-            if ((u32) (M2C_FIELD(var_s0_2, s32 *, 0xC) + 1) < (u32) amFrameCount) {
-                if (M2C_FIELD(D_800A5194, void **, 0) == var_s0_2) {
-                    M2C_FIELD(D_800A5194, void **, 0) = temp_s1;
+            nextNode = M2C_FIELD(node, void **, 0);
+            if ((u32) (M2C_FIELD(node, s32 *, 0xC) + 1) < (u32) amFrameCount) {
+                if (M2C_FIELD(D_800A5194, void **, 0) == node) {
+                    M2C_FIELD(D_800A5194, void **, 0) = nextNode;
                 }
-                alUnlink(var_s0_2);
+                alUnlink(node);
                 if (M2C_FIELD(D_800A5194, void **, 4) == NULL) {
-                    M2C_FIELD(D_800A5194, void **, 4) = var_s0_2;
-                    M2C_FIELD(var_s0_2, void **, 0) = NULL;
-                    M2C_FIELD(var_s0_2, s32 *, 4) = 0;
+                    M2C_FIELD(D_800A5194, void **, 4) = node;
+                    M2C_FIELD(node, void **, 0) = NULL;
+                    M2C_FIELD(node, s32 *, 4) = 0;
                     goto block_12;
                 }
-                alLink(var_s0_2, M2C_FIELD(D_800A5194, void **, 4));
-                var_s0_2 = temp_s1;
+                alLink(node, M2C_FIELD(D_800A5194, void **, 4));
+                node = nextNode;
             } else {
 block_12:
-                var_s0_2 = temp_s1;
+                node = nextNode;
             }
-        } while (var_s0_2 != NULL);
+        } while (node != NULL);
     }
     amDmaMesgIndex = 0;
     amFrameCount += 1;

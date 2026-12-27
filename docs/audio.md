@@ -41,7 +41,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x800701D4` | `func_800701D4` |  | Calls alSynSetFXMix, alSynSetVol, alSynStopVoice | Matched C |
 | `0x800706D8` | [voice\_slot\_restart](../src/main/voice_slot_restart.c "[[voice_slot_restart]]") |  | Its name | Matched C |
 | `0x80070764` | `Seq_UpdateVolPan` |  | Calls alSynSetPan, alSynSetVol | Matched C |
-| `0x800708C8` | [func\_800708C8](../src/main/func_800708C8.c "[[func_800708C8]]") |  | Calls alSynSetPitch | Matched C |
+| `0x800708C8` | `func_800708C8` |  | Calls alSynSetPitch | Matched C |
 | `0x80070C54` | [voiceVolumeRampStep](../src/main/voiceVolumeRampStep.c "[[voiceVolumeRampStep]]") |  | Its name | Matched C |
 | `0x80072180` | `func_80072180` |  | Calls alHeapDBAlloc, alInit, alLink and 1 more | Matched C |
 | `0x800725A4` | `__amMain` |  | Calls alClose | Matched C |
@@ -49,7 +49,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x800728A8` | [handleAudioUnderrun](../src/main/handleAudioUnderrun.c "[[handleAudioUnderrun]]") |  | Its name | Matched C |
 | `0x800728E8` | `func_800728E8` |  | Calls alLink, alUnlink | Matched C |
 | `0x80072AB0` | [initAudioDriveAndGetLoader](../src/main/initAudioDriveAndGetLoader.c "[[initAudioDriveAndGetLoader]]") |  | Its name | Matched C |
-| `0x80072AF0` | [\_\_clearAudioDMA](../src/main/__clearAudioDMA.c "[[__clearAudioDMA]]") |  | Its name | Matched C |
+| `0x80072AF0` | `__clearAudioDMA` |  | Its name | Matched C |
 | `0x8007C380` | [\_pullSubFrame](../src/audio/_pullSubFrame.c "[[_pullSubFrame]]") |  | Calls _getRate | Matched C |
 
 ## Library functions
