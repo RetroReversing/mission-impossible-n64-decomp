@@ -21,7 +21,7 @@ void resetMenuCursor(void);
 u16 getMenuCursor(void);
 void setMenuCursor(s16);
 s8 runMenuChoice(s32);
-void func_80046910(u8);
+void setMenuActive(u8);
 void func_80046A34(s8);
 s8 func_80047CF8(Msg *, u8, s32);
 u8 runMenuSequence(void);
@@ -55,7 +55,7 @@ loop:
             func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 0);
             selectMenuSubItem(sub);
         } else {
-            func_80046910(menuItems[item].u.subs[sub].u.b[3]);
+            setMenuActive(menuItems[item].u.subs[sub].u.b[3]);
             if (menuItems[item].u.subs[sub].flags & 0x60) {
                 result = func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 1);
             } else {

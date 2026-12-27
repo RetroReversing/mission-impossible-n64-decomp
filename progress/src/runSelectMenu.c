@@ -10,7 +10,7 @@ typedef struct { f32 x, y, z; } Vec;
 extern Vec cameras;
 extern Vec infoPosB;
 s32 func_8002864C(void);
-void func_8006BF10(s32);
+void setGfxClearColor(s32);
 u8 moveMenuCursor(s16 *, Info **, s32, s32);
 void showMenuBlips(void *);
 s16 menuCountItems(u8);
@@ -86,7 +86,7 @@ s32 runSelectMenu(s16 arg0) {
     }
     scrollPos = 0;
     textHandle = func_8002864C();
-    func_8006BF10(1);
+    setGfxClearColor(1);
     arg0 = 0;
     moveMenuCursor(&arg0, &item, 1, 1);
     showMenuBlips(selectMenuItems);

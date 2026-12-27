@@ -12,7 +12,7 @@ typedef struct { char pad0[6]; u16 near; u16 far; } FogInfo;
 void initTaskPools(s16);
 void freeTaskPools(void);
 void loadPathGrid(s32);
-void func_80007140(void);
+void freePathData(void);
 void func_8000C670(s32);
 void func_8000C694(s8);
 void pauseSoundSlots(void);
@@ -51,7 +51,7 @@ void initItemBounds(void);
 void freeItemBuffers(void);
 void initStageSystems(s32);
 void freePartBuffers(void);
-void func_80030454(void);
+void freeParticleBuffers(void);
 void func_800331E0(s32);
 void updateFade(Cmd **);
 void loadAreaData(s32);
@@ -105,7 +105,7 @@ void *loadBank(s32, u32);
 void taskPoolFree(void *);
 u32 heapLargestFree(void);
 s32 heapFreeBytes(void);
-void func_8006BF10(s32);
+void setGfxClearColor(s32);
 Cmd *beginFrameDl(void);
 void submitGfxTask(Cmd *);
 void waitGfxTaskAcks(void);
@@ -296,7 +296,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         updateSoundSlots();
         updateSoundVolumeAndPan();
         expireRadarBlips();
-        func_8006BF10(((D_80096012 << 8) & 0xF800) | ((D_80096013 << 3) & 0x7C0) | ((D_80096014 >> 2) & 0x3E) | 1);
+        setGfxClearColor(((D_80096012 << 8) & 0xF800) | ((D_80096013 << 3) & 0x7C0) | ((D_80096014 >> 2) & 0x3E) | 1);
         gfx = beginFrameDl();
         frame = getFrameCount();
         while (last + 1 >= frame) {
@@ -384,7 +384,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
                     }
                 }
             }
-            func_8006BF10(1);
+            setGfxClearColor(1);
             if (arg2 == 0) {
                 break;
             }
@@ -404,7 +404,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
         }
         if (D_80089928 != 0) {
             initRumblePak(0);
-            func_8006BF10(1);
+            setGfxClearColor(1);
             break;
         }
     }
@@ -423,12 +423,12 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     freeStageLists();
     taskPoolFree(sceneBase);
     freeItemBuffers();
-    func_80007140();
+    freePathData();
     freeAreaData();
     freeCamData();
     func_8001DB74();
     freeObjBuffers(D_800A9654);
-    func_8006BF10(1);
+    setGfxClearColor(1);
     if (arg2 == 0) {
         ret = 2;
     } else if (D_80089928 == 0) {
@@ -444,7 +444,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_80055204();
     freePartBuffers();
     freeSlotPools();
-    func_80030454();
+    freeParticleBuffers();
     setMenuButtonLatch(1);
     return ret;
 }

@@ -8,7 +8,7 @@ extern u8 menuButtonLatch;
 extern Vec cameras;
 extern Vec infoPosB;
 s32 func_80028670(void);
-void func_8006BF10(s32);
+void setGfxClearColor(s32);
 u8 moveMenuCursor(s16 *, Info **, s32, s32);
 void showMenuBlips(Icon *);
 s16 menuCountItems(u8);
@@ -73,7 +73,7 @@ s32 runMenuInfoScreen(s16 index) {
     s32 textTable;
 
     textTable = func_80028670();
-    func_8006BF10(1);
+    setGfxClearColor(1);
     showMenuBlips(menuInfoIcons);
     angle = 0.0f;
     altExit = index == 2;

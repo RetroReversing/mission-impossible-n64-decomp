@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,9 +18,10 @@ extern f32 m2c_fbits;
 M2C_UNK pollMenuButtons();                            /* extern */
 extern u8 menuActiveFlag;
 
-void func_80046910(u8 arg0) {
+/* Sets the menu-active flag. When the menu was already active, its buttons are polled before the new value is stored. */
+void setMenuActive(u8 active) {
     if (menuActiveFlag != 0) {
         pollMenuButtons();
     }
-    menuActiveFlag = arg0;
+    menuActiveFlag = active;
 }

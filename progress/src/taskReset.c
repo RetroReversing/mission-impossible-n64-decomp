@@ -1,5 +1,3 @@
-/* identical to func_8013B28C_code_80138BF8 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80371224_code_8036FAD0 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 pathCellFlagGrid;
-extern s32 pathNodes;
-extern s32 pathNodeIndex;
-
-void func_80007140(void) {
-    taskPoolFree(pathCellFlagGrid);
-    taskPoolFree(pathNodes);
-    taskPoolFree(pathNodeIndex);
+/* Resets a task's state from the value at its 0xB8 data block, marking it active and, when that value is 0xFFFF, inactive and done. */ void taskReset(void *task) {
+    M2C_FIELD(task, u16 *, 0xA6) = (u16) M2C_FIELD(M2C_FIELD(task, M2C_UNK **, 0xB8), u16 *, 0xA);
+    M2C_FIELD(task, s32 *, 0xA8) = 1;
+    if (M2C_FIELD(task, u16 *, 0xA6) == 0xFFFF) {
+        M2C_FIELD(task, s32 *, 0xA8) = 0;
+        M2C_FIELD(task, u8 *, 0xB4) = (u8) (M2C_FIELD(task, u8 *, 0xB4) | 2);
+    }
 }

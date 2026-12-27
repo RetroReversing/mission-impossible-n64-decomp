@@ -14,7 +14,7 @@ s32 drawFillRect(s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 drawDepthSorted(s32 *);
 s32 radarLoadBlip(s32);
 s32 drawBlip(s32 *, s32, s32);
-s32 func_8006BF10(s32);
+s32 setGfxClearColor(s32);
 s32 beginFrameDl(void);
 s32 submitGfxTask(s32);
 s32 waitGfxTaskAcks(void);
@@ -41,7 +41,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
             radarLoadBlip(seqImageArg);
             setBlipPos((s16) seqImageArg, x, (s16) y);
             dl = beginFrameDl();
-            func_8006BF10(5);
+            setGfxClearColor(5);
             gfxClearColorBuffer(&dl);
             drawBlip(&dl, seqImageArg, 0xFF);
             drawFillRect(&dl, 0, 0, 0x140, 0x23, 0, 0, 0, 0xFF);

@@ -1,6 +1,3 @@
-/* identical to func_8013B28C_code_80138BF8 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80371224_code_8036FAD0 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -23,7 +20,8 @@ extern s32 particlePool;
 extern s32 D_80093BE0;
 extern s32 D_80093BE4;
 
-void func_80030454(void) {
+/* Frees the particle pool and the two buffers after it. */
+void freeParticleBuffers(void) {
     taskPoolFree(particlePool);
     taskPoolFree(D_80093BE0);
     taskPoolFree(D_80093BE4);

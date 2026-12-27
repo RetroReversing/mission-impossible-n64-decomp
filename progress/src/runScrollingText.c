@@ -8,7 +8,7 @@ void setTextBoxRect(s16, s16, s16, s16);
 u8 **splitTextLines(u8 *, u16 *);
 void runBlipScreen(s16, s16, s16);
 void taskPoolFree(u8 **);
-void func_8006BF10(s32);
+void setGfxClearColor(s32);
 s32 beginFrameDl(void);
 void submitGfxTask(s32);
 void waitGfxTaskAcks(void);
@@ -41,7 +41,7 @@ void runScrollingText(void) {
     setCurFont(getDefaultFont());
     setTextAlpha(0xFF);
     setTextBoxRect(0x14, 0x23, 0x118, 0xAA);
-    func_8006BF10(1);
+    setGfxClearColor(1);
     do {
         dlPtr = beginFrameDl();
         gfxClearColorBuffer(&dlPtr);

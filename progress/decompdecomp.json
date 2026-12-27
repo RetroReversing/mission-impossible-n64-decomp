@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798354957.4147131,
- "revision": 2568,
+ "saved_at": 1798355161.1026728,
+ "revision": 2574,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -447,7 +447,7 @@
   "actorInBox": {
    "vram": 2147493552,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "isObjInRect": {
    "vram": 2147493612,
@@ -758,10 +758,10 @@
    "readable": false,
    "build": "src/main/func_80007134.c"
   },
-  "func_80007140": {
+  "freePathData": {
    "vram": 2147512640,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "CloseChoice": {
    "vram": 2147512700,
@@ -2593,10 +2593,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80030454": {
+  "freeParticleBuffers": {
    "vram": 2147681364,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "spawnParticle": {
    "vram": 2147681424,
@@ -3274,11 +3274,10 @@
    "matched_by": "manual-63c3e032717e471b",
    "readable": true
   },
-  "func_8003C984": {
+  "setPlayerFlagBit22": {
    "vram": 2147731844,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8003C984.c"
+   "readable": true
   },
   "applyDriftStep": {
    "vram": 2147731904,
@@ -3726,10 +3725,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_80046910": {
+  "setMenuActive": {
    "vram": 2147772688,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "menuIsActive": {
    "vram": 2147772748,
@@ -5344,13 +5343,12 @@
   "getActorTaskSlot": {
    "vram": 2147852588,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
-  "func_8005A168": {
+  "getActorTaskEntry": {
    "vram": 2147852648,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_8005A168.c"
+   "readable": true
   },
   "getSpotListEntry": {
    "vram": 2147852708,
@@ -6177,8 +6175,7 @@
   "func_80060A00": {
    "vram": 2147879424,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80060A00.c"
+   "readable": false
   },
   "scriptStartInteractorMove": {
    "vram": 2147879464,
@@ -6287,8 +6284,7 @@
   "func_80061214": {
    "vram": 2147881492,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80061214.c"
+   "readable": false
   },
   "func_8006123C": {
    "vram": 2147881532,
@@ -6410,8 +6406,7 @@
   "taskReset": {
    "vram": 2147887128,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/taskReset.c"
+   "readable": true
   },
   "func_80062854": {
    "vram": 2147887188,
@@ -6861,8 +6856,7 @@
   "huft_free": {
    "vram": 2147916056,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/huft_free.c"
+   "readable": true
   },
   "inflateCodes": {
    "vram": 2147916116,
@@ -6955,7 +6949,7 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8006BF10": {
+  "setGfxClearColor": {
    "vram": 2147925776,
    "matched_by": "claude-haiku-79",
    "readable": false
@@ -7133,7 +7127,7 @@
   "setActiveArchive": {
    "vram": 2147935260,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getPadButtons": {
    "vram": 2147935280,
@@ -7674,11 +7668,10 @@
    "matched_by": "codex-gpt-6.1-terra-17",
    "readable": true
   },
-  "Fbendrange": {
+  "readBendRange": {
    "vram": 2147950896,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/Fbendrange.c"
+   "readable": true
   },
   "func_8007216C": {
    "vram": 2147950956,
@@ -9329,7 +9322,7 @@
    "status": "open"
   },
   {
-   "name": "func_80007140",
+   "name": "freePathData",
    "vram": 2147512640,
    "size": 60,
    "status": "open"
@@ -11459,7 +11452,7 @@
    "status": "open"
   },
   {
-   "name": "func_80030454",
+   "name": "freeParticleBuffers",
    "vram": 2147681364,
    "size": 60,
    "status": "open"
@@ -12227,7 +12220,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C984",
+   "name": "setPlayerFlagBit22",
    "vram": 2147731844,
    "size": 60,
    "status": "open"
@@ -12749,7 +12742,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046910",
+   "name": "setMenuActive",
    "vram": 2147772688,
    "size": 60,
    "status": "open"
@@ -14603,7 +14596,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A168",
+   "name": "getActorTaskEntry",
    "vram": 2147852648,
    "size": 60,
    "status": "open"
@@ -16463,7 +16456,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006BF10",
+   "name": "setGfxClearColor",
    "vram": 2147925776,
    "size": 60,
    "status": "open"
@@ -17285,7 +17278,7 @@
    "status": "open"
   },
   {
-   "name": "Fbendrange",
+   "name": "readBendRange",
    "vram": 2147950896,
    "size": 60,
    "status": "open"
@@ -19423,6 +19416,12 @@
    "kind": "func"
   },
   {
+   "name": "freePathData",
+   "address": 2147512640,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "CloseChoice",
    "address": 2147512700,
    "size": 40,
@@ -20965,6 +20964,12 @@
    "kind": "func"
   },
   {
+   "name": "freeParticleBuffers",
+   "address": 2147681364,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "spawnParticle",
    "address": 2147681424,
    "size": 532,
@@ -21391,6 +21396,12 @@
    "kind": "func"
   },
   {
+   "name": "setPlayerFlagBit22",
+   "address": 2147731844,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "applyDriftStep",
    "address": 2147731904,
    "size": 116,
@@ -21748,6 +21759,12 @@
    "name": "pointInBox",
    "address": 2147772464,
    "size": 220,
+   "kind": "func"
+  },
+  {
+   "name": "setMenuActive",
+   "address": 2147772688,
+   "size": 60,
    "kind": "func"
   },
   {
@@ -22923,6 +22940,12 @@
   {
    "name": "getActorTaskSlot",
    "address": 2147852588,
+   "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "getActorTaskEntry",
+   "address": 2147852648,
    "size": 60,
    "kind": "func"
   },
@@ -24331,6 +24354,12 @@
    "kind": "func"
   },
   {
+   "name": "setGfxClearColor",
+   "address": 2147925776,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "gfxSetMode",
    "address": 2147925836,
    "size": 256,
@@ -24889,7 +24918,7 @@
    "kind": "func"
   },
   {
-   "name": "Fbendrange",
+   "name": "readBendRange",
    "address": 2147950896,
    "size": 60,
    "kind": "func"
@@ -27538,6 +27567,12 @@
    "name": "lfoDepthScale",
    "address": 2148085792,
    "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "bendRangeScale",
+   "address": 2148085808,
+   "size": 16,
    "kind": "data"
   },
   {
@@ -34764,6 +34799,7 @@
   "acquireBankData": "disk",
   "acquirePiAccess": "os",
   "actorDisablePathBox": "ai/path",
+  "actorInBox": "ai/script",
   "actorInRect": "ai",
   "actorInitTask": "ai",
   "actorStartMove": "ai",
@@ -35015,6 +35051,8 @@
   "freeObjBuffers": "disk",
   "freeObjData": "ai",
   "freePartBuffers": "gfx",
+  "freeParticleBuffers": "gfx",
+  "freePathData": "ai/path",
   "freeRadarBlip": "hud",
   "freeSlotPools": "collision",
   "freeStageLists": "ai",
@@ -35023,6 +35061,8 @@
   "freeTaskSlot": "ai",
   "getActorBounds": "collision",
   "getActorRectFlags": "collision",
+  "getActorTaskEntry": "ai",
+  "getActorTaskSlot": "ai",
   "getAnimInfo": "audio",
   "getAnimRootMotion": "ai",
   "getAnimSpeed": "audio",
@@ -35081,6 +35121,7 @@
   "heapLargestFree": "disk",
   "heapTrimBlock": "disk",
   "hideMenuBlips": "menu",
+  "huft_free": "disk",
   "inflateBlock": "disk",
   "inflateFixed": "disk",
   "inflateFromSource": "disk",
@@ -35264,6 +35305,7 @@
   "rampVolume": "audio",
   "randomU16": "math",
   "randomUpTo": "math",
+  "readBendRange": "audio",
   "readLfoParams": "audio",
   "readNoteRandomOffset": "audio",
   "readRandomizedNote": "audio",
@@ -35502,6 +35544,7 @@
   "seqPushCallFrame": "audio",
   "seqReadEnvelope": "audio",
   "seqUpdateVolPan": "audio",
+  "setActiveArchive": "hud",
   "setActorPairValue": "ai",
   "setActorSpeed": "ai",
   "setAudioLevels": "audio",
@@ -35522,6 +35565,7 @@
   "setGadgetActive": "ai",
   "setInfoPosB": "ai",
   "setInteractorField": "ai",
+  "setMenuActive": "menu",
   "setMenuCursor": "menu",
   "setMenuItemTextStyle": "menu",
   "setMenuPendingFlag4": "gfx",
@@ -35626,6 +35670,7 @@
   "taskListSpawn": "ai",
   "taskPoolFree": "disk",
   "taskRealloc": "disk",
+  "taskReset": "ai/script",
   "textWidth": "gfx",
   "timeToSamplesNoRound": "audio",
   "timeUsToSamples": "audio",

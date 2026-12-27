@@ -17,7 +17,7 @@ void freeObjData(Ent *);
 u16 func_80003A04(Ent *);
 s16 getPrevRectCount(void);
 s16 *getRectListEntry(s16);
-s16 func_8005A168(void *);
+s16 getActorTaskEntry(void *);
 void taskReset(void *);
 u32 getFrameCount(void);
 void updateArcProjectile(Ent *, f32);
@@ -98,7 +98,7 @@ void func_80002750(void) {
         }
         if (!flag2(o, 0x20) && !flag(o, 1) && found == 1) {
             taskSetFlag(o->id, 1, 0);
-            if (func_8005A168(o->id) == 1 && flag(o, 0x10)) {
+            if (getActorTaskEntry(o->id) == 1 && flag(o, 0x10)) {
                 taskReset(o->id);
             }
             o->flags &= 0xFFEF;
