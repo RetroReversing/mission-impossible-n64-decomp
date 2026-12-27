@@ -52,7 +52,7 @@ s16 func_80059AA4(s32, s32, s32);
 s16 func_80059AC8(s32, s32, s32);
 s16 func_80059AEC(s32, s32, s32);
 s16 func_80059B2C(s32, s32, s32);
-s16 func_80059B80(s32, s32, s32);
+s16 getInteractorTaskId(s32, s32, s32);
 s16 func_80059BF0(s32, s32, s32);
 s16 func_80059C50(s32, s32, s32);
 s16 func_80059CAC(s32, s32, s32);
@@ -129,7 +129,7 @@ s16 func_80057140(s32 arg0, s32 arg1, s32 arg2) {
     case 0x31: r = func_80059AC8(arg0, arg1, arg2); break;
     case 0x32: r = func_80059AEC(arg0, arg1, arg2); break;
     case 0x33: r = func_80059B2C(arg0, arg1, arg2); break;
-    case 0x34: r = func_80059B80(arg0, arg1, arg2); break;
+    case 0x34: r = getInteractorTaskId(arg0, arg1, arg2); break;
     case 0x35: r = func_80059BF0(arg0, arg1, arg2); break;
     case 0x36: r = func_80059C50(arg0, arg1, arg2); break;
     case 0x37: r = func_80059CAC(arg0, arg1, arg2); break;

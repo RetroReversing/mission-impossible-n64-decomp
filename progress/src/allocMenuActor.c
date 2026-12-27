@@ -20,28 +20,28 @@ void *allocActor(s32);                           /* extern */
 void *taskAlloc(M2C_UNK);                       /* extern */
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);    /* extern */
 
-void *func_8001D940(s32 arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_v0;
+/* Allocates an actor of the given type and gives it a zeroed 0x80-byte record at +0xBC8 that points back to the actor; returns the actor, or NULL if allocation fails. */ void *allocMenuActor(s32 actorType) {
+    void *actor;
+    void *record;
+    void *result;
 
-    temp_v0 = allocActor(arg0 & 0xFFFF);
-    if (temp_v0 != NULL)
+    actor = allocActor(actorType & 0xFFFF);
+    if (actor != NULL)
     {
-        temp_v0_2 = taskAlloc(0x80);
-        M2C_FIELD(temp_v0, M2C_UNK **, 0xBC8) = temp_v0_2;
-        if (temp_v0_2 != NULL)
+        record = taskAlloc(0x80);
+        M2C_FIELD(actor, M2C_UNK **, 0xBC8) = record;
+        if (record != NULL)
         {
-            memset(temp_v0_2, 0, 0x80);
-            M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xBC8), M2C_UNK **, 4) = temp_v0;
-            M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xBC8), s8 *, 0x12) = 0;
-            M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0xBC8), s8 *, 0x13) = 1;
+            memset(record, 0, 0x80);
+            M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0xBC8), M2C_UNK **, 4) = actor;
+            M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0xBC8), s8 *, 0x12) = 0;
+            M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0xBC8), s8 *, 0x13) = 1;
         }
-        var_v0 = temp_v0;
+        result = actor;
     }
     else
     {
-      var_v0 = NULL;
+      result = NULL;
     }
-    return var_v0;
+    return result;
 }

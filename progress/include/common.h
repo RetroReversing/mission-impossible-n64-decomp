@@ -135,3 +135,15 @@ typedef struct CacheTable { u16 n; s32 w4; CacheEntry *entries; } CacheTable;
 /* Bitmap font: glyphs for firstChar..lastChar, 8 bytes each, with the advance width in byte 7. */
 typedef struct FontTable { u8 firstChar; u8 lastChar; u8 pad2[6]; u8 *glyphs; } FontTable;
 typedef struct SaveSlot { u8 pad0[0x10]; u8 soundMode; u8 buttonMap; u8 pad12[0x20 - 0x12]; } SaveSlot;
+
+/* Spin effect record: startStep and segCount come from the script stream, rate and angleStep are derived from them. */
+typedef struct SpinEffect {
+    u8 pad0[0x1C];
+    f32 rate;
+    u8 pad20[0xAE - 0x20];
+    u8 startStep;
+    u8 padAF[0xCD - 0xAF];
+    u8 segCount;
+    u8 padCE[0xD4 - 0xCE];
+    f32 angleStep;
+} SpinEffect;

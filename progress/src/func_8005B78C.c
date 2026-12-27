@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80056F98(void *, s32); /* matched callee */
+s32 getTaskEntry(void *, s32); /* matched callee */
 M2C_UNK runTaskScheduler(s32);                         /* extern */
 extern M2C_UNK taskSlots;
 
 void func_8005B78C(s32 arg0) {
-    runTaskScheduler(func_80056F98(&taskSlots, arg0 - 1));
+    runTaskScheduler(getTaskEntry(&taskSlots, arg0 - 1));
 }

@@ -1,5 +1,5 @@
 s32 func_80056F28(void *, s32);
-void func_80056FAC(void *, s32, s32);
+void setTaskEntry(void *, s32, s32);
 s32 func_80056FC0(char *);
 extern s32 D_8008C510;
 extern s32 D_8008C514;
@@ -16,7 +16,7 @@ s32 stageBeginLoad(s32 handle, s32 loadValue1, s32 loadValue2, s32 readFn)
     {
         i = 0;
         while (i < func_80056FC0(&taskSlots)) {
-            func_80056FAC(&taskSlots, i, 0);
+            setTaskEntry(&taskSlots, i, 0);
             i += 1;
         }
         D_8008C510 = loadValue1;

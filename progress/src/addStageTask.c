@@ -1,8 +1,8 @@
-s32 func_80056F98(void *, s32);
-void func_80056FAC(void *, s32, s32);
+s32 getTaskEntry(void *, s32);
+void setTaskEntry(void *, s32, s32);
 int func_80056FC0(char *);
 void initStageTask(s32, s32, s32);
-void func_8005A5C8(s32);
+void clearTaskList(s32);
 s32 taskAlloc(s32);
 void taskPoolFree(s32);
 extern s8 taskSlots;
@@ -20,18 +20,18 @@ s32 addStageTask(s32 id, s32 param) {
 for (;;)
 {
         if (slot < func_80056FC0(&taskSlots)) {
-            if (func_80056F98(&taskSlots, slot) != 0) {
+            if (getTaskEntry(&taskSlots, slot) != 0) {
                 slot += 1;
                 continue;
             }
-            func_80056FAC(&taskSlots, slot, task);
+            setTaskEntry(&taskSlots, slot, task);
         }
 break;
 }
         if (slot != func_80056FC0(&taskSlots)) {
             return slot + 1;
         }
-        func_8005A5C8(task);
+        clearTaskList(task);
         taskPoolFree(task);
     }
     return 0;

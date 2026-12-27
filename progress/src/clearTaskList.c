@@ -21,18 +21,18 @@ int listCount(char *); /* matched callee */
 void func_80056FFC(void *); /* matched callee */
 M2C_UNK freeTaskListSlot(s32, s32);                    /* extern */
 
-void func_8005A5C8(s32 arg0) {
-    s32 var_s0;
-    s8 *temp_s2;
+/* Frees every task in the task list at owner + 0x24, then calls the two list-teardown helpers on that list and on owner + 8. */ void clearTaskList(s32 owner) {
+    s32 slot;
+    s8 *list;
 
-    var_s0 = 0;
-    temp_s2 = arg0 + 0x24;
+    slot = 0;
+    list = owner + 0x24;
 loop_1:
-    if (var_s0 < listCount(temp_s2)) {
-        freeTaskListSlot(arg0, var_s0 + 1);
-        var_s0++;
+    if (slot < listCount(list)) {
+        freeTaskListSlot(owner, slot + 1);
+        slot++;
         goto loop_1;
     }
-    func_80056EB4(temp_s2);
-    func_80056FFC(arg0 + 8);
+    func_80056EB4(list);
+    func_80056FFC(owner + 8);
 }

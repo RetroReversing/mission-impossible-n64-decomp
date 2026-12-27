@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80056F98(void *, s32); /* matched callee */
+s32 getTaskEntry(void *, s32); /* matched callee */
 M2C_UNK engineTaskOp(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern M2C_UNK taskSlots;
 
 void func_8005B740(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    engineTaskOp(func_80056F98(&taskSlots, arg0 - 1), arg1, arg2);
+    engineTaskOp(getTaskEntry(&taskSlots, arg0 - 1), arg1, arg2);
 }

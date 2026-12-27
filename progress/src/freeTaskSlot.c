@@ -16,21 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80056F98(void *, s32); /* matched callee */
-void func_80056FAC(void *, s32, s32); /* matched callee */
-M2C_UNK func_8005A5C8(s32);                         /* extern */
+s32 getTaskEntry(void *, s32); /* matched callee */
+void setTaskEntry(void *, s32, s32); /* matched callee */
+M2C_UNK clearTaskList(s32);                         /* extern */
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern u8 taskSlots[];
 
-void func_8005B6D0(s32 arg0) {
-    s32 temp_s1;
-    s32 temp_v0;
+/* Frees the task block stored in taskSlots at slot (1-based), clears its task lists, and resets the slot to zero. */ void freeTaskSlot(s32 slot) {
+    s32 index;
+    s32 entry;
 
-    temp_s1 = arg0 - 1;
-    temp_v0 = func_80056F98(taskSlots, (arg0 - 1));
-    if (temp_v0 != 0) {
-        func_8005A5C8(temp_v0);
-        taskPoolFree(temp_v0);
+    index = slot - 1;
+    entry = getTaskEntry(taskSlots, (slot - 1));
+    if (entry != 0) {
+        clearTaskList(entry);
+        taskPoolFree(entry);
     }
-    func_80056FAC(taskSlots, (arg0 - 1), 0);
+    setTaskEntry(taskSlots, (slot - 1), 0);
 }

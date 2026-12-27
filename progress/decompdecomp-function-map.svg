@@ -842,7 +842,7 @@
 <g><title>moveCameraAlongPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001D940: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocMenuActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001D9B0: {&#x27;matched&#x27;: 1}</title>
@@ -2009,7 +2009,7 @@
 <g><title>func_80046B50: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046B5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setScriptRgb: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getEntryInitials: {&#x27;matched&#x27;: 1}</title>
@@ -2648,10 +2648,10 @@
 <g><title>func_80056F60: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056F98: {&#x27;matched&#x27;: 1}</title>
+<g><title>getTaskEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056FAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setTaskEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80056FC0: {&#x27;matched&#x27;: 1}</title>
@@ -2840,7 +2840,7 @@
 <g><title>func_80059B2C: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059B80: {&#x27;matched&#x27;: 1}</title>
+<g><title>getInteractorTaskId: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80059BF0: {&#x27;matched&#x27;: 1}</title>
@@ -2939,7 +2939,7 @@
 <g><title>initStageTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A5C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearTaskList: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>taskListSpawn: {&#x27;matched&#x27;: 1}</title>
@@ -2987,7 +2987,7 @@
 <g><title>addStageTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B6D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeTaskSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005B740: {&#x27;matched&#x27;: 1}</title>
@@ -3095,7 +3095,7 @@
 <g><title>scriptCameraFollowInteractor: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005DAA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStartCamPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptStartCameraPath: {&#x27;matched&#x27;: 1}</title>
@@ -3425,7 +3425,7 @@
 <g><title>func_80060F18: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060F60: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetDrawColor: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80060FD0: {&#x27;matched&#x27;: 1}</title>
@@ -4151,7 +4151,7 @@
 <g><title>read_be16_field_aa: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80071AD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>readSpinEffectParams: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>readLfoParams: {&#x27;matched&#x27;: 1}</title>

@@ -1929,7 +1929,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:002ef75665bd8791bd668d00193c393fa088116a8ca64067559d4f9da3a07450"
  },
  {
-  "function": "func_8005A5C8",
+  "function": "clearTaskList",
   "text": "Target: s0=i, s1=arg0 (move s1,a0), s2=arg0+0x24 (p); loop while i < func_80056F14(p): i++; func_8005A71C(arg0,i); then func_80056EB4(p); func_80056FFC(arg0+8). Remaining diff is only register assignment: my C puts arg0 in s2 and p in s1 (score 110). Tried (all 110): declaration order swapped, arg0 as s32, p as s8*. Saved best 60 is a different source. Next step (untested): make p the first-used pointer in the loop condition, or keep arg0 live across the first call by reading arg0+0x24 inline, to flip s1/s2.",
   "by": "claude-haiku-79",
   "created_at": 1797187306.698434,

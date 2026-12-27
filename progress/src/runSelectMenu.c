@@ -18,7 +18,7 @@ void timerStart(s16, s16);
 void func_8005368C(void);
 void func_80054A64(void);
 void func_80054F58(void);
-Disp *func_8001D940(u16);
+Disp *allocMenuActor(u16);
 void actorInitTask(Disp *, u16, s32);
 void func_80053B7C(Disp *, u16);
 void func_80003B3C(Body *, s32);
@@ -99,7 +99,7 @@ s32 runSelectMenu(s16 arg0) {
         func_8005368C();
         func_80054A64();
         func_80054F58();
-        dispObj = func_8001D940(item->m0);
+        dispObj = allocMenuActor(item->m0);
         actorInitTask(dispObj, item->m4, 1);
         func_80053B7C(dispObj, item->m2);
         dispObj->mBC8->m44 = 180.0f;
