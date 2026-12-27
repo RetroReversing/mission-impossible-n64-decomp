@@ -17,6 +17,6 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getFrameCount(void); /* matched callee */
-void actorStampFrame(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x70) = getFrameCount();
+/* Records the current frame count in the actor's 0x70 field, so later code can tell how long ago it was set. */ void actorStampFrame(void *actor) {
+    M2C_FIELD(actor, s32 *, 0x70) = getFrameCount();
 }

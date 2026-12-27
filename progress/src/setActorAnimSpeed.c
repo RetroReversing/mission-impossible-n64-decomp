@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 extern u8 animSpeedDouble;
 
-void func_800539E4(void *arg0, f32 arg1) {
-    f32 var_fv0;
+/* Sets the actor's animation speed, doubling it when animSpeedDouble is set. */ void setActorAnimSpeed(void *actor, f32 speed) {
+    f32 animSpeed;
 
-    var_fv0 = arg1;
+    animSpeed = speed;
     if (animSpeedDouble != 0) {
-        var_fv0 = (f32) (2.0 * (f64) var_fv0);
+        animSpeed = (f32) (2.0 * (f64) animSpeed);
     }
-    M2C_FIELD(arg0, f32 *, 0x70) = var_fv0;
+    M2C_FIELD(actor, f32 *, 0x70) = animSpeed;
 }

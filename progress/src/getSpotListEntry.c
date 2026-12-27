@@ -2,6 +2,6 @@
 s32 rectListEntry(void *, s32); /* matched callee */
 extern void *spotList;
 
-void getSpotListEntry(s32 arg0) {
-    rectListEntry(spotList, arg0 & 0xFFFF);
+/* Looks up the entry at index (masked to 16 bits) in the spot list; the result is not returned. */ /* Returns the spot list entry at index (the 16-bit index is looked up in the spot list). */ void getSpotListEntry(s32 index) {
+    rectListEntry(spotList, index & 0xFFFF);
 }

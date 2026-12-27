@@ -2,6 +2,6 @@
 s32 cacheEvictOldest(s32);                             /* extern */
 extern s32 animCache;
 
-s32 func_80054B3C(void) {
+/* Evicts the oldest unlocked slot from the animation cache and returns its index as a 16-bit value (0xFFFF if none). */ s32 evictAnimCacheSlot(void) {
     return cacheEvictOldest(animCache) & 0xFFFF;
 }

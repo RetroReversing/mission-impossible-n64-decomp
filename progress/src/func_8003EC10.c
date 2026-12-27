@@ -63,7 +63,7 @@ u8 getMenuState(void);
 Item *func_80043184(void);
 void actorInitTask(Model *, s16, s8);
 void playAnim(Model *, s32, u8, u16);
-void func_800539E4(Model *, f32);
+void setActorAnimSpeed(Model *, f32);
 void setActorSpeed(Model *, f32);
 void func_80053A58(Model *, s32);
 void setModelTrackFlags(Model *, s32);
@@ -614,7 +614,7 @@ void func_8003EC10(s16 arg0) {
             D_80093ED8 = anim;
             if (id0 == D_80093ED8) {
                 actorInitTask(D_80093D5C, D_80093ED8, 0);
-                func_800539E4(D_80093D5C, 1.5f);
+                setActorAnimSpeed(D_80093D5C, 1.5f);
             } else {
                 playAnim(D_80093D5C, D_80093ED8, 0, 0xA);
                 setActorSpeed(D_80093D5C, 1.5f);
@@ -837,7 +837,7 @@ void func_8003EC10(s16 arg0) {
             setActorTargetPos(D_80093D5C, 0, 5, 0);
         }
     } else if (id == id0) {
-        func_800539E4(D_80093D5C, spd);
+        setActorAnimSpeed(D_80093D5C, spd);
         func_80053A58(D_80093D5C, flags | kind);
     } else {
         setActorSpeed(D_80093D5C, spd);

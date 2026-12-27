@@ -1,5 +1,5 @@
 f32 sqrtf(f32);
-s16 coss(s32);
+s16 cosAngle(s32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 
 static inline f32 cosine(f32 a) {
@@ -12,7 +12,7 @@ static inline f32 cosine(f32 a) {
         a -= 6.283185307179586;
     }
     i = a * 65535.0 * 0.15915494309189535;
-    return coss(i) * (1.0 / 32767.0);
+    return cosAngle(i) * (1.0 / 32767.0);
 }
 
 static inline void normalize(f32 *x, f32 *y) {

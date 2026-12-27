@@ -2,6 +2,6 @@
 s32 cacheEvictOldest(s32);                             /* extern */
 extern s32 bankSlots;
 
-s32 func_80054FC0(void) {
+/* Evicts the oldest cached bank slot and returns its index, truncated to 16 bits. */ s32 evictOldestBankSlot(void) {
     return cacheEvictOldest(bankSlots) & 0xFFFF;
 }

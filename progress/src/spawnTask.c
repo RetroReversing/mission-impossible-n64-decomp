@@ -1,4 +1,4 @@
-void func_80003B3C(void *, s32);
+void setObjFlag(void *, s32);
 void spawnBodyObj(void *);
 void attachObjBoundsTask(void *);
 void taskDeinit(void *);
@@ -51,7 +51,7 @@ extern s16 taskCount;
         switch (kind) {
         case 0:
             spawnBodyObj(task);
-            func_80003B3C(task, 1);
+            setObjFlag(task, 1);
             if (subKind == 0) {
                 resetPlayerShooter(task);
             }
@@ -59,11 +59,11 @@ extern s16 taskCount;
             return;
         case 1:
             initObjShape(task, taskFlags);
-            func_80003B3C(task, 1);
+            setObjFlag(task, 1);
             return;
         case 2:
             attachObjBoundsTask(task);
-            func_80003B3C(task, 1);
+            setObjFlag(task, 1);
             return;
         case 3:
             taskSetFlag(*(void **)task, 1, 1);

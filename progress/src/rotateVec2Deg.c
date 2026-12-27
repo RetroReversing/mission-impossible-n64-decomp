@@ -1,4 +1,4 @@
-s16 coss(s32);
+s16 cosAngle(s32);
 s16 sinAngle(s32);
 
 static inline f32 cosine(f32 radians) {
@@ -11,7 +11,7 @@ static inline f32 cosine(f32 radians) {
         radians -= 6.283185307179586;
     }
     angle = radians * 65535.0 * 0.15915494309189535;
-    return coss(angle) * (1.0 / 32767.0);
+    return cosAngle(angle) * (1.0 / 32767.0);
 }
 
 static inline f32 sine(f32 radians) {

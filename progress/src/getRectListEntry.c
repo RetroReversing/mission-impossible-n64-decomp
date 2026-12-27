@@ -2,6 +2,6 @@
 s32 rectListEntry(void *, s32); /* matched callee */
 extern void *rectList;
 
-void getRectListEntry(s32 arg0) {
-    rectListEntry(rectList, arg0 & 0xFFFF);
+/* Looks up the rect list entry at index (truncated to 16 bits) in the shared rect list. */ void getRectListEntry(s32 index) {
+    rectListEntry(rectList, index & 0xFFFF);
 }

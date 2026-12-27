@@ -17,8 +17,8 @@ extern f32 camDesiredX;
 extern f32 camDesiredY;
 extern f32 camDesiredZ;
 
-void func_8000EC70(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) camDesiredX;
-    M2C_FIELD(arg0, f32 *, 4) = (f32) camDesiredY;
-    M2C_FIELD(arg0, f32 *, 8) = (f32) camDesiredZ;
+/* Copies the camera's desired position (x, y, z floats) into pos. */ void getCamDesiredPos(void *pos) {
+    M2C_FIELD(pos, f32 *, 0) = (f32) camDesiredX;
+    M2C_FIELD(pos, f32 *, 4) = (f32) camDesiredY;
+    M2C_FIELD(pos, f32 *, 8) = (f32) camDesiredZ;
 }

@@ -1,3 +1,4 @@
+/* identical to clearPathGridDone in Starshot (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,11 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80006F98(s32); /* matched callee */
-M2C_UNK runTaskSlot(s32);                         /* extern */
-extern s32 stageSlotTable;
+M2C_UNK clearPathGrid(s32);                         /* extern */
+extern s32 pathMaxNodes;
 
-void func_8005A35C(void) {
-    func_80006F98(0);
-    runTaskSlot(stageSlotTable);
+/* Clears the path grid for pathMaxNodes nodes and returns 1 to say the step is done. */ s32 clearPathGridDone(void) {
+    clearPathGrid(pathMaxNodes);
+    return 1;
 }

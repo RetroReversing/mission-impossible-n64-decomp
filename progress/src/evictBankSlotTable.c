@@ -2,6 +2,6 @@
 s32 cacheEvictOldest(s32);                             /* extern */
 extern s32 bankSlotTable;
 
-s32 func_80054238(void) {
+/* Evicts the oldest unlocked entry from the bank slot table and returns its index as a 16-bit value (0xFFFF if none). */ s32 evictBankSlotTable(void) {
     return cacheEvictOldest(bankSlotTable) & 0xFFFF;
 }

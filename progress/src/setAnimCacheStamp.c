@@ -1,6 +1,6 @@
 /* identical to alSndpDelete in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800541D0 in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800541D0 in Supercross (local match library) (matched), with its names changed by decompdecomp */
+/* identical to setAnimCacheStamp in Starshot (local match library) (matched), with its names changed by decompdecomp */
+/* identical to setAnimCacheStamp in Supercross (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801B0E60_code_801B0130 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,9 +20,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK markBankSlotById(s32, s32);      /* extern */
-extern s32 bankSlotTable;
+M2C_UNK setCacheStamp(s32, s32);      /* extern */
+extern s32 animCache;
 
-void func_800541D0(s32 arg0) {
-    markBankSlotById(bankSlotTable, arg0);
+/* Sets the current stamp of the animation cache. */ void setAnimCacheStamp(s32 stamp) {
+    setCacheStamp(animCache, stamp);
 }

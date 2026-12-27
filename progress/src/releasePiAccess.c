@@ -76,6 +76,6 @@ extern f32 m2c_fbits;
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK __osPiAccessQueue;
 
-void func_80076750(void) {
+/* Releases the cartridge PI bus by posting a null message to the PI access queue. */ void releasePiAccess(void) {
     osSendMesg(&__osPiAccessQueue, 0, 0);
 }

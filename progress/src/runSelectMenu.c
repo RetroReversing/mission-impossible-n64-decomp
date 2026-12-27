@@ -21,7 +21,7 @@ void func_80054F58(void);
 Disp *allocMenuActor(u16);
 void actorInitTask(Disp *, u16, s32);
 void func_80053B7C(Disp *, u16);
-void func_80003B3C(Body *, s32);
+void setObjFlag(Body *, s32);
 Cmd *beginFrameDl(void);
 void gfxClearZBuffer(Cmd **);
 void gfxClearColorBuffer(Cmd **);
@@ -103,7 +103,7 @@ s32 runSelectMenu(s16 arg0) {
         actorInitTask(dispObj, item->m4, 1);
         func_80053B7C(dispObj, item->m2);
         dispObj->mBC8->m44 = 180.0f;
-        func_80003B3C(dispObj->mBC8, 1);
+        setObjFlag(dispObj->mBC8, 1);
         setA(item->m6, item->m8, item->mA);
         setB(0, item->mC, 0);
         while (1) {

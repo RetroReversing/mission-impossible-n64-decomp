@@ -2,6 +2,6 @@
 int getBankEntryCount(char *); /* matched callee */
 extern s8 *sfxBank;
 
-s32 func_8000DD90(void) {
+/* Returns how many entries the sound effect bank holds, as a 16-bit count. */ s32 getSfxEntryCount(void) {
     return getBankEntryCount(sfxBank) & 0xFFFF;
 }

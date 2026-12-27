@@ -36,7 +36,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6b7b4441abbdae12e219c1d1b69d5a41b84d99fbcd38d32538698b40322defd2"
  },
  {
-  "function": "func_8000E380",
+  "function": "setCacheStamp",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795875381.459002,
@@ -678,7 +678,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a6909ab2b6caf4739f436a47ccd08e2e7a0eff81d089f53db02a9023ff26b690"
  },
  {
-  "function": "coss",
+  "function": "cosAngle",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 40-byte function fingerprint 495604e1e3ee5f69ab25b5edaef912c2df31827d; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795875422.66274,

@@ -18,7 +18,7 @@ void func_80054F58(void);
 void attachObjBoundsTask(Obj *);
 void freeObjTaskPoolEntry(Obj *);
 void clearBankSlotsCache(void);
-void func_80003B3C(Obj *, s32);
+void setObjFlag(Obj *, s32);
 Cmd *beginFrameDl(void);
 void gfxClearZBuffer(Cmd **);
 void gfxClearColorBuffer(Cmd **);
@@ -88,7 +88,7 @@ s32 runMenuInfoScreen(s16 index) {
         func_80054F58();
         obj.id = entry->m0;
         attachObjBoundsTask(&obj);
-        func_80003B3C(&obj, 1);
+        setObjFlag(&obj, 1);
         setA(0, entry->m8, entry->mA);
         setB(0, entry->mC, 0);
         while (1) {

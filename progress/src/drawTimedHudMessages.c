@@ -18,7 +18,7 @@ M2C_UNK drawWrappedText(void **, M2C_UNK, M2C_UNK, M2C_UNK *);
 M2C_UNK drawText(void **, M2C_UNK, M2C_UNK, M2C_UNK *, s32);
 M2C_UNK setCurFont(s32);
 extern u16 D_800862E0;
-extern s8 D_800862E2;
+extern s8 subtitleShown;
 extern M2C_UNK *subtitleNext;
 extern M2C_UNK timedMessageBuf;
 extern s32 debugFont;
@@ -50,7 +50,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
     if (subtitleText != NULL) {
         if ((u32) subtitleExpireFrame < getFrameCount()) {
             subtitleText = NULL;
-            D_800862E2 = 0;
+            subtitleShown = 0;
         } else {
             setCurFont(debugFont);
             setTextColor(0xFF, 0xFF, 0xFF);

@@ -76,6 +76,6 @@ extern f32 m2c_fbits;
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK __osSiAccessQueue;
 
-void __osSiRelAccess(void) {
+/* Releases the serial interface by posting a null message to the SI access queue. */ void __osSiRelAccess(void) {
     osSendMesg(&__osSiAccessQueue, 0, 0);
 }

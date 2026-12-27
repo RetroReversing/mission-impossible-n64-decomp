@@ -1,12 +1,12 @@
 extern u8 gfxTaskAck0;
 extern u8 gfxTaskAck1;
 
-void waitGfxTaskAcks(void) {
-    u8 *flag = &gfxTaskAck0;
+/* Busy-waits until both graphics task acknowledge flags are clear. */ void waitGfxTaskAcks(void) {
+    u8 *ack = &gfxTaskAck0;
 
 loop:
-    if (*flag != 0 || gfxTaskAck1 != 0) {
-        flag = &gfxTaskAck0;
+    if (*ack != 0 || gfxTaskAck1 != 0) {
+        ack = &gfxTaskAck0;
         goto loop;
     }
 }

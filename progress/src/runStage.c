@@ -93,7 +93,7 @@ void radarSetCenterBody(Obj *);
 void initRadar(void);
 void clearRadarBodies(void);
 void resetStageTaskSlots(void);
-void func_8005A35C(void);
+void runStageTaskSlot(void);
 void stageLoadBanks(s32);
 void freeStageLists(void);
 void func_80063300(void);
@@ -139,9 +139,9 @@ extern s16 splitTolerance;
 extern s16 D_8009600C;
 extern u16 bankParamB;
 extern u16 bankParamA;
-extern u8 D_80096012;
-extern u8 D_80096013;
-extern u8 D_80096014;
+extern u8 entryInitial0;
+extern u8 entryInitial1;
+extern u8 entryInitial2;
 extern u8 D_8009C464;
 extern s16 D_800A7A52;
 extern s32 debugFont;
@@ -267,9 +267,9 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
         u8 g = sceneBase->fog.c.g;
         u8 b = sceneBase->fog.c.b;
 
-        D_80096012 = r;
-        D_80096013 = g;
-        D_80096014 = b;
+        entryInitial0 = r;
+        entryInitial1 = g;
+        entryInitial2 = b;
     }
     pollMenuButtons();
     func_8003A630(0);
@@ -279,14 +279,14 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     resetStageTaskSlots();
     setDebugFontWhite();
     cameraReset();
-    func_8005A35C();
+    runStageTaskSlot();
     updateRoomVisibility((s32) getPlayer()->x, (s32) getPlayer()->z);
     setScriptValue(5);
     if (func_8000EB20() == 0) {
         cameraSetTarget(getPlayer(), 0.0f, 180.0f, 200.0f);
     }
     drawBlank();
-    func_8005A35C();
+    runStageTaskSlot();
     drawBlank();
     D_80089928 = 0;
     last = getFrameCount() - 1;
@@ -296,7 +296,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
         updateSoundSlots();
         updateSoundVolumeAndPan();
         expireRadarBlips();
-        setGfxClearColor(((D_80096012 << 8) & 0xF800) | ((D_80096013 << 3) & 0x7C0) | ((D_80096014 >> 2) & 0x3E) | 1);
+        setGfxClearColor(((entryInitial0 << 8) & 0xF800) | ((entryInitial1 << 3) & 0x7C0) | ((entryInitial2 >> 2) & 0x3E) | 1);
         gfx = beginFrameDl();
         frame = getFrameCount();
         while (last + 1 >= frame) {
@@ -321,7 +321,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
         CMD(gfx, 0xB6000000, 0x20000);
         CMD(gfx, 0xBC001006, (u32) sceneBase - 0x80000000);
         if (D_80096008 != 0) {
-            CMD(gfx, 0xF8000000, (D_80096012 << 24) | (D_80096013 << 16) | (D_80096014 << 8) | 0xFF);
+            CMD(gfx, 0xF8000000, (entryInitial0 << 24) | (entryInitial1 << 16) | (entryInitial2 << 8) | 0xFF);
             CMD(gfx, 0xBC000008, ((128000 / (bankParamB - bankParamA)) << 16) | (((500 - bankParamA) * 256 / (bankParamB - bankParamA)) & 0xFFFF));
         }
         queueRumble(0);
@@ -336,7 +336,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
             func_80027EE8();
         }
         drawWorldScene(&gfx);
-        func_8005A35C();
+        runStageTaskSlot();
         if (!(func_8003A6DC() & 1)) {
             if ((((testPlayerFlag(4) && testPlayerFlag(2)) || testPlayerFlag(0x80000)) && !func_8003D0F4())
                 || ((func_8000EB20() & 0x40) && func_8000EB20() < 0x80)) {
