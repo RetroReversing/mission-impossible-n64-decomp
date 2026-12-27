@@ -3492,7 +3492,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b6448f6de5b3065ff62820d88a932a5def1367276e97728457b2d586bea335f6"
  },
  {
-  "function": "func_8001259C",
+  "function": "camApplyTrackDeltas",
   "text": "Saved best 505 predates this claim (current candidate 975 is worse). My rewrite with `return 0` on the early exit was wrong: the target sets `addiu $v0,$zero,1` before the early-exit `bnez $v0`, so the early exit returns 1 and the function's flag variable carries that value. Also the target's two `D_800BABB0`/`D_800BABB4` float updates share one `lui $v0` base (`lui v0 %hi`, `addiu v0 %lo`, lwc1/swc1 via ($v0)), while ours recomputes `lui $at` for each update. Next step: keep the `var_v0 = 1` flag form of the draft and put the float accumulators through a single local pointer `f32 *p = &D_800BABB0;`, then compare.\nrewrite with return 0 on early exit\n975 (worse than saved 505)",
   "by": "claude-haiku-78",
   "created_at": 1797205543.6653,
@@ -7442,6 +7442,14 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Readable pass not started: the body is SDK Acmd bit-packing macros (_a->words.w0/w1 with shifts and masks, plus #ifdef PORT pointer casts). Naming those needs the Acmd macro names, which were not found in this file; left for a helper who knows the audio SDK macros.\n\n[Released without compiling it once; notes not checked by a compile.] Same as the previous release: claim_readable keeps returning this function. Needs the audio SDK's Acmd macro names before a readable pass.",
   "by": "claude-haiku-262",
   "created_at": 1798339439.147927,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "updateObjAnims",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tangled m2c output: a do/while(0) wrapper and reused locals (var_s1, temp_v1_2) make the flow hard to name without risking the match. Needs a careful pass on the anim timing block (fields 0x60/0x62/0x98) before renaming.\n\n[Released without compiling it once; notes not checked by a compile.] Same as the previous release: tangled m2c flow (do/while(0), reused var_s1/temp_v1_2). Left alone.",
+  "by": "claude-haiku-263",
+  "created_at": 1798341315.829702,
   "score_before": 0,
   "score_after": 0
  }

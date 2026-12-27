@@ -1,32 +1,35 @@
-void * func_8006BE40(void);
+void *gfxSchedulerClient(void);
 s32 osRecvMesg(void *, void *, s32);
 void osScAddClient(void *, void *, s32);
-extern void (*D_800A1E40)();
-extern s8 D_800A1E44;
-extern volatile u8 D_800A1F39[];
-extern u8 D_800A1F3A;
-extern volatile s32 D_800A1F3C;
-extern s32 D_800A2700;
+extern void (*gfxDoneCallback)();
+extern s8 gfxFrameDone;
+extern volatile u8 gfxTaskAck0[];
+extern u8 gfxTaskAck1;
+extern volatile s32 gfxFrameCount;
+extern s32 gfxScClient;
 extern s32 gfxMsgQueue;
+
+/* GFX thread entry point: registers with the scheduler, then handles graphics
+ * messages forever (frame count, task acknowledgements and the done callback). */
 void gfxThreadMain(void) {
-    s16 *sp10 = NULL;
-    osScAddClient(func_8006BE40(), &D_800A2700, (s32) &gfxMsgQueue);
+    s16 *msg = NULL;
+    osScAddClient(gfxSchedulerClient(), &gfxScClient, (s32) &gfxMsgQueue);
     for (;;) {
-        osRecvMesg(&gfxMsgQueue, &sp10, 1);
-        switch (*sp10) {
+        osRecvMesg(&gfxMsgQueue, &msg, 1);
+        switch (*msg) {
         case 1:
-            D_800A1F3C++;
+            gfxFrameCount++;
             break;
         case 0x64:
-            D_800A1F39[0] = 0;
+            gfxTaskAck0[0] = 0;
             break;
         case 0x65:
-            D_800A1F3A = 0;
+            gfxTaskAck1 = 0;
             break;
         case 4:
-            D_800A1E44 = 1;
-            if (D_800A1E40 != NULL) {
-                D_800A1E40();
+            gfxFrameDone = 1;
+            if (gfxDoneCallback != NULL) {
+                gfxDoneCallback();
             }
             break;
         }

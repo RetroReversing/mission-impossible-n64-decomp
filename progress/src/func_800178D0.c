@@ -76,7 +76,7 @@ void func_800040A0(Obj *, s32);
 s32 func_800040FC(Obj *);
 void clearCameraMode(u16);
 void beginCameraTransition(void);
-s32 func_8001259C(void);
+s32 camApplyTrackDeltas(void);
 s32 snapCameraToRail(void);
 void updateCameraRegion(void);
 void updateFollowCam(void);
@@ -178,7 +178,7 @@ void func_800178D0(void) {
             move_eye(5, C.eyeTo.x, C.eyeTo.y, C.eyeTo.z);
             updateCamera(0, 5);
             if (camTrackState->b2C == 0) {
-                camTrackState->b2C = func_8001259C();
+                camTrackState->b2C = camApplyTrackDeltas();
             }
         }
         set_yaw();

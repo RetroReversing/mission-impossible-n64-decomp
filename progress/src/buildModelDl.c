@@ -19,8 +19,8 @@ extern u8 D_8008ACC0[];
 void advanceAnimTracks(Disp *);
 void resolveDispBanks(Disp *);
 s32 getFrameCount(void);
-s32 func_80006D10(Disp *, s32);
-void func_80005FCC(Disp *, Vec *);
+s32 updateObjAnims(Disp *, s32);
+void applyRootMotion(Disp *, Vec *);
 u8 func_80003B2C(Body *);
 void updateBoneTree(Disp *, s32, Vec *);
 void osWritebackDCache(void *, s32);
@@ -34,8 +34,8 @@ u8 func_80053AFC(Disp *);
 
     advanceAnimTracks(disp);
     resolveDispBanks(disp);
-    func_80006D10(disp, getFrameCount());
-    func_80005FCC(disp, &v);
+    updateObjAnims(disp, getFrameCount());
+    applyRootMotion(disp, &v);
     v.x = v.z = disp->body->pos.x = disp->body->pos.z = 0.0f;
     disp->body->pos.y = v.y;
     if (func_80003B2C(disp->body)) {

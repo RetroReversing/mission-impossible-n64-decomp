@@ -19,8 +19,8 @@ extern s32 gfxZBuf;
 extern s32 D_800A1F44;
 extern s32 D_800A1F48;
 extern s8 gfxTaskIdx;
-extern volatile u8 D_800A1F39[];
-extern s8 D_800A1F3A;
+extern volatile u8 gfxTaskAck0[];
+extern s8 gfxTaskAck1;
 extern s32 gfxDlBuf;
 extern s32 gfxDlBufB;
 extern u8 gfxThread[];
@@ -68,8 +68,8 @@ void gfxInit(void) {
     dlAlloc = taskAlloc(D_8008E6DC[0] * 0x10);
     gfxDlBuf = dlAlloc;
     gfxTaskIdx = 0;
-    D_800A1F39[0] = 0;
-    D_800A1F3A = 0;
+    gfxTaskAck0[0] = 0;
+    gfxTaskAck1 = 0;
     gfxDlBufB = dlAlloc + (D_8008E6DC[0] * 8);
     if (gfxInitDone == 0) {
         D_800A2728 = 0x64;

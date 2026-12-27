@@ -44,7 +44,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x800708C8` | [func\_800708C8](../src/main/func_800708C8.c "[[func_800708C8]]") |  | Calls alSynSetPitch | Matched C |
 | `0x80070C54` | [voiceVolumeRampStep](../src/main/voiceVolumeRampStep.c "[[voiceVolumeRampStep]]") |  | Its name | Matched C |
 | `0x80072180` | `func_80072180` |  | Calls alHeapDBAlloc, alInit, alLink and 1 more | Matched C |
-| `0x800725A4` | [\_\_amMain](../src/main/__amMain.c "[[__amMain]]") |  | Calls alClose | Matched C |
+| `0x800725A4` | `__amMain` |  | Calls alClose | Matched C |
 | `0x800726E4` | `func_800726E4` |  | Calls alAudioFrame | Matched C |
 | `0x800728A8` | [handleAudioUnderrun](../src/main/handleAudioUnderrun.c "[[handleAudioUnderrun]]") |  | Its name | Matched C |
 | `0x800728E8` | `func_800728E8` |  | Calls alLink, alUnlink | Matched C |

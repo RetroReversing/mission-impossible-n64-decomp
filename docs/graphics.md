@@ -63,7 +63,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80031B48` | [func\_80031B48](../src/main/func_80031B48.c "[[func_80031B48]]") |  | Calls guMtxF2L | Matched C |
 | `0x800360B8` | [func\_800360B8](../src/main/func_800360B8.c "[[func_800360B8]]") |  | Calls guNormalize | Not matched yet |
 | `0x800474A4` | `func_800474A4` |  | Calls guMtxF2L | Matched C |
-| `0x80048988` | [func\_80048988](../src/main/func_80048988.c "[[func_80048988]]") |  | Calls osViSetSpecialFeatures | Matched C |
+| `0x80048988` | `func_80048988` |  | Calls osViSetSpecialFeatures | Matched C |
 | `0x80048AB4` | [func\_80048AB4](../src/main/func_80048AB4.c "[[func_80048AB4]]") |  | Calls osViBlack | Matched C |
 | `0x8005010C` | `func_8005010C` |  | Calls guLookAtF, guMtxF2L, guPerspective | Matched C |
 

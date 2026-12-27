@@ -1,4 +1,4 @@
-void *func_8006BE40(void);
+void *gfxSchedulerClient(void);
 void osContGetReadData(void *);
 s32 osContStartReadData(s32);
 void osCreateMesgQueue(void *, s32, s32);
@@ -18,7 +18,7 @@ void padThreadMain(void) {
 
     sp28[1] = 0;
     osCreateMesgQueue(sp10, (s32) &sp28[0], 1);
-    osScAddClient(func_8006BE40(), &D_800A2B50, (s32) sp10);
+    osScAddClient(gfxSchedulerClient(), &D_800A2B50, (s32) sp10);
     for (;;) {
         osRecvMesg(sp10, &sp28[1], 1);
         if (D_8008E722 != 0) {

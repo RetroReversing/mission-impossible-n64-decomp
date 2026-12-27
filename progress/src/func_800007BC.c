@@ -14,8 +14,8 @@ u8 objHasFlagBits(void *, s32);
 u8 func_80003B2C(void *);
 void setObjHeading(void *, f32);
 void func_80004244(void *, u16);
-void func_80005FCC(void *, V3 *);
-s32 func_80006D10(void *, s32);
+void applyRootMotion(void *, V3 *);
+s32 updateObjAnims(void *, s32);
 u16 pathCellIndexAt(V3 *);
 u8 func_8001DE74(SV3 *);
 s8 func_8001DF60(void *, V3 *);
@@ -67,7 +67,7 @@ void func_800007BC(Actor *a) {
         pathCellFlagGrid.cells[pathCellIndexAt(&a->pos)] &= 0xFB;
     }
     advanceAnimTracks(body);
-    func_80006D10(body, objFrameTime);
+    updateObjAnims(body, objFrameTime);
     if (a == getPlayer() && func_8003C348(0x800000)) {
         func_8003C86C();
     } else if (objHasFlags(a, 0x2000)) {
@@ -85,7 +85,7 @@ void func_800007BC(Actor *a) {
             b->f82 = t;
         }
     }
-    func_80005FCC(body, &v);
+    applyRootMotion(body, &v);
     dt = a->last != 0 ? objFrameTime - a->last : 1;
     if (a->active == 0) {
         old = NULL;

@@ -10,7 +10,7 @@ s32 taskAlloc(u32);
 void taskRealloc(s32, u32);
 s32 audioInit(Config *);
 void memset(s32, s32, s32);
-s32 func_8006BE40(void);
+s32 gfxSchedulerClient(void);
 u32 func_80068B50(void *);
 void func_8006C31C(void);
 void setPairChannels(s32, u16);
@@ -69,7 +69,7 @@ void audioSystemInit(void) {
     memset(audioWorkBuf, 0, 0x493E0);
     audioConfig.unk0 = 0;
     audioConfig.unk4 = 0x18;
-    audioConfig.unk8 = func_8006BE40();
+    audioConfig.unk8 = gfxSchedulerClient();
     audioConfig.unk20 = D_8008BC94;
     audioConfig.unk24 = D_8008BF3C;
     audioConfig.unk28 = 0x100;

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -23,28 +22,30 @@ extern f32 D_800BAB1C;
 extern f32 D_800BAB20;
 extern f32 camSnapX[3];
 
-s32 func_8001259C(void) {
-    s16 temp_v0;
-    s16 temp_v0_2;
-    s32 var_v0;
+/* Adds this frame's per-step deltas from the camera track state to the snap and camera
+ * values while the tracks are running. Returns 1 when there was nothing to apply. */
+s32 camApplyTrackDeltas(void) {
+    s16 trackPosA;
+    s16 trackPosB;
+    s32 result;
 
-    if (!(((M2C_FIELD(camTrackState, s16 *, 0xC) != M2C_FIELD(camTrackState, s16 *, 0x10)) && (M2C_FIELD(camTrackState, s16 *, 0xE) != M2C_FIELD(camTrackState, s16 *, 0x12))) || (var_v0 = 1, ((camStepTracks(camTrackState) & 0xFF) == 0)))) {
-        return var_v0;
+    if (!(((M2C_FIELD(camTrackState, s16 *, 0xC) != M2C_FIELD(camTrackState, s16 *, 0x10)) && (M2C_FIELD(camTrackState, s16 *, 0xE) != M2C_FIELD(camTrackState, s16 *, 0x12))) || (result = 1, ((camStepTracks(camTrackState) & 0xFF) == 0)))) {
+        return result;
     }
     camSnapX[0] += M2C_FIELD(camTrackState, f32 *, 0x14);
     camSnapX[1] += M2C_FIELD(camTrackState, f32 *, 0x18);
     camSnapX[2] += M2C_FIELD(camTrackState, f32 *, 0x1C);
-    temp_v0 = M2C_FIELD(camTrackState, s16 *, 0xC);
-    if (temp_v0 != 0) {
-        M2C_FIELD(camTrackState, s16 *, 0xC) = (s16) (temp_v0 + 1);
+    trackPosA = M2C_FIELD(camTrackState, s16 *, 0xC);
+    if (trackPosA != 0) {
+        M2C_FIELD(camTrackState, s16 *, 0xC) = (s16) (trackPosA + 1);
     }
     cameraState += M2C_FIELD(camTrackState, f32 *, 0x20);
     D_800BAB1C += M2C_FIELD(camTrackState, f32 *, 0x24);
     D_800BAB20 += M2C_FIELD(camTrackState, f32 *, 0x28);
-    temp_v0_2 = M2C_FIELD(camTrackState, s16 *, 0xE);
-    if (temp_v0_2 != 0) {
-        M2C_FIELD(camTrackState, s16 *, 0xE) = (s16) (temp_v0_2 + 1);
+    trackPosB = M2C_FIELD(camTrackState, s16 *, 0xE);
+    if (trackPosB != 0) {
+        M2C_FIELD(camTrackState, s16 *, 0xE) = (s16) (trackPosB + 1);
     }
-    var_v0 = 0;
-    return var_v0;
+    result = 0;
+    return result;
 }

@@ -1,7 +1,7 @@
 typedef struct { s32 pad0[3]; u16 text; u16 padE; s32 pad10; } Item;
 typedef struct { Item *items; s32 pad4[4]; } Menu;
 typedef struct { u16 title; u16 pad2[2]; } Title;
-extern Menu D_8008AB38[];
+extern Menu menuDefs[];
 extern Title menuTitles[];
 extern u8 lastMenuPart;
 extern u8 lastMenuSel;
@@ -15,11 +15,11 @@ s16 drawWrappedText(s32, s32, s16, s32);
 void getPadStick(s8 *, s8 *);
 
 static inline u16 itemText(s32 menu, s32 item) {
-    return D_8008AB38[menu].items[item].text;
+    return menuDefs[menu].items[item].text;
 }
 
 static inline u8 hasText(u8 menu, u8 item) {
-    return D_8008AB38[menu].items[item].text != 0;
+    return menuDefs[menu].items[item].text != 0;
 }
 
 /* Draws the current menu's title and the selected item's description in a scrolling box; the stick scrolls the box when the text is taller than it. Returns 0 while the text overflows, 1 otherwise. */ s32 drawMenuDescription(s32 posX, s32 textBase, s16 *scroll, u8 alpha) {

@@ -30,12 +30,12 @@ extern u8 D_80083F30[];
 extern u8 *D_8008E6E8;
 extern void *D_8008E6F0;
 extern u32 gfxMaxDlWords;
-extern u8 D_800A1E44;
+extern u8 gfxFrameDone;
 extern GfxState_ gfxState;
 extern void *D_800A1F30;
 extern void *D_800A1F34;
 extern volatile u8 gfxTaskIdx;
-extern u8 D_800A1F39[];
+extern u8 gfxTaskAck0[];
 extern u8 gfxThreadStack[];
 extern u8 gfxMsgQueue[];
 extern ScMsg_ D_800A2728[];
@@ -75,8 +75,8 @@ void submitGfxTask(Gfx_ *dl) {
     task->msg = &D_800A2728[gfxTaskIdx];
     task->framebuffer = gfxState.fb[gfxTaskIdx];
     osWritebackDCache(gfxState.gfx[gfxTaskIdx], dlWords);
-    if (D_800A1E44 == 0) {
-        D_800A1F39[gfxTaskIdx] = 1;
+    if (gfxFrameDone == 0) {
+        gfxTaskAck0[gfxTaskIdx] = 1;
         osSendMesg(func_8006BE4C(), task, 1);
     }
     gfxTaskIdx ^= 1;
