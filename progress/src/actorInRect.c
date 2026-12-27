@@ -1,7 +1,7 @@
 s32 func_80056744(s32);
 s32 pointInRect(s16, s16, s32);
 
-s32 func_8000264C(void *arg0, s16 arg1) {
+s32 actorInRect(void *arg0, s16 arg1) {
     s32 temp_v0;
 
     temp_v0 = func_80056744((s32) arg1);

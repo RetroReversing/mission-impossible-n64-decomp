@@ -9,7 +9,7 @@ typedef struct { char pad0[0x18]; f32 x; f32 y; f32 z; } Obj;
 typedef struct { char pad0[6]; u16 near; u16 far; } FogInfo;
 #define CMD(p, a, b) { Cmd *_g = (p)++; _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 
-void func_80003638(s16);
+void initTaskPools(s16);
 void freeTaskPools(void);
 void loadPathGrid(s32);
 void func_80007140(void);
@@ -237,7 +237,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     func_80026980();
     stageLoadBanks(D_800A9654);
     func_80055BA0();
-    func_80003638(250);
+    initTaskPools(250);
     func_8000C694(0);
     func_8003C3B0(0);
     func_80041878(0);

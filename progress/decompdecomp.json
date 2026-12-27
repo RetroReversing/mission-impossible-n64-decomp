@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798348646.84339,
- "revision": 2410,
+ "saved_at": 1798348792.079287,
+ "revision": 2413,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "383416:2147863992": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "scriptSetInteractorState",
-   "vram": 2147863992
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -456,7 +442,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8000264C": {
+  "actorInRect": {
    "vram": 2147493452,
    "matched_by": "claude-haiku-79",
    "readable": false
@@ -466,7 +452,7 @@
    "matched_by": "claude-haiku-79",
    "readable": false
   },
-  "func_800026EC": {
+  "isObjInRect": {
    "vram": 2147493612,
    "matched_by": "autopilot",
    "readable": false
@@ -502,10 +488,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80003638": {
+  "initTaskPools": {
    "vram": 2147497528,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "freeTaskPools": {
    "vram": 2147497652,
@@ -1398,10 +1384,10 @@
    "readable": false,
    "build": "src/main/func_8000ECA4.c"
   },
-  "func_8000ECB0": {
+  "updateCamYaw": {
    "vram": 2147544240,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "storeScriptPoint": {
    "vram": 2147544364,
@@ -5148,11 +5134,10 @@
    "readable": false,
    "build": "src/main/func_80057CE8.c"
   },
-  "func_80057D3C": {
+  "scriptIsInteractorInRect": {
    "vram": 2147843388,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80057D3C.c"
+   "readable": true
   },
   "getRefDistance": {
    "vram": 2147843512,
@@ -5311,11 +5296,10 @@
    "readable": false,
    "build": "src/main/func_800598D8.c"
   },
-  "func_8005990C": {
+  "scriptActorInRect": {
    "vram": 2147850508,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005990C.c"
+   "readable": true
   },
   "func_80059988": {
    "vram": 2147850632,
@@ -5329,10 +5313,10 @@
    "readable": false,
    "build": "src/main/func_800599A8.c"
   },
-  "func_80059A08": {
+  "scriptGetActorAnimPercent": {
    "vram": 2147850760,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80059A84": {
    "vram": 2147850884,
@@ -6495,7 +6479,7 @@
   "findVirtualElement": {
    "vram": 2147886428,
    "matched_by": "manual-4067f11aac76482c",
-   "readable": false
+   "readable": true
   },
   "actorTestState": {
    "vram": 2147886556,
@@ -9201,7 +9185,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000264C",
+   "name": "actorInRect",
    "vram": 2147493452,
    "size": 100,
    "status": "open"
@@ -9213,7 +9197,7 @@
    "status": "open"
   },
   {
-   "name": "func_800026EC",
+   "name": "isObjInRect",
    "vram": 2147493612,
    "size": 100,
    "status": "open"
@@ -9255,7 +9239,7 @@
    "status": "open"
   },
   {
-   "name": "func_80003638",
+   "name": "initTaskPools",
    "vram": 2147497528,
    "size": 124,
    "status": "open"
@@ -10263,7 +10247,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000ECB0",
+   "name": "updateCamYaw",
    "vram": 2147544240,
    "size": 124,
    "status": "open"
@@ -14475,7 +14459,7 @@
    "status": "open"
   },
   {
-   "name": "func_80057D3C",
+   "name": "scriptIsInteractorInRect",
    "vram": 2147843388,
    "size": 124,
    "status": "open"
@@ -14655,7 +14639,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005990C",
+   "name": "scriptActorInRect",
    "vram": 2147850508,
    "size": 124,
    "status": "open"
@@ -14673,7 +14657,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059A08",
+   "name": "scriptGetActorAnimPercent",
    "vram": 2147850760,
    "size": 124,
    "status": "open"
@@ -19343,6 +19327,24 @@
    "kind": "func"
   },
   {
+   "name": "actorInRect",
+   "address": 2147493452,
+   "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "actorInBox",
+   "address": 2147493552,
+   "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "isObjInRect",
+   "address": 2147493612,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "updateObjVisibility",
    "address": 2147495960,
    "size": 952,
@@ -19364,6 +19366,12 @@
    "name": "getActorCount",
    "address": 2147497516,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "initTaskPools",
+   "address": 2147497528,
+   "size": 124,
    "kind": "func"
   },
   {
@@ -19946,6 +19954,12 @@
    "name": "getCamYaw",
    "address": 2147544216,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "updateCamYaw",
+   "address": 2147544240,
+   "size": 124,
    "kind": "func"
   },
   {
@@ -22019,6 +22033,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptIsInteractorInRect",
+   "address": 2147843388,
+   "size": 124,
+   "kind": "func"
+  },
+  {
    "name": "getRefDistance",
    "address": 2147843512,
    "size": 1192,
@@ -22112,6 +22132,24 @@
    "name": "scriptAddEffect",
    "address": 2147850096,
    "size": 360,
+   "kind": "func"
+  },
+  {
+   "name": "scriptActorInRect",
+   "address": 2147850508,
+   "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "scriptGetActorAnimPercent",
+   "address": 2147850760,
+   "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "scriptActorInBox",
+   "address": 2147851792,
+   "size": 124,
    "kind": "func"
   },
   {
@@ -25999,6 +26037,12 @@
   {
    "name": "taskCount",
    "address": 2148087872,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "maxTaskCount",
+   "address": 2148087874,
    "size": 2,
    "kind": "bss"
   },
@@ -30066,7 +30110,7 @@
   },
   {
    "address": 2148087876,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -33083,6 +33127,7 @@
   "findSweepHit": "collision",
   "findTaskListIndex": "ai",
   "findTaskVirtualValue": "ai",
+  "findVirtualElement": "ai",
   "fireWeapon": "collision",
   "floorHeightAt": "collision",
   "freeCachesForHeap": "disk",
@@ -33138,6 +33183,7 @@
   "initRumblePak": "disk",
   "initSegment": "collision",
   "initStageTask": "ai",
+  "initTaskPools": "ai",
   "isCamSnapBlocked": "camera",
   "isCellBlockedAtAngle": "ai",
   "isInCone": "camera",
@@ -33301,6 +33347,7 @@
   "sceneFixupNode": "gfx",
   "sceneRelocateSplitTree": "gfx",
   "screenToRay": "camera",
+  "scriptActorInRect": "ai/script",
   "scriptAddCamAngleLimit": "camera",
   "scriptAddCollisionSlots": "collision",
   "scriptAddEffect": "ai",
@@ -33317,10 +33364,12 @@
   "scriptDeactivateActor": "ai",
   "scriptEntityPath": "ai",
   "scriptFindActorTask": "ai",
+  "scriptGetActorAnimPercent": "ai/script",
   "scriptGetInteractorFlag": "ai/script",
   "scriptGetObjFloorHeight": "ai/script",
   "scriptGetSupportTaskId": "ai",
   "scriptInitObjTask": "ai",
+  "scriptIsInteractorInRect": "ai/script",
   "scriptKeepInteractorsAtRange": "ai",
   "scriptMoveActorToPoint": "ai",
   "scriptMoveActorToPoint2": "ai",
@@ -33479,6 +33528,7 @@
   "updateAudioVoices": "audio",
   "updateAxisReversal": "collision",
   "updateBlinkTimers": "hud",
+  "updateCamYaw": "camera",
   "updateCamera": "camera",
   "updateCameraMatrices": "camera",
   "updateCameraMode": "camera",

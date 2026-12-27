@@ -9,6 +9,9 @@ extern f32 camYaw;
 extern f32 viewOrigin;
 extern f32 viewOriginZ;
 
-void func_8000ECB0(void) {
+/**
+ * Recomputes the camera yaw so it points at the view origin.
+ */
+void updateCamYaw(void) {
     camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - camPosZ, camState - viewOrigin) * 180.0f) / D_80091340) + D_80091348));
 }

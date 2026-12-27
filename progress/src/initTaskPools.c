@@ -21,17 +21,20 @@ M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
 extern s32 taskPool;
 extern s32 actorList;
 extern s16 taskCount;
-extern s16 D_80093842;
+extern s16 maxTaskCount;
 extern s16 actorCount;
 
-void func_80003638(s16 arg0) {
-    s32 temp_s0;
+/**
+ * Sets up the task pool and actor list at startup.
+ */
+void initTaskPools(s16 count) {
+    s32 poolBytes;
 
-    temp_s0 = (s32) (arg0 << 0x10) >> 9;
-    taskPool = taskAlloc(temp_s0);
+    poolBytes = (s32) (count << 0x10) >> 9;
+    taskPool = taskAlloc(poolBytes);
     actorList = taskAlloc(0x2A8);
-    memset(taskPool, 0, temp_s0);
+    memset(taskPool, 0, poolBytes);
     taskCount = 0;
     actorCount = 0;
-    D_80093842 = arg0;
+    maxTaskCount = count;
 }

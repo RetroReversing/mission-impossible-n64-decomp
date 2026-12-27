@@ -1,8 +1,8 @@
-/* identical to func_8000264C (matched), with its names changed by decompdecomp */
+/* identical to actorInRect (matched), with its names changed by decompdecomp */
 s32 func_8005A1A4(s32);
 s32 pointInRect(s16, s16, s32);
 
-s32 func_800026EC(void *arg0, s16 arg1) {
+s32 isObjInRect(void *arg0, s16 arg1) {
     s32 temp_v0;
 
     temp_v0 = func_8005A1A4((s32) arg1);

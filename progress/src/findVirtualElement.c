@@ -1,21 +1,22 @@
-typedef struct { u16 key; u16 val; } Ent255C;
-typedef struct { u8 pad0[4]; u16 off; u16 count; } Hdr255C;
-typedef struct { u8 pad0[0xB8]; Hdr255C *hdr; } Obj255C;
+typedef struct { u16 key; u16 val; } VirtualElement;
+typedef struct { u8 pad0[4]; u16 off; u16 count; } VirtualTable;
+typedef struct { u8 pad0[0xB8]; VirtualTable *virtualTable; } Interactor;
 void engineError();
-u16 findVirtualElement(Obj255C *obj, s32 key) {
-    Hdr255C *hdr;
-    Ent255C *e;
+/* Returns the value paired with key in the interactor's virtual element table. Calls engineError if the key is missing. */
+u16 findVirtualElement(Interactor *interactor, s32 key) {
+    VirtualTable *table;
+    VirtualElement *elements;
     s32 i;
     s32 n;
 
-    hdr = obj->hdr;
-    n = hdr->count;
-    
+    table = interactor->virtualTable;
+    n = table->count;
+
     if (n != 0) {
-        e = (Ent255C *) ((u8 *) hdr + hdr->off);
-        for (i = 0; i < hdr->count; i++) { if (e[i].key == (u16) key) break; }
-        if (i != obj->hdr->count) {
-            return e[i].val;
+        elements = (VirtualElement *) ((u8 *) table + table->off);
+        for (i = 0; i < table->count; i++) { if (elements[i].key == (u16) key) break; }
+        if (i != interactor->virtualTable->count) {
+            return elements[i].val;
         }
     }
     engineError("SOOL Engine: unable to find the virtual element in the concerned interactor.");
