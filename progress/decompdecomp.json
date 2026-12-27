@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798343972.9584808,
- "revision": 2280,
+ "saved_at": 1798344238.051878,
+ "revision": 2287,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -255,7 +255,7 @@
    ]
   },
   "540112:2148020688": {
-   "function": "func_800831D0",
+   "function": "mathCos",
    "vram": 2148020688,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -1273,11 +1273,10 @@
    "readable": false,
    "build": "src/main/cacheFreeSlot.c"
   },
-  "func_8000E74C": {
+  "cacheClearEntries": {
    "vram": 2147542860,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8000E74C.c"
+   "readable": true
   },
   "cacheTableFree": {
    "vram": 2147543064,
@@ -4567,11 +4566,10 @@
    "readable": false,
    "build": "src/main/func_80053BF0.c"
   },
-  "func_80053C0C": {
+  "getSlotAnimPercent": {
    "vram": 2147826700,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_80053C0C.c"
+   "readable": true
   },
   "resolveDispBanks": {
    "vram": 2147826908,
@@ -4800,10 +4798,10 @@
    "matched_by": "codex-gpt-6.1-terra-18",
    "readable": false
   },
-  "func_80055288": {
+  "menuSetEntryBits": {
    "vram": 2147832456,
    "matched_by": "manual-804a9e4211f844d0",
-   "readable": false
+   "readable": true
   },
   "func_80055358": {
    "vram": 2147832664,
@@ -5263,11 +5261,10 @@
    "matched_by": "manual-ecdc40e91a4b4772",
    "readable": true
   },
-  "func_80058E74": {
+  "scriptCheckAttackHit": {
    "vram": 2147847796,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80058E74.c"
+   "readable": true
   },
   "func_80058F44": {
    "vram": 2147848004,
@@ -5391,8 +5388,7 @@
   "func_80059A08": {
    "vram": 2147850760,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80059A08.c"
+   "readable": false
   },
   "func_80059A84": {
    "vram": 2147850884,
@@ -5835,10 +5831,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005D2F0": {
+  "scriptDeactivateActor": {
    "vram": 2147865328,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "scriptAimActorAtActor": {
    "vram": 2147865536,
@@ -6140,8 +6136,7 @@
   "func_8005F5B4": {
    "vram": 2147874228,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_8005F5B4.c"
+   "readable": false
   },
   "func_8005F604": {
    "vram": 2147874308,
@@ -6984,7 +6979,7 @@
   "rotateVecXZ": {
    "vram": 2147907916,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_80067A18": {
    "vram": 2147908120,
@@ -8012,10 +8007,10 @@
    "readable": false,
    "build": "src/main/func_80072050.c"
   },
-  "func_80072060": {
+  "playSoundOpcode": {
    "vram": 2147950688,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false
+   "readable": true
   },
   "Fbendrange": {
    "vram": 2147950896,
@@ -9047,8 +9042,7 @@
   "__osLeoAbnormalResume": {
    "vram": 2148009164,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osLeoAbnormalResume.c"
+   "readable": true
   },
   "__osLeoResume": {
    "vram": 2148009372,
@@ -9068,7 +9062,7 @@
   "osDestroyThread": {
    "vram": 2148013648,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80081720": {
    "vram": 2148013856,
@@ -9196,7 +9190,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800831D0": {
+  "mathCos": {
    "vram": 2148020688,
    "matched_by": "autopilot",
    "readable": false
@@ -10310,7 +10304,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000E74C",
+   "name": "cacheClearEntries",
    "vram": 2147542860,
    "size": 204,
    "status": "open"
@@ -13970,7 +13964,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053C0C",
+   "name": "getSlotAnimPercent",
    "vram": 2147826700,
    "size": 208,
    "status": "open"
@@ -14240,7 +14234,7 @@
    "status": "open"
   },
   {
-   "name": "func_80055288",
+   "name": "menuSetEntryBits",
    "vram": 2147832456,
    "size": 208,
    "status": "open"
@@ -14732,7 +14726,7 @@
    "status": "open"
   },
   {
-   "name": "func_80058E74",
+   "name": "scriptCheckAttackHit",
    "vram": 2147847796,
    "size": 208,
    "status": "open"
@@ -15338,7 +15332,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005D2F0",
+   "name": "scriptDeactivateActor",
    "vram": 2147865328,
    "size": 208,
    "status": "open"
@@ -17702,7 +17696,7 @@
    "status": "open"
   },
   {
-   "name": "func_80072060",
+   "name": "playSoundOpcode",
    "vram": 2147950688,
    "size": 208,
    "status": "open"
@@ -19328,7 +19322,7 @@
    "status": "open"
   },
   {
-   "name": "func_800831D0",
+   "name": "mathCos",
    "vram": 2148020688,
    "size": 152,
    "status": "open"
@@ -19957,6 +19951,12 @@
    "name": "cacheFreeSlot",
    "address": 2147542712,
    "size": 148,
+   "kind": "func"
+  },
+  {
+   "name": "cacheClearEntries",
+   "address": 2147542860,
+   "size": 204,
    "kind": "func"
   },
   {
@@ -21514,6 +21514,12 @@
    "kind": "func"
   },
   {
+   "name": "getSlotAnimPercent",
+   "address": 2147826700,
+   "size": 208,
+   "kind": "func"
+  },
+  {
    "name": "resolveDispBanks",
    "address": 2147826908,
    "size": 216,
@@ -21565,6 +21571,12 @@
    "name": "attachObjBoundsTask",
    "address": 2147831964,
    "size": 264,
+   "kind": "func"
+  },
+  {
+   "name": "menuSetEntryBits",
+   "address": 2147832456,
+   "size": 208,
    "kind": "func"
   },
   {
@@ -21706,6 +21718,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptCheckAttackHit",
+   "address": 2147847796,
+   "size": 208,
+   "kind": "func"
+  },
+  {
    "name": "scriptAngleBetween",
    "address": 2147848696,
    "size": 240,
@@ -21793,6 +21811,12 @@
    "name": "scriptEntityPath",
    "address": 2147864440,
    "size": 416,
+   "kind": "func"
+  },
+  {
+   "name": "scriptDeactivateActor",
+   "address": 2147865328,
+   "size": 208,
    "kind": "func"
   },
   {
@@ -22609,6 +22633,12 @@
    "name": "decodePosStream",
    "address": 2147950304,
    "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "playSoundOpcode",
+   "address": 2147950688,
+   "size": 208,
    "kind": "func"
   },
   {
@@ -24022,6 +24052,12 @@
    "kind": "func"
   },
   {
+   "name": "mathCos",
+   "address": 2148020688,
+   "size": 152,
+   "kind": "func"
+  },
+  {
    "name": "mathTan",
    "address": 2148020840,
    "size": 212,
@@ -24900,6 +24936,12 @@
   {
    "name": "sinRadConsts",
    "address": 2148084640,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "degToRadScale",
+   "address": 2148084928,
    "size": 8,
    "kind": "data"
   },
@@ -29936,7 +29978,7 @@
   },
   {
    "address": 2148124528,
-   "type": "s8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30341,7 +30383,7 @@
   },
   {
    "address": 2148151648,
-   "type": "V *",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -30616,7 +30658,7 @@
   },
   {
    "address": 2148176440,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -31031,7 +31073,7 @@
   },
   {
    "address": 2148247932,
-   "type": "Entry *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -31625,6 +31667,7 @@
  "source_folders": {
   "__osDevMgrMain": "disk",
   "__osInsertTimer": "os",
+  "__osLeoAbnormalResume": "disk",
   "__osLeoInterrupt": "disk",
   "__osPfsGetStatus": "os",
   "__osSpRawStartDma": "os",
@@ -31693,6 +31736,7 @@
   "buildCameraMatrices": "gfx",
   "buildModelDl": "gfx",
   "cacheAcquireBank": "audio",
+  "cacheClearEntries": "disk",
   "cacheFindSlot": "disk",
   "cacheTableFree": "disk",
   "calcObjShapeRadius": "collision",
@@ -31798,6 +31842,7 @@
   "getPathNeighbor": "ai",
   "getRefDistance": "ai",
   "getSideSector": "gfx",
+  "getSlotAnimPercent": "ai",
   "getSoundVolumeAndPan": "audio",
   "gfxClearColorBuffer": "gfx",
   "gfxClearZBuffer": "gfx",
@@ -31844,6 +31889,7 @@
   "memCompare": "save",
   "menuResetSlots": "menu",
   "menuRunScreen": "menu",
+  "menuSetEntryBits": "menu",
   "moveBlocked": "collision",
   "moveCameraAlongPath": "camera",
   "moveMenuCursor": "menu",
@@ -31859,6 +31905,7 @@
   "osCreateScheduler": "gfx",
   "osCreateThread": "os",
   "osCreateViManager": "gfx",
+  "osDestroyThread": "os",
   "osEPiRawStartDma": "disk",
   "osEepromRead": "save",
   "osJamMesg": "disk",
@@ -31885,6 +31932,7 @@
   "planEntityPath": "ai",
   "playAnim": "ai",
   "playSoundAt": "audio",
+  "playSoundOpcode": "audio",
   "pointInBox": "collision",
   "pointInVisibleArea": "collision",
   "pollMenuDirections": "menu",
@@ -31944,6 +31992,8 @@
   "scriptCamTransition": "camera",
   "scriptCameraFollowInteractor": "ai",
   "scriptCameraSetFollowGoal": "ai",
+  "scriptCheckAttackHit": "ai",
+  "scriptDeactivateActor": "ai",
   "scriptEntityPath": "ai",
   "scriptFindActorTask": "ai",
   "scriptMoveActorToSpot": "ai",

@@ -3,7 +3,7 @@ typedef struct { s16 x, y, z; } SV3;
 typedef struct { u8 pad0[0x18]; SV3 pts[14]; u16 id; } Anim;
 typedef struct { u8 pad0[4]; Anim *anim; u8 pad8[0xA]; u8 type; u8 pad13[5]; V3 pos; u8 pad24[0x20]; f32 yaw; u8 pad48[0x36]; s8 state; } Actor;
 void func_8001DEAC(Actor *, Actor *, s16);
-s16 func_80053C0C(Anim *, s32);
+s16 getSlotAnimPercent(Anim *, s32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 
 /* Checks whether the attack animation of `attacker` hits `target`: the attack must be in its
@@ -24,7 +24,7 @@ s32 checkAttackHit(Actor *attacker, Actor *target, V3 *offset, s16 hitParam) {
     attackerAnim = attacker->anim;
     targetAnim = target->anim;
     if (attackerAnim->id == 0xA5) {
-        animFrame = func_80053C0C(attackerAnim, 0xA5);
+        animFrame = getSlotAnimPercent(attackerAnim, 0xA5);
         if (animFrame < 30 || animFrame > 70) {
             return 0;
         }
@@ -32,7 +32,7 @@ s32 checkAttackHit(Actor *attacker, Actor *target, V3 *offset, s16 hitParam) {
         delta.x = attackerAnim->pts[2].x + offset->x - target->pos.x;
         delta.z = attackerAnim->pts[2].z + offset->z - target->pos.z;
     } else if (attackerAnim->id == 0xA4) {
-        animFrame = func_80053C0C(attackerAnim, 0xA4);
+        animFrame = getSlotAnimPercent(attackerAnim, 0xA4);
         if (animFrame < 30 || animFrame > 70) {
             return 0;
         }
@@ -40,7 +40,7 @@ s32 checkAttackHit(Actor *attacker, Actor *target, V3 *offset, s16 hitParam) {
         delta.x = attackerAnim->pts[1].x + offset->x - target->pos.x;
         delta.z = attackerAnim->pts[1].z + offset->z - target->pos.z;
     } else if (attackerAnim->id == 0x97) {
-        animFrame = func_80053C0C(attackerAnim, 0x97);
+        animFrame = getSlotAnimPercent(attackerAnim, 0x97);
         if (animFrame < 30 || animFrame > 70) {
             return 0;
         }

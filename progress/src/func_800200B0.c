@@ -9,7 +9,7 @@ s32 func_80003B2C(void *);
 s32 func_8003C348(s32);
 s32 getPlayer(void);
 s32 func_8003DE34(void);
-s16 func_80053C0C(void *, u16);
+s16 getSlotAnimPercent(void *, u16);
 f32 func_80054560(u16);
 f32 atan2Rad(f32, f32);
 void rotateVecXZ(f32, f32 *, f32 *);
@@ -35,7 +35,7 @@ s32 func_800200B0(Actor *arg0, Actor *arg1, V3 *arg2) {
     }
     if ((u8) objHasFlagBits(arg1, 2)) {
         body = arg1->body;
-        if (body->blend == 0 && func_80053C0C(body, body->anim) >= 0x4C) {
+        if (body->blend == 0 && getSlotAnimPercent(body, body->anim) >= 0x4C) {
             return 0;
         }
     }

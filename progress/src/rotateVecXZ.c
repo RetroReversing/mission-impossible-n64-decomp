@@ -1,27 +1,29 @@
 f64 mathSin(f64);
-f64 func_800831D0(f64);
-extern f64 D_80092CC0;
+f64 mathCos(f64);
+extern f64 degToRadScale;
 
-void rotateVecXZ(f32 arg0, f32 *arg1, f32 *arg2) {
-    f32 temp_fs1_2;
-    f32 temp_fs2;
-    f32 temp_fs3;
-    f64 temp_fs0;
-    f64 temp_fs0_2;
-    f64 temp_fs1;
-    f64 temp_fs3_2;
-    f64 temp_fs4;
-    f64 temp;
+/* Rotates the (x, z) pair stored at xp and zp by angle degrees around the Y axis, writing the result back through the pointers. */
+void rotateVecXZ(f32 angle, f32 *xp, f32 *zp) {
+    f32 xIn;
+    f32 zIn;
+    f32 xOut;
+    f32 zOut;
+    f64 zInD;
+    f64 radians;
+    f64 radiansCopy;
+    f64 cosTerm;
+    f64 sinTerm;
+    f64 zTerm;
 
-    temp = (f64) (f32) ((f64) arg0 * D_80092CC0);
-    temp_fs2 = *arg1;
-    temp_fs3 = *arg2;
-    temp_fs4 = temp;
-    temp_fs1 = func_800831D0(temp_fs4) * (f64) temp_fs2;
-    temp_fs3_2 = (f64) temp_fs3;
-    temp_fs1_2 = (f32) (temp_fs1 + (mathSin(temp_fs4) * temp_fs3_2));
-    temp_fs0 = -mathSin(temp_fs4) * (f64) temp_fs2;
-    temp_fs0_2 = temp_fs0 + (func_800831D0(temp_fs4) * temp_fs3_2);
-    *arg1 = temp_fs1_2;
-    *arg2 = (f32) temp_fs0_2;
+    radians = (f64) (f32) ((f64) angle * degToRadScale);
+    xIn = *xp;
+    zIn = *zp;
+    radiansCopy = radians;
+    cosTerm = mathCos(radiansCopy) * (f64) xIn;
+    zInD = (f64) zIn;
+    xOut = (f32) (cosTerm + (mathSin(radiansCopy) * zInD));
+    sinTerm = -mathSin(radiansCopy) * (f64) xIn;
+    zTerm = sinTerm + (mathCos(radiansCopy) * zInD);
+    *xp = xOut;
+    *zp = (f32) zTerm;
 }

@@ -5,7 +5,7 @@
 /* identical to osCreateViManager in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800466B0 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001CF20 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80072060 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to playSoundOpcode in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateViManager in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateViManager in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateViManager in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */

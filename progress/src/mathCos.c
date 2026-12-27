@@ -1,10 +1,10 @@
 /* identical to cosh in Monaco Grand Prix (matched), with its names changed by decompdecomp */
-/* identical to func_800831D0 in NBA LIVE 2000 (matched), with its names changed by decompdecomp */
-/* identical to func_800831D0 in NHL 99 (matched), with its names changed by decompdecomp */
+/* identical to mathCos in NBA LIVE 2000 (matched), with its names changed by decompdecomp */
+/* identical to mathCos in NHL 99 (matched), with its names changed by decompdecomp */
 /* identical to cosF64 in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
 void cordicSinCos(f64, f64 *, f64 *);
 
-f64 func_800831D0(f64 x) {
+f64 mathCos(f64 x) {
     f64 s;
     f64 c;
     f64 r;

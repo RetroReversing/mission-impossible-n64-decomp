@@ -68,7 +68,7 @@ void func_80053A0C(Model *, f32);
 void func_80053A58(Model *, s32);
 void func_80053A60(Model *, s32);
 void func_80053BBC(Model *, s16, s16, s16);
-s16 func_80053C0C(Model *, s32);
+s16 getSlotAnimPercent(Model *, s32);
 f32 func_80054560(s32);
 f32 atan2Rad(f32, f32);
 f32 cosRad(f32);
@@ -490,7 +490,7 @@ void func_8003EC10(s16 arg0) {
             return;
         }
         if (id0 == 0xE0 || id0 == 0xB1) {
-            if (func_80053C0C(D_80093D5C, id0) < 10) {
+            if (getSlotAnimPercent(D_80093D5C, id0) < 10) {
                 startRumble(0);
             }
             if (D_80093D5C->t[0].f6 != 0) {
@@ -519,7 +519,7 @@ void func_8003EC10(s16 arg0) {
                 anim = id0 == 0xAF ? 0xAE : 0xDB;
                 actorInitTask(D_80093D5C, anim, 0);
             }
-            if (!test(0x20000) && D_80093D80 == 0xDF && func_80053C0C(D_80093D5C, 0xDF) < 0x19) {
+            if (!test(0x20000) && D_80093D80 == 0xDF && getSlotAnimPercent(D_80093D5C, 0xDF) < 0x19) {
                 D_80093D70.x = D_80093D70.z = 0.0f;
             } else {
                 launch(spd, turn);
@@ -545,7 +545,7 @@ void func_8003EC10(s16 arg0) {
         if (id0 != D_80093ED8) {
             return;
         }
-        n = func_80053C0C(D_80093D5C, id0);
+        n = getSlotAnimPercent(D_80093D5C, id0);
         if (n >= 0x28 && n <= 0x32) {
             startRumble(0);
         }
@@ -561,7 +561,7 @@ void func_8003EC10(s16 arg0) {
         if (id0 != 0xD9) {
             return;
         }
-        if (func_80053C0C(D_80093D5C, 0xD9) <= 0x50) {
+        if (getSlotAnimPercent(D_80093D5C, 0xD9) <= 0x50) {
             return;
         }
         D_80093D5C->t[0].f6 = 0;

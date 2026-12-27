@@ -36,7 +36,7 @@ M2C_UNK scriptEntityPath(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D118(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D170(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D1DC(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005D2F0(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptDeactivateActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAimActorAtActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptTurnActorToSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005D75C(s32, s32, M2C_UNK);           /* extern */
@@ -221,7 +221,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005D248(arg0, arg1, arg2);
         return;
     case 0x73:
-        func_8005D2F0(arg0, arg1, arg2);
+        scriptDeactivateActor(arg0, arg1, arg2);
         return;
     case 0x74:
         scriptAimActorAtActor(arg0, arg1, arg2);

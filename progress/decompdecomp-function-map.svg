@@ -545,7 +545,7 @@
 <g><title>cacheFreeSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E74C: {&#x27;matched&#x27;: 1}</title>
+<g><title>cacheClearEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>cacheTableFree: {&#x27;matched&#x27;: 1}</title>
@@ -2375,7 +2375,7 @@
 <g><title>func_80053BF0: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053C0C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getSlotAnimPercent: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resolveDispBanks: {&#x27;matched&#x27;: 1}</title>
@@ -2510,7 +2510,7 @@
 <g><title>func_80055240: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055288: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuSetEntryBits: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80055358: {&#x27;matched&#x27;: 1}</title>
@@ -2756,7 +2756,7 @@
 <g><title>scriptSpawnShot: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80058E74: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptCheckAttackHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80058F44: {&#x27;matched&#x27;: 1}</title>
@@ -3059,7 +3059,7 @@
 <g><title>func_8005D28C: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D2F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptDeactivateActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptAimActorAtActor: {&#x27;matched&#x27;: 1}</title>
@@ -4241,7 +4241,7 @@
 <g><title>func_80072050: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80072060: {&#x27;matched&#x27;: 1}</title>
+<g><title>playSoundOpcode: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>Fbendrange: {&#x27;matched&#x27;: 1}</title>
@@ -5054,7 +5054,7 @@
 <g><title>mathSin: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800831D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>mathCos: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>mathTan: {&#x27;matched&#x27;: 1}</title>

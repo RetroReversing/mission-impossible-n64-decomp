@@ -1560,7 +1560,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:71fe524de410d6cdc6014cb01c4f038447d0bbed3037c03accddd9876f2e6c54"
  },
  {
-  "function": "func_800831D0",
+  "function": "mathCos",
   "text": "Target looks like a -O2 schedule (div.d first, bnel delay slot on the key&1 negate), but neighbours suggest -O1. Tried a clean C version (offset = arg0>=0 ? E0 : D8; key=(s32)(arg0/D0 + offset); func_80082ED0(arg0 - key*E8, &sp10, &sp18); return key&1 ? -sp18 : sp18): -O1 scores 1600, project -O2 scores 2545. Saved best from history is 705 and was not reproduced here. Next step: start from the saved best (get_candidate base=saved_best) at -O1 and check whether the branch on key&1 maps to bnel with the negate in the delay slot.",
   "by": "claude-haiku-79",
   "created_at": 1797182780.7279701,
@@ -1749,7 +1749,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8dec372e780ebb808b147d4d8b20c9d4a0d423a65dd97bd1a0a88b5b3b2e98c5"
  },
  {
-  "function": "func_800831D0",
+  "function": "mathCos",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 885 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 1510 under its own settings (the saved C: 705); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797184227.5081012,
@@ -2325,7 +2325,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f90742bd8ed4c7d8380781f0744aafbc4a0b0d8d6e109ecd2fa09c147748e8e3"
  },
  {
-  "function": "func_80055288",
+  "function": "menuSetEntryBits",
   "text": "Best 10 (revision 538d868b958bc4f35fe6, 99.8%). Structure right: switch(D_8008AF20){0:1,1:2,2:4,default:0} (the switch beats the if-chain: 1965->365); var_s1 = arg1 copy first; `arg1 = arg1 & 0xF0; if (arg1 != 0)`; `*temp_s0 &= 0xF`/`0xF0`; `if (var_v1 & (s8)*temp_s0)` else `var_s1 -= 0x40`; `*temp_s0 |= var_s1`. Only 2 register rows left: target does `andi $a1,$a1,0xF0` (dest and source a1) and the compiler emits `andi $v1,$s1,0xF0` (CSEs the copy s1). Tried, no gain: `if (arg1 &= 0xF0)` (365), `arg1 &= 0xF0` after temp_s0 line (365), `var_v1 = arg1 & 0xF0` (10 but still andi from s1), param typed u32 (10). try_local_repairs families (copy_use_fence, if_body_unbrace, entry_copy_cse_barrier, direct_compound_store): no gain. Next step: break the s1 copy CSE, e.g. make var_s1 a non-copy (var_s1 declared and assigned only in the else-path/after the and), or use `s32 t = arg1; arg1 = t & 0xF0` so the and reads a1 directly.",
   "by": "claude-haiku-78",
   "created_at": 1797192535.197804,
@@ -2334,7 +2334,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af71d18eb6f22d63e903394654a22203e9ad69ae938ffe12d7d96e35c0595913"
  },
  {
-  "function": "func_80072060",
+  "function": "playSoundOpcode",
   "text": "Own C (not the supplied cross-game draft) reaches 885 (revision bc2a244e6593a78a243c, u8* op/m signature, u8 *return). Structure right: code = *m++ with 0x80 two-byte form; old = op->x44; op->x44 = old+1; handle = func(code, op[0xB4], op[0xB5], 0, old); op->x44 -= 1; if handle: count = D_800A3158, q = D_800A3160+0x74, loop 76 s32 words (0x130 bytes) comparing q[-13] (=+0x40) to handle, storing op+0x40 and op+0x74 into q[-13]/q[0]. Remaining: frame is 0x30 in target (I used a pad[8] to get it; check), the call's handle lands in a3 instead of a1 and the loop base/limit registers are swapped (target loads D_800A3160 first into v1, count into v0), and the reload of op->x44 after the call is positioned differently. Tried: pad[8] frame, pointer q with [-13] indexing (885 both), p-0x34 form (885). Next step: make the callee's 0,old args explicit and try the reload as `old2 = *(s32*)(op+0x44); *(s32*)(op+0x44) = old2 - 1;` and order the two D_ loads (lw D_800A3160 first). Note: a saved draft from a different game's project was offered on the claim; it is not used here.",
   "by": "claude-haiku-78",
   "created_at": 1797192626.7948081,
@@ -6627,7 +6627,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c64810dceb9d4d6c7636dc5783b614415b96fda66eda09e9044bed215b2f0eaa"
  },
  {
-  "function": "func_800831D0",
+  "function": "mathCos",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 885 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 1510 under its own settings (the saved C: 410); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703387.714689,
@@ -6976,7 +6976,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:82bb55895cdd4451c6fcdb3f45367a12ef5af346eb2677ea2cbe4ca23c1df34c"
  },
  {
-  "function": "func_800831D0",
+  "function": "mathCos",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 18 differing rows (2 register, 3 operand, 3 reordered, 8 inserted, 2 deleted; advisory).\nTarget: \nCandidate: mov.d $f4, $f12\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x28\no T:  | C: mov.d $f4, $f12\n  = sw $ra, 0x24($sp)\no T: mov.d $f4, $f12 | C: sw $s0, 0x20($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "codex-gpt-6.1-terra-18",
   "created_at": 1797893950.996854,
@@ -7109,7 +7109,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f90742bd8ed4c7d8380781f0744aafbc4a0b0d8d6e109ecd2fa09c147748e8e3"
  },
  {
-  "function": "func_80055288",
+  "function": "menuSetEntryBits",
   "text": "Unable to improve register allocation despite local repair batches, parameter assignment and casts; mask moved to v0 with an extra instruction when separated from switch temporary. Best remains 10 with two register differences.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798038409.474283,
@@ -7180,7 +7180,7 @@
   "score_after": 680
  },
  {
-  "function": "func_800831D0",
+  "function": "mathCos",
   "text": "Matched with cosh in Monaco Grand Prix's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1798107203.984659,

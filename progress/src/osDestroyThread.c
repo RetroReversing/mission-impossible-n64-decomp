@@ -54,53 +54,53 @@ typedef struct OSThread
 /* Removes a thread (the running thread when arg is NULL) from the thread list and the
  * run queue, then restores the interrupt level saved on entry. The running thread is
  * cleared when it is destroyed. */
-void osDestroyThread(void *thread)
+/* Removes a thread (the running thread when arg is NULL) from the thread list and the run queue, then restores the interrupt level saved on entry. */ void osDestroyThread(void *thread)
 {
-  s32 savedIntLevel;
-  OSThread *cur;
-  OSThread *prev;
+  s32 savedInt;
+  OSThread *target;
+  OSThread *prevNode;
   OSThread *walk;
 
-  cur = thread;
-  savedIntLevel = __osDisableInt();
+  target = thread;
+  savedInt = __osDisableInt();
   if (thread == NULL)
   {
-    cur = __osRunningThread;
+    target = __osRunningThread;
   }
-  else if (((OSThread *)cur)->state != 1)
+  else if (((OSThread *)target)->state != 1)
   {
-    __osDequeueThread(((OSThread *)cur)->queue, cur);
+    __osDequeueThread(((OSThread *)target)->queue, target);
   }
 
-  if (__osActiveQueue == cur)
+  if (__osActiveQueue == target)
   {
-    __osActiveQueue = ((OSThread *)cur)->next;
+    __osActiveQueue = ((OSThread *)target)->next;
     goto done;
   }
   goto walk;
 unlink:
-  prev->next = ((OSThread *)cur)->next;
+  prevNode->next = ((OSThread *)target)->next;
   goto done;
 walk:
-  prev = __osActiveQueue;
-  walk = prev->next;
+  prevNode = __osActiveQueue;
+  walk = prevNode->next;
   if (walk != NULL)
   {
     do
     {
-      if (walk == cur)
+      if (walk == target)
       {
         goto unlink;
       }
-      prev = walk;
+      prevNode = walk;
       walk = walk->next;
     }
     while (walk != NULL);
   }
 done:
-  if (cur == __osRunningThread)
+  if (target == __osRunningThread)
   {
     __osDispatchThread();
   }
-  __osRestoreInt(savedIntLevel);
+  __osRestoreInt(savedInt);
 }

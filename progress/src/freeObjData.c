@@ -3,7 +3,7 @@ void func_8002941C(void *);
 void func_800551A4(void *);
 void taskPoolFree(void *);
 
-/* Frees an object's type-specific data (chosen by the type byte at 0x12), its two buffers at 0x8 and 0x10, and resets the two u16 fields at 0x68 and 0x6A to 0xFFFF. */
+/* Frees an object's type-specific data (chosen by the type byte at 0x12), its two buffers at 0x8 and 0xC, and resets the two u16 fields at 0x68 and 0x6A to 0xFFFF. */
 void freeObjData(void *obj) {
     s32 kind;
     void *sub;
