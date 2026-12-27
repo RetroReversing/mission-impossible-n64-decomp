@@ -2,6 +2,6 @@
 s32 rectListEntry(void *, s32); /* matched callee */
 extern void *spotList;
 
-void func_8005A1A4(s32 arg0) {
+void getSpotListEntry(s32 arg0) {
     rectListEntry(spotList, arg0 & 0xFFFF);
 }

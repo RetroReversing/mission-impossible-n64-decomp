@@ -1497,7 +1497,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2ca1c441fc3017866ca604d84155c88a73eca020f433be534a7c5522b8b90769"
  },
  {
-  "function": "func_800611B0",
+  "function": "scriptShowSubtitle",
   "text": "Autopilot matched from saved near miss",
   "by": "autopilot",
   "created_at": 1796105902.2817202,

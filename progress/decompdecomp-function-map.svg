@@ -2216,7 +2216,7 @@
 <g><title>func_80050044: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800500A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setInfoPosB: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>emitCameraMatrices: {&#x27;matched&#x27;: 1}</title>
@@ -2588,7 +2588,7 @@
 <g><title>func_80056700: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056744: {&#x27;matched&#x27;: 1}</title>
+<g><title>getRectListEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getRectCount: {&#x27;matched&#x27;: 1}</title>
@@ -2906,7 +2906,7 @@
 <g><title>func_8005A168: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005A1A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>getSpotListEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getStageDataList: {&#x27;matched&#x27;: 1}</title>
@@ -3446,7 +3446,7 @@
 <g><title>func_80061168: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800611B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptShowSubtitle: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80061214: {&#x27;matched&#x27;: 1}</title>
@@ -3488,7 +3488,7 @@
 <g><title>taskIdOf: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006261C: {&#x27;matched&#x27;: 1}</title>
+<g><title>requestInteractorState: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checkMethodAccess: {&#x27;matched&#x27;: 1}</title>

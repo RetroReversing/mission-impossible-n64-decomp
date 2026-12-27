@@ -26,7 +26,7 @@ s16 scriptStackTop(ScriptStack *, s32);
 void func_80062980(ScriptStack *, s32);
 void checkInteractorVarIndex(Interactor *, u16);
 s16 *interactorVarAddr(Interactor *, u16);
-void func_8006261C(Interactor *, u16);
+void requestInteractorState(Interactor *, u16);
 u16 func_800625F0(Interactor *);
 s32 taskIdOf(Interactor *);
 s32 func_8006260C(Interactor *);
@@ -137,7 +137,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         ScriptStack *stack;
         stack = STACK;
         if (POP()) {
-            func_8006261C(arg0, POP());
+            requestInteractorState(arg0, POP());
         } else {
             POP();
         }
@@ -511,7 +511,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         *arg1 += 1;
         break;
     case 0x37:
-        func_8006261C(arg0->target, func_80062924(STACK));
+        requestInteractorState(arg0->target, func_80062924(STACK));
         if (func_8006260C(arg0->target)) {
             taskSetFlag(arg0->target, 8, 0);
         }
@@ -522,7 +522,7 @@ s32 func_80061314(Interactor *arg0, u16 *arg1) {
         Interactor *other;
         stack = STACK;
         other = OTHER(POP());
-        func_8006261C(other, POP());
+        requestInteractorState(other, POP());
         if (func_8006260C(other)) {
             taskSetFlag(other, 8, 0);
         }

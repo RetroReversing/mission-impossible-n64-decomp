@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798351420.451636,
- "revision": 2475,
+ "saved_at": 1798351533.573875,
+ "revision": 2478,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -183,7 +183,7 @@
   },
   "330920:2147811496": {
    "vram": 2147811496,
-   "function": "func_800500A8",
+   "function": "setInfoPosB",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -442,7 +442,7 @@
   "actorInRect": {
    "vram": 2147493452,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "actorInBox": {
    "vram": 2147493552,
@@ -452,7 +452,7 @@
   "isObjInRect": {
    "vram": 2147493612,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80002750": {
    "vram": 2147493712,
@@ -642,8 +642,7 @@
   "func_80004244": {
    "vram": 2147500612,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80004244.c"
+   "readable": false
   },
   "releaseActorResource": {
    "vram": 2147500676,
@@ -4194,11 +4193,10 @@
    "readable": false,
    "build": "src/main/func_80050044.c"
   },
-  "func_800500A8": {
+  "setInfoPosB": {
    "vram": 2147811496,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800500A8.c"
+   "readable": true
   },
   "emitCameraMatrices": {
    "vram": 2147811596,
@@ -4849,7 +4847,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80056744": {
+  "getRectListEntry": {
    "vram": 2147837764,
    "matched_by": "autopilot",
    "readable": false
@@ -5428,7 +5426,7 @@
    "readable": false,
    "build": "src/main/func_8005A168.c"
   },
-  "func_8005A1A4": {
+  "getSpotListEntry": {
    "vram": 2147852708,
    "matched_by": "autopilot",
    "readable": false
@@ -6373,10 +6371,10 @@
    "readable": false,
    "build": "src/main/func_80061168.c"
   },
-  "func_800611B0": {
+  "scriptShowSubtitle": {
    "vram": 2147881392,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80061214": {
    "vram": 2147881492,
@@ -6452,11 +6450,10 @@
    "readable": false,
    "build": "src/main/taskIdOf.c"
   },
-  "func_8006261C": {
+  "requestInteractorState": {
    "vram": 2147886620,
    "matched_by": "",
-   "readable": false,
-   "build": "src/main/func_8006261C.c"
+   "readable": false
   },
   "checkMethodAccess": {
    "vram": 2147886720,
@@ -8962,7 +8959,7 @@
  "function_headers": {
   "main": "local_source_1267015352481",
   "func_80023670": "local_source_1267015352639",
-  "func_800500A8": "local_source_1267015353054",
+  "setInfoPosB": "local_source_1267015353054",
   "vec3LengthSq": "local_source_1267015353551",
   "sqrt": "local_source_1267015354002"
  },
@@ -13366,7 +13363,7 @@
    "status": "open"
   },
   {
-   "name": "func_800500A8",
+   "name": "setInfoPosB",
    "vram": 2147811496,
    "size": 100,
    "status": "open"
@@ -14110,7 +14107,7 @@
    "status": "open"
   },
   {
-   "name": "func_80056744",
+   "name": "getRectListEntry",
    "vram": 2147837764,
    "size": 40,
    "status": "open"
@@ -14746,7 +14743,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005A1A4",
+   "name": "getSpotListEntry",
    "vram": 2147852708,
    "size": 40,
    "status": "open"
@@ -15826,7 +15823,7 @@
    "status": "open"
   },
   {
-   "name": "func_800611B0",
+   "name": "scriptShowSubtitle",
    "vram": 2147881392,
    "size": 100,
    "status": "open"
@@ -15910,7 +15907,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006261C",
+   "name": "requestInteractorState",
    "vram": 2147886620,
    "size": 100,
    "status": "open"
@@ -21780,6 +21777,12 @@
    "kind": "func"
   },
   {
+   "name": "setInfoPosB",
+   "address": 2147811496,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "emitCameraMatrices",
    "address": 2147811596,
    "size": 1068,
@@ -22128,6 +22131,12 @@
    "kind": "func"
   },
   {
+   "name": "getRectListEntry",
+   "address": 2147837764,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "getRectCount",
    "address": 2147837804,
    "size": 44,
@@ -22401,6 +22410,12 @@
    "name": "getActorTaskSlot",
    "address": 2147852588,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "getSpotListEntry",
+   "address": 2147852708,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -23052,6 +23067,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptShowSubtitle",
+   "address": 2147881392,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "taskInit",
    "address": 2147881600,
    "size": 96,
@@ -23079,6 +23100,12 @@
    "name": "taskIdOf",
    "address": 2147886612,
    "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "requestInteractorState",
+   "address": 2147886620,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -31857,7 +31884,7 @@
   },
   {
    "address": 2148123772,
-   "type": "Vec",
+   "type": "IndexedRow[]",
    "source": "match"
   },
   {
@@ -33613,6 +33640,7 @@
   "_saveBuffer": "audio",
   "acquireAnimBank": "audio",
   "acquirePiAccess": "os",
+  "actorInRect": "ai",
   "actorInitTask": "ai",
   "actorStartMove": "ai",
   "addCamAngleLimit": "camera",
@@ -33897,6 +33925,7 @@
   "isDrawEnabled": "gfx",
   "isInCone": "camera",
   "isObjInFrontOfPlayer": "camera",
+  "isObjInRect": "ai",
   "isPointInBox": "collision",
   "isPrevRectId": "ai",
   "isSoundPlayingForObj": "audio",
@@ -34163,6 +34192,8 @@
   "scriptSetSoundSource": "audio",
   "scriptSetStageTimer": "ai/script",
   "scriptSetViewOrigin": "ai",
+  "scriptShowStageMessage": "ai/script",
+  "scriptShowSubtitle": "ai/script",
   "scriptSnapActorHeight": "ai",
   "scriptSnapActorToFloor": "ai",
   "scriptSpawnEffect": "gfx",
@@ -34200,6 +34231,7 @@
   "setCurFont": "gfx",
   "setEntryBounds": "collision",
   "setGadgetActive": "ai",
+  "setInfoPosB": "ai",
   "setInteractorField": "ai",
   "setMenuCursor": "menu",
   "setMenuItemTextStyle": "menu",

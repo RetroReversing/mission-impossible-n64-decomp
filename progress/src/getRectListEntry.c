@@ -2,6 +2,6 @@
 s32 rectListEntry(void *, s32); /* matched callee */
 extern void *rectList;
 
-void func_80056744(s32 arg0) {
+void getRectListEntry(s32 arg0) {
     rectListEntry(rectList, arg0 & 0xFFFF);
 }

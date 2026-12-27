@@ -16,7 +16,7 @@ void taskSetFlag(void *, s32, s32);
 void freeObjData(Ent *);
 u16 func_80003A04(Ent *);
 s16 getPrevRectCount(void);
-s16 *func_80056744(s16);
+s16 *getRectListEntry(s16);
 s16 func_8005A168(void *);
 void taskReset(void *);
 u32 getFrameCount(void);
@@ -87,7 +87,7 @@ void func_80002750(void) {
             found = 1;
         } else {
             for (j = 0; j < getPrevRectCount(); j++) {
-                m = *func_80056744(ids[j]);
+                m = *getRectListEntry(ids[j]);
                 if (func_80003A04(o) & m) {
                     *out++ = o;
                     actorCount++;
