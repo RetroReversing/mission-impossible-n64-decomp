@@ -22,7 +22,7 @@ u8 func_8003DE34(void);
 f32 atan2Rad(f32, f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
-f32 func_800684CC(f32, f32, f32);
+f32 vec3LengthSq(f32, f32, f32);
 f32 sqrtf(f32);
 extern u8 D_800A7A50;
 typedef struct { u8 *cells; } Grid;
@@ -79,7 +79,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
     if (objHasFlagBits(arg0, 2)) {
         pos.x = body->p[0].x - arg0->pos.x;
         pos.z = body->p[0].z - arg0->pos.z;
-        pos.y = func_800684CC(pos.x, 0.0f, pos.z);
+        pos.y = vec3LengthSq(pos.x, 0.0f, pos.z);
         if (pos.y > 625.0f && pos.y < 10000.0f) {
             pos.y = sqrtf(pos.y) + 10.0f;
         } else {

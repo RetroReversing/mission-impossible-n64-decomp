@@ -75,7 +75,7 @@ void updateCamera(u8, s16);
 void clearCameraMode(u16);
 f32 atan2Rad(f32, f32);
 f32 func_800673E0(f32);
-f32 func_800684CC(f32, f32, f32);
+f32 vec3LengthSq(f32, f32, f32);
 void func_80068368(f32 *);
 void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
@@ -254,7 +254,7 @@ void applyCameraMode(void) {
             C.eye.x -= C.look.x;
             C.eye.y -= C.look.y;
             C.eye.z -= C.look.z;
-            k = 100.0f / sqrtf(func_800684CC(C.eye.x, C.eye.y, C.eye.z));
+            k = 100.0f / sqrtf(vec3LengthSq(C.eye.x, C.eye.y, C.eye.z));
             C.eye.x *= k;
             C.eye.y *= k;
             C.eye.z *= k;

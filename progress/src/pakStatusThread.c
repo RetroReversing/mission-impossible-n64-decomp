@@ -1,0 +1,41 @@
+typedef struct { u8 chan; u8 on; } Msg;
+typedef struct { u8 b[0x68]; } PfsRec;
+s32 osRecvMesg(void *, void *, s32);
+s32 osSendMesg(void *, void *, s32);
+s32 func_800759C0(void *);
+s32 func_80075830(void *);
+extern u8 D_8008E722;
+extern u8 D_800A2B80[];
+extern PfsRec D_800A2F58[];
+extern u8 D_800A30F8[];
+extern s32 D_800A3100[];
+extern u8 D_800A3110[];
+static inline void lockPads(void) {
+    s32 dummy;
+
+    if (D_8008E722 != 0) {
+        osRecvMesg(D_800A2B80, &dummy, 1);
+    }
+}
+
+/* Thread body: waits for a pak request per channel (on = check pak, off = stop it), records the result, and releases the pad lock when the game is waiting on it. */ void pakStatusThread(void *unusedArg) {
+    Msg *request;
+
+    request = 0;
+    while (1) {
+        osRecvMesg(D_800A3110, &request, 1);
+        lockPads();
+        if (request->on == 1) {
+            D_800A3100[request->chan] = func_800759C0(&D_800A2F58[request->chan]);
+            if (D_800A3100[request->chan] == 0) {
+                D_800A30F8[request->chan] = 1;
+            } else {
+                D_800A30F8[request->chan] = 0;
+            }
+        } else {
+            D_800A3100[request->chan] = func_80075830(&D_800A2F58[request->chan]);
+            D_800A30F8[request->chan] = 0;
+        }
+        if (D_8008E722 != 0) { osSendMesg(D_800A2B80, 0, 0); }
+    }
+}

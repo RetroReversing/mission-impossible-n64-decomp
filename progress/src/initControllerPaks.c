@@ -22,7 +22,7 @@ extern u8 pakInitDone;
 extern s32 D_800A3100[];
 extern u8 D_800A3110[];
 extern u8 D_800A3128[];
-extern void func_8006EA04(void *);
+extern void pakStatusThread(void *);
 
 /* Initialises the controller paks once: detects each pad's pak, starts rumble paks, records the masks of rumble and bad paks, and starts the motor thread if needed. */ void initControllerPaks(void) {
     s32 queueMsg;
@@ -62,7 +62,7 @@ extern void func_8006EA04(void *);
     }
     if ((rumblePakMask != 0) && (motorThreadStarted == 0)) {
         osCreateMesgQueue(D_800A3110, D_800A3128, 1);
-        osCreateThread(D_800A2BA0, 8, func_8006EA04, 0, &motorThreadStarted, 0xA);
+        osCreateThread(D_800A2BA0, 8, pakStatusThread, 0, &motorThreadStarted, 0xA);
         osStartThread(D_800A2BA0);
         motorThreadStarted = 1;
     }

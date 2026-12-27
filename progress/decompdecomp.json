@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798339892.9382138,
- "revision": 2177,
+ "saved_at": 1798340122.0593002,
+ "revision": 2181,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -232,7 +232,7 @@
   },
   "430284:2147910860": {
    "vram": 2147910860,
-   "function": "func_800684CC",
+   "function": "vec3LengthSq",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G8",
@@ -597,11 +597,10 @@
    "matched_by": "manual-9d347915f7384f0d",
    "readable": true
   },
-  "func_80003E4C": {
+  "objSetMoveTarget": {
    "vram": 2147499596,
    "matched_by": "manual-22c736a6790944a8",
-   "readable": false,
-   "build": "src/main/func_80003E4C.c"
+   "readable": false
   },
   "func_80003F98": {
    "vram": 2147499928,
@@ -917,10 +916,10 @@
    "matched_by": "manual-b8447331f4ae4be9",
    "readable": false
   },
-  "func_8000B680": {
+  "setObjMoveProgress": {
    "vram": 2147530368,
    "matched_by": "manual-78da9cddd57d4d74",
-   "readable": false
+   "readable": true
   },
   "updateActorMotion": {
    "vram": 2147530716,
@@ -948,8 +947,7 @@
   "initEntityPath": {
    "vram": 2147531496,
    "matched_by": "manual-b8447331f4ae4be9",
-   "readable": true,
-   "build": "src/ai/initEntityPath.c"
+   "readable": true
   },
   "stopPathing": {
    "vram": 2147532812,
@@ -1650,8 +1648,7 @@
   "boxInViewCone": {
    "vram": 2147561076,
    "matched_by": "manual-7571884291e14a5f",
-   "readable": true,
-   "build": "src/collision/boxInViewCone.c"
+   "readable": true
   },
   "func_80013434": {
    "vram": 2147562548,
@@ -1783,8 +1780,7 @@
   "updateCamera": {
    "vram": 2147587936,
    "matched_by": "manual-0b1849257b9a434b",
-   "readable": true,
-   "build": "src/camera/updateCamera.c"
+   "readable": true
   },
   "clampCameraToWall": {
    "vram": 2147588916,
@@ -1831,8 +1827,7 @@
   "moveCameraAlongPath": {
    "vram": 2147603672,
    "matched_by": "manual-1e4fad85376a4bb4",
-   "readable": true,
-   "build": "src/camera/moveCameraAlongPath.c"
+   "readable": true
   },
   "func_8001D940": {
    "vram": 2147604800,
@@ -6097,10 +6092,10 @@
    "readable": false,
    "build": "src/main/func_8005E50C.c"
   },
-  "func_8005E534": {
+  "scriptAddCamAngleLimit": {
    "vram": 2147870004,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_8005E690": {
    "vram": 2147870352,
@@ -6169,8 +6164,7 @@
   "func_8005EE80": {
    "vram": 2147872384,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005EE80.c"
+   "readable": false
   },
   "func_8005EEF8": {
    "vram": 2147872504,
@@ -6456,8 +6450,7 @@
   "func_80060148": {
    "vram": 2147877192,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80060148.c"
+   "readable": false
   },
   "func_800601F8": {
    "vram": 2147877368,
@@ -6600,8 +6593,7 @@
   "func_80060C98": {
    "vram": 2147880088,
    "matched_by": "claude-haiku-78",
-   "readable": false,
-   "build": "src/main/func_80060C98.c"
+   "readable": false
   },
   "func_80060D48": {
    "vram": 2147880264,
@@ -7183,11 +7175,10 @@
    "readable": false,
    "build": "src/main/func_80068468.c"
   },
-  "func_800684CC": {
+  "vec3LengthSq": {
    "vram": 2147910860,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800684CC.c"
+   "readable": false
   },
   "func_800684F4": {
    "vram": 2147910900,
@@ -7663,11 +7654,10 @@
    "matched_by": "manual-bdb94524c03d448f",
    "readable": true
   },
-  "func_8006EA04": {
+  "pakStatusThread": {
    "vram": 2147936772,
    "matched_by": "manual-e9639d44530c4c80",
-   "readable": false,
-   "build": "src/main/func_8006EA04.c"
+   "readable": true
   },
   "startRumble": {
    "vram": 2147937124,
@@ -7851,11 +7841,10 @@
    "readable": false,
    "build": "src/main/voice_slot_restart.c"
   },
-  "Seq_UpdateVolPan": {
+  "seqUpdateVolPan": {
    "vram": 2147944292,
    "matched_by": "manual-51ac48c8e79247ea",
-   "readable": false,
-   "build": "src/main/Seq_UpdateVolPan.c"
+   "readable": true
   },
   "func_800708C8": {
    "vram": 2147944648,
@@ -8475,8 +8464,7 @@
   "osViSetSpecialFeatures": {
    "vram": 2147963088,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osViSetSpecialFeatures.c"
+   "readable": true
   },
   "osViBlack": {
    "vram": 2147963456,
@@ -9449,7 +9437,7 @@
   "main": "local_source_1267015352481",
   "func_80023670": "local_source_1267015352639",
   "func_800500A8": "local_source_1267015353054",
-  "func_800684CC": "local_source_1267015353551",
+  "vec3LengthSq": "local_source_1267015353551",
   "sqrt": "local_source_1267015354002"
  },
  "layout": [
@@ -9760,7 +9748,7 @@
    "status": "open"
   },
   {
-   "name": "func_80003E4C",
+   "name": "objSetMoveTarget",
    "vram": 2147499596,
    "size": 332,
    "status": "open"
@@ -10108,7 +10096,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000B680",
+   "name": "setObjMoveProgress",
    "vram": 2147530368,
    "size": 348,
    "status": "open"
@@ -15712,7 +15700,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005E534",
+   "name": "scriptAddCamAngleLimit",
    "vram": 2147870004,
    "size": 348,
    "status": "open"
@@ -16834,7 +16822,7 @@
    "status": "open"
   },
   {
-   "name": "func_800684CC",
+   "name": "vec3LengthSq",
    "vram": 2147910860,
    "size": 40,
    "status": "open"
@@ -17356,7 +17344,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006EA04",
+   "name": "pakStatusThread",
    "vram": 2147936772,
    "size": 352,
    "status": "open"
@@ -17566,7 +17554,7 @@
    "status": "open"
   },
   {
-   "name": "Seq_UpdateVolPan",
+   "name": "seqUpdateVolPan",
    "vram": 2147944292,
    "size": 356,
    "status": "open"
@@ -19776,6 +19764,12 @@
    "kind": "func"
   },
   {
+   "name": "objSetMoveTarget",
+   "address": 2147499596,
+   "size": 332,
+   "kind": "func"
+  },
+  {
    "name": "startEntityMove",
    "address": 2147500916,
    "size": 716,
@@ -19929,6 +19923,12 @@
    "name": "updatePathFollower",
    "address": 2147524040,
    "size": 1136,
+   "kind": "func"
+  },
+  {
+   "name": "setObjMoveProgress",
+   "address": 2147530368,
+   "size": 348,
    "kind": "func"
   },
   {
@@ -21444,6 +21444,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptAddCamAngleLimit",
+   "address": 2147870004,
+   "size": 348,
+   "kind": "func"
+  },
+  {
    "name": "scriptAttachActor",
    "address": 2147871472,
    "size": 412,
@@ -21630,6 +21636,12 @@
    "kind": "func"
   },
   {
+   "name": "vec3LengthSq",
+   "address": 2147910860,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "angleDiffDeg",
    "address": 2147910932,
    "size": 100,
@@ -21810,6 +21822,12 @@
    "kind": "func"
   },
   {
+   "name": "pakStatusThread",
+   "address": 2147936772,
+   "size": 352,
+   "kind": "func"
+  },
+  {
    "name": "startRumble",
    "address": 2147937124,
    "size": 100,
@@ -21870,7 +21888,7 @@
    "kind": "func"
   },
   {
-   "name": "Seq_UpdateVolPan",
+   "name": "seqUpdateVolPan",
    "address": 2147944292,
    "size": 356,
    "kind": "func"
@@ -27162,7 +27180,7 @@
   },
   {
    "address": 2148070420,
-   "type": "s32 *",
+   "type": "__OSViContext *",
    "source": "match"
   },
   {
@@ -29312,7 +29330,7 @@
   },
   {
    "address": 2148151644,
-   "type": "ALV *",
+   "type": "Voice *",
    "source": "match"
   },
   {
@@ -29627,7 +29645,7 @@
   },
   {
    "address": 2148177080,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -30747,6 +30765,8 @@
   "osEPiRawStartDma": "disk",
   "osEepromRead": "save",
   "osSpTaskLoad": "gfx",
+  "osViSetSpecialFeatures": "gfx",
+  "pakStatusThread": "disk",
   "pathCellContains": "ai",
   "pathCellCost": "ai",
   "pathCellsBlocked": "ai",
@@ -30789,6 +30809,7 @@
   "runTaskScheduler": "ai",
   "saveMenuCursor": "menu",
   "screenToRay": "camera",
+  "scriptAddCamAngleLimit": "camera",
   "scriptAddEffect": "ai",
   "scriptAttachActor": "ai",
   "scriptCamTransition": "camera",
@@ -30798,6 +30819,7 @@
   "scriptStartActorPairCam": "camera",
   "selectMenuSubItem": "menu",
   "seqLoadEnvelope": "audio",
+  "seqUpdateVolPan": "audio",
   "setCamFollowGoal": "camera",
   "setCameraPathActive": "camera",
   "setCameraRail": "camera",
@@ -30808,6 +30830,7 @@
   "setInteractorField": "ai",
   "setMessage": "hud",
   "setMusicTrack": "audio",
+  "setObjMoveProgress": "ai",
   "setObjRotation": "ai",
   "setSightTarget": "collision",
   "setSubtitle": "gfx",
@@ -30850,6 +30873,7 @@
   "updateArcProjectile": "collision",
   "updateAudioVoices": "audio",
   "updateAxisReversal": "collision",
+  "updateBlinkTimers": "hud",
   "updateCamera": "camera",
   "updateCameraMatrices": "camera",
   "updateCameraMode": "camera",

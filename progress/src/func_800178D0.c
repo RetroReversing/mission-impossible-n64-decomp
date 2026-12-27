@@ -93,7 +93,7 @@ Obj *getPlayer(void);
 f32 atan2Rad(f32, f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
-f32 func_800684CC(f32, f32, f32);
+f32 vec3LengthSq(f32, f32, f32);
 s32 func_8006BEC4(void);
 s32 getFrameCount(void);
 f32 func_80073A30(f32);
@@ -279,14 +279,14 @@ void func_800178D0(void) {
             C.flags |= 1;
             move_eye(5, C.actor->x, C.obj->pos.y + 70.0f, C.actor->z);
             updateCamera(1, C.steps2);
-            dist = sqrtf(func_800684CC(C.lookTo.x - C.eyeTo.x, 0.0f, C.lookTo.z - C.eyeTo.z));
+            dist = sqrtf(vec3LengthSq(C.lookTo.x - C.eyeTo.x, 0.0f, C.lookTo.z - C.eyeTo.z));
             if (dist > C.near.z) {
                 f32 k = C.near.z / dist;
                 C.lookTo.x = C.obj->pos.x + k * (C.lookTo.x - C.obj->pos.x);
                 C.lookTo.y = C.obj->pos.y + C.near.y;
                 C.lookTo.z = C.obj->pos.z + k * (C.lookTo.z - C.obj->pos.z);
             }
-            dist = func_800684CC(C.look.x - C.lookTo.x, C.look.y - C.lookTo.y, C.look.z - C.lookTo.z);
+            dist = vec3LengthSq(C.look.x - C.lookTo.x, C.look.y - C.lookTo.y, C.look.z - C.lookTo.z);
             set_yaw();
             if (dist < 10000.0f) {
                 clearCameraMode(2);

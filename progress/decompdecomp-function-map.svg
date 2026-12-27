@@ -170,7 +170,7 @@
 <g><title>turnToAngle: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003E4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetMoveTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80003F98: {&#x27;matched&#x27;: 1}</title>
@@ -344,7 +344,7 @@
 <g><title>func_8000AC90: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000B680: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjMoveProgress: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateActorMotion: {&#x27;matched&#x27;: 1}</title>
@@ -3146,7 +3146,7 @@
 <g><title>func_8005E50C: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E534: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptAddCamAngleLimit: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005E690: {&#x27;matched&#x27;: 1}</title>
@@ -3707,7 +3707,7 @@
 <g><title>func_80068468: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800684CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>vec3LengthSq: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800684F4: {&#x27;matched&#x27;: 1}</title>
@@ -3968,7 +3968,7 @@
 <g><title>initControllers: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006EA04: {&#x27;matched&#x27;: 1}</title>
+<g><title>pakStatusThread: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startRumble: {&#x27;matched&#x27;: 1}</title>
@@ -4073,7 +4073,7 @@
 <g><title>voice_slot_restart: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>Seq_UpdateVolPan: {&#x27;matched&#x27;: 1}</title>
+<g><title>seqUpdateVolPan: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800708C8: {&#x27;matched&#x27;: 1}</title>

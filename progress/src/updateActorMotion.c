@@ -6,12 +6,12 @@ typedef struct { char pad0[8]; Motion *motion; char padC[6]; u8 mode12; } Obj;
 s32 objHasFlags(void *, s32);
 void objClearFlags(void *, s32);
 void turnToAngle(void *, s16, s16);
-void func_80003E4C(void *, void *, s16);
+void objSetMoveTarget(void *, void *, s16);
 void updatePathFollower(void *);
 void func_8000AC90(void *);
 void func_8000A238(void *);
 f32 atan2Rad(f32, f32);
-f32 func_800684CC(f32, f32, f32);
+f32 vec3LengthSq(f32, f32, f32);
 f32 sqrtf(f32);
 
 /* Moves an actor that has a motion block: walks its path when mode 1, otherwise dispatches on the path kind. */
@@ -34,11 +34,11 @@ void updateActorMotion(void *actor) {
                     step.x = motion->points[1].x - motion->points[0].x;
                     step.y = motion->points[1].y - motion->points[0].y;
                     step.z = motion->points[1].z - motion->points[0].z;
-                    stepLen = sqrtf(func_800684CC(step.x, step.y, step.z));
+                    stepLen = sqrtf(vec3LengthSq(step.x, step.y, step.z));
                     if (step.x != 0.0f || step.z != 0.0f) {
                         turnToAngle(actor, -(atan2Rad(step.z, step.x) * 180.0f / 3.14159265358979323846), 100);
                     }
-                    func_80003E4C(actor, &motion->points[1], stepLen * motion->speed / motion->segTime);
+                    objSetMoveTarget(actor, &motion->points[1], stepLen * motion->speed / motion->segTime);
                 }
             }
         } else if (((Obj *) actor)->motion->pathKind == -1) {

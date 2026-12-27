@@ -1596,7 +1596,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:058790380fa8de5a1ce5db915a0400d46063b7fe75f38b58bfb6d6360f55abf9"
  },
  {
-  "function": "func_800684CC",
+  "function": "vec3LengthSq",
   "text": "Best score 100. Target: mul.s fv0=a0*a0; nop; mul.s fa1=a1*a1; mtc1 a2->ft0; mtc1 a2->ft1; nop; mul.s fv1=ft0*ft1; add.s; jr; add.s (delay). Candidate always adds one extra leading nop before the first mul.s, and the target's second nop matches. Tried: plain expression, split sum with temps a/b/c, a+c grouping. All score 100 with identical diff. Next step: find a source shape that avoids the leading nop (e.g. arg2 used via separate float conversions, or a different param type for arg2 such as an int-typed bit-pattern), untested.",
   "by": "claude-haiku-78",
   "created_at": 1797183318.609142,
@@ -3125,7 +3125,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:7de1b3896285533bb7f29fc781c6c4ce4590124e1028d4b5a4902a7d10b010c3"
  },
  {
-  "function": "func_8006EA04",
+  "function": "pakStatusThread",
   "text": "Best 2989 (66%) at revision 50907d58cfb57bea60e1 (the m2c draft with u8 temp, explicit pointer offsets). Target frame is 0x30 (ours 0x28); target saves s0,s1,s2 and keeps constant 1 in s2 across calls, and computes D_800A3100 and D_800A2F58 addresses into s0/s1 up front (lui/addiu), while ours recomputes them with lui in each arm. Adding an unused s32 local (sp14) did not change the score. Next step: make the loop-invariant addresses locals (e.g. char *motor = D_800A2F58; s32 *tbl = D_800A3100) so the compiler hoists them into s0/s1, and use an `s32 one = 1` temp for the constant compare.\nextra unused s32 local sp14 for frame size\nno change (2989)",
   "by": "claude-haiku-78",
   "created_at": 1797198989.692296,
@@ -3168,7 +3168,7 @@
   "score_after": 3660
  },
  {
-  "function": "Seq_UpdateVolPan",
+  "function": "seqUpdateVolPan",
   "text": "Best 135 (98.4%) at revision e19836098cfdb419b17e. Source: p=u8*; vol=((u32)p[B4]*p[BC]*p[B3]*(s16)p[96])>>13; clamp 0x7FFF; scale = (u16 p[9E]==0)?D_800A3176:D_800A3174; vol=vol*scale; t=(s32)p[C]; vol>>=15; if(t!=-1) vol=(vol*t)/(u32)p[18]; if(vol!=(u16)p[98]){p[98]=vol; alSynSetVol(D_800A94B8, D_800A315C+arg1*0x1C,(s16)vol,D_800A3170);} pan: pan=(s32)(p[B5]*(s16)p[A8])>>7; pan&=0x7F; if p[B5]!=p[B6]: p[B6]=pan; alSynSetPan(...). Splitting vol*scale and the t load into separate statements fixed the delay-slot srl (340->135).\nRemaining diff: target stores sh $v1,0x98 after the subu/sll address computation, before jal; mine stores before. Tried: slot temp (555), arg order arg1*0x1C+D_800A315C (801, regalloc broke), pan split (no change), store after call (801).\nNext step: try pan-path register choice (target keeps andi result in $v1 and does move a2,v1 before sb) and compiler_experiments for the sh placement.",
   "by": "claude-haiku-79",
   "created_at": 1797199091.4811351,
@@ -3597,7 +3597,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:498a113597193d110a511fec12ff36bc547e46082e16b207c07503c43c629ba7"
  },
  {
-  "function": "func_80003E4C",
+  "function": "objSetMoveTarget",
   "text": "Best 125 (revision 632874c465c2d0c4ffd4). Tried sign-extending arg2 into an s32 local once: same 125, same extra `sll $v0,$a3,0x10`, so the cast is not the cause. Dropping the unused f32 parameter gave 140. The target keeps arg2 in $a2 and sign-extends into $a3 for the test; mine keeps the value in $a3 and re-extends it. Next step: try the `unused_parameter` as an int or as the first conversion source (arg2 could be the second parameter slot), or check whether the target's second sll comes from `(arg2 * 0x3C) / 100` being computed on the sign-extended value via a separate temporary.\nsign-extend arg2 once into s32 local v\nno effect; 125, same extra sll and register order",
   "by": "claude-haiku-79",
   "created_at": 1797206284.1126652,
@@ -3615,7 +3615,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d62bc9a705d18d12a5d77a082f1d65ca3acc849ad977775908deffb5a1d45a91"
  },
  {
-  "function": "func_8000B680",
+  "function": "setObjMoveProgress",
   "text": "Best 2532 at revision e4463995eb88cbdbbcf0 (plain-C draft with struct casts). Target call layout to reproduce: func_800684CC gets (a0, a1 unset, a2 = bits of fv0 via mfc1, a3 unset) and stack args at 0x10 (= (f32) (s16[6]-s16[0])), 0x14 (= (f32)(s16[8]-s16[2])), 0x18 (= same bits as a2). So the three differences are float values passed through the integer arg slots, and the prototype is not 6 f32 args. Also no sqrtf call: the target does sqrt.s inline and a self-compare (var != var) to call func_80073A30 only on NaN. The div-by-zero traps (break 7 / break 6) are the compiler's own checks, so the division is a plain s32 / s32. Next step: write func_800684CC with an s32-typed prototype and bit-cast the three floats via a union, and replace sqrtf with (f32) sqrt via __builtin-free code (x = sqrt(...) with the NaN branch).\nplain struct-cast draft with sqrtf and 6-f32 prototype\n2532, the call argument layout differs",
   "by": "claude-haiku-78",
   "created_at": 1797206331.5338361,
