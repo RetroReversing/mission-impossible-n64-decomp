@@ -22,7 +22,7 @@ static inline void toCell(Cell *c) {
     c->y = c->x + c->z * pathGridOriginX.w;
 }
 
-void func_80021B54(Box *arg0, u8 arg1) {
+void pathBoxSetBlocked(Box *arg0, u8 arg1) {
     Cell lo;
     Cell hi;
     V3 mid;

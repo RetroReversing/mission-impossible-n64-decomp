@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void actorClearBoxFlag1(void *); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
-M2C_UNK releaseActorResource(s32);                         /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_80060040(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
+/* Script command: clears flag 0x01 of the path box of the actor of the interactor whose id is on the script stack. */ void scriptClearInteractorBoxFlag1(void *obj, M2C_UNK script) {
+    s32 interactors;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    releaseActorResource(getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2))));
+    interactors = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
+    actorClearBoxFlag1(getActor(findInteractor(interactors, scriptStackTop(script, 2))));
 }

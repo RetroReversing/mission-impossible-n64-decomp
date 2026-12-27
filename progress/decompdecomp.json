@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798352561.337971,
- "revision": 2509,
+ "saved_at": 1798352763.186422,
+ "revision": 2515,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -622,11 +622,10 @@
    "readable": false,
    "build": "src/main/func_800040FC.c"
   },
-  "func_8000411C": {
+  "actorStampFrame": {
    "vram": 2147500316,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000411C.c"
+   "readable": false
   },
   "getObjAgeSeconds": {
    "vram": 2147500356,
@@ -1900,35 +1899,30 @@
    "matched_by": "manual-04af2a889926413f",
    "readable": false
   },
-  "func_80020768": {
+  "actorClearPathBlock": {
    "vram": 2147616616,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80020768.c"
+   "readable": false
   },
-  "func_800207A0": {
+  "blockActorPathBox": {
    "vram": 2147616672,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800207A0.c"
+   "readable": true
   },
-  "func_800207D8": {
+  "actorDisablePathBox": {
    "vram": 2147616728,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800207D8.c"
+   "readable": false
   },
-  "func_8002081C": {
+  "clearActorPathBoxFlag4": {
    "vram": 2147616796,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8002081C.c"
+   "readable": true
   },
-  "func_80020850": {
+  "actorClearBoxFlag1": {
    "vram": 2147616848,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80020850.c"
+   "readable": false
   },
   "func_80020864": {
    "vram": 2147616868,
@@ -1967,7 +1961,7 @@
    "matched_by": "manual-b227fba303c243a9",
    "readable": false
   },
-  "func_80021B54": {
+  "pathBoxSetBlocked": {
    "vram": 2147621716,
    "matched_by": "manual-b227fba303c243a9",
    "readable": false
@@ -2113,7 +2107,7 @@
   "setMenuPendingFlag4": {
    "vram": 2147644028,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setMenuFlagA": {
    "vram": 2147644080,
@@ -4745,11 +4739,10 @@
    "readable": false,
    "build": "src/main/func_80055B60.c"
   },
-  "func_80055B7C": {
+  "radarSetCenterBody": {
    "vram": 2147834748,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80055B7C.c"
+   "readable": false
   },
   "func_80055B88": {
    "vram": 2147834760,
@@ -5697,10 +5690,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005D8FC": {
+  "scriptOtherActorRemoveFromRadar": {
    "vram": 2147866876,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005D954": {
    "vram": 2147866964,
@@ -5881,23 +5874,20 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005EF98": {
+  "scriptClearInteractorPathBlock": {
    "vram": 2147872664,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005EF98.c"
+   "readable": true
   },
-  "func_8005EFF0": {
+  "scriptOtherActorBlockPath": {
    "vram": 2147872752,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005EFF0.c"
+   "readable": true
   },
-  "func_8005F048": {
+  "scriptClearInteractorBoxFlag1": {
    "vram": 2147872840,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F048.c"
+   "readable": true
   },
   "scriptSetActorMode": {
    "vram": 2147872928,
@@ -5929,11 +5919,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005F304": {
+  "scriptStampInteractorFrame": {
    "vram": 2147873540,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F304.c"
+   "readable": true
   },
   "scriptSpawnEffect": {
    "vram": 2147873628,
@@ -6113,16 +6102,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005FFE8": {
+  "scriptLoadInteractorBank": {
    "vram": 2147876840,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005FFE8.c"
+   "readable": true
   },
-  "func_80060040": {
+  "scriptOtherActorReleaseResource": {
    "vram": 2147876928,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "scriptMoveActorToPoint": {
    "vram": 2147877016,
@@ -6191,11 +6179,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800607A4": {
+  "scriptDisableInteractorPathBox": {
    "vram": 2147878820,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800607A4.c"
+   "readable": true
   },
   "scriptPlaySfx": {
    "vram": 2147878908,
@@ -6255,11 +6242,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80060C40": {
+  "scriptOtherActorClearPathFlag": {
    "vram": 2147880000,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80060C40.c"
+   "readable": true
   },
   "scriptMoveActorToSpotPos": {
    "vram": 2147880088,
@@ -6280,8 +6266,7 @@
   "func_80060DD4": {
    "vram": 2147880404,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80060DD4.c"
+   "readable": false
   },
   "scriptSnapActorToFloor": {
    "vram": 2147880492,
@@ -9269,7 +9254,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000411C",
+   "name": "actorStampFrame",
    "vram": 2147500316,
    "size": 40,
    "status": "open"
@@ -10739,31 +10724,31 @@
    "status": "open"
   },
   {
-   "name": "func_80020768",
+   "name": "actorClearPathBlock",
    "vram": 2147616616,
    "size": 56,
    "status": "open"
   },
   {
-   "name": "func_800207A0",
+   "name": "blockActorPathBox",
    "vram": 2147616672,
    "size": 56,
    "status": "open"
   },
   {
-   "name": "func_800207D8",
+   "name": "actorDisablePathBox",
    "vram": 2147616728,
    "size": 68,
    "status": "open"
   },
   {
-   "name": "func_8002081C",
+   "name": "clearActorPathBoxFlag4",
    "vram": 2147616796,
    "size": 52,
    "status": "open"
   },
   {
-   "name": "func_80020850",
+   "name": "actorClearBoxFlag1",
    "vram": 2147616848,
    "size": 20,
    "status": "open"
@@ -10811,7 +10796,7 @@
    "status": "open"
   },
   {
-   "name": "func_80021B54",
+   "name": "pathBoxSetBlocked",
    "vram": 2147621716,
    "size": 1756,
    "status": "open"
@@ -13979,7 +13964,7 @@
    "status": "open"
   },
   {
-   "name": "func_80055B7C",
+   "name": "radarSetCenterBody",
    "vram": 2147834748,
    "size": 12,
    "status": "open"
@@ -15059,7 +15044,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005D8FC",
+   "name": "scriptOtherActorRemoveFromRadar",
    "vram": 2147866876,
    "size": 88,
    "status": "open"
@@ -15275,19 +15260,19 @@
    "status": "open"
   },
   {
-   "name": "func_8005EF98",
+   "name": "scriptClearInteractorPathBlock",
    "vram": 2147872664,
    "size": 88,
    "status": "open"
   },
   {
-   "name": "func_8005EFF0",
+   "name": "scriptOtherActorBlockPath",
    "vram": 2147872752,
    "size": 88,
    "status": "open"
   },
   {
-   "name": "func_8005F048",
+   "name": "scriptClearInteractorBoxFlag1",
    "vram": 2147872840,
    "size": 88,
    "status": "open"
@@ -15329,7 +15314,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F304",
+   "name": "scriptStampInteractorFrame",
    "vram": 2147873540,
    "size": 88,
    "status": "open"
@@ -15533,13 +15518,13 @@
    "status": "open"
   },
   {
-   "name": "func_8005FFE8",
+   "name": "scriptLoadInteractorBank",
    "vram": 2147876840,
    "size": 88,
    "status": "open"
   },
   {
-   "name": "func_80060040",
+   "name": "scriptOtherActorReleaseResource",
    "vram": 2147876928,
    "size": 88,
    "status": "open"
@@ -15623,7 +15608,7 @@
    "status": "open"
   },
   {
-   "name": "func_800607A4",
+   "name": "scriptDisableInteractorPathBox",
    "vram": 2147878820,
    "size": 88,
    "status": "open"
@@ -15695,7 +15680,7 @@
    "status": "open"
   },
   {
-   "name": "func_80060C40",
+   "name": "scriptOtherActorClearPathFlag",
    "vram": 2147880000,
    "size": 88,
    "status": "open"
@@ -19357,6 +19342,12 @@
    "kind": "func"
   },
   {
+   "name": "actorStampFrame",
+   "address": 2147500316,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "getObjAgeSeconds",
    "address": 2147500356,
    "size": 132,
@@ -20383,6 +20374,36 @@
    "kind": "func"
   },
   {
+   "name": "actorClearPathBlock",
+   "address": 2147616616,
+   "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "blockActorPathBox",
+   "address": 2147616672,
+   "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "actorDisablePathBox",
+   "address": 2147616728,
+   "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "clearActorPathBoxFlag4",
+   "address": 2147616796,
+   "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "actorClearBoxFlag1",
+   "address": 2147616848,
+   "size": 20,
+   "kind": "func"
+  },
+  {
    "name": "setActorMode",
    "address": 2147616888,
    "size": 24,
@@ -20398,6 +20419,12 @@
    "name": "updateAxisReversal",
    "address": 2147617192,
    "size": 436,
+   "kind": "func"
+  },
+  {
+   "name": "pathBoxSetBlocked",
+   "address": 2147621716,
+   "size": 1756,
    "kind": "func"
   },
   {
@@ -22165,6 +22192,12 @@
    "kind": "func"
   },
   {
+   "name": "radarSetCenterBody",
+   "address": 2147834748,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "radarAddBody",
    "address": 2147834888,
    "size": 136,
@@ -23041,6 +23074,24 @@
    "kind": "func"
   },
   {
+   "name": "scriptClearInteractorPathBlock",
+   "address": 2147872664,
+   "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "scriptOtherActorBlockPath",
+   "address": 2147872752,
+   "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "scriptClearInteractorBoxFlag1",
+   "address": 2147872840,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "scriptSetActorMode",
    "address": 2147872928,
    "size": 120,
@@ -23068,6 +23119,12 @@
    "name": "scriptRemoveInteractorWeapon",
    "address": 2147873448,
    "size": 92,
+   "kind": "func"
+  },
+  {
+   "name": "scriptStampInteractorFrame",
+   "address": 2147873540,
+   "size": 88,
    "kind": "func"
   },
   {
@@ -23149,6 +23206,18 @@
    "kind": "func"
   },
   {
+   "name": "scriptLoadInteractorBank",
+   "address": 2147876840,
+   "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "scriptOtherActorReleaseResource",
+   "address": 2147876928,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "scriptMoveActorToPoint",
    "address": 2147877016,
    "size": 176,
@@ -23209,6 +23278,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptDisableInteractorPathBox",
+   "address": 2147878820,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "scriptPlaySfx",
    "address": 2147878908,
    "size": 184,
@@ -23239,6 +23314,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptOtherActorClearPathFlag",
+   "address": 2147880000,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "scriptMoveActorToSpotPos",
    "address": 2147880088,
    "size": 176,
@@ -23248,6 +23329,12 @@
    "name": "scriptSetInteractorParam",
    "address": 2147880292,
    "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetInteractorRadarCenter",
+   "address": 2147880404,
+   "size": 88,
    "kind": "func"
   },
   {
@@ -34036,6 +34123,7 @@
   "beginCameraTransition": "camera",
   "beginFrameDl": "gfx",
   "blastNearbyActors": "ai",
+  "blockActorPathBox": "ai/path",
   "boxInViewCone": "collision",
   "boxOverlapsSlope": "collision",
   "boxOverlapsSlopeZ": "collision",
@@ -34078,6 +34166,7 @@
   "checkMethodAccess": "ai",
   "checkSightCondition": "ai",
   "clampCameraToWall": "camera",
+  "clearActorPathBoxFlag4": "ai/path",
   "clearAudioDmaQueue": "audio",
   "clearCameraMode": "camera",
   "clearMenuItemStates": "menu",
@@ -34452,6 +34541,7 @@
   "scriptAddCamAngleLimit": "camera",
   "scriptAddCollisionSlots": "collision",
   "scriptAddEffect": "ai",
+  "scriptAddInteractorRadarBody": "ai/script",
   "scriptAddRadarBlip": "ai",
   "scriptAddWall": "collision",
   "scriptAdjustActorSlot": "ai/script",
@@ -34464,10 +34554,13 @@
   "scriptCameraSetFollowGoal": "ai",
   "scriptCheckActorValue": "ai/script",
   "scriptCheckAttackHit": "ai",
+  "scriptClearInteractorBoxFlag1": "ai/script",
   "scriptClearInteractorLink": "ai/script",
+  "scriptClearInteractorPathBlock": "ai/script",
   "scriptClearObjFlags": "ai/script",
   "scriptCollectInteractor": "ai/script",
   "scriptDeactivateActor": "ai",
+  "scriptDisableInteractorPathBox": "ai/script",
   "scriptDumpStack": "ai/script",
   "scriptEntityPath": "ai",
   "scriptFindActorTask": "ai",
@@ -34496,12 +34589,17 @@
   "scriptIsInteractorInRect": "ai/script",
   "scriptIsInteractorLinkUnset": "ai/script",
   "scriptKeepInteractorsAtRange": "ai",
+  "scriptLoadInteractorBank": "ai/script",
   "scriptMoveActorToPoint": "ai",
   "scriptMoveActorToPoint2": "ai",
   "scriptMoveActorToSpot": "ai",
   "scriptMoveActorToSpotPos": "ai",
   "scriptNextActorTask": "ai",
+  "scriptOtherActorBlockPath": "ai/script",
+  "scriptOtherActorClearPathFlag": "ai/script",
   "scriptOtherActorHasTarget": "ai/script",
+  "scriptOtherActorReleaseResource": "ai/script",
+  "scriptOtherActorRemoveFromRadar": "ai/script",
   "scriptOtherActorSetFlag800": "ai/script",
   "scriptOtherActorUpdateMotion": "ai/script",
   "scriptOtherActorValueZero": "ai/script",
@@ -34566,6 +34664,7 @@
   "scriptSpawnTask": "ai/script",
   "scriptStackPush": "ai/script",
   "scriptStackTop": "ai/script",
+  "scriptStampInteractorFrame": "ai/script",
   "scriptStartActorPairCam": "camera",
   "scriptStartActorTask": "ai",
   "scriptStartCamPath": "ai/script",
@@ -34605,6 +34704,7 @@
   "setInteractorField": "ai",
   "setMenuCursor": "menu",
   "setMenuItemTextStyle": "menu",
+  "setMenuPendingFlag4": "gfx",
   "setMessage": "hud",
   "setMusicTrack": "audio",
   "setObjBoundsBox": "gfx",

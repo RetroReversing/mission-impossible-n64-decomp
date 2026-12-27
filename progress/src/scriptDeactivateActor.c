@@ -2,7 +2,7 @@ void objSetFlags(void *, s32);
 s32 objHasFlags(void *, s32);
 s32 objClearFlags(s32, s32);
 s32 pathCellIndexAt(s32);
-s32 func_80021B54(s32, s32);
+s32 pathBoxSetBlocked(s32, s32);
 s32 findInteractor(s32, s32);
 s32 getActor(s32);
 int getInteractorList(char *);
@@ -23,7 +23,7 @@ extern u8 *pathCellFlagGrid;
             cellFlags = pathCellFlagGrid + (pathCellIndexAt(actor + 0x18) & 0xFFFF);
             *cellFlags &= 0xFB;
         } else if (actorType == 1) {
-            func_80021B54(*(s32 *)(actor + 4), 0);
+            pathBoxSetBlocked(*(s32 *)(actor + 4), 0);
         }
         objClearFlags(actor, 2);
         objSetFlags((void *) actor, 0x20);

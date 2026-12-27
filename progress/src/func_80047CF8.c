@@ -89,7 +89,7 @@ void clearBankSlotsCache(void);
 void func_800551E0(s32);
 void func_80055204(void);
 s8 checkMenuEntries(void);
-void func_80055B7C(Obj *);
+void radarSetCenterBody(Obj *);
 void func_80055BA0(void);
 void func_80055BD0(void);
 void func_8005A330(void);
@@ -290,7 +290,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     drawBlank();
     D_80089928 = 0;
     last = getFrameCount() - 1;
-    func_80055B7C(getPlayer());
+    radarSetCenterBody(getPlayer());
     while (1) {
         pollMenuButtons();
         updateSoundSlots();

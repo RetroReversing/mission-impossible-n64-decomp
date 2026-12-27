@@ -14,7 +14,7 @@
 /* identical to func_80070A70 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80098240_code_8006BD80 in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80046FA0 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80020850 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to actorClearBoxFlag1 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802BAF90 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800706F0 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_803D6170 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */

@@ -188,7 +188,7 @@
 <g><title>func_800040FC: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000411C: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStampFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getObjAgeSeconds: {&#x27;matched&#x27;: 1}</title>
@@ -923,19 +923,19 @@
 <g><title>func_800200B0: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80020768: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorClearPathBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800207A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>blockActorPathBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800207D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorDisablePathBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002081C: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearActorPathBoxFlag4: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80020850: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorClearBoxFlag1: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80020864: {&#x27;matched&#x27;: 1}</title>
@@ -959,7 +959,7 @@
 <g><title>func_80021504: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80021B54: {&#x27;matched&#x27;: 1}</title>
+<g><title>pathBoxSetBlocked: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>isWithinAimCone: {&#x27;matched&#x27;: 1}</title>
@@ -2543,7 +2543,7 @@
 <g><title>func_80055B60: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055B7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>radarSetCenterBody: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80055B88: {&#x27;matched&#x27;: 1}</title>
@@ -3191,13 +3191,13 @@
 <g><title>scriptSetInteractorTargetValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005EF98: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptClearInteractorPathBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005EFF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptOtherActorBlockPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F048: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptClearInteractorBoxFlag1: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSetActorMode: {&#x27;matched&#x27;: 1}</title>
@@ -3218,7 +3218,7 @@
 <g><title>scriptRemoveInteractorWeapon: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F304: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStampInteractorFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSpawnEffect: {&#x27;matched&#x27;: 1}</title>
@@ -3320,10 +3320,10 @@
 <g><title>scriptSetStageTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FFE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptLoadInteractorBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060040: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptOtherActorReleaseResource: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptMoveActorToPoint: {&#x27;matched&#x27;: 1}</title>
@@ -3365,7 +3365,7 @@
 <g><title>scriptSetRecordByte: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800607A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptDisableInteractorPathBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptPlaySfx: {&#x27;matched&#x27;: 1}</title>
@@ -3401,7 +3401,7 @@
 <g><title>scriptStartMoveToSpot: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060C40: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptOtherActorClearPathFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptMoveActorToSpotPos: {&#x27;matched&#x27;: 1}</title>
@@ -3413,7 +3413,7 @@
 <g><title>scriptSetInteractorParam: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060DD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorRadarCenter: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptSnapActorToFloor: {&#x27;matched&#x27;: 1}</title>

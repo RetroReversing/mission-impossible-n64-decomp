@@ -1,7 +1,7 @@
 typedef struct { s16 x0, y0, z0, x1, y1, z1; } Box;
 typedef struct { u8 p0[0x18]; f32 x, y, z; u8 p1[0x20]; f32 ang; } Src;
 typedef struct { s32 id; s16 x0, y0, z0, x1, y1, z1; u8 p1[0x98]; Src *src; } Obj;
-void func_80021B54(Obj *, s32);
+void pathBoxSetBlocked(Obj *, s32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 extern Box *objBoundsTable;
 
@@ -11,7 +11,7 @@ extern Box *objBoundsTable;
 void updateObjBounds(Obj *obj) {
     Box *b = &objBoundsTable[obj->id];
     f32 x, y, z;
-    func_80021B54(obj, 0);
+    pathBoxSetBlocked(obj, 0);
     x = b->x0; y = b->y0; z = b->z0;
     rotateVec2Deg(obj->src->ang, &x, &z);
     obj->x0 = x + obj->src->x;
@@ -25,5 +25,5 @@ void updateObjBounds(Obj *obj) {
     if (obj->y0 < edge) { obj->y1 = edge; } else { obj->y1 = obj->y0; obj->y0 = edge; } }
     { f32 edge = z + obj->src->z;
     if (obj->z0 < edge) { obj->z1 = edge; } else { obj->z1 = obj->z0; obj->z0 = edge; } }
-    func_80021B54(obj, 1);
+    pathBoxSetBlocked(obj, 1);
 }

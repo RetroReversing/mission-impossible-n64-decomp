@@ -7,7 +7,7 @@ void radarLoadBlip(s16);
 void func_80023670(s32);
 void func_80023684(f32);
 s32 func_80055B88(void);
-void func_80055B7C(s32);
+void radarSetCenterBody(s32);
 void setCameraTrack(s16);
 u16 getButtonsPressed(void);
 u16 func_8000EB20(void);
@@ -102,7 +102,7 @@ void func_800421BC(s32 arg0) {
                 if (savedCamState == 0) {
                     savedCamState = func_80055B88();
                 }
-                func_80055B7C(0);
+                radarSetCenterBody(0);
                 setCameraTrack(1);
                 D_80089424 = 1;
             }
@@ -112,7 +112,7 @@ void func_800421BC(s32 arg0) {
             if (savedCamState == 0) {
                 savedCamState = func_80055B88();
             }
-            func_80055B7C(0);
+            radarSetCenterBody(0);
             setCameraTrack(2);
             D_80089424 = 1;
         }
@@ -181,7 +181,7 @@ void func_800421BC(s32 arg0) {
                             if (savedCamState == 0) {
                                 savedCamState = func_80055B88();
                             }
-                            func_80055B7C(0);
+                            radarSetCenterBody(0);
                             setCameraTrack(1);
                         } else if (weaponRecords[lastActiveSlot].kind == 0x26) {
                             func_80023670(0);
@@ -189,12 +189,12 @@ void func_800421BC(s32 arg0) {
                             if (savedCamState == 0) {
                                 savedCamState = func_80055B88();
                             }
-                            func_80055B7C(0);
+                            radarSetCenterBody(0);
                             setCameraTrack(2);
                         } else if (func_8000EB20() & 0x40) {
                             func_8003C4EC(1);
                             clearCameraMode(0x40);
-                            func_80055B7C(savedCamState);
+                            radarSetCenterBody(savedCamState);
                             savedCamState = 0;
                         }
                     }

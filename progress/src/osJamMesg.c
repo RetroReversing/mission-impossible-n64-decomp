@@ -59,7 +59,7 @@
 /* identical to func_8005E0A0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800737D0 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800207A0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to blockActorPathBox in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in TARZAN (local match library) (matched), with its names changed by decompdecomp */

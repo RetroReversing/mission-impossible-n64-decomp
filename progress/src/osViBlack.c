@@ -38,7 +38,7 @@
 /* identical to func_80024EF0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006AD70 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802BA0E0 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800207A0 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
+/* identical to blockActorPathBox in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80069D90 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8029A580_code_802892D8 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViBlack in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
