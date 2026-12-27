@@ -35,7 +35,7 @@ void func_8003C32C(s32);
 u8 func_8003C348(s32);
 V3 *func_8003C540(void);
 void func_8003C728(u8);
-void func_8003C86C(void);
+void updateShooterHeight(void);
 void func_8003C9C0(V3 *, s32);
 u8 func_8003D0F4(void);
 Actor *getPlayer(void);
@@ -69,7 +69,7 @@ void func_800007BC(Actor *a) {
     advanceAnimTracks(body);
     updateObjAnims(body, objFrameTime);
     if (a == getPlayer() && func_8003C348(0x800000)) {
-        func_8003C86C();
+        updateShooterHeight();
     } else if (objHasFlags(a, 0x2000)) {
         Body *b = a->body;
         s16 t;

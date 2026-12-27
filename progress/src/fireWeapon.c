@@ -15,7 +15,7 @@ s32 getFrameCount(void);
 void func_80004244(Shot *, u16);
 void playSoundAt(s32, void *, s32);
 Shot *spawnShot(void *, s32);
-void func_80043454(void);
+void showActiveSlotSubtitle(void);
 s32 func_8006BEC4(void);
 void startRumble(s32);
 extern s32 osTvType;
@@ -49,7 +49,7 @@ void fireWeapon(u16 weapon) {
 
     shake = 1;
     if (!testFlag(0x80000)) {
-        func_80043454();
+        showActiveSlotSubtitle();
     }
     mounted = (weapon == 0x19) | (weapon == 0x26);
     origin = (mounted || testFlag(0x80000)) ? NULL : shooterObj;

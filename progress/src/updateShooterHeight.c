@@ -24,25 +24,25 @@ extern u16 D_80093D8C;
 extern s32 playerFlags;
 extern u16 savedShooterY;
 
-void func_8003C86C(void) {
-    u16 temp_s0;
-    u16 var_v0;
-    void *temp_a1;
+/* While the shooter is active, updates savedShooterY from its linked object, the floor, or the area height, and stores the height change in the state at D_80093D5C + 0x82. */ void updateShooterHeight(void) {
+    u16 prevHeight;
+    u16 newHeight;
+    void *linkedObj;
 
     if (((*(u16 *)((s8 *)D_80093D5C + 0x6C)) == D_80093D8C) && ((*(u8 *)((s8 *)D_80093D5C + 0x6E)) != 0)) {
-        temp_a1 = (*(s32 **)((s8 *)shooterObj + 0x60));
+        linkedObj = (*(s32 **)((s8 *)shooterObj + 0x60));
         playerFlags &= 0xFF7FFFFF;
-        temp_s0 = savedShooterY;
-        do { if (temp_a1 != NULL) {
-            savedShooterY = ((*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_a1 + 4)) + 0xC)));
-        } else if ((s16) temp_s0 == 0x7FFF) {
-            var_v0 = floorHeightAt((s32) (*(f32 *)((s8 *)shooterObj + 0x18)), (s32) (*(f32 *)((s8 *)shooterObj + 0x20)), (s32) (*(f32 *)((s8 *)shooterObj + 0x1C)));
-            savedShooterY = var_v0;
+        prevHeight = savedShooterY;
+        do { if (linkedObj != NULL) {
+            savedShooterY = ((*(u16 *)((s8 *)(*(s32 **)((s8 *)linkedObj + 4)) + 0xC)));
+        } else if ((s16) prevHeight == 0x7FFF) {
+            newHeight = floorHeightAt((s32) (*(f32 *)((s8 *)shooterObj + 0x18)), (s32) (*(f32 *)((s8 *)shooterObj + 0x20)), (s32) (*(f32 *)((s8 *)shooterObj + 0x1C)));
+            savedShooterY = newHeight;
         } else {
-            var_v0 = findAreaHeight((s32) (*(f32 *)((s8 *)shooterObj + 0x18)), (s32) (*(f32 *)((s8 *)shooterObj + 0x20)), (s32) (*(f32 *)((s8 *)shooterObj + 0x1C)), 0xA);
-            savedShooterY = var_v0;
+            newHeight = findAreaHeight((s32) (*(f32 *)((s8 *)shooterObj + 0x18)), (s32) (*(f32 *)((s8 *)shooterObj + 0x20)), (s32) (*(f32 *)((s8 *)shooterObj + 0x1C)), 0xA);
+            savedShooterY = newHeight;
         } } while (0);
-        temp_s0 -= savedShooterY;
-        (*(s16 *)((s8 *)D_80093D5C + 0x82)) = temp_s0;
+        prevHeight -= savedShooterY;
+        (*(s16 *)((s8 *)D_80093D5C + 0x82)) = prevHeight;
     }
 }

@@ -42,10 +42,10 @@ void voiceVolumeRampStep(Voice *);
 f32 blinkTick(Voice *);
 f32 func_80070D64(Voice *);
 void cmdStreamStep(Voice *);
-void Envelope_Step(Voice *);
+void envelopeStep(Voice *);
 s32 updateSeqChannel(Voice *, s32);
 s32 seqUpdateVolPan(Voice *, s32);
-s32 func_800708C8(Voice *, s32, f32);
+s32 updateVoicePitch(Voice *, s32, f32);
 extern s32 audioVoiceCount;
 typedef struct { u8 b[0x1C]; } ALV;
 extern ALV *audioVoices;
@@ -84,7 +84,7 @@ s32 updateAudioVoices(void) {
             cmdStreamStep(voice);
         }
         if ((voice->f30 != 0) && (voice->f14 < voice->time)) {
-            Envelope_Step(voice);
+            envelopeStep(voice);
         }
         if (voice->cnt != -1) {
             voice->cnt--;
@@ -116,7 +116,7 @@ s32 updateAudioVoices(void) {
                 pitch += blinkTick(voice);
             }
             if (voice->f04 == 0) {
-                func_800708C8(voice, voiceIdx, pitch);
+                updateVoicePitch(voice, voiceIdx, pitch);
                 seqUpdateVolPan(voice, voiceIdx);
             }
         }

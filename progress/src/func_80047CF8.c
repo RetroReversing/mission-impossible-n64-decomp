@@ -76,7 +76,7 @@ Obj *getPlayer(void);
 void func_8003EC10(s16);
 void func_80041878(s8);
 void menuResetSlots(s32);
-void func_80041FD8(void);
+void updateRadarSlots(void);
 void func_800438F0(void);
 void sceneRelocateSplitTree(void);
 void drawWorldScene(Cmd **);
@@ -408,7 +408,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             break;
         }
     }
-    func_80041FD8();
+    updateRadarSlots();
     func_8006C2F0();
     func_800633E4();
     func_80054A88();

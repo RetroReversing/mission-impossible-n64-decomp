@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798341418.162108,
- "revision": 2212,
+ "saved_at": 1798341552.107372,
+ "revision": 2217,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1679,11 +1679,10 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "func_800137D4": {
+  "divideByFrameDelta": {
    "vram": 2147563476,
    "matched_by": "manual-85b17a332689421c",
-   "readable": false,
-   "build": "src/main/func_800137D4.c"
+   "readable": true
   },
   "camFaceNearestTarget": {
    "vram": 2147563756,
@@ -3409,10 +3408,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_8003C86C": {
+  "updateShooterHeight": {
    "vram": 2147731564,
    "matched_by": "manual-63c3e032717e471b",
-   "readable": false
+   "readable": true
   },
   "func_8003C984": {
    "vram": 2147731844,
@@ -3581,10 +3580,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_80041FD8": {
+  "updateRadarSlots": {
    "vram": 2147753944,
    "matched_by": "manual-93f4019658c44254",
-   "readable": false
+   "readable": true
   },
   "rebuildSlotRings": {
    "vram": 2147754224,
@@ -3605,20 +3604,17 @@
   "func_80043120": {
    "vram": 2147758368,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80043120.c"
+   "readable": false
   },
   "func_8004313C": {
    "vram": 2147758396,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8004313C.c"
+   "readable": false
   },
   "func_80043168": {
    "vram": 2147758440,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80043168.c"
+   "readable": false
   },
   "func_80043184": {
    "vram": 2147758468,
@@ -3658,19 +3654,17 @@
   "func_800432E4": {
    "vram": 2147758820,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800432E4.c"
+   "readable": false
   },
   "func_80043374": {
    "vram": 2147758964,
    "matched_by": "manual-4a2b792f1b7f4e78",
-   "readable": false,
-   "build": "src/main/func_80043374.c"
+   "readable": false
   },
-  "func_80043454": {
+  "showActiveSlotSubtitle": {
    "vram": 2147759188,
    "matched_by": "manual-4a2b792f1b7f4e78",
-   "readable": false
+   "readable": true
   },
   "updateSelectedSlot": {
    "vram": 2147759464,
@@ -7291,10 +7285,10 @@
    "matched_by": "manual-0912395f86274d93",
    "readable": true
   },
-  "func_8006B5FC": {
+  "inflateFromSource": {
    "vram": 2147923452,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_8006B720": {
    "vram": 2147923744,
@@ -7789,10 +7783,10 @@
    "matched_by": "manual-51ac48c8e79247ea",
    "readable": true
   },
-  "func_800708C8": {
+  "updateVoicePitch": {
    "vram": 2147944648,
    "matched_by": "manual-1c99b08e98794748",
-   "readable": false
+   "readable": true
   },
   "chanUpdateLimit": {
    "vram": 2147944924,
@@ -7835,11 +7829,10 @@
    "readable": false,
    "build": "src/main/cmdStreamStep.c"
   },
-  "Envelope_Step": {
+  "envelopeStep": {
    "vram": 2147946116,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/Envelope_Step.c"
+   "readable": true
   },
   "approxSpecialFunc": {
    "vram": 2147946392,
@@ -8484,8 +8477,7 @@
   "osCreateThread": {
    "vram": 2147970080,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osCreateThread.c"
+   "readable": false
   },
   "osGetThreadPri": {
    "vram": 2147970288,
@@ -8543,7 +8535,7 @@
   "osStartThread": {
    "vram": 2147972000,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osDequeueThread": {
    "vram": 2147972288,
@@ -8822,8 +8814,7 @@
   "alSaveNew": {
    "vram": 2147987704,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alSaveNew.c"
+   "readable": false
   },
   "alAdpcmPull": {
    "vram": 2147987776,
@@ -9183,8 +9174,7 @@
   "osDestroyThread": {
    "vram": 2148013648,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osDestroyThread.c"
+   "readable": false
   },
   "func_80081720": {
    "vram": 2148013856,
@@ -9256,7 +9246,7 @@
   "atan": {
    "vram": 2148018488,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "atan2": {
    "vram": 2148018768,
@@ -10865,7 +10855,7 @@
    "status": "open"
   },
   {
-   "name": "func_800137D4",
+   "name": "divideByFrameDelta",
    "vram": 2147563476,
    "size": 280,
    "status": "open"
@@ -12761,7 +12751,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C86C",
+   "name": "updateShooterHeight",
    "vram": 2147731564,
    "size": 280,
    "status": "open"
@@ -12953,7 +12943,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041FD8",
+   "name": "updateRadarSlots",
    "vram": 2147753944,
    "size": 280,
    "status": "open"
@@ -13043,7 +13033,7 @@
    "status": "open"
   },
   {
-   "name": "func_80043454",
+   "name": "showActiveSlotSubtitle",
    "vram": 2147759188,
    "size": 276,
    "status": "open"
@@ -16925,7 +16915,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006B5FC",
+   "name": "inflateFromSource",
    "vram": 2147923452,
    "size": 280,
    "status": "open"
@@ -17489,7 +17479,7 @@
    "status": "open"
   },
   {
-   "name": "func_800708C8",
+   "name": "updateVoicePitch",
    "vram": 2147944648,
    "size": 276,
    "status": "open"
@@ -17537,7 +17527,7 @@
    "status": "open"
   },
   {
-   "name": "Envelope_Step",
+   "name": "envelopeStep",
    "vram": 2147946116,
    "size": 276,
    "status": "open"
@@ -18719,7 +18709,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8007A474",
+   "name": "__osDispatchThread",
    "vram": 2147984500,
    "size": 392,
    "status": "asm"
@@ -20197,6 +20187,12 @@
    "kind": "func"
   },
   {
+   "name": "divideByFrameDelta",
+   "address": 2147563476,
+   "size": 280,
+   "kind": "func"
+  },
+  {
    "name": "camFaceNearestTarget",
    "address": 2147563756,
    "size": 492,
@@ -20827,6 +20823,12 @@
    "kind": "func"
   },
   {
+   "name": "updateShooterHeight",
+   "address": 2147731564,
+   "size": 280,
+   "kind": "func"
+  },
+  {
    "name": "applyWeaponSettings",
    "address": 2147732020,
    "size": 980,
@@ -20917,6 +20919,12 @@
    "kind": "func"
   },
   {
+   "name": "updateRadarSlots",
+   "address": 2147753944,
+   "size": 280,
+   "kind": "func"
+  },
+  {
    "name": "rebuildSlotRings",
    "address": 2147754224,
    "size": 204,
@@ -20926,6 +20934,12 @@
    "name": "hasSlotChanged",
    "address": 2147758496,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "showActiveSlotSubtitle",
+   "address": 2147759188,
+   "size": 276,
    "kind": "func"
   },
   {
@@ -21859,6 +21873,12 @@
    "kind": "func"
   },
   {
+   "name": "inflateFromSource",
+   "address": 2147923452,
+   "size": 280,
+   "kind": "func"
+  },
+  {
    "name": "taskAlloc",
    "address": 2147923856,
    "size": 360,
@@ -22081,6 +22101,12 @@
    "kind": "func"
   },
   {
+   "name": "updateVoicePitch",
+   "address": 2147944648,
+   "size": 276,
+   "kind": "func"
+  },
+  {
    "name": "chanUpdateLimit",
    "address": 2147944924,
    "size": 104,
@@ -22111,7 +22137,7 @@
    "kind": "func"
   },
   {
-   "name": "Envelope_Step",
+   "name": "envelopeStep",
    "address": 2147946116,
    "size": 276,
    "kind": "func"
@@ -23002,6 +23028,12 @@
    "name": "__osPopThread",
    "address": 2147984484,
    "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "__osDispatchThread",
+   "address": 2147984500,
+   "size": 392,
    "kind": "func"
   },
   {
@@ -25336,6 +25368,18 @@
    "name": "slotTable",
    "address": 2148175504,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "slotState",
+   "address": 2148175510,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "slotItem",
+   "address": 2148175518,
+   "size": 786,
    "kind": "bss"
   },
   {
@@ -29034,7 +29078,7 @@
   },
   {
    "address": 2148089610,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -29344,12 +29388,12 @@
   },
   {
    "address": 2148133616,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2148133620,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29359,7 +29403,7 @@
   },
   {
    "address": 2148133628,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29374,12 +29418,12 @@
   },
   {
    "address": 2148133640,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2148133644,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29679,7 +29723,7 @@
   },
   {
    "address": 2148151644,
-   "type": "Voice *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29894,12 +29938,12 @@
   },
   {
    "address": 2148175510,
-   "type": "s16[]",
+   "type": "Row16[]",
    "source": "match"
   },
   {
    "address": 2148175518,
-   "type": "u16[]",
+   "type": "Row16[]",
    "source": "match"
   },
   {
@@ -31006,6 +31050,7 @@
   "approxSpecialFunc": "audio",
   "archiveReadEntry": "disk",
   "areaHeightAt": "collision",
+  "atan": "math",
   "atan2": "math",
   "atan2Rad": "ai",
   "audioInit": "audio",
@@ -31045,6 +31090,7 @@
   "cosf": "math",
   "countInodeCopies": "save",
   "decodeChunk": "audio",
+  "divideByFrameDelta": "math",
   "drawAnimatedObj": "gfx",
   "drawBoxQuad": "gfx",
   "drawChoiceMenu": "menu",
@@ -31078,6 +31124,7 @@
   "emitCameraMatrices": "camera",
   "engineTaskOp": "ai",
   "envStepRamp": "audio",
+  "envelopeStep": "audio",
   "faceActorToward": "collision",
   "fastArccos": "math",
   "findAreaHeight": "collision",
@@ -31102,6 +31149,7 @@
   "heapTrimBlock": "disk",
   "inflateBlock": "disk",
   "inflateFixed": "disk",
+  "inflateFromSource": "disk",
   "inflateStored": "disk",
   "initAnimBanks": "audio",
   "initControllerPaks": "disk",
@@ -31143,6 +31191,7 @@
   "osRecvMesg": "disk",
   "osSendMesg": "os",
   "osSpTaskLoad": "gfx",
+  "osStartThread": "os",
   "osViSetSpecialFeatures": "gfx",
   "pakStatusThread": "disk",
   "partInit": "gfx",
@@ -31290,13 +31339,16 @@
   "updateObjVisibility": "camera",
   "updateObjects": "ai",
   "updatePathFollower": "ai",
+  "updateRadarSlots": "menu",
   "updateRoomVisibility": "collision",
   "updateRoomVisibilityBit": "camera",
   "updateSelectedSlot": "camera",
   "updateSeqChannel": "audio",
   "updateShooterAim": "ai",
+  "updateShooterHeight": "ai",
   "updateSoundSlots": "audio",
   "updateStageTimer": "menu",
+  "updateVoicePitch": "audio",
   "viMgrMain": "gfx",
   "waitMilliseconds": "save",
   "walkSplitTree": "collision",
@@ -32613,7 +32665,7 @@
    "asm_code": "Verified handwritten SDK assembly; no C matching required."
   },
   {
-   "name": "func_8007A474",
+   "name": "__osDispatchThread",
    "vram": 2147984500,
    "asm_code": "uses coprocessor 0 (the system's: mfc0, mtc0, rfe, eret): no C compiler emits it"
   },

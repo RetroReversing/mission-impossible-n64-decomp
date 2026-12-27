@@ -764,7 +764,7 @@
 <g><title>func_80013778: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800137D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>divideByFrameDelta: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>camFaceNearestTarget: {&#x27;matched&#x27;: 1}</title>
@@ -1712,7 +1712,7 @@
 <g><title>func_8003C778: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C86C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateShooterHeight: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C984: {&#x27;matched&#x27;: 1}</title>
@@ -1808,7 +1808,7 @@
 <g><title>menuResetSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041FD8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRadarSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>rebuildSlotRings: {&#x27;matched&#x27;: 1}</title>
@@ -1853,7 +1853,7 @@
 <g><title>func_80043374: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043454: {&#x27;matched&#x27;: 1}</title>
+<g><title>showActiveSlotSubtitle: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSelectedSlot: {&#x27;matched&#x27;: 1}</title>
@@ -3794,7 +3794,7 @@
 <g><title>inflateBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006B5FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>inflateFromSource: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006B720: {&#x27;matched&#x27;: 1}</title>
@@ -4076,7 +4076,7 @@
 <g><title>seqUpdateVolPan: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800708C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateVoicePitch: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>chanUpdateLimit: {&#x27;matched&#x27;: 1}</title>
@@ -4100,7 +4100,7 @@
 <g><title>cmdStreamStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>Envelope_Step: {&#x27;matched&#x27;: 1}</title>
+<g><title>envelopeStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>approxSpecialFunc: {&#x27;matched&#x27;: 1}</title>
@@ -4691,7 +4691,7 @@
 <g><title>__osPopThread: {&#x27;aside&#x27;: 1}</title>
 <rect x="390.000" y="350" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_8007A474: {&#x27;aside&#x27;: 1}</title>
+<g><title>__osDispatchThread: {&#x27;aside&#x27;: 1}</title>
 <rect x="400.000" y="350" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>osInitialize: {&#x27;aside&#x27;: 1}</title>

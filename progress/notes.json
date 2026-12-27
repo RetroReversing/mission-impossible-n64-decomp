@@ -2954,7 +2954,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:986f2484fe67a9353b1c8321730f1cc16f9e5ff7d9dc3f93839fef412032a03c"
  },
  {
-  "function": "func_80043454",
+  "function": "showActiveSlotSubtitle",
   "text": "explicit v0 copy of flag and v0 default 0 with v=1 inside chain\n505 (worse), saved best 305 unchanged",
   "by": "claude-haiku-79",
   "created_at": 1797198240.960474,
@@ -2963,7 +2963,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:906f6bd430ca09a906974c8a72be80c3145f2ad954cf0fb9fd89514baa764e39"
  },
  {
-  "function": "func_800708C8",
+  "function": "updateVoicePitch",
   "text": "Best 25 (99.6%), revision 6cfe18fbff7b7962769c: struct-typed pointer p. Only 5 register rows remain: target keeps var_ft1_2 (m28) in $f6 and the sum arg2+m20 in $f0, while the candidate puts the sum into $f4. Tried: temp_ft1 = var_ft1_2 + (arg2 + p->m20) (55, worse, reg swap spreads to 11 rows); aliasing p_copy (25, equal); separate var for the second branch (75, worse). Next step: try a different declaration order for var_ft1_2 / temp_ft1 (e.g. declare temp_ft1 after var_ft1_2 or split the m28 load into its own statement after the temp_v1 check) to move the sum into $f6.",
   "by": "claude-haiku-78",
   "created_at": 1797198252.014764,
@@ -2972,7 +2972,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:3fc766135e598ca637abf250457942ca7981e52a86a9757eea0e5fa9a91c9c15"
  },
  {
-  "function": "func_80041FD8",
+  "function": "updateRadarSlots",
   "text": "Best saved 2595 (revision 62fa33eb02197998b409). Target duplicates the c==0x19||c==0x26 test: p==NULL path and p->0x6A==0xFFFF path each have their own copy. Tried: (a) reversed p==NULL guard (2985, worse); (b) explicit if/else-if with the c-test duplicated in both arms (2985, worse, regalloc and branch order differ). Target also shows addiu $s0,-1 in the call-arm delay slot with addiu $v0,$s0,1 at loop end, i.e. i is adjusted around the call. Not yet tried: express the call arm as i-- before the call and i++ after, to reproduce that scheduling.\nduplicate the c==0x19||c==0x26 test in both the p==NULL arm and the p->0x6A==0xFFFF arm, as separate if/else blocks\nscore 2985 (worse than saved 2595); branch orientation and register allocation differ",
   "by": "claude-haiku-79",
   "created_at": 1797198409.331052,
@@ -3483,7 +3483,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5fe3868875e417787c9e3632f607a7647cbbc608ad3af385a0f697f738e1fb71"
  },
  {
-  "function": "func_800137D4",
+  "function": "divideByFrameDelta",
   "text": "Best 610 (91.2%) at revision 54f295479bd6f10cc0f3. Remaining diff is control flow in the tail: the target uses `bgezl $v1` (branch-likely) with `cvt.s.d $f0,$f2` in its delay slot, then `move $v1,$v0`; the candidate has `bgez` and the `D_800913E8` add block is laid out before the cvt. The `(f32)` cast on the division operands is where the layout changes. Untested: restructure the `var_v1_2 < 0` correction and the `temp_fv1_2 <= 0` clamp as one if/else, or try branch_orientation / guard_forward_jump repairs. A no-op edit (var_fv1 = var_fv1) changed nothing.\nno-op statement after the division\nno change (610)",
   "by": "claude-haiku-78",
   "created_at": 1797205516.166553,
@@ -3509,7 +3509,7 @@
   "score_after": 4550
  },
  {
-  "function": "func_8003C86C",
+  "function": "updateShooterHeight",
   "text": "Best 890 (revision 3847cbabbf2b9140f131): flow matches; frame 0x18 with s0/ra. Structure: if (D5C->u16@0x6C == D_80093D8C && D5C->u8@0x6E != 0) { b = D58; s0 = F0A; ef = EF4; c = b->ptr@0x60; EF4 = ef & 0xFF7FFFFF; if c: v = c->ptr@4->u16@0xC; else if (s16)s0==0x7FFF: v = func_80033864(b->f18,b->f20,b->f1C); else v = func_800334F8(b->f18,b->f20,b->f1C,0xA); F0A = v; D5C->s16@0x82 = (s16)(s0 - F0A); }. Remaining: the target loads F0A into s0 right after the D58 load and before EF4; the compiler here schedules EF4 first. Tried: moving statements (1325 / 1843, worse), try_local_repairs families (store_tail_into_arms 985, others equal). Next step: untested \u2014 write the F0A read via a separate pointer (u16 *pf = &D_80093F0A) so it is loaded before EF4, and reload F0A through pf for the final subtraction.",
   "by": "claude-haiku-79",
   "created_at": 1797205570.407169,

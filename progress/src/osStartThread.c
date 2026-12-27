@@ -85,13 +85,13 @@ void __osRestoreInt(u32);
 void __osEnqueueAndYield(OSThread **);
 void __osEnqueueThread(OSThread **, OSThread *);
 OSThread *__osPopThread(OSThread **);
-void func_8007A474(void);
+void __osDispatchThread(void);
 
 /* Makes a thread runnable. A stopped thread goes straight onto the run queue; a
    thread that is waiting on a queue is moved to the run queue. If the running
    thread has lower priority than the new head of the run queue, it is preempted.
    Runs with interrupts disabled. */
-void osStartThread(OSThread *thread) {
+/* Makes a stopped or waiting thread runnable and queues it on the run queue. If the * thread is waiting on a message queue, it is moved off that queue first. Then it * preempts the running thread when it has higher priority, or dispatches if none runs. */ void osStartThread(OSThread *thread) {
     register u32 saved_int_mask = __osDisableInt();
 
     switch (thread->state) {
@@ -112,7 +112,7 @@ void osStartThread(OSThread *thread) {
     }
 
     if (__osRunningThread == 0) {
-        func_8007A474();
+        __osDispatchThread();
     } else if (__osRunningThread->priority < __osRunQueue->priority) {
         __osRunningThread->state = (1 << 1);
         __osEnqueueAndYield(&__osRunQueue);

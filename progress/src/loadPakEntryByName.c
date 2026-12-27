@@ -1,5 +1,5 @@
 s32 romDmaRead(s32, s32, s32);
-s32 func_8006B5FC(s32, s32, u32, s32, u32);
+s32 inflateFromSource(s32, s32, u32, s32, u32);
 s32 taskAlloc(u32);
 s32 taskPoolFree(s32);
 u32 func_8006BD28(void);
@@ -63,7 +63,7 @@ static inline u8 load(PakTable *t, u32 i, s32 dst) {
         if (e->size >= room) { n = room; } else { n = (e->size + 1) & ~1; } room = n;
         buf = taskAlloc(room);
         if (buf != 0) {
-            func_8006B5FC(e->data, dst, e->size, buf, room);
+            inflateFromSource(e->data, dst, e->size, buf, room);
             return taskPoolFree(buf);
         }
     }

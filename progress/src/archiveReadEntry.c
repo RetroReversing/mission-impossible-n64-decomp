@@ -1,5 +1,5 @@
 s32 romDmaRead(s32, s32, s32);
-s32 func_8006B5FC(s32, s32, u32, s32, u32);
+s32 inflateFromSource(s32, s32, u32, s32, u32);
 s32 taskAlloc(s32);
 s32 taskPoolFree(s32);
 u32 func_8006BD28();
@@ -45,7 +45,7 @@ u32 func_8006BD28();
 bufferSize -= 0x8000; if (entrySize >= bufferSize) readSize = bufferSize; else readSize = (entrySize + 1) & ~1; bufferSize = readSize; buf = taskAlloc(bufferSize);
       if (buf != 0)
       {
-        func_8006B5FC(*((s32 *) (((char *) entry) + 0xC)), dest, *((u32 *) (((char *) entry) + 4)), buf, bufferSize);
+        inflateFromSource(*((s32 *) (((char *) entry) + 0xC)), dest, *((u32 *) (((char *) entry) + 4)), buf, bufferSize);
         return taskPoolFree(buf) & 0xFF;
       }
       goto block_16;
