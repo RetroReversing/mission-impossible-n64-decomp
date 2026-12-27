@@ -17,7 +17,7 @@ void func_8006C2F0(void);
 void gfxClearColorBuffer(s32 *);
 u16 textWidth(void *);
 void drawText(s32 *, s16, s16, void *, s32);
-u16 func_8006E530(void);
+u16 getFirstPadButtons(void);
 
 /* Shows the save-slot list with a title line, waits for A/B or a timeout, then clears the menu. */ void runSaveMenu(s16 itemCount, u8 showBackground, s16 timeoutSec) {
     s32 dl;
@@ -54,7 +54,7 @@ u16 func_8006E530(void);
         }
         submitGfxTask(dl);
     }
-    while (func_8006E530() & 0xD000) {
+    while (getFirstPadButtons() & 0xD000) {
     }
     func_8006C2F0();
     if (showBackground) {

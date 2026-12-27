@@ -1,4 +1,4 @@
-s32 func_8006E530();
+s32 getFirstPadButtons();
 extern char D_80086240[];
 extern u16 menuDirsHeld;
 extern s16 menuDirsPressed;
@@ -13,7 +13,7 @@ void func_8000E13C(void) {
     u16 var_a2;
     char *base;
 
-    temp_a3 = func_8006E530();
+    temp_a3 = getFirstPadButtons();
     var_a2 = 0;
     var_a0 = 0;
     var_a1 = 1;

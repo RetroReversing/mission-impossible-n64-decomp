@@ -16,25 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getSpot(void *, s32); /* matched callee */
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
-M2C_UNK startEntityMove(s32, u16 *);                  /* extern */
+M2C_UNK objSetPosition(void *, f32 *);               /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
-extern void *spotList;
 
-void func_80060BA4(void *arg0, M2C_UNK arg1) {
-    u16 sp10[3];
-    s32 temp_s0;
-    s32 temp_s0_2;
-    void *temp_v0;
+/* Script command: moves an interactor's actor to a new Z, taking the interactor id and Z from the script stack. Its X and Y are kept. */ void scriptSetInteractorZ(void *task, M2C_UNK stack) {
+    f32 pos[3];
+    s32 interactorList;
+    void *interactor;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_s0_2 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
-    temp_v0 = getSpot(spotList, scriptStackTop(arg1, 3) & 0xFFFF);
-    sp10[0] = M2C_FIELD(temp_v0, u16 *, 2);
-    sp10[1] = M2C_FIELD(temp_v0, u16 *, 4);
-    sp10[2] = M2C_FIELD(temp_v0, u16 *, 6);
-    startEntityMove(temp_s0_2, sp10);
+    interactorList = getInteractorList(M2C_FIELD(task, s8 **, 0xAC));
+    interactor = getActor(findInteractor(interactorList, scriptStackTop(stack, 2)));
+    pos[0] = M2C_FIELD(interactor, f32 *, 0x18);
+    pos[1] = M2C_FIELD(interactor, f32 *, 0x1C);
+    pos[2] = (f32) scriptStackTop(stack, 3);
+    objSetPosition(interactor, pos);
 }

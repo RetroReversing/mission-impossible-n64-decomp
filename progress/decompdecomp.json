@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798346677.7924428,
- "revision": 2359,
+ "saved_at": 1798346867.351083,
+ "revision": 2365,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1248,14 +1248,12 @@
   "cacheEvictOldest": {
    "vram": 2147542400,
    "matched_by": "manual-7de69d21578a425c",
-   "readable": false,
-   "build": "src/main/cacheEvictOldest.c"
+   "readable": true
   },
-  "func_8000E61C": {
+  "cacheEvictStale": {
    "vram": 2147542556,
    "matched_by": "manual-12c4439544e94377",
-   "readable": false,
-   "build": "src/main/func_8000E61C.c"
+   "readable": true
   },
   "cacheFreeSlot": {
    "vram": 2147542712,
@@ -1544,7 +1542,7 @@
   "cameraSetTarget": {
    "vram": 2147553264,
    "matched_by": "manual-b80d8c3624044b80",
-   "readable": false
+   "readable": true
   },
   "startActorPairCam": {
    "vram": 2147553420,
@@ -2528,8 +2526,7 @@
   "func_80029614": {
    "vram": 2147653140,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80029614.c"
+   "readable": false
   },
   "func_80029638": {
    "vram": 2147653176,
@@ -3843,8 +3840,7 @@
   "func_800469F0": {
    "vram": 2147772912,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800469F0.c"
+   "readable": false
   },
   "func_80046A34": {
    "vram": 2147772980,
@@ -5852,10 +5848,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8005DBC8": {
+  "scriptSetCamPathPoint": {
    "vram": 2147867592,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "scriptCameraSetFollowGoal": {
    "vram": 2147867748,
@@ -5968,11 +5964,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005EA54": {
+  "scriptSetInteractorZ": {
    "vram": 2147871316,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005EA54.c"
+   "readable": true
   },
   "scriptAttachActor": {
    "vram": 2147871472,
@@ -6395,10 +6390,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80060BA4": {
+  "scriptStartMoveToSpot": {
    "vram": 2147879844,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80060C40": {
    "vram": 2147880000,
@@ -6764,18 +6759,17 @@
   "func_80063300": {
    "vram": 2147889920,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80063300.c"
+   "readable": false
   },
   "expireRadarBlips": {
    "vram": 2147889956,
    "matched_by": "codex-gpt-6.1-terra-17",
    "readable": true
   },
-  "func_800633E4": {
+  "releaseRadarBlips": {
    "vram": 2147890148,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "radarLoadBlip": {
    "vram": 2147890304,
@@ -7373,10 +7367,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8006E530": {
+  "getFirstPadButtons": {
    "vram": 2147935536,
    "matched_by": "manual-b7257a8351594eba",
-   "readable": false
+   "readable": true
   },
   "getPadStick": {
    "vram": 2147935692,
@@ -10177,7 +10171,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000E61C",
+   "name": "cacheEvictStale",
    "vram": 2147542556,
    "size": 156,
    "status": "open"
@@ -15301,7 +15295,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005DBC8",
+   "name": "scriptSetCamPathPoint",
    "vram": 2147867592,
    "size": 156,
    "status": "open"
@@ -15433,7 +15427,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005EA54",
+   "name": "scriptSetInteractorZ",
    "vram": 2147871316,
    "size": 156,
    "status": "open"
@@ -15895,7 +15889,7 @@
    "status": "open"
   },
   {
-   "name": "func_80060BA4",
+   "name": "scriptStartMoveToSpot",
    "vram": 2147879844,
    "size": 156,
    "status": "open"
@@ -16297,7 +16291,7 @@
    "status": "open"
   },
   {
-   "name": "func_800633E4",
+   "name": "releaseRadarBlips",
    "vram": 2147890148,
    "size": 156,
    "status": "open"
@@ -16987,7 +16981,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006E530",
+   "name": "getFirstPadButtons",
    "vram": 2147935536,
    "size": 156,
    "status": "open"
@@ -19911,6 +19905,12 @@
    "kind": "func"
   },
   {
+   "name": "cacheEvictStale",
+   "address": 2147542556,
+   "size": 156,
+   "kind": "func"
+  },
+  {
    "name": "cacheFreeSlot",
    "address": 2147542712,
    "size": 148,
@@ -22113,6 +22113,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetCamPathPoint",
+   "address": 2147867592,
+   "size": 156,
+   "kind": "func"
+  },
+  {
    "name": "scriptCameraSetFollowGoal",
    "address": 2147867748,
    "size": 220,
@@ -22181,6 +22187,12 @@
   {
    "name": "scriptSetActorHeight",
    "address": 2147871160,
+   "size": 156,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetInteractorZ",
+   "address": 2147871316,
    "size": 156,
    "kind": "func"
   },
@@ -22284,6 +22296,12 @@
    "name": "scriptKeepInteractorsAtRange",
    "address": 2147879616,
    "size": 188,
+   "kind": "func"
+  },
+  {
+   "name": "scriptStartMoveToSpot",
+   "address": 2147879844,
+   "size": 156,
    "kind": "func"
   },
   {
@@ -22410,6 +22428,12 @@
    "name": "expireRadarBlips",
    "address": 2147889956,
    "size": 192,
+   "kind": "func"
+  },
+  {
+   "name": "releaseRadarBlips",
+   "address": 2147890148,
+   "size": 156,
    "kind": "func"
   },
   {
@@ -22842,6 +22866,12 @@
    "name": "getControllerStick",
    "address": 2147935360,
    "size": 176,
+   "kind": "func"
+  },
+  {
+   "name": "getFirstPadButtons",
+   "address": 2147935536,
+   "size": 156,
    "kind": "func"
   },
   {
@@ -23727,6 +23757,12 @@
    "kind": "func"
   },
   {
+   "name": "debugAssertFail",
+   "address": 2147973296,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "osCreateScheduler",
    "address": 2147973312,
    "size": 328,
@@ -24366,6 +24402,12 @@
    "name": "osPiGetCmdQueue",
    "address": 2148007600,
    "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "epiRawReadWord",
+   "address": 2148007632,
+   "size": 156,
    "kind": "func"
   },
   {
@@ -28512,7 +28554,7 @@
   },
   {
    "address": 2148058404,
-   "type": "RadarBlipSlot *",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -30967,7 +31009,7 @@
   },
   {
    "address": 2148150120,
-   "type": "s32",
+   "type": "Pad6[]",
    "source": "match"
   },
   {
@@ -31842,17 +31884,17 @@
   },
   {
    "address": 2148248368,
-   "type": "s32",
+   "type": "f32",
    "source": "match"
   },
   {
    "address": 2148248372,
-   "type": "s32",
+   "type": "f32",
    "source": "match"
   },
   {
    "address": 2148248376,
-   "type": "s32",
+   "type": "f32",
    "source": "match"
   },
   {
@@ -31932,12 +31974,12 @@
   },
   {
    "address": 2148248444,
-   "type": "CamTargetState",
+   "type": "Obj *",
    "source": "match"
   },
   {
    "address": 2148248448,
-   "type": "Obj80 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -32458,6 +32500,8 @@
   "buildNodeAreaLists": "collision",
   "cacheAcquireBank": "audio",
   "cacheClearEntries": "disk",
+  "cacheEvictOldest": "disk",
+  "cacheEvictStale": "disk",
   "cacheFindSlot": "disk",
   "cacheTableFree": "disk",
   "calcObjShapeRadius": "collision",
@@ -32473,6 +32517,7 @@
   "cameraReset": "camera",
   "cameraRotateXZ": "camera",
   "cameraSetOffset": "camera",
+  "cameraSetTarget": "camera",
   "cameraUpdateView": "camera",
   "cellDistSq": "ai",
   "checkActorBoxHits": "collision",
@@ -32714,6 +32759,7 @@
   "rebuildSlotRings": "menu",
   "refreshMenuUnlocks": "menu",
   "releaseCollisionSlot": "collision",
+  "releaseRadarBlips": "hud",
   "relocateSoundBank": "audio",
   "removeSlotOfKind": "camera",
   "requestBank": "disk",
@@ -32787,6 +32833,7 @@
   "scriptSetActorHeight": "ai",
   "scriptSetActorTargetPos": "ai",
   "scriptSetActorWait": "ai",
+  "scriptSetCamPathPoint": "camera",
   "scriptSetCameraTargets": "camera",
   "scriptSetInteractor": "ai",
   "scriptSetInteractorBounds": "ai",
@@ -32794,6 +32841,7 @@
   "scriptSetInteractorValue": "ai",
   "scriptSetInteractorVelocity": "ai",
   "scriptSetInteractorX": "ai",
+  "scriptSetInteractorZ": "ai",
   "scriptSetSightAndAim": "ai",
   "scriptSetSoundSource": "audio",
   "scriptSetViewOrigin": "ai",
@@ -32804,6 +32852,7 @@
   "scriptStartActorPairCam": "camera",
   "scriptStartActorTask": "ai",
   "scriptStartCameraPath": "camera",
+  "scriptStartMoveToSpot": "ai",
   "scriptStorePoint": "ai",
   "scriptStorePoint2": "ai",
   "scriptTurnActorToPoint": "ai",

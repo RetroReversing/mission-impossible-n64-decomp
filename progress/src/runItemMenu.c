@@ -10,7 +10,7 @@ void hideMenuBlips(void *);
 u8 func_80055234(void);
 void func_80055228(s8);
 s8 func_800508B8(u8);
-u16 func_8006E530(void);
+u16 getFirstPadButtons(void);
 u16 getButtonsPressed(void);
 void func_8006C2F0(void);
 void playSoundAt(s32, s32, s32);
@@ -19,7 +19,7 @@ void drawTwoChoiceMenu(u16);
 
 static inline u8 menuInputReleased(void) {
     if (menuButtonLatch) {
-        if (func_8006E530() & 0xD000) {
+        if (getFirstPadButtons() & 0xD000) {
             return 0;
         }
         menuButtonLatch = 0;

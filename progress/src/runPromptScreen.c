@@ -22,7 +22,7 @@ s32 gfxClearColorBuffer();
 s32 textWidth();
 s32 drawText();
 s32 setCurFont();
-s32 func_8006E530();
+s32 getFirstPadButtons();
 extern char D_80089C98[];
 extern char D_8008A020[];
 extern char D_8008A880[];
@@ -77,7 +77,7 @@ block_5:
     if (var_v0 < 0xFFU) {
         alpha += 1;
     }
-    if (func_8006E530() & 0x9000) {
+    if (getFirstPadButtons() & 0x9000) {
         playSoundAt(7, 0, 0);
         func_8006C2F0();
         hideMenuBlips(D_80089C98);

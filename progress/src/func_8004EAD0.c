@@ -21,11 +21,11 @@ s8 func_800508B8(s32);
 void showMenuBlips(Icon *);
 void hideMenuBlips(Icon *);
 void func_8006C2F0(void);
-u16 func_8006E530(void);
+u16 getFirstPadButtons(void);
 
 static inline u8 released(void) {
     if (menuButtonLatch != 0) {
-        if (!(func_8006E530() & 0xD000)) {
+        if (!(getFirstPadButtons() & 0xD000)) {
             menuButtonLatch = 0;
             return 1;
         }
@@ -80,7 +80,7 @@ void func_8004EAD0(void) {
             if (no < 0) {
                 no = 1;
             }
-            if (released() && (func_8006E530() & 0x9000)) {
+            if (released() && (getFirstPadButtons() & 0x9000)) {
                 accept = 1;
             }
         } else if (!menu) {
@@ -110,13 +110,13 @@ void func_8004EAD0(void) {
                 func_80046398(slot);
             }
             if (released()) {
-                if (func_8006E530() & 0x1000) {
+                if (getFirstPadButtons() & 0x1000) {
                     if (item == 1) {
                         accept = 1;
                     } else {
                         start = 1;
                     }
-                } else if (func_8006E530() & 0x8000) {
+                } else if (getFirstPadButtons() & 0x8000) {
                     accept = 1;
                 }
             }
@@ -129,7 +129,7 @@ void func_8004EAD0(void) {
             } else if (item > 2) {
                 item = 0;
             }
-            if (released() && (func_8006E530() & 0x9000)) {
+            if (released() && (getFirstPadButtons() & 0x9000)) {
                 accept = 1;
             }
         }
@@ -222,7 +222,7 @@ void func_8004EAD0(void) {
                 }
             }
             menuButtonLatch = 1;
-        } else if (released() && (func_8006E530() & 0x4000)) {
+        } else if (released() && (getFirstPadButtons() & 0x4000)) {
             if (menu || ask != 0 || copying) {
                 menu = 0;
                 item = 0;

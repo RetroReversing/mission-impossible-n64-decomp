@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 getFrameCount(void); /* matched callee */
 M2C_UNK getControllerStick(M2C_UNK, s8 *, s8 *);         /* extern */
-u16 func_8006E530();                                /* extern */
+u16 getFirstPadButtons();                                /* extern */
 extern s32 osTvType;
 extern u16 menuDirsHeld;
 extern s16 menuDirsPressed;
@@ -33,7 +33,7 @@ extern u32 menuRepeatFrame;
     u32 var_v0;
 
     frame = getFrameCount();
-    held = func_8006E530();
+    held = getFirstPadButtons();
     getControllerStick(0, &stickX, &stickY);
     if (stickY >= 0x1F) {
         held |= 0x800;

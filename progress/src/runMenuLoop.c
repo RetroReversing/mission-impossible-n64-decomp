@@ -31,12 +31,12 @@ void hideMenuBlips(Icon *);
 void checkCheatInput(void);
 void func_8006C2F0(void);
 void setCurFont(s32);
-u16 func_8006E530(void);
+u16 getFirstPadButtons(void);
 s32 func_80082E90(void);
 
 static inline u8 released(void) {
     if (menuButtonLatch != 0) {
-        if (!(func_8006E530() & 0xD000)) {
+        if (!(getFirstPadButtons() & 0xD000)) {
             menuButtonLatch = 0;
             return 1;
         }
@@ -83,7 +83,7 @@ void runMenuLoop(void) {
             func_80082E90();
             checkCheatInput();
             if (released()) {
-                if (func_8006E530() & 0x1000) {
+                if (getFirstPadButtons() & 0x1000) {
                     if (sel > func_8004F17C(menuItems)) {
                         playSoundAt(0x52, 0, 0);
                         menuButtonLatch = 1;
@@ -91,7 +91,7 @@ void runMenuLoop(void) {
                         menuButtonLatch = 1;
                         done = 1;
                     }
-                } else if (func_8006E530() & 0x8000) {
+                } else if (getFirstPadButtons() & 0x8000) {
                     if (sel > func_8004F17C(menuItems)) {
                         playSoundAt(0x52, 0, 0);
                         menuButtonLatch = 1;
@@ -106,7 +106,7 @@ void runMenuLoop(void) {
                         }
                         level = 1;
                     }
-                } else if (func_8006E530() & 0x4000) {
+                } else if (getFirstPadButtons() & 0x4000) {
                     if (level) {
                         level = 0;
                         menuButtonLatch = 1;

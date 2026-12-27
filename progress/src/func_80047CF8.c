@@ -98,7 +98,7 @@ void stageLoadBanks(s32);
 void freeStageLists(void);
 void func_80063300(void);
 void expireRadarBlips(void);
-void func_800633E4(void);
+void releaseRadarBlips(void);
 s32 loadArchive(s32, s32);
 void func_80068990(s32);
 void *loadBank(s32, u32);
@@ -203,7 +203,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     splitTolerance = 5000;
     func_800331E0(0xFF);
     func_8006C2F0();
-    func_800633E4();
+    releaseRadarBlips();
     func_80054A88();
     func_80054BD8();
     func_80028CEC();
@@ -371,7 +371,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
             && ((func_8000EB20() & 0x4000) == 0 | arg2 == 0)) {
             initRumblePak(0);
             func_8006C2F0();
-            func_800633E4();
+            releaseRadarBlips();
             if (heapLargestFree() < 0x55730) {
                 func_80054A88();
                 if (heapLargestFree() < 0x55730) {
@@ -410,7 +410,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     }
     updateRadarSlots();
     func_8006C2F0();
-    func_800633E4();
+    releaseRadarBlips();
     func_80054A88();
     func_80054BD8();
     func_80028CEC();

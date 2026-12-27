@@ -37,7 +37,7 @@ void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
 void scrollTextBox(Cmd **, s32, s16 *, u16, u16, u16, s16);
 void submitGfxTask(Cmd *);
-u16 func_8006E530(void);
+u16 getFirstPadButtons(void);
 u16 getButtonsPressed(void);
 void playSoundAt(u16, void *, u16);
 void func_8006C2F0(void);
@@ -50,7 +50,7 @@ static inline void setA(s32 x, s32 y, s32 z) { cameras.x = x; cameras.y = y; cam
 static inline void setB(s32 x, s32 y, s32 z) { infoPosB.x = x; infoPosB.y = y; infoPosB.z = z; }
 static inline u8 ready(void) {
     if (menuButtonLatch != 0) {
-        if (!(func_8006E530() & 0xD000)) {
+        if (!(getFirstPadButtons() & 0xD000)) {
             menuButtonLatch = 0;
             return 1;
         }

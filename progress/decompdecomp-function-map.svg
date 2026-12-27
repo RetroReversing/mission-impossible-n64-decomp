@@ -539,7 +539,7 @@
 <g><title>cacheEvictOldest: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E61C: {&#x27;matched&#x27;: 1}</title>
+<g><title>cacheEvictStale: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>cacheFreeSlot: {&#x27;matched&#x27;: 1}</title>
@@ -3101,7 +3101,7 @@
 <g><title>scriptStartCameraPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005DBC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetCamPathPoint: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptCameraSetFollowGoal: {&#x27;matched&#x27;: 1}</title>
@@ -3167,7 +3167,7 @@
 <g><title>scriptSetActorHeight: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005EA54: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetInteractorZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptAttachActor: {&#x27;matched&#x27;: 1}</title>
@@ -3398,7 +3398,7 @@
 <g><title>func_80060B7C: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060BA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStartMoveToSpot: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80060C40: {&#x27;matched&#x27;: 1}</title>
@@ -3599,7 +3599,7 @@
 <g><title>expireRadarBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800633E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseRadarBlips: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>radarLoadBlip: {&#x27;matched&#x27;: 1}</title>
@@ -3944,7 +3944,7 @@
 <g><title>getControllerStick: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E530: {&#x27;matched&#x27;: 1}</title>
+<g><title>getFirstPadButtons: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getPadStick: {&#x27;matched&#x27;: 1}</title>
@@ -4565,7 +4565,7 @@
 <g><title>osYieldThread: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800778B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>debugAssertFail: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osCreateScheduler: {&#x27;matched&#x27;: 1}</title>
@@ -4922,7 +4922,7 @@
 <g><title>osPiGetCmdQueue: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007FED0: {&#x27;matched&#x27;: 1}</title>
+<g><title>epiRawReadWord: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osEPiRawWriteIo: {&#x27;matched&#x27;: 1}</title>

@@ -49,7 +49,7 @@ M2C_UNK func_8005D95C(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCameraFollowInteractor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DAA4(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartCameraPath(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005DBC8(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetCamPathPoint(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCameraSetFollowGoal(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DD40(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005DDB8(s32, s32, M2C_UNK);           /* extern */
@@ -71,7 +71,7 @@ M2C_UNK func_8005E7DC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorPos(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorX(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorHeight(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005EA54(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetInteractorZ(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAttachActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAddRadarBlip(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005ED38(s32, s32, M2C_UNK);           /* extern */
@@ -148,7 +148,7 @@ M2C_UNK func_80060A00(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060A28(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptKeepInteractorsAtRange(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060B7C(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_80060BA4(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptStartMoveToSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060C40(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptMoveActorToSpotPos(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_80060D48(s32, s32, M2C_UNK);           /* extern */
@@ -251,7 +251,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005DAA4(arg0, arg1, arg2);
         return;
     case 0x7D:
-        func_8005DBC8(arg0, arg1, arg2);
+        scriptSetCamPathPoint(arg0, arg1, arg2);
         return;
     case 0x7E:
         func_8005DD40(arg0, arg1, arg2);
@@ -290,7 +290,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetActorHeight(arg0, arg1, arg2);
         return;
     case 0x8A:
-        func_8005EA54(arg0, arg1, arg2);
+        scriptSetInteractorZ(arg0, arg1, arg2);
         return;
     case 0x8B:
         scriptAttachActor(arg0, arg1, arg2);
@@ -557,7 +557,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptPlaceOnSurface(arg0, arg1, arg2);
         return;
     case 0xE3:
-        func_80060BA4(arg0, arg1, arg2);
+        scriptStartMoveToSpot(arg0, arg1, arg2);
         return;
     case 0xE4:
         func_80060C40(arg0, arg1, arg2);

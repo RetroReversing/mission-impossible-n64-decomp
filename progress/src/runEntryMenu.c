@@ -15,14 +15,14 @@ void func_800286B8(s32);
 void func_80035E6C(void);
 void func_80035E04(void);
 void func_8006C2F0(void);
-s32 func_8006E530(void);
+s32 getFirstPadButtons(void);
 u16 getButtonsPressed(void);
 s8 func_800508B8(s32);
 void drawEntryMenu(void *, s16, s32, s16, s32);
 
 static inline u8 ready(void) {
     if (menuButtonLatch != 0) {
-        if (func_8006E530() & 0xD000) {
+        if (getFirstPadButtons() & 0xD000) {
             return 0;
         }
         menuButtonLatch = 0;
@@ -51,7 +51,7 @@ static inline u8 ready(void) {
     while (1) {
         if (!inSubmenu) {
             if (ready()) {
-                if ((func_8006E530() & 0x1000) || (func_8006E530() & 0x4000)) {
+                if ((getFirstPadButtons() & 0x1000) || (getFirstPadButtons() & 0x4000)) {
                     func_8006C2F0();
                     hideMenuBlips(D_80089B98);
                     func_800286B8(textId);
@@ -85,7 +85,7 @@ static inline u8 ready(void) {
             { s16 next; stick = func_800508B8(0); next = subChoice + stick;
             if (next < 0) { subChoice = 1; } else { subChoice = next < 2 ? next : 0; } }
             if (ready()) {
-                if ((func_8006E530() & 0x1000) || (func_8006E530() & 0x8000)) {
+                if ((getFirstPadButtons() & 0x1000) || (getFirstPadButtons() & 0x8000)) {
                     
                     if (subChoice == 0) {
                         func_8006C2F0();
@@ -99,7 +99,7 @@ static inline u8 ready(void) {
                     inSubmenu = 0; menuButtonLatch = 1;
                      
                 }
-                if (func_8006E530() & 0x4000) {
+                if (getFirstPadButtons() & 0x4000) {
                     subChoice = 1; inSubmenu = 0; menuButtonLatch = 1;
                 }
             }

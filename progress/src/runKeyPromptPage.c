@@ -19,13 +19,13 @@ void submitGfxTask(s32);
 void func_8006C2F0(void);
 void gfxClearColorBuffer(s32 *);
 u16 textWidth(char *);
-u16 func_8006E530(void);
+u16 getFirstPadButtons(void);
 char *strcat(char *, const char *);
 char *strcpy(char *, const char *);
 
 static inline u8 buttonReleased(void) {
     if (menuButtonLatch != 0) {
-        if (!(func_8006E530() & 0xD000)) {
+        if (!(getFirstPadButtons() & 0xD000)) {
             menuButtonLatch = 0;
             return 1;
         }

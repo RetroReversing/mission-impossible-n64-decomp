@@ -49,9 +49,9 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80019198` | `func_80019198` |  | Calls guLookAtF, guMtxF2L | Matched C |
 | `0x8001941C` | `func_8001941C` |  | Calls guLookAtF, guMtxF2L, guPerspectiveF | Matched C |
 | `0x800296A0` | `func_800296A0` |  | Calls guMtxIdentF | Matched C |
-| `0x80029794` | [func\_80029794](../src/main/func_80029794.c "[[func_80029794]]") |  | Calls guMtxIdentF | Matched C |
-| `0x80029834` | [func\_80029834](../src/main/func_80029834.c "[[func_80029834]]") |  | Calls guMtxIdentF | Matched C |
-| `0x800298D8` | [func\_800298D8](../src/main/func_800298D8.c "[[func_800298D8]]") |  | Calls guMtxIdentF | Matched C |
+| `0x80029794` | `func_80029794` |  | Calls guMtxIdentF | Matched C |
+| `0x80029834` | `func_80029834` |  | Calls guMtxIdentF | Matched C |
+| `0x800298D8` | `func_800298D8` |  | Calls guMtxIdentF | Matched C |
 | `0x8002A904` | `func_8002A904` |  | Calls guMtxIdentF | Matched C |
 | `0x8002AF68` | [func\_8002AF68](../src/main/func_8002AF68.c "[[func_8002AF68]]") |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |
 | `0x8002B5CC` | `func_8002B5CC` |  | Calls guMtxCatF, guMtxF2L, guMtxIdentF and 1 more | Matched C |

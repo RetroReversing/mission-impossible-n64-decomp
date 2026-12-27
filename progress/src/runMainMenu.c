@@ -12,14 +12,14 @@ s8 func_800508B8(s32);
 s32 showMenuBlips(void *);
 s32 hideMenuBlips(void *);
 s32 func_8006C2F0(void);
-u16 func_8006E530(void);
+u16 getFirstPadButtons(void);
 extern s32 mainMenuState;
 extern Ent8 mainMenuItems[];
 extern u8 menuButtonLatch;
 
 static inline u8 released(void) {
     if (menuButtonLatch != 0) {
-        if (!(func_8006E530() & 0xD000)) {
+        if (!(getFirstPadButtons() & 0xD000)) {
             menuButtonLatch = 0;
             return 1;
         }

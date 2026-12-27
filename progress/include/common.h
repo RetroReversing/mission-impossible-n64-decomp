@@ -124,3 +124,9 @@ typedef struct OSScTask {
     void *msgQ;
     s32 msg;
 } OSScTask;
+
+/* One slot of the disk cache table. busy is nonzero while the slot is in use and must not be evicted; time is its last-use timestamp; ptr is the cached data, 0 when empty. */
+typedef struct CacheEntry { u16 id; u8 busy; u8 b3; u32 time; s32 ptr; s32 c; } CacheEntry;
+
+/* Disk cache table: n slots starting at entries. */
+typedef struct CacheTable { u16 n; s32 w4; CacheEntry *entries; } CacheTable;

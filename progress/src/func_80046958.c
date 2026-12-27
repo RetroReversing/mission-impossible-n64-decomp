@@ -20,13 +20,13 @@ void func_80028CEC(void); /* matched callee */
 void func_80053364(void); /* matched callee */
 void func_80054A88(void); /* matched callee */
 void func_80054BD8(void); /* matched callee */
-M2C_UNK func_800633E4();                            /* extern */
+M2C_UNK releaseRadarBlips();                            /* extern */
 u32 heapLargestFree();                                /* extern */
 M2C_UNK func_8006C2F0();                            /* extern */
 
 void func_80046958(void) {
     func_8006C2F0();
-    func_800633E4();
+    releaseRadarBlips();
     if (heapLargestFree() <= 0x5572FU) {
         func_80054A88();
         if (heapLargestFree() <= 0x5572FU) {

@@ -1767,7 +1767,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c92dee4422e5ceaed46beeff34381eee878b78dd2e2a1af0ad15d89a5d356d1c"
  },
  {
-  "function": "func_8006E530",
+  "function": "getFirstPadButtons",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1010 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 1125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797184270.659959,
@@ -2100,7 +2100,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:4a526ec004f149ec92bc9870589975e9bc267d2e4043ea34704de5f6145df4d5"
  },
  {
-  "function": "func_8006E530",
+  "function": "getFirstPadButtons",
   "text": "Stalls at saved best 1125 (machine-draft loop). Target: n = D_8008E721 loaded (lbu) and tested first; scan index i (andi 0xffff) with stride 6 as (i*3)<<1 into D_800A2B6C; exits when byte==0 or i>=n; then the bound n is RELOADED from D_8008E721 (lui/lbu again) for the final i<n test, and the value returned is lhu of D_800A2B68 + i*6. Tried: u32 i with break loop (2150), u16 i with break loop (2000), u16 goto-loop (1480). Each of my rewrites loads n into a1 once and reuses it, which the target does not. Next step: keep the m2c loop (saved 1125), but make the final bound test re-read D_8008E721 (volatile-ish or a second read) and use u16 for i; try_compiler on -O1 per the earlier probe note.",
   "by": "claude-haiku-78",
   "created_at": 1797190060.673301,
@@ -2109,7 +2109,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:32099d351829007767380df33acddb92493651631f17d2fc3cac7bfc028f70a7"
  },
  {
-  "function": "func_800633E4",
+  "function": "releaseRadarBlips",
   "text": "Best 70 (revision 557e9f32b8530c133d5b): void func_800633E4(void) { s16 i=0; s32 off; if (D_8009DCB0 != 0) do { off = (s16)i*12; if (*(s32*)(D_8008C524+off) != 0) { func_8006B8F8(*(s32*)(D_8008C524+off)); *(s32*)(D_8008C524+off)=0; } i++; } while (i < (s32)D_8009DCB0); } with D_8008C524 as u8*. Remaining diff is ordering/register only: target loads the base (lui/lw D_8008C524) before computing i*3*4, and uses addu a0,s0,a0. Tried: off=((s32)i*3)<<2 (still 70), base hoisted to top of loop (967), base inside loop before off (670). Next step: try a loop with the base loaded into a temp before the i*3 computation without the if-wrapper, or try compiler_experiments on the operand order of addu.",
   "by": "claude-haiku-79",
   "created_at": 1797190081.5351732,
@@ -7055,7 +7055,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:dc36358b044265b559e959c6d45b7c00bb721b69d494e320cae42e42becb4d97"
  },
  {
-  "function": "func_8006E530",
+  "function": "getFirstPadButtons",
   "text": "Signedness and declaration order probes, plus unused count snapshot\nBest remains 545; snapshot and two probes left instructions unchanged, signed index worsened to 750.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798033385.299177,
@@ -7243,7 +7243,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:32d2287e41e29359fc91010b5b6054b0e66cf7774cfb0327f28aa21c976ef501"
  },
  {
-  "function": "func_8006E530",
+  "function": "getFirstPadButtons",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1010 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2550 under its own settings (the saved C: 545); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798107531.226262,
