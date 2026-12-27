@@ -696,15 +696,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ffc1d5bafeb720ebfee638ac0dd6c0bc2e13b73489984e3f389a54182551b170"
  },
  {
-  "function": "guPerspectiveF",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 432-byte function fingerprint 61e9b61980cfdd582145db58d1f064eeb3480490; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795875423.060392,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:088b168ea8d32e1a9b30d806122fc206607b60318eb579ebef35c96f8ef0f1ff"
- },
- {
   "function": "guScaleF",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 96-byte function fingerprint 2773bcdd1728ca0393b56b0c6447a47e95544302; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -7436,5 +7427,14 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b822cf04b29cfee32b7d3e8584befeebf2b72fece3d618362aa51ab12ef9ca33"
+ },
+ {
+  "function": "guPerspectiveF",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 432-byte function fingerprint 61e9b61980cfdd582145db58d1f064eeb3480490; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795875423.060392,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:088b168ea8d32e1a9b30d806122fc206607b60318eb579ebef35c96f8ef0f1ff"
  }
 ]

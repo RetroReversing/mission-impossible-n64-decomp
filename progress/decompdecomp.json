@@ -302,7 +302,8 @@
     "-O2",
     "-fno-builtin"
    ],
-   "reason": "Preserve calls after builtin symbol rename: cosf"
+   "reason": "Preserve calls after builtin symbol rename: cosf",
+   "timeout": 20
   },
   "272124:2147752700": {
    "toolchain": "gcc-2.7.2-kmc",
@@ -8534,8 +8535,7 @@
   "guPerspectiveF": {
    "vram": 2147960720,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/guPerspectiveF.c"
+   "readable": true
   },
   "guPerspective": {
    "vram": 2147961152,
