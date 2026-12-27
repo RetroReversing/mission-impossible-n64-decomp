@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_800040A0(void *, s32); /* matched callee */
 s32 func_800040FC(void *); /* matched callee */
 M2C_UNK objClearFlagBits(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80053B1C(s32, u16);                    /* extern */
+M2C_UNK setActorPairValue(s32, u16);                    /* extern */
 extern M2C_UNK pairActorA;
 extern void *pairActorB;
 extern s32 D_800BAD28;
@@ -31,7 +31,7 @@ extern s32 D_800BAD28;
     state0 = func_800040FC(M2C_FIELD(&pairActorA, M2C_UNK **, 0));
     done = 0;
     if (((u32) (state0 & 0xFF) < 3U) & ((u32) (func_800040FC(M2C_FIELD(&pairActorA, M2C_UNK **, 4)) & 0xFF) >= 0xFDU)) {
-        func_80053B1C(D_800BAD28, M2C_FIELD(M2C_FIELD(pairActorB, M2C_UNK **, 4), u16 *, 4));
+        setActorPairValue(D_800BAD28, M2C_FIELD(M2C_FIELD(pairActorB, M2C_UNK **, 4), u16 *, 4));
         func_800040A0(M2C_FIELD(&pairActorA, M2C_UNK **, 0), 0xFF);
         func_800040A0(M2C_FIELD(&pairActorA, M2C_UNK **, 4), 0);
         objClearFlagBits(M2C_FIELD(&pairActorA, M2C_UNK **, 0), 0x800);

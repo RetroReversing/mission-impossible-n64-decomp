@@ -22,11 +22,13 @@ M2C_UNK setCameraRail(s32, s16);                    /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void scriptSetCameraRail(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
-    s32 temp_s0_2;
+/* Script command: points the camera rail at the actor of the interactor named by the
+ * first stack value, using the second stack value as the rail number. */
+void scriptSetCameraRail(void *script, M2C_UNK state) {
+    s32 interactorList;
+    s32 actor;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_s0_2 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
-    setCameraRail(temp_s0_2, scriptStackTop(arg1, 3));
+    interactorList = getInteractorList(M2C_FIELD(script, s8 **, 0xAC));
+    actor = getActor(findInteractor(interactorList, scriptStackTop(state, 2)));
+    setCameraRail(actor, scriptStackTop(state, 3));
 }

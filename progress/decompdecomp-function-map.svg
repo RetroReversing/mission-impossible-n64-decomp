@@ -47,7 +47,7 @@
 <g><title>updateObjects: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002580: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjRadiusSq: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000259C: {&#x27;matched&#x27;: 1}</title>
@@ -128,7 +128,7 @@
 <g><title>func_80003A04: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003A0C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setActorField50: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getObjX: {&#x27;matched&#x27;: 1}</title>
@@ -941,7 +941,7 @@
 <g><title>func_80020864: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80020878: {&#x27;matched&#x27;: 1}</title>
+<g><title>setActorMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80020890: {&#x27;matched&#x27;: 1}</title>
@@ -2354,7 +2354,7 @@
 <g><title>func_80053B14: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053B1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setActorPairValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80053B70: {&#x27;matched&#x27;: 1}</title>
@@ -3005,7 +3005,7 @@
 <g><title>scriptSpawnTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005C704: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetActorValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptMoveActorToSpot: {&#x27;matched&#x27;: 1}</title>
@@ -3125,7 +3125,7 @@
 <g><title>func_8005E014: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005E040: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetCamLimitRecs: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005E0B8: {&#x27;matched&#x27;: 1}</title>
@@ -3182,7 +3182,7 @@
 <g><title>scriptSetInteractor: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005EE80: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetObjMoveProgress: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005EEF8: {&#x27;matched&#x27;: 1}</title>
@@ -3200,7 +3200,7 @@
 <g><title>func_8005F048: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F0A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetActorMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptRestartObjAnim: {&#x27;matched&#x27;: 1}</title>
@@ -3242,10 +3242,10 @@
 <g><title>func_8005F78C: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F7D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetActorField50: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F848: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetObjRadius: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005F8C0: {&#x27;matched&#x27;: 1}</title>
@@ -3272,7 +3272,7 @@
 <g><title>func_8005FB3C: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005FB58: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptAdjustActorSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005FBD0: {&#x27;matched&#x27;: 1}</title>

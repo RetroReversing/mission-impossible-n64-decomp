@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798349006.965554,
- "revision": 2420,
+ "saved_at": 1798349148.839095,
+ "revision": 2424,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -373,11 +373,10 @@
    "matched_by": "manual-7367f20ce22a4541",
    "readable": true
   },
-  "func_80002580": {
+  "setObjRadiusSq": {
    "vram": 2147493248,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80002580.c"
+   "readable": false
   },
   "func_8000259C": {
    "vram": 2147493276,
@@ -514,11 +513,10 @@
    "readable": false,
    "build": "src/main/func_80003A04.c"
   },
-  "func_80003A0C": {
+  "setActorField50": {
    "vram": 2147498508,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80003A0C.c"
+   "readable": false
   },
   "getObjX": {
    "vram": 2147498516,
@@ -1953,11 +1951,10 @@
    "readable": false,
    "build": "src/main/func_80020864.c"
   },
-  "func_80020878": {
+  "setActorMode": {
    "vram": 2147616888,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80020878.c"
+   "readable": false
   },
   "func_80020890": {
    "vram": 2147616912,
@@ -4464,11 +4461,10 @@
    "readable": false,
    "build": "src/main/func_80053B14.c"
   },
-  "func_80053B1C": {
+  "setActorPairValue": {
    "vram": 2147826460,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80053B1C.c"
+   "readable": false
   },
   "func_80053B70": {
    "vram": 2147826544,
@@ -5639,11 +5635,10 @@
    "matched_by": "claude-haiku-78",
    "readable": true
   },
-  "func_8005C704": {
+  "scriptSetActorValue": {
    "vram": 2147862276,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005C704.c"
+   "readable": true
   },
   "scriptMoveActorToSpot": {
    "vram": 2147862396,
@@ -5817,7 +5812,7 @@
   "scriptSetCameraRail": {
    "vram": 2147867968,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005DDB8": {
    "vram": 2147868088,
@@ -5845,10 +5840,10 @@
    "readable": false,
    "build": "src/main/func_8005E014.c"
   },
-  "func_8005E040": {
+  "scriptSetCamLimitRecs": {
    "vram": 2147868736,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005E0B8": {
    "vram": 2147868856,
@@ -5945,10 +5940,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_8005EE80": {
+  "scriptSetObjMoveProgress": {
    "vram": 2147872384,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005EEF8": {
    "vram": 2147872504,
@@ -5979,11 +5974,10 @@
    "readable": false,
    "build": "src/main/func_8005F048.c"
   },
-  "func_8005F0A0": {
+  "scriptSetActorMode": {
    "vram": 2147872928,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F0A0.c"
+   "readable": true
   },
   "scriptRestartObjAnim": {
    "vram": 2147873048,
@@ -6056,17 +6050,15 @@
    "readable": false,
    "build": "src/main/func_8005F78C.c"
   },
-  "func_8005F7D0": {
+  "scriptSetActorField50": {
    "vram": 2147874768,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F7D0.c"
+   "readable": true
   },
-  "func_8005F848": {
+  "scriptSetObjRadius": {
    "vram": 2147874888,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F848.c"
+   "readable": true
   },
   "func_8005F8C0": {
    "vram": 2147875008,
@@ -6111,10 +6103,10 @@
    "readable": false,
    "build": "src/main/func_8005FB3C.c"
   },
-  "func_8005FB58": {
+  "scriptAdjustActorSlot": {
    "vram": 2147875672,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005FBD0": {
    "vram": 2147875792,
@@ -6861,8 +6853,7 @@
   "wrapAngleDeg": {
    "vram": 2147908868,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/wrapAngleDeg.c"
+   "readable": true
   },
   "makeRotYMtxF": {
    "vram": 2147908988,
@@ -9101,7 +9092,7 @@
    "status": "open"
   },
   {
-   "name": "func_80002580",
+   "name": "setObjRadiusSq",
    "vram": 2147493248,
    "size": 28,
    "status": "open"
@@ -9263,7 +9254,7 @@
    "status": "open"
   },
   {
-   "name": "func_80003A0C",
+   "name": "setActorField50",
    "vram": 2147498508,
    "size": 8,
    "status": "open"
@@ -10889,7 +10880,7 @@
    "status": "open"
   },
   {
-   "name": "func_80020878",
+   "name": "setActorMode",
    "vram": 2147616888,
    "size": 24,
    "status": "open"
@@ -13715,7 +13706,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053B1C",
+   "name": "setActorPairValue",
    "vram": 2147826460,
    "size": 84,
    "status": "open"
@@ -15017,7 +15008,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005C704",
+   "name": "scriptSetActorValue",
    "vram": 2147862276,
    "size": 120,
    "status": "open"
@@ -15257,7 +15248,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005E040",
+   "name": "scriptSetCamLimitRecs",
    "vram": 2147868736,
    "size": 120,
    "status": "open"
@@ -15371,7 +15362,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005EE80",
+   "name": "scriptSetObjMoveProgress",
    "vram": 2147872384,
    "size": 120,
    "status": "open"
@@ -15407,7 +15398,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F0A0",
+   "name": "scriptSetActorMode",
    "vram": 2147872928,
    "size": 120,
    "status": "open"
@@ -15491,13 +15482,13 @@
    "status": "open"
   },
   {
-   "name": "func_8005F7D0",
+   "name": "scriptSetActorField50",
    "vram": 2147874768,
    "size": 120,
    "status": "open"
   },
   {
-   "name": "func_8005F848",
+   "name": "scriptSetObjRadius",
    "vram": 2147874888,
    "size": 120,
    "status": "open"
@@ -15551,7 +15542,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005FB58",
+   "name": "scriptAdjustActorSlot",
    "vram": 2147875672,
    "size": 120,
    "status": "open"
@@ -19279,6 +19270,12 @@
    "kind": "func"
   },
   {
+   "name": "setObjRadiusSq",
+   "address": 2147493248,
+   "size": 28,
+   "kind": "func"
+  },
+  {
    "name": "getMenuObjA",
    "address": 2147493288,
    "size": 12,
@@ -19387,6 +19384,12 @@
    "kind": "func"
   },
   {
+   "name": "setActorField50",
+   "address": 2147498508,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "getObjX",
    "address": 2147498516,
    "size": 8,
@@ -19444,6 +19447,12 @@
    "name": "getObjAgeTenths",
    "address": 2147500488,
    "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "loadActorBank",
+   "address": 2147500796,
+   "size": 120,
    "kind": "func"
   },
   {
@@ -20383,6 +20392,12 @@
    "kind": "func"
   },
   {
+   "name": "setActorMode",
+   "address": 2147616888,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "findActorBelow",
    "address": 2147616920,
    "size": 272,
@@ -20680,6 +20695,12 @@
    "name": "setObjBoundsType",
    "address": 2147652852,
    "size": 248,
+   "kind": "func"
+  },
+  {
+   "name": "requestItemBank",
+   "address": 2147653232,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -21823,6 +21844,12 @@
    "kind": "func"
   },
   {
+   "name": "setActorPairValue",
+   "address": 2147826460,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "setActorTargetPos",
    "address": 2147826620,
    "size": 52,
@@ -22297,6 +22324,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetActorValue",
+   "address": 2147862276,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "scriptMoveActorToSpot",
    "address": 2147862396,
    "size": 332,
@@ -22441,6 +22474,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetCamLimitRecs",
+   "address": 2147868736,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "scriptCamTransition",
    "address": 2147868900,
    "size": 472,
@@ -22519,6 +22558,18 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetObjMoveProgress",
+   "address": 2147872384,
+   "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetActorMode",
+   "address": 2147872928,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "scriptRestartObjAnim",
    "address": 2147873048,
    "size": 136,
@@ -22537,6 +22588,18 @@
    "kind": "func"
   },
   {
+   "name": "scriptSetActorField50",
+   "address": 2147874768,
+   "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetObjRadius",
+   "address": 2147874888,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "scriptSetActorTargetPos",
    "address": 2147875048,
    "size": 172,
@@ -22546,6 +22609,12 @@
    "name": "scriptSetInteractorVelocity",
    "address": 2147875220,
    "size": 184,
+   "kind": "func"
+  },
+  {
+   "name": "scriptAdjustActorSlot",
+   "address": 2147875672,
+   "size": 120,
    "kind": "func"
   },
   {
@@ -33406,6 +33475,7 @@
   "scriptAddEffect": "ai",
   "scriptAddRadarBlip": "ai",
   "scriptAddWall": "collision",
+  "scriptAdjustActorSlot": "ai/script",
   "scriptAimActorAtActor": "ai",
   "scriptAngleBetween": "ai",
   "scriptAttachActor": "ai",
@@ -33440,11 +33510,16 @@
   "scriptResetInteractorTask": "ai/script",
   "scriptRestartObjAnim": "ai",
   "scriptSelectObj": "ai",
+  "scriptSetActorField50": "ai/script",
   "scriptSetActorHeight": "ai",
   "scriptSetActorImpulse": "ai",
+  "scriptSetActorMode": "ai/script",
   "scriptSetActorTargetPos": "ai",
+  "scriptSetActorValue": "ai/script",
   "scriptSetActorWait": "ai",
+  "scriptSetCamLimitRecs": "ai/script",
   "scriptSetCamPathPoint": "camera",
+  "scriptSetCameraRail": "ai/script",
   "scriptSetCameraTargets": "camera",
   "scriptSetInteractor": "ai",
   "scriptSetInteractorBounds": "ai",
@@ -33454,6 +33529,8 @@
   "scriptSetInteractorVelocity": "ai",
   "scriptSetInteractorX": "ai",
   "scriptSetInteractorZ": "ai",
+  "scriptSetObjMoveProgress": "ai/script",
+  "scriptSetObjRadius": "ai/script",
   "scriptSetSightAndAim": "ai",
   "scriptSetSightSpot": "ai",
   "scriptSetSoundSource": "audio",
@@ -33621,6 +33698,7 @@
   "worldToCell": "collision",
   "worldToCellX": "ai",
   "worldToCellZ": "ai",
+  "wrapAngleDeg": "math",
   "wrappedTextHeight": "gfx",
   "writeAndVerifySave": "save",
   "writeSaveSlot": "save"

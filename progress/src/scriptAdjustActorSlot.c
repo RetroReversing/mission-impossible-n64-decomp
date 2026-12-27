@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 
 s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
-M2C_UNK setObjMoveProgress(s32, s16);                    /* extern */
+M2C_UNK adjustSlotValue(u8, s16);                     /* extern */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_8005EE80(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
-    s32 temp_s0_2;
+/* Script command: adjusts the slot value at offset 0x13 of the actor named by the script's second argument, using the script's third argument. */ void scriptAdjustActorSlot(void *scriptObj, M2C_UNK script) {
+    s32 interactorList;
+    s32 actor;
 
-    temp_s0 = getInteractorList(M2C_FIELD(arg0, s8 **, 0xAC));
-    temp_s0_2 = getActor(findInteractor(temp_s0, scriptStackTop(arg1, 2)));
-    setObjMoveProgress(temp_s0_2, scriptStackTop(arg1, 3));
+    interactorList = getInteractorList(M2C_FIELD(scriptObj, s8 **, 0xAC));
+    actor = getActor(findInteractor(interactorList, scriptStackTop(script, 2)));
+    adjustSlotValue(M2C_FIELD(actor, u8 *, 0x13), scriptStackTop(script, 3));
 }

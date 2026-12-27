@@ -20,7 +20,7 @@ void func_8005C664(s32, s32, s32); /* matched callee */
 void func_8005D248(s32, s32, s32); /* matched callee */
 void func_8005D28C(s32, s32, s32); /* matched callee */
 M2C_UNK scriptSpawnTask(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005C704(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetActorValue(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptMoveActorToSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptPlaceActorOnSpot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStartObjAnim(s32, s32, M2C_UNK);           /* extern */
@@ -57,7 +57,7 @@ M2C_UNK scriptStorePoint(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStorePoint2(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetCameraTargets(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E014(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005E040(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetCamLimitRecs(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005E0B8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCamTransition(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetViewOrigin(s32, s32, M2C_UNK);           /* extern */
@@ -76,13 +76,13 @@ M2C_UNK scriptAttachActor(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptAddRadarBlip(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorImpulse(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractor(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005EE80(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetObjMoveProgress(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EEF8(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EF24(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EF98(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005EFF0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F048(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005F0A0(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetActorMode(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptRestartObjAnim(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F1A0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F20C(s32, s32, M2C_UNK);           /* extern */
@@ -96,8 +96,8 @@ M2C_UNK func_8005F654(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F680(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorBounds(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F78C(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005F7D0(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005F848(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetActorField50(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetObjRadius(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F8C0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetActorTargetPos(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorVelocity(s32, s32, M2C_UNK);           /* extern */
@@ -106,7 +106,7 @@ M2C_UNK func_8005FA78(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FAA0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FB14(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FB3C(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005FB58(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptAdjustActorSlot(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FBD0(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FBFC(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005FC24(s32, s32, M2C_UNK);           /* extern */
@@ -182,7 +182,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSpawnTask(arg0, arg1, arg2);
         return;
     case 0x66:
-        func_8005C704(arg0, arg1, arg2);
+        scriptSetActorValue(arg0, arg1, arg2);
         return;
     case 0x67:
         scriptMoveActorToSpot(arg0, arg1, arg2);
@@ -305,7 +305,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSetInteractor(arg0, arg1, arg2);
         return;
     case 0x90:
-        func_8005EE80(arg0, arg1, arg2);
+        scriptSetObjMoveProgress(arg0, arg1, arg2);
         return;
     case 0x91:
         func_8005EEF8(arg0, arg1, arg2);
@@ -323,7 +323,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005F048(arg0, arg1, arg2);
         return;
     case 0x96:
-        func_8005F0A0(arg0, arg1, arg2);
+        scriptSetActorMode(arg0, arg1, arg2);
         return;
     case 0x97:
         scriptRestartObjAnim(arg0, arg1, arg2);
@@ -365,10 +365,10 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005F78C(arg0, arg1, arg2);
         return;
     case 0xA4:
-        func_8005F7D0(arg0, arg1, arg2);
+        scriptSetActorField50(arg0, arg1, arg2);
         return;
     case 0xA3:
-        func_8005F848(arg0, arg1, arg2);
+        scriptSetObjRadius(arg0, arg1, arg2);
         return;
     case 0xA5:
         func_8005F8C0(arg0, arg1, arg2);
@@ -404,10 +404,10 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         func_8005FB3C(arg0, arg1, arg2);
         return;
     case 0xB0:
-        func_8005FB58(arg0, arg1, arg2);
+        scriptAdjustActorSlot(arg0, arg1, arg2);
         return;
     case 0xB1:
-        func_8005E040(arg0, arg1, arg2);
+        scriptSetCamLimitRecs(arg0, arg1, arg2);
         return;
     case 0xB2:
         func_8005FBD0(arg0, arg1, arg2);
