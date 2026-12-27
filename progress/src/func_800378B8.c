@@ -12,7 +12,7 @@ typedef struct {
 } Slot;
 
 void emitBoxVertices(Vertex **, Pt3s *);
-u8 func_80046C78(void);
+u8 isDrawEnabled(void);
 u16 radarTouchBlip(s16);
 void radarGetBlipEntry(s16, s32, void **);
 u16 radarBlipFlags(s16);
@@ -70,7 +70,7 @@ void func_800378B8(Packet **arg0, Slot *p) {
     fullS = w * 8;
     maxT = (h - 1) * 8;
     fullT = h * 8;
-    if (func_80046C78()) {
+    if (isDrawEnabled()) {
         PKT(0xBA001402, 0x100000);
         PKT(0xBA001301, 0x80000);
         PKT(0xBA000C02, 0x2000);
@@ -90,7 +90,7 @@ void func_800378B8(Packet **arg0, Slot *p) {
         if (p->kind == 15) {
             COLOR(0xFA000000);
             COLOR(0xFB000000);
-            if (func_80046C78()) {
+            if (isDrawEnabled()) {
                 PKT(0xB900031D, 0xC81049D8);
                 PKT(0xFC309BFF, 0x5FFEFE38);
             } else {
@@ -100,7 +100,7 @@ void func_800378B8(Packet **arg0, Slot *p) {
         } else if (p->kind == 5 && p->size != 0xFF) {
             COLOR(0xFA000000);
             COLOR(0xFB000000);
-            if (func_80046C78()) {
+            if (isDrawEnabled()) {
                 PKT(0xB900031D, 0xC81049D8);
                 PKT(0xFC309BFF, 0x5FFEFE38);
             } else {
@@ -113,7 +113,7 @@ void func_800378B8(Packet **arg0, Slot *p) {
             }
         } else {
             COLOR(0xFB000000);
-            if (func_80046C78()) {
+            if (isDrawEnabled()) {
                 PKT(0xB900031D, 0xC81049D8);
                 PKT(0xFCFFFFFF, 0xFFFEF238);
             } else {
@@ -123,7 +123,7 @@ void func_800378B8(Packet **arg0, Slot *p) {
         }
     } else if (radarBlipFlags(p->tex) & 2) {
         PKT(0xBB000001, 0xFFFFFFFF);
-        if (func_80046C78()) {
+        if (isDrawEnabled()) {
             PKT(0xB900031D, 0xC81049D8);
             PKT(0xFCFFFFFF, 0xFFFCF238);
         } else {
@@ -135,7 +135,7 @@ void func_800378B8(Packet **arg0, Slot *p) {
         if (p->kind == 20) {
             PKT(0xB900031D, 0x552068);
             PKT(0xFCFFFFFF, 0xFFFCF238);
-        } else if (func_80046C78()) {
+        } else if (isDrawEnabled()) {
             PKT(0xB900031D, 0xC8113078);
             PKT(0xFCFFFFFF, 0xFFFCF238);
         } else {

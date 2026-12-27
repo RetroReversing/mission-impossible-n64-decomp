@@ -8,7 +8,7 @@ extern Vertex D_800BA8B0[];
 extern u8 D_8008C480[];
 extern u8 D_8008C3F0[];
 s32 floorHeightAt(s32, s32, s32);
-u8 func_80046C78(void);
+u8 isDrawEnabled(void);
 void func_80076B40(void *, s32);
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (u32) (b); }
 
@@ -54,7 +54,7 @@ void drawObjShadow(Cmd **displayList, Obj *obj) {
     func_80076B40(shadowVertPtr, 0x40);
     PKT(0xBC002006, shadowVertPtr);
     PKT(0xFA000000, obj->alpha);
-    if (func_80046C78()) {
+    if (isDrawEnabled()) {
         PKT(0x06000000, D_8008C480);
     } else {
         PKT(0x06000000, D_8008C3F0);

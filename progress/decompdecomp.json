@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798349744.9786701,
- "revision": 2436,
+ "saved_at": 1798349843.1510441,
+ "revision": 2439,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -3899,11 +3899,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80046C78": {
+  "isDrawEnabled": {
    "vram": 2147773560,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80046C78.c"
+   "readable": false
   },
   "relocateSceneTree": {
    "vram": 2147773572,
@@ -6893,16 +6892,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800685A4": {
+  "initRomDma": {
    "vram": 2147911076,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80068614": {
    "vram": 2147911188,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80068614.c"
+   "readable": false
   },
   "romDmaRead": {
    "vram": 2147911224,
@@ -7783,8 +7781,7 @@
   "decodePosStream": {
    "vram": 2147950304,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/decodePosStream.c"
+   "readable": true
   },
   "func_80071F50": {
    "vram": 2147950416,
@@ -8065,8 +8062,7 @@
   "guTranslate": {
    "vram": 2147962436,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/guTranslate.c"
+   "readable": true
   },
   "guRandom": {
    "vram": 2147962560,
@@ -13048,7 +13044,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046C78",
+   "name": "isDrawEnabled",
    "vram": 2147773560,
    "size": 12,
    "status": "open"
@@ -16414,7 +16410,7 @@
    "status": "open"
   },
   {
-   "name": "func_800685A4",
+   "name": "initRomDma",
    "vram": 2147911076,
    "size": 112,
    "status": "open"
@@ -21498,6 +21494,12 @@
    "kind": "func"
   },
   {
+   "name": "isDrawEnabled",
+   "address": 2147773560,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "relocateSceneTree",
    "address": 2147773572,
    "size": 128,
@@ -23175,6 +23177,12 @@
    "name": "angleDiffDeg",
    "address": 2147910932,
    "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "initRomDma",
+   "address": 2147911076,
+   "size": 112,
    "kind": "func"
   },
   {
@@ -27015,6 +27023,24 @@
    "name": "romDmaQueue",
    "address": 2148129984,
    "size": 24,
+   "kind": "bss"
+  },
+  {
+   "name": "romDmaDoneMsg",
+   "address": 2148130008,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "romPiCmdQueue",
+   "address": 2148130016,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
+   "name": "romPiMsgBuf",
+   "address": 2148130040,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -33432,6 +33458,7 @@
   "countTableEntries": "disk",
   "countVoicesMatching": "audio",
   "decodeChunk": "audio",
+  "decodePosStream": "audio",
   "divideByFrameDelta": "math",
   "dmaReadNamedEntry": "disk",
   "drawAnimatedObj": "gfx",
@@ -33541,6 +33568,7 @@
   "guNormalize": "math",
   "guPerspectiveF": "gfx",
   "guScale": "math",
+  "guTranslate": "math",
   "hasActiveSpecialSlot": "menu",
   "heapLargestFree": "disk",
   "heapTrimBlock": "disk",
@@ -33558,6 +33586,7 @@
   "initMessageState": "gfx",
   "initObjShape": "ai",
   "initParticles": "gfx",
+  "initRomDma": "disk",
   "initRumblePak": "disk",
   "initSegment": "collision",
   "initStageTask": "ai",

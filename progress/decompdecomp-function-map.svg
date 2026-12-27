@@ -2039,7 +2039,7 @@
 <g><title>func_80046C6C: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046C78: {&#x27;matched&#x27;: 1}</title>
+<g><title>isDrawEnabled: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>relocateSceneTree: {&#x27;matched&#x27;: 1}</title>
@@ -3722,7 +3722,7 @@
 <g><title>func_8006858C: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800685A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRomDma: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068614: {&#x27;matched&#x27;: 1}</title>

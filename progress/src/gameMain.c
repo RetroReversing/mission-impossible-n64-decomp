@@ -26,7 +26,7 @@ void func_80053310(void); /* matched callee */
 void func_80054B70(void); /* matched callee */
 void func_800632B8(void); /* matched callee */
 void func_8006858C(s32); /* matched callee */
-s32 func_800685A4(s32); /* matched callee */
+s32 initRomDma(s32); /* matched callee */
 void func_8006C84C(s32, s32); /* matched callee */
 void func_8006C860(s32); /* matched callee */
 void osViSetSpecialFeatures(u32); /* matched callee */
@@ -48,7 +48,7 @@ extern M2C_UNK func_80048AB4;
 /* Game entry point: brings up the video, graphics, controllers, audio and animation systems in order, then runs the prompt screen loop forever. */ void gameMain(void) {
     func_8006C84C((s32) &D_80083F30, (s32) &D_800905E0);
     func_8006858C(0x4000);
-    func_800685A4(0xC8);
+    initRomDma(0xC8);
     func_8006BE58((-(osTvType == 2) & 0x1E) | 2, 1);
     gfxSetMode((-(osTvType == 2) & 0x1E) | 2, 1, &D_80089930, 0x1194);
     gfxInit();

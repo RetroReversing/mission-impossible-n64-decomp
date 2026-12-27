@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,18 +19,19 @@ void osCreateMesgQueue(void *, s32, s32); /* matched callee */
 s32 taskAlloc(s32);                             /* extern */
 M2C_UNK osCreatePiManager(M2C_UNK, M2C_UNK *, s32, s32); /* extern */
 extern M2C_UNK romDmaQueue;
-extern s32 D_8009DCD8;
-extern M2C_UNK D_8009DCE0;
-extern s32 D_8009DCF8;
+extern s32 romDmaDoneMsg;
+extern M2C_UNK romPiCmdQueue;
+extern s32 romPiMsgBuf;
 
-s32 func_800685A4(s32 arg0) {
-    s32 temp_v0;
+/* Sets up ROM DMA: allocates the PI message buffer for msgCount requests, starts the PI manager on it at priority 0x96, and creates romDmaQueue with one done-message slot. Returns whether that slot is non-zero. */
+s32 initRomDma(s32 msgCount) {
+    s32 msgBuf;
 
-    temp_v0 = taskAlloc(arg0 * 4);
-    D_8009DCF8 = temp_v0;
-    if (temp_v0 != 0) {
-        osCreatePiManager(0x96, &D_8009DCE0, temp_v0, arg0);
-        osCreateMesgQueue(&romDmaQueue, (s32) &D_8009DCD8, 1);
+    msgBuf = taskAlloc(msgCount * 4);
+    romPiMsgBuf = msgBuf;
+    if (msgBuf != 0) {
+        osCreatePiManager(0x96, &romPiCmdQueue, msgBuf, msgCount);
+        osCreateMesgQueue(&romDmaQueue, (s32) &romDmaDoneMsg, 1);
     }
-    return D_8009DCD8 != 0;
+    return romDmaDoneMsg != 0;
 }

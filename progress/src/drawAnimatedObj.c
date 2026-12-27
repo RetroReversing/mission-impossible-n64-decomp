@@ -3,7 +3,7 @@ typedef struct { u32 unk0; u32 dl; } Mesh;
 typedef struct { Mesh *body; u8 pad4[4]; Mesh *extra; u16 extraId; u8 padE[2]; Mesh *flash; u16 flashId; u8 pad16[0x46]; u8 unk5C; u8 alpha; u8 ready; u8 cur; u8 pad60[0x68]; u8 buf[2][0x580]; } Anim;
 typedef struct { s32 unk0; Anim *anim; u8 pad8[0xB]; u8 unk13; } Obj;
 void func_80076B40(void *, s32);
-u8 func_80046C78(void);
+u8 isDrawEnabled(void);
 void func_80053BA0(void *, u16);
 u8 func_80053AFC(void *);
 u8 func_8003C348(s32);
@@ -27,7 +27,7 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
         func_80076B40(anim->cur ? anim->buf[1] : first, 0x580);
         EMIT(0xBC002806, anim->cur ? anim->buf[1] : first);
         if (anim->flashId != 0xFFFF && anim->flash != NULL) {
-            if (!func_80046C78()) {
+            if (!isDrawEnabled()) {
                 EMIT(0xB7000000, 0x205);
                 EMIT(0xB6000000, 0x33000);
                 EMIT(0xE7000000, 0);
@@ -46,7 +46,7 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
             func_80053BA0(anim, 0xFFFF);
         }
         EMIT(0xBC000406, anim->body);
-        if (!func_80046C78()) {
+        if (!isDrawEnabled()) {
             EMIT(0xB7000000, 0x1205);
             EMIT(0xB6000000, 0x30000);
             EMIT(0xE7000000, 0);
