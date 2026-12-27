@@ -25,7 +25,7 @@ typedef struct PosStreamObj {
     s16 dirty_z;
 } PosStreamObj;
 #define F(p,t,o) (*(t *)((u8 *)(p)+(o)))
-extern s16 D_8008F290[];extern u8 D_80093320[],D_80093324[];extern void *D_8008E800;
+extern s16 D_8008F290[];extern u8 D_80093320[],D_80093324[];extern void *audioInitialized;
 extern void debugAssertFail(void *,void *,s32);extern void func_800731D8(void *);extern void _freePVoice(void *,void *);
 extern void *_pullSubFrame(VRALEnv *,s16 *,s16 *,s32,s32,void *);extern f32 rampVolume(f32,s32,s16,u16);
 
@@ -116,7 +116,7 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd) {
         case 0:
             {
                 struct Voice { u8 pad[0xd8]; s32 offset; };
-                void *synth = D_8008E800;
+                void *synth = audioInitialized;
                 voice = env->ctrl;
                 ((struct Voice *)voice->value)->offset = 0;
                 _freePVoice(synth, (void *)voice->value);

@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 s32 loadFont(M2C_UNK);                         /* extern */
-extern s32 D_80088DBC;
+extern s32 menuTaskHandle;
 
 /* Returns the title font (font 3), loading it on first use and caching the handle. */ s32 getTitleFont(void) {
-    if (D_80088DBC == 0) {
-        D_80088DBC = loadFont(3);
+    if (menuTaskHandle == 0) {
+        menuTaskHandle = loadFont(3);
     }
-    return D_80088DBC;
+    return menuTaskHandle;
 }

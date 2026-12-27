@@ -58,7 +58,7 @@ void loadAreaData(s32);
 void freeAreaData(void);
 void updateRoomVisibility(s32, s32);
 void buildNodeAreaLists(s32);
-void func_80035E04(void);
+void freeMenuDataBlock(void);
 void freeSlotPools(void);
 s32 func_8003A60C(void);
 void func_8003A618(s32);
@@ -90,7 +90,7 @@ void func_800551E0(s32);
 void func_80055204(void);
 s8 checkMenuEntries(void);
 void radarSetCenterBody(Obj *);
-void func_80055BA0(void);
+void initRadar(void);
 void clearRadarBodies(void);
 void func_8005A330(void);
 void func_8005A35C(void);
@@ -218,7 +218,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     if (arg2 & 2) {
         runOptionMenu(20);
     } else {
-        func_80035E04();
+        freeMenuDataBlock();
     }
     loadAreaData(D_800A9654);
     loadCamPathBank(D_800A9654);
@@ -236,7 +236,7 @@ s32 runStage(StageRef *arg0, s32 arg1, s8 arg2) {
     func_8003A618(0);
     startTimer();
     stageLoadBanks(D_800A9654);
-    func_80055BA0();
+    initRadar();
     initTaskPools(250);
     func_8000C694(0);
     func_8003C3B0(0);

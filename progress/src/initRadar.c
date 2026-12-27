@@ -21,7 +21,7 @@ s32 taskAlloc(M2C_UNK);                         /* extern */
 extern s32 radarBodies;
 extern s16 radarBodyCount;
 
-void func_80055BA0(void) {
+/* Sets up the radar at the start of a stage: allocates the body table, computes the area bounds and empties the body list. */ void initRadar(void) {
     radarBodies = taskAlloc(0x78);
     radarComputeBounds();
     radarBodyCount = 0;

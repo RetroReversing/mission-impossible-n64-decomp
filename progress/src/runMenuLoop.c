@@ -18,9 +18,9 @@ extern u8 lastMenuSel;
 void playSoundAt(s32, s32, s32);
 void setMusicTrack(u16);
 s32 getDefaultFont(void);
-void func_80035E04(void);
+void freeMenuDataBlock(void);
 s32 getTitleFont(void);
-void func_80035E6C(void);
+void freeMenuTaskHandle(void);
 u8 runMenuPage(u8, u8, s16 *);
 void func_8004B844(Msg *, s16, s16, u8, s8 *);
 void runKeyPromptPage(s16);
@@ -158,8 +158,8 @@ void runMenuLoop(void) {
         }
         lastMenuSel = sel;
         lastMenuPart = part;
-        func_80035E6C();
-        func_80035E04();
+        freeMenuTaskHandle();
+        freeMenuDataBlock();
         step = 0;
         if (runMenuPage(level, 1, &step)) {
             setCurFont(getTitleFont());

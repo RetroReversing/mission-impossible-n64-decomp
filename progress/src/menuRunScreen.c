@@ -1,6 +1,6 @@
 void silenceIdleVoices(void);
-void func_80035E04(void);
-void func_80035E6C(void);
+void freeMenuDataBlock(void);
+void freeMenuTaskHandle(void);
 void func_80048CBC(s8);
 void func_80048CD4(s8);
 void runMenuStage(void);
@@ -27,8 +27,8 @@ void menuRunScreen(s16 menuIndex, s16 itemIndex) {
     for (i = 0; i < 5; i++) {
         hideMenuBlips(menuItemIcons[i]);
     }
-    func_80035E6C();
-    func_80035E04();
+    freeMenuTaskHandle();
+    freeMenuDataBlock();
     off0 = menuIndex * 0x14;
     off1 = itemIndex * 0x14;
 loop_3:

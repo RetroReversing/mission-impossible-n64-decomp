@@ -49,7 +49,7 @@
 /* Allocates the effect at `index` in the synth's FX table (records of 0x4C bytes, effect at +0x20),
  * initialises it, and returns it. */
 s32 alFxNew(s32, s32, s32);
-s32 func_8007CBF0(s32, s32, s32);
+s32 synAppendCommandValue(s32, s32, s32);
 s32 func_8007D280(s32, s32, s32);
 
 /* Allocates the effect at index in the synth's FX table (records of 0x4C bytes, effect at +0x20), initialises it, and returns it. */ s32 alSynAllocFX(u8 *synth, s16 index, s32 arg2, s32 arg3) {
@@ -60,6 +60,6 @@ s32 func_8007D280(s32, s32, s32);
     alFxNew(*(s32 *)(synth + 0x34) + recOffset + 0x20, arg2, arg3);
     fxRec = *(s32 *)(synth + 0x34) + recOffset;
     func_8007D280(fxRec + 0x20, 1, fxRec);
-    func_8007CBF0(*(s32 *)(synth + 0x30), 2, *(s32 *)(synth + 0x34) + recOffset + 0x20);
+    synAppendCommandValue(*(s32 *)(synth + 0x30), 2, *(s32 *)(synth + 0x34) + recOffset + 0x20);
     return *(s32 *)(synth + 0x34) + recOffset + 0x20;
 }

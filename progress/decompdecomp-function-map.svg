@@ -1118,7 +1118,7 @@
 <g><title>freeMessageFonts: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027B5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeDebugFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>showSubtitle: {&#x27;matched&#x27;: 1}</title>
@@ -1436,19 +1436,19 @@
 <g><title>getHudFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035D9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeStageTimerBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getDefaultFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035E04: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeMenuDataBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getTitleFont: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035E6C: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeMenuTaskHandle: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getSlotFont: {&#x27;matched&#x27;: 1}</title>
@@ -2552,7 +2552,7 @@
 <g><title>func_80055B94: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80055BA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRadar: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearRadarBodies: {&#x27;matched&#x27;: 1}</title>
@@ -4739,7 +4739,7 @@
 <g><title>alAuxBusPull: {&#x27;aside&#x27;: 1}</title>
 <rect x="550.000" y="350" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_8007BD2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>alSynCommandAppend: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alEnvmixerPull: {&#x27;matched&#x27;: 1}</title>
@@ -4769,7 +4769,7 @@
 <g><title>alMainBusPull: {&#x27;aside&#x27;: 1}</title>
 <rect x="650.000" y="350" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_8007CBF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>synAppendCommandValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alResamplePull: {&#x27;matched&#x27;: 1}</title>

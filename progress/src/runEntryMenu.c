@@ -12,8 +12,8 @@ void showMenuBlips(void *);
 void hideMenuBlips(void *);
 s32 func_80028694(void);
 void func_800286B8(s32);
-void func_80035E6C(void);
-void func_80035E04(void);
+void freeMenuTaskHandle(void);
+void freeMenuDataBlock(void);
 void waitGfxTaskAcks(void);
 s32 getFirstPadButtons(void);
 u16 getButtonsPressed(void);
@@ -55,8 +55,8 @@ static inline u8 ready(void) {
                     waitGfxTaskAcks();
                     hideMenuBlips(D_80089B98);
                     func_800286B8(textId);
-                    func_80035E6C();
-                    func_80035E04();
+                    freeMenuTaskHandle();
+                    freeMenuDataBlock();
                     menuButtonLatch = 1;
                     return 0;
                 }
@@ -68,8 +68,8 @@ static inline u8 ready(void) {
                         func_800286B8(textId);
                         hideMenuBlips(D_80089B98);
                         if (action(0)) {
-                            func_80035E6C();
-                            func_80035E04();
+                            freeMenuTaskHandle();
+                            freeMenuDataBlock();
                             return 0;
                         }
                         showMenuBlips(D_80089B98);
@@ -91,8 +91,8 @@ static inline u8 ready(void) {
                         waitGfxTaskAcks();
                         hideMenuBlips(D_80089B98);
                         func_800286B8(textId);
-                        func_80035E6C();
-                        func_80035E04();
+                        freeMenuTaskHandle();
+                        freeMenuDataBlock();
                         menuButtonLatch = 1;
                         return 1;
                     } 

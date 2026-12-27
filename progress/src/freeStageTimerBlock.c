@@ -24,11 +24,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 debugFont;
+extern s32 stageTimerBlock;
 
-void func_80027B5C(void) {
-    if (debugFont != 0) {
-        taskPoolFree(debugFont);
-        debugFont = 0;
+/* Frees the stage timer's task-pool block if one is held, then clears its handle. */ void freeStageTimerBlock(void) {
+    if (stageTimerBlock != 0) {
+        taskPoolFree(stageTimerBlock);
+        stageTimerBlock = 0;
     }
 }

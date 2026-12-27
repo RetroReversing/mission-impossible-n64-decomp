@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798356383.839692,
- "revision": 2605,
+ "saved_at": 1798356551.5472178,
+ "revision": 2609,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2223,10 +2223,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80027B5C": {
+  "freeDebugFont": {
    "vram": 2147646300,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "showSubtitle": {
    "vram": 2147646348,
@@ -2764,33 +2764,30 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80035D9C": {
+  "freeStageTimerBlock": {
    "vram": 2147704220,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80035D9C.c"
+   "readable": true
   },
   "getDefaultFont": {
    "vram": 2147704268,
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80035E04": {
+  "freeMenuDataBlock": {
    "vram": 2147704324,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80035E04.c"
+   "readable": true
   },
   "getTitleFont": {
    "vram": 2147704372,
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80035E6C": {
+  "freeMenuTaskHandle": {
    "vram": 2147704428,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80035E6C.c"
+   "readable": false
   },
   "getSlotFont": {
    "vram": 2147704476,
@@ -4707,10 +4704,10 @@
    "readable": false,
    "build": "src/main/func_80055B94.c"
   },
-  "func_80055BA0": {
+  "initRadar": {
    "vram": 2147834784,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "clearRadarBodies": {
    "vram": 2147834832,
@@ -7685,14 +7682,12 @@
   "alInit": {
    "vram": 2147953648,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alInit.c"
+   "readable": false
   },
   "alClose": {
    "vram": 2147953692,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/alClose.c"
+   "readable": true
   },
   "alHeapInit": {
    "vram": 2147953824,
@@ -7712,14 +7707,12 @@
   "__allocParam": {
    "vram": 2147955116,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__allocParam.c"
+   "readable": false
   },
   "func_800731D8": {
    "vram": 2147955160,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800731D8.c"
+   "readable": false
   },
   "_collectPVoices": {
    "vram": 2147955184,
@@ -8297,11 +8290,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8007BD2C": {
+  "alSynCommandAppend": {
    "vram": 2147990828,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007BD2C.c"
+   "readable": true
   },
   "alEnvmixerPull": {
    "vram": 2147990880,
@@ -8339,11 +8331,10 @@
    "readable": false,
    "build": "src/main/func_8007CA90.c"
   },
-  "func_8007CBF0": {
+  "synAppendCommandValue": {
    "vram": 2147994608,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8007CBF0.c"
+   "readable": true
   },
   "alResamplePull": {
    "vram": 2147994656,
@@ -8636,8 +8627,7 @@
   "__osSpSetPc": {
    "vram": 2148013952,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osSpSetPc.c"
+   "readable": true
   },
   "__osSpRawStartDma": {
    "vram": 2148014000,
@@ -10987,7 +10977,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027B5C",
+   "name": "freeDebugFont",
    "vram": 2147646300,
    "size": 48,
    "status": "open"
@@ -11623,7 +11613,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035D9C",
+   "name": "freeStageTimerBlock",
    "vram": 2147704220,
    "size": 48,
    "status": "open"
@@ -11635,7 +11625,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035E04",
+   "name": "freeMenuDataBlock",
    "vram": 2147704324,
    "size": 48,
    "status": "open"
@@ -11647,7 +11637,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035E6C",
+   "name": "freeMenuTaskHandle",
    "vram": 2147704428,
    "size": 48,
    "status": "open"
@@ -13855,7 +13845,7 @@
    "status": "open"
   },
   {
-   "name": "func_80055BA0",
+   "name": "initRadar",
    "vram": 2147834784,
    "size": 48,
    "status": "open"
@@ -18229,7 +18219,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8007BD2C",
+   "name": "alSynCommandAppend",
    "vram": 2147990828,
    "size": 48,
    "status": "open"
@@ -18289,7 +18279,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8007CBF0",
+   "name": "synAppendCommandValue",
    "vram": 2147994608,
    "size": 48,
    "status": "open"
@@ -20715,6 +20705,12 @@
    "kind": "func"
   },
   {
+   "name": "freeDebugFont",
+   "address": 2147646300,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "showSubtitle",
    "address": 2147646348,
    "size": 436,
@@ -21195,15 +21191,33 @@
    "kind": "func"
   },
   {
+   "name": "freeStageTimerBlock",
+   "address": 2147704220,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "getDefaultFont",
    "address": 2147704268,
    "size": 56,
    "kind": "func"
   },
   {
+   "name": "freeMenuDataBlock",
+   "address": 2147704324,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "getTitleFont",
    "address": 2147704372,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "freeMenuTaskHandle",
+   "address": 2147704428,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -22632,6 +22646,12 @@
    "name": "radarSetCenterBody",
    "address": 2147834748,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "initRadar",
+   "address": 2147834784,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -26085,6 +26105,12 @@
    "kind": "func"
   },
   {
+   "name": "alSynCommandAppend",
+   "address": 2147990828,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "alEnvmixerPull",
    "address": 2147990880,
    "size": 1356,
@@ -26130,6 +26156,12 @@
    "name": "alMainBusPull",
    "address": 2147994288,
    "size": 320,
+   "kind": "func"
+  },
+  {
+   "name": "synAppendCommandValue",
+   "address": 2147994608,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -26925,6 +26957,24 @@
    "kind": "data"
   },
   {
+   "name": "stageTimerBlock",
+   "address": 2148044212,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "menuDataBlock",
+   "address": 2148044216,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "menuTaskHandle",
+   "address": 2148044220,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "slotFontCache",
    "address": 2148044224,
    "size": 16,
@@ -27588,6 +27638,12 @@
    "name": "audioUnderrunPending",
    "address": 2148067316,
    "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "audioInitialized",
+   "address": 2148067328,
+   "size": 16,
    "kind": "data"
   },
   {
@@ -31445,7 +31501,7 @@
   },
   {
    "address": 2148067328,
-   "type": "ALGlobals *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -35050,6 +35106,7 @@
   "__osSiGetAccess": "os",
   "__osSiRawStartDma": "os",
   "__osSpRawStartDma": "os",
+  "__osSpSetPc": "os",
   "__osTimerInterrupt": "gfx",
   "__osViInit": "os",
   "__scAppendList": "gfx",
@@ -35093,6 +35150,7 @@
   "alAdpcmPull": "audio",
   "alAudioFrame": "audio",
   "alAuxBusNew": "audio",
+  "alClose": "audio",
   "alEnvmixerNew": "audio",
   "alEnvmixerParam": "audio",
   "alEnvmixerPull": "audio",
@@ -35111,6 +35169,7 @@
   "alSynAddPlayer": "audio",
   "alSynAllocFX": "audio",
   "alSynAllocVoice": "audio",
+  "alSynCommandAppend": "audio",
   "alSynNew": "audio",
   "alSynSetFXMix": "audio",
   "alSynSetPan": "audio",
@@ -35326,7 +35385,9 @@
   "freeAreaData": "collision",
   "freeCachesForHeap": "disk",
   "freeCamData": "camera",
+  "freeDebugFont": "gfx",
   "freeItemBuffers": "disk",
+  "freeMenuDataBlock": "hud",
   "freeMessageFonts": "gfx",
   "freeObjBuffers": "disk",
   "freeObjData": "ai",
@@ -35339,6 +35400,7 @@
   "freeRadarBlip": "hud",
   "freeSlotPools": "collision",
   "freeStageLists": "ai",
+  "freeStageTimerBlock": "hud",
   "freeTaskListSlot": "ai",
   "freeTaskPools": "ai",
   "freeTaskSlot": "ai",
@@ -35438,6 +35500,7 @@
   "initObjState": "math",
   "initParticles": "gfx",
   "initPiAccessQueue": "os",
+  "initRadar": "hud",
   "initRomDma": "disk",
   "initRumblePak": "disk",
   "initSaveSystem": "save",
@@ -35994,6 +36057,7 @@
   "sweepHitBodyCylinder": "collision",
   "sweepHitBoxFace": "collision",
   "sweepHitBoxTop": "collision",
+  "synAppendCommandValue": "audio",
   "syncObjBoxToBody": "collision",
   "syncObjBoxToPos": "collision",
   "syncSlotSettings": "menu",
