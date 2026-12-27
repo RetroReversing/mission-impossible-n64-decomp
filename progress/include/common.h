@@ -21,3 +21,6 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct CamPoint { s16 flags; s16 x; s16 y; s16 z; } CamPoint;
+typedef struct CamPathTable { u8 pad[0xC]; CamPoint *points; } CamPathTable;

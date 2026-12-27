@@ -15,7 +15,7 @@ extern u8 D_800BAB8C;
 extern s16 D_800BAB94;
 extern f32 viewOrigin, viewOriginY, viewOriginZ;
 extern Act *camLimitRecs;
-extern Act *D_800BAC70;
+extern Act *camTargets;
 extern Act *D_800BAC74;
 extern u8 D_800BAD1A;
 void func_800040A0(Act *, s32);
@@ -56,7 +56,7 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && D_800BAD1
         }
         if (arg0 == 0x400) {
             if (D_800BAB8C == 0) {
-                func_800040A0(D_800BAC70, 0xFF);
+                func_800040A0(camTargets, 0xFF);
                 func_800040A0(D_800BAC74, 0xFF);
             } else {
                 func_8001066C();

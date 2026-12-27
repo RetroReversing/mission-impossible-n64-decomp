@@ -3,8 +3,8 @@ extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedVi
 extern u16 camMode;
 extern u8 D_800BAD1A;
 typedef struct { s32 unk0; s32 unk4; } Act;
-extern Act *camLimitRecs, *D_800BAC70;
-extern s32 D_800BAC4C, D_800BAC98;
+extern Act *camLimitRecs, *camTargets;
+extern s32 D_800BAC4C, camTransMode;
 extern s16 D_800BAC68, D_800BAC94;
 extern s8 D_800BAC6A;
 u8 placeTwoShotCamera(void); u8 func_80011810(void); void clearCameraMode(s32);
@@ -24,16 +24,16 @@ D_800BAC6A = 1;
     func_800166C4();
 }
 void func_80010710(void) {
-    s32 *q = &D_800BAC98;
+    s32 *q = &camTransMode;
     if (!(*q & 4)) {
         D_800BAC94 = *q;
         if (placeTwoShotCamera()) { return; }
         *q = 4;
         if (func_80011810()) { return; }
-        clearCameraMode(0x400); start(D_800BAC70, 0);
+        clearCameraMode(0x400); start(camTargets, 0);
     } else {
         D_800BAC94 = 0;
         if (func_80011810()) { return; }
-        clearCameraMode(0x400); start(D_800BAC70, 0);
+        clearCameraMode(0x400); start(camTargets, 0);
     }
 }

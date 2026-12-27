@@ -4117,7 +4117,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:2465a78d80b1d221aaf87e7ea125131945e94c46674948c44480cbf1bf21418f"
  },
  {
-  "function": "func_800108F0",
+  "function": "setCameraTargets",
   "text": "Best 3255 (m2c draft was 3505). Remaining diff is prologue register/order. Tried: pointer flags at top (4310, worse), nested goto set_floats (no change), try_local_repairs families (none better).\nBest 3255 variant: flags = &D_800BAB5C pointer for the 0x800/0x400 section, combined first-block condition, v local for the BAC98 store. Nested goto set_floats gave same 3255. Using *flags in the first block regressed to 4310.\nStill differs: prologue ordering (target loads D_800BAB5C before addiu sp, saves s2/s3 before s0/ra); target keeps s1 as &D_800BAB5C while compiler puts arg1 in s1. Frame 0x28 and 5 saved regs now match.",
   "by": "claude-haiku-78",
   "created_at": 1797209687.529374,
@@ -4133,7 +4133,7 @@
   "score_after": 11053
  },
  {
-  "function": "func_8005480C",
+  "function": "acquireAnimBank",
   "text": "Best saved 3717 (u16 arg0-less version with s16 arg0; control flow verified by reading, but register allocation diverges). Tried: s1/s0 as s32 (4641, worse); u16 arg0 parameter (3837, worse; compiler puts arg0 in $s4 and spills an extra $s3, target keeps arg0 in $s2 and uses $s3 for arg0*12 and $s1 for the find result). Structure is right: find -> if entries[idx].f8 nonzero check key, call E6B8 -> else insert via func_80068CF0 into D_800BA97C[arg0*12+8] and entries[idx].f8, loop on func_8000E580, then fill key/f4/fC from func_8006C364 and func_800689E0. Next step: keep the 3717 source, and try arg0*12 computed once as a local before the first find call so it lives in $s3 across the function, to force the spill order seen in target.",
   "by": "claude-haiku-78",
   "created_at": 1797209868.424458,
@@ -4466,6 +4466,14 @@
   "created_at": 1797213645.125854,
   "score_before": 3286,
   "score_after": 3286
+ },
+ {
+  "function": "spawnParticle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without compiling. Starting point: m2c draft (revision 7cd0b9cbdbaa1f2403f4). The draft uses M2C_UNALIGNED32 and MULT_HI, which need definitions in the source before it compiles. The record struct is inferred (size 0xB8 per slot, fields at 0x00..0xB7).",
+  "by": "claude-haiku-78",
+  "created_at": 1797213658.368883,
+  "score_before": 6873,
+  "score_after": 6873
  },
  {
   "function": "runMainMenu",
@@ -5958,6 +5966,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:a047484d76b30ebcac0d15da6565cf792e4a2f31c3c3a763a56cd287cabc595f"
  },
  {
+  "function": "spawnParticle",
+  "text": "Best is 3035 (revision d4f39365d15b55704e54). It copies the 6-byte header from arg2 as one packed struct {s32 v; s16 w;} __attribute__((packed)), which gives the lwl/lwr + swl/swr pattern for the first 4 bytes. Splitting the copy (4-byte packed + separate s16 read) scored 4865, and a plain member copy scored worse. Still differing: the packed copy's trailing s16 is compiled as lb/sb pairs instead of lh/sh; arg3 bytes read via move $t1,$a3 (ours uses another register); the arg8 range test and the prologue scheduling (lwc1/lhu arg loads before addiu sp). local repairs (call_result_join_copy_deref, identical_arm_guard_chain, range_test_equality_pair) gave no gain. Next step: find a way to make the s16 member copy use lh/sh (e.g. a separate struct for the tail, or a copy of the tail through a s16 local) without breaking the swl/swr head.",
+  "by": "claude-haiku-79",
+  "created_at": 1797268581.893625,
+  "score_before": 6873,
+  "score_after": 3035,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:44dd5a057ac38e41ff6028cf3b8a289fe9aebbea2e857b4a354f1a5cd1ab7088"
+ },
+ {
   "function": "drawRadarDot",
   "text": "Best saved is still the machine draft (19122). My hand rewrite (u32 dl[] word stores, 6-entry u16 fill loop, tail with constant-folded words) scored 20540 with 114 insns against 219 in the target. Differences: the target allocates each display-list entry with its own pointer bump (addu aN,t8,0; addiu t8,t8,8) before the stores and keeps arg0 in s6; the draft's register use is also different. Constants are loaded with lui/ori once up front (t6..t2). The 6-halfword fill of s0 is a loop with s2 = arg4. Next step: write the entry pointers explicitly (a pointer per entry, bumped by 8) and keep the constant load order from the target before the stores.",
   "by": "claude-haiku-79",
@@ -7411,22 +7428,5 @@
   "created_at": 1798336861.916666,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "spawnParticle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without compiling. Starting point: m2c draft (revision 7cd0b9cbdbaa1f2403f4). The draft uses M2C_UNALIGNED32 and MULT_HI, which need definitions in the source before it compiles. The record struct is inferred (size 0xB8 per slot, fields at 0x00..0xB7).",
-  "by": "claude-haiku-78",
-  "created_at": 1797213658.368883,
-  "score_before": 6873,
-  "score_after": 6873
- },
- {
-  "function": "spawnParticle",
-  "text": "Best is 3035 (revision d4f39365d15b55704e54). It copies the 6-byte header from arg2 as one packed struct {s32 v; s16 w;} __attribute__((packed)), which gives the lwl/lwr + swl/swr pattern for the first 4 bytes. Splitting the copy (4-byte packed + separate s16 read) scored 4865, and a plain member copy scored worse. Still differing: the packed copy's trailing s16 is compiled as lb/sb pairs instead of lh/sh; arg3 bytes read via move $t1,$a3 (ours uses another register); the arg8 range test and the prologue scheduling (lwc1/lhu arg loads before addiu sp). local repairs (call_result_join_copy_deref, identical_arm_guard_chain, range_test_equality_pair) gave no gain. Next step: find a way to make the s16 member copy use lh/sh (e.g. a separate struct for the tail, or a copy of the tail through a s16 local) without breaking the swl/swr head.",
-  "by": "claude-haiku-79",
-  "created_at": 1797268581.893625,
-  "score_before": 6873,
-  "score_after": 3035,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:44dd5a057ac38e41ff6028cf3b8a289fe9aebbea2e857b4a354f1a5cd1ab7088"
  }
 ]

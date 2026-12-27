@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337037.760888,
- "revision": 2070,
+ "saved_at": 1798337142.5687318,
+ "revision": 2073,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "200848:2147681424": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "spawnParticle",
-   "vram": 2147681424
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "func_80000450": {
@@ -1518,8 +1504,7 @@
   "func_8000EDDC": {
    "vram": 2147544540,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EDDC.c"
+   "readable": false
   },
   "func_8000EE18": {
    "vram": 2147544600,
@@ -1617,10 +1602,10 @@
    "matched_by": "manual-ae9450643a7a4629",
    "readable": false
   },
-  "func_800108F0": {
+  "setCameraTargets": {
    "vram": 2147551472,
    "matched_by": "manual-d2c207aabaec4285",
-   "readable": false
+   "readable": true
   },
   "setCameraRail": {
    "vram": 2147551984,
@@ -1742,14 +1727,12 @@
   "func_800136D4": {
    "vram": 2147563220,
    "matched_by": "manual-3c0f6adccfd54303",
-   "readable": false,
-   "build": "src/main/func_800136D4.c"
+   "readable": false
   },
   "func_80013778": {
    "vram": 2147563384,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/main/func_80013778.c"
+   "readable": false
   },
   "func_800137D4": {
    "vram": 2147563476,
@@ -4884,62 +4867,52 @@
   "func_80054680": {
    "vram": 2147829376,
    "matched_by": "manual-a0bfa2612039464b",
-   "readable": false,
-   "build": "src/main/func_80054680.c"
+   "readable": false
   },
   "func_80054800": {
    "vram": 2147829760,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80054800.c"
+   "readable": false
   },
-  "func_8005480C": {
+  "acquireAnimBank": {
    "vram": 2147829772,
    "matched_by": "manual-7571884291e14a5f",
-   "readable": false,
-   "build": "src/main/func_8005480C.c"
+   "readable": true
   },
   "func_80054A14": {
    "vram": 2147830292,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80054A14.c"
+   "readable": false
   },
   "func_80054A64": {
    "vram": 2147830372,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80054A64.c"
+   "readable": false
   },
   "func_80054A88": {
    "vram": 2147830408,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80054A88.c"
+   "readable": false
   },
   "func_80054AAC": {
    "vram": 2147830444,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80054AAC.c"
+   "readable": false
   },
   "func_80054AD0": {
    "vram": 2147830480,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80054AD0.c"
+   "readable": false
   },
   "func_80054AF8": {
    "vram": 2147830520,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80054AF8.c"
+   "readable": false
   },
   "func_80054B3C": {
    "vram": 2147830588,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80054B3C.c"
+   "readable": false
   },
   "func_80054B70": {
    "vram": 2147830640,
@@ -6224,8 +6197,7 @@
   "func_8005DF50": {
    "vram": 2147868496,
    "matched_by": "codex-gpt-6.1-terra-17",
-   "readable": false,
-   "build": "src/main/func_8005DF50.c"
+   "readable": false
   },
   "func_8005E014": {
    "vram": 2147868692,
@@ -11064,7 +11036,7 @@
    "status": "open"
   },
   {
-   "name": "func_800108F0",
+   "name": "setCameraTargets",
    "vram": 2147551472,
    "size": 512,
    "status": "open"
@@ -14538,7 +14510,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005480C",
+   "name": "acquireAnimBank",
    "vram": 2147829772,
    "size": 520,
    "status": "open"
@@ -20288,6 +20260,12 @@
    "kind": "func"
   },
   {
+   "name": "setCameraTargets",
+   "address": 2147551472,
+   "size": 512,
+   "kind": "func"
+  },
+  {
    "name": "setCameraRail",
    "address": 2147551984,
    "size": 712,
@@ -21023,6 +21001,12 @@
    "name": "syncObjBoxToBody",
    "address": 2147828328,
    "size": 536,
+   "kind": "func"
+  },
+  {
+   "name": "acquireAnimBank",
+   "address": 2147829772,
+   "size": 520,
    "kind": "func"
   },
   {
@@ -23756,6 +23740,12 @@
    "kind": "bss"
   },
   {
+   "name": "animCache",
+   "address": 2148124496,
+   "size": 16,
+   "kind": "bss"
+  },
+  {
    "name": "bankSlots",
    "address": 2148124512,
    "size": 4,
@@ -24188,6 +24178,12 @@
    "kind": "bss"
   },
   {
+   "name": "animBankArchive",
+   "address": 2148247780,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "prevRectCount",
    "address": 2148247800,
    "size": 2,
@@ -24290,6 +24286,12 @@
    "kind": "bss"
   },
   {
+   "name": "camPathTable",
+   "address": 2148248472,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "viewOrigin",
    "address": 2148248484,
    "size": 4,
@@ -24335,6 +24337,60 @@
    "name": "camTracks",
    "address": 2148248656,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargets",
+   "address": 2148248688,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camNeedsUpdate",
+   "address": 2148248726,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "camTransMode",
+   "address": 2148248728,
+   "size": 16,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetAux",
+   "address": 2148248828,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camGoalX",
+   "address": 2148248832,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camGoalY",
+   "address": 2148248836,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camGoalZ",
+   "address": 2148248840,
+   "size": 16,
+   "kind": "bss"
+  },
+  {
+   "name": "camPointFlags",
+   "address": 2148248856,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "camUseOverride",
+   "address": 2148248858,
+   "size": 2,
    "kind": "bss"
   },
   {
@@ -28697,7 +28753,7 @@
   },
   {
    "address": 2148247932,
-   "type": "AnimInfo *",
+   "type": "Slot *",
    "source": "match"
   },
   {
@@ -29289,6 +29345,7 @@
   "__scSchedule": "gfx",
   "_loadOutputBuffer": "audio",
   "_pullSubFrame": "audio",
+  "acquireAnimBank": "audio",
   "addCamAngleLimit": "camera",
   "addCollisionSlots": "collision",
   "addDepthSortEntry": "camera",
@@ -29408,6 +29465,7 @@
   "scriptSpawnShot": "ai",
   "selectMenuSubItem": "menu",
   "setCameraRail": "camera",
+  "setCameraTargets": "camera",
   "setCameraTrack": "camera",
   "setEntryBounds": "collision",
   "setObjRotation": "ai",
