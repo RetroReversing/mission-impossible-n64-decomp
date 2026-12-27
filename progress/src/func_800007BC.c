@@ -21,7 +21,7 @@ u8 func_8001DE74(SV3 *);
 s8 func_8001DF60(void *, V3 *);
 void getActorBounds(void *, V3 *, f32 *, f32);
 s16 collectNearbyObjs(void *);
-u8 func_8001F91C(void *, V3 *, V3 *, f32, s16, u8);
+u8 checkActorBoxHits(void *, V3 *, V3 *, f32, s16, u8);
 void func_8001FAEC(void *, V3 *);
 u8 func_800200B0(void *, void *, V3 *);
 void updateArcProjectile(void *, f32);
@@ -249,7 +249,7 @@ void func_800007BC(Actor *a) {
         if (objHasFlags(a, 0x800)) {
             a->hit = NULL;
             getActorBounds(a, &p, &r, 35.0f);
-            func_8001F91C(a, &v, &p, r, collectNearbyObjs(a), 1);
+            checkActorBoxHits(a, &v, &p, r, collectNearbyObjs(a), 1);
             if (a->plat != NULL) {
                 h = a->plat->body->top;
                 if (objHasFlags(a->plat, 8) && !objHasFlags(a->plat, 0x1000)) {

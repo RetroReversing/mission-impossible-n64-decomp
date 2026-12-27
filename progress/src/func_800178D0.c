@@ -67,7 +67,7 @@ typedef struct { void *path; f32 radius; f32 scale; f32 base; s16 mode; } Rail;
 extern Cam camMtxBuf;
 extern Rail camRail;
 extern Path *camTrackState;
-extern s32 D_80086284;
+extern s32 cameraShakeFrames;
 extern s32 osTvType;
 #define C camMtxBuf
 #define R camMtxBuf.recs
@@ -186,9 +186,9 @@ void func_800178D0(void) {
         C.look.x = C.lookTo.x + ((u16) func_8006BEC4() / 6553.0f - 5.0f);
         C.look.y = C.lookTo.y + ((u16) func_8006BEC4() / 6553.0f - 5.0f);
         C.look.z = C.lookTo.z + ((u16) func_8006BEC4() / 6553.0f - 5.0f);
-        D_80086284++;
-        if (D_80086284 == 4) {
-            D_80086284 = 0;
+        cameraShakeFrames++;
+        if (cameraShakeFrames == 4) {
+            cameraShakeFrames = 0;
             clearCameraMode(0x2000);
         }
         return;

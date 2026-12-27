@@ -3357,7 +3357,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:1282f381bc4e1ad2ea1aed2e92bc298c38223a182816ed584573503e4245ce00"
  },
  {
-  "function": "func_80068FA0",
+  "function": "loadPakEntryByName",
   "text": "Best revision ed3e0471f3bdda4394cd (score 1520, saved best 1524 earlier). Structure matches: count-check loop over 0x14-stride entries calling func_80083610(arg1, entry.field8), then entry lookup at index a0; byte flag @0x10 selects func_80068638 path or func_8006BD28/func_8006B790/func_8006B5FC/func_8006B8F8 path. Remaining diff: frame 0x38 vs 0x30 and register assignment (target keeps arg0 in s1, arg1 in s3, arg2 in s4, reloads (arg0)->count each iteration). Tried without gain: local count variable (2136, worse; regalloc shifts to s2-s5); split ret/return forms (1969). Next step: keep the reload of (arg0)->count inside the loop condition and move the func_8006BD28 call after the entry-null check, so the callee-saved set becomes s0-s4 plus ra.",
   "by": "claude-haiku-79",
   "created_at": 1797204457.5266392,
@@ -3866,7 +3866,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5e16e6c6b25b4eaebfaab3579ebf42d3a4abf370bf12c9013f79b655f9d88089"
  },
  {
-  "function": "func_8001F91C",
+  "function": "checkActorBoxHits",
   "text": "Saved best 4371 is better than my cleaned rewrite (4410). Target frame is 0x70 with a float argument: mtc1 $a3,$f20 and sdc1 $f20 at 0x68(sp), plus a stack argument loaded at 0x80(sp) (5th arg). My draft types arg3 as s32, which drops that float save. Next step (untested): type arg3 (or a local copy) as f32 and add the 5th stack argument explicitly (arg4 read from sp+0x80) to get the 0x70 frame.",
   "by": "claude-haiku-79",
   "created_at": 1797207621.430363,
@@ -3875,7 +3875,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f759896be44dbba93b9ec3ce9e047b078f29cd26462a22ed09a1bcecfde3b50d"
  },
  {
-  "function": "func_8000F7A0",
+  "function": "setCamFollowGoal",
   "text": "Best 1980 (83.0%). Same head as func_8000FD40: the D_800BABA4/A8/AC copy is guarded by the flag test (goto skip). Tail matches: D_800BAD00/04/08 from arg1/arg2/arg3 (s16), D_800BAD18 = arg4 then 3 when arg4&4 (with D_800BAD1C = 1 or 0), D_800BAD1A = 1, the arg0+0x12 byte test around the D_800BACFC store, and the final 55.0f store guard. Remaining diff: the target keeps arg0 in $t0 (move $t0,$a0 three times) and re-reads D_800BAB5C from memory before each test, while ours caches it in $v1 with andi. Tried: cached u16 flag (1980 as well), global re-reads (1980). Next step: copy arg0 into a local void *p at the top and use p for every arg0 access, which should force the move into $t0 and match the register flow.\n(The best attempt is now C that does what the game does, score 1980: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-78",
   "created_at": 1797207649.8567889,
@@ -6807,7 +6807,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d67ab6362c906f0a0eb42893ee9733395ad8d34042103d02a63e7934ed59a03a"
  },
  {
-  "function": "func_8001F91C",
+  "function": "checkActorBoxHits",
   "text": "Profile probe: this saved C scores 3821 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 (another optimisation level of its compiler), 4371 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797703424.217219,

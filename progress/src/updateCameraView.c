@@ -1,5 +1,5 @@
 void func_800040A0();
-void func_80014E74();
+void updateCameraShake();
 s32 getPlayer();
 f32 wrapAngleDeg(f32);
 s32 beginCameraTransition();
@@ -66,7 +66,7 @@ block_7:
         }
     }
     if (moved) {
-        func_80014E74();
+        updateCameraShake();
         { const s32 *D_800BABA8_ptr = &viewOriginY; guLookAtF(camMtxBuf, *(s32 *) &viewOrigin, *D_800BABA8_ptr, *(s32 *) &viewOriginZ, camState, D_800BAB10, D_800BAB14, 0, 1.0f, 0); }
         mtxBase = camMtxBuf + 0x40;
         guMtxF2L(camMtxBuf, (camMtxSide << 6) + mtxBase);

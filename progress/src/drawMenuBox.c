@@ -3,8 +3,8 @@ typedef struct { u32 w0; u32 w1; } Packet;
 #define PKT(a, b) { Packet *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-void drawMenuBox(Packet **arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u8 r, u8 g, u8 b, u8 a) {
-    Packet *gfx = *arg0;
+/* Appends display-list commands that fill the rectangle (x0,y0)-(x1,y1) with the colour r,g,b,a, clamping the top-left corner to the screen. */ void drawMenuBox(Packet **dlPtr, s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b, u8 a) {
+    Packet *gfx = *dlPtr;
 
     PKT(0xBA001402, 0);
     PKT(0xB900031D, 0x0F0A4203);
@@ -12,11 +12,11 @@ void drawMenuBox(Packet **arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, u8 r, u8
     PKT(0xFA000000, SH(r, 24, 8) | SH(g, 16, 8) | SH(b, 8, 8) | SH(a, 0, 8));
     PKT(0xBA000602, 0x80);
     PKT(0xBA000402, 0x30);
-    arg1 = MAX(arg1, 0);
-    arg2 = MAX(arg2, 0);
-    PKT(SH(0xE4, 24, 8) | SH(arg3 << 2, 12, 12) | SH(arg4 << 2, 0, 12), SH(arg1 << 2, 12, 12) | SH(arg2 << 2, 0, 12));
+    x0 = MAX(x0, 0);
+    y0 = MAX(y0, 0);
+    PKT(SH(0xE4, 24, 8) | SH(x1 << 2, 12, 12) | SH(y1 << 2, 0, 12), SH(x0 << 2, 12, 12) | SH(y0 << 2, 0, 12));
     PKT(0xB4000000, 0);
     PKT(0xB3000000, 0x04000400);
     PKT(0xBA000602, 0);
-    *arg0 = gfx;
+    *dlPtr = gfx;
 }

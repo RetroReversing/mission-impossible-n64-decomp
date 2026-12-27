@@ -2,8 +2,8 @@ typedef struct { u32 w0, w1; } Cmd;
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (u32) (b); }
 #define FLD(v, s, n) (((u32) (v) & ((1 << (n)) - 1)) << (s))
 
-void drawFillRect(Cmd **arg0, s16 x, s16 y, s16 w, s16 h, u8 r, u8 gr, u8 b, u8 a) {
-    Cmd *g = *arg0;
+/* Appends display-list commands that fill a w by h rectangle at (x,y) with an RGBA colour; the top-left is clamped to the screen. */ /* Appends display-list commands that fill a w by h rectangle at (x,y) with colour r,gr,b,a; the top-left is clamped to the screen. */ void drawFillRect(Cmd **dlPtr, s16 x, s16 y, s16 w, s16 h, u8 r, u8 gr, u8 b, u8 a) {
+    Cmd *g = *dlPtr;
     x = x < 0 ? 0 : x;
     y = y < 0 ? 0 : y;
     PKT(0xBA001402, 0);
@@ -22,5 +22,5 @@ void drawFillRect(Cmd **arg0, s16 x, s16 y, s16 w, s16 h, u8 r, u8 gr, u8 b, u8 
     PKT(0xB4000000, 0);
     PKT(0xB3000000, 0x04000400);
     PKT(0xBA000602, 0);
-    *arg0 = g;
+    *dlPtr = g;
 }

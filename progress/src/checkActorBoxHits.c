@@ -8,7 +8,10 @@ u8 func_80021504(Actor *, Box *, f32, void *, void *);
 extern Obj *nearbyObjs[];
 extern u16 D_800A986A;
 
-u8 func_8001F91C(Actor *arg0, void *arg1, void *arg2, f32 arg3, s16 n, u8 arg5) {
+/* Tests the actor against the first n nearby collision boxes between fromPos and toPos. Records
+ * the owner of the first hit box and returns 1 on a hit. The player retries up to 10 times when
+ * a box with flag 2 is hit. Mode 0 and mode 1 use different box tests. */
+u8 checkActorBoxHits(Actor *actor, void *fromPos, void *toPos, f32 radius, s16 n, u8 mode) {
     u8 ret;
     s16 tries;
     s32 i;
@@ -18,7 +21,7 @@ u8 func_8001F91C(Actor *arg0, void *arg1, void *arg2, f32 arg3, s16 n, u8 arg5) 
     u8 hit;
     ret = 0;
     tries = 0;
-    arg0->unk60 = 0;
+    actor->unk60 = 0;
     do {
         tries++;
         again = 0;
@@ -26,14 +29,14 @@ u8 func_8001F91C(Actor *arg0, void *arg1, void *arg2, f32 arg3, s16 n, u8 arg5) 
             obj = nearbyObjs[i];
             if (obj->type == 1) {
                 box = obj->box;
-                if (arg5 == 0) { hit = func_80020B5C(arg0, box, arg3, arg1, arg2); } else { hit = func_80021504(arg0, box, arg3, arg1, arg2); }
+                if (mode == 0) { hit = func_80020B5C(actor, box, radius, fromPos, toPos); } else { hit = func_80021504(actor, box, radius, fromPos, toPos); }
                 if (hit) {
-                    if ((box->flags & 2) && arg0 == (Actor *) getPlayer() && !(D_800A986A & 0x10)) {
+                    if ((box->flags & 2) && actor == (Actor *) getPlayer() && !(D_800A986A & 0x10)) {
                         again = 1;
                     }
                     if (!((u8) objHasFlagBits(box->owner, 0x200))) {
-                        if (arg0->hit == NULL || !(arg0->hit->box->flags & 2)) {
-                            arg0->hit = box->owner;
+                        if (actor->hit == NULL || !(actor->hit->box->flags & 2)) {
+                            actor->hit = box->owner;
                         }
                         ret = 1;
                     }

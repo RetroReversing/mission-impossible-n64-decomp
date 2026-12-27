@@ -662,7 +662,7 @@
 <g><title>camSetPathPoint: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F7A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setCamFollowGoal: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startCamPathSegment: {&#x27;matched&#x27;: 1}</title>
@@ -911,7 +911,7 @@
 <g><title>collectNearbyObjs: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001F91C: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkActorBoxHits: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001FAEC: {&#x27;matched&#x27;: 1}</title>
@@ -3764,7 +3764,7 @@
 <g><title>func_80068E98: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068FA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadPakEntryByName: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80069170: {&#x27;matched&#x27;: 1}</title>

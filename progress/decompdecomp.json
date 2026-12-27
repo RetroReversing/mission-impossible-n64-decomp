@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798337860.124819,
- "revision": 2102,
+ "saved_at": 1798337951.594382,
+ "revision": 2107,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -1537,10 +1537,10 @@
    "matched_by": "manual-ae9450643a7a4629",
    "readable": true
   },
-  "func_8000F7A0": {
+  "setCamFollowGoal": {
    "vram": 2147547040,
    "matched_by": "manual-61e8314da5584e9b",
-   "readable": false
+   "readable": true
   },
   "startCamPathSegment": {
    "vram": 2147547508,
@@ -1747,10 +1747,10 @@
    "matched_by": "manual-32a34b0592c14b46",
    "readable": false
   },
-  "func_80014E74": {
+  "updateCameraShake": {
    "vram": 2147569268,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80015048": {
    "vram": 2147569736,
@@ -1803,8 +1803,7 @@
   "updateCameraMatrices": {
    "vram": 2147587100,
    "matched_by": "manual-bf7236205789401c",
-   "readable": true,
-   "build": "src/camera/updateCameraMatrices.c"
+   "readable": true
   },
   "updateCamera": {
    "vram": 2147587936,
@@ -1992,10 +1991,10 @@
    "matched_by": "manual-3d7f086ebf734032",
    "readable": true
   },
-  "func_8001F91C": {
+  "checkActorBoxHits": {
    "vram": 2147612956,
    "matched_by": "manual-2f6059715cf24463",
-   "readable": false
+   "readable": true
   },
   "func_8001FAEC": {
    "vram": 2147613420,
@@ -5100,12 +5099,12 @@
   "drawFillRect": {
    "vram": 2147836672,
    "matched_by": "manual-cbff6ade6a474d5f",
-   "readable": false
+   "readable": true
   },
   "drawMenuBox": {
    "vram": 2147837136,
    "matched_by": "manual-6b46067b5bc94ffe",
-   "readable": false
+   "readable": true
   },
   "func_800566B0": {
    "vram": 2147837616,
@@ -6112,8 +6111,7 @@
   "func_8005DC64": {
    "vram": 2147867748,
    "matched_by": "manual-d394532b2c1a4463",
-   "readable": false,
-   "build": "src/main/func_8005DC64.c"
+   "readable": false
   },
   "func_8005DD40": {
    "vram": 2147867968,
@@ -7394,11 +7392,10 @@
    "readable": false,
    "build": "src/main/func_80068E98.c"
   },
-  "func_80068FA0": {
+  "loadPakEntryByName": {
    "vram": 2147913632,
    "matched_by": "manual-eec43b871438410d",
-   "readable": false,
-   "build": "src/main/func_80068FA0.c"
+   "readable": true
   },
   "func_80069170": {
    "vram": 2147914096,
@@ -10898,7 +10895,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000F7A0",
+   "name": "setCamFollowGoal",
    "vram": 2147547040,
    "size": 468,
    "status": "open"
@@ -11138,7 +11135,7 @@
    "status": "open"
   },
   {
-   "name": "func_80014E74",
+   "name": "updateCameraShake",
    "vram": 2147569268,
    "size": 468,
    "status": "open"
@@ -11396,7 +11393,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001F91C",
+   "name": "checkActorBoxHits",
    "vram": 2147612956,
    "size": 464,
    "status": "open"
@@ -17102,7 +17099,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068FA0",
+   "name": "loadPakEntryByName",
    "vram": 2147913632,
    "size": 464,
    "status": "open"
@@ -20200,6 +20197,12 @@
    "kind": "func"
   },
   {
+   "name": "setCamFollowGoal",
+   "address": 2147547040,
+   "size": 468,
+   "kind": "func"
+  },
+  {
    "name": "startCamPathSegment",
    "address": 2147547508,
    "size": 496,
@@ -20383,6 +20386,12 @@
    "name": "collectNearbyObjs",
    "address": 2147612472,
    "size": 484,
+   "kind": "func"
+  },
+  {
+   "name": "checkActorBoxHits",
+   "address": 2147612956,
+   "size": 464,
    "kind": "func"
   },
   {
@@ -21433,6 +21442,12 @@
    "name": "loadBank",
    "address": 2147912944,
    "size": 424,
+   "kind": "func"
+  },
+  {
+   "name": "loadPakEntryByName",
+   "address": 2147913632,
+   "size": 464,
    "kind": "func"
   },
   {
@@ -29308,7 +29323,7 @@
   },
   {
    "address": 2148248344,
-   "type": "f32[]",
+   "type": "f32",
    "source": "match"
   },
   {
@@ -29523,7 +29538,7 @@
   },
   {
    "address": 2148248496,
-   "type": "f32[]",
+   "type": "f32",
    "source": "match"
   },
   {
@@ -29888,6 +29903,7 @@
   "camFaceNearestTarget": "camera",
   "camSetPathPoint": "camera",
   "camStepTracks": "camera",
+  "checkActorBoxHits": "collision",
   "checkActorSight": "ai",
   "checkAttackHit": "collision",
   "checkCheatInput": "menu",
@@ -29907,7 +29923,9 @@
   "drawEntryBoxGroup": "gfx",
   "drawEntryBoxes": "gfx",
   "drawEntryMenu": "menu",
+  "drawFillRect": "gfx",
   "drawHudMeter": "hud",
+  "drawMenuBox": "gfx",
   "drawMenuDescription": "menu",
   "drawMenuFrame": "menu",
   "drawMenuItems": "menu",
@@ -29997,6 +30015,7 @@
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
   "selectMenuSubItem": "menu",
+  "setCamFollowGoal": "camera",
   "setCameraPathActive": "camera",
   "setCameraRail": "camera",
   "setCameraTargets": "camera",
@@ -30034,6 +30053,7 @@
   "updateCameraMatrices": "camera",
   "updateCameraMode": "camera",
   "updateCameraOcclusion": "camera",
+  "updateCameraShake": "camera",
   "updateCameraView": "camera",
   "updateClipModes": "camera",
   "updateEntityPath": "ai",

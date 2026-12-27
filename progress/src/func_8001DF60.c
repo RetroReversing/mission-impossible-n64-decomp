@@ -12,7 +12,7 @@ u8 func_8001F050(V3 *, Wall *, f32);
 s16 collectNearbyAreas(V3 *, s16 *, V3 *);
 void worldToCell(SV3 *);
 s16 collectNearbyObjs(Actor *);
-u8 func_8001F91C(Actor *, V3 *, V3 *, f32, s16, u8);
+u8 checkActorBoxHits(Actor *, V3 *, V3 *, f32, s16, u8);
 void updateActorProximity(Actor *, V3 *);
 u8 moveBlocked(V3 *, V3 *, u8);
 s16 func_8003C234(void);
@@ -96,7 +96,7 @@ s8 func_8001DF60(Actor *arg0, V3 *arg1) {
     getActorBounds(arg0, &ext, &bottom, pos.y);
     updateActorProximity(arg0, arg1);
     objs = collectNearbyObjs(arg0);
-    if (func_8001F91C(arg0, arg1, &ext, bottom, objs, 0)) {
+    if (checkActorBoxHits(arg0, arg1, &ext, bottom, objs, 0)) {
         ret |= 0x20;
     }
     hit = 0;
@@ -215,11 +215,11 @@ list++;
         }
     }
     if (hit) {
-        if (func_8001F91C(arg0, arg1, &ext, bottom, objs, 0)) {
+        if (checkActorBoxHits(arg0, arg1, &ext, bottom, objs, 0)) {
             ret |= 0x20;
         }
     }
-    if (func_8001F91C(arg0, arg1, &ext, bottom, objs, 1)) {
+    if (checkActorBoxHits(arg0, arg1, &ext, bottom, objs, 1)) {
         ret |= 0x20;
     }
     if (arg1->x != 0.0f && arg1->z != 0.0f) {

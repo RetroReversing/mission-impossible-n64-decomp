@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK clearCameraMode(M2C_UNK);                     /* extern */
 s32 func_8006BEC4();                                /* extern */
 M2C_UNK startRumble(M2C_UNK);                     /* extern */
-extern s32 D_80086284;
+extern s32 cameraShakeFrames;
 extern f32 camState;
 extern f32 D_800BAB10;
 extern f32 D_800BAB14;
@@ -34,8 +34,10 @@ extern f32 camSnapX;
 extern f32 camRailParam;
 extern f32 camSnapZ;
 
-void func_80014E74(void) {
-    s32 temp_v0;
+/* While the shake flag (0x10) is set, jitters the camera origin by up to 1.25 units per axis
+ * each frame, rumbles the pad, and clears the flag after 41 frames. */
+void updateCameraShake(void) {
+    s32 frames;
 
     if (camMode & 0x10) {
         viewOrigin = camSnapX + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
@@ -45,10 +47,10 @@ void func_80014E74(void) {
         D_800BAB10 = D_800BAB1C + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         D_800BAB14 = D_800BAB20 + ((((f32) (func_8006BEC4() & 0xFFFF) / 6553.0f) - 5.0f) / 4.0f);
         startRumble(0);
-        temp_v0 = D_80086284 + 1;
-        D_80086284 = temp_v0;
-        if (temp_v0 == 0x29) {
-            D_80086284 = 0;
+        frames = cameraShakeFrames + 1;
+        cameraShakeFrames = frames;
+        if (frames == 0x29) {
+            cameraShakeFrames = 0;
             clearCameraMode(0x10);
         }
     }
