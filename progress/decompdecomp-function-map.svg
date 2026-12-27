@@ -1739,7 +1739,7 @@
 <g><title>getPlayer: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003D33C: {&#x27;matched&#x27;: 1}</title>
+<g><title>shooterTryAltAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateShooterAim: {&#x27;matched&#x27;: 1}</title>
@@ -1799,7 +1799,7 @@
 <g><title>func_80041970: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041AFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>removeSlotOfKind: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80041CB8: {&#x27;matched&#x27;: 1}</title>
@@ -1811,7 +1811,7 @@
 <g><title>func_80041FD8: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800420F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>rebuildSlotRings: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800421BC: {&#x27;matched&#x27;: 1}</title>
@@ -4256,7 +4256,7 @@
 <g><title>__amMain: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800726E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>amBuildFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>handleAudioUnderrun: {&#x27;matched&#x27;: 1}</title>
@@ -5018,7 +5018,7 @@
 <g><title>lldiv: {&#x27;aside&#x27;: 1}</title>
 <rect x="680.000" y="360" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80082780: {&#x27;matched&#x27;: 1}</title>
+<g><title>cordicAtanVectoring: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80082938: {&#x27;matched&#x27;: 1}</title>

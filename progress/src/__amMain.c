@@ -5,7 +5,7 @@ typedef struct { void *info[3]; s32 pad; u8 thread[0x1B0]; s32 frameQ[14]; s32 r
 extern AM_ D_800A9288;
 s32 osRecvMesg();
 void osScAddClient();
-s32 func_800726E4();
+s32 amBuildFrame();
 void handleAudioUnderrun();
 void alClose();
 extern void *amSched;
@@ -22,7 +22,7 @@ void __amMain(void *arg) {
         osRecvMesg(&D_800A9288.frameQ, &msg, 1);
         switch (msg->gen.type) {
         case 1:
-            if (func_800726E4(D_800A9288.info[amFrameCount % 3], D_8008E7F0)) {
+            if (amBuildFrame(D_800A9288.info[amFrameCount % 3], D_8008E7F0)) {
                 osRecvMesg(&D_800A9288.replyQ, &msg, 1);
                 handleAudioUnderrun(msg->done.info);
                 D_8008E7F0 = msg->done.info;

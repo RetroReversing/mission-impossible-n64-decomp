@@ -20,7 +20,7 @@ extern s32 __amMain();
 extern s32 initAudioDriveAndGetLoader();
 extern s32 amInitialized;
 extern AMDMAState_ amDma;
-extern u32 D_800A519C, D_800A51A0, D_800A51A4, D_800A51A8;
+extern u32 amMinFrameSamples, D_800A51A0, D_800A51A4, D_800A51A8;
 extern Queue_ amDmaMesgQueue;
 extern void *amSched;
 extern AMDMABuffer_ *amDmaBufs;
@@ -56,7 +56,7 @@ void amInit(void *sched, SynConfig_ *c, s32 pri, AMConfig_ *amc, s32 numBufs, s3
     if (D_800A51A0 & 0xF) {
         D_800A51A0 = (D_800A51A0 & ~0xF) + 0x10;
     }
-    D_800A519C = D_800A51A0 - 0x10;
+    amMinFrameSamples = D_800A51A0 - 0x10;
     D_800A51A4 = D_800A51A0 + D_800A51DC + 0x10;
     alInit(amMgr.g, c);
     amDmaBufs[0].node.prev = 0;

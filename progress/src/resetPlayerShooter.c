@@ -30,7 +30,7 @@ extern s32 D_80093EB8;
 extern s32 D_80093EBC;
 extern s32 D_80093EC0;
 extern s32 D_80093EC4;
-extern s8 D_80093EE0;
+extern s8 shooterAnimMask;
 extern s16 D_80093EE2;
 extern s16 D_80093EE4;
 extern s32 D_80093EE8;
@@ -68,7 +68,7 @@ void resetPlayerShooter(Rec_func_8003D100_arg0 *shooter) {
     objClearFlags(shooter, 0x200);
     func_8001DA70(shooter);
     savedShooterY = 0x7FFF;
-    D_80093EE0 = 0;
+    shooterAnimMask = 0;
     D_80093D60 = 0xFFFF;
     curWeaponId = 0xFFFF;
     playerFlags |= 0x1000;

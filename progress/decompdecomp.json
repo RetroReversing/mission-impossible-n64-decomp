@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798338045.809991,
- "revision": 2112,
+ "saved_at": 1798338131.7095098,
+ "revision": 2116,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -70,7 +70,7 @@
    ]
   },
   "537472:2148018048": {
-   "function": "func_80082780",
+   "function": "cordicAtanVectoring",
    "vram": 2148018048,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -3483,8 +3483,7 @@
   "func_8003C728": {
    "vram": 2147731240,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8003C728.c"
+   "readable": false
   },
   "func_8003C744": {
    "vram": 2147731268,
@@ -3547,11 +3546,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8003D33C": {
+  "shooterTryAltAnim": {
    "vram": 2147734332,
    "matched_by": "manual-adc36495b2174bb3",
-   "readable": false,
-   "build": "src/main/func_8003D33C.c"
+   "readable": true
   },
   "updateShooterAim": {
    "vram": 2147734776,
@@ -3657,17 +3655,15 @@
    "matched_by": "manual-6b46067b5bc94ffe",
    "readable": false
   },
-  "func_80041AFC": {
+  "removeSlotOfKind": {
    "vram": 2147752700,
    "matched_by": "manual-bdb94524c03d448f",
-   "readable": false,
-   "build": "src/main/func_80041AFC.c"
+   "readable": false
   },
   "func_80041CB8": {
    "vram": 2147753144,
    "matched_by": "manual-bdb94524c03d448f",
-   "readable": false,
-   "build": "src/main/func_80041CB8.c"
+   "readable": false
   },
   "func_80041E28": {
    "vram": 2147753512,
@@ -3677,14 +3673,12 @@
   "func_80041FD8": {
    "vram": 2147753944,
    "matched_by": "manual-93f4019658c44254",
-   "readable": false,
-   "build": "src/main/func_80041FD8.c"
+   "readable": false
   },
-  "func_800420F0": {
+  "rebuildSlotRings": {
    "vram": 2147754224,
    "matched_by": "manual-422f40c6e1e64cc9",
-   "readable": false,
-   "build": "src/main/func_800420F0.c"
+   "readable": false
   },
   "func_800421BC": {
    "vram": 2147754428,
@@ -6324,8 +6318,7 @@
   "func_8005F2A8": {
    "vram": 2147873448,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F2A8.c"
+   "readable": false
   },
   "func_8005F304": {
    "vram": 2147873540,
@@ -8330,11 +8323,10 @@
    "matched_by": "manual-63b055f33b5c4323",
    "readable": false
   },
-  "func_800726E4": {
+  "amBuildFrame": {
    "vram": 2147952356,
    "matched_by": "manual-9d347915f7384f0d",
-   "readable": false,
-   "build": "src/main/func_800726E4.c"
+   "readable": true
   },
   "handleAudioUnderrun": {
    "vram": 2147952808,
@@ -9473,16 +9465,15 @@
    "best_score": 5825,
    "best_by": "autopilot"
   },
-  "func_80082780": {
+  "cordicAtanVectoring": {
    "vram": 2148018048,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80082938": {
    "vram": 2148018488,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80082938.c"
+   "readable": false
   },
   "atan2": {
    "vram": 2148018768,
@@ -13043,7 +13034,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003D33C",
+   "name": "shooterTryAltAnim",
    "vram": 2147734332,
    "size": 444,
    "status": "open"
@@ -13163,7 +13154,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041AFC",
+   "name": "removeSlotOfKind",
    "vram": 2147752700,
    "size": 444,
    "status": "open"
@@ -13187,7 +13178,7 @@
    "status": "open"
   },
   {
-   "name": "func_800420F0",
+   "name": "rebuildSlotRings",
    "vram": 2147754224,
    "size": 204,
    "status": "open"
@@ -18077,7 +18068,7 @@
    "status": "open"
   },
   {
-   "name": "func_800726E4",
+   "name": "amBuildFrame",
    "vram": 2147952356,
    "size": 452,
    "status": "open"
@@ -19601,7 +19592,7 @@
    "status": "asm"
   },
   {
-   "name": "func_80082780",
+   "name": "cordicAtanVectoring",
    "vram": 2148018048,
    "size": 440,
    "status": "open"
@@ -20761,6 +20752,12 @@
    "kind": "func"
   },
   {
+   "name": "shooterTryAltAnim",
+   "address": 2147734332,
+   "size": 444,
+   "kind": "func"
+  },
+  {
    "name": "updateShooterAim",
    "address": 2147734776,
    "size": 720,
@@ -20794,6 +20791,18 @@
    "name": "setMenuState",
    "address": 2147752268,
    "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "removeSlotOfKind",
+   "address": 2147752700,
+   "size": 444,
+   "kind": "func"
+  },
+  {
+   "name": "rebuildSlotRings",
+   "address": 2147754224,
+   "size": 204,
    "kind": "func"
   },
   {
@@ -23035,6 +23044,12 @@
    "kind": "func"
   },
   {
+   "name": "cordicAtanVectoring",
+   "address": 2148018048,
+   "size": 440,
+   "kind": "func"
+  },
+  {
    "name": "atan2",
    "address": 2148018768,
    "size": 364,
@@ -23641,6 +23656,12 @@
    "kind": "data"
   },
   {
+   "name": "amFrameIdx",
+   "address": 2148067304,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "amInitialized",
    "address": 2148067308,
    "size": 4,
@@ -23733,6 +23754,12 @@
   {
    "name": "farDepth",
    "address": 2148084296,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "cordicFixedOne",
+   "address": 2148087600,
    "size": 8,
    "kind": "data"
   },
@@ -24022,6 +24049,12 @@
    "name": "aimAngle",
    "address": 2148089556,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "shooterAnimMask",
+   "address": 2148089568,
+   "size": 1,
    "kind": "bss"
   },
   {
@@ -24387,6 +24420,12 @@
   {
    "name": "amDma",
    "address": 2148159888,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "amMinFrameSamples",
+   "address": 2148159900,
    "size": 4,
    "kind": "bss"
   },
@@ -27120,6 +27159,11 @@
    "source": "match"
   },
   {
+   "address": 2148087600,
+   "type": "f64",
+   "source": "match"
+  },
+  {
    "address": 2148087872,
    "type": "s16",
    "source": "match"
@@ -27616,12 +27660,12 @@
   },
   {
    "address": 2148089176,
-   "type": "Rec_func_8003D100_arg0 *",
+   "type": "A *",
    "source": "match"
   },
   {
    "address": 2148089180,
-   "type": "s32",
+   "type": "B *",
    "source": "match"
   },
   {
@@ -27916,7 +27960,7 @@
   },
   {
    "address": 2148089568,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -28936,7 +28980,7 @@
   },
   {
    "address": 2148176512,
-   "type": "AMAudioMgr_",
+   "type": "AMgr_",
    "source": "match"
   },
   {
@@ -29937,6 +29981,7 @@
   "alRaw16Pull": "audio",
   "alResamplePull": "audio",
   "alSynNew": "audio",
+  "amBuildFrame": "audio",
   "amDmaGetPhysAddr": "audio",
   "amInit": "audio",
   "applyWeaponSettings": "collision",
@@ -30075,6 +30120,7 @@
   "setEntryBounds": "collision",
   "setObjRotation": "ai",
   "setSightTarget": "collision",
+  "shooterTryAltAnim": "ai",
   "showImageScreen": "menu",
   "smoothPathRoute": "ai",
   "snapAimToActor": "collision",

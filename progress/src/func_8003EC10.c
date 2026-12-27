@@ -56,7 +56,7 @@ s8 updateMenuInput(void);
 s32 findAreaHeight(s32, s32, s32, s32);
 s32 floorHeightAt(s32, s32, s32);
 void applyWeaponSettings(void);
-u8 func_8003D33C(u16);
+u8 shooterTryAltAnim(u16);
 void func_8003DEE4(s8, s8, u32);
 void fireWeapon(u16);
 u8 getMenuState(void);
@@ -106,7 +106,7 @@ extern f32 D_80093D94;
 extern f32 D_80093D98;
 extern u16 D_80093ED8;
 extern u32 D_80093EDC;
-extern u8 D_80093EE0;
+extern u8 shooterAnimMask;
 extern u8 D_80093EE1;
 typedef struct { s16 x; s16 y; } Point;
 extern Point D_80093EE2;
@@ -422,7 +422,7 @@ void func_8003EC10(s16 arg0) {
             n = (r & 3) * cosRad(getFrameCount() * 5 % 360 * PI / 180.0);
             shooterObj->angle = wrapAngleDeg(shooterObj->angle + n);
         }
-        if ((D_80093F08 & 2) && D_80093EE0 != D_80093EE1 && (D_80093EE0 & 0x1B) && func_8003D33C(id0)) {
+        if ((D_80093F08 & 2) && shooterAnimMask != D_80093EE1 && (shooterAnimMask & 0x1B) && shooterTryAltAnim(id0)) {
             return;
         }
     }

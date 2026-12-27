@@ -3,7 +3,7 @@ extern Slot slotTable[];
 extern u16 slotCount;
 extern u16 D_8008AE30[];
 void setBlipPos(s16, s16, s16);
-void func_800420F0(void);
+void rebuildSlotRings(void);
 
 void func_80041970(u16 arg0, s32 * arg1, s16 arg2, u16 arg3, u16 arg4) {
     u16 i;
@@ -26,5 +26,5 @@ void func_80041970(u16 arg0, s32 * arg1, s16 arg2, u16 arg3, u16 arg4) {
         setBlipPos(slotTable[i].hE, 0x2E, 0xB1);
     }
     if (slotTable[i].val >= 100) slotTable[i].val = 99;
-    func_800420F0();
+    rebuildSlotRings();
 }

@@ -2316,7 +2316,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8982536e2105eee8ad953d60c8143c2370577b406b2cca9b1751de5f31cac2ea"
  },
  {
-  "function": "func_800420F0",
+  "function": "rebuildSlotRings",
   "text": "Best 1010 (revision 831a86ae2af5e97c3f3d). Structure now right: D_800A8E90 is read as void* at (i<<16)>>12; the 0xFFFF-compare; the sh stores of the s16 loop index into D_800B9958 (then-branch, count D_800BAF58) and D_800A9668 (else, count D_800A7640); single join increment var+1; loop while (s16)i < limit. Remaining diff is register allocation only: target has loop index in a0, limit loaded into v0 then a1 (limit local used for loop compare), 0xFFFF hoisted into t0 and D_800B9958 base in a3. Tried: limit local temp_a1 (1010), direct D_80089412 (1160), s32 loop var (1195/1850), decl reorder (1010). try_local_repairs families (ido_late_scalar_inner_block, load_temp_first_use_inline, symbol_arg_local_inline) no gain. Next step: try a for-loop shape or make the 0xFFFF compare use an explicit u16 temp so it gets hoisted into t0; or compile the loop with the D_800B9958 base as a local pointer `char *tab1 = D_800B9958` declared before the loop.",
   "by": "claude-haiku-78",
   "created_at": 1797192368.590863,
@@ -3330,7 +3330,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:961c268f219efd8ac3610e553efa0b50457b3026caee0bad68fcaee26b30e1e7"
  },
  {
-  "function": "func_80041AFC",
+  "function": "removeSlotOfKind",
   "text": "Hand rewrites of the m2c draft: u16 i/key with do-while lookups, for(;;) variant, early-return variant, memcpy with 16-byte stride, arg0 as s32 vs u16. Scores 4315, 5550, 4970, 4960, 5360 - all worse than the draft (3126).\nEvery rewrite loses the target's stack/register layout (target saves s0 at 0x10 before ra) and reorders the count check and lookup loop; the draft is still the best start.",
   "by": "claude-haiku-78",
   "created_at": 1797203886.138884,
@@ -3348,7 +3348,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9a7a1b3a3307db85cfb620a9f4594b78df1b83bf554c7c78a648a3c78118f9ed"
  },
  {
-  "function": "func_800726E4",
+  "function": "amBuildFrame",
   "text": "Best C: revision 690fec838c58eb577f3b (score 1395, 113 vs 113 insns, frame and register set now match). Helped: unsigned shift in temp_v1 computation ((u32)func_80074EF0()>>2), 4-arg prototype for func_80077AF0 with uninitialised unset_a3 declared in the success block, early 'if (sp10 == 0) return 0'. Remaining diff: target loads D_800A519C once before the sltu clamp and reuses it for the sh; ours reloads it after the store. Tried without gain: temp_v0 local for D_800A519C (same score); try_local_repairs signedness / declaration_order / address_temporary (no change). Next step: hoist D_800A519C into a local read before the temp_v1 store, and move the D_800A51C8 / D_8008E7E8 loads ahead of the arg0 field stores.\nunsigned shift, 4-arg func_80077AF0 with uninit unset_a3, early sp10==0 return, temp_v0 local for D_800A519C\nscore 1395 (87.6%), frame matches; D_800A519C reloaded after store",
   "by": "claude-haiku-79",
   "created_at": 1797204281.839095,
@@ -3848,7 +3848,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:608e0ec4f78f80ce769593a89a5352cf6e8b62984c940e0ec3c7f3b950b736e6"
  },
  {
-  "function": "func_8003D33C",
+  "function": "shooterTryAltAnim",
   "text": "Saved best 5980 (other attempt) is better than my else-if rewrite (7865, 29%). Target logic from asm: f64 check on D_80093D5C->0x70 (lwc1+cvt.d.s, c.le.d) early-returns 0; then float compares against 315, 45, 135, 225 with the ranges arranged as nested tests (not a plain else-if chain: the 135/225 tests branch into a shared block that reloads D_80093D58->0x44 and does andi $v0,$a0,0xffff). Then a1 = 0x25 if mask nonzero, and return 0 if (arg0&0xffff)==(a1&0xffff), else D_80093EF4 |= 0x800 and call func_80053764(D_80093D5C, a1&0xffff, 0, 10) and return 1. Next step (untested): write the float ranges as the original nested ifs with goto labels matching .L8003D3B8/.L8003D3C8/.L8003D404/.L8003D454.",
   "by": "claude-haiku-79",
   "created_at": 1797207599.910235,
@@ -7100,7 +7100,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d6f6cbcb7ee31fbdde8fcff12e6c4081c7808a193803010c60a4f52ed132dbad"
  },
  {
-  "function": "func_800420F0",
+  "function": "rebuildSlotRings",
   "text": "Session context limit: changing loop index from s16 to s32 scored 1520 versus saved 545 and removed required shifts. Restored saved best. Next step: test limit and pointer temporary lifetimes while preserving s16 index.",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798037649.0084229,
