@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798373383.7797408,
- "revision": 2861,
+ "saved_at": 1798373421.884717,
+ "revision": 2862,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "408632:2147889208": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "resetDepthEntries",
+   "vram": 2147889208
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main": "common_main.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -38006,6 +38020,7 @@
   "getMenuObjB": "menu",
   "getMenuPartIndex": "menu",
   "getMenuSelIndex": "menu",
+  "getMenuState": "menu",
   "getMessageTimer": "gfx",
   "getMusicToggle": "audio",
   "getNodeVisibility": "collision",
@@ -38242,6 +38257,7 @@
   "menuFindNextItem": "menu",
   "menuHasElapsed": "menu",
   "menuInputReady": "menu",
+  "menuIsActive": "disk",
   "menuResetFade": "menu",
   "menuResetFadeWithFlags": "menu",
   "menuResetSlots": "menu",
