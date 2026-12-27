@@ -37,7 +37,7 @@ u16 textWidth(s32);
 void drawText(Cmd **, s16, s16, s32, s32);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
-void func_80051ED8(Cmd **, s32, s16 *, u16, u16, u16, s16);
+void scrollTextBox(Cmd **, s32, s16 *, u16, u16, u16, s16);
 u8 runSelectMenuIntro(Cmd **);
 void submitGfxTask(Cmd *);
 s32 func_8006E530(void);
@@ -134,7 +134,7 @@ s32 runSelectMenu(s16 arg0) {
             if (iconMode) {
                 drawBlip(&dl, D_80089DF2, 0xFF);
             } else {
-                func_80051ED8(&dl, func_80028820(textHandle, item->m10), &scrollPos, 0x79, 0x59, 0x99, 0x54);
+                scrollTextBox(&dl, func_80028820(textHandle, item->m10), &scrollPos, 0x79, 0x59, 0x99, 0x54);
                 PKT(dl, 0xED000000, 0x5003C0);
             }
             if (iconMode) {

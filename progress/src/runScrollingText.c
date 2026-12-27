@@ -4,7 +4,7 @@ void func_80028804(u8 *);
 Font_ *getDefaultFont(void);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
-void func_8006CA10(s16, s16, s16, s16);
+void setTextBoxRect(s16, s16, s16, s16);
 u8 **func_800286D4(u8 *, u16 *);
 void runBlipScreen(s16, s16, s16);
 void taskPoolFree(u8 **);
@@ -15,7 +15,7 @@ void func_8006C2F0(void);
 void func_8006C31C(void);
 void func_8006C3A4(s32 *);
 u16 textWidth(u8 *);
-void func_8006CFA8(s32 *, s32, s32, u8 *);
+void drawWrappedText(s32 *, s32, s32, u8 *);
 void drawText(s32 *, s16, s16, u8 *, s32);
 void setCurFont(Font_ *);
 u32 strlen(u8 *);
@@ -40,12 +40,12 @@ void runScrollingText(void) {
     scrollY = lineHeight * 2 + 0xCD;
     setCurFont(getDefaultFont());
     setTextAlpha(0xFF);
-    func_8006CA10(0x14, 0x23, 0x118, 0xAA);
+    setTextBoxRect(0x14, 0x23, 0x118, 0xAA);
     func_8006BF10(1);
     do {
         dlPtr = beginFrameDl();
         func_8006C3A4(&dlPtr);
-        func_8006CFA8(&dlPtr, 0, 0, D_80092138);
+        drawWrappedText(&dlPtr, 0, 0, D_80092138);
         for (i = 0; i < lineCount; i++) {
             u8 *s = lines[i];
             u16 halfWidth = textWidth(s) / 2;

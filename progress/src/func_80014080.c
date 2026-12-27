@@ -49,7 +49,7 @@ void updateCameraMode(void);
 void applyCameraMode(void);
 s32 moveBlocked(f32 *, f32 *, u8);
 void rotateVec2Deg(f32, f32 *, f32 *);
-void func_8006E5CC(s8 *, s8 *);
+void getPadStick(s8 *, s8 *);
 void func_8003A688(void);
 void func_8003C314(s32);
 
@@ -96,7 +96,7 @@ void func_80014080(void) {
             }
         }
         if ((C.mode & 1) && C.mode < 2 && C.b88 != 1 && C.b89 == 0) {
-            func_8006E5CC(&sx, &sy);
+            getPadStick(&sx, &sy);
             if (ABS(sx) < 6 && ABS(sy) < 6) {
                 if ((getButtonsPressed() & 0x200) && D_800862A4 == 0) {
                     D_800862A2++;

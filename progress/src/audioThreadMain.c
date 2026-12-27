@@ -12,7 +12,7 @@ extern void *amSched;
 extern u32 amFrameCount;
 extern void *amLastInfo;
 
-void audioThreadMain(void *arg) {
+/* Audio thread entry: registers with the scheduler, then services frame messages (build and queue the next audio frame, or wait for an underrun reply) until it gets the shutdown message, and closes the audio library. */ void audioThreadMain(void *threadArg) {
     s32 done = 0;
     AudioMsg_ *msg;
     s32 client[2];

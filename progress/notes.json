@@ -2496,7 +2496,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9a566ab6844d45d894987626d7756ac6277b30d15d6575984049f69cf34fbd72"
  },
  {
-  "function": "func_8006E5CC",
+  "function": "getPadStick",
   "text": "func_8006E5CC: target is a 6-byte-stride table scan: n = D_8008E721 (u8); if n==0 or no entry found with flag D_800A2B6C[i*6]==0 before n, zero both outputs; otherwise copy D_800A2B6A[i*6] to *arg0 and D_800A2B6B[i*6] to *arg1 and clamp each to [-0x50,0x50] (arg1 return early on low clamp). Tried the do/while shapes above; none beat the saved 1250 candidate.\nScan loop with u16 i, u8 n = D_8008E721 copy, do/while break on flag D_800A2B6C[i*6]==0, final re-check of i < D_8008E721, clamp of *arg0 and *arg1 to [-0x50, 0x50] with s8 pointers; variants with u32 i and u8 pointers (2450, 2150).\nBest of these 1955 (68.9%); worse than the saved 1250 attempt. Target keeps D_8008E721 in v0 for the first test and reloads it, and the loop's flag load is hoisted out of the do/while.",
   "by": "claude-haiku-78",
   "created_at": 1797194028.975819,
@@ -3044,7 +3044,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:ce7bc94245bf9db101800912854180ec78d6f8de0366fa616f7a17f23a731707"
  },
  {
-  "function": "func_80051ED8",
+  "function": "scrollTextBox",
   "text": "Best 1375 (82%). Fixed so far: func_8006CA10 args passed raw (no (s16) cast) with prototype left unspecified; sp10 as s8 (call &sp10,&sp11 at 0x10/0x11); bltz-style test `(s16) temp_v0_2 < 0` instead of `& 0x8000`. Remaining diff is register allocation and schedule: target saves s1 at 0x1c and loads lhu s1 from 0x4a, s2 from 0x4e; candidate's extra `slti v0,a0,9` and `lhu v0` reorder in the sp11>=9 block; and a 'move $v1,$zero' extra. try_local_repairs families (stack_reread, sign/unsigned cast, prototype u16 x4, sp decl order) all equal or worse. Next step: restructure the second `if (sp11 >= 9)` block so the lhu/decrement is emitted after the slti, and try declaring arg4/arg5 as s16 params to shift the regalloc.",
   "by": "claude-haiku-78",
   "created_at": 1797198684.3935401,
@@ -3053,7 +3053,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f0c7c8ac144449dc2af25409c7355d1bf31441c085ecfa8a0cd145dd7b01caf7"
  },
  {
-  "function": "func_80068BB4",
+  "function": "archiveReadEntry",
   "text": "Best 120 (98.4%, revision e5786ff61b60bd86209d), the m2c draft with arg types fixed and direct field reads. Remaining diff is only in the clamp block after func_8006BD28: target does temp_s0 = v0 - 0x8000 in $s0, then sltu $v0 = (v1 < s0), bnez to the (v1+1)&~1 arm, and the join moves $s0 into $v0 before 'and' with ~1. Tried: merging temp_s0 into temp_v0_2 (505, worse); swapping the if arms with temp_s0 (530, worse). Both worse candidates were recorded; the saved best is the 120 revision.\nswap if arms: if (temp_v1 < temp_s0) take the (temp_v1+1)&~1 arm, else temp_v0_2 = temp_s0\nscore 530, worse than 120; the register for the join value changed",
   "by": "claude-haiku-79",
   "created_at": 1797198712.347646,
@@ -3552,7 +3552,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:60ccbb77306e5c1aaa3a1e09997e88588a5445c94dcc01565a71072fa28b2c0a"
  },
  {
-  "function": "func_80005E94",
+  "function": "lerpObjMovePos",
   "text": "Best 825 (89.4%) at revision 823b53ec78acafa058fd: plain-C version of the draft using ((s8*)arg0+off) accesses. Target order: move $a2,$a0 first, then lh 0x80, lh 0x82, lh 0x84, lhu 0x62 all loaded before any store, then the cvt/swc1 stores. The 825 version keeps arg0 in $a3, so the register and load-order differences remain. Tried and worse: hoisting the four loads into s16/u16 temps (1415), try_local_repairs variant narrow_widening temp_a0 as s32 (870). Frame is also wrong in all variants: target has addiu sp,-0x18 and sw ra,0x10(sp), our saved best has no frame yet. Next step: try a pointer-typed arg0 (struct with s16 fields at 0x80/0x82/0x84/0x62) so the compiler keeps arg0 in $a2 and makes a frame for the call to func_80067500.\nplain s8-offset accesses, loads hoisted into temps\n825 saved best; hoisting worsened to 1415; narrow_widening variant 870",
   "by": "claude-haiku-78",
   "created_at": 1797206066.9207082,
@@ -3561,7 +3561,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:c7bf4c142d3f5f99662c7534aeaf4ead3946f531907e87750ff8b2da19436ad2"
  },
  {
-  "function": "func_8000C1D8",
+  "function": "pathCellIndexXZ",
   "text": "Best 965 (machine-draft form, `>= 2.1474836e9f` high branch, `| 0x80000000` OR). Tried: flipped first conversion to `< 2.1474836e9f` (995, worse); replaced OR with `+ 0x80000000` (1160, worse, subu emitted), so the OR is correct. Target has c.le.s $f0,$f2 with bc1tl .L78 and bc1t .Ld4 and a lui/or pair after the trunc; the candidate's branch shape for the float guard does not match. Next step: express the first guard as `if (!(temp_fv1 < 2.1474836e9f))` and the second as `if (temp_fv1_2 >= ...)` on the 965 revision, checking whether the target's bc1tl/bc1t pairing needs the guard inverted.\nreplace the 0x80000000 OR with + 0x80000000 on the high path\nworse: 965 -> 1160; subu instead of or, branch shape also differs",
   "by": "claude-haiku-79",
   "created_at": 1797206115.227214,
@@ -5619,7 +5619,7 @@
   "score_after": 49500
  },
  {
-  "function": "func_8006CFA8",
+  "function": "drawWrappedText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Draft is 3036 bytes, and the m2c draft uses many invented Rec_ typedefs. Start by checking compile errors, then remove the unused locals.",
   "by": "claude-haiku-79",
   "created_at": 1797228052.541417,
@@ -6362,7 +6362,7 @@
   "score_after": 49500
  },
  {
-  "function": "func_8006CFA8",
+  "function": "drawWrappedText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released before any compile. The draft (revision c173d70679be6546ff05) is 3036 bytes of text-protocol display-list emission. It uses many invented Rec_func_8006CFA8_* struct typedefs that should be collapsed to one or two real record types first. It also has goto loop_2 / block_52 / block_54 that need a structured do-while rewrite. Next step: compile once after replacing the invented structs with a single display-list word type, then check the stack frame against get_assembly.",
   "by": "claude-haiku-79",
   "created_at": 1797272440.199858,
@@ -6481,7 +6481,7 @@
   "score_after": 49500
  },
  {
-  "function": "func_8006CFA8",
+  "function": "drawWrappedText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; no compile yet. Draft (revision c173d70679be6546ff05) is 3036 bytes of text-protocol display-list emission with many invented Rec_func_8006CFA8_* typedefs that should be collapsed into one or two real record types (a 6-word and an 8-word record cover most uses). It has goto loop_2 and block_52/block_54 labels inside a do/while, and a switch on the character class at D_800A2774. Next step: collapse the typedefs, convert the goto loop into a structured do/while, then compile and check the first 40 instructions with get_assembly.",
   "by": "claude-haiku-79",
   "created_at": 1797273386.646392,
@@ -6523,7 +6523,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:f6a3d04484b8929a75559d7b59ae1af7d8ccbc26a67a7efabd02bc5a04e6cfd7"
  },
  {
-  "function": "func_8006CFA8",
+  "function": "drawWrappedText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a compile. Draft (rev c173d70679be6546ff05) is a 3036-byte text-protocol display-list emitter. It has goto loop_2, block_52 and block_54 that need to become a structured loop, and many invented Rec_func_8006CFA8_* typedefs. Collapse them to two record types: a 2-word (0/4) and a 6-word (0..0x14) type for the sp18 stores. Also replace the float-based (f32)*4.0f expressions with the integer form the game uses. Next step: fix the goto/loop structure first, then compile once and read the first mismatch.",
   "by": "claude-haiku-79",
   "created_at": 1797286290.608487,
@@ -6555,7 +6555,7 @@
   "score_after": 105217
  },
  {
-  "function": "func_8006CFA8",
+  "function": "drawWrappedText",
   "text": "Cannot get closer in this session at low effort: the saved-best draft (rev c173d70679be6546ff05, score 27845) is a 3036-byte unstructured m2c output (goto loop_2, block_52/block_54 jumping into loop bodies, about 40 invented record typedefs). Restructuring it into the original control flow needs many compiles of a ~20KB source, which exceeds this session's budget. Revision 43ae936e36189351d10c is a stub from my accidental compile and should be ignored. Next step for a future agent: rebuild the outer do/while and the inner text-scan loop from the target assembly (the loop starting at the lhu/addu sequence near the function start) as structured C, then compile.",
   "by": "claude-haiku-79",
   "created_at": 1797286802.145958,

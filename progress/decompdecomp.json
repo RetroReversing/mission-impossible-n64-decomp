@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798340674.8556008,
- "revision": 2194,
+ "saved_at": 1798340891.366691,
+ "revision": 2199,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -705,17 +705,15 @@
    "readable": true,
    "build": "src/ai/getAnimRootMotion.c"
   },
-  "func_80005E94": {
+  "lerpObjMovePos": {
    "vram": 2147507860,
    "matched_by": "manual-cd70772007d44e19",
-   "readable": false,
-   "build": "src/main/func_80005E94.c"
+   "readable": true
   },
   "func_80005FCC": {
    "vram": 2147508172,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80005FCC.c"
+   "readable": false
   },
   "updateBoneTree": {
    "vram": 2147508456,
@@ -960,10 +958,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_8000C1D8": {
+  "pathCellIndexXZ": {
    "vram": 2147533272,
    "matched_by": "manual-224566795fea48f5",
-   "readable": false
+   "readable": true
   },
   "worldToCellX": {
    "vram": 2147533588,
@@ -2804,11 +2802,10 @@
    "matched_by": "manual-912933cd6b45478d",
    "readable": true
   },
-  "func_80033E20": {
+  "angleToDirFlags": {
    "vram": 2147696160,
    "matched_by": "claude-haiku-79",
-   "readable": false,
-   "build": "src/main/func_80033E20.c"
+   "readable": true
   },
   "updateRoomVisibilityBit": {
    "vram": 2147696468,
@@ -4408,11 +4405,10 @@
    "matched_by": "claude-haiku-79",
    "readable": false
   },
-  "func_80051ED8": {
+  "scrollTextBox": {
    "vram": 2147819224,
    "matched_by": "manual-d9590317ff334746",
-   "readable": false,
-   "build": "src/main/func_80051ED8.c"
+   "readable": true
   },
   "runScrollingText": {
    "vram": 2147819532,
@@ -7238,11 +7234,10 @@
    "readable": false,
    "build": "src/main/func_80068B58.c"
   },
-  "func_80068BB4": {
+  "archiveReadEntry": {
    "vram": 2147912628,
    "matched_by": "manual-265bff4a4a77464a",
-   "readable": false,
-   "build": "src/main/func_80068BB4.c"
+   "readable": true
   },
   "loadBank": {
    "vram": 2147912944,
@@ -7525,11 +7520,10 @@
    "readable": false,
    "build": "src/main/func_8006C9EC.c"
   },
-  "func_8006CA10": {
+  "setTextBoxRect": {
    "vram": 2147928592,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8006CA10.c"
+   "readable": false
   },
   "textWidth": {
    "vram": 2147928628,
@@ -7546,11 +7540,10 @@
    "matched_by": "manual-86fd2f58ff7441de",
    "readable": true
   },
-  "func_8006CFA8": {
+  "drawWrappedText": {
    "vram": 2147930024,
    "matched_by": "manual-86fd2f58ff7441de",
-   "readable": false,
-   "build": "src/main/func_8006CFA8.c"
+   "readable": false
   },
   "drawText": {
    "vram": 2147933060,
@@ -7590,7 +7583,7 @@
    "matched_by": "manual-b7257a8351594eba",
    "readable": false
   },
-  "func_8006E5CC": {
+  "getPadStick": {
    "vram": 2147935692,
    "matched_by": "manual-a24fe910c30340d4",
    "readable": false
@@ -7890,7 +7883,7 @@
   "resetVoice": {
    "vram": 2147947352,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "pickVoiceSlot": {
    "vram": 2147947660,
@@ -8166,7 +8159,7 @@
   "audioThreadMain": {
    "vram": 2147952036,
    "matched_by": "manual-63b055f33b5c4323",
-   "readable": false
+   "readable": true
   },
   "amBuildFrame": {
    "vram": 2147952356,
@@ -8532,14 +8525,12 @@
   "osJamMesg": {
    "vram": 2147970464,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osJamMesg.c"
+   "readable": true
   },
   "osRecvMesg": {
    "vram": 2147970784,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osRecvMesg.c"
+   "readable": false
   },
   "__osResetGlobalIntMask": {
    "vram": 2147971088,
@@ -8550,8 +8541,7 @@
   "osSendMesg": {
    "vram": 2147971168,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osSendMesg.c"
+   "readable": true
   },
   "osSetEventMesg": {
    "vram": 2147971472,
@@ -8567,8 +8557,7 @@
   "osSetThreadPri": {
    "vram": 2147971632,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osSetThreadPri.c"
+   "readable": false
   },
   "osSetTimer": {
    "vram": 2147971840,
@@ -8579,8 +8568,7 @@
   "osStartThread": {
    "vram": 2147972000,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osStartThread.c"
+   "readable": false
   },
   "__osDequeueThread": {
    "vram": 2147972288,
@@ -8618,8 +8606,7 @@
   "osYieldThread": {
    "vram": 2147973216,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osYieldThread.c"
+   "readable": false
   },
   "func_800778B0": {
    "vram": 2147973296,
@@ -9316,7 +9303,7 @@
   "memCompare": {
    "vram": 2148019328,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "memset": {
    "vram": 2148019648,
@@ -9829,7 +9816,7 @@
    "status": "open"
   },
   {
-   "name": "func_80005E94",
+   "name": "lerpObjMovePos",
    "vram": 2147507860,
    "size": 312,
    "status": "open"
@@ -10111,7 +10098,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000C1D8",
+   "name": "pathCellIndexXZ",
    "vram": 2147533272,
    "size": 316,
    "status": "open"
@@ -12139,7 +12126,7 @@
    "status": "open"
   },
   {
-   "name": "func_80033E20",
+   "name": "angleToDirFlags",
    "vram": 2147696160,
    "size": 308,
    "status": "open"
@@ -13885,7 +13872,7 @@
    "status": "open"
   },
   {
-   "name": "func_80051ED8",
+   "name": "scrollTextBox",
    "vram": 2147819224,
    "size": 308,
    "status": "open"
@@ -16885,7 +16872,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068BB4",
+   "name": "archiveReadEntry",
    "vram": 2147912628,
    "size": 316,
    "status": "open"
@@ -17197,7 +17184,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006CA10",
+   "name": "setTextBoxRect",
    "vram": 2147928592,
    "size": 36,
    "status": "open"
@@ -17221,7 +17208,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006CFA8",
+   "name": "drawWrappedText",
    "vram": 2147930024,
    "size": 3036,
    "status": "open"
@@ -17269,7 +17256,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006E5CC",
+   "name": "getPadStick",
    "vram": 2147935692,
    "size": 252,
    "status": "open"
@@ -18739,7 +18726,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8007A314",
+   "name": "__osEnqueueAndYield",
    "vram": 2147984148,
    "size": 264,
    "status": "asm"
@@ -19761,6 +19748,12 @@
    "kind": "func"
   },
   {
+   "name": "lerpObjMovePos",
+   "address": 2147507860,
+   "size": 312,
+   "kind": "func"
+  },
+  {
    "name": "updateBoneTree",
    "address": 2147508456,
    "size": 2520,
@@ -19920,6 +19913,12 @@
    "name": "pathCellIndexAt",
    "address": 2147532944,
    "size": 328,
+   "kind": "func"
+  },
+  {
+   "name": "pathCellIndexXZ",
+   "address": 2147533272,
+   "size": 316,
    "kind": "func"
   },
   {
@@ -20661,6 +20660,12 @@
    "kind": "func"
   },
   {
+   "name": "angleToDirFlags",
+   "address": 2147696160,
+   "size": 308,
+   "kind": "func"
+  },
+  {
    "name": "updateRoomVisibilityBit",
    "address": 2147696468,
    "size": 412,
@@ -21213,6 +21218,12 @@
    "kind": "func"
   },
   {
+   "name": "scrollTextBox",
+   "address": 2147819224,
+   "size": 308,
+   "kind": "func"
+  },
+  {
    "name": "runScrollingText",
    "address": 2147819532,
    "size": 624,
@@ -21723,6 +21734,12 @@
    "kind": "func"
   },
   {
+   "name": "archiveReadEntry",
+   "address": 2147912628,
+   "size": 316,
+   "kind": "func"
+  },
+  {
    "name": "loadBank",
    "address": 2147912944,
    "size": 424,
@@ -21843,6 +21860,12 @@
    "kind": "func"
   },
   {
+   "name": "setTextBoxRect",
+   "address": 2147928592,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "textWidth",
    "address": 2147928628,
    "size": 116,
@@ -21861,6 +21884,12 @@
    "kind": "func"
   },
   {
+   "name": "drawWrappedText",
+   "address": 2147930024,
+   "size": 3036,
+   "kind": "func"
+  },
+  {
    "name": "drawText",
    "address": 2147933060,
    "size": 2008,
@@ -21870,6 +21899,12 @@
    "name": "setCurFont",
    "address": 2147935068,
    "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "getPadStick",
+   "address": 2147935692,
+   "size": 252,
    "kind": "func"
   },
   {
@@ -22866,6 +22901,12 @@
    "name": "osCartRomInit",
    "address": 2147982288,
    "size": 212,
+   "kind": "func"
+  },
+  {
+   "name": "__osEnqueueAndYield",
+   "address": 2147984148,
+   "size": 264,
    "kind": "func"
   },
   {
@@ -24069,9 +24110,21 @@
    "kind": "data"
   },
   {
+   "name": "textBoxY",
+   "address": 2148067092,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "textBoxWidth",
    "address": 2148067094,
    "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "textBoxHeight",
+   "address": 2148067096,
+   "size": 8,
    "kind": "data"
   },
   {
@@ -30766,6 +30819,7 @@
  "source_folders": {
   "__osDevMgrMain": "disk",
   "__osLeoInterrupt": "disk",
+  "__osTimerInterrupt": "gfx",
   "__scSchedule": "gfx",
   "_loadBuffer": "audio",
   "_loadOutputBuffer": "audio",
@@ -30792,16 +30846,19 @@
   "amBuildFrame": "audio",
   "amDmaGetPhysAddr": "audio",
   "amInit": "audio",
+  "angleToDirFlags": "collision",
   "appendObjDisplayList": "gfx",
   "applySettingsSlot": "menu",
   "applyWeaponSettings": "collision",
   "approxAsin": "math",
   "approxSpecialFunc": "audio",
+  "archiveReadEntry": "disk",
   "areaHeightAt": "collision",
   "atan2": "math",
   "atan2Rad": "ai",
   "audioInit": "audio",
   "audioSystemInit": "audio",
+  "audioThreadMain": "audio",
   "beginCameraTransition": "camera",
   "blastNearbyActors": "ai",
   "boxInViewCone": "collision",
@@ -30900,6 +30957,7 @@
   "isCellBlockedAtAngle": "ai",
   "isInCone": "camera",
   "isWithinAimCone": "collision",
+  "lerpObjMovePos": "ai",
   "loadArchive": "disk",
   "loadBank": "disk",
   "loadCachedBank": "disk",
@@ -30909,6 +30967,7 @@
   "makeRotYMtxF": "gfx",
   "makeShotRay": "collision",
   "makeYRotMatrix": "gfx",
+  "memCompare": "save",
   "menuResetSlots": "menu",
   "moveBlocked": "collision",
   "moveCameraAlongPath": "camera",
@@ -30921,6 +30980,7 @@
   "osCreateViManager": "gfx",
   "osEPiRawStartDma": "disk",
   "osEepromRead": "save",
+  "osJamMesg": "disk",
   "osSpTaskLoad": "gfx",
   "osViSetSpecialFeatures": "gfx",
   "pakStatusThread": "disk",
@@ -30928,6 +30988,7 @@
   "pathCellContains": "ai",
   "pathCellCost": "ai",
   "pathCellIndexAt": "ai",
+  "pathCellIndexXZ": "ai",
   "pathCellsBlocked": "ai",
   "pickVoiceSlot": "audio",
   "placeTwoShotCamera": "camera",
@@ -30942,6 +31003,7 @@
   "resetCameraView": "camera",
   "resetMenuState": "menu",
   "resetPlayerShooter": "ai",
+  "resetVoice": "audio",
   "resolveSweepPosition": "collision",
   "romDmaRead": "disk",
   "rotateVec2Deg": "camera",
@@ -30980,6 +31042,7 @@
   "scriptSpawnEffect": "gfx",
   "scriptSpawnShot": "ai",
   "scriptStartActorPairCam": "camera",
+  "scrollTextBox": "menu",
   "selectMenuSubItem": "menu",
   "seqLoadEnvelope": "audio",
   "seqReadEnvelope": "audio",
@@ -32308,7 +32371,7 @@
    "asm_code": "writes s2 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write"
   },
   {
-   "name": "func_8007A314",
+   "name": "__osEnqueueAndYield",
    "vram": 2147984148,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {

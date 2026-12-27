@@ -20,7 +20,7 @@ s32 getBankInfo(void *, u32);
 s32 func_8006F924(s32);
 s32 MusBankStartSong(void *, s32);
 M2C_UNK getSoundVolumeAndPan(s32, u8 *, u8 *);
-s32 func_80068BB4(void *, s32, s32);
+s32 archiveReadEntry(void *, s32, s32);
 M2C_UNK func_8006F8A4(M2C_UNK, M2C_UNK);
 M2C_UNK func_8006FA68(s32, u8);
 M2C_UNK func_8006FAC8(s32, u8);
@@ -60,13 +60,13 @@ void startSfxVoices(u16 arg0, s32 arg1, u16 arg2) {
     if (D_80086230 != arg0) {
         D_80086230 = arg0;
         D_800938E4 = D_800938E0;
-        if ((func_80068BB4(sfxBank, arg0, D_800938E0) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; D_800938F0 = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
+        if ((archiveReadEntry(sfxBank, arg0, D_800938E0) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; D_800938F0 = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
     }
     if (D_80086232 != arg2) {
         D_80086232 = arg2;
         temp_a2 = D_800938E0 + ((*(s32 *)getBankInfo(sfxBank, arg0) + 0x10) & ~0xF);
         D_800938EC = temp_a2;
-        if ((func_80068BB4(sfxBank, arg2, temp_a2) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; D_800938F0 = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
+        if ((archiveReadEntry(sfxBank, arg2, temp_a2) & 0xFF) == 0) { D_800938E8 = 0; D_80086230 = 0xFFFF; D_800938E4 = 0; D_800938F0 = 0; D_80086232 = 0xFFFF; D_800938EC = 0; return; }
     }
     D_800938F4 = arg1;
     if (arg1 != 0) {

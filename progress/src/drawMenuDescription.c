@@ -8,11 +8,11 @@ extern u8 lastMenuSel;
 s32 func_80028820(s32, s32);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
-void func_8006CA10(s16, s16, s16, s16);
+void setTextBoxRect(s16, s16, s16, s16);
 void func_80027870(s32);
 void func_800527D4(s32, s32);
-s16 func_8006CFA8(s32, s32, s16, s32);
-void func_8006E5CC(s8 *, s8 *);
+s16 drawWrappedText(s32, s32, s16, s32);
+void getPadStick(s8 *, s8 *);
 
 static inline u16 itemText(s32 menu, s32 item) {
     return D_8008AB38[menu].items[item].text;
@@ -39,9 +39,9 @@ static inline u8 hasText(u8 menu, u8 item) {
     item = lastMenuPart;
     if (hasText(menu, item)) {
         text = func_80028820(textBase, itemText(menu, item));
-        func_8006E5CC(&stickX, &stickY);
-        func_8006CA10(0x26, 0x44, 0xF6, 0x79);
-        textHeight = func_8006CFA8(posX, 0, -*scroll, text);
+        getPadStick(&stickX, &stickY);
+        setTextBoxRect(0x26, 0x44, 0xF6, 0x79);
+        textHeight = drawWrappedText(posX, 0, -*scroll, text);
         boxHeight = 0x79;
         if (textHeight > boxHeight) {
             if (stickY < -8) {

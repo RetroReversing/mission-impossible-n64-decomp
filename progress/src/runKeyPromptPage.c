@@ -7,7 +7,7 @@ void func_8000E100(void);
 u16 getButtonsPressed(void);
 char *getString(s32);
 void func_80027870(char *);
-s32 func_80051ED8(s32 *, char *, s16 *, u16, u16, u16, s16);
+s32 scrollTextBox(s32 *, char *, s16 *, u16, u16, u16, s16);
 void showMenuBlips(Icon *);
 void hideMenuBlips(Icon *);
 void drawTitleText(s32 *, s32);
@@ -100,7 +100,7 @@ void runKeyPromptPage(s16 page) {
             }
         }
         drawTitleText(&dl, 0x8B0);
-        func_80051ED8(&dl, titleLine, &scrollPos, 0x32, 0x64, 0xDA, 0x52);
+        scrollTextBox(&dl, titleLine, &scrollPos, 0x32, 0x64, 0xDA, 0x52);
         submitGfxTask(dl);
     }
     menuButtonLatch = 1;

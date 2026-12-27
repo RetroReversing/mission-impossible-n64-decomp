@@ -11,7 +11,7 @@ f32 sinRad(f32);
 void rotateVec2Deg(f32, f32 *, f32 *);
 f32 wrapAngleDeg(f32);
 s32 getFrameCount(void);
-void func_8006E5CC(s8 *, s8 *);
+void getPadStick(s8 *, s8 *);
 f32 func_80073A30(f32);
 #define sqrtf __builtin_sqrtf
 extern s32 osTvType;
@@ -50,7 +50,7 @@ void func_80015048(void) {
     f32 sign;
 
     func_8003C4EC(0);
-    func_8006E5CC(&stick_x, &stick_y);
+    getPadStick(&stick_x, &stick_y);
     yaw = 0.0f;
     camState.m0C -= camState.mA4;
     camState.m10 -= camState.mA8;

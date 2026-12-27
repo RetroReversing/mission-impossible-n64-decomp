@@ -77,7 +77,7 @@ f32 wrapAngleDeg(f32);
 f32 angleDiffDeg(f32, f32);
 s32 func_8006BEC4(void);
 u32 getFrameCount(void);
-void func_8006E5CC(s8 *, s8 *);
+void getPadStick(s8 *, s8 *);
 void startRumble(s8);
 
 extern s32 osTvType;
@@ -246,7 +246,7 @@ void func_8003EC10(s16 arg0) {
     }
     camPathStartFrame = getFrameCount();
     if (test(0x80) && !test(0x800)) {
-        func_8006E5CC(&sx, &sy);
+        getPadStick(&sx, &sy);
         held = getButtonsPressed();
         pad = func_8000E2EC();
     } else {

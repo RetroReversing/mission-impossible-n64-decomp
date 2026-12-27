@@ -35,7 +35,7 @@ u16 textWidth(s32);
 void drawText(Cmd **, s16, s16, s32, s32);
 void setTextColor(u8, u8, u8);
 void setTextAlpha(u8);
-void func_80051ED8(Cmd **, s32, s16 *, u16, u16, u16, s16);
+void scrollTextBox(Cmd **, s32, s16 *, u16, u16, u16, s16);
 void submitGfxTask(Cmd *);
 u16 func_8006E530(void);
 u16 getButtonsPressed(void);
@@ -118,7 +118,7 @@ s32 runMenuInfoScreen(s16 index) {
             drawText(&g, (0xA7 - textWidth(getString(entry->mE))) / 2 + 0x29, 0x52, getString(entry->mE), 0);
             setTextColor(0x54, 0x74, 0xFE);
             setTextAlpha(~alpha);
-            func_80051ED8(&g, func_80028820(textTable, entry->m10), &scroll, 0x79, 0x59, 0x99, 0x54);
+            scrollTextBox(&g, func_80028820(textTable, entry->m10), &scroll, 0x79, 0x59, 0x99, 0x54);
             submitGfxTask(g);
             if (ready()) {
                 if (getButtonsPressed() & 0x1000) {
