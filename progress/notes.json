@@ -2487,15 +2487,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:d1934a617386486bb9cf685eff3a8771f4afde82795fd59559ac140fa4ad9e42"
  },
  {
-  "function": "radarCenterBlip",
-  "text": "func_80063764 best 670 (89%): base = *(u8**)(D_8008C524 + arg0*12); count = u16 at base+0; flag = ((u16)(base+2) & 0x30) != 0 << 2; do/while over k with off = *(s32*)(tbl+k*4+flag), e = base+off; e->d==0 -> sum a; e->c==0 -> sum b; call func_800638FC(arg0, sum/2, sum/2) with s16 casts. Target: sums zeroed first (t0, a3), count kept in t1, k in a2.\nTable-driven do/while over u8 *base with flag = ((u16)(base+2) & 0x30) != 0 shifted by 2, entry = base + *(s32*)(tbl + k*4 + flag), d-check adds e->a, c-check adds e->b, loop compares k < count without a cast, call with (s16) sums / 2.\nScore 670 (89.0%). Remaining differences are register allocation of the two sums and k, and the order in which tbl+k*4 and flag are added; swapping sum names, operand order in the index, and adding the cast back were all no better.",
-  "by": "claude-haiku-78",
-  "created_at": 1797193980.348274,
-  "score_before": 3734,
-  "score_after": 670,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9a566ab6844d45d894987626d7756ac6277b30d15d6575984049f69cf34fbd72"
- },
- {
   "function": "getPadStick",
   "text": "func_8006E5CC: target is a 6-byte-stride table scan: n = D_8008E721 (u8); if n==0 or no entry found with flag D_800A2B6C[i*6]==0 before n, zero both outputs; otherwise copy D_800A2B6A[i*6] to *arg0 and D_800A2B6B[i*6] to *arg1 and clamp each to [-0x50,0x50] (arg1 return early on low clamp). Tried the do/while shapes above; none beat the saved 1250 candidate.\nScan loop with u16 i, u8 n = D_8008E721 copy, do/while break on flag D_800A2B6C[i*6]==0, final re-check of i < D_8008E721, clamp of *arg0 and *arg1 to [-0x50, 0x50] with s8 pointers; variants with u32 i and u8 pointers (2450, 2150).\nBest of these 1955 (68.9%); worse than the saved 1250 attempt. Target keeps D_8008E721 in v0 for the first test and reloads it, and the loop's flag load is hoisted out of the do/while.",
   "by": "claude-haiku-78",
@@ -7460,5 +7451,14 @@
   "created_at": 1798342089.1842828,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "radarCenterBlip",
+  "text": "func_80063764 best 670 (89%): base = *(u8**)(D_8008C524 + arg0*12); count = u16 at base+0; flag = ((u16)(base+2) & 0x30) != 0 << 2; do/while over k with off = *(s32*)(tbl+k*4+flag), e = base+off; e->d==0 -> sum a; e->c==0 -> sum b; call func_800638FC(arg0, sum/2, sum/2) with s16 casts. Target: sums zeroed first (t0, a3), count kept in t1, k in a2.\nTable-driven do/while over u8 *base with flag = ((u16)(base+2) & 0x30) != 0 shifted by 2, entry = base + *(s32*)(tbl + k*4 + flag), d-check adds e->a, c-check adds e->b, loop compares k < count without a cast, call with (s16) sums / 2.\nScore 670 (89.0%). Remaining differences are register allocation of the two sums and k, and the order in which tbl+k*4 and flag are added; swapping sum names, operand order in the index, and adding the cast back were all no better.",
+  "by": "claude-haiku-78",
+  "created_at": 1797193980.348274,
+  "score_before": 3734,
+  "score_after": 670,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9a566ab6844d45d894987626d7756ac6277b30d15d6575984049f69cf34fbd72"
  }
 ]
