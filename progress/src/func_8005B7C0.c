@@ -52,7 +52,7 @@ M2C_UNK scriptStartCameraPath(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetCamPathPoint(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptCameraSetFollowGoal(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetCameraRail(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005DDB8(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptStartCameraMove(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStorePoint(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStorePoint2(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetCameraTargets(s32, s32, M2C_UNK);           /* extern */
@@ -90,8 +90,8 @@ M2C_UNK func_8005F280(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptRemoveInteractorWeapon(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptStampInteractorFrame(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSpawnEffect(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005F5B4(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005F604(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetMenuEntryBits2(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK scriptSetMenuEntryBits(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F654(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_8005F680(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK scriptSetInteractorBounds(s32, s32, M2C_UNK);           /* extern */
@@ -260,7 +260,7 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptClearInteractorPathBlock(arg0, arg1, arg2);
         return;
     case 0x80:
-        func_8005DDB8(arg0, arg1, arg2);
+        scriptStartCameraMove(arg0, arg1, arg2);
         return;
     case 0x81:
         scriptCameraFollowInteractor(arg0, arg1, arg2);
@@ -347,10 +347,10 @@ void func_8005B7C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
         scriptSpawnEffect(arg0, arg1, arg2);
         return;
     case 0x9E:
-        func_8005F5B4(arg0, arg1, arg2);
+        scriptSetMenuEntryBits2(arg0, arg1, arg2);
         return;
     case 0x9F:
-        func_8005F604(arg0, arg1, arg2);
+        scriptSetMenuEntryBits(arg0, arg1, arg2);
         return;
     case 0x8D:
         func_8005F654(arg0, arg1, arg2);

@@ -2432,7 +2432,7 @@
 <g><title>acquireAnimBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054A14: {&#x27;matched&#x27;: 1}</title>
+<g><title>getAnimInfo: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80054A64: {&#x27;matched&#x27;: 1}</title>
@@ -3110,7 +3110,7 @@
 <g><title>scriptSetCameraRail: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005DDB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptStartCameraMove: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scriptStorePoint: {&#x27;matched&#x27;: 1}</title>
@@ -3224,10 +3224,10 @@
 <g><title>scriptSpawnEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F5B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetMenuEntryBits2: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F604: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptSetMenuEntryBits: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005F654: {&#x27;matched&#x27;: 1}</title>
@@ -3815,7 +3815,7 @@
 <g><title>heapLargestFree: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006BDEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>heapFreeBytes: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>gfxSchedulerClient: {&#x27;matched&#x27;: 1}</title>
@@ -3938,7 +3938,7 @@
 <g><title>func_8006E41C: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E430: {&#x27;matched&#x27;: 1}</title>
+<g><title>getPadButtons: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getControllerStick: {&#x27;matched&#x27;: 1}</title>

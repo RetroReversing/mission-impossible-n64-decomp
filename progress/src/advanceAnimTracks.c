@@ -4,12 +4,12 @@ typedef struct {
 } Trk;
 typedef struct { u8 pad0[0x5F]; u8 f5F; u16 f60; u16 f62; u16 f64; s16 pad66; Trk t[3]; u8 padC8[0xB00]; void *fBC8; } Obj;
 s32 func_80003B2C(void *);
-Slot *func_80054A14(s32);
+Slot *getAnimInfo(s32);
 extern Slot *animInfos;
 
 static inline Slot *findAnimInfo(Obj *anim, u16 id) {
     if (func_80003B2C(anim->fBC8) & 0xFF) {
-        return func_80054A14(id);
+        return getAnimInfo(id);
     }
     return &animInfos[id];
 }

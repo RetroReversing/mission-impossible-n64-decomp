@@ -104,7 +104,7 @@ void freeObjBuffers(s32);
 void *loadBank(s32, u32);
 void taskPoolFree(void *);
 u32 heapLargestFree(void);
-s32 func_8006BDEC(void);
+s32 heapFreeBytes(void);
 void func_8006BF10(s32);
 Cmd *beginFrameDl(void);
 void submitGfxTask(Cmd *);
@@ -187,7 +187,7 @@ static inline void drawFps(Cmd **gfx, s32 frames) {
     setTextColor(0xFF, 0xFF, 0xFF);
     setTextAlpha(0xFF);
     a = heapLargestFree();
-    b = func_8006BDEC();
+    b = heapFreeBytes();
     func_800768C0(buf, D_80092010, a, b, fps, func_8006C840());
     drawText(gfx, 0x20, 0x10, buf, 0);
 }

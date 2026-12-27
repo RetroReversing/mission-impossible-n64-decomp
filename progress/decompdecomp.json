@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798353391.359235,
- "revision": 2534,
+ "saved_at": 1798353501.393454,
+ "revision": 2536,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -3679,7 +3679,7 @@
   "saveCrc": {
    "vram": 2147772052,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_800466F0": {
    "vram": 2147772144,
@@ -3735,7 +3735,7 @@
   "pointInRect": {
    "vram": 2147772384,
    "matched_by": "manual-7de69d21578a425c",
-   "readable": false
+   "readable": true
   },
   "pointInBox": {
    "vram": 2147772464,
@@ -4534,10 +4534,10 @@
    "matched_by": "manual-7571884291e14a5f",
    "readable": true
   },
-  "func_80054A14": {
+  "getAnimInfo": {
    "vram": 2147830292,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80054A64": {
    "vram": 2147830372,
@@ -5721,10 +5721,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8005DDB8": {
+  "scriptStartCameraMove": {
    "vram": 2147868088,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "scriptStorePoint": {
    "vram": 2147868168,
@@ -5914,16 +5914,15 @@
    "matched_by": "manual-fe3a218a71c445da",
    "readable": true
   },
-  "func_8005F5B4": {
+  "scriptSetMenuEntryBits2": {
    "vram": 2147874228,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
-  "func_8005F604": {
+  "scriptSetMenuEntryBits": {
    "vram": 2147874308,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8005F604.c"
+   "readable": true
   },
   "func_8005F654": {
    "vram": 2147874388,
@@ -6956,10 +6955,10 @@
    "matched_by": "manual-5514616d54f146f2",
    "readable": true
   },
-  "func_8006BDEC": {
+  "heapFreeBytes": {
    "vram": 2147925484,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "gfxSchedulerClient": {
    "vram": 2147925568,
@@ -7167,10 +7166,10 @@
    "readable": false,
    "build": "src/main/func_8006E41C.c"
   },
-  "func_8006E430": {
+  "getPadButtons": {
    "vram": 2147935280,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "getControllerStick": {
    "vram": 2147935360,
@@ -13706,7 +13705,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054A14",
+   "name": "getAnimInfo",
    "vram": 2147830292,
    "size": 80,
    "status": "open"
@@ -15062,7 +15061,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005DDB8",
+   "name": "scriptStartCameraMove",
    "vram": 2147868088,
    "size": 80,
    "status": "open"
@@ -15290,13 +15289,13 @@
    "status": "open"
   },
   {
-   "name": "func_8005F5B4",
+   "name": "scriptSetMenuEntryBits2",
    "vram": 2147874228,
    "size": 80,
    "status": "open"
   },
   {
-   "name": "func_8005F604",
+   "name": "scriptSetMenuEntryBits",
    "vram": 2147874308,
    "size": 80,
    "status": "open"
@@ -16472,7 +16471,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006BDEC",
+   "name": "heapFreeBytes",
    "vram": 2147925484,
    "size": 80,
    "status": "open"
@@ -16718,7 +16717,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006E430",
+   "name": "getPadButtons",
    "vram": 2147935280,
    "size": 80,
    "status": "open"
@@ -22144,6 +22143,12 @@
    "kind": "func"
   },
   {
+   "name": "getAnimInfo",
+   "address": 2147830292,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "clearAnimCache",
    "address": 2147830408,
    "size": 36,
@@ -23014,6 +23019,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptStartCameraMove",
+   "address": 2147868088,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "scriptStorePoint",
    "address": 2147868168,
    "size": 164,
@@ -23197,6 +23208,18 @@
    "name": "scriptSpawnEffect",
    "address": 2147873628,
    "size": 600,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetMenuEntryBits2",
+   "address": 2147874228,
+   "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "scriptSetMenuEntryBits",
+   "address": 2147874308,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -23974,6 +23997,12 @@
    "kind": "func"
   },
   {
+   "name": "heapFreeBytes",
+   "address": 2147925484,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "gfxSchedulerClient",
    "address": 2147925568,
    "size": 12,
@@ -24109,6 +24138,12 @@
    "name": "loadFont",
    "address": 2147935176,
    "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "getPadButtons",
+   "address": 2147935280,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -26389,6 +26424,12 @@
    "name": "gameCharToAscii",
    "address": 2148045984,
    "size": 68,
+   "kind": "data"
+  },
+  {
+   "name": "crc32Table",
+   "address": 2148046052,
+   "size": 1036,
    "kind": "data"
   },
   {
@@ -32827,7 +32868,7 @@
   },
   {
    "address": 2148150120,
-   "type": "Pad6[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -33627,7 +33668,7 @@
   },
   {
    "address": 2148247932,
-   "type": "Entry *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -34494,6 +34535,7 @@
   "freeAllTaskSlots": "ai",
   "freeAreaData": "collision",
   "freeCachesForHeap": "disk",
+  "freeMessageFonts": "gfx",
   "freeObjBuffers": "disk",
   "freeObjData": "ai",
   "freeRadarBlip": "hud",
@@ -34503,6 +34545,7 @@
   "freeTaskSlot": "ai",
   "getActorBounds": "collision",
   "getActorRectFlags": "collision",
+  "getAnimInfo": "audio",
   "getAnimRootMotion": "ai",
   "getAnimSpeed": "audio",
   "getBoneEuler": "ai",
@@ -34521,6 +34564,7 @@
   "getNodeVisibility": "collision",
   "getObjAgeSeconds": "ai",
   "getObjAgeTenths": "ai",
+  "getPadButtons": "disk",
   "getPadStick": "menu",
   "getParticleModel": "gfx",
   "getPathNeighbor": "ai",
@@ -34547,6 +34591,7 @@
   "guTranslateF": "math",
   "handleEepromResult": "save",
   "hasActiveSpecialSlot": "menu",
+  "heapFreeBytes": "disk",
   "heapLargestFree": "disk",
   "heapTrimBlock": "disk",
   "hideMenuBlips": "menu",
@@ -34696,6 +34741,7 @@
   "playSoundOpcode": "audio",
   "pointDistance": "math",
   "pointInBox": "collision",
+  "pointInRect": "collision",
   "pointInVisibleArea": "collision",
   "pollMenuButtons": "menu",
   "pollMenuDirections": "menu",
@@ -34771,6 +34817,7 @@
   "runSettingsMenu": "menu",
   "runSlideInText": "menu",
   "runTaskScheduler": "ai",
+  "saveCrc": "save",
   "saveCurrentSlot": "save",
   "saveMenuCursor": "menu",
   "sceneFixupNode": "gfx",
@@ -34894,6 +34941,8 @@
   "scriptSetInteractorVelocity": "ai",
   "scriptSetInteractorX": "ai",
   "scriptSetInteractorZ": "ai",
+  "scriptSetMenuEntryBits": "ai/script",
+  "scriptSetMenuEntryBits2": "ai/script",
   "scriptSetObjFlag400": "ai/script",
   "scriptSetObjMoveProgress": "ai/script",
   "scriptSetObjRadius": "ai/script",
@@ -34917,6 +34966,7 @@
   "scriptStartActorPairCam": "camera",
   "scriptStartActorTask": "ai",
   "scriptStartCamPath": "ai/script",
+  "scriptStartCameraMove": "ai/script",
   "scriptStartCameraPath": "camera",
   "scriptStartInteractorMove": "ai",
   "scriptStartMoveToSpot": "ai",

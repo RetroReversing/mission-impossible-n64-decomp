@@ -1,19 +1,19 @@
-extern u32 D_800894E4[];
+extern u32 crc32Table[];
 
-u32 saveCrc(s8 *arg0, s32 arg1) {
-    s32 i;
+/* Computes a standard CRC-32 over the save data, skipping the last 4 bytes of size (where the checksum is stored). */ u32 saveCrc(s8 *data, s32 size) {
+    s32 remaining;
     u32 crc;
-    s8 *p;
+    s8 *cursor;
 
-    p = arg0;
+    cursor = data;
     crc = 0xFFFFFFFF;
-    i = arg1 - 5;
-    if (i != -1) {
+    remaining = size - 5;
+    if (remaining != -1) {
         do {
-            crc = D_800894E4[(crc ^ *p) & 0xFF] ^ (crc >> 8);
-            p++;
-            i--;
-        } while (i != -1);
+            crc = crc32Table[(crc ^ *cursor) & 0xFF] ^ (crc >> 8);
+            cursor++;
+            remaining--;
+        } while (remaining != -1);
     }
     return ~crc;
 }

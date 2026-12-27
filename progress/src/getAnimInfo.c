@@ -2,9 +2,9 @@
 s32 acquireAnimBank();                                /* extern */
 extern s32 animInfos;
 
-s32 func_80054A14(s32 arg0) {
+/* Returns the animInfos entry at index (12 bytes each), or 0 if no animation bank is free. */ s32 getAnimInfo(s32 index) {
     if ((acquireAnimBank() & 0xFFFF) == 0xFFFF) {
         return 0;
     }
-    return animInfos + (arg0 * 0xC);
+    return animInfos + (index * 0xC);
 }
