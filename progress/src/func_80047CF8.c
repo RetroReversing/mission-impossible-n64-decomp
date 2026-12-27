@@ -50,7 +50,7 @@ void flushBankCache(void);
 void initItemBounds(void);
 void freeItemBuffers(void);
 void initStageSystems(s32);
-void func_80029B20(void);
+void freePartBuffers(void);
 void func_80030454(void);
 void func_800331E0(s32);
 void updateFade(Cmd **);
@@ -442,7 +442,7 @@ s32 func_80047CF8(StageRef *arg0, s32 arg1, s8 arg2) {
     }
     func_80063300();
     func_80055204();
-    func_80029B20();
+    freePartBuffers();
     freeSlotPools();
     func_80030454();
     setMenuButtonLatch(1);

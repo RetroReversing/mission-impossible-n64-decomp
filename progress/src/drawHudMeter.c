@@ -20,7 +20,7 @@ extern u8 D_800862B8;
 extern s16 D_80093A80;
 extern s16 D_80093A82;
 extern s16 D_80093A84;
-extern u32 D_800A9278;
+extern u32 messageExpireFrame;
 extern u32 timerBaseFrame;
 
 /* Draws the HUD meter and its icon. The icon follows the held powerup bits in menuPendingFlags; the meter
@@ -44,12 +44,12 @@ void drawHudMeter(void *arg0) {
         if (menuPendingFlags & 4) {
             if (func_80027778()) {
                 icon = 0x3D;
-                if (getFrameCount() >= D_800A9278) {
+                if (getFrameCount() >= messageExpireFrame) {
                     playSoundAt(5, 0, 2);
                     if (osTvType != 0) {
-                        D_800A9278 = getFrameCount() + 300;
+                        messageExpireFrame = getFrameCount() + 300;
                     } else {
-                        D_800A9278 = getFrameCount() + 250;
+                        messageExpireFrame = getFrameCount() + 250;
                     }
                 }
             } else {

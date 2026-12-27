@@ -1214,7 +1214,7 @@
 <g><title>func_80028D18: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80028D40: {&#x27;matched&#x27;: 1}</title>
+<g><title>countBankCacheEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>requestBank: {&#x27;matched&#x27;: 1}</title>
@@ -1280,7 +1280,7 @@
 <g><title>partInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80029B20: {&#x27;matched&#x27;: 1}</title>
+<g><title>freePartBuffers: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnPuff: {&#x27;matched&#x27;: 1}</title>
@@ -1907,7 +1907,7 @@
 <g><title>writeSaveSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046140: {&#x27;matched&#x27;: 1}</title>
+<g><title>initSaveSystem: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadSaveSlots: {&#x27;matched&#x27;: 1}</title>
@@ -1985,7 +1985,7 @@
 <g><title>freeCachesForHeap: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800469F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>flushAllCaches: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046A34: {&#x27;matched&#x27;: 1}</title>
@@ -2393,7 +2393,7 @@
 <g><title>func_80054164: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005418C: {&#x27;matched&#x27;: 1}</title>
+<g><title>countBankSlotEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800541D0: {&#x27;matched&#x27;: 1}</title>
@@ -2447,7 +2447,7 @@
 <g><title>func_80054AD0: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054AF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>countAnimCacheEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80054B3C: {&#x27;matched&#x27;: 1}</title>
@@ -2465,7 +2465,7 @@
 <g><title>func_80054C20: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80054C48: {&#x27;matched&#x27;: 1}</title>
+<g><title>countBankSlotsEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadCachedBank: {&#x27;matched&#x27;: 1}</title>
@@ -3950,10 +3950,10 @@
 <g><title>getPadStick: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E6C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitPadSync: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E6FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>signalPadSync: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>padThreadMain: {&#x27;matched&#x27;: 1}</title>

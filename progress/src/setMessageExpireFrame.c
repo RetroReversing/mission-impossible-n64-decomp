@@ -1,15 +1,15 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 getFrameCount(void); /* matched callee */
 extern s32 osTvType;
-extern s32 D_800A9278;
+extern s32 messageExpireFrame;
 
-void setMessageExpireFrame(void) {
-    s32 var_v0;
+/* Sets messageExpireFrame to the current frame plus the message display time: 300 frames on PAL (osTvType != 0), 250 on NTSC. */ void setMessageExpireFrame(void) {
+    s32 expireFrame;
 
     if (osTvType != 0) {
-        var_v0 = getFrameCount() + 0x12C;
+        expireFrame = getFrameCount() + 0x12C;
     } else {
-        var_v0 = getFrameCount() + 0xFA;
+        expireFrame = getFrameCount() + 0xFA;
     }
-    D_800A9278 = var_v0;
+    messageExpireFrame = expireFrame;
 }

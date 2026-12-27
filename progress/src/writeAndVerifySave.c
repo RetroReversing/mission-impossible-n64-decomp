@@ -7,10 +7,10 @@ extern u64 osClockRate;
 extern u64 osGetTime(void);
 extern u64 func_80083BD0(u64 n, u64 d);
 extern u32 saveCrc(void *p, s32 n);
-extern void func_8006E6C8(void);
+extern void waitPadSync(void);
 extern void *getEepromMq(void);
 extern s32 eepromReadBlocks(void *a, u8 b, void *c, s32 d);
-extern void func_8006E6FC(void);
+extern void signalPadSync(void);
 extern void handleEepromResult(s32 a);
 extern s32 strCompare(void *, void *);
 extern s32 eepromWriteBlocks(void *a, u8 b, void *c, s32 d);
@@ -44,13 +44,13 @@ s32 writeAndVerifySave(s32 slot, Save *save) {
     n = 0;
     save->ver = 0xAA;
     save->crc = saveCrc(save, 0x20);
-    func_8006E6C8();
+    waitPadSync();
     eepromWriteBlocks(getEepromMq(), slot * 4, save, 0x20);
-    func_8006E6FC();
+    signalPadSync();
     waitMs(15);
-    func_8006E6C8();
+    waitPadSync();
     result = eepromReadBlocks(getEepromMq(), slot * 4, &readBack, 0x20);
-    func_8006E6FC();
+    signalPadSync();
     handleEepromResult(result);
     if (result == 0) {
         if (!valid(&readBack) || memCompare(&readBack, save, 0x20)) {

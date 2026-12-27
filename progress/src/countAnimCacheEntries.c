@@ -16,14 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 osRecvMesg(void *, void *, s32); /* matched callee */
-extern u8 padSyncEnabled;
-extern M2C_UNK padSyncQueue;
+M2C_UNK countTableEntries(s32, s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+extern s32 animCache;
 
-void func_8006E6C8(void) {
-    M2C_UNK sp10;
-
-    if (padSyncEnabled != 0) {
-        osRecvMesg(&padSyncQueue, &sp10, 1);
-    }
+/* Gathers the statistics of animCache's entry table into the output counters (see countTableEntries). */ void countAnimCacheEntries(s32 flaggedCount, M2C_UNK unflaggedCount, M2C_UNK linkedCount, s32 valueSum, s32 entryCount) {
+    countTableEntries(animCache, flaggedCount, unflaggedCount, linkedCount, valueSum, entryCount);
 }

@@ -16,9 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK countTableEntries(s32, s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern s32 bankSlotTable;
+M2C_UNK taskPoolFree(s32);                         /* extern */
+extern s32 partDlBuf;
+extern s32 partVtxA;
+extern s32 partVtxB;
 
-void func_8005418C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
-    countTableEntries(bankSlotTable, arg0, arg1, arg2, arg3, arg4);
+/* Frees the particle display-list and vertex buffers and clears partDlBuf; called when a stage is torn down. */ void freePartBuffers(void) {
+    taskPoolFree(partDlBuf);
+    taskPoolFree(partVtxA);
+    taskPoolFree(partVtxB);
+    partDlBuf = 0;
 }

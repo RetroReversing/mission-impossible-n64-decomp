@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,8 +16,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK countTableEntries(s32, s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern s32 bankSlots;
+extern s32 bankCache;
 
-void func_80054C48(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
-    countTableEntries(bankSlots, arg0, arg1, arg2, arg3, arg4);
+/* Counts the entries of the bank cache table, writing the results through the five output pointers. */
+void countBankCacheEntries(u16 *flaggedCount, u16 *unflaggedCount, u16 *linkedCount, s32 *valueSum, u16 *entryCount) {
+    countTableEntries(bankCache, flaggedCount, unflaggedCount, linkedCount, valueSum, entryCount);
 }

@@ -153,3 +153,9 @@ typedef struct ArchiveEntry { s32 unk0; u32 size; s32 unk8; s32 romOffset; s32 c
 
 /* Archive table: count entries starting at entries. */
 typedef struct ArchiveTable { u32 count; ArchiveEntry *entries; } ArchiveTable;
+
+/* Path-box blocker. flags bit 2 means the box is already disabled and its grid cells are cleared. */
+typedef struct PathBox { u8 pad0[0x1D]; u8 flags; } PathBox;
+
+/* Actor field at 4 links to the path box it owns. */
+typedef struct ActorPathLink { u8 pad0[4]; PathBox *pathBox; } ActorPathLink;

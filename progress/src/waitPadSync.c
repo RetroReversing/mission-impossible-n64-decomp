@@ -16,9 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK countTableEntries(s32, s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern s32 bankCache;
+s32 osRecvMesg(void *, void *, s32); /* matched callee */
+extern u8 padSyncEnabled;
+extern M2C_UNK padSyncQueue;
 
-void func_80028D40(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
-    countTableEntries(bankCache, arg0, arg1, arg2, arg3, arg4);
+void waitPadSync(void) {
+    M2C_UNK sp10;
+
+    if (padSyncEnabled != 0) {
+        osRecvMesg(&padSyncQueue, &sp10, 1);
+    }
 }

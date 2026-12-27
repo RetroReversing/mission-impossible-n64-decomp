@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,12 +17,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK pathBoxSetBlocked(void *, M2C_UNK);             /* extern */
 
-void actorDisablePathBox(void *arg0) {
-    void *temp_s0;
+/* Disables the path box owned by an actor, once: clears its blocking in the grid and sets flag 4. */
+void actorDisablePathBox(void *actor) {
+    PathBox *box;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    if (!(M2C_FIELD(temp_s0, u8 *, 0x1D) & 4)) {
-        pathBoxSetBlocked(temp_s0, 0);
-        M2C_FIELD(temp_s0, u8 *, 0x1D) = (u8) (M2C_FIELD(temp_s0, u8 *, 0x1D) | 4);
+    box = ((ActorPathLink *)actor)->pathBox;
+    if (!(box->flags & 4)) {
+        pathBoxSetBlocked(box, 0);
+        box->flags = (u8) (box->flags | 4);
     }
 }

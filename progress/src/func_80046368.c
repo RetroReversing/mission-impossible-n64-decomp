@@ -1,5 +1,3 @@
-/* identical to func_8009E874 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80095314 in Donald Duck Goin' Qu (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern u8 padSyncEnabled;
-extern M2C_UNK padSyncQueue;
+M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+extern u8 eepromPresent;
+extern M2C_UNK saveSlotState;
 
-void func_8006E6FC(void) {
-    if (padSyncEnabled != 0) {
-        osSendMesg(&padSyncQueue, 0, 0);
-    }
+u8 func_80046368(void) {
+    memset(&saveSlotState, -1, 0x10);
+    return eepromPresent;
 }

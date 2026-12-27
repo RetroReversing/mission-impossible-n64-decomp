@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK countTableEntries(s32, s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern s32 animCache;
+extern s32 bankSlotTable;
 
-void func_80054AF8(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
-    countTableEntries(animCache, arg0, arg1, arg2, arg3, arg4);
+/* Gathers the statistics of bankSlotTable's entries into the output counters (see countTableEntries). */ void countBankSlotEntries(s32 flaggedCount, M2C_UNK unflaggedCount, M2C_UNK linkedCount, s32 valueSum, s32 entryCount) {
+    countTableEntries(bankSlotTable, flaggedCount, unflaggedCount, linkedCount, valueSum, entryCount);
 }

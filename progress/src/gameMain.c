@@ -20,7 +20,7 @@ void initMessageState(void); /* matched callee */
 void loadTextArchive(void); /* matched callee */
 void func_80028CB8(void); /* matched callee */
 void func_80035CC0(void); /* matched callee */
-void func_80046140(void); /* matched callee */
+void initSaveSystem(void); /* matched callee */
 void func_80046BF8(void); /* matched callee */
 void initBankArchive(void); /* matched callee */
 void initBankSystem(void); /* matched callee */
@@ -65,7 +65,7 @@ extern M2C_UNK haltGame;
     initShadowVerts();
     initMessageState();
     loadTextArchive();
-    func_80046140();
+    initSaveSystem();
     loadRadarBlipArchive();
     osViSetSpecialFeatures(0x55U);
 loop_1:

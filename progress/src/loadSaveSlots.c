@@ -1,6 +1,6 @@
 s32 loadSaveSlot(s32, void *);
 void memset(void *, s32, s32);
-extern u8 D_80095FE0;
+extern u8 eepromPresent;
 extern char saveSlotData[];
 extern s32 saveSlotState[];
 
@@ -10,7 +10,7 @@ extern s32 saveSlotState[];
 
     memset(saveSlotState, -1, 0x10);
     slot = 0;
-    if (D_80095FE0 != 0) {
+    if (eepromPresent != 0) {
         do {
             index = slot;
             if (loadSaveSlot(index, saveSlotData + (index << 5)) == 0) {
