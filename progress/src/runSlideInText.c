@@ -11,7 +11,7 @@ u8 func_8006EFF8(void);
 void timerStart(s32, s32);
 void runBlipScreen(s32, s32, s32);
 void runSaveMenu(s32, s32, s32);
-void func_80063480(s32);
+void radarLoadBlip(s32);
 void initControllerPaks(void);
 s32 func_8006F060(s32);
 s32 beginFrameDl(void);
@@ -49,7 +49,7 @@ void runSlideInText(void) {
         runBlipScreen(0, 0x1E, 0x46);
         if (func_8006EFF8() & 1) {
             timerStart(0, 0xA);
-            func_80063480(0xED);
+            radarLoadBlip(0xED);
             setBlipPos(0xED, 0, 0);
             rightEdge = 0x140;
 loop_5:
@@ -85,7 +85,7 @@ loop_5:
             return;
         }
         timerStart(0, 0xA);
-        func_80063480(0xED);
+        radarLoadBlip(0xED);
         setBlipPos(0xED, 0, 0);
         rightEdge = 0x140;
 loop_11:

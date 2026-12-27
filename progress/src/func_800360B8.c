@@ -8,7 +8,7 @@ typedef struct { Pt3s a; Pt3s b; Trio col; s32 time; u8 pad14[2]; s16 tex; Obj *
 
 void spawnParticle(s16, s16, Pt3s *, Trio *, s16, f32, s16, s16, s8);
 u8 areaRectVisible(s16, s16, s16, s16);
-u8 func_800345A8(s16, s16);
+u8 pointInVisibleArea(s16, s16);
 void func_800378B8(Packet **, Slot *);
 void addDepthSortEntry(void *, u16);
 u16 func_8006395C(s16);
@@ -76,21 +76,21 @@ void func_800360B8(Packet **arg0) {
             case 2:
                 switch (p->sub) {
                 case 0:
-                    if (func_800345A8(p->a.x, p->a.z) && TV(180, 150) + guRandom() % TV(60, 50) < getFrameCount() - p->time) {{
+                    if (pointInVisibleArea(p->a.x, p->a.z) && TV(180, 150) + guRandom() % TV(60, 50) < getFrameCount() - p->time) {{
                             spawnParticle(0x22, 0x22, &p->a, &p->col, p->size * 3 < 0x100 ? (s16) (p->size * 3) : 0xFF, p->size, 0, TV(1200, 1000), p->sub);
                             p->time = getFrameCount();
                         }
                     }
                     break;
                 case 3:
-                    if (func_800345A8(p->a.x, p->a.z) && TV(120, 100) + guRandom() % TV(120, 100) < getFrameCount() - p->time) {{
+                    if (pointInVisibleArea(p->a.x, p->a.z) && TV(120, 100) + guRandom() % TV(120, 100) < getFrameCount() - p->time) {{
                             spawnParticle(0x22, 0x22, &p->a, &p->col, p->size * 10 < 0x100 ? (s16) (p->size * 10) : 0xFF, p->size, 0, TV(600, 500), p->sub);
                             p->time = getFrameCount();
                         }
                     }
                     break;
                 case 7:
-                    if (func_800345A8(p->a.x, p->a.z) && TV(30, 25) + guRandom() % TV(30, 25) < getFrameCount() - p->time) {{
+                    if (pointInVisibleArea(p->a.x, p->a.z) && TV(30, 25) + guRandom() % TV(30, 25) < getFrameCount() - p->time) {{
                             p->time = getFrameCount();
                             pos = p->a;
                             pos.x += 100 - guRandom() % 200;

@@ -8,7 +8,7 @@ void setBlipPos(s16, s16, s16);
 u32 getFrameCount(void);
 void playSoundAt(s32, s32, s32);
 void drawFillRect(void *, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_80063480(s16);
+void radarLoadBlip(s16);
 void drawBlip(void *, s16, s32);
 void func_80065AF8(void *, s32, s32, s32, s32, s32, s32);
 extern s32 osTvType;
@@ -31,14 +31,14 @@ void drawHudMeter(void *arg0) {
     s32 ticks;
     s32 n;
 
-    func_80063480(0x28);
-    func_80063480(0x28);
+    radarLoadBlip(0x28);
+    radarLoadBlip(0x28);
     setBlipPos(0x28, 0x1D, 0xAE);
-    func_80063480(0x3D);
+    radarLoadBlip(0x3D);
     setBlipPos(0x3D, 0x1D, 0xAE);
-    func_80063480(5);
+    radarLoadBlip(5);
     setBlipPos(5, 0x1D, 0xAE);
-    func_80063480(0x50);
+    radarLoadBlip(0x50);
     setBlipPos(0x50, 0x1D, 0xAE);
     if (!func_8003D0F4() && func_8003C348(0x80)) {
         if (menuPendingFlags & 4) {
@@ -84,7 +84,7 @@ void drawHudMeter(void *arg0) {
         offset = D_800862B6 * (offset / 4) - 0x3C;
         D_80093A84 = D_80093A82 - offset;
         func_80065AF8(arg0, 0x39, 0x3C, 0xD9, D_80093A84, 0xDD, 0xFF);
-        func_80063480(D_800862B6 + 0x6F);
+        radarLoadBlip(D_800862B6 + 0x6F);
         setBlipPos(D_800862B6 + 0x6F, D_80093A84 - 8, 0xD2);
         drawBlip(arg0, D_800862B6 + 0x6F, 0xFF);
         if (osTvType != 0) {
@@ -105,7 +105,7 @@ void drawHudMeter(void *arg0) {
     } else {
         D_80093A82 = D_80093A80 = func_80027394() * 231 / D_800862B1;
         func_80065AF8(arg0, 0x39, 0x3C, 0xD9, (s16)(D_80093A80 + 0x3C), 0xDD, 0xFF);
-        func_80063480(D_800862B6 + 0x15);
+        radarLoadBlip(D_800862B6 + 0x15);
         setBlipPos(D_800862B6 + 0x15, D_80093A80 + 0x34, 0xD3);
         drawBlip(arg0, D_800862B6 + 0x15, 0xFF);
         if (osTvType != 0) {

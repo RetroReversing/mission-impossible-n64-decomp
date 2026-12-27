@@ -8,7 +8,7 @@ u16 func_8003C71C(void);
 void setBlipPos(s16, s16, s16);
 void radarGetBlipPos(s16, u16 *, u16 *);
 void func_8003C3C8(u16 *);
-void func_80063480(s16);
+void radarLoadBlip(s16);
 void radarCenterBlip(s16);
 void drawBlip(s32, s16, s32);
 
@@ -46,7 +46,7 @@ void drawBlip(s32, s16, s32);
     }
     if (blipId != -1) {
         func_8003C3C8(myPos);
-        func_80063480(blipId);
+        radarLoadBlip(blipId);
         radarCenterBlip(blipId);
         radarGetBlipPos(blipId, offset, &offset[1]);
         setBlipPos(blipId, (s16)(myPos[0] - offset[0] + 2), (s16)(myPos[1] - offset[1] - 1));

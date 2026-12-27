@@ -2,7 +2,7 @@ typedef struct { s16 a; s16 b; s16 c; } Rec;
 extern Rec D_8008932C[];
 
 void setBlipPos(s32, s32, s32);
-s32 func_80063480(s32);
+s32 radarLoadBlip(s32);
 s32 drawBlip(s32, s32, s32);
 
 void func_8003A990(s32 arg0) {
@@ -15,7 +15,7 @@ void func_8003A990(s32 arg0) {
         do {
             i = count & 0xFF;
             count += 1;
-            func_80063480(D_8008932C[i].a);
+            radarLoadBlip(D_8008932C[i].a);
             setBlipPos(D_8008932C[i].a, D_8008932C[i].b, D_8008932C[i].c);
             drawBlip(arg0, D_8008932C[i].a, 0xFF);
         } while (D_8008932C[count & 0xFF].a != 0);

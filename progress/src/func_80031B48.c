@@ -33,7 +33,7 @@ void radarCenterBlip(s16);
 void radarGetBlipPos(s16, s16 *, s16 *);
 u16 func_8006395C(s16);
 void func_800638C8(s16, Tex **);
-void func_80063858(s16, s32, Tex **);
+void radarGetBlipEntry(s16, s32, Tex **);
 void mtxSetTranslate(FMtx *, f32, f32, f32);
 void guMtxF2L(FMtx *, MtxL *);
 void osWritebackDCache(void *, s32);
@@ -134,7 +134,7 @@ void func_80031B48(Packet **arg0, Rec *p) {
     PKT(0x01040040, (u32) &p->mtx[D_80093AE6] - 0x80000000);
     osWritebackDCache(&p->mtx[D_80093AE6], 0x40);
     for (; i < n; i++) {
-        func_80063858(p->id, i, &tex);
+        radarGetBlipEntry(p->id, i, &tex);
         b.y = (cy * 2 - tex->oy) * p->max;
         a.y = b.y - tex->h * p->max;
         a.x = (tex->ox - cx) * p->max;
@@ -154,7 +154,7 @@ void func_80031B48(Packet **arg0, Rec *p) {
     func_800635E0(p->id);
     radarCenterBlip(p->id);
     radarGetBlipPos(p->id, &cx, &cy);
-    func_80063858(p->id, 0, &tex);
+    radarGetBlipEntry(p->id, 0, &tex);
     a.z = (cy - tex->oy) * p->max;
     b.z = a.z - tex->h * p->max;
     a.x = (tex->ox - cx) * p->max;

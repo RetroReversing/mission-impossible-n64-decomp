@@ -14,7 +14,7 @@ typedef struct {
 void emitBoxVertices(Vertex **, Pt3s *);
 u8 func_80046C78(void);
 u16 func_800635E0(s16);
-void func_80063858(s16, s32, void **);
+void radarGetBlipEntry(s16, s32, void **);
 u16 func_8006395C(s16);
 f32 sinRad(f32);
 u32 getFrameCount(void);
@@ -61,7 +61,7 @@ void func_800378B8(Packet **arg0, Slot *p) {
     s32 h;
 
     func_800635E0(p->tex);
-    func_80063858(p->tex, 0, (void **) &tex);
+    radarGetBlipEntry(p->tex, 0, (void **) &tex);
     w = tex->w;
     h = tex->h;
     PKT(0xBA000402, 0x20);

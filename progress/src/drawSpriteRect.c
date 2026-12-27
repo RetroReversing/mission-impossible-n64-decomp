@@ -7,7 +7,7 @@ s32 getFrameCount(void);
 Hdr *loadBank(void *, s16);
 void osWritebackDCache(void *, s32);
 u16 func_800635E0(s16);
-void func_80063858(s16, u16, Image **);
+void radarGetBlipEntry(s16, u16, Image **);
 extern void *D_8008C520;
 extern Rec *radarBlips;
 
@@ -51,7 +51,7 @@ static inline void getSize(s16 id, u16 *w, u16 *h) {
     *w = 0;
     n = func_800635E0(id);
     for (i = 0; i < n; i++) {
-        func_80063858(id, i, &p);
+        radarGetBlipEntry(id, i, &p);
         *w += p->w;
         *h += p->h;
     }

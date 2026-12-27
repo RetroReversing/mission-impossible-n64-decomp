@@ -1193,7 +1193,7 @@
 <g><title>getString: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80028840: {&#x27;matched&#x27;: 1}</title>
+<g><title>calcObjShapeRadius: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80028914: {&#x27;matched&#x27;: 1}</title>
@@ -1412,7 +1412,7 @@
 <g><title>areaRectVisible: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800345A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>pointInVisibleArea: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>findAreaAt: {&#x27;matched&#x27;: 1}</title>
@@ -3602,7 +3602,7 @@
 <g><title>func_800633E4: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80063480: {&#x27;matched&#x27;: 1}</title>
+<g><title>radarLoadBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80063520: {&#x27;matched&#x27;: 1}</title>
@@ -3620,7 +3620,7 @@
 <g><title>radarCenterBlip: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80063858: {&#x27;matched&#x27;: 1}</title>
+<g><title>radarGetBlipEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800638C8: {&#x27;matched&#x27;: 1}</title>
@@ -3767,7 +3767,7 @@
 <g><title>loadPakEntryByName: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80069170: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadBankByName: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80069250: {&#x27;matched&#x27;: 1}</title>

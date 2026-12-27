@@ -12,7 +12,7 @@ s32 timerStart(s32, s16);
 s32 updateFade(s32 *);
 s32 drawFillRect(s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 drawDepthSorted(s32 *);
-s32 func_80063480(s32);
+s32 radarLoadBlip(s32);
 s32 drawBlip(s32 *, s32, s32);
 s32 func_8006BF10(s32);
 s32 beginFrameDl(void);
@@ -38,7 +38,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
         do {
             seqImage = curImage;
             seqImageArg = seqImage;
-            func_80063480(seqImageArg);
+            radarLoadBlip(seqImageArg);
             setBlipPos((s16) seqImageArg, x, (s16) y);
             dl = beginFrameDl();
             func_8006BF10(5);
@@ -68,7 +68,7 @@ void showImageScreen(s16 imageId, s16 waitSeconds, u8 allowSkip, s16 x, u16 y) {
             }
         }
     } else {
-        func_80063480((s32) curImage);
+        radarLoadBlip((s32) curImage);
         setBlipPos(curImage, x, (s16) y);
         timerStart(0, waitSeconds);
         startFadeIn(0xF);

@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x12]; u8 type; u8 pad13[5]; Vec3 pos; } Body;
 typedef struct { s16 x; s16 scale; s16 z; } Map;
 f32 getCamYaw(void);
 void setBlipPos(s16, s16, s16);
-void func_80063480(s16);
+void radarLoadBlip(s16);
 void drawBlip(s32, s16, s16);
 void drawRadarDot(s32, s16, s16, s16, s32, s32);
 void rotateVec2Deg(f32, f32 *, f32 *);
@@ -30,7 +30,7 @@ void drawRadar(s32 gfx) {
     s16 i;
 
     if (radarOn != 0) {
-        func_80063480(0x53);
+        radarLoadBlip(0x53);
         setBlipPos(0x53, 0xFF, 0x19);
         drawBlip(gfx, 0x53, 0x64);
         if (radarCenterBody == NULL) {

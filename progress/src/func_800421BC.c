@@ -3,7 +3,7 @@ typedef struct { Obj *obj; u16 kind; s16 count; s32 w8; u16 hC; s16 icon; } Slot
 s32 func_80035E9C(void);
 void setCurFont(s32);
 void setTextAlpha(u8);
-void func_80063480(s16);
+void radarLoadBlip(s16);
 void func_80023670(s32);
 void func_80023684(f32);
 s32 func_80055B88(void);
@@ -92,8 +92,8 @@ void func_800421BC(s32 arg0) {
 
     setCurFont(func_80035E9C());
     setTextAlpha(0xFF);
-    func_80063480(0x67);
-    func_80063480(2);
+    radarLoadBlip(0x67);
+    radarLoadBlip(2);
     if (D_8008941C != 0) {
         if (D_80089422 == 0) {
             if (D_80089424 == 0) {
@@ -232,7 +232,7 @@ void func_800421BC(s32 arg0) {
         if (liveSlotRingLen != 0) {
             n = (liveSlotRingLen < 3) ? liveSlotRingLen : 3;
             for (i = 0; i < n; i++) {
-                func_80063480(slotTable[D_80093F18[i]].icon);
+                radarLoadBlip(slotTable[D_80093F18[i]].icon);
                 pos = 0xAD - (n - i) * 32;
                 setBlipPos(slotTable[D_80093F18[i]].icon, 0x103, pos);
                 if (D_80093F18[i] == selectedSlot) {
@@ -259,7 +259,7 @@ void func_800421BC(s32 arg0) {
         if (emptySlotRingLen != 0) {
             n = (emptySlotRingLen < 3) ? emptySlotRingLen : 3;
             for (i = 0; i < n; i++) {
-                func_80063480(slotTable[D_80093F12[i]].icon);
+                radarLoadBlip(slotTable[D_80093F12[i]].icon);
                 pos = 0xFE - (n - i) * 32;
                 setBlipPos(slotTable[D_80093F12[i]].icon, pos, 0xB2);
                 if (D_80093F12[i] == selectedSlot) {
@@ -304,10 +304,10 @@ void func_800421BC(s32 arg0) {
                 if (elapsed(5)) {
                     D_8008941E -= 5;
                 }
-                func_80063480(0x21);
+                radarLoadBlip(0x21);
                 setBlipPos(0x21, 0x103, 0xB2);
                 drawBlip(arg0, 0x21, D_8008941E - 0x4B);
-                func_80063480(slotTable[lastActiveSlot].icon);
+                radarLoadBlip(slotTable[lastActiveSlot].icon);
                 setBlipPos(slotTable[lastActiveSlot].icon, 0x103, 0xB2);
                 drawBlip(arg0, slotTable[lastActiveSlot].icon, D_8008941E);
             }

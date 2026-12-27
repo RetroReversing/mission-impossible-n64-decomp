@@ -9,7 +9,7 @@ void setBlipPos(s16, s16, s16);
 void setTextColor(s32, s32, s32);
 void setTextAlpha(s32);
 void timerStart(s16, s16);
-void func_80063480(s32);
+void radarLoadBlip(s32);
 void drawBlip(s32 *, s32, s32);
 s32 beginFrameDl(void);
 void submitGfxTask(s32);
@@ -34,7 +34,7 @@ u16 func_8006E530(void);
         timerStart(0, timeoutSec);
     }
     if (showBackground) {
-        func_80063480(0xED);
+        radarLoadBlip(0xED);
         setBlipPos(0xED, 0, 0);
     }
     for (;;) {

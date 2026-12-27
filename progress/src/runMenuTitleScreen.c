@@ -4,7 +4,7 @@ extern Model menuScreenModels[];
 extern Title menuTitles[];
 extern u8 lastMenuSel;
 s32 func_80028694(void);
-void func_80063480(s16);
+void radarLoadBlip(s16);
 void setBlipPos(s16, s16, s16);
 void timerStart(s32, s32);
 void startFadeIn(s32);
@@ -48,7 +48,7 @@ static inline void loadModels(Model *list) {
     s16 i;
 
     for (i = 0; list[i].id != 0; i++) {
-        func_80063480(list[i].id);
+        radarLoadBlip(list[i].id);
         setBlipPos(list[i].id, list[i].a, list[i].b);
     }
 }

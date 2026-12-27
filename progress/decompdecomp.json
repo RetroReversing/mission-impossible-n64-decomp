@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798343759.979915,
- "revision": 2274,
+ "saved_at": 1798343860.592192,
+ "revision": 2277,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -2435,10 +2435,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80028840": {
+  "calcObjShapeRadius": {
    "vram": 2147649600,
    "matched_by": "manual-224566795fea48f5",
-   "readable": false
+   "readable": true
   },
   "func_80028914": {
    "vram": 2147649812,
@@ -2636,8 +2636,7 @@
   "drawParticle": {
    "vram": 2147662540,
    "matched_by": "manual-86301aa2b5f84ae7",
-   "readable": true,
-   "build": "src/gfx/drawParticle.c"
+   "readable": true
   },
   "func_8002BE60": {
    "vram": 2147663456,
@@ -2820,10 +2819,10 @@
    "matched_by": "manual-912933cd6b45478d",
    "readable": true
   },
-  "func_800345A8": {
+  "pointInVisibleArea": {
    "vram": 2147698088,
    "matched_by": "manual-aa27772e5bdf4e10",
-   "readable": false
+   "readable": true
   },
   "findAreaAt": {
    "vram": 2147698300,
@@ -3655,7 +3654,7 @@
   "radarUpdateBlip": {
    "vram": 2147765444,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "setEntryBounds": {
    "vram": 2147765656,
@@ -6854,11 +6853,10 @@
    "readable": false,
    "build": "src/main/func_800633E4.c"
   },
-  "func_80063480": {
+  "radarLoadBlip": {
    "vram": 2147890304,
    "matched_by": "manual-5ede55f767864e8d",
-   "readable": false,
-   "build": "src/main/func_80063480.c"
+   "readable": false
   },
   "func_80063520": {
    "vram": 2147890464,
@@ -6881,19 +6879,17 @@
   "func_800636A4": {
    "vram": 2147890852,
    "matched_by": "manual-69dbba78c3204995",
-   "readable": false,
-   "build": "src/main/func_800636A4.c"
+   "readable": false
   },
   "radarCenterBlip": {
    "vram": 2147891044,
    "matched_by": "manual-31c2eb34242347d3",
    "readable": true
   },
-  "func_80063858": {
+  "radarGetBlipEntry": {
    "vram": 2147891288,
    "matched_by": "manual-b80d8c3624044b80",
-   "readable": false,
-   "build": "src/main/func_80063858.c"
+   "readable": false
   },
   "func_800638C8": {
    "vram": 2147891400,
@@ -6936,8 +6932,7 @@
   "func_80065AF8": {
    "vram": 2147900152,
    "matched_by": "manual-11e4df73ac724b42",
-   "readable": false,
-   "build": "src/main/func_80065AF8.c"
+   "readable": false
   },
   "func_80066BEC": {
    "vram": 2147904492,
@@ -7157,11 +7152,10 @@
    "matched_by": "manual-eec43b871438410d",
    "readable": true
   },
-  "func_80069170": {
+  "loadBankByName": {
    "vram": 2147914096,
    "matched_by": "manual-c854956e36c74aee",
-   "readable": false,
-   "build": "src/main/func_80069170.c"
+   "readable": false
   },
   "func_80069250": {
    "vram": 2147914320,
@@ -11614,7 +11608,7 @@
    "status": "open"
   },
   {
-   "name": "func_80028840",
+   "name": "calcObjShapeRadius",
    "vram": 2147649600,
    "size": 212,
    "status": "open"
@@ -12052,7 +12046,7 @@
    "status": "open"
   },
   {
-   "name": "func_800345A8",
+   "name": "pointInVisibleArea",
    "vram": 2147698088,
    "size": 212,
    "status": "open"
@@ -16432,7 +16426,7 @@
    "status": "open"
   },
   {
-   "name": "func_80063480",
+   "name": "radarLoadBlip",
    "vram": 2147890304,
    "size": 160,
    "status": "open"
@@ -16468,7 +16462,7 @@
    "status": "open"
   },
   {
-   "name": "func_80063858",
+   "name": "radarGetBlipEntry",
    "vram": 2147891288,
    "size": 112,
    "status": "open"
@@ -16762,7 +16756,7 @@
    "status": "open"
   },
   {
-   "name": "func_80069170",
+   "name": "loadBankByName",
    "vram": 2147914096,
    "size": 212,
    "status": "open"
@@ -20556,6 +20550,12 @@
    "kind": "func"
   },
   {
+   "name": "calcObjShapeRadius",
+   "address": 2147649600,
+   "size": 212,
+   "kind": "func"
+  },
+  {
    "name": "updateObjBounds",
    "address": 2147649844,
    "size": 612,
@@ -20751,6 +20751,12 @@
    "name": "areaRectVisible",
    "address": 2147697848,
    "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "pointInVisibleArea",
+   "address": 2147698088,
+   "size": 212,
    "kind": "func"
   },
   {
@@ -21954,9 +21960,21 @@
    "kind": "func"
   },
   {
+   "name": "radarLoadBlip",
+   "address": 2147890304,
+   "size": 160,
+   "kind": "func"
+  },
+  {
    "name": "radarCenterBlip",
    "address": 2147891044,
    "size": 244,
+   "kind": "func"
+  },
+  {
+   "name": "radarGetBlipEntry",
+   "address": 2147891288,
+   "size": 112,
    "kind": "func"
   },
   {
@@ -22131,6 +22149,12 @@
    "name": "loadPakEntryByName",
    "address": 2147913632,
    "size": 464,
+   "kind": "func"
+  },
+  {
+   "name": "loadBankByName",
+   "address": 2147914096,
+   "size": 212,
    "kind": "func"
   },
   {
@@ -31819,11 +31843,13 @@
   "playAnim": "ai",
   "playSoundAt": "audio",
   "pointInBox": "collision",
+  "pointInVisibleArea": "collision",
   "pollMenuDirections": "menu",
   "pushOutOfNearbyActors": "collision",
   "queueTimedEvent": "menu",
   "radarCenterBlip": "hud",
   "radarComputeBounds": "hud",
+  "radarUpdateBlip": "gfx",
   "readSoolHeader": "disk",
   "refreshMenuUnlocks": "menu",
   "releaseCollisionSlot": "collision",

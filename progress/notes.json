@@ -1677,7 +1677,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:6f8b25619e2ecdd8f66dfc3f242912f20288923ebe0451c609a97bf5c4276eb2"
  },
  {
-  "function": "func_80063858",
+  "function": "radarGetBlipEntry",
   "text": "Profile probe: this saved C scores 1345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797183885.338364,
@@ -1938,7 +1938,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:8218517d9482a0d8c7f8c6eda31091dc065f1b739e28f841454f2eb5f004d1bc"
  },
  {
-  "function": "func_80063858",
+  "function": "radarGetBlipEntry",
   "text": "Target: entry = *(s32*)(D_8008C524 + arg0*12) (sll/addu/sll chain, arg0 sign-extended from s16); n = arg1 (+1 if lhu(entry+2) & 0x30), n &= 0xFFFF; if (lhu(entry) < n) *arg2 = NULL else *arg2 = entry + *(s32*)(entry + 4 + n*4). Best in this claim: 1565 (saved), variants at 1665 (two forms of the table-pointer load with u8*/s32 and an inlined mask). Remaining mismatch is register/order around the table load and the NULL store (target does the lhu compare with a1 = entry+4 before the index scale). Next step (untested): compute the offset entry+4 into a separate variable before n*4, and write the NULL branch as an else.",
   "by": "claude-haiku-79",
   "created_at": 1797187492.423303,
@@ -2136,7 +2136,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:26ba281ebf920159b8ad435ef985b477a762730e0feb5e6d8718bc64327434c5"
  },
  {
-  "function": "func_80063480",
+  "function": "radarLoadBlip",
   "text": "Stalls at saved best 1376. Facts from asm: frame 0x20, saves s0 (raw arg0, copied before the first call) and s1 (index*12). Order: jal func_8006C364, then sign-extend s0 (sll/sra 16) after the call, idx = idx*3 << 2 = idx*12, p = D_8008C524 + idx (D_8008C524 is a pointer VALUE loaded from the global, so it is a u8* global, not a s32), store v0 to p+4, if p[0]==0: p[0]=func_80068CF0(D_8008C520, (s16)arg0) then osWritebackDCache(p[0], *func_800689E0(D_8008C520, arg0)). Tried: s16 arg0 (2635), s32 arg0 computing index before the call (1650 with s1 holding the raw arg, wrong save register). Next step: keep raw arg in s0 by copying it into a local before the call and only narrowing to s16 after it; make the second call take the raw s32 value (a1 = s0 in target, both calls).",
   "by": "claude-haiku-78",
   "created_at": 1797190456.1541278,
@@ -2361,7 +2361,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:9acf4a81c965c16b86788f2e0e21f32c0865c65232f11035de283ed1bdc43722"
  },
  {
-  "function": "func_80069170",
+  "function": "loadBankByName",
   "text": "Hand-written C variants: index i + offset off with r=0 before loop, sel in if/else forms, cached n=count. Compiled 1455 (brief candidate), 1890 (three variants), 1608 (cached count n).\nAll hand-written variants give a 0x28 frame saving only 4 callee-saved regs; target is 0x30 frame saving s0-s4 + ra (arg0 in s1, arg1 in s4 across the func_80083610 call, index s0, offset s2, r s3). Saved best 942 is the machine draft and remains best.",
   "by": "claude-haiku-78",
   "created_at": 1797192804.6522071,
@@ -2819,7 +2819,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:93a7dd9f95f8360b690db52dc3f29647eb54e28b526d4db155f540ebadcdbd24"
  },
  {
-  "function": "func_80028840",
+  "function": "calcObjShapeRadius",
   "text": "Best saved 842 (variant 6 of sqrtf_nan_fallback; drops the func_80073A30 call so it is NOT a true match). Real-structure best 1257 (see prior note). Tried: storing the NaN fallback inline with an early return (1452, worse, frame 0x28 with FP spills). Root cause unresolved: target keeps only s0/ra and no callee-saved FP regs, so the sqrt result/fy must not be live across the func_80073A30 call; the compiler spills them. Next step: check whether the target's sqrt is a sqrtf declared with a different prototype (double sqrt would spill), or whether the NaN fallback is not a call but a separate block.",
   "by": "claude-haiku-78",
   "created_at": 1797197153.973858,
@@ -2828,7 +2828,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:5af44af1fd65fc1d94e1ad759e4ba608695660f461735bdfb6a13bd19e891920"
  },
  {
-  "function": "func_800345A8",
+  "function": "pointInVisibleArea",
   "text": "Best: revision 6adf684f21d0ab53df5a, score 2610 (s32 arg0, s16 arg1; m2c loop with goto block9, `&` range tests, `ret` return). Tried, all worse: short-circuit && version (3710); s16 arg0 with return 1 (2820); p assigned inside the D_800A9664 test (2810); s32 i (not run as a separate row). Remaining diff: target begins `move $t3,$zero` and uses a0/a1 directly with no copy of arg0; widening arg0 to s32 adds a `move $t0,$a0` at entry. Target hoists D_800B9944 load (lui t5) before the loop and keeps the i+1 in a3. Next step: try arg0 as s16 with the entry-range test rewritten as `arg0 >= e[0] && arg0 <= e[3]`, or make the loop counter an unsigned u16 to shift register lifetimes.",
   "by": "claude-haiku-79",
   "created_at": 1797197212.9126122,
@@ -7118,7 +7118,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:af71d18eb6f22d63e903394654a22203e9ad69ae938ffe12d7d96e35c0595913"
  },
  {
-  "function": "func_80069170",
+  "function": "loadBankByName",
   "text": "Score 315 automatic dead-local reuse changes semantics: when no item matches it returns the last examined value instead of zero. Corrected candidate scores 961; earlier correct separate temporary candidate scored 570. Target retains return zero across loop in a saved register.\n(The best attempt is now C that does what the game does, score 961: the lower-scoring C before it doesn't.)",
   "by": "codex-gpt-6.1-terra-17",
   "created_at": 1798038671.722371,
@@ -7225,7 +7225,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:045006987e051900fbbf6186914e9eaec789ec3211556cb1d2c77eb904d0c2e2:b78a19ca8187047e46e73f228eeffbcb3b894e0df57a804bd8966f56fb386529"
  },
  {
-  "function": "func_80063858",
+  "function": "radarGetBlipEntry",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1565 under its own settings (the saved C: 1275); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798107527.740237,

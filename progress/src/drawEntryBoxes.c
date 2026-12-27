@@ -17,10 +17,10 @@ extern u8 boxDlEnd[];
 extern s16 D_80095EE0;
 extern Entry D_80095BC0[];
 extern u8 *roomVisible;
-void func_80063480(s32);
+void radarLoadBlip(s32);
 void radarCenterBlip(s32);
 void radarGetBlipPos(s32, s16 *, s16 *);
-void func_80063858(s32, s32, Size **);
+void radarGetBlipEntry(s32, s32, Size **);
 u8 objHasFlags(void *, s32);
 u8 func_80003B2C(void *);
 void setEntryBounds(Entry *, Box *);
@@ -68,10 +68,10 @@ void drawEntryBoxes(Gfx **dl) {
             break;
         }
         b = &box;
-        func_80063480(box.id);
+        radarLoadBlip(box.id);
         radarCenterBlip(box.id);
         radarGetBlipPos(box.id, &box.ox, &box.oy);
-        func_80063858(box.id, 0, &box.size);
+        radarGetBlipEntry(box.id, 0, &box.size);
         box.cx = box.ox;
         box.w = box.size->w - box.cx;
         box.cy = box.oy;

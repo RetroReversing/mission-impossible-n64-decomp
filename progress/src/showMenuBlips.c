@@ -4,7 +4,7 @@ typedef struct {
     s16 c;
 } Ent;
 
-void func_80063480(s16);
+void radarLoadBlip(s16);
 void setBlipPos(s16, s16, s16);
 
 void showMenuBlips(Ent *arg0) {
@@ -13,7 +13,7 @@ void showMenuBlips(Ent *arg0) {
     i = 0;
     if (arg0[0].a != 0) {
         do {
-            func_80063480(arg0[i].a);
+            radarLoadBlip(arg0[i].a);
             setBlipPos(arg0[i].a, arg0[i].b, arg0[i].c);
             i++;
         } while (arg0[i].a != 0);
