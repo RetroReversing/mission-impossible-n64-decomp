@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 void *allocActor(M2C_UNK);                       /* extern */
 M2C_UNK setObjBoxFromBody(void *);                      /* extern */
 
-void func_8001D9F0(void *arg0) {
-    void *temp_v0;
+/* Allocates an actor record for body, links the two both ways, and sets the actor's bounding box from the body. */ void spawnBodyObj(void *body) {
+    void *obj;
 
-    temp_v0 = allocActor(0xFFFF);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 4) = temp_v0;
-        M2C_FIELD(temp_v0, M2C_UNK **, 0xBC8) = arg0;
+    obj = allocActor(0xFFFF);
+    if (obj != NULL) {
+        M2C_FIELD(body, M2C_UNK **, 4) = obj;
+        M2C_FIELD(obj, M2C_UNK **, 0xBC8) = body;
     }
-    setObjBoxFromBody(temp_v0);
+    setObjBoxFromBody(obj);
 }

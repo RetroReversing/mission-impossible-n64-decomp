@@ -2,7 +2,7 @@ void func_8003A688(void);
 void func_8003C314(s32);
 void applyCameraMode(void);
 extern u16 camFlags;
-extern f32 D_800BAB50;
+extern f32 countScale;
 extern u16 camMode;
 extern f32 viewFovDeg;
 extern s8 D_800BAB85;
@@ -26,7 +26,7 @@ extern s8 D_800BAB88;
     viewFovDeg = 55.0f;
     if (modeFlags == 0x20 || modeFlags == 0x100) {
         func_8003C314(4);
-        D_800BAB50 = 10.0f;
+        countScale = 10.0f;
     }
     applyCameraMode();
 }

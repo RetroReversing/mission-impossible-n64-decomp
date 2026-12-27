@@ -2,7 +2,7 @@ typedef struct { void (*fn)(void); u16 id; u16 pad; } MenuItem;
 extern MenuItem menuItemTable[];
 extern u8 menuButtonLatch;
 extern s16 menuBlips[];
-void func_80041740(void);
+void clearTimedEvents(void);
 void setTextAlpha(s32);
 void func_8006C9C8(s32, s32, s32, s32);
 void showMenuBlips(void *);
@@ -34,7 +34,7 @@ void runItemMenu(void) {
     s16 cursor;
     void (*itemFn)(void);
 
-    func_80041740();
+    clearTimedEvents();
     setTextAlpha(0xFF);
     func_8006C9C8(0xA, 0xA, 0xA, 1);
     showMenuBlips(menuBlips);

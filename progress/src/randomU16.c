@@ -1,21 +1,22 @@
 extern u32 randomSeed;
 
+/* Advances the random seed 16 steps, each shifting in one feedback bit, and returns its low 16 bits. */
 s32 randomU16(void) {
-    u32 temp_a0;
-    u32 temp_v1;
-    u32 temp_v0;
-    u32 var_a1;
+    u32 seed;
+    u32 high;
+    u32 feedback;
+    u32 step;
 
-    var_a1 = 0;
+    step = 0;
     do {
-        var_a1 += 1;
-        temp_a0 = randomSeed;
-        temp_v1 = temp_a0 >> 0x10;
-        temp_v0 = (temp_v1 << 1) ^ temp_v1;
-        temp_a0 = temp_a0 << 1;
-        temp_v0 = (temp_v0 >> 0xE) & 1;
-        temp_a0 = temp_a0 | temp_v0;
-        randomSeed = temp_a0;
-    } while (var_a1 < 0x10U);
-    return temp_a0 & 0xFFFF;
+        step += 1;
+        seed = randomSeed;
+        high = seed >> 0x10;
+        feedback = (high << 1) ^ high;
+        seed = seed << 1;
+        feedback = (feedback >> 0xE) & 1;
+        seed = seed | feedback;
+        randomSeed = seed;
+    } while (step < 0x10U);
+    return seed & 0xFFFF;
 }

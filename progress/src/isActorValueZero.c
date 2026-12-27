@@ -1,22 +1,22 @@
 
-s32 isActorValueZero(void *arg0)
+/* Returns 1 when the actor's value matches its source record: a byte-flag at 0x12 selects a negated short or an XOR of two u16 fields. */ s32 isActorValueZero(void *actor)
 {
-  s32 var_v0;
-  void *temp_a1;
-  temp_a1 = *(s32 **)((char *)arg0 + 8);
-  if (temp_a1 == NULL)
+  s32 diff;
+  void *valueSrc;
+  valueSrc = *(s32 **)((char *)actor + 8);
+  if (valueSrc == NULL)
   {
     return 0;
   }
-  if ((*(u8 *)((char *)arg0 + 0x12)) != 1)
+  if ((*(u8 *)((char *)actor + 0x12)) != 1)
   {
-      { long long phantom_wide = var_v0; }
-    var_v0 = ((u16) (*((u16 *) ((u16 *) (((char *) temp_a1) + 0x12))))) ^ (*(u16 *)((char *)temp_a1 + 0x10));
+      { long long phantom_wide = diff; }
+    diff = ((u16) (*((u16 *) ((u16 *) (((char *) valueSrc) + 0x12))))) ^ (*(u16 *)((char *)valueSrc + 0x10));
   }
   else
   {
-    var_v0 = ~(*(s16 *)((char *)temp_a1 + 6));
+    diff = ~(*(s16 *)((char *)valueSrc + 6));
   }
-  return var_v0 == 0;
+  return diff == 0;
 }
 

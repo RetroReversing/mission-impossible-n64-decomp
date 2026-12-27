@@ -24,7 +24,7 @@ extern u8 numControllers;
 extern u8 padSyncEnabled;
 extern M2C_UNK padMsgQueue;
 extern M2C_UNK padSyncQueue;
-extern M2C_UNK D_800A2F58;
+extern M2C_UNK padSlots;
 extern u8 rumblePakMask;
 extern M2C_UNK rumbleInitResult;
 
@@ -38,7 +38,7 @@ extern M2C_UNK rumbleInitResult;
         if (padSyncEnabled != 0) {
             osRecvMesg(&padSyncQueue, &msg, 1);
         }
-        motor = (void *)((idx * 0x68)); motor = (void *)((char *)motor + (s32)(&D_800A2F58));
+        motor = (void *)((idx * 0x68)); motor = (void *)((char *)motor + (s32)(&padSlots));
         *(&rumbleInitResult + idx) = osMotorInit(&padMsgQueue, motor, idx);
         osMotorStop(motor);
         if (padSyncEnabled != 0) {

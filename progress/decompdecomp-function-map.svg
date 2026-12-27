@@ -641,7 +641,7 @@
 <g><title>func_8000EE18: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EE24: {&#x27;matched&#x27;: 1}</title>
+<g><title>setCountScale: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>cameraReset: {&#x27;matched&#x27;: 1}</title>
@@ -848,7 +848,7 @@
 <g><title>func_8001D9B0: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001D9F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnBodyObj: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001DA30: {&#x27;matched&#x27;: 1}</title>
@@ -1775,7 +1775,7 @@
 <g><title>func_8003EC10: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041740: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearTimedEvents: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>queueTimedEvent: {&#x27;matched&#x27;: 1}</title>
@@ -3581,7 +3581,7 @@
 <g><title>addNearDepthEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800630F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>compareSortDepth: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawSortedObjs: {&#x27;matched&#x27;: 1}</title>
@@ -3977,7 +3977,7 @@
 <g><title>queueRumble: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006EC2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getRumbleChannel: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initRumblePak: {&#x27;matched&#x27;: 1}</title>
@@ -3998,7 +3998,7 @@
 <g><title>getEepromMq: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006F01C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getPadSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006F060: {&#x27;matched&#x27;: 1}</title>

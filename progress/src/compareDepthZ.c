@@ -16,19 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 compareDepthZ(void *arg0, void *arg1) {
-    f32 temp_fv0;
-    f32 temp_fv1;
-    s32 var_v0;
+/* Qsort-style comparator: orders depth entries by Z, far to near. */
+s32 compareDepthZ(DepthEntry *a, DepthEntry *b) {
+    f32 zA;
+    f32 zB;
+    s32 result;
 
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 4);
-    temp_fv0 = M2C_FIELD(arg1, f32 *, 4);
-    if (temp_fv0 < temp_fv1) {
+    zA = a->z;
+    zB = b->z;
+    if (zB < zA) {
         return -1;
     }
-    var_v0 = 1;
-    if (!(temp_fv1 < temp_fv0)) {
-        var_v0 = 0;
+    result = 1;
+    if (!(zA < zB)) {
+        result = 0;
     }
-    return var_v0;
+    return result;
 }

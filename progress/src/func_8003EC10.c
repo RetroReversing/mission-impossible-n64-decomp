@@ -50,7 +50,7 @@ u16 func_8000E2EC(void);
 f32 func_8000EAD8(void);
 u8 func_8000EAE4(void);
 f32 getCamYaw(void);
-void func_8000EE24(f32);
+void setCountScale(f32);
 void func_80023690(s32);
 s8 updateMenuInput(void);
 s32 findAreaHeight(s32, s32, s32, s32);
@@ -269,7 +269,7 @@ void func_8003EC10(s16 arg0) {
             } else if (D_80093EE2.y < 20) {
                 D_80093EE2.y = 20;
             }
-            func_8000EE24(D_80093EE2.y);
+            setCountScale(D_80093EE2.y);
         } else {
             if (D_80093EE2.y > 200) {
                 D_80093EE2.y = 200;

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798354377.993251,
- "revision": 2554,
+ "saved_at": 1798354523.963497,
+ "revision": 2558,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "507128:2147987704": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "alSaveNew",
-   "vram": 2147987704
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -920,7 +906,7 @@
   "isActorValueZero": {
    "vram": 2147531308,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "isActorLinkUnset": {
    "vram": 2147531376,
@@ -1416,14 +1402,12 @@
   "func_8000EE18": {
    "vram": 2147544600,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EE18.c"
+   "readable": false
   },
-  "func_8000EE24": {
+  "setCountScale": {
    "vram": 2147544612,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000EE24.c"
+   "readable": true
   },
   "cameraReset": {
    "vram": 2147544676,
@@ -1778,10 +1762,10 @@
    "readable": false,
    "build": "src/main/func_8001D9B0.c"
   },
-  "func_8001D9F0": {
+  "spawnBodyObj": {
    "vram": 2147604976,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8001DA30": {
    "vram": 2147605040,
@@ -3397,10 +3381,10 @@
    "matched_by": "manual-61b0288d1c554792",
    "readable": false
   },
-  "func_80041740": {
+  "clearTimedEvents": {
    "vram": 2147751744,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "queueTimedEvent": {
    "vram": 2147751812,
@@ -6537,7 +6521,7 @@
   "compareDepthZ": {
    "vram": 2147888708,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "drawDepthSorted": {
    "vram": 2147888772,
@@ -6554,11 +6538,10 @@
    "matched_by": "manual-305f0a1dd6d540a3",
    "readable": true
   },
-  "func_800630F4": {
+  "compareSortDepth": {
    "vram": 2147889396,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800630F4.c"
+   "readable": false
   },
   "drawSortedObjs": {
    "vram": 2147889460,
@@ -6981,7 +6964,7 @@
   "randomU16": {
    "vram": 2147925700,
    "matched_by": "claude-haiku-78",
-   "readable": false
+   "readable": true
   },
   "func_8006BF10": {
    "vram": 2147925776,
@@ -7229,10 +7212,10 @@
    "matched_by": "claude-haiku-79",
    "readable": true
   },
-  "func_8006EC2C": {
+  "getRumbleChannel": {
    "vram": 2147937324,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "initRumblePak": {
    "vram": 2147937392,
@@ -7264,10 +7247,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8006F01C": {
+  "getPadSlot": {
    "vram": 2147938332,
    "matched_by": "claude-haiku-79",
-   "readable": false
+   "readable": true
   },
   "func_8006F060": {
    "vram": 2147938400,
@@ -10114,7 +10097,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000EE24",
+   "name": "setCountScale",
    "vram": 2147544612,
    "size": 64,
    "status": "open"
@@ -10528,7 +10511,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001D9F0",
+   "name": "spawnBodyObj",
    "vram": 2147604976,
    "size": 64,
    "status": "open"
@@ -12382,7 +12365,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041740",
+   "name": "clearTimedEvents",
    "vram": 2147751744,
    "size": 68,
    "status": "open"
@@ -15994,7 +15977,7 @@
    "status": "open"
   },
   {
-   "name": "func_800630F4",
+   "name": "compareSortDepth",
    "vram": 2147889396,
    "size": 64,
    "status": "open"
@@ -16786,7 +16769,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006EC2C",
+   "name": "getRumbleChannel",
    "vram": 2147937324,
    "size": 68,
    "status": "open"
@@ -16828,7 +16811,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006F01C",
+   "name": "getPadSlot",
    "vram": 2147938332,
    "size": 68,
    "status": "open"
@@ -19992,6 +19975,12 @@
    "kind": "func"
   },
   {
+   "name": "setCountScale",
+   "address": 2147544612,
+   "size": 64,
+   "kind": "func"
+  },
+  {
    "name": "cameraReset",
    "address": 2147544676,
    "size": 300,
@@ -20307,6 +20296,12 @@
    "name": "allocMenuActor",
    "address": 2147604800,
    "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "spawnBodyObj",
+   "address": 2147604976,
+   "size": 64,
    "kind": "func"
   },
   {
@@ -21441,6 +21436,12 @@
    "name": "fireWeapon",
    "address": 2147739528,
    "size": 1160,
+   "kind": "func"
+  },
+  {
+   "name": "clearTimedEvents",
+   "address": 2147751744,
+   "size": 68,
    "kind": "func"
   },
   {
@@ -23826,6 +23827,12 @@
    "kind": "func"
   },
   {
+   "name": "compareSortDepth",
+   "address": 2147889396,
+   "size": 64,
+   "kind": "func"
+  },
+  {
    "name": "drawSortedObjs",
    "address": 2147889460,
    "size": 292,
@@ -24438,6 +24445,12 @@
    "kind": "func"
   },
   {
+   "name": "getRumbleChannel",
+   "address": 2147937324,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "initRumblePak",
    "address": 2147937392,
    "size": 220,
@@ -24453,6 +24466,12 @@
    "name": "getEepromMq",
    "address": 2147938320,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "getPadSlot",
+   "address": 2147938332,
+   "size": 68,
    "kind": "func"
   },
   {
@@ -28482,6 +28501,18 @@
    "kind": "bss"
   },
   {
+   "name": "padSlots",
+   "address": 2148151128,
+   "size": 416,
+   "kind": "bss"
+  },
+  {
+   "name": "rumbleChannels",
+   "address": 2148151544,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "rumblePakMask",
    "address": 2148151548,
    "size": 1,
@@ -29241,6 +29272,12 @@
    "name": "camYaw",
    "address": 2148248392,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "countScale",
+   "address": 2148248400,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -32668,7 +32705,7 @@
   },
   {
    "address": 2148089632,
-   "type": "TimedEvent[4]",
+   "type": "Row[]",
    "source": "match"
   },
   {
@@ -32683,7 +32720,7 @@
   },
   {
    "address": 2148089656,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -33223,12 +33260,12 @@
   },
   {
    "address": 2148151128,
-   "type": "PfsRec[]",
+   "type": "char[]",
    "source": "match"
   },
   {
    "address": 2148151544,
-   "type": "u8[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -34752,6 +34789,7 @@
   "clearPathGrid": "ai/path",
   "clearRadarBlips": "menu",
   "clearTaskList": "ai",
+  "clearTimedEvents": "menu",
   "closeMessage": "gfx",
   "cmdStreamStep": "audio",
   "collectActiveRects": "collision",
@@ -34762,6 +34800,7 @@
   "collectVisibleActors": "ai",
   "collideNodeCollectAreas": "collision",
   "collisionSlotsInit": "collision",
+  "compareDepthZ": "camera",
   "computeAnimAverage": "audio",
   "computeRampRate": "audio",
   "computeSweepBounds": "collision",
@@ -34896,11 +34935,13 @@
   "getObjAgeTenths": "ai",
   "getObjDisplayList": "gfx",
   "getPadButtons": "disk",
+  "getPadSlot": "disk",
   "getPadStick": "menu",
   "getParticleModel": "gfx",
   "getPathNeighbor": "ai",
   "getPathNode": "ai/path",
   "getRefDistance": "ai",
+  "getRumbleChannel": "disk",
   "getSideSector": "gfx",
   "getSlotAnimPercent": "ai",
   "getSoundVolumeAndPan": "audio",
@@ -35353,6 +35394,7 @@
   "setCameraTargets": "camera",
   "setCameraTrack": "camera",
   "setChannelValueByOwner": "audio",
+  "setCountScale": "camera",
   "setCurFont": "gfx",
   "setEntryBounds": "collision",
   "setGadgetActive": "ai",
@@ -35409,6 +35451,7 @@
   "snapAimToActor": "collision",
   "snapCameraToRail": "camera",
   "snapCameraToTarget": "camera",
+  "spawnBodyObj": "camera",
   "spawnBoxPuffGrid": "gfx",
   "spawnBoxPuffs": "gfx",
   "spawnBoxSmallPuffGrid": "gfx",

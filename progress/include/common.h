@@ -159,3 +159,9 @@ typedef struct PathBox { u8 pad0[0x1D]; u8 flags; } PathBox;
 
 /* Actor field at 4 links to the path box it owns. */
 typedef struct ActorPathLink { u8 pad0[4]; PathBox *pathBox; } ActorPathLink;
+
+/* Entry in the depth-sort list: the view-space Z is at offset 4. */
+typedef struct DepthEntry {
+    s32 unk0;
+    f32 z;
+} DepthEntry;

@@ -15,7 +15,7 @@ extern u8 padSyncQueue[];
 extern u8 D_800A2B98[];
 extern u8 D_800A2BA0[];
 extern u8 motorThreadStarted;
-extern PfsRec D_800A2F58[];
+extern PfsRec padSlots[];
 extern u8 rumblePakMask;
 extern u8 badPakMask;
 extern u8 pakInitDone;
@@ -41,13 +41,13 @@ extern void pakStatusThread(void *);
     badPakMask = 0;
     for (i = 0, padBit = 1; i < numControllers; i++, padBit <<= 1) {
         if (padData[i].errno == 0) {
-            result = osPfsInitPak(padMsgQueue, &D_800A2F58[i], i);
+            result = osPfsInitPak(padMsgQueue, &padSlots[i], i);
             rumbleInitResult[i] = result;
             if (result == 0 || (result != 1 && result != 0xA && result != 0xB)) {
                 badPakMask = padBit | badPakMask;
             } else {
                 prevErr = rumbleInitResult[i];
-                rumbleInitResult[i] = osMotorInit(padMsgQueue, &D_800A2F58[i], i);
+                rumbleInitResult[i] = osMotorInit(padMsgQueue, &padSlots[i], i);
                 if (rumbleInitResult[i] == 0) {
                     rumblePakMask = padBit | rumblePakMask;
                 } else if (prevErr == 0xA) {

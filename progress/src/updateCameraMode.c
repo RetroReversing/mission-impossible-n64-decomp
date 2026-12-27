@@ -13,7 +13,7 @@ extern u16 D_800BAB0A;
 extern f32 savedViewX;
 extern f32 savedViewY;
 extern f32 savedViewZ;
-extern f32 D_800BAB50;
+extern f32 countScale;
 extern u16 camMode;
 extern f32 viewFovDeg;
 extern s8 D_800BAB85;
@@ -64,7 +64,7 @@ static inline void startCamMode(s16 arg0) {
     viewFovDeg = 55.0f;
     if (arg0 == 0x20 || arg0 == 0x100) {
         func_8003C314(4);
-        D_800BAB50 = 10.0f;
+        countScale = 10.0f;
     }
     applyCameraMode();
 }

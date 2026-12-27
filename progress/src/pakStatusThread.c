@@ -6,8 +6,8 @@ s32 func_800759C0(void *);
 s32 func_80075830(void *);
 extern u8 padSyncEnabled;
 extern u8 padSyncQueue[];
-extern PfsRec D_800A2F58[];
-extern u8 D_800A30F8[];
+extern PfsRec padSlots[];
+extern u8 rumbleChannels[];
 extern s32 rumbleInitResult[];
 extern u8 rumbleMsgQ[];
 static inline void lockPads(void) {
@@ -26,15 +26,15 @@ static inline void lockPads(void) {
         osRecvMesg(rumbleMsgQ, &request, 1);
         lockPads();
         if (request->on == 1) {
-            rumbleInitResult[request->chan] = func_800759C0(&D_800A2F58[request->chan]);
+            rumbleInitResult[request->chan] = func_800759C0(&padSlots[request->chan]);
             if (rumbleInitResult[request->chan] == 0) {
-                D_800A30F8[request->chan] = 1;
+                rumbleChannels[request->chan] = 1;
             } else {
-                D_800A30F8[request->chan] = 0;
+                rumbleChannels[request->chan] = 0;
             }
         } else {
-            rumbleInitResult[request->chan] = func_80075830(&D_800A2F58[request->chan]);
-            D_800A30F8[request->chan] = 0;
+            rumbleInitResult[request->chan] = func_80075830(&padSlots[request->chan]);
+            rumbleChannels[request->chan] = 0;
         }
         if (padSyncEnabled != 0) { osSendMesg(padSyncQueue, 0, 0); }
     }
