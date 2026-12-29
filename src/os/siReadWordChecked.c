@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80056F20 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCartRomInit in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80008650 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -67,3 +67,4 @@ extern M2C_UNK D_A0000000;
     *dest = *(s32 *)(address | 0xA0000000);
     return 0;
 }
+

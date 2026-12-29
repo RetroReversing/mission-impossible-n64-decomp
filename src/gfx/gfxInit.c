@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void osCreateMesgQueue(void *, s32, s32);
 void osStartThread(void *);
 s32 taskAlloc();
@@ -18,8 +18,8 @@ extern u8 gfxInitDone;
 extern s32 gfxFb0;
 extern s32 gfxFb1;
 extern s32 gfxZBuf;
-extern s32 D_800A1F44;
-extern s32 D_800A1F48;
+extern s32 gfxTaskBufPtr;
+extern s32 gfxFbBlock;
 extern s8 gfxTaskIdx;
 extern volatile u8 gfxTaskAck0[];
 extern s8 gfxTaskAck1;
@@ -30,7 +30,7 @@ extern u8 data_800A1F50[];
 extern u8 gfxThreadStack[];
 extern u8 gfxMsgQueue[];
 extern u8 gfxMsgBuf[];
-extern s16 D_800A2728;
+extern s16 gfxTaskMsgs;
 extern s16 D_800A2748;
 extern void gfxThreadMain(void);
 
@@ -52,10 +52,10 @@ void gfxInit(void) {
     } else {
         fbSize = pixels * 4;
     }
-    D_800A1F44 = taskAlloc((fbSize * 2) + 0x40);
+    gfxTaskBufPtr = taskAlloc((fbSize * 2) + 0x40);
     heapFree = heapLargestFree() - 0x50;
     scratch = taskAlloc(heapFree - fbSize);
-    D_800A1F48 = taskAlloc(fbSize + 0x40);
+    gfxFbBlock = taskAlloc(fbSize + 0x40);
     taskPoolFree(scratch);
     bufAlloc = taskAlloc(0x8010);
     gfxTaskBufAlloc = bufAlloc;
@@ -63,10 +63,10 @@ void gfxInit(void) {
     bufAlloc2 = taskAlloc(0xC10);
     gfxScratchAllocRaw = bufAlloc2;
     gfxYieldDataAligned = (bufAlloc2 + 0xF) & ~0xF;
-    fbAligned = (D_800A1F44 + 0x3F) & ~0x3F;
+    fbAligned = (gfxTaskBufPtr + 0x3F) & ~0x3F;
     gfxFb0 = fbAligned;
     gfxFb1 = fbAligned + fbSize;
-    gfxZBuf = (D_800A1F48 + 0x3F) & ~0x3F;
+    gfxZBuf = (gfxFbBlock + 0x3F) & ~0x3F;
     dlAlloc = taskAlloc(gfxDlEntryCount[0] * 0x10);
     gfxDlBuf = dlAlloc;
     gfxTaskIdx = 0;
@@ -74,7 +74,7 @@ void gfxInit(void) {
     gfxTaskAck1 = 0;
     gfxDlBufB = dlAlloc + (gfxDlEntryCount[0] * 8);
     if (gfxInitDone == 0) {
-        D_800A2728 = 0x64;
+        gfxTaskMsgs = 0x64;
         D_800A2748 = 0x65;
         osCreateMesgQueue(gfxMsgQueue, (s32) gfxMsgBuf, 2);
         osCreateThread(data_800A1F50, 9, gfxThreadMain, 0, gfxThreadStack, 0xF);
@@ -82,3 +82,4 @@ void gfxInit(void) {
         gfxInitDone = 1;
     }
 }
+

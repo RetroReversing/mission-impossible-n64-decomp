@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad0[0x12]; u8 kind; u8 pad13[5]; Vec3 pos; u8 pad24[0x20]; f32 ang; } ActorObj;
 typedef struct { Vec3 a; Vec3 b; Vec3 best; Vec3 cur; Vec3 p30; u8 p3C[0x10]; Vec3 out; Vec3 hit; u8 p64[0x24]; f32 ang; } AimState;
@@ -43,3 +43,4 @@ s32 snapAimToActor(AimState *r) {
     }
     return found;
 }
+

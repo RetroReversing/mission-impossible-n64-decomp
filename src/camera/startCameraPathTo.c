@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void applyCameraMode(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, viewFovDeg;
 extern u16 camMode;
@@ -32,3 +32,4 @@ f32 sinRad(f32); f32 cosRad(f32);
     viewFovDeg = 55.0f;
     applyCameraMode();
 }
+

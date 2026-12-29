@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Turns the file offsets in a loaded spot list bank into pointers: fields at +4, +0xC and +0x14, then each entry of the table at +0x1C (count at +0x18). */ void relocateSpotList(u8 *bank) {
     u8 __repair_frame[8];
     u32 index;
@@ -19,3 +19,4 @@
         } while (index < *(u32 *)(bank + 0x18));
     }
 }
+

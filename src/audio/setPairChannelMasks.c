@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80057074 in Milos_Astro_Lanes (local match library) (matched), with its names changed by decompdecomp */
 /* identical to memsetBytes in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007C8A4 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ extern s16 pairMaskSecond;
         pairMaskSecond = mask;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u8 (*fn)(s32); u16 text; } Entry;
 typedef struct { s16 id; s16 pad[2]; } Item;
 extern Entry entryMenuItems[];

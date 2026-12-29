@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern f32 savedViewX;
 extern f32 savedViewY;
 extern f32 savedViewZ;

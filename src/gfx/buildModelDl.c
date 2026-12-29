@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { f32 x, y, z; } Vec;
 typedef struct { u8 pad[0x18]; Vec pos; } Body;
@@ -65,3 +65,4 @@ u8 isAnimSlotUnset(Disp *);
     }
     *gfxp = g;
 }
+

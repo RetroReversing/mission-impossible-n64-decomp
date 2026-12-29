@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x; s16 y; s16 z; u8 pad6[2]; void *obj; s16 room; u8 flags; u8 padF; } Entry;
 typedef struct { s16 w; s16 h; } Size;
 typedef struct { s16 v[3]; } Vec;
@@ -17,7 +17,7 @@ extern u8 boxVtxFlip;
 extern u8 boxDlStart[];
 extern u8 boxDlEnd[];
 extern s16 decalCount;
-extern Entry D_80095BC0[];
+extern Entry decalRing[];
 extern u8 *roomVisible;
 void radarLoadBlip(s32);
 void radarCenterBlip(s32);
@@ -58,7 +58,7 @@ void drawEntryBoxes(Gfx **dl) {
     boxVtxFlip ^= 1;
     { Gfx *g = gfx++; g->w0 = 0x06000000; g->w1 = (u32)boxDlStart; }
     *dl = gfx;
-    e = D_80095BC0;
+    e = decalRing;
     for (i = 0; i < decalCount; i++, e++) {
         if (e->flags & 0x10) {
             box.id = 0x33;

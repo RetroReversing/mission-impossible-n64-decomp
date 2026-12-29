@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x2C];
     f32 f2c;
@@ -31,3 +31,4 @@ extern Chan *audioChans;
     }
     return matchCount;
 }
+

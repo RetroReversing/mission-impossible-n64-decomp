@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u8 *nodeAreaLists;
 extern u8 *roomVisible;
 
@@ -21,3 +21,4 @@ extern u8 *roomVisible;
     } while (visible == 0 && i < 0x10);
     return visible;
 }
+

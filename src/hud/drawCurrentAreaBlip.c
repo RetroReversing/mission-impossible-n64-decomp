@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -55,3 +55,4 @@ void drawBlip(s32, s16, s32);
         drawBlip(layer, blipId, 0xFF);
     }
 }
+

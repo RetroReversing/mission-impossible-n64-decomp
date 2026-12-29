@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct SoundChan {
     u8 pad0[0xC];
     s32 rate;
@@ -32,3 +32,4 @@ s32 setSoundHandleSpeed(s32 handle, s32 speed) {
     }
     return count;
 }
+

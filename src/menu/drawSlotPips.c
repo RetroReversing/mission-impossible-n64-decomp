@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void setBlipPos(s32, s32, s32);
 s32 drawBlip(s32, s32, s32);
 extern char D_80089D5E[];
@@ -25,3 +25,4 @@ void drawSlotPips(s32 gfxList, s16 pipBlip, s16 lastLit, s16 cursorBlip, u16 cur
     setBlipPos(cursorBlip, *(s16 *)(D_80089D5E + offset), *(s16 *)(D_80089D60 + offset));
     drawBlip(gfxList, cursorBlip, 0xFF);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1267015352481.h"
-
+#include "decompdecomp_sync_e62b38215e1c32a6cc8a.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void osStartThread(void *); /* matched callee */
 s32 osCreateThread();
@@ -13,3 +13,4 @@ extern s32 startGameThread;
     osCreateThread(mainThread, 1, &startGameThread, arg, mainThreadStack, 1);
     osStartThread(mainThread);
 }
+

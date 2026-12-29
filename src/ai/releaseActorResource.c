@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void releaseItemBoundsSlot(s32); void markBankSlot(s32); void markBankSlotsEntry(s32);
 /* Releases the resource an actor holds, chosen by the actor's type byte at +0x12: a sound slot, an item bound, or a second bank slot. */ void releaseActorResource(void *actor) {
  switch (*(u8 *)((s8 *)actor + 0x12)) {

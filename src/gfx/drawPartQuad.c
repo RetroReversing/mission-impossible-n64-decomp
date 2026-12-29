@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vert;
 typedef struct { s32 m[16]; } MtxL;
@@ -43,8 +43,8 @@ void guMtxF2L(void *, void *);
 void guMtxIdentF(void *);
 void osWritebackDCache(void *, s32);
 void guLookAtHiliteF(void *, LookAt *, Hilite *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern u32 D_80087CC8[];
-extern u32 D_80087CE8[];
+extern u32 partQuadStateDL[];
+extern u32 puffQuadMainDL[];
 extern MtxL D_80093B00[];
 extern LookAt D_80093B80[];
 extern Hilite D_80093BC0[];
@@ -102,8 +102,8 @@ void drawPartQuad(Cmd **dlPtr, Part *part) {
     { Cmd *p = dl++; p->w0 = 0x03820010; p->w1 = (u32) ((u8 *) &D_80093B80[puffMtxSlot] + 0x10); }
     { Cmd *p = dl++; p->w0 = 0xF2000000 | ((D_80093BC0 + puffMtxSlot)->x1 & 0xFFF) << 12 | ((D_80093BC0 + puffMtxSlot)->y1 & 0xFFF); p->w1 = (((D_80093BC0 + puffMtxSlot)->x1 + 0x7C) & 0xFFF) << 12 | (((D_80093BC0 + puffMtxSlot)->y1 + 0x7C) & 0xFFF); }
     puffDlState = 1;
-    { Cmd *p = dl++; p->w0 = 0x06000000; p->w1 = (u32) D_80087CE8; }
-    { Cmd *p = dl++; p->w0 = 0x06000000; p->w1 = (u32) D_80087CC8; }
+    { Cmd *p = dl++; p->w0 = 0x06000000; p->w1 = (u32) puffQuadMainDL; }
+    { Cmd *p = dl++; p->w0 = 0x06000000; p->w1 = (u32) partQuadStateDL; }
     tick = part->tick;
     part->tick += part->step;
     offX = part->vx * tick;

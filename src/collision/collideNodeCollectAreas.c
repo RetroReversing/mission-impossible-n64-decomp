@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x0; s16 y; s16 z0; s16 x1; s16 z1; u8 type; u8 pad; f32 slope; } Area;
 extern u32 areaCount;
 extern u8 *roomVisible;
@@ -25,3 +25,4 @@ typedef struct { s16 x0; s16 y0; s16 z0; s16 x1; s16 y1; s16 z1; s32 pad; s16 m1
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s16 scriptGetGameLockFlag(s32, s32, s32);
 s16 scriptIsPlayerFlag40Set(s32, s32, s32);
 s16 scriptIsPlayerFlag100Set(s32, s32, s32);
@@ -154,3 +154,4 @@ s16 scriptStackTop(s32, s32);
     }
     return result;
 }
+

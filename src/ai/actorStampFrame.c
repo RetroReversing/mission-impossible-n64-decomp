@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,3 +22,4 @@ s32 getFrameCount(void); /* matched callee */
 /* Records the current frame count in the actor's 0x70 field, so later code can tell how long ago it was set. */ void actorStampFrame(void *actor) {
     M2C_FIELD(actor, s32 *, 0x70) = getFrameCount();
 }
+

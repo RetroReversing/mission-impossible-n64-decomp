@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u16 weaponCount;
 typedef struct { u16 f0; s16 f2; u8 pad[12]; } Slot800A8E94;
 extern Slot800A8E94 weaponTable[];
@@ -24,3 +24,4 @@ extern Slot800A8E94 weaponTable[];
 end:
     return 0;
 }
+

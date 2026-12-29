@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct {
     u8 pad0[0xC]; u16 id; u8 padE[0xA]; s16 x; s16 y; s16 z; u8 pad1E[6]; s16 cx; s16 cy; s16 cz;
@@ -114,3 +114,4 @@ f32 sqrtf(f32);
     arg2->z = dz - a.z;
     return 1;
 }
+

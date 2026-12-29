@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0xC]; u16 *out; u16 n; u8 pad12[6]; s32 noSmooth; } Path;
 s32 traceGridLine(s32, s32, s32, s32, u8, s8);
 s32 pathCellsBlocked(s32, s32, s32, s32);
@@ -40,3 +40,4 @@ void smoothPathRoute(Path *route, u16 *waypoints) {
         route->n = j;
     }
 }
+

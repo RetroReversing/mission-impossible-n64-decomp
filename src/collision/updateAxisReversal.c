@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u16 axisDirFlags;
 
 /* Tracks the direction of x and z movement between two positions. Bit 1 means moving

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { u16 count; u16 flags; s32 off[1]; } Hdr;
 typedef struct { Hdr *h; s32 time; u16 x; u16 y; } Rec;
@@ -150,3 +150,4 @@ static inline void getImage(s16 id, u16 i, Image **out) {
     PKT(gfx++, 0xBA000602, 0);
     *gfxp = gfx;
 }
+

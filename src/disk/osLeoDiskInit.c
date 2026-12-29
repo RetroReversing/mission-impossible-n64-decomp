@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u8 D_800BA904[];
 extern s32 D_800BA90C;
 extern s32 D_800BA910;
@@ -37,3 +37,4 @@ void *osLeoDiskInit(void) {
     __osRestoreInt(savedInt);
     return buf - 4;
 }
+

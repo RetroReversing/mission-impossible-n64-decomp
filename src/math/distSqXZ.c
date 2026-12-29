@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80039AB8 in Top Gear Overdrive (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -27,3 +27,4 @@ extern f32 m2c_fbits;
     dz = M2C_FIELD(to, f32 *, 8) - M2C_FIELD(from, f32 *, 8);
     return (dx * dx) + (dz * dz);
 }
+

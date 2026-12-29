@@ -1,4 +1,5 @@
-#include "common.h"
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 
 /* Returns 1 when the actor's value matches its source record: a byte-flag at 0x12 selects a negated short or an XOR of two u16 fields. */ s32 isActorValueZero(void *actor)
 {
@@ -20,3 +21,5 @@
   }
   return diff == 0;
 }
+
+

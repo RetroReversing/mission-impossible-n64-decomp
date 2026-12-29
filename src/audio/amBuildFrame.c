@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Acmd_;
 typedef struct { u32 type, flags; u64 *ucode_boot; u32 ucode_boot_size; u64 *ucode; u32 ucode_size; u64 *ucode_data; u32 ucode_data_size; u64 *dram_stack; u32 dram_stack_size; u64 *output_buff; u64 *output_buff_size; u64 *data_ptr; u32 data_size; u64 *yield_data_ptr; u32 yield_data_size; } Task_;
 typedef struct ScTask_s { struct ScTask_s *next; u32 state; u32 flags; void *framebuffer; Task_ list; void *msgQ; void *msg; } ScTask_;
@@ -8,10 +8,10 @@ typedef struct { Acmd_ *ACMDList[2]; AudioInfo_ *info[3]; s32 pad; u8 thread[0x1
 extern AMgr_ amMgr;
 extern s32 amFrameIdx;
 extern u32 amMinFrameSamples;
-extern u32 D_800A51A0;
-extern s32 D_800A51DC;
+extern u32 amSamplesPerFrame;
+extern s32 amSampleSlack;
 extern void *amSched;
-extern u64 rspBootUcodeImage[], D_80083F30[], D_80085360[], D_80090DE0[];
+extern u64 rspBootUcodeImage[], D_80083F30[], audioUcodeText[], D_80090DE0[];
 Acmd_ *alAudioFrame();
 void clearAudioDmaQueue();
 u32 readAiLength();
@@ -36,7 +36,7 @@ s32 amBuildFrame(AudioInfo_ *info, AudioInfo_ *last) {
         amStartDma(last->data, last->frameSamples << 2);
     }
     samplesLeft = readAiLength() >> 2;
-    info->frameSamples = (16 + (D_800A51A0 - samplesLeft + D_800A51DC)) & ~0xF;
+    info->frameSamples = (16 + (amSamplesPerFrame - samplesLeft + amSampleSlack)) & ~0xF;
     if (info->frameSamples < amMinFrameSamples) {
         info->frameSamples = amMinFrameSamples;
     }
@@ -55,7 +55,7 @@ s32 amBuildFrame(AudioInfo_ *info, AudioInfo_ *last) {
     t->list.ucode_boot = rspBootUcodeImage;
     t->list.ucode_boot_size = (s32) D_80083F30 - (s32) rspBootUcodeImage;
     t->list.flags = 0;
-    t->list.ucode = D_80085360;
+    t->list.ucode = audioUcodeText;
     t->list.ucode_data = D_80090DE0;
     t->list.ucode_data_size = 0x800;
     t->list.dram_stack = 0;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to requestBankPointer (matched), with its names changed by decompdecomp */
 s32 loadCachedBank();
 extern s32 *bankSlots;

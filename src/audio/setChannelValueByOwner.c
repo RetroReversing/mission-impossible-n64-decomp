@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct E8D72C {
     u8 pad0[0x40];
     s32 f40;
@@ -29,3 +29,4 @@ extern E8D72C *audioChans;
     }
     return count;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u32 idleTimer;
 extern u16 idleStage;
 extern u16 lastWeaponId;
@@ -87,11 +87,11 @@ void getPadStick(s8 *, s8 *);
 void startRumble(s8);
 
 extern s32 osTvType;
-extern f32 D_80089360[];
+extern f32 shooterLevelSpeedScale[];
 extern s8 soundSetting;
-extern f32 D_80089394[];
-extern s8 D_800893C0[];
-extern f32 D_800893CC[];
+extern f32 shooterStickTurnCurve[];
+extern s8 shooterStickCurve[];
+extern f32 shooterTiltSequence[];
 extern s32 interactorParam;
 extern u32 D_80093D50;
 extern u16 D_80093D54;
@@ -100,12 +100,12 @@ extern Model *shooterModel;
 extern u16 D_80093D60;
 extern u16 curWeaponId;
 extern u32 camPathStartFrame;
-extern f32 D_80093D6C;
+extern f32 shooterSpeedBoost;
 extern Vec gShooterVelocity;
-extern f32 D_80093D7C;
+extern f32 shooterLaunchHeading;
 extern u16 D_80093D80;
-extern f32 D_80093D84;
-extern f32 D_80093D88;
+extern f32 camPathRefYaw;
+extern f32 shooterCamYawDelta;
 extern u16 equippedWeaponId;
 extern f32 shooterBoneAngle;
 extern f32 shooterLimbBend;
@@ -190,7 +190,7 @@ static inline void launch(s16 dir, s16 turnLevel) {
     }
     gShooterVelocity.x = 0.0f;
     gShooterVelocity.z = getAnimSpeed(animId);
-    rotateVec2Deg(D_80093D7C, &gShooterVelocity.x, &gShooterVelocity.z);
+    rotateVec2Deg(shooterLaunchHeading, &gShooterVelocity.x, &gShooterVelocity.z);
 }
 
 static inline u16 idle(u16 animId, u16 cur, u32 frames, u8 *animFlags) {
@@ -269,8 +269,8 @@ void updateShooterPlayer(s16 arg0) {
     }
     speed = frames;
     if (test(0x80000) || (test(4) && test(2))) {
-        D_80093D88 = 0.0f;
-        D_80093EE2.y += D_800893C0[soundSetting * stickY / 10];
+        shooterCamYawDelta = 0.0f;
+        D_80093EE2.y += shooterStickCurve[soundSetting * stickY / 10];
         if (!test(0x80000)) {
             if (D_80093EE2.y > 200) {
                 D_80093EE2.y = 200;
@@ -290,7 +290,7 @@ void updateShooterPlayer(s16 arg0) {
         if (!test(0x30000)) {
             s8 k = stickX / 10;
 
-            speed *= D_800893C0[k];
+            speed *= shooterStickCurve[k];
             if (getViewFovDeg() < 55.0) {
                 speed = speed / 16.0;
             } else {
@@ -335,12 +335,12 @@ void updateShooterPlayer(s16 arg0) {
             D_80093EE2.y = 0x78;
             shooterBoneAngle = 0.0f;
             shooterLimbBend = 0.0f;
-            D_80093D88 = 0.0f;
+            shooterCamYawDelta = 0.0f;
             if (!test(0x30000)) {
                 s8 k = stickX / 10;
 
-                speed *= D_80089394[k];
-                speed *= D_80089360[level()];
+                speed *= shooterStickTurnCurve[k];
+                speed *= shooterLevelSpeedScale[level()];
                 if (speed != 0.0f) {
                     shooterObj->angle = wrapAngleDeg(shooterObj->angle - speed);
                 }
@@ -359,29 +359,29 @@ void updateShooterPlayer(s16 arg0) {
             stickX /= 8;
             stickY /= 8;
             if (stickX != 0 || stickY != 0) {
-                D_80093D88 = D_80093D88 - (f32) frames * 0.08 * D_80093D88;
-                D_80093D88 += angleDiffDeg(getCamYaw(), D_80093D84);
+                shooterCamYawDelta = shooterCamYawDelta - (f32) frames * 0.08 * shooterCamYawDelta;
+                shooterCamYawDelta += angleDiffDeg(getCamYaw(), camPathRefYaw);
                 targetAngle = wrapAngleDeg(atan2Rad(stickY, stickX) * 180.0f / PI - 90.0);
                 targetAngle = wrapAngleDeg(getCamYaw() + targetAngle - 540.0f);
                 if (test(0x30000)) {
-                    turnLevel = turnLevel * cosRad(angleDiffDeg(D_80093D7C, targetAngle) * PI / 180.0);
+                    turnLevel = turnLevel * cosRad(angleDiffDeg(shooterLaunchHeading, targetAngle) * PI / 180.0);
                     if (turnLevel < 0) {
                         turnLevel = 0;
                     }
                 } else {
                     angleDelta = __builtin_abs((s32) (targetAngle - shooterObj->angle));
                     if (angleDelta <= 30 || angleDelta >= 330) {
-                        shooterObj->angle = targetAngle + D_80093D88;
+                        shooterObj->angle = targetAngle + shooterCamYawDelta;
                     } else {
-                        shooterObj->angle = wrapAngleDeg(shooterObj->angle + D_80093D88 + angleDiffDeg(shooterObj->angle, targetAngle) / 2.0);
+                        shooterObj->angle = wrapAngleDeg(shooterObj->angle + shooterCamYawDelta + angleDiffDeg(shooterObj->angle, targetAngle) / 2.0);
                     }
                 }
             } else {
-                D_80093D88 = 0.0f;
+                shooterCamYawDelta = 0.0f;
             }
         }
     }
-    D_80093D84 = getCamYaw();
+    camPathRefYaw = getCamYaw();
     curAnim = shooterModel->t[0].id;
     blendAnim = shooterModel->t[1].id;
     weaponId = getWeaponRecord()->id;
@@ -400,11 +400,11 @@ void updateShooterPlayer(s16 arg0) {
         }
     }
     if (turnLevel < 3) {
-        D_80093D6C = 1.0f;
+        shooterSpeedBoost = 1.0f;
     } else {
-        D_80093D6C = D_80093D6C + (f32) frames * 0.01;
-        if (D_80093D6C > 1.25) {
-            D_80093D6C = 1.25f;
+        shooterSpeedBoost = shooterSpeedBoost + (f32) frames * 0.01;
+        if (shooterSpeedBoost > 1.25) {
+            shooterSpeedBoost = 1.25f;
         }
     }
     if (test(0x800)) {
@@ -435,7 +435,7 @@ void updateShooterPlayer(s16 arg0) {
         }
     }
     if (test(0x20)) {
-        shooterTiltSetting = D_800893CC[D_80093EFC++];
+        shooterTiltSetting = shooterTiltSequence[D_80093EFC++];
         if (shooterTiltSetting == 0.0f) {
             playerFlags &= ~0x20;
         } else {
@@ -484,7 +484,7 @@ void updateShooterPlayer(s16 arg0) {
                     D_80093EFC = 0;
                 }
             }
-            shooterTiltSetting = D_800893CC[D_80093EFC++];
+            shooterTiltSetting = shooterTiltSequence[D_80093EFC++];
         }
     }
     if (test(0x40000)) {
@@ -589,7 +589,7 @@ void updateShooterPlayer(s16 arg0) {
     launchAnimId = 0xFFFF;
     if (test(0x80) && updateMenuInput() == 2 && test(0x200) && curAnim != 0xDF && !(test(4) && test(2))) {
         playerFlags &= ~0x40000;
-        D_80093D7C = shooterObj->angle;
+        shooterLaunchHeading = shooterObj->angle;
         shotLevel = level();
         if ((!test(0x400000) && shotLevel > 1) || shotLevel > 0) {
             launchAnimId = 0xAF;
@@ -695,7 +695,7 @@ void updateShooterPlayer(s16 arg0) {
         if (turnLevel >= 3) {
             if (test(0x40)) {
                 turnLevel = 1;
-                speed *= D_80093D6C;
+                speed *= shooterSpeedBoost;
             } else {
                 if (turnLevel > 3) {
                     speed = speed * 1.2;
@@ -827,7 +827,7 @@ void updateShooterPlayer(s16 arg0) {
         blendKind = 2;
         break;
     default:
-        speed *= D_80093D6C;
+        speed *= shooterSpeedBoost;
         setShooterValueSq(interactorParam);
         playerFlags &= ~1;
         if (!test(2) || curWeaponId == 0xB) {
@@ -852,3 +852,4 @@ void updateShooterPlayer(s16 arg0) {
         setModelTrackFlags(shooterModel, animFlags | blendKind);
     }
 }
+

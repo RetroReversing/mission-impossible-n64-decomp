@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void setMenuPendingFlag4(s32);
 s32 getFrameCount(void);
 void playSoundAt(s32, s32, s32);
@@ -22,3 +22,4 @@ extern s32 messageSrc;
     messageDeadline = deadlineFrame;
     playSoundAt(0x15, 0, 0);
 }
+

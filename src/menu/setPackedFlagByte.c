@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_800AF44C in PUZZLE LEAGUE N64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091010 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EE04 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@ extern s8 scriptLatchFlag;
 /* Stores value in scriptLatchFlag, the flag byte read by getPackedFlagByte. Called by scriptLatchStackValue. */ void setPackedFlagByte(s8 value) {
     scriptLatchFlag = value;
 }
+

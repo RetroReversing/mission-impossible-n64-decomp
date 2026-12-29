@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 f64 mathSin(f64);
 f64 mathCos(f64);
 extern f64 degToRadScale;
@@ -29,3 +29,4 @@ void rotateVecXZ(f32 angle, f32 *xp, f32 *zp) {
     *xp = xOut;
     *zp = (f32) zTerm;
 }
+

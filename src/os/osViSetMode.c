@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to osViSetMode in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007E980 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetMode in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -66,3 +66,4 @@ extern void *__osViNext;
   *((s32 *) (viContext + 0xC)) = (s32) (*((s32 *) (((char *) (*modeField)) + 4)));
   __osRestoreInt(intState, storedMode);
 }
+

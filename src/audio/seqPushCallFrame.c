@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Pushes a call frame on the sequence's subroutine stack: saves the read position after the operand, the current loop/state values and the track volume, then increments the stack depth. */ u8 *seqPushCallFrame(void *track, u8 *readPos) {
     s8 *seq;
     s32 depth;
@@ -20,3 +20,4 @@
     *(u8 *)(seq + 0xD3) = *(u8 *)(seq + 0xD3) + 1;
     return readPos;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 data; s32 lastFrame; s32 unk8; } RadarBlipSlot;
 s32 *getBankInfo(void *, u32);
 s32 getFrameCount(void);

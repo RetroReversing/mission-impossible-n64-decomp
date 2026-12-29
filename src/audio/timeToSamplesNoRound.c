@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to timeToSamplesNoRound in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C3A4 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80017ED4 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -85,3 +85,4 @@ extern f64 D_80093058;
 /* Converts a time in microseconds to a sample count at the rate stored at state+0x44, adding 0.5 before truncation so the result is rounded to nearest. */ s32 timeToSamplesNoRound(void *state, s32 timeUs) {
     return (s32) (f32) (((f64) ((f32) timeUs * (f32) M2C_FIELD(state, s32 *, 0x44)) / D_80093050) + D_80093058);
 }
+

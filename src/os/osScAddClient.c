@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to osScAddClient in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osScAddClient in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80027E48 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -57,3 +57,4 @@ s32 setIntState(s32);                             /* extern */
     M2C_FIELD(sched, M2C_UNK **, 0x260) = client;
     setIntState(intState);
 }
+

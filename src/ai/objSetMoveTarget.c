@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 osTvType;
 
 typedef struct {
@@ -43,3 +43,4 @@ void objSetMoveTarget(void *obj, void *dest, s16 duration) {
         a->flags |= 8;
     }
 }
+

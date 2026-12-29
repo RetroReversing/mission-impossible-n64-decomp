@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Removes thread from the queue whose head is *queue, relinking its neighbours. */
 void __osDequeueThread(void **queue, void *thread) {
     void *cur = *queue;
@@ -13,3 +13,4 @@ void __osDequeueThread(void **queue, void *thread) {
         cur = *(void **)cur;
     }
 }
+

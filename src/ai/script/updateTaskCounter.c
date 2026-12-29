@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Copies a 16-bit counter from the task's sub-record (pointer at +0xB8, field +8) into task+0xB2. */ void updateTaskCounter(void *task) {
     M2C_FIELD(task, u16 *, 0xB2) = (u16) M2C_FIELD(M2C_FIELD(task, M2C_UNK **, 0xB8), u16 *, 8);
 }
+

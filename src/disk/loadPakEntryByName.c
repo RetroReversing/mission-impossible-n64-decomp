@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 romDmaRead(s32, s32, s32);
 s32 inflateFromSource(s32, s32, u32, s32, u32);
 s32 taskAlloc(u32);
@@ -80,3 +80,4 @@ static inline u8 load(PakTable *t, u32 i, s32 dst) {
     }
     return 0;
 }
+

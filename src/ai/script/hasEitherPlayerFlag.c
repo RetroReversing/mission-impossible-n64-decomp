@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Returns 1 if either of the two player flag bits (0x20000 or 0x10000) is set, else 0. */
 s32 testPlayerFlag(s32);
 

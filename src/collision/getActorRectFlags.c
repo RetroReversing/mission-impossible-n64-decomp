@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 int rectListCount(char *);
 s32 rectListEntry(void *, s32);
 s32 getPlayer();
@@ -26,3 +26,4 @@ extern u16 activeRectFlagsWord;
     }
     return flags;
 }
+

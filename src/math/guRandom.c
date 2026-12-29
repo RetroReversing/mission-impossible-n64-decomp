@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to guRandom in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guRandom in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009BC10 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ extern u32 guRandomSeed;
     guRandomSeed = nextSeed;
     return (s32) nextSeed;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8008F9F0 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSavePull in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009ED40 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
@@ -7505,3 +7505,4 @@ s32 alSaveParam(void *filter, s32 paramID, void *param);
     {	Acmd *c = (Acmd *) cmd++ ;	c->words.w0 = ((unsigned int) (((unsigned int)( 6  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	c->words.w1 = (unsigned int)(  save->dramout );	} ;
     return cmd;
 }
+

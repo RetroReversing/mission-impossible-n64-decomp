@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* ALHeap: base is the aligned start, cur the next free byte, len the total size, count the number of allocations. */
 typedef struct ALHeap { u8 *base; u8 *cur; s32 len; s32 count; } ALHeap;
 

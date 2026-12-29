@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_800475E0 in Supercross (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000BC5C in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000F100 in FIGHTER DESTINY2 (matched), with its names changed by decompdecomp */
@@ -15,3 +15,4 @@ extern s16 textPadBottom;
     textPadTop = top;
     textPadBottom = bottom;
 }
+

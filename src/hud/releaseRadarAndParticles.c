@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8009AE8C in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B589C in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800483B0 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ M2C_UNK releaseRadarBlips();              /* extern */
     releaseRadarBlips();
     freeParticleModelCache();
 }
+

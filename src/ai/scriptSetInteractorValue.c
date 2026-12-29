@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -33,3 +33,4 @@ void scriptSetInteractorValue(void *obj, M2C_UNK script) {
     actor = getActor(findInteractor(interactors, scriptStackTop(script, 2)));
     setActorSpeed(M2C_FIELD(actor, M2C_UNK **, 4), (f32) ((f64) (f32) scriptStackTop(script, 3) / D_80092650));
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getFrameCount(void);
 extern s32 osTvType;
 
@@ -12,3 +12,4 @@ s16 getObjAgeSeconds(void *obj) {
     elapsedFrames = getFrameCount() - *(s32 *)((s8 *)obj + 0x70);
     return (osTvType == 0) ? (s16) (elapsedFrames / 50) : (s16) (elapsedFrames / 60);
 }
+

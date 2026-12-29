@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink_;
 typedef struct { ALLink_ node; u32 startAddr; u32 lastFrame; s8 *ptr; } AMDMABuffer_;
 typedef struct { s32 words[6]; } OSIoMesg_;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x0; s16 x1; s16 y0; s16 y1; } Box;
 typedef struct { s16 id; s16 x; s16 y; } Icon;
 typedef struct { u16 text; u16 unk2; s32 unk4; } Entry;
@@ -130,3 +130,4 @@ void drawSaveSlotScreen(s16 slotIndex, s16 slotCount, s8 showCursor, s16 selecte
     }
     submitGfxTask(dl);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x0; s16 y; s16 z0; s16 x1; s16 z1; s16 pad[3]; } Area;
 extern u32 areaCount;
 extern Area *areaTable;
@@ -29,3 +29,4 @@ extern Area *areaTable;
     }
     return bestIdx;
 }
+

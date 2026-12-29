@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern void osSendMesg(void *, s8 *, s32);
 extern u8 numControllers;
 extern u8 rumblePakMask;
@@ -20,3 +20,4 @@ void queueRumble(s8 pad) {
         osSendMesg(&rumbleMsgQ, buf, 1);
     }
 }
+

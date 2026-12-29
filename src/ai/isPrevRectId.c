@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void *getPrevRectIds(void);
 s16 getPrevRectCount(void);
 
@@ -26,3 +26,4 @@ s32 isPrevRectId(s32 rectId) {
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } Pt3s;
 typedef struct { u8 r, g, b; } Trio;
 typedef struct { f32 x, y, z; } V3;
@@ -27,7 +27,7 @@ extern s32 slotScratchPoolA;
 extern s32 slotBufferB;
 extern s32 activeSlotVtxBuf;
 extern s32 boxVertCount;
-extern u8 D_80093D20;
+extern u8 slotBufferToggle;
 
 #define TV(a, b) (osTvType ? (a) : (b))
 
@@ -41,7 +41,7 @@ extern u8 D_80093D20;
     s32 i;
 
     boxVertCount = 0;
-    if (D_80093D20) {
+    if (slotBufferToggle) {
         activeSlotVtxBuf = slotScratchPoolA;
     } else {
         activeSlotVtxBuf = slotBufferB;
@@ -301,6 +301,7 @@ extern u8 D_80093D20;
         }
         p++;
     }
-    D_80093D20 ^= 1;
+    slotBufferToggle ^= 1;
     *arg0 = gfx;
 }
+

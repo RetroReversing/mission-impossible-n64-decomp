@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 id; u16 w; u16 h; u16 s; s32 x[2]; u8 z; } Scr;
 extern Scr gfxModeId;
 extern s32 gfxZBuf[];
@@ -28,3 +28,4 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
     }
     *dlPtr = dl;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u8 b[7]; } Ent;
 typedef struct { u8 pad[0x10]; Ent *envs; } EnvBank;
 typedef struct { u8 pad[0x28]; f32 *detune; void **waves; } WaveBank;
@@ -210,3 +210,4 @@ loop:
         func_80073600(audioSynth, &audioVoices[i]);
     }
 }
+

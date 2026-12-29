@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x54];
     f32 slope[3];
@@ -44,3 +44,4 @@ typedef struct {
     env->slope[2] = 1.0 / (f64)(f32)value;
     return data;
 }
+

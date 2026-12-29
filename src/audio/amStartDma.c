@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_800911E0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 s32 amDmaFull(void);
 s32 osVirtualToPhysical(s32);
@@ -25,3 +25,4 @@ extern volatile s32 D_A4500000;
     *(volatile s32 *)0xA4500004 = size;
     return 0;
 }
+

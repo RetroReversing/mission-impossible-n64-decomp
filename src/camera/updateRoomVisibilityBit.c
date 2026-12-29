@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 f32 getCamYaw(void);
 f32 wrapAngleDeg(f32);
 extern f64 D_80091918;

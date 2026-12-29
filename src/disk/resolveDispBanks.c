@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 cacheAcquireBank(u16);
 extern void *bankSlotTable;
 
@@ -45,3 +45,4 @@ extern void *bankSlotTable;
         *(s32 *)((u8 *)obj + 0x10) = bank2;
     }
 }
+

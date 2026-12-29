@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; } Rec;
 typedef struct { u32 count; Rec *recs; s32 unk8; } Tab;
 s32 strCompare(s32, s32);
@@ -37,3 +37,4 @@ static inline Rec *rec(Tab *t, u32 i) {
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8004D258 in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EBB8 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80054E34 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@
     *(u8 *)(chan + 0xBC) = *(u8 *)(chan + 0xB8);
     *(u8 *)(chan + 0xBD) = *(u8 *)(chan + 0xB7);
 }
+

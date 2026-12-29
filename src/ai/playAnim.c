@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct {
     s32 f0; u16 id; s8 f6; u8 f7; f32 f8; f32 fC; s32 f10; u16 f14; u16 f16; s16 f18; s16 f1A; s16 f1C; s16 pad1E;
 } Trk;
@@ -52,3 +52,4 @@ void playAnim(Obj *obj, s32 animId, u8 flags, u16 repeats) {
         }
     }
 }
+

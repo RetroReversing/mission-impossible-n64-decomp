@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 rectListEntry(void *, s32);
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
@@ -16,3 +16,4 @@ s16 scriptAddEffect(void *ctx, s32 stack) {
     }
     return addEffectSlot(rectListEntry(spotList, scriptStackTop(stack, 2) & 0xFFFF), scriptStackTop(stack, 3), scriptStackTop(stack, 4), scriptStackTop(stack, 5), scriptStackTop(stack, 6), scriptStackTop(stack, 7));
 }
+

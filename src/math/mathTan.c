@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void cordicSinCos(f64, f64 *, f64 *);
 
 /* Tangent of an angle in radians: reduces the angle to [-pi/2, pi/2] around pi, then divides the CORDIC sine by the cosine. Small remainders return the angle directly. */
@@ -19,3 +19,4 @@ f64 mathTan(f64 angle) {
     cordicSinCos(remainder, &sinVal, &cosVal);
     return sinVal / cosVal;
 }
+

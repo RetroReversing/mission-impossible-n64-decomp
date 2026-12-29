@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } Pt3s;
 typedef struct {
     s32 pad0[0x20];
@@ -144,3 +144,4 @@ void spawnPuff(Pt3s *origin, f32 angle, f32 radius, s16 size, s16 delay, s32 fla
     p->life = -1;
     ADVANCE_PUFF_SLOT();
 }
+

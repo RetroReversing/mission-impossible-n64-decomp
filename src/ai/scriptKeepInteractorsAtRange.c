@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to scriptPlaceAtSpawn (matched), with its names changed by decompdecomp */
 s16 scriptStackTop(s32, s32);
 s32 findInteractor(s32, s16);
@@ -19,3 +19,4 @@ void keepEntityAtRange(s32, s32, s16);
     actorB = getActor(findInteractor(ownerB, scriptStackTop(scriptStack, 3)));
     keepEntityAtRange(actorA, actorB, scriptStackTop(scriptStack, 4));
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8008B730 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80065014 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002CF94 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ typedef s32 M2C_UNK32;
     M2C_FIELD(voice, s16 *, 0xAC) = (s16) *seqData;
     return seqData + 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80020B80 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsGetStatus in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsGetStatus in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -49,3 +49,4 @@ s32 osRecvMesg(s32, void *, s32);
     }
     return dmaResult;
 }
+

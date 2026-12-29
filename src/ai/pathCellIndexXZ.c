@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* adapted from similar verified C in pathCellIndexAt in MISSION IMPOSSIBLE (matched), with its names changed by decompdecomp */
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern void guMtxIdentF(float mf[4][4]);
 extern float cosf(float angle);
 extern float sinf(float angle);
@@ -35,3 +35,4 @@ void guPerspectiveF(float mf[4][4], u16 *perspNorm, float fovy, float aspect, fl
         }
     }
 }
+

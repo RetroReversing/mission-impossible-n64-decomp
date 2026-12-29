@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u16 a; u16 b; u16 c; u16 d; } Ent;
 typedef struct { u16 count; u16 flags; s32 off[1]; } Hdr;
 typedef struct { Hdr *h; s32 m4; s16 m8; s16 mA; } Rec;
@@ -15,3 +15,4 @@ extern Rec *radarBlipSlots;
     }
     setBlipPos(blipIdx, sumX / 2, sumY / 2);
 }
+

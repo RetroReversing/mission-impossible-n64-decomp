@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8002EFE0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in ctrlTrackAdvance in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern f64 D_80092F80;
@@ -64,3 +64,4 @@ typedef struct S88 {
         }
     } while ((u32)track->cur < (u32)track->end);
 }
+

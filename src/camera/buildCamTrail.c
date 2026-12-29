@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } CamVec;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } CamWall;
 typedef struct { s16 x0, y, z0, x1, z1; } CamFloor;

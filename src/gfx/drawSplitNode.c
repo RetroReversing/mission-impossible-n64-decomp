@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct Node { struct Node *a; struct Node *b; s16 axis; s16 limit; } Node;
 
@@ -40,3 +40,4 @@ void drawSplitNode(Gfx **dlCursor, Node *node, s16 posX, s16 posZ, s16 posY) {
     drawSplitNode(&gfx, second, posX, posZ, posY);
     *dlCursor = gfx;
 }
+

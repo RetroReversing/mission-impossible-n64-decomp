@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_800AC8B0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80098804 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in readDeltaSample in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ extern f64 D_80093028;
     (*(f32 *)((char *)decoder + 0x88)) = step;
     return srcPtr;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 cordicAtanVectoring(u64,u64,f64 *);
 u64 doubleToFix64(f64);
 extern f64 D_80093738,D_80093740,D_80093748,D_80093750;
@@ -40,3 +40,4 @@ f64 atan(f64 x) {
         return result;
     }
 }
+

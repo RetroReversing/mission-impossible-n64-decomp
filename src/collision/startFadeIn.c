@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 osTvType;
 extern f64 D_800918E0;
 extern f64 D_800918E8;

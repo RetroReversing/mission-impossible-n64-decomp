@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 objHasFlagBits(void *, s32);
 s32 getActorList(void);
 s16 getActorCount(void);
@@ -27,3 +27,4 @@ extern s8 camIdleSweepPending;
   }
 
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 writeAndVerifySave(s32, void *);
 extern s32 saveSlots;
 extern s32 currentSaveSlot;
@@ -14,3 +14,4 @@ s32 saveCurrentSlot(void) {
     }
     return ret;
 }
+

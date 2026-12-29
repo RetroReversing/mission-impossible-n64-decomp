@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void cacheFreeSlot(void *, s32);
 
 /* Frees the unlocked cache slot with the oldest timestamp and returns its index, or 0xFFFF if no slot can be freed. */
@@ -21,3 +21,4 @@ s32 cacheEvictOldest(CacheTable *table) {
     }
     return best;
 }
+

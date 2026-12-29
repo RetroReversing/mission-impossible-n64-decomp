@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 playerFlags;
 extern u8 playerStateBits;
 
@@ -21,3 +21,4 @@ extern u8 playerStateBits;
         playerFlags &= ~0x40;
     }
 }
+

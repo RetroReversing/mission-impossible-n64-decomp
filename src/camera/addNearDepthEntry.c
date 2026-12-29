@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void getViewOrigin(f32 *, f32 *, f32 *);
 typedef struct { void *obj; f32 dist; s32 pad; } Near;
 extern Near depthEntries[100];
@@ -19,3 +19,4 @@ void addNearDepthEntry(void *obj) {
         depthEntryCount++;
     }
 }
+

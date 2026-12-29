@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void romDmaRead(s32, s32, u32);
 s32 inflateBlock(s32 *);
 void memcpy(s32, s32, u32);
@@ -50,3 +50,4 @@ loop_9:
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u8 numControllers;
 extern u8 padStickX[];
 extern u8 padStickY[];
@@ -31,3 +31,4 @@ extern u8 padStickValid[];
     *stickY = 0;
     *stickX = 0;
 }
+

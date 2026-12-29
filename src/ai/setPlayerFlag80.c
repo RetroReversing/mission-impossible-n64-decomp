@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 playerFlags;
 
 /* Sets bit 0x80 of playerFlags when on is nonzero, clears it otherwise. */ void setPlayerFlag80(s32 on) {
@@ -13,3 +13,4 @@ extern s32 playerFlags;
     }
     playerFlags = flags;
 }
+

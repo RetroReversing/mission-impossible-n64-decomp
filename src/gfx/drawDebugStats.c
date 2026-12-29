@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getGfxMaxDlWords(void);
 void setTextColor(s32, s32, s32);
 void setTextAlpha(s32);
@@ -27,3 +27,4 @@ extern s32 debugFont;
     sprintf(text, "A=%d S=%d - %02d f/s - %04d", largestFree, statS, fps, frameCount);
     drawText(x, 0x20, 0x10, text, 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8004E0CC in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D27C in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005301C in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -14,3 +14,4 @@
     }
     return stream;
 }
+

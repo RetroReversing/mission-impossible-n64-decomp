@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 objHasFlags(void *, s32);
 void objSetMoveTarget(void *, void *, s16);
 f32 vec3LengthSq(f32, f32, f32);
@@ -28,3 +28,4 @@ void setObjMoveProgress(void *obj, s32 percent) {
         }
     }
 }
+

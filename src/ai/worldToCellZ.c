@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 pathGridHeight;
 extern f32 pathGridOriginZ;
 extern s32 pathCellSize;
@@ -19,3 +19,4 @@ extern s32 pathCellSize;
     }
     return result;
 }
+

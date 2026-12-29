@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -31,3 +31,4 @@ s16 scriptGetInteractorAge(void *obj, M2C_UNK script) {
     temp_s0 = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
     return getObjAgeSeconds(getActor(findInteractor(temp_s0, scriptStackTop(script, 2))));
 }
+

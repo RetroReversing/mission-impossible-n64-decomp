@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -43,7 +43,7 @@ M2C_UNK initControllers(M2C_UNK);                     /* extern */
 M2C_UNK initControllerPaks();                            /* extern */
 extern s32 osTvType;
 extern M2C_UNK D_80083F30;
-extern M2C_UNK D_80089930;
+extern M2C_UNK gfxInitDl;
 extern M2C_UNK D_800905E0;
 extern M2C_UNK haltGame;
 
@@ -52,7 +52,7 @@ extern M2C_UNK haltGame;
     setRomDmaMaxChunk(0x4000);
     initRomDma(0xC8);
     initScheduler((-(osTvType == 2) & 0x1E) | 2, 1);
-    gfxSetMode((-(osTvType == 2) & 0x1E) | 2, 1, &D_80089930, 0x1194);
+    gfxSetMode((-(osTvType == 2) & 0x1E) | 2, 1, &gfxInitDl, 0x1194);
     gfxInit();
     initControllers(1);
     initControllerPaks();
@@ -74,3 +74,4 @@ loop_1:
     runPromptScreen();
     goto loop_1;
 }
+

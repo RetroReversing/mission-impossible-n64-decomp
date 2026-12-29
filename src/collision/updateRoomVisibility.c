@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 minX; s16 y; s16 minZ; s16 maxX; s16 maxZ; u8 type; u8 pad; f32 slope; } Area;
 extern u32 areaCount;
 extern u8 *roomVisible;
@@ -34,3 +34,4 @@ void updateRoomVisibility(s32 x, s32 z) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern char gameCharToAscii[];
 
 /* Copies length bytes of game-encoded text from src to dst as ASCII, using gameCharToAscii; codes past the table become '?'. dst is terminated with 0. */
@@ -31,3 +31,4 @@ void convertGameString(u8 *src, u8 *dst, s32 length) {
     }
     *(u8 *)dstPtr = 0;
 }
+

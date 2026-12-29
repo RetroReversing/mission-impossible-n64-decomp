@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u16 button; s8 x; s8 y; u8 err; u8 pad; } Pad6;
 extern u8 numControllers;
 extern Pad6 padData[];
@@ -17,3 +17,4 @@ extern Pad6 padData[];
     }
     return 0;
 }
+

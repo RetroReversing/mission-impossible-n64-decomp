@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 typedef struct { s32 a; s32 b; s32 c; } Vec3;
 

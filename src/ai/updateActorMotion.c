@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } Point3s;
 typedef struct { Point3s a, b; } Seg;
@@ -52,3 +52,4 @@ void updateActorMotion(void *actor) {
         }
     }
 }
+

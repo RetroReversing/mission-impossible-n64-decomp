@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to alSndpDelete in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to markBankSlotsEntry in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to markBankSlotsEntry in Supercross (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ extern s32 bankSlots;
 /* Marks the bank slot with this id as in use, using the global bankSlots table. */ void markBankSlotsEntry(s32 id) {
     markBankSlotById(bankSlots, id);
 }
+

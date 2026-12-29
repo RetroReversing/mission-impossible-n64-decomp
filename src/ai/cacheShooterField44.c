@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #endif
 
 extern void *shooterObj;
-extern f32 D_80093D7C;
+extern f32 shooterLaunchHeading;
 
-/* Copies the float at offset 0x44 of the shooter object into D_80093D7C. */
+/* Copies the float at offset 0x44 of the shooter object into shooterLaunchHeading. */
 void cacheShooterField44(void) {
-    D_80093D7C = M2C_FIELD(shooterObj, f32 *, 0x44);
+    shooterLaunchHeading = M2C_FIELD(shooterObj, f32 *, 0x44);
 }

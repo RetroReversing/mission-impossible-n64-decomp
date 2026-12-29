@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
 int getInteractorList(char *);
@@ -23,3 +23,4 @@ void scriptSetInteractorBounds(void *obj, s32 stack) {
     boxMax[2] = scriptStackTop(stack, 8);
     setObjBoundsBox(actor, boxMin, boxMax);
 }
+

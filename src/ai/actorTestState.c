@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Returns the bits of mask that are set in the actor's state byte at offset 0xB4. */ s8 actorTestState(void *actor, s32 mask) {
     return (s8) (M2C_FIELD(actor, u8 *, 0xB4) & mask);
 }
+

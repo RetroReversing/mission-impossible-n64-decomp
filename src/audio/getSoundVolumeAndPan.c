@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u8 musicToggle;
 extern f32 drawDistSq;
 void getViewOrigin(f32 *, f32 *, f32 *);

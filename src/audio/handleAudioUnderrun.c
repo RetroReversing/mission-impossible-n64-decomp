@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to handleAudioUnderrun in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CD18 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to handleAudioUnderrun in ITF 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -15,3 +15,4 @@ extern s32 audioUnderrunPending;
         audioUnderrunPending = 0;
     }
 }
+

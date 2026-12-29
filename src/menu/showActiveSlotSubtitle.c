@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getString(s32);
 void showSubtitle(s32);
 u8 hasActiveSpecialSlot(void);
@@ -35,3 +35,4 @@ void showActiveSlotSubtitle(void) {
         }
     }
 }
+

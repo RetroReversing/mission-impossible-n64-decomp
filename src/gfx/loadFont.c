@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,14 +21,15 @@ extern f32 m2c_fbits;
 s32 getBankInfo(void *, u32); /* matched callee */
 s32 loadBank(void *, u32);                     /* extern */
 M2C_UNK osWritebackDCache(s32, s32);                /* extern */
-extern void *D_800A2770;
+extern void *activeArchive;
 
 /* Loads font bank entry fontId into memory, writes back its data cache using the size from the bank info, and returns the loaded address. */ s32 loadFont(s32 fontId) {
     s32 address;
     u32 bankId;
 
     bankId = fontId & 0xFFFF;
-    address = loadBank(D_800A2770, bankId);
-    osWritebackDCache(address, *(s32 *)getBankInfo(D_800A2770, bankId));
+    address = loadBank(activeArchive, bankId);
+    osWritebackDCache(address, *(s32 *)getBankInfo(activeArchive, bankId));
     return address;
 }
+

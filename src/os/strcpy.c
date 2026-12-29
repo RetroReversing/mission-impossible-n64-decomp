@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Copies the NUL-terminated string src to dst. When src and dst are misaligned relative to each other it copies byte by byte; otherwise it aligns dst, then copies a word at a time, stopping at the first NUL inside a word. Returns dst. */
 char *strcpy(char *dst, const char *src) {
     char *out = dst;
@@ -49,3 +49,4 @@ char *strcpy(char *dst, const char *src) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Cmd;
 typedef struct { u8 col[3]; char pad1; u8 colc[3]; char pad2; } AmbientC;
 typedef struct { u8 col[3]; char pad1; u8 colc[3]; char pad2; s8 dir[3]; char pad3; } LightC;
@@ -130,13 +130,13 @@ s32 func_800768C0(char *, char *, ...);
 extern u8 sfxToggleFlag;
 extern u8 menuActiveFlag;
 extern Lights1C ambientLight;
-extern Lights1C D_80089910;
+extern Lights1C stageLightsAlt;
 extern u8 scriptLatchFlag;
 extern u8 menuPageFlag;
 extern char debugStatsFormat[];
 extern Scene *sceneBase;
 extern s32 sceneSplitTree;
-extern u8 D_80096008;
+extern u8 drawEnabledFlag;
 extern s16 splitTolerance;
 extern s16 splitWidth;
 extern u16 bankParamB;
@@ -145,15 +145,15 @@ extern u8 entryInitial0;
 extern u8 entryInitial1;
 extern u8 entryInitial2;
 extern u8 triggerFlag;
-extern s16 D_800A7A52;
+extern s16 pendingImageWaitSecs;
 extern s32 debugFont;
 extern s32 loadedArchive;
 extern s32 sceneTable;
-extern u8 D_800A98C8;
+extern u8 pendingParamsFlag;
 extern s16 D_800B9948;
-extern s16 D_800BADC8;
+extern s16 pendingImageX;
 extern s8 stageActiveFlag;
-extern s16 D_800BB064;
+extern s16 pendingImageId;
 
 static inline void drawBlank(void) {
     Cmd *gfx = beginFrameDl();
@@ -245,13 +245,13 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
     setSelectedSlot(0);
     setStageByte(0);
     if ((sceneBase->fog.w & ~0xFF) == 0) {
-        D_80096008 = 0;
+        drawEnabledFlag = 0;
         bankParamA = 996;
         bankParamB = 1000;
     } else {
         FogInfo *fogInfo;
 
-        D_80096008 = 1;
+        drawEnabledFlag = 1;
         fogInfo = loadBank(loadedArchive, 10);
         if (fogInfo->near != 0) {
             bankParamA = fogInfo->near;
@@ -317,13 +317,13 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
             break;
         case 1:
             CMD(dl, 0xBC000002, 0x80000040);
-            CMD(dl, 0x03860010, &D_80089910.l[0]);
-            CMD(dl, 0x03880010, &D_80089910.a);
+            CMD(dl, 0x03860010, &stageLightsAlt.l[0]);
+            CMD(dl, 0x03880010, &stageLightsAlt.a);
             break;
         }
         CMD(dl, 0xB6000000, 0x20000);
         CMD(dl, 0xBC001006, (u32) sceneBase - 0x80000000);
-        if (D_80096008 != 0) {
+        if (drawEnabledFlag != 0) {
             CMD(dl, 0xF8000000, (entryInitial0 << 24) | (entryInitial1 << 16) | (entryInitial2 << 8) | 0xFF);
             CMD(dl, 0xBC000008, ((128000 / (bankParamB - bankParamA)) << 16) | (((500 - bankParamA) * 256 / (bankParamB - bankParamA)) & 0xFFFF));
         }
@@ -358,12 +358,12 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
         lastFrame = frame;
         submitGfxTask(dl);
         updateCameraLookInput();
-        if (D_800A98C8 != 0) {
+        if (pendingParamsFlag != 0) {
             waitGfxTaskAcks();
             saveFrameCount();
             initRumblePak(0);
-            showImageScreen(D_800BB064, D_800A7A52, 1, D_800BADC8, D_800B9948);
-            D_800A98C8 = 0;
+            showImageScreen(pendingImageId, pendingImageWaitSecs, 1, pendingImageX, D_800B9948);
+            pendingParamsFlag = 0;
             pollMenuButtons();
             restoreFrameCount();
         }

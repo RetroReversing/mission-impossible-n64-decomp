@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_800602A8 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8015B7F0 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001B228 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ M2C_UNK releaseTaskPool(s32);                         /* extern */
         M2C_FIELD(obj, s32 *, 4) = 0;
     }
 }
+

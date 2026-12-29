@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80000D0C in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #283467842286 in project #66; rechecked locally. */
 /* adapted from similar verified C in huft_free in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -17,3 +17,4 @@ s32 taskPoolFree(void *);
     }
     return 0;
 }
+

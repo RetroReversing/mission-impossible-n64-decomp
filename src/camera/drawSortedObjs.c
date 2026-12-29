@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { char pad[0x12]; u8 type; } DObj;
 typedef struct { DObj *obj; f32 dist; s32 unk8; } DEnt;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -20,3 +20,4 @@ extern s32 compareSortDepth(void *, void *);
         for (idx = 0; idx < depthEntryCount; idx++, entry++) { switch (entry->obj->type) { case 0: drawAnimatedObj(gfxPtr, entry->obj); break; case 1: drawModelObj(gfxPtr, entry->obj); break; case 2: appendObjDisplayList(gfxPtr, entry->obj); break; } }
     }
 }
+

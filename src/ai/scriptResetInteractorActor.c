@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 findInteractor(s32 a, s32 b);
 s32 getActor(s32 a);
 s32 getInteractorList(void *a);
@@ -21,3 +21,4 @@ void objClearFlags(void *a, s32 b);
         setObjHeading((void *)actor, (f32) scriptStackTop(scriptCtx, 3));
     }
 }
+

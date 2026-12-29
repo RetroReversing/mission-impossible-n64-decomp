@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -63,3 +63,4 @@ typedef struct {
     (((Rec_func_8003D7C8_arg1 *) aim)->m20) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m20);
     updateShooterAim(0);
 }
+

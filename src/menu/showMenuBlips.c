@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* One radar blip of a menu. An entry with id 0 ends the list. */
 typedef struct {
     s16 id;

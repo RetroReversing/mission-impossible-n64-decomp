@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 findInteractor(s32, s16);
 s32 getActor(s32);
 s32 getInteractorList(char *);
@@ -14,3 +14,4 @@ s32 scriptStackTop(s32, s32);
     actor = getActor(findInteractor(list, scriptStackTop(stack, 2)));
     setCamFollowGoal(actor, scriptStackTop(stack, 3), scriptStackTop(stack, 4), scriptStackTop(stack, 5), scriptStackTop(stack, 6));
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; } Act;
 typedef struct { Act *act; s32 u4; s32 w8; f32 x, y, z; f32 lo, dir, hi; s16 h24; s8 b26; s32 w28; } Rec;
 extern Rec camLimitRecs[];
@@ -30,3 +30,4 @@ f32 wrapAngleDeg(f32);
     camLimitRecs[i].h24 = 0;
     camLimitRecs[i].b26 = 1;
 }
+

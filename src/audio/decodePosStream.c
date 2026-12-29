@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8004E734 in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D928 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800536AC in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -46,3 +46,4 @@ typedef struct S88008 {
     x += hi_x;
     return obj->base_x + x;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008CA80 in XENAWARRIORPRINCESS (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in cordicSinCos in HOT WHEELS TURBO (matched), with its names changed by decompdecomp */
 /* identical to cordicSinCos in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */

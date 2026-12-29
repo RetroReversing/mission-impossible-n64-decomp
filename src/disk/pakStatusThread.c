@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u8 chan; u8 on; } Msg;
 typedef struct { u8 b[0x68]; } PfsRec;
 s32 osRecvMesg(void *, void *, s32);
@@ -41,3 +41,4 @@ static inline void lockPads(void) {
         if (padSyncEnabled != 0) { osSendMesg(padSyncQueue, 0, 0); }
     }
 }
+

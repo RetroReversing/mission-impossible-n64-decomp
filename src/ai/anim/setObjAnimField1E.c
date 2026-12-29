@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ void setAnimField1E(char *, int);
 void setObjAnimField1E(void *obj, s32 value) {
     setAnimField1E(M2C_FIELD(obj, s8 **, 4), value & 0xFFFF);
 }
+

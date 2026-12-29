@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 drawFillRect(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u16 menuFadeTimer;
 extern u8 menuFadeAlpha;
@@ -17,3 +17,4 @@ extern u8 menuFadeAlpha;
     }
     return 0;
 }
+

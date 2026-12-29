@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80040E50 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802055F8_code_80202A00 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800865E0 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -14,3 +14,4 @@ extern s32 menuResetFrame;
 /* Stores the current frame number as the time the menu was last reset. */ void setMenuResetFrame(void) {
     menuResetFrame = getFrameCount();
 }
+

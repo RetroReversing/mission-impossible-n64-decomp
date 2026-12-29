@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ extern M2C_UNK saveSlotState;
 /* Returns 1 when save slot holds data (its saveSlotState word is not all ones), else 0. */ s32 isSaveSlotUsed(s32 slot) {
     return ~*((M2C_UNK *)((s8 *)&saveSlotState + ((s32) (slot << 0x10) >> 0xE))) != 0;
 }
+

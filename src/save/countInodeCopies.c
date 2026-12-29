@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to countInodeCopies in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to countInodeCopies in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80020824 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -141,3 +141,4 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
     }
     return hits;
 }
+

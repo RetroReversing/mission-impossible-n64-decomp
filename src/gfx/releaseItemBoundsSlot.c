@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,3 +25,4 @@ extern s32 bankCache;
 /* Releases the bank slot used by item bounds entry itemIndex (low 16 bits of the argument). */ void releaseItemBoundsSlot(s32 itemIndex) {
     markBankSlotById(bankCache, *(s32 *)(((itemIndex & 0xFFFF) * 4) + itemBankIds));
 }
+

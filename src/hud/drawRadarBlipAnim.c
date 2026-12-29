@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Packet;
 typedef struct { f32 m[4][4]; } FMtx;
 typedef struct { s32 m[16]; } MtxL;
@@ -285,3 +285,4 @@ static inline void rotate(Rec *p, FMtx *rot) {
     osWritebackDCache(v, (vp - v) * 0x40);
     *gfxp = gfx;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void decayCamPointFlags(void);
 s32 loadBank(void *, u32);
 typedef struct { s32 m0; s32 m4; s32 m8; s32 mC; s32 m10; s32 e[1]; } Bank;
@@ -23,3 +23,4 @@ void loadCamPathBank(void *pak) {
     }
     decayCamPointFlags();
 }
+

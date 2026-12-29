@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 *getBankInfo(void *, u32);
 u8 **taskAlloc(s32);
 extern void *textBankTable;
@@ -40,3 +40,4 @@ extern void *textBankTable;
     *outCount = lineCount;
     return lines;
 }
+

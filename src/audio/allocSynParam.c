@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to allocSynParam in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C2CC in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80017DFC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -68,3 +68,4 @@ extern void *audioInitialized;
     }
     return param;
 }
+

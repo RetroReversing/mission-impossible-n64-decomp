@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 romDmaRead(s32, s32, s32);
 s32 inflateFromSource(s32, s32, u32, s32, u32);
 s32 taskAlloc(s32);
@@ -58,3 +58,4 @@ bufferSize -= 0x8000; if (entrySize >= bufferSize) readSize = bufferSize; else r
   }
   return 0;
 }
+

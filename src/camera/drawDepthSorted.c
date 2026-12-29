@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { struct { u32 w0; u32 w1; } words; } PGfx;
 typedef struct { u8 p0[0x12]; u8 type; } PObj;
 typedef struct { PObj *obj; f32 z; u16 kind; } PEnt;
@@ -42,3 +42,4 @@ void drawDepthSorted(PGfx **gfx) {
         }
     }
 }
+

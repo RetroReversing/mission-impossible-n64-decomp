@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void actorInitTask(s32, s32, s32);
 void memset(s16 *, s32, s32, u16);
 extern void *shooterObj;
@@ -89,3 +89,5 @@ extern s16 savedShooterY;
   D_80093E5C = (*((u16 *) (((u8 *) target) + 4))) + 1;
   actorInitTask(shooterModel, 0x3E, 1);
 }
+
+

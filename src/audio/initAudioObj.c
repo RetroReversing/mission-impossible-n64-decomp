@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,3 +25,4 @@ void initAudioObj(void *obj, s32 field4, s32 field8, s32 field10) {
     M2C_FIELD(obj, s16 *, 0xE) = 0;
     M2C_FIELD(obj, s32 *, 0x10) = field10;
 }
+

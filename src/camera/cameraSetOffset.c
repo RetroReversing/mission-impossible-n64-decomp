@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 f32 sinRad(f32);
 s32 rotateVec2Deg(f32, f32 *, f32 *);
 extern f64 D_80092128;
@@ -22,3 +22,4 @@ extern f32 camOffsetZ;
     *(f32 *)((s8 *)&D_8009C474 + ((cam & 0xFFFF) * 0x168)) = xy[1];
     *(f32 *)((s8 *)&camOffsetZ + ((cam & 0xFFFF) * 0x168)) = z;
 }
+

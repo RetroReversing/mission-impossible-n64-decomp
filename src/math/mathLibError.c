@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800823F0 in Supercross (matched), with its names changed by decompdecomp */
 /* identical to func_8008D390 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800BBF60 in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */
@@ -42,3 +42,4 @@ extern s32 mathErrno;
     }
     return __repair_frame.f28;
 }
+

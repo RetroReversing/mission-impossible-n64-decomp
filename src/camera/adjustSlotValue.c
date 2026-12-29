@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u16 id; s16 val; u8 pad[12]; } Slot_800A8E94;
 extern u16 weaponCount;
 extern u16 lastActiveSlot;
@@ -27,3 +27,4 @@ void adjustSlotValue(u16 id, s32 delta) {
         }
     }
 }
+

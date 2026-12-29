@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void setCurrentActor(void *);
 s32 getFrameCount(void);
 void objClearFlags(void *, s32);
@@ -104,3 +104,4 @@ void resetPlayerShooter(Rec_func_8003D100_arg0 *shooter) {
     setObjAnim(shooterModel, var_a1);
     camPathActive = 1;
 }
+

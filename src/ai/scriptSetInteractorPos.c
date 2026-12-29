@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
 int getInteractorList(char *);
@@ -19,3 +19,4 @@ void scriptSetInteractorPos(void *scriptObj, s32 stack) {
     pos[2] = (f32) scriptStackTop(stack, 5);
     objSetPosition(actor, pos);
 }
+

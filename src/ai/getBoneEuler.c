@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } BoneRot;
 typedef struct { u16 boneCount; u8 pad[6]; BoneRot *rots; } AnimData;
 typedef struct { AnimData *anim; u8 pad[0x10]; u16 frame; } ObjAnim;
@@ -27,3 +27,4 @@ void getBoneEuler(ObjAnim *obj, u16 bone, f32 *v) {
         v[0] += limbBendLo;
     }
 }
+

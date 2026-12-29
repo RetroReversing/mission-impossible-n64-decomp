@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getSpotListEntry(s32 spotIndex);
 s32 pointInBox(s32 point, s32 box);
 

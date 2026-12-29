@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u32 randomSeed;
 
 /* Advances the random seed 16 steps, each shifting in one feedback bit, and returns its low 16 bits. */

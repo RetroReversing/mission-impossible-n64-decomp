@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to __osTimerInterrupt in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005C1E4 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osTimerInterrupt in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -108,3 +108,4 @@ extern void osSendMesg(OSMesgQueue *, OSMesg, s32);
         }
     }
 }
+

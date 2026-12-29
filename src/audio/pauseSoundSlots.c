@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 a; s32 b; u16 c; u16 d; } Ent;
 void stopSoundSlot(s32);
 void *memset(void *, s32, u32);
@@ -25,3 +25,4 @@ void pauseSoundSlots(void) {
     savedSoundReverb = soundReverb;
     soundReverb = 0;
 }
+

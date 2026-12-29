@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 u8 objHasFlagBits(void *, s32);
 u16 getMenuCursor(void);
 u8 getTimerModeTwoFlag(void);
@@ -17,8 +17,8 @@ extern s32 osTvType;
 extern u8 menuPendingFlags;
 extern u8 menuCursorMax;
 extern u8 timerRunning;
-extern s16 D_800862B6;
-extern u8 D_800862B8;
+extern s16 hudMeterFrame;
+extern u8 hudMeterCycleDone;
 extern s16 D_80093A80;
 extern s16 D_80093A82;
 extern s16 D_80093A84;
@@ -79,26 +79,26 @@ void drawHudMeter(void *arg0) {
     drawBlip(arg0, icon, 0xFF);
     drawFillRect(arg0, 0x3B, 0xD9, 0x124, 0xDD, 0xA, 0xA, 0xA, 0x32);
     drawFillRect(arg0, 0x3C, 0xDA, 0x123, 0xDC, 0xFF, 0, 0, 0x4B);
-    if (testPlayerFlag(0x20) || objHasFlagBits(getPlayer(), 0x40) || D_800862B8 == 0) {
-        D_800862B8 = 0;
+    if (testPlayerFlag(0x20) || objHasFlagBits(getPlayer(), 0x40) || hudMeterCycleDone == 0) {
+        hudMeterCycleDone = 0;
         D_80093A80 = getMenuCursor() * 231 / menuCursorMax;
         offset = D_80093A82 - D_80093A80;
-        offset = D_800862B6 * (offset / 4) - 0x3C;
+        offset = hudMeterFrame * (offset / 4) - 0x3C;
         D_80093A84 = D_80093A82 - offset;
         drawRadarBlip(arg0, 0x39, 0x3C, 0xD9, D_80093A84, 0xDD, 0xFF);
-        radarLoadBlip(D_800862B6 + 0x6F);
-        setBlipPos(D_800862B6 + 0x6F, D_80093A84 - 8, 0xD2);
-        drawBlip(arg0, D_800862B6 + 0x6F, 0xFF);
+        radarLoadBlip(hudMeterFrame + 0x6F);
+        setBlipPos(hudMeterFrame + 0x6F, D_80093A84 - 8, 0xD2);
+        drawBlip(arg0, hudMeterFrame + 0x6F, 0xFF);
         if (osTvType != 0) {
             ticks = (getFrameCount() - timerBaseFrame) / 6;
         } else {
             ticks = (getFrameCount() - timerBaseFrame) / 5;
         }
         if (ticks > 0) {
-            D_800862B6++;
-            if (D_800862B6 >= 4) {
-                D_800862B6 = 0;
-                D_800862B8 = 1;
+            hudMeterFrame++;
+            if (hudMeterFrame >= 4) {
+                hudMeterFrame = 0;
+                hudMeterCycleDone = 1;
                 D_80093A82 = D_80093A80;
             }
             timerBaseFrame = getFrameCount();
@@ -107,21 +107,22 @@ void drawHudMeter(void *arg0) {
     } else {
         D_80093A82 = D_80093A80 = getMenuCursor() * 231 / menuCursorMax;
         drawRadarBlip(arg0, 0x39, 0x3C, 0xD9, (s16)(D_80093A80 + 0x3C), 0xDD, 0xFF);
-        radarLoadBlip(D_800862B6 + 0x15);
-        setBlipPos(D_800862B6 + 0x15, D_80093A80 + 0x34, 0xD3);
-        drawBlip(arg0, D_800862B6 + 0x15, 0xFF);
+        radarLoadBlip(hudMeterFrame + 0x15);
+        setBlipPos(hudMeterFrame + 0x15, D_80093A80 + 0x34, 0xD3);
+        drawBlip(arg0, hudMeterFrame + 0x15, 0xFF);
         if (osTvType != 0) {
             ticks = (getFrameCount() - timerBaseFrame) / 6;
         } else {
             ticks = (getFrameCount() - timerBaseFrame) / 5;
         }
         if (ticks > 0) {
-            D_800862B6++;
-            if (D_800862B6 >= 4) {
-                D_800862B6 = 0;
+            hudMeterFrame++;
+            if (hudMeterFrame >= 4) {
+                hudMeterFrame = 0;
             }
             timerBaseFrame = getFrameCount();
             timerRunning = 1;
         }
     }
 }
+

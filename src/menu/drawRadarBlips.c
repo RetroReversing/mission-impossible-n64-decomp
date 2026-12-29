@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 id; s16 x; s16 z; } RadarBlip;
 extern RadarBlip radarBlipTable[];
 
@@ -24,3 +24,4 @@ void drawRadarBlips(s32 arg0) {
         } while (radarBlipTable[count & 0xFF].id != 0);
     }
 }
+

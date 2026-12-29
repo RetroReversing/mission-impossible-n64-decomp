@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct {
     s16 x0, y0, x1, y1;
     u16 id;
@@ -166,3 +166,4 @@ s32 findPathAStar(Path *req, s32 goalX, s32 goalY, s32 *len, s32 unused, u16 *ou
         }
     }
 }
+

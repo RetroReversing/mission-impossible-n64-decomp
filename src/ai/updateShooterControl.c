@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0x18];
     f32 x;
@@ -194,3 +194,4 @@ void updateShooterControl(s8 stickX, s8 stickY, u32 frameDelta) {
         }
     }
 }
+

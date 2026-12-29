@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } S3;
 typedef struct { S3 *m0; s16 m4; s16 m6; s32 m8; s32 mC; } Sub;
@@ -119,3 +119,4 @@ void initEntityPath(Ent *ent, Hdr *hdr, s32 animArg) {
         route->obj = -1;
     }
 }
+

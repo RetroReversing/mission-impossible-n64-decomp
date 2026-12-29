@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } V3f;
 u8 moveBlocked(V3f *, V3f *, s32);
 s32 areaHeightAt(s32, s32);
@@ -26,3 +26,4 @@ extern s32 pathCellSize;  /* a cell's size */
     if (moveBlocked(&from, &to, 1)) { return 1; }
     return 0;
 }
+

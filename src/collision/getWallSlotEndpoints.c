@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } Vec3s;
 typedef struct { Vec3s a; Vec3s b; u8 padC[0x20]; } Rec2C;
 extern Rec2C *slotPool;
@@ -10,3 +10,4 @@ extern s32 *wallSlotList;
     *start = slot->a;
     *end = slot->b;
 }
+

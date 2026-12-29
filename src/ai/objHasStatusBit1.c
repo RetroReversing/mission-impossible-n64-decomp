@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Returns 1 if bit 1 of the object's status halfword at +0x14 is set, else 0. */ s32 objHasStatusBit1(void *obj) {
     return ((u16) M2C_FIELD(obj, u16 *, 0x14) >> 1) & 1;
 }
+

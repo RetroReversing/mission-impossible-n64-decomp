@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 objHasFlagBits(void *, s32);
 s32 getActorList(void);
 s16 getActorCount(void);
@@ -47,3 +47,4 @@ typedef struct { u8 p0[0x12]; union { u16 h; u8 b; } u; u8 p14[4]; V301C0 pos; u
         }
     }
 }
+

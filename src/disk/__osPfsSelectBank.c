@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8001E9BC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005DB8C in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800129EC in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ M2C_UNK __osContRamWrite(s32, s32, M2C_UNK, u8 *, s32); /* extern */
     } while (__repair_fill_index < 32);
     __osContRamWrite(M2C_FIELD(pfs, s32 *, 4), M2C_FIELD(pfs, s32 *, 8), 1024, __repair_fill_buffer, 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,3 +22,4 @@ void setObjValue(void *, s32); /* matched callee */
 /* Sets the 16-bit value of the object that the interactor at +4 points to. */ void setInteractorValue(void *interactor, s32 value) {
     setObjValue(M2C_FIELD(interactor, M2C_UNK **, 4), value & 0xFFFF);
 }
+

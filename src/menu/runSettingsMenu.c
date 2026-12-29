@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 (*fn)(s8); u16 flags; u16 pad; } SettingsItem;
 void pollPadButtons(void);
 u16 getMenuDirsHeld(void);
@@ -156,3 +156,4 @@ u8 runSettingsMenu(void) {
     hideMenuBlips(&settingsIcons);
     return result;
 }
+

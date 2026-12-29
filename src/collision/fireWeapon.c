@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0x12];
     u16 kind;
@@ -164,3 +164,4 @@ void fireWeapon(u16 weapon) {
         playSoundAt(0xC, origin, 0);
     }
 }
+

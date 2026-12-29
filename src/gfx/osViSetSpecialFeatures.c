@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to osViSetSpecialFeatures in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007E9D0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetSpecialFeatures in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -144,3 +144,4 @@ void __osRestoreInt(u32);
 
     __osRestoreInt(savedInt);
 }
+

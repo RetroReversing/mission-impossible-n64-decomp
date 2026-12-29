@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct Interactor {
     s32 id;                 /* 0x00 */
     u8 pad4[0xA4 - 4];
@@ -616,3 +616,4 @@ extern void (*stageInteractorVoidOpFn)(Interactor *, ScriptStack *, s32 *);
     }
     return 1;
 }
+

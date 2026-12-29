@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* adapted from similar verified C in fix64ToDouble in TOM AND JERRY (matched), with its names changed by decompdecomp */
 /* identical to stringCompare in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004AB70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -51,3 +51,4 @@
       return diff;
   }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 listGet(void *, s32);
 int listCount(char *);
 s32 taskIdOf(void *);
@@ -15,3 +15,4 @@ s32 taskIdOf(void *);
     }
     return (i == listCount(list)) ? 0 : i + 1;
 }
+

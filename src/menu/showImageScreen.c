@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void pollPadButtons(void);
 u16 getButtonsPressed(void);
 s32 timerExpired(s32);

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008A69C in Tigger's Honey Hunt (matched), with its names changed by decompdecomp */
 /* identical to func_800682F0 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007006C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ typedef struct {
     (*(f32 *)((char *)effect + 0x1C)) = (f32)depth;
     return data + 1;
 }
+

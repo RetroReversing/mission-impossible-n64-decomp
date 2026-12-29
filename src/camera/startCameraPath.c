@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0x14]; s16 *path; } Ent;
 typedef struct { s16 *a[2]; s16 h8[2]; s16 hC[2]; s16 h10[2]; V v14; V v20; s8 b2C; s8 b2D; } Cam;
@@ -45,3 +45,4 @@ extern u8 viewFovDeg[];
     camDesiredX.z = B.z + camTrackState->v20.z;
     applyCameraMode();
 }
+

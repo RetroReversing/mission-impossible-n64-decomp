@@ -1,10 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 findPathAStar(void *, s16, s16, s32 *, s32, u8 *);
 s32 nudgeRoutePoints(void *, u8 *);
 s32 smoothPathRoute(void *, u8 *);
 extern s32 pathGridWidth;
-extern s32 D_800B992C;
+extern s32 pathMaxStep;
 
 typedef struct PathRequest {
     s16 startX;
@@ -55,8 +55,8 @@ s32 findPathRoute(PathRequest *req) {
     found = 0;
     if (len != 0) {
         if (req->limitLen != 0) {
-            if (D_800B992C < len) {
-                len = D_800B992C;
+            if (pathMaxStep < len) {
+                len = pathMaxStep;
                 goto block_10;
             }
             req->routeLen = (u16) len;
@@ -81,3 +81,4 @@ block_10:
     }
     return found;
 }
+

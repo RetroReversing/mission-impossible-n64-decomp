@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 p0; s32 p4; } Obj;
 extern u16 camFlags;
 extern f32 scriptPointX;

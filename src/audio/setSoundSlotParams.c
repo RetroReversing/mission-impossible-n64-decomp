@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 soundSlots;
 void setChannelValueByOwner(s32, s16);
 void setVoiceChannelsByOwner(s32, s32);
@@ -26,3 +26,4 @@ void setVoiceChannelsByOwner(s32, s32);
         }
     }
 }
+

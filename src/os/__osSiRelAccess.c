@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8005AE50 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007DC30 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077E00 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -81,3 +81,4 @@ extern M2C_UNK __osSiAccessQueue;
 /* Releases the serial interface by posting a null message to the SI access queue. */ void __osSiRelAccess(void) {
     osSendMesg(&__osSiAccessQueue, 0, 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 id; s16 x; s16 y; } Icon;
 typedef struct { s32 w[8]; } Save;
 extern Icon saveScreenIcons[];
@@ -244,3 +244,4 @@ static inline u8 released(void) {
     }
     }
 }
+

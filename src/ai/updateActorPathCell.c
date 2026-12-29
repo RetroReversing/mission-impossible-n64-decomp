@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { u8 pad0[0x18]; V3 pos; u8 pad24[0x54]; u16 cell; } Actor;

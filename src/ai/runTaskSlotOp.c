@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,3 +25,4 @@ extern M2C_UNK taskSlots;
 /* Runs engineTaskOp on task slot (slot is 1-based) in taskSlots. */ void runTaskSlotOp(s32 slot, M2C_UNK mode, M2C_UNK test) {
     engineTaskOp(getTaskEntry(&taskSlots, slot - 1), mode, test);
 }
+

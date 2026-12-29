@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 testPlayerFlag(s32);
 s32 getPlayer(void);
 
@@ -69,3 +69,4 @@ s32 getPlayer(void);
         *(f32 *)((u8 *)ext + 4) = (f32)*(s16 *)(body + 0x3E);
     }
 }
+

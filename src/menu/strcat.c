@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80083CA0 in TOM AND JERRY (matched), with its names changed by decompdecomp */
 /* identical to appendString in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strcat in TWINE (local match library) (matched), with its names changed by decompdecomp */

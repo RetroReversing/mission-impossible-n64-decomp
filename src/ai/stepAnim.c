@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[4]; u16 id; u8 looped; u8 flags; f32 speed; f32 pos; u32 last; u16 frame; } Anim;
 typedef struct { u16 a; u16 count; u8 pad[8]; } AnimInfo;
 extern s32 osTvType;
@@ -39,3 +39,4 @@ extern AnimInfo *animInfos;
     p->last = now;
     return p->looped;
 }
+

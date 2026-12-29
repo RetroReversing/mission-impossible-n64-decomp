@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u16 a; u16 count; void *list; u32 c; } Entry;
 typedef struct { s16 a; s16 b; s16 val; } Item;
 
@@ -26,3 +26,4 @@ extern Entry *animInfos;
     sampleSum /= animInfos[animIndex].count;
     ((f32 *) animAverages)[animIndex] = sampleSum;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } V3;
 typedef struct { u8 pad0[0x18]; V3 pos; V3 dest; u16 frames; u8 pad32[2]; V3 step; u8 pad40[0xC]; u32 time; u8 pad50[0x20]; s32 elapsed; } Obj;
 u8 objHasFlags(void *, s32);
@@ -49,3 +49,4 @@ void updateObjMove(Obj *obj) {
     }
     objSetPosition(obj, &pos);
 }
+

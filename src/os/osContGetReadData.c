@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errno; } OSContPad;
 typedef struct { u8 dummy; u8 txsize; u8 rxsize; u8 cmd; u16 button; s8 stick_x; s8 stick_y; } __OSContReadFormat;
 typedef struct { u32 ramarray[15]; u32 pifstatus; } OSPifRam;
@@ -26,3 +26,4 @@ void osContGetReadData(OSContPad *pad) {
         pad->stick_y = readformat.stick_y;
     }
 }
+

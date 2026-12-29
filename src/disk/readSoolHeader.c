@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef s32 (*ReadFn)(s32, void *, s32, s32);
 extern ReadFn resourceReadFn;
 void debugPrint(const char *);
@@ -28,3 +28,4 @@ s32 readSoolHeader(u8 *hdr, s32 handle) {
     *(s32 *)(hdr + 0x14) = *(s32 *)(hdr + 0x18) + *(u16 *)(hdr + 8) * 4 + *(u16 *)(hdr + 8) * 2;
     return 1;
 }
+

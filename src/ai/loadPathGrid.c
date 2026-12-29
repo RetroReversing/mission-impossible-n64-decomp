@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x0; f32 x4; f32 x8; f32 xC; f32 x10; f32 x14; s32 w; s32 h; s32 size; s32 count; void *cells; } Grid;
 void *loadBank(s32, s32);
 void *taskAlloc(s32);
@@ -13,7 +13,7 @@ extern s32 aiSightRange;
 extern s8 blockedMask;
 extern Grid pathGridOriginX;
 extern s32 pathMaxNodes;
-extern s32 D_800B992C;
+extern s32 pathMaxStep;
 
 /* Loads path grid bank bankId: copies its header and cell map, allocates the
    node buffer (24 bytes per node) and the work buffer, then sets the AI sight
@@ -32,6 +32,7 @@ void loadPathGrid(s32 bankId) {
     pathGridHeight = pathGridOriginX.h;
     aiSightRange = pathGridOriginX.size * pathGridOriginX.size;
     blockedMask = 0x2A;
-    if (pathGridOriginX.size >= 0x3D) D_800B992C = 4; else D_800B992C = 8;
+    if (pathGridOriginX.size >= 0x3D) pathMaxStep = 4; else pathMaxStep = 8;
     taskPoolFree(base);
 }
+

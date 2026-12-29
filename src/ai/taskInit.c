@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Initializes a task record: sets its id and clears its state, then points it at the descriptor at descBase + descOffset and sets its data pointer if the descriptor has one. */ void taskInit(void *taskRec, s32 taskId, s32 descBase, s32 descOffset, s32 arg4, s32 arg5) {
     u8 *task = (u8 *)taskRec;
     u8 *desc;
@@ -24,3 +24,4 @@
     *(s32 *)(task + 0xC4) = arg5;
     *(s32 *)(task + 0xC8) = 0;
 }
+

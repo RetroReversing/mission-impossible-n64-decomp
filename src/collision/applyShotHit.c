@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { s16 x, y, z; } S3;
 typedef struct { u8 r, g, b; } Trio;
@@ -11,7 +11,7 @@ typedef struct { u16 id; S3 a; S3 b; } Src;
 extern s32 osTvType;
 typedef struct { Hit e[50]; s16 n; s16 next; } Decals;
 typedef struct { Hit e[7]; s16 n; s16 next; } Flashes;
-extern Decals D_80095BC0;
+extern Decals decalRing;
 extern Flashes boxEntries;
 void spawnPuff(void *, f32, f32, s16, s16, s32);
 void spawnObjEffect(Obj *, s32, s16, s16, s16);
@@ -24,17 +24,17 @@ f32 sinRad(f32);
 s32 randomNext(void);
 
 #define ADD_DECAL(h) \
-    D_80095BC0.e[D_80095BC0.next].x = h->x; \
-    D_80095BC0.e[D_80095BC0.next].y = h->y; \
-    D_80095BC0.e[D_80095BC0.next].z = h->z; \
-    D_80095BC0.e[D_80095BC0.next].side = h->side; \
-    D_80095BC0.e[D_80095BC0.next].area = h->area; \
-    D_80095BC0.e[D_80095BC0.next].obj = h->obj; \
-    if (++D_80095BC0.next == 50) { \
-        D_80095BC0.next = 0; \
+    decalRing.e[decalRing.next].x = h->x; \
+    decalRing.e[decalRing.next].y = h->y; \
+    decalRing.e[decalRing.next].z = h->z; \
+    decalRing.e[decalRing.next].side = h->side; \
+    decalRing.e[decalRing.next].area = h->area; \
+    decalRing.e[decalRing.next].obj = h->obj; \
+    if (++decalRing.next == 50) { \
+        decalRing.next = 0; \
     } \
-    if (D_80095BC0.n < 50) { \
-        D_80095BC0.n++; \
+    if (decalRing.n < 50) { \
+        decalRing.n++; \
     }
 
 #define TICKS(n) ((n) * (osTvType ? 6 : 5))
@@ -234,3 +234,4 @@ void applyShotHit(Obj *shooter, Hit *hit, R *ray, f32 maxDist) {
         ADD_DECAL(hit)
     }
 }
+

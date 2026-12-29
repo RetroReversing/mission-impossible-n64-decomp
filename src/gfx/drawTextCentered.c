@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,3 +25,4 @@ M2C_UNK drawText(s32, s16, s16, s32, s32);     /* extern */
 void drawTextCentered(s32 ctx, s32 boxX, s32 boxY, s16 boxWidth, s32 boxHeight, s32 text) {
     drawText(ctx, (s16) (boxX + ((s32) (boxWidth - (textWidth(text) & 0xFFFF)) / 2)), (s16) (boxY + ((s32) ((s16) boxHeight + 7) / 2) + 1), text, 0);
 }
+

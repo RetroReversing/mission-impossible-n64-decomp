@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8005C760 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800115C0 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSiRawStartDma in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
@@ -66,3 +66,13 @@ s32 func_8029D588(void *, void *, s32);
 s32 func_8029DC78(void *, void *, s32);
 
 void func_8029C5A4(void) ;
+             
+
+                          
+                       
+                                                            
+                                         
+     
+                                         
+ 
+

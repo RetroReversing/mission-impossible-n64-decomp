@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 (*fn)(s8); u16 f; u16 pad; } Ent8;
 u16 getButtonsPressed(void);
 u32 getFrameCount(void);

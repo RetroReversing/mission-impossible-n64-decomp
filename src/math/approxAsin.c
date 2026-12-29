@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u16 arccosTable[];
 extern f64 arccosScaleNeg;
 extern f64 negHalfPi;
@@ -17,3 +17,4 @@ extern f64 halfPi;
     }
     return halfPi - arccosTable[(u16)(u32)(x * 4095.0f)] * arccosScalePos;
 }
+

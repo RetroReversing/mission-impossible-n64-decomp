@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void objSetFlags(void *, s32); /* matched callee */
 s16 floorHeightAt(s32, s32, s32);                   /* extern */
 extern f64 f64Pi;
 extern f64 f64Deg180;
 extern s8 arcHorizLock;
-extern s8 D_800A927C;
+extern s8 actorTurnActive;
 extern s8 arcHorizLockEnabled;
 
 typedef struct {
@@ -52,7 +52,7 @@ void objPlaceAtSpawn(void *spawn, void *obj, s8 lockEnabled) {
     posY = (f32) (((ObjPlaceSpawnData *) spawnData)->y);
     (((ObjPlaceObj *) obj)->prevY) = posY;
     (((ObjPlaceObj *) obj)->y) = posY;
-    D_800A927C = 0;
+    actorTurnActive = 0;
     arcHorizLockEnabled = lockEnabled;
     posZ = (f32) (((ObjPlaceSpawnData *) spawnData)->z);
     (((ObjPlaceObj *) obj)->prevZ) = posZ;
@@ -62,3 +62,4 @@ void objPlaceAtSpawn(void *spawn, void *obj, s8 lockEnabled) {
     (((ObjPlaceObj *) obj)->floorY) = floorHeightAt((s32) (((ObjPlaceObj *) obj)->x), (s32) (((ObjPlaceObj *) obj)->z), (s32) (((ObjPlaceObj *) obj)->y));
     arcHorizLock = 0;
 }
+

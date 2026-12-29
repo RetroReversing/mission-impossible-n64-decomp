@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Steps a stream record's top entry: its time-to-live at +0x124 counts down (0xFF means it never expires), and when it reaches zero the entry is dropped. If an entry is left, its parameters are copied into the record. Returns the entry's word at +0xD4, or fallback if none is left. */
 s32 advanceStreamEntry(u8 *stream, s32 fallback) {
     s32 topEntry;
@@ -43,3 +43,4 @@ s32 advanceStreamEntry(u8 *stream, s32 fallback) {
     }
     return fallback;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 u8 getMenuMode(void);
 extern u8 menuCursorMax;
 extern u8 menuCursor;
@@ -32,3 +32,4 @@ extern u8 menuSavedCursor;
     }
     return;
 }
+

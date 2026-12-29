@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getDefaultFont(void);
 s32 setCurFont(s32);
 void setTextColorRgba(s16, s16, s16, s16);
@@ -44,3 +44,4 @@ void setMenuItemTextStyle(s32 flags) {
         setTextColor(0x32, 0x32, 0x96);
     }
 }
+

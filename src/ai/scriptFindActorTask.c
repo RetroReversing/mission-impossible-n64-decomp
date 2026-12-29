@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Resolves the actor named by the script's stack argument to its task id, scanning the actor list when the actor is type 1; returns -1 if no task matches. */ s16 scriptFindActorTask(void *owner, s32 script) {
     s32 interactorList;
     u8 *actor;
@@ -28,3 +28,4 @@ done:
     }
     return -1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8009101C in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EE10 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80040264 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@ extern u8 scriptLatchFlag;
 /* Returns the byte at scriptLatchFlag, a flag byte whose owner is not yet confirmed. Only called through a table. */ u8 getPackedFlagByte(void) {
     return scriptLatchFlag;
 }
+

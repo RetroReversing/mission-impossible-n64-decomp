@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Returns the 32-bit link word at offset 0x1C of the spot-table entry at index (4-byte stride from spotBase). */ s32 getSpotLink(s32 spotBase, s32 index) {
     return M2C_FIELD((((index & 0xFFFF) * 4) + spotBase), s32 *, 0x1C);
 }
+

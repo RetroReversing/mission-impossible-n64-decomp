@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s8 a; s8 b; s8 c; } Trio;
 void spawnParticle(s32, s32, void *, Trio *, s32, f32, s32, s32, s32);
 extern Trio particleTint;
@@ -11,3 +11,4 @@ extern Trio particleTint;
     *(u16 *)((s8 *)obj + 2) = *(u16 *)((s8 *)obj + 2) + 0x14;
     spawnParticle(0x59, 0x66, obj, &tint, 0xFF, (f32) scale, 0, 1, 0xB);
 }
+

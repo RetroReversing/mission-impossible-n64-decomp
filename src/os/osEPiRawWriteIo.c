@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to osEPiRawWriteIo in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEPiRawWriteIo in MK_MYTHOLOGIES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEPiRawWriteIo in OFFROAD (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ extern M2C_UNK D_A0000000;
     *(s32 *)(M2C_FIELD(epiDevice, s32 *, 0xC) | addrOffset | 0xA0000000) = data;
     return 0;
 }
+

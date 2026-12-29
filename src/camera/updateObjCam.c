@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0xC]; s16 y; } Floor;
 typedef struct { s32 p0; Floor *floor; } Stand;
@@ -189,3 +189,4 @@ static inline void move_eye(f32 x, f32 y, f32 z, s16 n) {
     C.time = getFrameCount();
     set_yaw();
 }
+

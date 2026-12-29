@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to osPiStartDma in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80023140 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -86,3 +86,4 @@ extern s32 __osPiDevMgr;
     }
     return osJamMesg(osPiGetCmdQueue(dramAddr), msg, 0);
 }
+

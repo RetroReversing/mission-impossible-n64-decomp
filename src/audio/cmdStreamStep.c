@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Byte-stream step decoder. `count` advances in 8.8 fixed point (0x100 per step) until
  * it reaches `limit`. When `timer` runs out, the next command byte is read from `ptr`:
  * a byte with the high bit clear sets the last value (`b4`) and reloads the timer with 1;

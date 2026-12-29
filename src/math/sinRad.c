@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to cosRad (matched), with its names changed by decompdecomp */
 s16 sinAngle(s32);
 extern f64 sinRadConsts[6];

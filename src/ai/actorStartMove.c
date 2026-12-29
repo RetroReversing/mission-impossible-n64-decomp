@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 osTvType;
 
 typedef struct {
@@ -45,3 +45,4 @@ void actorStartMove(void *arg0, void *arg1, s16 arg2) {
         move->flags = (u16) (move->flags | 0x1008);
     }
 }
+

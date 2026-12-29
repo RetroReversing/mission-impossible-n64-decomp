@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 
 /* Scales a 3-float vector to unit length in place. A zero vector is left unchanged. */
@@ -17,3 +17,4 @@ void normalizeVec3(f32 *v) {
     v[1] = y * inv;
     v[2] = z * inv;
 }
+

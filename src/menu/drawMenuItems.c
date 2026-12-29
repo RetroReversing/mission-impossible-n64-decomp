@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 #define SET_ALPHA(a) do { setTextAlpha(a); } while (0)
 typedef struct { u16 id; u8 flags; u8 pad[0x11]; } Ent;
 s32 getString(s32);
@@ -48,3 +48,4 @@ void drawText(s32, s16, s16, s32, s32);
         }
     }
 }
+

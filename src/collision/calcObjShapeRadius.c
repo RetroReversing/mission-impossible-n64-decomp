@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 typedef struct { s16 x, y, z; } V3;
 typedef struct { V3 a; V3 b; } Box;
@@ -15,3 +15,4 @@ void calcObjShapeRadius(Shape *s) {
     s->halfZ = ((f32) q->b.z - (f32) q->a.z) / 2.0f;
     s->radius = sqrtf(s->halfX * s->halfX + s->halfZ * s->halfZ);
 }
+

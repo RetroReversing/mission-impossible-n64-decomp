@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct Voice {
     s32 active;
     s32 f04;
@@ -126,3 +126,4 @@ s32 updateAudioVoices(void) {
     }
     return audioFrameUsec;
 }
+

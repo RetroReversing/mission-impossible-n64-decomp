@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getMenuObjA(void);
 s32 getMenuObjB(void);
 u16 getButtonsPressed(void);
@@ -97,3 +97,4 @@ extern u8 menuPendingFlags;
     }
     return 0;
 }
+

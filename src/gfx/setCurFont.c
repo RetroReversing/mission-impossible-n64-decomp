@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 off; s32 len; } Ent;
 typedef struct { u8 a; u8 b; u8 n; u8 d; s32 e; u32 data; Ent *ents; } Hdr;
 extern Hdr *curFont;

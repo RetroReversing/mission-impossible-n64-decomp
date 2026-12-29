@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008C2F8 in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to voice_count_flagged in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct AudioChan {

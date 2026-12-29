@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vert;
 typedef struct { s32 m[16]; } MtxL;
@@ -40,7 +40,7 @@ void guMtxF2L(void *, void *);
 void guMtxIdentF(void *);
 void osWritebackDCache(void *, s32);
 extern u32 puffDlCommon[];
-extern u32 D_80087C50[];
+extern u32 puffRdpStateDl[];
 extern s8 puffDlState;
 extern u8 puffMtxSlot;
 extern Vert *vertBuf;
@@ -87,7 +87,7 @@ void updateAndDrawPart(Cmd **dlPtr, Part *part) {
 
     if (puffDlState != 6) {
         { Cmd *cmd = dl++; cmd->w0 = 0x06000000; cmd->w1 = (u32) puffDlCommon; }
-        { Cmd *cmd = dl++; cmd->w0 = 0x06000000; cmd->w1 = (u32) D_80087C50; }
+        { Cmd *cmd = dl++; cmd->w0 = 0x06000000; cmd->w1 = (u32) puffRdpStateDl; }
         puffDlState = 6;
     }
     tick = part->tick;
@@ -133,3 +133,4 @@ void updateAndDrawPart(Cmd **dlPtr, Part *part) {
     { Cmd *cmd = dl++; cmd->w0 = 0xB6000000; cmd->w1 = 0x60000; }
     *dlPtr = dl;
 }
+

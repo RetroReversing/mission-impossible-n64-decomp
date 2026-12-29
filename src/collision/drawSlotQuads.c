@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } Pt3s;
 typedef struct { u32 w0, w1; } Packet;
 typedef struct { s16 pos[3]; u16 flag; s16 uv[2]; u8 color[4]; } Vertex;
@@ -493,3 +493,4 @@ extern s32 boxVertCount;
         *gfxList = gfx;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void updateObjBounds(void *);
 f32 sqrtf(f32);
 typedef struct { s16 x, y, z; } V3;
@@ -28,3 +28,4 @@ void setObjBoundsBox(Obj *obj, V3 *min, V3 *max) {
     shape->radius = sqrtf(shape->halfX * shape->halfX + shape->halfZ * shape->halfZ);
     updateObjBounds(shape);
 }
+

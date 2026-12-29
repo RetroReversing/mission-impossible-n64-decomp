@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u16 m0; u16 m2; u16 m4; s16 m6; s16 m8; s16 mA; s16 mC; u16 mE; s16 m10; } Info;
 typedef struct { s16 m0; u16 m2; u16 m4; s16 m6; s16 m8; s16 mA; s16 mC; u16 mE; u16 m10; } Info2;
 extern Info2 recordTable[];
@@ -85,3 +85,4 @@ s32 moveMenuCursor(s16 *index, Info2 **outItem, u8 reset, u8 useTableA) {
     }
     return 0;
 }
+

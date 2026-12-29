@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 randSeed;
 
 /* Advances randSeed by eight shift steps, feeding bits back in, and returns a value in [0, max). */

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 playAnim(void *, s32, s32, s32);
 
 /* Stops path following: if the path is idle, switches the owner's actor from its current animation to the rest animation, then clears the path's target to 0xFFFF. */

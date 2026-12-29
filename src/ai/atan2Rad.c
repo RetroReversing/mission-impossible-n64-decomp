@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u16 arccosTable[];
 
 static inline f32 arccos(f32 a) {
@@ -26,3 +26,4 @@ static inline f32 arccos(f32 a) {
     }
     return angle;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getSpot(void *, s32);
 s32 rectListEntry(void *, s32);
 s16 addCollisionSlots(s32, s16, s16, s16, s16, s16, s16);
@@ -19,3 +19,4 @@ s16 scriptAddCollisionSlots(void *scene, s32 script) {
         return addCollisionSlots(getSpot(spotList, scriptStackTop(script, 2) & 0xFFFF), scriptStackTop(script, 3), scriptStackTop(script, 4), scriptStackTop(script, 5), scriptStackTop(script, 6), scriptStackTop(script, 7), scriptStackTop(script, 8));
     }
 }
+

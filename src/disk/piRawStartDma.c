@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 D_80000308;
 extern s32 osVirtualToPhysical(void *);
 
@@ -33,3 +33,4 @@ s32 piRawStartDma(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
     *lenReg = length - 1;
     return 0;
 }
+

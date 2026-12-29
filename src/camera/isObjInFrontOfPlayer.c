@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec;
 typedef struct { u8 pad[0x18]; f32 x, y, z; u8 pad2[0x20]; f32 ang; } Cam;
 typedef struct { s16 a, b, x0, y0, z0, x1, y1, z1; } Box;
@@ -21,3 +21,4 @@ extern void rotateVec2Deg(f32, f32 *, f32 *);
     if (v.z < 0.0f) return 0;
     return 1;
 }
+

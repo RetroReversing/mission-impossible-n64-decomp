@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct Gfx {
     u32 w0;
     u32 w1;
@@ -41,3 +41,4 @@ void drawMenuFrame(Gfx **gfxp) {
     drawSpriteRect(gfxp, MENU_FRAME_SPRITE, 0, 0x78, 0xA0, 0xF0, 0xFF, 0, 1);
     drawSpriteRect(gfxp, MENU_FRAME_SPRITE, 0xA0, 0x78, 0x140, 0xF0, 0xFF, 1, 1);
 }
+

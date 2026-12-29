@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern f32 cameras;
 extern f32 D_8009C474;
 extern f32 camOffsetZ;
@@ -13,3 +13,4 @@ void setCameraPos(s32 cam, s32 x, s32 y, s32 z) {
     *((f32 *)((s8 *)&D_8009C474 + temp_v1)) = (f32) y;
     *((f32 *)((s8 *)&camOffsetZ + temp_v1)) = (f32) z;
 }
+

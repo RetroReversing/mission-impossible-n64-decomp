@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void *allocSynParam();
 /* Queues a pan change for a voice. If the voice has a handler and a parameter block can be
  * allocated, the block gets type 0xC, the pan value (low byte), a time of the synth's time
@@ -50,3 +50,4 @@ void alSynSetPan(void *synth, void *voice, s32 pan)
     }
   }
 }
+

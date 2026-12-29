@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 id; void *pos; u16 sound; u16 delay; } Slot;
 extern Slot soundSlots[];
 extern u8 soundReverb;
@@ -90,3 +90,4 @@ static inline u16 play(u16 slot, u16 snd, void *pos, u16 delay, u8 vol, u8 pan) 
     }
     return slot;
 }
+

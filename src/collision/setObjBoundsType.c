@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void updateObjBounds(void *);
 f32 sqrtf(f32);
 typedef struct { s16 x, y, z; } V3;
@@ -22,3 +22,4 @@ void setObjBoundsType(Obj *obj, u16 boundsType) {
     shape->m14 = sqrtf(shape->m10 * shape->m10 + shape->m18 * shape->m18);
     updateObjBounds(shape);
 }
+

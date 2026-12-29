@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { V3 a[5]; V3 b[5]; s16 n; } Trail;
 extern Trail trailHistory;
@@ -17,3 +17,4 @@ extern Trail trailHistory;
         trailHistory.b[idx].z = trailHistory.b[idx + 1].z;
     }
 }
+

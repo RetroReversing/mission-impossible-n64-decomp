@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80005514 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80224A10_code_8021C770_135500 in NBA IN THE ZONE 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800D2C18 in WIN BACK (local match library) (matched), with its names changed by decompdecomp */
@@ -10,3 +10,4 @@ extern u16 splitWidth;
 /* Returns the split-screen width that the camera matrix code uses for its viewport. */ u16 getSplitWidth(void) {
     return splitWidth;
 }
+

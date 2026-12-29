@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getSlotFont(void);
 s32 getFrameCount(void);
 void addRadarSlot(u16, s32, s32, u16, s32);

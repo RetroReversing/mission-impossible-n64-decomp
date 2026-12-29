@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getFrameCount(void);
 s32 playSoundAt(s32, void *, s32);
 s32 randomU16(void);
@@ -24,3 +24,4 @@ s32 randomU16(void);
     *(s16 *) ((u8 *) actor + 0x7C) = reactType;
     *(s32 *) ((u8 *) actor + 0x64) = reactTime;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 osTvType;
 
 typedef struct {
@@ -34,3 +34,4 @@ void setObjVelocity(void *obj, s16 vx, s16 vy, s16 vz) {
     }
     (((ObjMotion *) obj)->flags) = flagsOut;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z, flag, s, t; u8 r, g, b, a; } Vertex;
 typedef struct { u32 w0, w1; } Cmd;
 typedef struct { s16 x, y, z; } Pos;
@@ -64,3 +64,4 @@ void drawObjShadow(Cmd **displayList, Obj *obj) {
     shadowVertPtr = (v < D_800BA8B0) ? v : D_800BA8B0 - 0xF0;
     *displayList = g;
 }
+

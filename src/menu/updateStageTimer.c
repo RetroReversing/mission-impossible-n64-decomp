@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u8 timerEnabled;
 extern s16 timerMode;
 extern u8 timerToggle;
@@ -72,3 +72,4 @@ void updateStageTimer(void) {
         }
     }
 }
+

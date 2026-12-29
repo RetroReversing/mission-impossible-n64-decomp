@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u16 key; u16 val; } VirtualElement;
 typedef struct { u8 pad0[4]; u16 off; u16 count; } VirtualTable;
 typedef struct { u8 pad0[0xB8]; VirtualTable *virtualTable; } Interactor;
@@ -24,3 +24,4 @@ u16 findVirtualElement(Interactor *interactor, s32 key) {
     engineError("SOOL Engine: unable to find the virtual element in the concerned interactor.");
     return 0;
 }
+

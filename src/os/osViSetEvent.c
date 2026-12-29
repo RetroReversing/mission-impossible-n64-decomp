@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to osViSetEvent in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007E920 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetEvent in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -103,3 +103,4 @@ extern void *__osViNext;
     M2C_FIELD(__osViNext, s16 *, 2) = retraceCount;
     __osRestoreInt(intState);
 }
+

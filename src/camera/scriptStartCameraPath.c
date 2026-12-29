@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 startCameraPathTo(s16 a, s16 b, s16 c, s16 d, s32 e);
 s16 scriptStackTop(s32 a, s32 b);
 

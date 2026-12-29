@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getActor(void *); int getInteractorList(char *); void turnToAngle(s32, s16, s16); void *findInteractor(s32, s16); s32 scriptStackTop(s32, s32);
 
 /* Script command: turns the actor named by the interactor's target id (script stack arg 2)

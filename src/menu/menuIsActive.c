@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8009101C in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EE10 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80040264 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@ extern u8 menuActiveFlag;
 /* Returns menuActiveFlag, which is nonzero while a menu is open. */ u8 menuIsActive(void) {
     return menuActiveFlag;
 }
+

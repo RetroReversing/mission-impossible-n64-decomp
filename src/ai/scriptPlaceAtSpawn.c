@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s16 scriptStackTop(s32, s32);
 s32 findInteractor(s32, s16);
 s32 getActor(s32);
@@ -20,3 +20,4 @@ void scriptPlaceAtSpawn(void *obj, s32 script) {
     target = getActor(findInteractor(targetList, scriptStackTop(script, 3)));
     objPlaceAtSpawn(subject, target, scriptStackTop(script, 4));
 }
+

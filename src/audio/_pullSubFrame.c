@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to _pullSubFrame in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _pullSubFrame in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009D2C0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */

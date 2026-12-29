@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
 int getInteractorList(char *);
@@ -28,3 +28,4 @@ void scriptAddCamAngleLimit(void *scene, s32 script) {
     clampHi = scriptStackTop(script, 9);
     addCamAngleLimit(actor, posX, posY, posZ, (s32) angleA, (s32) angleB, (s32) clampLo, (s32) clampHi, (s32) scriptStackTop(script, 0xA));
 }
+

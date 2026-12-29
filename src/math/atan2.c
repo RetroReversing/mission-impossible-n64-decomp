@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 f64 atan(f64);
 f64 mathLibError(s32, char *, f64, f64, f64);
 
@@ -25,3 +25,4 @@ f64 atan2(f64 y, f64 x) {
     }
     return angle - 3.141592653589793;
 }
+

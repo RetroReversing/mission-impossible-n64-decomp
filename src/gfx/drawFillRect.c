@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Cmd;
 #define PKT(a, b) { Cmd *p = g++; p->w0 = (a); p->w1 = (u32) (b); }
 #define FLD(v, s, n) (((u32) (v) & ((1 << (n)) - 1)) << (s))
@@ -26,3 +26,4 @@ typedef struct { u32 w0, w1; } Cmd;
     PKT(0xBA000602, 0);
     *dlPtr = g;
 }
+

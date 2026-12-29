@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8005AD90 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007DB70 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077D40 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -97,3 +97,4 @@ extern M2C_UNK __osSiAccessQueue;
     osCreateMesgQueue(&__osSiAccessQueue, &__osSiAccessBuf, 1);
     osSendMesg(&__osSiAccessQueue, 0, 0);
 }
+

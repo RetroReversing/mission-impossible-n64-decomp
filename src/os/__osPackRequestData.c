@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to __osPackRequestData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_800A7F70[];
 extern u8 __osMaxControllers;
@@ -40,3 +40,4 @@ void __osPackRequestData(u8 cmd)
     }
     *(u8 *) cursor = 0xFE;
 }
+

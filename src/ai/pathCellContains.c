@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } V3f;
 typedef struct { f32 ox; s32 p1; f32 oz; s32 p2[5]; s32 size; } Grid;
 extern Grid pathGridOriginX;
@@ -20,3 +20,4 @@ s32 pathCellContains(V3f *p, u16 cell) {
     if (p->x > minX && p->x < maxX && p->z > minZ && p->z < maxZ) return 1;
     return 0;
 }
+

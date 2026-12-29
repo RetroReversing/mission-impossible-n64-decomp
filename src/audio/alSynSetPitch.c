@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef s32 AddrWord;
 f32 __cosf(f32);
 typedef s32 VRALValue;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 findInteractor(s32, s32);
 s32 getActor(s32);
 int getInteractorList(char *);
@@ -21,3 +21,4 @@ s16 scriptStackTop(s32, s32);
     target = getActor(findInteractor(targetList, (s32) scriptStackTop(stack, 3)));
     return checkAttackHit(attacker, target, hitOffset, scriptStackTop(stack, 4));
 }
+

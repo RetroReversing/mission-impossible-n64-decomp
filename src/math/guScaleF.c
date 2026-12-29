@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to guScaleF in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guScaleF in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C8B0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -46,3 +46,4 @@ s32 guMtxIdentF();
     M2C_FIELD(mtx, f32 *, 0x28) = z;
     M2C_FIELD(mtx, f32 *, 0x3C) = 1.0f;
 }
+

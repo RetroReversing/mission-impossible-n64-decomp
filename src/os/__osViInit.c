@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to __osViInit in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80081E20 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osViInit in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -110,3 +110,4 @@ extern void bzero(void *, s32);
     *(volatile u32 *)0xA4400000 = 0;
     __osViSwapContext();
 }
+

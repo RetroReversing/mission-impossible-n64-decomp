@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern double D_800933D0,D_800933D8,D_800933E0,D_800933E8,D_800933F0,D_800933F8,D_80093400,D_80093408,D_80093410,D_80093418;
 extern double D_80093390[8];
 #define FREXP(v, eptr) ({ double value = (v); double absvalue; *(eptr) = 0; if (value != 0.0) { absvalue = (value > 0.0) ? value : -value; for (; absvalue >= D_800933E0; absvalue *= D_800933E8) ++*(eptr); for (; absvalue < D_800933F0; absvalue += absvalue) --*(eptr); value = (value > 0.0) ? absvalue : -absvalue; } value; })
@@ -49,3 +49,4 @@ s32 computeRampRate(double startVal, double endVal, s32 frames, u16 *fracOut) {
     *fracOut = (s16) (s32) ((acc - (double) (float) whole) * D_80093418);
     return whole;
 }
+

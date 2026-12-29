@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ extern s32 bankSlotTable;
 /* Gathers the statistics of bankSlotTable's entries into the output counters (see countTableEntries). */ void countBankSlotEntries(s32 flaggedCount, M2C_UNK unflaggedCount, M2C_UNK linkedCount, s32 valueSum, s32 entryCount) {
     countTableEntries(bankSlotTable, flaggedCount, unflaggedCount, linkedCount, valueSum, entryCount);
 }
+

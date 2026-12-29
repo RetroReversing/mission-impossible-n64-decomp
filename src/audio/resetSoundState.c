@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 countVoicesMatching(s32);
 void setVoiceFade(s32, s32);
 extern u16 defaultSoundId;
@@ -31,3 +31,4 @@ void resetSoundState(void) {
     soundHandle = 0;
     pendingSoundParam = 0xFFFF;
 }
+

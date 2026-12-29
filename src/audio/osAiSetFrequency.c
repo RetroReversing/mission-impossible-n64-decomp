@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_800910B0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osAiSetFrequency in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009BF60 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
@@ -5386,3 +5386,4 @@ extern s32 osViClock;
 
     return osViClock / (s32) dacRate;
 }
+

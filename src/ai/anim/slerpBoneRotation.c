@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z, w; } Quat;
 float cosf(float);
 float sinf(float);
@@ -121,3 +121,4 @@ extern f64 D_800911C8;
         arg4->w = b.w;
     }
 }
+

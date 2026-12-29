@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern f32 fadeAlpha; extern f32 fadeStep;
 void drawFillRect(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Advances the full-screen fade by fadeStep per frame, clamping alpha to 0..255, and draws the fade overlay while it is visible. */

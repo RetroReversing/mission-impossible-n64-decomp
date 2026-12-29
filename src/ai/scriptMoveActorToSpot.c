@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct SpotPos { s16 unk0; s16 x; s16 y; s16 z; s16 heading[3]; } SpotPos;
 typedef struct ActorObj { s32 u0; s32 unk4; u8 pad[10]; u8 unk12; u8 pad2[5]; f32 x; f32 y; f32 z; } ActorObj;
 SpotPos *getSpot(void *, u16);
@@ -31,3 +31,4 @@ void scriptMoveActorToSpot(void *ctx, s32 args) {
         actor->x = spot->x; actor->y = spot->y; actor->z = spot->z;
     }
 }
+

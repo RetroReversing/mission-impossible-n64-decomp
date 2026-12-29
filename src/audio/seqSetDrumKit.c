@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8008BB08 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004E6F8 in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D8EC in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@ typedef s32 M2C_UNK32;
     M2C_FIELD(track, void **, 124) = (void *) (bank + *(s32 *)((*cmdData * 4) + M2C_FIELD(bank, s32 *, 0x14)));
     return cmdData + 1;
 }
+

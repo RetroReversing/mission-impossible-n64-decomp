@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void applyWeaponSettings(void);
 void actorInitTask(s32, u16, s32);
 void playAnim(s32, u16, s32, s32);
@@ -31,3 +31,4 @@ void equipWeapon(u16 weaponId, u8 instant) {
         playAnim(shooterModel, weaponId, 0, 0xA);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80071DD0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BC64 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008DA48 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
@@ -19,3 +19,4 @@ s32 randomUpTo(s32 scale);
     note[181] = value;
     return data + 1;
 }
+

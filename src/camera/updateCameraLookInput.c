@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct {
     V eye;                  /* 0C */
@@ -38,8 +38,8 @@ typedef struct {
 } Cam;
 extern Cam camState;
 extern u16 camFlags;
-extern s16 D_800862A2;
-extern s16 D_800862A4;
+extern s16 camCLeftTapCount;
+extern s16 camLookTapCountPos;
 extern s16 D_800862A6;
 extern s32 camSnapFlag;
 #define C camState
@@ -100,18 +100,18 @@ static inline void start_mode(s16 arg0) {
         if ((C.mode & 1) && C.mode < 2 && C.b88 != 1 && C.b89 == 0) {
             getPadStick(&sx, &sy);
             if (ABS(sx) < 6 && ABS(sy) < 6) {
-                if ((getButtonsPressed() & 0x200) && D_800862A4 == 0) {
-                    D_800862A2++;
+                if ((getButtonsPressed() & 0x200) && camLookTapCountPos == 0) {
+                    camCLeftTapCount++;
                 }
-                if (D_800862A2 != 0) {
+                if (camCLeftTapCount != 0) {
                     D_800862A6++;
                     if (D_800862A6 > 10) {
-                        D_800862A2 = 0;
+                        camCLeftTapCount = 0;
                         D_800862A6 = 0;
                     }
                 }
-                if (D_800862A2 == 2) {
-                    D_800862A2 = 0;
+                if (camCLeftTapCount == 2) {
+                    camCLeftTapCount = 0;
                     D_800862A6 = 0;
                     i = 0;
                     C.probe.x = C.look.x;
@@ -131,18 +131,18 @@ static inline void start_mode(s16 arg0) {
                         C.look.z = C.lookTo.z = C.probe.z;
                     }
                 }
-                if ((getButtonsPressed() & 0x100) && D_800862A2 == 0) {
-                    D_800862A4++;
+                if ((getButtonsPressed() & 0x100) && camCLeftTapCount == 0) {
+                    camLookTapCountPos++;
                 }
-                if (D_800862A4 != 0) {
+                if (camLookTapCountPos != 0) {
                     D_800862A6++;
                     if (D_800862A6 > 10) {
-                        D_800862A4 = 0;
+                        camLookTapCountPos = 0;
                         D_800862A6 = 0;
                     }
                 }
-                if (D_800862A4 == 2) {
-                    D_800862A4 = 0;
+                if (camLookTapCountPos == 2) {
+                    camLookTapCountPos = 0;
                     D_800862A6 = 0;
                     i = 0;
                     C.probe.x = C.look.x;
@@ -194,3 +194,4 @@ static inline void start_mode(s16 arg0) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_800840F0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
@@ -106,3 +106,4 @@ done:
   }
   __osRestoreInt(savedInt);
 }
+

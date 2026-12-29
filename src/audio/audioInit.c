@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u8 *base; u8 *cur; s32 len; s32 count; } Heap;
 typedef struct Player_s { struct Player_s *next; void *clientData; void *handler; s32 callTime; s32 samplesLeft; } Player;
 typedef struct { s16 priority; s16 fxBus; u8 unityPitch; } VoiceConfig;
@@ -95,3 +95,4 @@ s32 audioInit(Config *config) {
     }
     return audioHeap.cur - audioHeap.base;
 }
+

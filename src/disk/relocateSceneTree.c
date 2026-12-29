@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct Rec { s32 m0; s32 m4; s16 m8; } Rec;
 extern s32 sceneBase;
 

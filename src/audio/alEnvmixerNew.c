@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 initAudioObj(void *a0, void *fn2, void *fn3, s32 n4);
 s32 alHeapDBAlloc(s32, s32, s32, s32, s32);
 extern void *alEnvmixerPull;
@@ -29,3 +29,4 @@ void alEnvmixerNew(AlEnvmix *envmix, s32 nVoices) {
     envmix->unk40 = 0;
     envmix->unk44 = 0;
 }
+

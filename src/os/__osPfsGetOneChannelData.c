@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to __osPfsGetOneChannelData in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsGetOneChannelData in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80020CF0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -90,3 +90,4 @@ void __osPfsGetOneChannelData(s32 channel, void *info) {
         M2C_FIELD(info, u8 *, 2) = __repair_channel.bytes[5];
     }
 }
+

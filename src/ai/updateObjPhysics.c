@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { u8 pad0[0xC]; s16 top; u8 padE[0x34]; s16 ground; u8 pad44[0x2A]; u8 f6E; u8 pad6F[0x13]; s16 f82; u8 pad84[0xB44]; void *owner; } Body;
@@ -326,3 +326,4 @@ extern Slot *animInfos;
     a->pos.z = v.z;
     body->ground = h;
 }
+

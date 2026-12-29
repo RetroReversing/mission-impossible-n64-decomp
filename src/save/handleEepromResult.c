@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 id; s16 y; } Item;
 void clearSaveSlot(s16);
 void runSaveMenu(s32, s32, s32);

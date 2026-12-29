@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx;
 #define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -192,3 +192,4 @@ s32 drawWrappedText(Gfx **dlPtr, s16 x, s16 y, u8 *str) {
     *dlPtr = dl;
     return (s16) ((lineY + curFont->ascent + curFont->descent) - (s16) (y - 1));
 }
+

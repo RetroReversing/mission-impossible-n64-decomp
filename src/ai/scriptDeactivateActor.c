@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void objSetFlags(void *, s32);
 s32 objHasFlags(void *, s32);
 s32 objClearFlags(s32, s32);
@@ -31,3 +31,4 @@ extern u8 *pathCellFlagGrid;
         objSetFlags((void *) actor, 0x20);
     }
 }
+

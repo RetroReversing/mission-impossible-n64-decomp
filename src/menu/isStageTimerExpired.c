@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s16 timerMinutes;
 extern s16 timerSeconds;
 
@@ -10,3 +10,4 @@ s32 isStageTimerExpired(void) {
     }
     return 0;
 }
+

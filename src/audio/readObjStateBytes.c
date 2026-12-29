@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8008BA88 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004E678 in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D86C in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
@@ -15,3 +15,4 @@
     obj[0xC7] = *stream;
     return stream + 1;
 }
+

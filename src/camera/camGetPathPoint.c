@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 camTrackState;
 
 /* Reads point pointIndex of track trackIndex: its x, y and z as floats. Each track

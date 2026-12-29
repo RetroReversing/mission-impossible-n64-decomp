@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct {
 	int		status;
 	void	*queue;
@@ -79,3 +79,4 @@ s32 initInodeCache(OSPfs* pfs, __OSInodeCache* cache) {
     }
     return 0;
 }
+

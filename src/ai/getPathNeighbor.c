@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 pathGridWidth;
 extern f64 D_80091268;
 extern u8 *pathCellFlagGrid;
@@ -76,3 +76,4 @@ s32 getPathNeighbor(u16 cell, f32 angle, s32 flagMask) {
     }
     return -1;
 }
+

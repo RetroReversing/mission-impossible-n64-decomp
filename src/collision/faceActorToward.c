@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void objSetFlags(void *, s32); /* matched callee */
 f32 wrapAngleDeg(f32); /* matched callee */
 f32 atan2Rad(f32, f32);                        /* extern */
 extern s8 arcHorizLock;
-extern s8 D_800A927C;
+extern s8 actorTurnActive;
 
 typedef struct {
     f32 m0;
@@ -47,10 +47,12 @@ typedef struct {
     radians = ((f64) heading * 3.141592653589793) / 180.0;
     ((Rec_func_8002626C_arg0 *) actor)->m34 = (f32) radians;
     ((Rec_func_8002626C_arg0 *) actor)->m7E = 0x20;
-    D_800A927C = 1;
+    actorTurnActive = 1;
     ((Rec_func_8002626C_arg0 *) actor)->m24 = ((Rec_func_8002626C_arg0 *) actor)->m18; ((Rec_func_8002626C_arg0 *) actor)->m28 = ((Rec_func_8002626C_arg0 *) actor)->m1C; ((Rec_func_8002626C_arg0 *) actor)->m2C = ((Rec_func_8002626C_arg0 *) actor)->m20;
     objSetFlags(actor, 0x40);
     (((Rec_func_8002626C_arg0 *) actor)->m3C) = 0;
     (((Rec_func_8002626C_arg0 *) actor)->m30) = 0x2710;
     arcHorizLock = 0;
 }
+
+

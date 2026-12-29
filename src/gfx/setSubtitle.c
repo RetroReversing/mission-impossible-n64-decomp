@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getFrameCount(void);
 extern s32 osTvType;
 extern s8 *subtitleNext;
@@ -36,3 +36,4 @@ extern s8 subtitleLine[];
     subtitleNext = text;
     subtitleExpireFrame = getFrameCount() + ((osTvType != 0) ? 0x258 : 0x1F4);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } Pt3s;
 typedef struct { u8 r, g, b; } Trio;
 typedef struct { f32 x, y, z; } V3;
@@ -276,3 +276,4 @@ extern s32 puffPoolCount;
         blastNearbyActors(obj, blastRange);
     }
 }
+

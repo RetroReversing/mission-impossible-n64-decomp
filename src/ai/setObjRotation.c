@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z, w; } Quat;
 float cosf(float);
 float sinf(float);
@@ -79,3 +79,4 @@ void setObjRotation(s32 obj, u16 type, Quat *out) {
     quatRotY(out, rot[1]);
     quatRotZ(out, rot[2]);
 }
+

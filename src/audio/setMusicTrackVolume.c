@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void setMusicTrack(s32);
 void setChannelValueByOwner(s32, s32);
 extern s8 defaultSoundVol;
@@ -12,3 +12,4 @@ extern s32 musicOwner;
     }
     defaultSoundVol = volume;
 }
+

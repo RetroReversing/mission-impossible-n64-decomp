@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x; s16 y; s16 z; } S3;
 typedef struct { S3 min; S3 max; } Box;
 typedef struct { s32 unk0; struct { s32 u; Box box; } *anim; u8 p8[0xB]; u8 kind; u8 p14[4]; f32 x; f32 y; f32 z; } PObj;
@@ -84,3 +84,4 @@ void addDepthSortEntry(void *obj, u16 kind) {
         depthSortCount++;
     }
 }
+

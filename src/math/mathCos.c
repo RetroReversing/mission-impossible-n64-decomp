@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void cordicSinCos(f64, f64 *, f64 *);
 
 /* Cosine of x in radians. Rounds x to the nearest multiple of pi, takes cos of the remainder with

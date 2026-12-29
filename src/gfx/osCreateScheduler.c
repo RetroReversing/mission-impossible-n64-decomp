@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 osCreateMesgQueue();
 s32 osCreateThread();
 s32 osCreateViManager();
@@ -55,3 +55,4 @@ void osCreateScheduler(void *sched, s32 stackTop, s32 priority, u8 videoMode, u8
     osCreateThread(thread, 4, &__scMain, sched, stackTop, priority);
     osStartThread(thread);
 }
+

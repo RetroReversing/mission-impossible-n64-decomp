@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void applyCameraMode(void);
 extern f32 viewOrigin;
 extern f32 viewOriginY;
@@ -53,3 +53,4 @@ void setCameraSnapTarget(s16 flags, s32 obj, s16 x, s16 y, s16 z, s16 lo, s16 ty
     camMode |= 0x80;
     applyCameraMode();
 }
+

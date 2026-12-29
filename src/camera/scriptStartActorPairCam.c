@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0xAC]; char *interactors; } CamScriptOwner;
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
@@ -15,3 +15,4 @@ s16 scriptStackTop(s32, s32);
     s32 actorB = getActor((void *) findInteractor(getInteractorList(owner->interactors), scriptStackTop(script, 4)));
     startActorPairCam(scriptStackTop(script, 2), actorA, actorB, scriptStackTop(script, 5), scriptStackTop(script, 6), scriptStackTop(script, 7), scriptStackTop(script, 8), scriptStackTop(script, 9), scriptStackTop(script, 0xA));
 }
+

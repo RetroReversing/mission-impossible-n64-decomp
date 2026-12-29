@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u16 button; s8 x; s8 y; u8 errno; } PadRec;
 typedef struct { u8 b[0x68]; } PfsRec;
 void osCreateMesgQueue(void *, void *, s32);
@@ -70,3 +70,4 @@ extern void pakStatusThread(void *);
     }
     pakInitDone = 1;
 }
+

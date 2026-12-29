@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 u16 getButtonsPressed(void);
 void playSoundAt(s32, s32, s32);
 void pollMenuDirections(void);

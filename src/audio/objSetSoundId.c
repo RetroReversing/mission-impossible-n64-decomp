@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 typedef struct { void *p0; void *p4; u16 p8; u16 pA; } Ent;
 extern Ent soundSlots[];
@@ -29,3 +29,4 @@ M2C_UNK setSoundHandleSpeed(s32, M2C_UNK, M2C_UNK);
     }
     *(u16 *)((s8 *)obj + 0x7A) = soundId;
 }
+

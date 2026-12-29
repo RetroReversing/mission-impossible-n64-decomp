@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void loadRectList(s32, s16);
 s32 relocateSpotList(s32);
 s32 loadBank(s32, s32);
@@ -29,3 +29,4 @@ extern s32 stageDataList;
     }
     return loaded;
 }
+

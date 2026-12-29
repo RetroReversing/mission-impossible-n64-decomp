@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_800AD240 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000A240 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009D290 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ f32 sqrtf(f32);
     *vecY *= inv_len;
     *vecZ *= inv_len;
 }
+

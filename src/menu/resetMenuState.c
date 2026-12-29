@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct Sub { u16 key; u8 flags; u8 pad[17]; } Sub;
 typedef struct Ent { u16 key; u8 flags; u8 pad[13]; Sub *subs; } Ent;
 
@@ -57,3 +57,4 @@ extern B4 D_80092124;
     menuState[0x10] = getSoundSetting();
     *(B4 *)(menuState + 0x12) = D_80092124;
 }
+

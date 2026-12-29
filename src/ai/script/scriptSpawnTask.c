@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getActor(void *);
 s32 spawnTask(void *, s16, s16);
 s16 getActorTaskSlot(void *);
@@ -17,3 +17,4 @@ void scriptSpawnTask(void *parent, s32 scriptState) {
     actor = getActor(parent);
     *(s32 *)(actor + 0x50) = (s32) getActorTaskSlot(parent);
 }
+

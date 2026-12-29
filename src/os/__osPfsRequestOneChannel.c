@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to __osPfsRequestOneChannel in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80020C60 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsRequestOneChannel in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
@@ -65,3 +65,4 @@ typedef struct {
     *pifPtr = header;
     ((u8 *)pifPtr)[6] = 0xFE;
 }
+

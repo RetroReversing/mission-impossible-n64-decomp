@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct {f32 pad[3]; f32 x0,y0,z0,x1,y1,z1;} ActorBounds;
 typedef struct {f32 x,y,z;} OffsetVec;
 typedef struct {s16 x0,y0,z0,x1,y1,z1;} ShortBox;

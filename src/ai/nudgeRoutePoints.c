@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct {
     s16 x0, y0, x1, y1;
     u16 id;
@@ -45,3 +45,4 @@ static inline s32 blocked(u16 x, u16 y) {
         }
     }
 }
+

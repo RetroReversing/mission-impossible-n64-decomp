@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { s16 x, y, z; } SVec3;
 typedef struct { s16 x, y; } SVec2;
@@ -226,3 +226,4 @@ Obj *traceShot(Obj *shooter, s32 spread) {
     }
     return found;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx_;
 typedef struct {
     s32 type; u32 flags;
@@ -40,7 +40,7 @@ extern volatile u8 gfxTaskIdx;
 extern u8 gfxTaskAck0[];
 extern u8 gfxThreadStack[];
 extern u8 gfxMsgQueue[];
-extern ScMsg_ D_800A2728[];
+extern ScMsg_ gfxTaskMsgs[];
 
 /* Ends the display list with an end-DL and a sync command, records its size, fills the current
  * task descriptor for the RSP ucode, queues it, then flips to the other task slot. */
@@ -74,7 +74,7 @@ void submitGfxTask(Gfx_ *dl) {
     task->next = NULL;
     task->flags = 0x63;
     task->msgQ = gfxMsgQueue;
-    task->msg = &D_800A2728[gfxTaskIdx];
+    task->msg = &gfxTaskMsgs[gfxTaskIdx];
     task->framebuffer = gfxState.fb[gfxTaskIdx];
     osWritebackDCache(gfxState.gfx[gfxTaskIdx], dlWords);
     if (gfxFrameDone == 0) {
@@ -83,3 +83,4 @@ void submitGfxTask(Gfx_ *dl) {
     }
     gfxTaskIdx ^= 1;
 }
+

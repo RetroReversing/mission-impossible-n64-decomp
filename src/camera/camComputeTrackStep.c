@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -53,3 +53,4 @@ void camComputeTrackStep(s16 track) {
     (((Rec_func_80012224_temp_v1 *) temp_v1)->m18) = (f32) ((nextY - curY) / (f32) (((Rec_func_80012224_temp_a0 *) temp_a0)->m10));
     (((Rec_func_80012224_temp_v1 *) temp_v1)->m1C) = (f32) ((nextZ - curZ) / (f32) (((Rec_func_80012224_temp_a0 *) temp_a0)->m10));
 }
+

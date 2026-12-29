@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; u8 unk4; u8 unk5; } Font_;
 u8 *loadScrollTextBank(void);
 void freeScrollTextTasks(u8 *);
@@ -71,3 +71,4 @@ void runScrollingText(void) {
     runBlipScreen(0x113, 0x1E, 0x46);
     menuButtonLatch = 1;
 }
+

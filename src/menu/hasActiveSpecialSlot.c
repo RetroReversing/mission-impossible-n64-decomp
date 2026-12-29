@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u16 weaponCount;
 extern s16 weaponSlotTable[];
 extern u16 slotItem[];
@@ -26,3 +26,4 @@ extern u16 slotItem[];
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 objClearFlags();
 s32 floorHeightAt();
 /* When the object's def flag at 0x6E is set, clears the object's 0x2000 flag and stores its base offset at 0x82: the def value at 0x42 minus the height of its parent, or of the floor if it has no parent. */ void updateObjGroundOffset(void *obj)
@@ -22,3 +22,4 @@ s32 floorHeightAt();
     *((s16 *) (((char *) def) + 0x82)) = offset;
   }
 }
+

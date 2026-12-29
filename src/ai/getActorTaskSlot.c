@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 int taskIdOf(char *p);
 
 /* Returns the slot stored for this actor's task id in the task table at +0x18 of its task list (actor +0xC4). */

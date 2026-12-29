@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Finds the first entry in the slot table whose id matches and that is in use, and sets its flag byte to 1; entries with no data or another id are skipped. */ void markBankSlotById(u8 *table, s32 id) {
     s32 i;
     s32 flagOn;
@@ -25,3 +25,4 @@
         } while ((u16)i < *(u16 *)table);
     }
 }
+

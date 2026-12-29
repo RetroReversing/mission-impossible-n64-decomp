@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* adapted from similar verified C in voice_pick_slot in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct { s32 used; u8 pad4[0x40]; s32 prio; u8 pad48[0x28]; void *owner; s32 pad74; s32 key; u8 pad7c[0x22]; u16 active; u8 rest[0x130 - 0xA0]; } Ent;
 typedef struct { s32 pad0; s32 *keys; } Owner;
@@ -42,3 +42,4 @@ extern s32 audioVoiceCount;
     }
     return slotKey % audioVoiceCount;
 }
+

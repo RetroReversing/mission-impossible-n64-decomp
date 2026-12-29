@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void *allocSynParam();
 /* Queues an FX mix change for a voice, the same way as alSynSetPan: if the voice has a handler
  * and a parameter block can be allocated, the block gets type 0x10, the mix value (low byte),
@@ -50,3 +50,4 @@ void alSynSetFXMix(void *synth, void *voice, s32 pan)
     }
   }
 }
+

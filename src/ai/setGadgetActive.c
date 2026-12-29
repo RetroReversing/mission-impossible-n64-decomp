@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u16 curWeaponId;
 extern s16 weaponPower;
 extern s32 shooterFireCooldownFrames;
@@ -37,3 +37,4 @@ void setGadgetActive(s32 active) {
     }
     playerFlags &= 0xFFF7FFFF;
 }
+

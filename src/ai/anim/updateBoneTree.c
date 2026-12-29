@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec;
 typedef struct { f32 x, y, z, w; } Quat;
 typedef struct { s16 x, y, z; } SVec;
@@ -243,3 +243,4 @@ void updateBoneTree(Model *model, u16 boneIdx, Vec *origin) {
         }
     }
 }
+

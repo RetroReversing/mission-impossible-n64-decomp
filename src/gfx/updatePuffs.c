@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vert;
 typedef struct { s32 m[16]; } MtxL;
@@ -254,3 +254,4 @@ static inline void rotate(f32 m[4][4], f32 a, f32 b) {
     *dlPtr = g;
     buildCameraMatrices(dlPtr);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8008BC14 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D9F8 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005377C in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@ s32 randomUpTo(s32 scale);
     note[180] = value;
     return data + 1;
 }
+

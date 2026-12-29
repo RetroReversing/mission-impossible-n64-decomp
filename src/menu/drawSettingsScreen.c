@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s16 id; s16 x; s16 y; } Icon;
 typedef struct { s16 x0; s16 x1; s16 y0; s16 y1; } Rect16;
@@ -326,3 +326,4 @@ static inline u16 itemText(s32 menu, s32 item) { return menuItems[menu].subs[ite
     }
     submitGfxTask(g);
 }
+

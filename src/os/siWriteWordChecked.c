@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80056FB0 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80079C60 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800086E0 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -63,3 +63,4 @@ extern M2C_UNK D_A0000000;
     *(volatile u32 *)(addr | 0xA0000000U) = value;
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to alSynAllocFX in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008FA70 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001BB80 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -65,3 +65,4 @@ s32 fxSetParamIfType1(s32, s32, s32);
     synAppendCommandValue(*(s32 *)(synth + 0x30), 2, *(s32 *)(synth + 0x34) + recOffset + 0x20);
     return *(s32 *)(synth + 0x34) + recOffset + 0x20;
 }
+

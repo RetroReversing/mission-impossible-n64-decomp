@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s16 scriptStackTop(s32, s32);
 void menuSetEntryBits(s16, s8);
 
@@ -9,3 +9,4 @@ void menuSetEntryBits(s16, s8);
     entry = scriptStackTop(stack, 2);
     menuSetEntryBits((s16)entry, (s8)scriptStackTop(stack, 3));
 }
+

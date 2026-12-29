@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -50,3 +50,4 @@ void checkInteractorVarIndex(void *interactor, s32 varIndex) {
         engineError("SOOL Engine: the interactor doesn't know the variable you want to read or write.");
     }
 }
+

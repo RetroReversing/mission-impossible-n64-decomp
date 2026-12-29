@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void setObjHeading(void *, f32);
 s32 objClearFlags(void *, s32);
 extern s32 objFrameTime;
@@ -28,3 +28,4 @@ extern s32 objFrameTime;
     *(u16 *)(obj + 0x32) = (u16)(remaining - elapsed);
     setObjHeading(obj, *(f32 *)(obj + 0x44) + (*(f32 *)(obj + 0x40) * (f32)elapsed));
 }
+

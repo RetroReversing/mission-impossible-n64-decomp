@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to alSndpDelete in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setBankCacheCurrent in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setBankCacheCurrent in Supercross (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ extern s32 bankCache;
 /* Sets the current stamp of the bank cache, the value that new slot uses are timed against. */ void setBankCacheCurrent(s32 current) {
     setCacheStamp(bankCache, current);
 }
+

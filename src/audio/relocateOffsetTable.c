@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80073D50 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004D750 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007EE30 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -75,3 +75,4 @@ typedef s32 M2C_UNK32;
         } while (i < count);
     }
 }
+

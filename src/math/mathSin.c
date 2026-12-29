@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to sinh in Monaco Grand Prix (matched), with its names changed by decompdecomp */
 /* identical to mathSin in NBA LIVE 2000 (matched), with its names changed by decompdecomp */
 /* identical to mathSin in NHL 99 (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ void cordicSinCos(f64, f64 *, f64 *);
     }
     return result;
 }
+

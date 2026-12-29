@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to osEepromRead in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEepromRead in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047590 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
@@ -60,3 +60,4 @@ extern u8 __osEepPifRam[];
     __osSiRelAccess();
     return res;
 }
+

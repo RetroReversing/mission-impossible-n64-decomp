@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 objHasFlagBits(void *, s32);
 f32 wrapAngleDeg(f32);
 f32 atan2Rad(f32, f32);
@@ -76,3 +76,4 @@ s32 isWithinAimCone(void *shooter, void *targetPos, f32 *facing, s32 mode) {
     }
     return 1;
 }
+

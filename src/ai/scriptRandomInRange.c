@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 scriptStackTop(s32, s32);
 s32 randomNext(void);
 int abs(int);
@@ -16,3 +16,4 @@ int abs(int);
     value = scriptStackTop(script, 2) + (rnd % rangeSize);
     return (s16) abs(value);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern f64 D_80092030;
 extern f64 D_80092038;
 extern f64 D_80092040;
@@ -44,3 +44,4 @@ extern f64 D_80092048;
     sector = (aboveMin & belowMax) * 2;
     return sector;
 }
+

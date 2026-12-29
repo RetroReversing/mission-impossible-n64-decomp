@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void setObjFlag(void *, s32);
 void spawnBodyObj(void *);
 void attachObjBoundsTask(void *);
@@ -8,7 +8,7 @@ s32 initObjShape(void *, s32);
 s32 resetPlayerShooter(void *);
 s32 taskSetFlag(void *, s32, s32);
 s32 memset(void *, s32, s32);
-extern u8 *D_800861A0;
+extern u8 *pendingDeinitTask;
 extern u8 *taskPool;
 extern s16 taskCount;
 
@@ -22,9 +22,9 @@ extern s16 taskCount;
     kind = (s16)kindIn;
     subKind = (s16)subKindIn;
     if (*(u8 **)(parent + 4) == NULL) {
-        if (D_800861A0 != NULL) {
-            taskDeinit(D_800861A0);
-            D_800861A0 = NULL;
+        if (pendingDeinitTask != NULL) {
+            taskDeinit(pendingDeinitTask);
+            pendingDeinitTask = NULL;
         }
         task = taskPool + (taskCount << 7);
         taskCount += 1;
@@ -69,7 +69,7 @@ extern s16 taskCount;
             return;
         case 3:
             taskSetFlag(*(void **)task, 1, 1);
-            D_800861A0 = *(u8 **)task;
+            pendingDeinitTask = *(u8 **)task;
             memset(task, 0, 0x80);
             taskCount -= 1;
             return;

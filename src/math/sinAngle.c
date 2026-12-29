@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to sinAngle in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinAngle in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinAngle in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ extern u16 sinTable[];
   }
   return (s16) tableValue;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 objHasFlagBits(void *, s32);
 s32 getActorList(void);
@@ -49,3 +49,4 @@ take:
         setObjHeading(camTarget, heading);
     }
 }
+

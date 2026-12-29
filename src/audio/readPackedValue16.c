@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8008B520 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004E09C in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D24C in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
@@ -23,3 +23,4 @@
     *(s16 *)(dst + 166) = value;
     return src;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void setPairChannelMasks(s32, s16);
 extern s8 pairFirstSetting;
 extern s8 pairSecondSetting;
@@ -24,3 +24,4 @@ extern s8 pairSecondSetting;
     }
     setPairChannelMasks(2, channelBits);
 }
+

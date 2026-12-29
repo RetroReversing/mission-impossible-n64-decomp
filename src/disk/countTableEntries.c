@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Counts a table's entries: how many have the flag byte set or clear, how many link to another object, and the sum of their values. */ void countTableEntries(u8 *table, u16 *flaggedCount, u16 *unflaggedCount, u16 *linkedCount, s32 *valueSum, u16 *entryCount) {
     s32 i;
     u8 *entry;
@@ -27,3 +27,4 @@
         } while ((u32)(i & 0xFFFF) < *(u16 *)table);
     }
 }
+

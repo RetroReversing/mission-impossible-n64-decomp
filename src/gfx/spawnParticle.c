@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } SV3;
 typedef struct { u8 r, g, b; } Trio;
 typedef struct {
@@ -66,3 +66,4 @@ extern Rec *particlePool;
     }
     return p;
 }
+

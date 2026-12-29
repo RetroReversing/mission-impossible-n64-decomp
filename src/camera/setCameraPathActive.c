@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 f32 getCamYaw(void);
 s32 getPlayer(void);
 s32 getFrameCount(void);
@@ -10,12 +10,12 @@ extern s16 camPathActive;
 extern s32 idleTimer;
 extern s16 idleStage;
 extern s32 camPathStartFrame;
-extern f32 D_80093D6C;
+extern f32 shooterSpeedBoost;
 extern s32 gShooterVelocity;
 extern s32 D_80093D74;
 extern s32 D_80093D78;
-extern f32 D_80093D84;
-extern s32 D_80093D88;
+extern f32 camPathRefYaw;
+extern s32 shooterCamYawDelta;
 extern s32 shooterBoneAngle;
 extern s32 shooterLimbBend;
 extern s32 shooterTiltSetting;
@@ -75,11 +75,12 @@ void setCameraPathActive(s16 active) {
     }
     idleTimer = 0;
     idleStage = 0;
-    D_80093D88 = 0;
+    shooterCamYawDelta = 0;
     playerFlags &= ~0x10000;
     playerFlags &= ~0x20000;
     playerFlags &= ~0x40000;
-    D_80093D84 = getCamYaw();
+    camPathRefYaw = getCamYaw();
     camPathStartFrame = getFrameCount();
-    D_80093D6C = 1.0f;
+    shooterSpeedBoost = 1.0f;
 }
+

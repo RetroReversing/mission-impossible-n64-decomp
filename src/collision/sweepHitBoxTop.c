@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { s16 minX, minY, minZ, maxX, maxY, maxZ; u16 flags; } Box;
 typedef struct { V start; V end; V ab; V p24; V p30; V p3C; s16 face; s16 p4A; f32 p4C[3]; V hit; f32 dx, dy, dz; f32 p70; f32 slopeY; f32 p78; f32 p7C[3]; f32 ang; f32 len; } Sweep;
@@ -26,3 +26,4 @@ V sweepHitBoxTop(Box *box, Sweep *sweep) {
     }
     return out;
 }
+

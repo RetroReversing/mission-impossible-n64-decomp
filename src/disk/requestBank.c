@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u16 id; u8 b2; u8 b3; u32 time; void *ptr; s32 fC; } Ent;
 typedef struct { u16 n; u32 t; Ent *e; } Tab;
 typedef struct { s32 name; s32 pad4; u32 n; s32 *list; } Bank;
@@ -68,3 +68,4 @@ u16 requestBank(u32 id) {
     }
     return slot;
 }
+

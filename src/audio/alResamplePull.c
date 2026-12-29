@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to alResamplePull in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E720 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001A300 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -7533,3 +7533,4 @@ s32 alResampleParam(void *filter, s32 paramID, void *param);
 
     return cmd;
 }
+

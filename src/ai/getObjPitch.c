@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Returns the 16-bit angle stored at offset 0x48 of an object, the field after its heading. */ s16 getObjPitch(void *obj) {
     return (s16) (s32) M2C_FIELD(obj, f32 *, 0x48);
 }
+

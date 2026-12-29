@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80058BB8 in Milos_Astro_Lanes (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80074D8C in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80080F10 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@
         } while (remaining != -1);
     }
 }
+

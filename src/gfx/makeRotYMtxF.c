@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s16 cosAngle(s32);
 s16 sinAngle(s32);
 
@@ -51,3 +51,4 @@ static inline f32 sine(f32 a) {
     *mtx++ = 0.0f;
     *mtx++ = 1.0f;
 }
+

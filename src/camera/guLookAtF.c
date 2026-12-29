@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Builds a column-major view matrix in mf that looks from the eye point at
    the target point, with the up vector orienting the camera's roll. */
 void guLookAtF(float mf[4][4], float xEye, float yEye, float zEye,
@@ -55,3 +55,4 @@ void guLookAtF(float mf[4][4], float xEye, float yEye, float zEye,
     mf[2][3] = 0;
     mf[3][3] = 1;
 }
+

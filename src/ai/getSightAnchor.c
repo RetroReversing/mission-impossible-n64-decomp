@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8001D410 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002FC54 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004186C in MS. PAC-MAN MM (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ extern M2C_UNK sightAnchor;
 /* Returns the address of the sight anchor global, used by updateObjPhysics. */ M2C_UNK *getSightAnchor(void) {
     return &sightAnchor;
 }
+

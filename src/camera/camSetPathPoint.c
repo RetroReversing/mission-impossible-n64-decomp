@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void applyCameraMode(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, viewFovDeg;
 extern u16 camMode;
@@ -41,3 +41,4 @@ void camSetPathPoint(void *target, s16 pointIdx, s16 flagsOverride, u8 useOverri
     } }
     applyCameraMode();
 }
+

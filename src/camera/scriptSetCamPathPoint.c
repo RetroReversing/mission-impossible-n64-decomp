@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getActor(void *);
 int getInteractorList(char *);
 void camSetPathPoint(s32, s16, s16, s32);
@@ -18,3 +18,4 @@ s16 scriptStackTop(s32, s32);
     flagsOverride = scriptStackTop(stack, 4);
     camSetPathPoint(target, (s16)pointIdx, flagsOverride, 1);
 }
+

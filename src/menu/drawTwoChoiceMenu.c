@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s16 a, b, c; } Tri;
 typedef struct { u16 id; u8 flags; u8 pad[5]; } Item;
 extern Tri menuBlips[];
@@ -48,3 +48,4 @@ void drawText(s32 *, s16, s16, s32, s32);
     }
     submitGfxTask(dl);
 }
+

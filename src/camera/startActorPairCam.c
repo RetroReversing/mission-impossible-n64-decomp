@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void applyCameraMode(void);
 extern f32 viewOrigin, viewOriginY, viewOriginZ, savedViewX, savedViewY, savedViewZ, viewFovDeg;
 extern u16 camMode;
@@ -42,3 +42,4 @@ extern Act *pairActorA, *pairActorB; extern s32 pairActorSavedWord; extern f32 D
     playAnim(actorB->m4, 0x2E, 0, 10);
     applyCameraMode();
 }
+

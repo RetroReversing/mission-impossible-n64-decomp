@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern struct { f32 value; } camState;
 extern f32 camPosY;
 extern f32 camPosZ;
@@ -31,3 +31,4 @@ extern u8 camObjFollowFlag;
     camPosY = y;
     camPosZ = z;
 }
+

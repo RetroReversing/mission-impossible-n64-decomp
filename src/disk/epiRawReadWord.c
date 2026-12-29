@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void debugAssertFail(void *, void *, s32);
 extern s32 D_80093524;
 extern s32 D_80093528;

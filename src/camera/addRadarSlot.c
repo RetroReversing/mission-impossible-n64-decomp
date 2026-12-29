@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 *obj; u16 id; s16 val; s32 param; u16 flags; s16 blipIdx; } Slot;
 extern Slot weaponRecords[];
 extern u16 weaponCount;
@@ -33,3 +33,4 @@ void rebuildSlotRings(void);
     if (weaponRecords[i].val >= 100) weaponRecords[i].val = 99;
     rebuildSlotRings();
 }
+

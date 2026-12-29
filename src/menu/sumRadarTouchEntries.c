@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u16 a; u16 b; } Pair;
 u16 radarTouchBlip(s16);
 void radarGetBlipEntry(s16, u16, Pair **);

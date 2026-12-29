@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to _loadOutputBuffer in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EF48 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001AB38 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -8275,3 +8275,4 @@ f32 runModulator(ALDelay *d, s32 count);
 
     return cmd;
 }
+

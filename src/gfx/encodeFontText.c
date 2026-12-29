@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Converts text in place to the game's font codes. Text between ~ markers has letters mapped to glyph codes, the markers become -1, and $ becomes a newline. */
 void encodeFontText(s8 *text) {
     s32 inQuote;
@@ -40,3 +40,4 @@ void encodeFontText(s8 *text) {
         } while (*cursor != 0);
     }
 }
+

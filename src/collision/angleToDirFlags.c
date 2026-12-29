@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern f64 D_80091910;
 
 /* Maps an angle in degrees to one of eight direction bits; 0x8 for north-ish (around 0), then clockwise-ordered bits by 45-degree sectors. */ s32 angleToDirFlags(f32 angleDeg) {
@@ -28,3 +28,4 @@ extern f64 D_80091910;
     }
     return 0x10;
 }
+

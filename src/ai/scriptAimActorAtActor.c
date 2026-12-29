@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void setObjHeading(void *, f32);
 s32 findInteractor(s32, s32);
 s32 getActor(void *);
@@ -32,3 +32,4 @@ extern f64 D_80092638;
     }
     turnToAngle(fromActor, (s16) (s32) heading, turnSpeed);
 }
+

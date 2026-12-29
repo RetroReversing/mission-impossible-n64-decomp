@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 findInteractor(s32, s16);
 s32 getActor(s32);
 s32 getInteractorList(void *);
@@ -22,3 +22,4 @@ s16 scriptPlaySound(void *obj, s32 script) {
     soundId = scriptStackTop(script, 3) & 0xFFFF;
     return (s16)playSoundAt(soundId, srcActor, scriptStackTop(script, 4) & 0xFFFF);
 }
+

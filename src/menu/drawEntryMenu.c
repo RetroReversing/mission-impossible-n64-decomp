@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 addMenuOffset(s32, s32);
 s32 getString(s32);
 void drawTextInBox(s32, s32, s32, s16, s32, s32);
@@ -69,3 +69,4 @@ extern u8 menuSelIndex;
     drawMenuHeading(&dl, addMenuOffset(titleId, *(u16 *)((u8 *)&menuTitles + (menuSelIndex * 6))));
     submitGfxTask(dl);
 }
+

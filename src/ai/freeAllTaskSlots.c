@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void freeTaskTable(void *);
 int getTaskSlotCount(char *);
 void freeTaskSlot(s32);
@@ -17,3 +17,4 @@ extern s8 taskSlots;
     }
     freeTaskTable(table);
 }
+

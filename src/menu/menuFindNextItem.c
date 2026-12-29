@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* One menu item: id is 0 at the end of the list; flags bit 0 means already used, bit 7 means it is a one-shot item. */
 typedef struct MenuItem { u16 id; u8 flags; u8 pad[0x11]; } MenuItem;
 

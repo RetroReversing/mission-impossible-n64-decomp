@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8005AD90 in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007DB70 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077D40 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -89,11 +89,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern s32 __osPiAccessQueueEnabled;
-extern M2C_UNK D_800A63B0;
+extern M2C_UNK piAccessMsgBuf;
 extern M2C_UNK __osPiAccessQueue;
 
 /* Enables PI access queueing and creates the queue holding one token, so the first acquirer can proceed. */ void initPiAccessQueue(void) {
     __osPiAccessQueueEnabled = 1;
-    osCreateMesgQueue(&__osPiAccessQueue, &D_800A63B0, 1);
+    osCreateMesgQueue(&__osPiAccessQueue, &piAccessMsgBuf, 1);
     osSendMesg(&__osPiAccessQueue, 0, 0);
 }
+

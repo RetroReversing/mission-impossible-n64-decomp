@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 soundSlots;
 extern s32 soundSlotOwner;
 extern u16 soundSlotId;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to osSpTaskStartGo in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80081B4C in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -65,3 +65,4 @@ void spWriteStatus(u32 value);
     } while (spIsDmaBusy() != 0);
     spWriteStatus(0x125);
 }
+

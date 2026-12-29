@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,7 +27,7 @@ extern s32 wallSlotList;
 extern s32 slotScratchPoolA;
 extern s32 slotBufferB;
 extern s32 activeSlotVtxBuf;
-extern s8 D_80093D20;
+extern s8 slotBufferToggle;
 extern s8 wallSlotCount;
 
 /* Allocates and clears the collision slot pools for the given number of slots, and resets the slot counters. */ void collisionSlotsInit(s32 count) {
@@ -42,7 +42,8 @@ extern s8 wallSlotCount;
     tempPool = taskAlloc(slotPoolCount << 6);
     slotBufferB = tempPool;
     D_80093D08 = 0;
-    D_80093D20 = 0;
+    slotBufferToggle = 0;
     activeSlotVtxBuf = tempPool;
     wallSlotCount = 0;
 }
+

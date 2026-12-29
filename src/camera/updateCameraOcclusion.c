@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0x12]; u8 a12; u8 a13; u8 p14[4]; V pos; } O;
 s32 objHasFlagBits(void *, s32);
@@ -35,3 +35,4 @@ typedef struct { u8 p0[0x74]; s8 flag; u8 p75[0x23]; V pos; u8 pa4[0xB4]; O *t[2
     actorList++; i++;
     }
 }
+

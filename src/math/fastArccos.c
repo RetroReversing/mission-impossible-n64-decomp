@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u16 arccosTable[];
 
 extern f64 arccosScaleNegSide;
@@ -18,3 +18,4 @@ f32 fastArccos(f32 x) {
     }
     return arccosTable[(u16)(u32)(x * 4095.0f)] * arccosScale;
 }
+

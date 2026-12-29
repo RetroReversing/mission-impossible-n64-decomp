@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to runModulator in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F4DC in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001B0CC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -94,3 +94,4 @@ extern f64 modUnit;
   phase = ((f64) triangle) - modUnit;
   return (*((f32 *) (((char *) mod) + 0x1C))) * ((f32) phase);
 }
+

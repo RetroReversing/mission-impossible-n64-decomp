@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 listGet(void *, s32);
 int listCount(char *);
 int taskIdOf(char *);
@@ -37,3 +37,4 @@ s32 findTaskVirtualValue(s8 *obj, s32 taskId, s32 valueKey) {
     }
     return findVirtualElement(listGet(obj + 0x24, entryIdx - 1), valueKey & 0xFFFF) & 0xFFFF;
 }
+

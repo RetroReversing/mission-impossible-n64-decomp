@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void silenceIdleVoices(void);
 void freeMenuDataBlock(void);
 void freeMenuTaskHandle(void);
@@ -40,3 +40,4 @@ loop_3:
     runStage(*(s32 *)((s8 *)&menuDefs + off0) + off1, 1, 1);
     goto loop_3;
 }
+

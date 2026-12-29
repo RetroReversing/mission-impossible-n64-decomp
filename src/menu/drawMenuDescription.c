@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 pad0[3]; u16 text; u16 padE; s32 pad10; } Item;
 typedef struct { Item *items; s32 pad4[4]; } Menu;
 typedef struct { u16 title; u16 pad2[2]; } Title;
@@ -62,3 +62,4 @@ static inline u8 hasText(u8 menu, u8 item) {
     }
     return 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 loadSaveSlot(s32, void *);
 void memset(void *, s32, s32);
 extern u8 eepromPresent;
@@ -24,3 +24,4 @@ extern s32 saveSlotState[];
         } while (slot < 4);
     }
 }
+

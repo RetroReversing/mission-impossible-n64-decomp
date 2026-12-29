@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx_;
 extern s32 gfxExtraDisplayList[];
 extern Gfx_ *gfxDlBuf[];
@@ -16,3 +16,4 @@ Gfx_ *beginFrameDl(void) {
     if (gfxExtraDisplayList[0]) { Gfx_ *_g = dl++; _g->w0 = 0x06000000; _g->w1 = gfxExtraDisplayList[0]; }
     return dl;
 }
+

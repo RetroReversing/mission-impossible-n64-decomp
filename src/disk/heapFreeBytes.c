@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern void *heapHead;
 
 /* Sums the sizes of the free blocks in the heap list (a block is free when the flag byte at +8 is 0) and returns the total in bytes. */ s32 heapFreeBytes(void) {
@@ -21,3 +21,4 @@ extern void *heapHead;
     } while (block != NULL);
     return freeBytes;
 }
+

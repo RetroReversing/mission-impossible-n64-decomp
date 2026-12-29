@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { void *obj; u16 kind; u8 pad[10]; } Slot;
 extern u16 weaponCount;
 extern u16 lastActiveSlot;
@@ -35,3 +35,4 @@ void removeSlotOfKind(u16 kind) {
         }
     }
 }
+

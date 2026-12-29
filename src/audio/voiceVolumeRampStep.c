@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Runs a volume ramp: each pass adds the step to the accumulator, carries whole 64-unit
  * steps into the level (rising or falling by the direction flag, clamped to 0..0x7F), and
  * stops once the time counter reaches the end time. */

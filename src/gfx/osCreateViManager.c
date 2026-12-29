@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80028DC0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateViManager in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AC2A0 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
@@ -87,3 +87,4 @@ static void viMgrMain(void *arg);
         osSetThreadPri(0, savedPri);
     }
 }
+

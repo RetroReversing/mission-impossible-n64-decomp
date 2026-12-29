@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80005CCC in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F06C in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80005454 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
@@ -22,3 +22,4 @@ extern void *animCache;
 /* Evicts stale entries from the animation cache by calling cacheEvictStale on animCache. */ void evictStaleAnimCache(void) {
     cacheEvictStale(animCache);
 }
+

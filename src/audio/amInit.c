@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink_;
 typedef struct { ALLink_ node; u32 startAddr; u32 lastFrame; s8 *ptr; } AMDMABuffer_;
 typedef struct { u8 initialized; AMDMABuffer_ *firstUsed; AMDMABuffer_ *firstFree; } AMDMAState_;
@@ -22,14 +22,14 @@ extern s32 audioThreadMain();
 extern s32 initAudioDriveAndGetLoader();
 extern s32 amInitialized;
 extern AMDMAState_ amDma;
-extern u32 amMinFrameSamples, D_800A51A0, D_800A51A4, D_800A51A8;
+extern u32 amMinFrameSamples, amSamplesPerFrame, D_800A51A4, D_800A51A8;
 extern Queue_ amDmaMesgQueue;
 extern void *amSched;
 extern AMDMABuffer_ *amDmaBufs;
 extern void *amDmaMesgs;
 extern void *D_800A51D4;
 extern s32 amBufLen;
-extern s32 D_800A51DC;
+extern s32 amSampleSlack;
 extern AMAudioMgr_ amMgr;
 
 /* Sets up the audio manager: stores the scheduler and buffer length, sizes the DMA and output buffers from the output rate and frame rate, initialises the synth, creates the message queues and starts the audio thread (once). */
@@ -41,9 +41,9 @@ void amInit(void *sched, SynConfig_ *c, s32 pri, AMConfig_ *amc, s32 numBufs, s3
     amSched = sched;
     amBufLen = bufLen;
     if (amc->outputRate < 0x5622) {
-        D_800A51DC = 0x50;
+        amSampleSlack = 0x50;
     } else {
-        D_800A51DC = 0xF0;
+        amSampleSlack = 0xF0;
     }
     c->dmaproc = &initAudioDriveAndGetLoader;
     c->outputRate = osAiSetFrequency(amc->outputRate);
@@ -51,15 +51,15 @@ void amInit(void *sched, SynConfig_ *c, s32 pri, AMConfig_ *amc, s32 numBufs, s3
     amDmaMesgs = alHeapDBAlloc(0, 0, c->heap, 1, numBufs * 0x30);
     D_800A51D4 = alHeapDBAlloc(0, 0, c->heap, 1, numBufs * 8);
     fsize = (f32) amc->framesPerField * c->outputRate / (f32) fps;
-    D_800A51A0 = (s32) fsize;
-    if (D_800A51A0 < fsize) {
-        D_800A51A0++;
+    amSamplesPerFrame = (s32) fsize;
+    if (amSamplesPerFrame < fsize) {
+        amSamplesPerFrame++;
     }
-    if (D_800A51A0 & 0xF) {
-        D_800A51A0 = (D_800A51A0 & ~0xF) + 0x10;
+    if (amSamplesPerFrame & 0xF) {
+        amSamplesPerFrame = (amSamplesPerFrame & ~0xF) + 0x10;
     }
-    amMinFrameSamples = D_800A51A0 - 0x10;
-    D_800A51A4 = D_800A51A0 + D_800A51DC + 0x10;
+    amMinFrameSamples = amSamplesPerFrame - 0x10;
+    D_800A51A4 = amSamplesPerFrame + amSampleSlack + 0x10;
     alInit(amMgr.g, c);
     amDmaBufs[0].node.prev = 0;
     amDmaBufs[0].node.next = 0;

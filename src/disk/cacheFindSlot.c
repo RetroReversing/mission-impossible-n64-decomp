@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u16 id; u8 pinned; u8 unk3; u32 lastUsed; void *data; s32 unkC; } CacheEnt;
 typedef struct { u16 n; u32 t; CacheEnt *e; } CacheTab;
 s32 getFrameCount(void);
@@ -32,3 +32,4 @@ s32 cacheFindSlot(CacheTab *t, u16 id) {
     if (slot != 0xFFFF) t->e[slot].lastUsed = getFrameCount();
     return slot;
 }
+

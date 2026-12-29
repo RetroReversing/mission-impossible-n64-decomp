@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -37,3 +37,4 @@ void scriptResetInteractorTask(void *obj, M2C_UNK stack) {
         actorInitTask(M2C_FIELD(actor, s32 *, 4), scriptStackTop(stack, 3), 0);
     }
 }
+

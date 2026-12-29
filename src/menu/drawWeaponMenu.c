@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x6A]; u16 id; } Obj;
 typedef struct { Obj *obj; u16 kind; s16 count; s32 w8; u16 hC; s16 icon; } Slot;
 s32 getSlotFont(void);
@@ -39,9 +39,9 @@ extern s16 liveSlotRingPos;
 extern u16 lastActiveSlot;
 extern u8 stageByte;
 extern s16 D_8008941E;
-extern s16 D_80089420;
-extern s16 D_80089422;
-extern s16 D_80089424;
+extern s16 weaponMenuFocusEmpty;
+extern s16 stageCamTrackToggle;
+extern s16 stageCamTrackApplied;
 extern u16 activeWeaponSlot;
 extern u16 D_80093F12[3];
 extern u16 D_80093F18[3];
@@ -98,8 +98,8 @@ void drawWeaponMenu(s32 dl) {
     radarLoadBlip(0x67);
     radarLoadBlip(2);
     if (stageByte != 0) {
-        if (D_80089422 == 0) {
-            if (D_80089424 == 0) {
+        if (stageCamTrackToggle == 0) {
+            if (stageCamTrackApplied == 0) {
                 setRangeSquared(0);
                 setAimRange(16000.0f);
                 if (savedCamState == 0) {
@@ -107,9 +107,9 @@ void drawWeaponMenu(s32 dl) {
                 }
                 radarSetCenterBody(0);
                 setCameraTrack(1);
-                D_80089424 = 1;
+                stageCamTrackApplied = 1;
             }
-        } else if (D_80089424 == 0) {
+        } else if (stageCamTrackApplied == 0) {
             setRangeSquared(0);
             setAimRange(16000.0f);
             if (savedCamState == 0) {
@@ -117,14 +117,14 @@ void drawWeaponMenu(s32 dl) {
             }
             radarSetCenterBody(0);
             setCameraTrack(2);
-            D_80089424 = 1;
+            stageCamTrackApplied = 1;
         }
         if (getButtonsPressed() & 0x4000) {
-            D_80089424 = 0;
-            if (D_80089422 == 0) {
-                D_80089422 = 1;
+            stageCamTrackApplied = 0;
+            if (stageCamTrackToggle == 0) {
+                stageCamTrackToggle = 1;
             } else {
-                D_80089422 = 0;
+                stageCamTrackToggle = 0;
             }
         }
     } else if (menuState != 0) {
@@ -133,15 +133,15 @@ void drawWeaponMenu(s32 dl) {
             D_8008941E = 0xFF;
             menuState = 0;
             liveSlotRingPos = 0;
-            D_80089420 = 1;
+            weaponMenuFocusEmpty = 1;
         }
         if (getGameLockFlag() == 0) {
             sort_slots();
             if (getButtonsPressed() & 0x4000) {
-                if (D_80089420 == 1) {
+                if (weaponMenuFocusEmpty == 1) {
                     emptySlotRingPos++;
                 } else {
-                    D_80089420 = 1;
+                    weaponMenuFocusEmpty = 1;
                 }
                 if (emptySlotRingPos >= emptySlotRingLen) {
                     emptySlotRingPos = 0;
@@ -149,10 +149,10 @@ void drawWeaponMenu(s32 dl) {
                 selectedSlot = emptySlotRing[emptySlotRingPos];
             }
             if ((getButtonsPressed() & 4) && liveSlotRingLen != 0) {
-                if (D_80089420 == 0) {
+                if (weaponMenuFocusEmpty == 0) {
                     liveSlotRingPos++;
                 } else {
-                    D_80089420 = 0;
+                    weaponMenuFocusEmpty = 0;
                 }
                 if (liveSlotRingPos >= liveSlotRingLen) {
                     liveSlotRingPos = 0;
@@ -170,13 +170,13 @@ void drawWeaponMenu(s32 dl) {
                         menuResetFrame = getFrameCount();
                         D_8008941E = 0xFF;
                         menuState = 0;
-                        D_80089420 = 1;
+                        weaponMenuFocusEmpty = 1;
                     } else {
                         liveSlotRingPos = 0;
                         lastActiveSlot = activeWeaponSlot = selectedSlot;
                         menuResetFrame = getFrameCount();
                         D_8008941E = 0xFF;
-                        D_80089420 = 1;
+                        weaponMenuFocusEmpty = 1;
                         menuState = 0;
                         if (weaponRecords[lastActiveSlot].kind == 0x19) {
                             setRangeSquared(0);
@@ -206,7 +206,7 @@ void drawWeaponMenu(s32 dl) {
                     D_8008941E = 0xFF;
                     menuState = 0;
                     liveSlotRingPos = 0;
-                    D_80089420 = 1;
+                    weaponMenuFocusEmpty = 1;
                 }
             }
         }
@@ -295,7 +295,7 @@ void drawWeaponMenu(s32 dl) {
             D_8008941E = 0xFF;
             menuState = 0;
             liveSlotRingPos = 0;
-            D_80089420 = 1;
+            weaponMenuFocusEmpty = 1;
             menuRestartReq = 0;
         }
         selectedSlot = activeWeaponSlot;
@@ -330,3 +330,4 @@ void drawWeaponMenu(s32 dl) {
         }
     }
 }
+

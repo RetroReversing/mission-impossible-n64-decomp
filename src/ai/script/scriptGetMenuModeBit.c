@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80068458 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80227298_code_80222D60 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003EA28 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ s32 getMenuModeBit();                                /* extern */
 /* Script value: the flag bit for the current menu mode (1, 2 or 4), or 0 for other modes. */ s32 scriptGetMenuModeBit(void) {
     return getMenuModeBit() & 255;
 }
+

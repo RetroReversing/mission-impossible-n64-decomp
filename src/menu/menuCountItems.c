@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s16 *menuPartTable[]; extern s16 menuSelTable[][10]; extern u8 menuPartIndex, menuSelIndex;
 typedef struct { s16 v[10]; } Row;
 
@@ -16,3 +16,4 @@ s16 menuCountItems(u8 useSelTable) {
     while (((s16 (**)[10])menuPartTable)[menuSelIndex][menuPartIndex][count++] != -1);
     return count - 2;
 }
+

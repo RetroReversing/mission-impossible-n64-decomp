@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { s32 f0; u8 p4[0xC]; s32 f10; u8 p14[0x30]; s32 f44; u8 p48[0x56]; u16 f9E; u8 pA0[0x90]; } AudioVoice;
 s32 startVoice(AudioVoice *, s32, s32, s32, s32);
 extern s32 audioVoiceCount;
@@ -55,3 +55,4 @@ done:
     voiceDefaultParam = soundBankBase;
     return result;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void radarGetBlipPos(s16, u16 *, u16 *);
 s32 radarLoadBlip(s16);
 s32 radarCenterBlip(s16);
@@ -26,3 +26,4 @@ s32 radarGetBlipEntry(s16, s32, void *);
         *(u16 *)((s8 *)obj + 0x16) = (u16) ((s32) (*(u16 *)((s8 *)obj + 0x16) << 0x10) >> 0x11);
     }
 }
+

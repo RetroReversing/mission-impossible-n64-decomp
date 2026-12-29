@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 getInteractorList(char *);
 s32 scriptStackTop(s32, s32);
 void *findInteractor(s32, s32);
@@ -21,3 +21,4 @@ void scriptSetInteractorVelocity(void *task, s32 scriptStack) {
     vy = (s16)scriptStackTop(scriptStack, 4);
     setObjVelocity(actor, vx, vy, (s16)scriptStackTop(scriptStack, 5));
 }
+

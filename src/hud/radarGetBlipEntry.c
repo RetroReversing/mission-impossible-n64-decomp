@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct RadarBlipHdr { u16 count; u16 flags; s32 off[1]; } RadarBlipHdr;
 typedef struct RadarBlipSlot { RadarBlipHdr *hdr; s32 p4; s32 p8; } RadarBlipSlot;
 extern RadarBlipSlot *radarBlipSlots;
@@ -20,3 +20,4 @@ void radarGetBlipEntry(s16 slotIndex, s32 entryIndex, void **entryOut) {
     if (hdr->count >= n) *entryOut = (u8 *)hdr + offsets[n];
     else *entryOut = NULL;
 }
+

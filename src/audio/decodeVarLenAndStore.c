@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* Reads a 1- or 2-byte packed value from src (a set high bit marks the two-byte form) and stores it at obj+0xA4. Returns the advanced src. */
 void *decodeVarLenAndStore(void *obj, u8 *src)
 {

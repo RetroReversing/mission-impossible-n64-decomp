@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 pathMaxLen;
 typedef struct { u8 pad[0xC]; u16 *list; u16 count; u16 pos; } Q_t;
 
@@ -19,3 +19,4 @@ typedef struct { u8 pad[0xC]; u16 *list; u16 count; u16 pos; } Q_t;
         memcpy(path->list, newList, path->count * 2);
     }
 }
+

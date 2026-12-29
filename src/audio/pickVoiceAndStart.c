@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008C540 in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to soundPickVoice in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 startVoice(u8 *arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4);

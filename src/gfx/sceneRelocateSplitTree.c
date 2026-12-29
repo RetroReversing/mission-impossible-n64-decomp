@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct SceneNode { s32 child0; s32 child1; s16 kind; s32 next; } SceneNode;
 extern s32 sceneBase;
 extern SceneNode *sceneSplitTree;
@@ -46,3 +46,4 @@ void sceneRelocateSplitTree(void) {
         }
     }
 }
+

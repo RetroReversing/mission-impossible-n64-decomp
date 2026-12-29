@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s16 cosAngle(s32);
 extern f64 radTrigConsts[6];
 /* Returns the cosine of an angle in radians, wrapping it into one turn and reading cosAngle() from the 16-bit angle table. */ f32 cosRad(f32 angle) {

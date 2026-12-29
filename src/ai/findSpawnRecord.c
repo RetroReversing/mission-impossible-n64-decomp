@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s16 spawnTable;
 /* Finds the 18-byte record in spawnTable whose leading 16-bit id matches. The table ends at a -1 id. Returns a pointer to the record, or (void *)-1 if there is none. */ void *findSpawnRecord(s16 id) {
  s16 index;

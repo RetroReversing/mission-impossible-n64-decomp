@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 s16 cosAngle(s32);
 void rotateVec2Deg(f32, f32 *, f32 *);
@@ -46,3 +46,4 @@ s32 isInCone(f32 halfAngleDeg, s16 originX, s16 originZ, f32 facingDeg, s16 targ
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80086490 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80062270 in MGAH VOL1 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800959B0 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@ void memset(void *dst, s32 value, s32 size);
 
 /* Fill size bytes at dst with the low byte of value. */
 /* Fills size bytes at dst with the low byte of value. */ void fillBytes(void *dst, s32 size, s32 value) { memset(dst, value, size); }
+

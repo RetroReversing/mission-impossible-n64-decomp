@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct Slot {
     u8 pad0[0x18];
     void *owner;
@@ -45,3 +45,4 @@ void releaseCollisionSlot(s16 slotIdx) {
         slotPool[slotIdx].flag = 0;
     }
 }
+

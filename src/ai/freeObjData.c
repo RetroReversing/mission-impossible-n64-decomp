@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void freeObjTaskTable(void *);
 void freeObjTaskBuffer(void *);
 void freeObjTaskPoolEntry(void *);
@@ -39,3 +39,4 @@ void freeObjData(void *obj) {
     *(u16 *) ((u8 *) obj + 0x68) = 0xFFFF;
     *(u16 *) ((u8 *) obj + 0x6A) = 0xFFFF;
 }
+

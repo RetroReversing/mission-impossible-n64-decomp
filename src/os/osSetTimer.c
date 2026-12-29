@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8007E060 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetTimer in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001D040 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -91,3 +91,4 @@ extern void __osSetTimerIntr(OSTime);
 
     return 0;
 }
+

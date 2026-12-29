@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u8 pad40[0x40]; s32 voiceTag; s32 priority; u8 pad48[0x2c]; s32 voiceParam; u8 pad78[0x3c]; u8 arg1; u8 arg2; } OpState;
 extern s32 pickVoiceAndStart(s32 soundId, s32 soundArg1, s32 soundArg2, s32 reuseSameSound, s32 requestedPriority);
 extern u8 *audioChans;
@@ -42,3 +42,4 @@ u8 *playSoundOpcode(OpState *state, u8 *script)
     }
     return script;
 }
+

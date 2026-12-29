@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to releaseActorResource (matched), with its names changed by decompdecomp */
 void requestItemBank(s32); void preloadBank(s32); void loadActorBankFromCache(s32);
 /* Loads the bank for an actor according to its load mode at offset 0x12: a bank from the actor's data, an item bank by slot, or the cached bank. */ void loadActorBank(void *actor) {

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to alMainBusNew in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -29,3 +29,4 @@ extern M2C_UNK synAppendCommandValue;
     M2C_FIELD(bus, s32 *, 0x18) = arg2;
     M2C_FIELD(bus, s32 *, 0x1C) = arg1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x12]; s8 type; u8 pad13[5]; f32 posX; f32 posY; f32 posZ; u8 tail[0x5C]; } EffectObj;
 s16 scriptStackTop(void *, s32);
 s32 getSpot(void *, s32);
@@ -31,3 +31,4 @@ void scriptSpawnEffect(void *owner, void *stack) {
         spawnObjEffect(actor, scriptStackTop(stack, 3), scriptStackTop(stack, 4) - 2, scriptStackTop(stack, 5), scriptStackTop(stack, 6));
     }
 }
+

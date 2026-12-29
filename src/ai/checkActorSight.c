@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } VecF;
 typedef struct { u8 pad0[0x18]; s16 x, y, z; } Place;
 typedef struct { s32 id; Place *place; u8 pad8[0xA]; u8 kind; u8 pad13[5]; f32 x, y, z; u8 pad24[0x20]; f32 angle; } Actor;
@@ -66,3 +66,4 @@ s32 checkActorSight(void *script, s32 argBase) {
     }
     return 0;
 }
+

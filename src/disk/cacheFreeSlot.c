@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 void taskPoolFree(s32, s32);
 
 /* Frees the cached data in one slot of a cache table and clears the slot. Empty slots are left alone. */

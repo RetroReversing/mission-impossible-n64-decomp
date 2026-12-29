@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 int getBankEntryCount(char *);
 s32 cacheCreateTable(u16, s32);
 void *getSceneBase(void);
@@ -57,3 +57,4 @@ void initItemBounds(void)
     }
   }
 }
+

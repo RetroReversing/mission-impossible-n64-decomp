@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern u8 numControllers;
 extern s32 rumbleInitResult;
 
@@ -9,3 +9,4 @@ extern s32 rumbleInitResult;
     }
     return 1;
 }
+

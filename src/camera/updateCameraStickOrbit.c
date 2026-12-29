@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 m0C; f32 m10; f32 m14; u8 p18[48]; f32 m48; u8 p4C[20]; f32 m60; u8 p64[4]; f32 m68; u8 p6C[4]; f32 m70; u8 p74[28]; s32 m90; u8 p94[2]; s16 m96; u8 p98[12]; f32 mA4; f32 mA8; f32 mAC; } Cam;
 typedef struct { f32 x, y, z; f32 lo; f32 type; f32 hi; s32 pad18; s32 w; u8 p20[0xC]; } T;
 u16 getButtonsPressed(void);
@@ -132,3 +132,4 @@ static inline void set_yaw(void) {
     camState.m70 = (camState.m68 + 7.0f) / 62.0f;
     set_yaw();
 }
+

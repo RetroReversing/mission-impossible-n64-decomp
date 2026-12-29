@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 u16 getButtonsPressed(void);
 s32 menuInputReady(void);
 u8 menuIsActive(void);
@@ -14,3 +14,4 @@ s32 scriptMenuDismissed(void) {
     }
     return -1;
 }
+

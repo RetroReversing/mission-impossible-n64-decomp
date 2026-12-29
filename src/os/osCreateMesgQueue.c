@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to osCreateMesgQueue in POWER RANGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007CBA0 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80083FF0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -99,3 +99,4 @@ extern M2C_UNK __osThreadTail;
     M2C_FIELD(mq, s32 *, 0x10) = msgCount;
     M2C_FIELD(mq, s32 *, 0x14) = msgBuf;
 }
+

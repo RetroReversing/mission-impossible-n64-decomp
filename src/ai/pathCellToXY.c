@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
 extern s32 pathGridCols;
@@ -16,3 +16,4 @@ void pathCellToXY(s32 cellIndex, s16 *outX, s16 *outY) {
     *outX = (s16)(cellIndex % *cols);
     *outY = (s16)(cellIndex / *cols);
 }
+

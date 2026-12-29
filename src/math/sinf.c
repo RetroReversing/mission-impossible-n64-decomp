@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_8007C250 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80076950 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011D40 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -3555,3 +3555,4 @@ static const fu	zero = {0x00000000};
 
     return (zero.f);
 }
+

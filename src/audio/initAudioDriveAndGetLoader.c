@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 /* identical to func_80059580 in Milos_Astro_Lanes (local match library) (matched), with its names changed by decompdecomp */
 /* identical to initAudioDriveAndGetLoader in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005B6F0 in Supercross (local match library) (matched), with its names changed by decompdecomp */
@@ -23,7 +23,7 @@ typedef s32 M2C_UNK32;
 
 extern u8 amDma;
 extern s32 amDmaActiveListHead;
-extern s32 D_800A5198;
+extern s32 amDmaBufsSaved;
 extern s32 amDmaBufs;
 extern M2C_UNK amDmaGetPhysAddr;
 
@@ -33,8 +33,9 @@ extern M2C_UNK amDmaGetPhysAddr;
     if ((*dmaState) == 0) {
         amDmaActiveListHead = 0;
         (*dmaState) = 1;
-        D_800A5198 = amDmaBufs;
+        amDmaBufsSaved = amDmaBufs;
     }
     *outState = dmaState;
     return &amDmaGetPhysAddr;
 }
+

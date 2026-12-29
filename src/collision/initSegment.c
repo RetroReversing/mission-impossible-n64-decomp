@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 f32 wrapAngleDeg(f32);
 f32 atan2Rad(f32, f32);
 f32 sqrtf(f32);
@@ -25,3 +25,4 @@ void initSegment(R *seg, f32 *a, f32 *b) {
     seg->p30.x = a[0]; seg->p30.y = a[1]; seg->p30.z = a[2];
     seg->ang = wrapAngleDeg(atan2Rad(seg->d.x, seg->d.z) * 180.0f / 3.14159265358979323846);
 }
+

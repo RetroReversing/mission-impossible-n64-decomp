@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct {
     s16 idx[16];
 } IdList;
@@ -48,3 +48,4 @@ static inline u16 *getRect(u16 i) {
     }
     return count;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 typedef struct { f32 cx, cy, cz; f32 x0, y0, z0, x1, y1, z1; } B;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } S;
 /* Z-axis version of boxOverlapsSlope: returns 1 if the box, grown by margin, overlaps the wall segment along Z, using the same slope test. */ s32 boxOverlapsSlopeZ(B *box, S *slope, f32 margin) {
@@ -20,3 +20,4 @@ typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } S;
     }
     return 1;
 }
+

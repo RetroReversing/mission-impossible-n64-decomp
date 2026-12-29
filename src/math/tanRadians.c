@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s16 cosAngle(s32);
 s32 sinAngle(s32);
 
@@ -18,3 +18,4 @@ f32 tanRadians(f32 radians) {
     angle = radians * 65535.0 * 0.15915494309189535;
     return (f32) (s16) sinAngle(angle) / (f32) cosAngle(angle);
 }
+

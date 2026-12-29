@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
+#line 1 "func.c"
 s32 findInteractor(s32, s32);
 s32 getActor(s32);
 int getInteractorList(char *);
@@ -19,3 +19,4 @@ void scriptSetSightAndAim(void *obj, s32 script) {
     aimActor = getActor(findInteractor(aimList, (s16)scriptStackTop(script, 3)));
     setSightAndAimObjs((void *)sightActor, (void *)aimActor);
 }
+
