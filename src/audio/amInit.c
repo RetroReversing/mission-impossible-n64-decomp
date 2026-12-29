@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink_;
 typedef struct { ALLink_ node; u32 startAddr; u32 lastFrame; s8 *ptr; } AMDMABuffer_;
 typedef struct { u8 initialized; AMDMABuffer_ *firstUsed; AMDMABuffer_ *firstFree; } AMDMAState_;
@@ -18,15 +18,15 @@ extern void osStartThread();
 extern void *alHeapDBAlloc();
 extern void alLink();
 extern void osCreateThread();
-extern s32 __amMain();
+extern s32 audioThreadMain();
 extern s32 initAudioDriveAndGetLoader();
 extern s32 amInitialized;
 extern AMDMAState_ amDma;
-extern u32 D_800A519C, D_800A51A0, D_800A51A4, D_800A51A8;
-extern Queue_ D_800A51B0;
+extern u32 amMinFrameSamples, D_800A51A0, D_800A51A4, D_800A51A8;
+extern Queue_ amDmaMesgQueue;
 extern void *amSched;
 extern AMDMABuffer_ *amDmaBufs;
-extern void *D_800A51D0;
+extern void *amDmaMesgs;
 extern void *D_800A51D4;
 extern s32 amBufLen;
 extern s32 D_800A51DC;
@@ -48,7 +48,7 @@ void amInit(void *sched, SynConfig_ *c, s32 pri, AMConfig_ *amc, s32 numBufs, s3
     c->dmaproc = &initAudioDriveAndGetLoader;
     c->outputRate = osAiSetFrequency(amc->outputRate);
     amDmaBufs = alHeapDBAlloc(0, 0, c->heap, 1, numBufs * sizeof(AMDMABuffer_));
-    D_800A51D0 = alHeapDBAlloc(0, 0, c->heap, 1, numBufs * 0x30);
+    amDmaMesgs = alHeapDBAlloc(0, 0, c->heap, 1, numBufs * 0x30);
     D_800A51D4 = alHeapDBAlloc(0, 0, c->heap, 1, numBufs * 8);
     fsize = (f32) amc->framesPerField * c->outputRate / (f32) fps;
     D_800A51A0 = (s32) fsize;
@@ -58,7 +58,7 @@ void amInit(void *sched, SynConfig_ *c, s32 pri, AMConfig_ *amc, s32 numBufs, s3
     if (D_800A51A0 & 0xF) {
         D_800A51A0 = (D_800A51A0 & ~0xF) + 0x10;
     }
-    D_800A519C = D_800A51A0 - 0x10;
+    amMinFrameSamples = D_800A51A0 - 0x10;
     D_800A51A4 = D_800A51A0 + D_800A51DC + 0x10;
     alInit(amMgr.g, c);
     amDmaBufs[0].node.prev = 0;
@@ -80,9 +80,9 @@ void amInit(void *sched, SynConfig_ *c, s32 pri, AMConfig_ *amc, s32 numBufs, s3
     }
     osCreateMesgQueue(&amMgr.audioReplyMsgQ, amMgr.audioReplyMsgBuf, 8);
     osCreateMesgQueue(&amMgr.audioFrameMsgQ, amMgr.audioFrameMsgBuf, 8);
-    osCreateMesgQueue(&D_800A51B0, D_800A51D4, numBufs * 2);
+    osCreateMesgQueue(&amDmaMesgQueue, D_800A51D4, numBufs * 2);
     if (amInitialized == 0) {
-        osCreateThread(amMgr.thread, 3, __amMain, 0, &amDma, pri);
+        osCreateThread(amMgr.thread, 3, audioThreadMain, 0, &amDma, pri);
     }
     osStartThread(amMgr.thread);
     amInitialized = 1;

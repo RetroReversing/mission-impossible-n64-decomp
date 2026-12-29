@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define TXL2WORDS(t, b) MAX(1, ((t) * (b) / 8))
@@ -70,4 +70,3 @@ void drawBoxQuad(Gfx **dlPtr, s16 slot, Box *box, u8 **lastTex) {
     { Gfx *g = gfx++; g->w0 = 0xB1000204; g->w1 = 0x00000406; }
     *dlPtr = gfx;
 }
-

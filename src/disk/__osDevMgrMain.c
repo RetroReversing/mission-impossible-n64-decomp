@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osDevMgrMain in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008B590 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDevMgrMain in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -39,7 +39,7 @@ extern s32      osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern void     __osSetGlobalIntMask(u32);
 extern void     __osResetGlobalIntMask(u32);
 extern s32 osEPiRawWriteIo (struct OSPiHandle_s *, u32 , u32);
-extern s32 func_8007FED0 (struct OSPiHandle_s *, u32 , u32 *);
+extern s32 epiRawReadWord (struct OSPiHandle_s *, u32 , u32 *);
 
 typedef struct {
     u32      errStatus;
@@ -166,7 +166,7 @@ typedef struct {
                 u32 piStat;
                 osEPiRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, tranxInfo->bmCtlShadow | LEO_BM_CTL_RESET);
                 osEPiRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, tranxInfo->bmCtlShadow);
-                func_8007FED0(ioMsg->piHandle, LEO_STATUS_REG, &piStat);
+                epiRawReadWord(ioMsg->piHandle, LEO_STATUS_REG, &piStat);
 
                 if (piStat & LEO_BM_STAT_BUSY) {
                     osEPiRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, tranxInfo->bmCtlShadow | LEO_BM_CTL_STOP);
@@ -223,4 +223,3 @@ typedef struct {
         }
     }
 }
-

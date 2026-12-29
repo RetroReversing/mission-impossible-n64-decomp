@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x0; s16 y; s16 z0; s16 x1; s16 z1; u8 type; u8 pad; f32 slope; } Area;
 typedef struct { f32 x, y, z; } V3f;
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
 
 extern u32 areaCount;
 extern Area *areaTable;
-extern u8 *areaOctantMasks;
+extern u8 *roomVisibilityMasks;
 u8 objHitsArea(Area *r, Obj *o);
 
 static inline s16 findArea(u8 wantHighest, s32 x, s32 z) {
@@ -82,7 +82,7 @@ u16 collectAreaBoxes(Obj *o, u16 *out, u8 tryPrevPos) {
     } else {
         mask = octant(o->angle);
     }
-    p = &areaOctantMasks[areaCount * best];
+    p = &roomVisibilityMasks[areaCount * best];
     for (i = 0; i < areaCount; p++, r++, i++) {
         if ((*p & mask) && objHitsArea(r, o) && n < 20) {
             out[n++] = i;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x; s16 y; s16 z; } S3;
 typedef struct { S3 min; S3 max; } Box;
 typedef struct { s32 unk0; struct { s32 u; Box box; } *anim; u8 p8[0xB]; u8 kind; u8 p14[4]; f32 x; f32 y; f32 z; } PObj;
@@ -7,8 +7,8 @@ typedef struct { Box box; u8 pC[4]; u16 flags; u8 p12[2]; S3 pos; } PA;
 typedef struct { Box box; u8 pC[0x11]; u8 type; } PB;
 typedef struct { u8 p0[0x80]; S3 pos; } PC;
 typedef struct { void *obj; f32 z; u16 kind; } DepthSortEntry;
-void func_8000EC48(f32 *, f32 *, f32 *);
-u8 func_8003C348(s32);
+void getViewOrigin(f32 *, f32 *, f32 *);
+u8 testPlayerFlag(s32);
 void *getPlayer(void);
 extern DepthSortEntry depthSortList[];
 extern u32 depthSortCount;
@@ -19,12 +19,12 @@ void addDepthSortEntry(void *obj, u16 kind) {
     f32 camX, camY, camZ;
     f32 x, y, z, dist2;
     if (depthSortCount < 0x15E) {
-        func_8000EC48(&camX, &camY, &camZ);
+        getViewOrigin(&camX, &camY, &camZ);
         switch (kind) {
         case 0: {
             PObj *o = obj;
             if (o->kind != 1) {
-                if (o == getPlayer() && func_8003C348(4)) {
+                if (o == getPlayer() && testPlayerFlag(4)) {
                     x = camX; y = camY; z = camZ;
                 } else {
                     x = o->x; y = o->y; z = o->z;
@@ -84,4 +84,3 @@ void addDepthSortEntry(void *obj, u16 kind) {
         depthSortCount++;
     }
 }
-

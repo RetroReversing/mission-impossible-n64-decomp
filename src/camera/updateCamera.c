@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } CamVec;
 typedef struct {
     CamVec eye;            /* 0x800BAB18 */
@@ -18,15 +18,15 @@ typedef struct {
     CamVec look;           /* A4 */
     CamVec target;         /* B0 */
 } Cam;
-extern Cam cameraState;
+extern Cam camDesiredX;
 extern u16 camFlags;
-void func_800040A0(void *, s32);
+void setObjLinkedSlot(void *, s32);
 void *getPlayer(void);
-void func_8000EF90(s16);
+void camAddMode(s16);
 s32 resolveSweepPosition(s16 *, f32 *, f32 *, f32 *, void **, u8);
-f32 func_800684CC(f32, f32, f32);
+f32 vec3LengthSq(f32, f32, f32);
 f32 sqrtf(f32);
-#define C cameraState
+#define C camDesiredX
 #define MODE(b) ((C.mode & (b)) && C.mode < (b) * 2)
 
 /* Per-frame camera update: finds a collision-free target point (sweeping toward the player or a
@@ -42,7 +42,7 @@ void updateCamera(u8 wantTarget, s16 smoothing) {
 
     C.found = 0;
     if (!MODE(0x20) && !MODE(0x100)) {
-        func_800040A0(getPlayer(), 0xFF);
+        setObjLinkedSlot(getPlayer(), 0xFF);
     }
     if (wantTarget) {
         if (MODE(0x20) || MODE(0x100)) {
@@ -66,13 +66,13 @@ void updateCamera(u8 wantTarget, s16 smoothing) {
             C.target.z = sweptTarget[2];
             if (C.kind == 1 && !MODE(0x20)) {
                 C.unk42 = 10;
-                func_8000EF90(2);
+                camAddMode(2);
             } else if (!MODE(0x800)) {
-                lookDist = func_800684CC(C.look.x - ((f32 *) C.unk64)[6], C.look.y - ((f32 *) C.unk64)[7], C.look.z - ((f32 *) C.unk64)[8]);
+                lookDist = vec3LengthSq(C.look.x - ((f32 *) C.unk64)[6], C.look.y - ((f32 *) C.unk64)[7], C.look.z - ((f32 *) C.unk64)[8]);
                 if (lookDist < 15000.0f) {
                     fadeAmt = sqrtf(lookDist / 15000.0f);
                     if (!MODE(0x20) && !MODE(0x100)) {
-                        func_800040A0(getPlayer(), (u8) ((s32) (fadeAmt * 355.0f) - 100));
+                        setObjLinkedSlot(getPlayer(), (u8) ((s32) (fadeAmt * 355.0f) - 100));
                     }
                 }
             }

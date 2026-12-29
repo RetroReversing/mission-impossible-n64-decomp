@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 b[4]; } Str4;
 typedef struct { u8 pad[0x12]; Str4 id; u8 ver; u8 p2[5]; u32 crc; } Save;
 typedef struct { s16 id; s16 y; } Item;
@@ -9,10 +9,10 @@ extern u64 osClockRate;
 extern u64 osGetTime(void);
 extern u64 func_80083BD0(u64 n, u64 d);
 extern u32 saveCrc(void *p, s32 n);
-extern void func_8006E6C8(void);
+extern void waitPadSync(void);
 extern void *getEepromMq(void);
 extern s32 eepromReadBlocks(void *a, u8 b, void *c, s32 d);
-extern void func_8006E6FC(void);
+extern void signalPadSync(void);
 extern void handleEepromResult(s32 a);
 extern s32 strCompare(void *, void *);
 extern s32 writeSaveSlot(s32 arg0);
@@ -45,9 +45,9 @@ s32 loadSaveSlot(s32 slot, Save *dest) {
 
     itemCount = 0;
     save = &buf;
-    func_8006E6C8();
+    waitPadSync();
     result = eepromReadBlocks(getEepromMq(), slot * 4, save, 0x20);
-    func_8006E6FC();
+    signalPadSync();
     wait_ms(15);
     handleEepromResult(result);
     if (result == 0) {

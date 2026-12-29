@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 id; void *place; u8 pad8[0x10]; f32 x, y, z; u8 pad24[0x30]; u32 dist; } Actor;
 typedef struct { s16 id, x, y, z; } Spot;
 Spot *getSpot(void *, s32);
@@ -64,4 +64,3 @@ s16 getRefDistance(void *arg0, s32 arg1) {
     }
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vert;
 typedef struct { s32 m[16]; } MtxL;
@@ -30,17 +30,17 @@ typedef struct {
 } Part;
 typedef struct { u16 w; u16 h; u32 pad4; u8 data[1]; } Tex;
 
-s32 *func_80066BEC(u32);
-void func_80066C80(void);
+s32 *getParticleModel(u32);
+void freeParticleModelCache(void);
 void guScaleF(void *, f32, f32, f32);
 void mtxSetTranslate(void *, f32, f32, f32);
-u16 func_800635E0(s16);
-void func_80063858(s16, s32, Tex **);
+u16 radarTouchBlip(s16);
+void radarGetBlipEntry(s16, s32, Tex **);
 void guMtxF2L(void *, void *);
 void osWritebackDCache(void *, s32);
 extern u32 partSetupDl[];
-extern s8 partDlState;
-extern u8 partMtxSlot;
+extern s8 puffDlState;
+extern u8 puffMtxSlot;
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((1 << (w)) - 1)) << (s)))
@@ -62,25 +62,25 @@ void drawParticle(Cmd **cmdPtr, Part *part) {
         part->x0 -= 20;
         if (part->x0 < 0) {
             part->alive = 0;
-            func_80066C80();
+            freeParticleModelCache();
             return;
         }
     }
-    model = func_80066BEC(0x83);
+    model = getParticleModel(0x83);
     dl = *(s32 *) *model;
     PKT(0xBC003406, (u32) model - 0x80000000);
     guScaleF(m, part->size, part->size, part->size);
     part->size += part->rx;
     mtxSetTranslate(m, part->x, part->y, part->z);
-    guMtxF2L(m, &part->mtx[partMtxSlot]);
-    osWritebackDCache(&part->mtx[partMtxSlot], 0x40);
-    PKT(0x01040040, (u32) &part->mtx[partMtxSlot] - 0x80000000);
+    guMtxF2L(m, &part->mtx[puffMtxSlot]);
+    osWritebackDCache(&part->mtx[puffMtxSlot], 0x40);
+    PKT(0x01040040, (u32) &part->mtx[puffMtxSlot] - 0x80000000);
     PKT(0xB6000000, 0x3000);
-    func_800635E0(part->tex);
-    func_80063858(part->tex, 0, &tex);
-    if (partDlState != 2) {
+    radarTouchBlip(part->tex);
+    radarGetBlipEntry(part->tex, 0, &tex);
+    if (puffDlState != 2) {
         PKT(0x06000000, partSetupDl);
-        partDlState = 2;
+        puffDlState = 2;
     }
     PKT(0xFD180000, tex->data);
     PKT(0xF5180000, 0x07014050);
@@ -94,4 +94,3 @@ void drawParticle(Cmd **cmdPtr, Part *part) {
     PKT(0xB6000000, 0x60000);
     *cmdPtr = g;
 }
-

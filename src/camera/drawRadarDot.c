@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { u16 count; u16 flags; s32 off[1]; } Hdr;
 typedef struct { Hdr *h; s32 time; u16 x; u16 y; } RadarBlip;
-extern RadarBlip *radarBlips;
+extern RadarBlip *radarBlipSlots;
 extern s32 radarDotPoolPos;
 extern u64 radarDotPool[];
 
@@ -42,7 +42,7 @@ extern u64 radarDotPool[];
     }
     dotW = 2;
     gfx = *gfxp;
-    blip = &radarBlips[id];
+    blip = &radarBlipSlots[id];
     x += blip->x;
     y += blip->y;
     PKT(gfx++, 0xBA001402, 0);
@@ -60,4 +60,3 @@ extern u64 radarDotPool[];
     PKT(gfx++, 0xB3000000, 0x04000400);
     *gfxp = gfx;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alFxPull in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxPull in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009E160 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
@@ -57,7 +57,7 @@ typedef struct {
 
 extern char D_80093450[];
 extern char D_80093454[];
-void func_800778B0(char *, char *, s32);
+void debugAssertFail(char *, char *, s32);
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
@@ -74,7 +74,7 @@ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
     ALDelay *delay;
 
     if (!source) {
-        func_800778B0(D_80093450, D_80093454, 76);
+        debugAssertFail(D_80093450, D_80093454, 76);
     }
     cmd = (*source->handler)(source, outp, outCount, sampleOffset, p);
 

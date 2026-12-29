@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     char pad0[0x12];
     u16 kind;
@@ -11,15 +11,15 @@ typedef struct {
     u8 flags;
 } Shot;
 void objSetFlags(void *, s32);
-u16 func_80043120(void);
-void func_8004313C(void);
+u16 getActiveWeaponId(void);
+void consumeAmmo(void);
 s32 getFrameCount(void);
-void func_80004244(Shot *, u16);
-void func_8000D014(s32, void *, s32);
-Shot *spawnShot(void *, s32);
-void func_80043454(void);
-s32 func_8006BEC4(void);
-void func_8006EB64(s32);
+void resumeActiveInteractor(Shot *, u16);
+void playSoundAt(s32, void *, s32);
+Shot *traceShot(void *, s32);
+void showActiveSlotSubtitle(void);
+s32 randomU16(void);
+void startRumble(s32);
 extern s32 osTvType;
 extern u8 D_80089373;
 extern void *shooterObj;
@@ -51,13 +51,13 @@ void fireWeapon(u16 weapon) {
 
     shake = 1;
     if (!testFlag(0x80000)) {
-        func_80043454();
+        showActiveSlotSubtitle();
     }
     mounted = (weapon == 0x19) | (weapon == 0x26);
     origin = (mounted || testFlag(0x80000)) ? NULL : shooterObj;
     ready = testFlag(0x80000);
     sound = 0;
-    if (ready || func_80043120()) {
+    if (ready || getActiveWeaponId()) {
         spread = 0;
         switch (weapon) {
         case 0:
@@ -106,11 +106,11 @@ void fireWeapon(u16 weapon) {
             break;
         }
         if (D_80089373 == 0 && (!mounted & (weapon != 0x34)) && weapon != 0x36) {
-            func_8004313C();
+            consumeAmmo();
         }
-        func_8000D014(sound, origin, 0);
+        playSoundAt(sound, origin, 0);
         if (shake) {
-            func_8006EB64(0);
+            startRumble(0);
             screenShakeOn = 1;
         } else {
             screenShakeOn = 0;
@@ -118,7 +118,7 @@ void fireWeapon(u16 weapon) {
         if (!mounted) {
             objSetFlags(shooterObj, 0x200);
         }
-        shot = spawnShot(mounted ? NULL : shooterObj, spread);
+        shot = traceShot(mounted ? NULL : shooterObj, spread);
         if (shot != NULL) {
             if (!mounted) {
                 shot->owner = shooterObj;
@@ -133,9 +133,9 @@ void fireWeapon(u16 weapon) {
                 shot->power = 0x50;
             }
             if (shot->sound != 0xFFFF) {
-                func_80004244(shot, shot->sound);
+                resumeActiveInteractor(shot, shot->sound);
                 if (((shot->kind == 1) & !mounted) && nextShoutFrame < getFrameCount()) {
-                    switch (func_8006BEC4() & 0xF) {
+                    switch (randomU16() & 0xF) {
                     case 0:
                     case 15:
                         shoutSound = 0x72;
@@ -153,7 +153,7 @@ void fireWeapon(u16 weapon) {
                         break;
                     }
                     if (shoutSound != 0) {
-                        func_8000D014(shoutSound, shooterObj, 0);
+                        playSoundAt(shoutSound, shooterObj, 0);
                         frame = getFrameCount();
                         nextShoutFrame = (osTvType != 0) ? frame + 0x12C : frame + 0xFA;
                     }
@@ -161,7 +161,6 @@ void fireWeapon(u16 weapon) {
             }
         }
     } else if (weapon != 0xB) {
-        func_8000D014(0xC, origin, 0);
+        playSoundAt(0xC, origin, 0);
     }
 }
-

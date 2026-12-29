@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 f32 wrapAngleDeg(f32);
 f32 atan2Rad(f32, f32);
 f32 sqrtf(f32);
-f32 func_8000ECA4(void);
+f32 getSlideMargin(void);
 typedef struct { f32 x, y, z; } V;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } Box;
 typedef struct { V a; V b; V ab; V p24; V p30; V p3C; f32 p48; V hit; f32 p58[3]; V d; f32 p70[3]; s16 p7C; s16 index; f32 p80[2]; f32 ang; f32 len; } R;
 u8 findSweepHit(s32, R *, s32, s32);
-u8 func_800246F4(R *);
+u8 snapAimToActor(R *);
 extern Box *collisionBoxes;
 #define ABS(x) (((x) < 0.0f) ? -(x) : (x))
 
@@ -48,7 +48,7 @@ s32 resolveSweepPosition(s16 *kind, f32 *a, f32 *b, f32 *out, Box **box, u8 flag
     setRay(&r, a, b);
     r.index = 0;
     hit = findSweepHit(0, &r, 0, 1);
-    if (flag && func_800246F4(&r)) {
+    if (flag && snapAimToActor(&r)) {
         out[0] = r.hit.x;
         out[1] = r.hit.y;
         out[2] = r.hit.z;
@@ -59,7 +59,7 @@ s32 resolveSweepPosition(s16 *kind, f32 *a, f32 *b, f32 *out, Box **box, u8 flag
         return 0;
     }
     if (*kind == 1) {
-        dist = func_8000ECA4();
+        dist = getSlideMargin();
         if (!((*box)->flags & 3)) {
             if (ABS((*box)->z1 - b[2]) < ABS((*box)->z0 - b[2])) {
                 if (a[0] - (*box)->x1 > 0.0f) {
@@ -100,4 +100,3 @@ s32 resolveSweepPosition(s16 *kind, f32 *a, f32 *b, f32 *out, Box **box, u8 flag
     }
     return hit;
 }
-

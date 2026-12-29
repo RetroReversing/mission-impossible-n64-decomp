@@ -1,57 +1,57 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 id; s16 a; s16 b; } Model;
 typedef struct { u16 title; u16 pad2[2]; } Title;
 extern Model menuScreenModels[];
 extern Title menuTitles[];
-extern u8 lastMenuSel;
-s32 func_80028694(void);
-void func_80063480(s16);
-void func_800638FC(s16, s16, s16);
-void func_800277B4(s32, s32);
+extern u8 menuSelIndex;
+s32 loadMenuTextBank(void);
+void radarLoadBlip(s16);
+void setBlipPos(s16, s16, s16);
+void timerStart(s32, s32);
 void startFadeIn(s32);
-void func_8000E100(void);
+void pollPadButtons(void);
 s32 beginFrameDl(void);
-void func_8006C3A4(s32 *);
-void func_80063A10(s32 *, s16, u8);
-s32 func_80035DCC(void);
-s32 func_80035E34(void);
-void func_8006C9A0(u8, u8, u8);
-void func_8006C9BC(u8);
-s32 func_80028820(s32, s32);
-s32 func_8006CA34(s32);
+void gfxClearColorBuffer(s32 *);
+void drawBlip(s32 *, s16, u8);
+s32 getDefaultFont(void);
+s32 getTitleFont(void);
+void setTextColor(u8, u8, u8);
+void setTextAlpha(u8);
+s32 addMenuOffset(s32, s32);
+s32 textWidth(s32);
 s32 drawText(s32 *, s16, s32, s32, s32);
-s32 func_8006E35C(s32);
+s32 setCurFont(s32);
 void updateFade(s32 *);
-void func_8006C0D8(s32);
-u8 func_80027828(s32);
-s32 func_8000E2E0(void);
-void func_8000D014(s32, s32, s32);
+void submitGfxTask(s32);
+u8 timerExpired(s32);
+s32 getButtonsPressed(void);
+void playSoundAt(s32, s32, s32);
 void startFadeOut(s32);
 u8 isFadeActive(void);
-void func_8006C2F0(void);
-void func_800286B8(s32);
-void func_80063520(s16);
+void waitGfxTaskAcks(void);
+void freeMenuTasks(s32);
+void freeRadarBlip(s16);
 
 static inline void drawTitle(s32 *gfx, s32 text) {
     s32 width;
     s32 room;
 
-    func_8006E35C(func_80035E34());
-    func_8006C9BC(0xC8);
-    func_8006C9A0(0x37, 0x58, 0xF9);
-    width = func_8006CA34(text);
+    setCurFont(getTitleFont());
+    setTextAlpha(0xC8);
+    setTextColor(0x37, 0x58, 0xF9);
+    width = textWidth(text);
     room = 0x109;
     drawText(gfx, (room - (width & 0xFFFF)) / 2 + 0x1B, 0x2D, text, 0);
-    func_8006E35C(func_80035DCC());
+    setCurFont(getDefaultFont());
 }
 
 static inline void loadModels(Model *list) {
     s16 i;
 
     for (i = 0; list[i].id != 0; i++) {
-        func_80063480(list[i].id);
-        func_800638FC(list[i].id, list[i].a, list[i].b);
+        radarLoadBlip(list[i].id);
+        setBlipPos(list[i].id, list[i].a, list[i].b);
     }
 }
 
@@ -59,7 +59,7 @@ static inline void freeModels(Model *list) {
     s16 i;
 
     for (i = 0; list[i].id != 0; i++) {
-        func_80063520(list[i].id);
+        freeRadarBlip(list[i].id);
     }
 }
 
@@ -68,52 +68,52 @@ void runMenuTitleScreen(s16 variant, s16 slot) {
     s32 dl;
     s32 textTable;
 
-    textTable = func_80028694();
+    textTable = loadMenuTextBank();
     loadModels(menuScreenModels);
-    func_800277B4(0, 5);
+    timerStart(0, 5);
     startFadeIn(0xF);
     do {
-        func_8000E100();
+        pollPadButtons();
         dl = beginFrameDl();
-        func_8006C3A4(&dl);
-        func_80063A10(&dl, menuScreenModels[5].id, 0xFF);
-        func_80063A10(&dl, menuScreenModels[6].id, 0xFF);
-        func_80063A10(&dl, menuScreenModels[slot].id, 0xFF);
-        func_8006E35C(func_80035E34());
-        func_8006C9BC(0xC8);
-        func_8006C9A0(0x37, 0x58, 0xF9);
-        drawTitle(&dl, func_80028820(textTable, menuTitles[lastMenuSel].title));
-        func_8006E35C(func_80035DCC());
+        gfxClearColorBuffer(&dl);
+        drawBlip(&dl, menuScreenModels[5].id, 0xFF);
+        drawBlip(&dl, menuScreenModels[6].id, 0xFF);
+        drawBlip(&dl, menuScreenModels[slot].id, 0xFF);
+        setCurFont(getTitleFont());
+        setTextAlpha(0xC8);
+        setTextColor(0x37, 0x58, 0xF9);
+        drawTitle(&dl, addMenuOffset(textTable, menuTitles[menuSelIndex].title));
+        setCurFont(getDefaultFont());
         updateFade(&dl);
-        func_8006C0D8(dl);
-    } while (!func_80027828(0) && !(func_8000E2E0() & 0x1000));
-    func_800277B4(0, 0x14);
-    func_8000D014(0x4B, 0, 0);
+        submitGfxTask(dl);
+    } while (!timerExpired(0) && !(getButtonsPressed() & 0x1000));
+    timerStart(0, 0x14);
+    playSoundAt(0x4B, 0, 0);
     do {
-        func_8000E100();
+        pollPadButtons();
         dl = beginFrameDl();
-        func_8006C3A4(&dl);
-        func_80063A10(&dl, menuScreenModels[5].id, 0xFF);
-        func_80063A10(&dl, menuScreenModels[6].id, 0xFF);
-        func_80063A10(&dl, menuScreenModels[slot].id, 0xFF);
-        func_80063A10(&dl, menuScreenModels[variant + 7].id, 0xFF);
-        drawTitle(&dl, func_80028820(textTable, menuTitles[lastMenuSel].title));
+        gfxClearColorBuffer(&dl);
+        drawBlip(&dl, menuScreenModels[5].id, 0xFF);
+        drawBlip(&dl, menuScreenModels[6].id, 0xFF);
+        drawBlip(&dl, menuScreenModels[slot].id, 0xFF);
+        drawBlip(&dl, menuScreenModels[variant + 7].id, 0xFF);
+        drawTitle(&dl, addMenuOffset(textTable, menuTitles[menuSelIndex].title));
         updateFade(&dl);
-        func_8006C0D8(dl);
-    } while (!func_80027828(0) && !(func_8000E2E0() & 0x1000));
+        submitGfxTask(dl);
+    } while (!timerExpired(0) && !(getButtonsPressed() & 0x1000));
     startFadeOut(5);
     while (isFadeActive()) {
         dl = beginFrameDl();
-        func_8006C3A4(&dl);
-        func_80063A10(&dl, menuScreenModels[5].id, 0xFF);
-        func_80063A10(&dl, menuScreenModels[6].id, 0xFF);
-        func_80063A10(&dl, menuScreenModels[slot].id, 0xFF);
-        func_80063A10(&dl, menuScreenModels[variant + 7].id, 0xFF);
-        drawTitle(&dl, func_80028820(textTable, menuTitles[lastMenuSel].title));
+        gfxClearColorBuffer(&dl);
+        drawBlip(&dl, menuScreenModels[5].id, 0xFF);
+        drawBlip(&dl, menuScreenModels[6].id, 0xFF);
+        drawBlip(&dl, menuScreenModels[slot].id, 0xFF);
+        drawBlip(&dl, menuScreenModels[variant + 7].id, 0xFF);
+        drawTitle(&dl, addMenuOffset(textTable, menuTitles[menuSelIndex].title));
         updateFade(&dl);
-        func_8006C0D8(dl);
+        submitGfxTask(dl);
     }
-    func_8006C2F0();
-    func_800286B8(textTable);
+    waitGfxTaskAcks();
+    freeMenuTasks(textTable);
     freeModels(menuScreenModels);
 }

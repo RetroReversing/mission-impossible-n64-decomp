@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 *base; u8 *cur; s32 len; s32 count; } Heap;
 typedef struct Player_s { struct Player_s *next; void *clientData; void *handler; s32 callTime; s32 samplesLeft; } Player;
 typedef struct { s16 priority; s16 fxBus; u8 unityPitch; } VoiceConfig;
@@ -14,10 +14,10 @@ typedef struct { u8 p0[0xC1]; u8 fC1; u8 pC2[0x130 - 0xC2]; } Chan;
 void alHeapInit(void *, void *, s32);
 void alSynAddPlayer(void *, void *);
 s32 alSynAllocVoice(void *, void *, void *);
-void func_8006F568(s32, s16);
-void func_8007112C(void *, void *);
-void func_80071358(Chan *);
-void func_8007160C(void *, s32, s32);
+void setPairChannelMasks(s32, s16);
+void relocateSoundBank(void *, void *);
+void resetVoice(Chan *);
+void memsetBytes(void *, s32, s32);
 void *alHeapDBAlloc(u8 *, s32, Heap *, s32, s32);
 s32 amInit(void *, SynConfig *, s32, AmConfig *, s32, s32, s32);
 extern s32 osTvType;
@@ -26,17 +26,17 @@ extern Heap audioHeap;
 extern s32 audioVoiceCount;
 extern Voice *audioVoices;
 extern Chan *audioChans;
-extern s32 D_800A3164;
-extern s32 D_800A3168;
+extern s32 sampleAddrTable;
+extern s32 soundPriorityTable;
 extern s32 audioFrameRate;
 extern s32 audioFrameUsec;
-extern s32 D_800A3178;
-extern s32 D_800A317C;
-extern void *D_800A3180;
-extern void *D_800A3184;
+extern s32 nextVoiceId;
+extern s32 randSeed;
+extern void *voiceDefaultParam;
+extern void *soundBankBase;
 extern u8 audioSynth[];
-extern s32 D_800BA8EC;
-extern void func_8006FF6C();
+extern s32 amDmaDisabled;
+extern void updateAudioVoices();
 
 /* Sets up the audio system from a Config: picks the frame rate from the TV type, carves voice and channel tables out of the heap, starts the synth and allocates every voice. Returns the heap bytes used. */
 s32 audioInit(Config *config) {
@@ -45,27 +45,27 @@ s32 audioInit(Config *config) {
     SynConfig c;
     AmConfig amc;
 
-    D_800BA8EC = config->f0;
+    amDmaDisabled = config->f0;
     audioVoiceCount = config->channels;
-    D_800A3164 = config->f20;
-    D_800A3168 = config->f24;
+    sampleAddrTable = config->f20;
+    soundPriorityTable = config->f24;
     if (osTvType == 0) {
         audioFrameRate = 50;
     } else {
         audioFrameRate = 60;
     }
     audioFrameUsec = 1000000 / audioFrameRate;
-    func_8007160C(config->heap, 0, config->heapLength);
+    memsetBytes(config->heap, 0, config->heapLength);
     alHeapInit(&audioHeap, config->heap, config->heapLength);
     audioVoices = alHeapDBAlloc(0, 0, &audioHeap, 1, audioVoiceCount * sizeof(Voice));
     audioChans = alHeapDBAlloc(0, 0, &audioHeap, 1, audioVoiceCount * sizeof(Chan));
-    func_8007160C(audioVoices, 0, audioVoiceCount * sizeof(Voice));
-    func_8007160C(audioChans, 0, audioVoiceCount * sizeof(Chan));
+    memsetBytes(audioVoices, 0, audioVoiceCount * sizeof(Voice));
+    memsetBytes(audioChans, 0, audioVoiceCount * sizeof(Chan));
     if (config->ptr != 0) {
-        func_8007112C(config->ptr, config->wbk);
-        D_800A3184 = D_800A3180 = config->ptr;
+        relocateSoundBank(config->ptr, config->wbk);
+        soundBankBase = voiceDefaultParam = config->ptr;
     } else {
-        D_800A3184 = 0;
+        soundBankBase = 0;
     }
     c.maxVVoices = audioVoiceCount;
     c.maxPVoices = audioVoiceCount;
@@ -78,16 +78,16 @@ s32 audioInit(Config *config) {
     amc.framesPerField = config->frames;
     amc.maxACMDSize = config->acmd;
     amInit(config->sched, &c, config->priority, &amc, config->f38, config->f3C, audioFrameRate);
-    func_8006F568(3, 0x7FFF);
-    D_800A3178 = 1;
-    D_800A317C = 0x12345678;
+    setPairChannelMasks(3, 0x7FFF);
+    nextVoiceId = 1;
+    randSeed = 0x12345678;
     audioPlayer.next = 0;
-    audioPlayer.handler = func_8006FF6C;
+    audioPlayer.handler = updateAudioVoices;
     audioPlayer.clientData = &audioPlayer;
     alSynAddPlayer(audioSynth, &audioPlayer);
     for (i = 0; i < audioVoiceCount; i++) {
         audioChans[i].fC1 = 0;
-        func_80071358(&audioChans[i]);
+        resetVoice(&audioChans[i]);
         vc.unityPitch = 0;
         vc.priority = config->priority;
         vc.fxBus = 0;
@@ -95,4 +95,3 @@ s32 audioInit(Config *config) {
     }
     return audioHeap.cur - audioHeap.base;
 }
-

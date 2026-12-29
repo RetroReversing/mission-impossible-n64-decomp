@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x; f32 y; f32 z; } V3f;
 typedef struct {
     u16 x0, y0, x1, y1;
@@ -17,7 +17,7 @@ typedef struct {
 typedef struct { s32 f0; s32 f4; Path *path; s32 fC; s16 f10; u8 f12; } Ent;
 typedef struct { s16 f0; s16 x; s16 f4; s16 z; s16 f8; u16 id; } Goal;
 typedef struct { f32 ox; s32 p1; f32 oz; s32 p2[5]; s32 size; } Grid;
-extern Grid pathGrid;
+extern Grid pathGridOriginX;
 extern s32 pathGridWidth;
 extern s32 pathSearchGen;
 extern s32 pathMaxLen;
@@ -85,12 +85,11 @@ void planEntityPath(Ent *e, Goal *g, s32 limit) {
         }
         if (path->n != 0) {
             pathCellToXY(path->route[1], &cellX, &cellY);
-            to.x = (f32)(cellX * pathGrid.size) + pathGrid.ox + (f32)(pathGrid.size / 2);
-            to.z = (f32)(cellY * pathGrid.size) + pathGrid.oz + (f32)(pathGrid.size / 2);
+            to.x = (f32)(cellX * pathGridOriginX.size) + pathGridOriginX.ox + (f32)(pathGridOriginX.size / 2);
+            to.z = (f32)(cellY * pathGridOriginX.size) + pathGridOriginX.oz + (f32)(pathGridOriginX.size / 2);
             turnToAngle(e, wrapAngleDeg(-(atan2Rad(to.z - from.z, to.x - from.x) * 180.0f / 3.14159265358979323846) + 90.0), 0);
         } else {
             stopPathing(e, path);
         }
     }
 }
-

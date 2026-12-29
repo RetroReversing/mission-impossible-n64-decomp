@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x; f32 y; f32 z; } V3f;
 typedef struct {
     s16 x0, y0, x1, y1;
@@ -17,15 +17,15 @@ typedef struct {
 typedef struct { u8 pad0[0x62]; u16 f62; u8 pad64[8]; u16 f6C; u8 pad6E[0x1E]; u16 f8C; } Anim;
 typedef struct { s32 f0; Anim *anim; Path *path; s32 fC; s16 f10; u8 f12; u8 pad13[0x31]; f32 angle; } Ent;
 extern s32 aiSightRange;
-s32 func_800025F0(void *, s32);
+s32 objHasFlags(void *, s32);
 f32 getObjX(void *);
 f32 getObjZ(void *);
 void turnToAngle(void *, s16, s16);
 f32 distSqXZ(void *, void *);
 s32 getPlayer(void);
-s32 func_8003DE34(void);
+s32 shooterIsFarAboveFloor(void);
 void playAnim(void *, s32, u8, u16);
-f32 func_80054560(s32);
+f32 getAnimSpeed(s32);
 f32 atan2Rad(f32, f32);
 u8 isInCone(f32, s16, s16, f32, s16, s16);
 
@@ -60,7 +60,7 @@ void updatePathFollower(Ent *ent) {
             return;
         }
     }
-    if (!(u8)func_8003DE34()) {
+    if (!(u8)shooterIsFarAboveFloor()) {
         distSq = distSqXZ((void *)(getPlayer() + 0x18), &pos);
     } else {
         distSq = 10000.0f;
@@ -87,10 +87,10 @@ void updatePathFollower(Ent *ent) {
         next.z = path->route[path->cur + 1];
         if (pos.x != next.x || pos.z != next.z) {
             turnSpeed = 10;
-            if (func_80054560(ent->anim->f6C) < 4.0f) {
+            if (getAnimSpeed(ent->anim->f6C) < 4.0f) {
                 turnSpeed = 20;
             }
-            if (!(u8)func_800025F0(ent, 4)) {
+            if (!(u8)objHasFlags(ent, 4)) {
                 turnToAngle(ent, -(atan2Rad(next.z - pos.z, next.x - pos.x) * 180.0f / 3.14159265358979323846) + 90.0, turnSpeed);
             }
         }

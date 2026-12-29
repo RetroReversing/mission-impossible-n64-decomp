@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z, w; } Quat;
 float cosf(float);
 float sinf(float);
-void func_80004E40(s32, u16, f32 *);
+void getBoneEuler(s32, u16, f32 *);
 extern f32 tiltAngle;
 
 static inline void quatSetZ(Quat *q, f32 angle) {
@@ -66,7 +66,7 @@ static inline void quatRotZ(Quat *out, f32 angle) {
 void setObjRotation(s32 obj, u16 type, Quat *out) {
     f32 rot[3];
 
-    func_80004E40(obj, type, rot);
+    getBoneEuler(obj, type, rot);
     if (tiltAngle != 0.0f && type >= 10 && type < 14) {
         quatSetZ(out, (tiltAngle < 0.0f) ? tiltAngle : -tiltAngle);
         quatRotX(out, rot[0]);
@@ -79,4 +79,3 @@ void setObjRotation(s32 obj, u16 type, Quat *out) {
     quatRotY(out, rot[1]);
     quatRotZ(out, rot[2]);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vert;
 typedef struct { s32 m[16]; } MtxL;
@@ -39,10 +39,10 @@ void guMtxCatF(void *, void *, void *);
 void guMtxF2L(void *, void *);
 void guMtxIdentF(void *);
 void osWritebackDCache(void *, s32);
-extern u32 D_80087B20[];
+extern u32 puffDlCommon[];
 extern u32 D_80087C50[];
-extern s8 partDlState;
-extern u8 partMtxSlot;
+extern s8 puffDlState;
+extern u8 puffMtxSlot;
 extern Vert *vertBuf;
 extern s32 vertBufUsed;
 
@@ -85,10 +85,10 @@ void updateAndDrawPart(Cmd **dlPtr, Part *part) {
     s16 dy;
     f32 rxRad, ryRad;
 
-    if (partDlState != 6) {
-        { Cmd *cmd = dl++; cmd->w0 = 0x06000000; cmd->w1 = (u32) D_80087B20; }
+    if (puffDlState != 6) {
+        { Cmd *cmd = dl++; cmd->w0 = 0x06000000; cmd->w1 = (u32) puffDlCommon; }
         { Cmd *cmd = dl++; cmd->w0 = 0x06000000; cmd->w1 = (u32) D_80087C50; }
-        partDlState = 6;
+        puffDlState = 6;
     }
     tick = part->tick;
     part->tick += part->step;
@@ -114,9 +114,9 @@ void updateAndDrawPart(Cmd **dlPtr, Part *part) {
     guMtxCatF(m, yaw, tmp);
     guMtxCatF(rot, tmp, m);
     guMtxCatF(m, pos, tmp);
-    guMtxF2L(tmp, &part->mtx[partMtxSlot]);
-    osWritebackDCache(&part->mtx[partMtxSlot], 0x40);
-    { Cmd *cmd = dl++; cmd->w0 = 0x01040040; cmd->w1 = (u32) &part->mtx[partMtxSlot] - 0x80000000; }
+    guMtxF2L(tmp, &part->mtx[puffMtxSlot]);
+    osWritebackDCache(&part->mtx[puffMtxSlot], 0x40);
+    { Cmd *cmd = dl++; cmd->w0 = 0x01040040; cmd->w1 = (u32) &part->mtx[puffMtxSlot] - 0x80000000; }
     { Cmd *cmd = dl++; cmd->w0 = 0x0400103F; cmd->w1 = (u32) vert; }
     { Cmd *cmd = dl++; cmd->w0 = 0xBF000000; cmd->w1 = 0x204; }
     { Cmd *cmd = dl++; cmd->w0 = 0xBD000000; cmd->w1 = 0; }
@@ -133,4 +133,3 @@ void updateAndDrawPart(Cmd **dlPtr, Part *part) {
     { Cmd *cmd = dl++; cmd->w0 = 0xB6000000; cmd->w1 = 0x60000; }
     *dlPtr = dl;
 }
-

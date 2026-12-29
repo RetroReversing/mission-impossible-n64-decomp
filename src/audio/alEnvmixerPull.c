@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef s32 AddrWord;
 typedef s32 VRALValue;
 typedef struct VRALParam { struct VRALParam *next; s32 time; s16 type, reset; VRALValue value; s32 value2, value3, value4; } VRALParam;
@@ -27,9 +27,9 @@ typedef struct PosStreamObj {
     s16 dirty_z;
 } PosStreamObj;
 #define F(p,t,o) (*(t *)((u8 *)(p)+(o)))
-extern s16 D_8008F290[];extern u8 D_80093320[],D_80093324[];extern void *D_8008E800;
-extern void func_800778B0(void *,void *,s32);extern void func_800731D8(void *);extern void _freePVoice(void *,void *);
-extern void *_pullSubFrame(VRALEnv *,s16 *,s16 *,s32,s32,void *);extern f32 _getVol(f32,s32,s16,u16);
+extern s16 panGainTable[];extern u8 assertModuleTag[],assertFileName[];extern void *audioInitialized;
+extern void debugAssertFail(void *,void *,s32);extern void linkAudioNode(void *);extern void _freePVoice(void *,void *);
+extern void *_pullSubFrame(VRALEnv *,s16 *,s16 *,s32,s32,void *);extern f32 rampVolume(f32,s32,s16,u16);
 
 /* Mixes one audio frame of envelope state for `env`. Walks the env's control
  * queue (VRALParam list) up to `time`: each event either starts a new voice
@@ -52,8 +52,8 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd) {
             delta = last - previous;
         }
         if (count < delta) break;
-        if (delta < 0) func_800778B0(D_80093320, D_80093324, 105);
-        if (delta > 160) func_800778B0(D_80093320, D_80093324, 106);
+        if (delta < 0) debugAssertFail(assertModuleTag, assertFileName, 105);
+        if (delta > 160) debugAssertFail(assertModuleTag, assertFileName, 106);
         switch (env->ctrl->type) {
         case 13:
             p = env->ctrl;
@@ -66,14 +66,14 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd) {
             env->segEnd = p->value3;
             env->volume = (F(p, s16, 16) * F(p, s16, 16)) >> 15;
             env->pan = F(p, u8, 18);
-            env->dry = D_8008F290[F(p, u8, 19)];
-            env->wet = D_8008F290[127 - F(p, u8, 19)];
+            env->dry = panGainTable[F(p, u8, 19)];
+            env->wet = panGainTable[127 - F(p, u8, 19)];
             if (p->value3) {
                 env->cvolL = 1;
                 env->cvolR = 1;
             } else {
-                env->cvolL = (env->volume * D_8008F290[env->pan]) >> 15;
-                env->cvolR = (env->volume * D_8008F290[127 - env->pan]) >> 15;
+                env->cvolL = (env->volume * panGainTable[env->pan]) >> 15;
+                env->cvolR = (env->volume * panGainTable[127 - env->pan]) >> 15;
             }
             if (state->input) state->input->handler(state->input, 7, p->value);
             break;
@@ -82,14 +82,14 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd) {
         case 16:
             cmd = _pullSubFrame(env, &left, &right, delta, time, cmd);
             if (env->delta >= env->segEnd) {
-                env->targetL = (env->volume * D_8008F290[env->pan]) >> 15;
-                env->targetR = (env->volume * D_8008F290[127 - env->pan]) >> 15;
+                env->targetL = (env->volume * panGainTable[env->pan]) >> 15;
+                env->targetR = (env->volume * panGainTable[127 - env->pan]) >> 15;
                 env->delta = env->segEnd;
                 env->cvolL = env->targetL;
                 env->cvolR = env->targetR;
             } else {
-                env->cvolL = _getVol(env->cvolL, env->delta, env->ratemL, env->rateL);
-                env->cvolR = _getVol(env->cvolR, env->delta, env->ratemR, env->rateR);
+                env->cvolL = rampVolume(env->cvolL, env->delta, env->ratemL, env->rateL);
+                env->cvolR = rampVolume(env->cvolR, env->delta, env->ratemR, env->rateR);
             }
             if (env->cvolL == 0) env->cvolL = 1;
             if (env->cvolR == 0) env->cvolR = 1;
@@ -100,8 +100,8 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd) {
                 env->segEnd = env->ctrl->value2;
             }
             if (env->ctrl->type == 16) {
-                env->dry = D_8008F290[env->ctrl->value];
-                env->wet = D_8008F290[127 - env->ctrl->value];
+                env->dry = panGainTable[env->ctrl->value];
+                env->wet = panGainTable[127 - env->ctrl->value];
             }
             env->first = 1;
             break;
@@ -118,7 +118,7 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd) {
         case 0:
             {
                 struct Voice { u8 pad[0xd8]; s32 offset; };
-                void *synth = D_8008E800;
+                void *synth = audioInitialized;
                 voice = env->ctrl;
                 ((struct Voice *)voice->value)->offset = 0;
                 _freePVoice(synth, (void *)voice->value);
@@ -134,10 +134,9 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd) {
         right += delta * 2;
         env->ctrl = done->next;
         if (!env->ctrl) env->tail = 0;
-        func_800731D8(done);
+        linkAudioNode(done);
     }
     cmd = _pullSubFrame(env, &left, &right, count, time, cmd);
     if (env->delta > env->segEnd) env->delta = env->segEnd;
     return cmd;
 }
-

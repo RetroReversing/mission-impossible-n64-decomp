@@ -1,27 +1,27 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 (*fn)(s8); u16 flags; u16 pad; } SettingsItem;
-void func_8000E100(void);
-u16 func_8000E2EC(void);
-u16 func_8000E310(void);
-u8 func_80027828(s16);
-void func_800277B4(s16, s16);
+void pollPadButtons(void);
+u16 getMenuDirsHeld(void);
+u16 getButtonMapIndex(void);
+u8 timerExpired(s16);
+void timerStart(s16, s16);
 u32 getFrameCount(void);
-u16 func_8000D014(u16, void *, u16);
-void func_8004CA54(s16, u8 *, s16 *, s16 *, s16 *, u8);
-s32 func_80052618(void *);
-s32 func_800526AC(void *);
-s32 func_8006C2F0(void);
-void func_8006E480(s32, s8 *, s8 *);
-u16 func_8006E530(void);
+u16 playSoundAt(u16, void *, u16);
+void drawSettingsScreen(s16, u8 *, s16 *, s16 *, s16 *, u8);
+s32 showMenuBlips(void *);
+s32 hideMenuBlips(void *);
+s32 waitGfxTaskAcks(void);
+void getControllerStick(s32, s8 *, s8 *);
+u16 getFirstPadButtons(void);
 extern s32 osTvType;
-extern s32 D_80089F6C;
+extern s32 settingsIcons;
 extern SettingsItem settingsItems[];
 extern u8 menuButtonLatch;
 
 static inline u8 buttonReleased(void) {
     if (menuButtonLatch != 0) {
-        if (!(func_8006E530() & 0xD000)) {
+        if (!(getFirstPadButtons() & 0xD000)) {
             menuButtonLatch = 0;
             return 1;
         }
@@ -59,18 +59,18 @@ u8 runSettingsMenu(void) {
     }
     sel = 0;
     a = 0;
-    func_80052618(&D_80089F6C);
+    showMenuBlips(&settingsIcons);
     dirs = 0;
     time = getFrameCount();
     held = 0;
-    func_800277B4(2, 50);
+    timerStart(2, 50);
     while (1) {
-        func_8006E480(0, &stickX, &stickY);
+        getControllerStick(0, &stickX, &stickY);
         dx = 0;
-        func_8000E100();
+        pollPadButtons();
         dy = 0;
         if (held) {
-            if (func_80027828(1)) {
+            if (timerExpired(1)) {
                 held = 0;
                 time = getFrameCount() + (osTvType != 0 ? 6 : 5) * 4;
             }
@@ -109,11 +109,11 @@ u8 runSettingsMenu(void) {
         }
         fn = settingsItems[sel].fn;
         if (fn != 0 && dx != 0 && dy == 0) {
-            func_8000D014(0x53, 0, 0);
+            playSoundAt(0x53, 0, 0);
             fn(dx);
-            if (sel == 0 && func_8000E310()) {
+            if (sel == 0 && getButtonMapIndex()) {
                 held = 1;
-                func_800277B4(1, 50);
+                timerStart(1, 50);
             }
         } else if (dy == -1) {
             if (++sel >= count) {
@@ -126,34 +126,33 @@ u8 runSettingsMenu(void) {
         }
         if (buttonReleased()) {
             if (held) {
-                if (func_8000E2EC() & 0xC000) {
+                if (getMenuDirsHeld() & 0xC000) {
                     held = 0;
-                } else if (func_8000E2EC() & 0x1000) {
+                } else if (getMenuDirsHeld() & 0x1000) {
                     menuButtonLatch = 1;
                     held = 0;
                 }
-            } else if (func_8000E2EC() & 0x1000) {
+            } else if (getMenuDirsHeld() & 0x1000) {
                 menuButtonLatch = 1;
                 result = 0;
                 break;
             }
         }
-        func_8004CA54(sel, &a, &b, &c, &d, held);
+        drawSettingsScreen(sel, &a, &b, &c, &d, held);
     }
-    if (func_8000E310()) {
-        func_800277B4(1, 50);
-        func_8000E100();
-        while (!func_80027828(1)) {
-            if (buttonReleased() && (func_8000E2EC() & 0x1000)) {
+    if (getButtonMapIndex()) {
+        timerStart(1, 50);
+        pollPadButtons();
+        while (!timerExpired(1)) {
+            if (buttonReleased() && (getMenuDirsHeld() & 0x1000)) {
                 break;
             }
-            func_8004CA54(sel, &a, &b, &c, &d, 1);
-            func_8000E100();
+            drawSettingsScreen(sel, &a, &b, &c, &d, 1);
+            pollPadButtons();
         }
     }
     menuButtonLatch = 1;
-    func_8006C2F0();
-    func_800526AC(&D_80089F6C);
+    waitGfxTaskAcks();
+    hideMenuBlips(&settingsIcons);
     return result;
 }
-

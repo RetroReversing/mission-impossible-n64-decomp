@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } Box;
 typedef struct {

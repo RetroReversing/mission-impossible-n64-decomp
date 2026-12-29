@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0x18]; V pos; } Man;
 typedef struct { u8 p0[0x18]; s16 x, topY, z; u8 p1E[0x14]; s16 bottomY; u8 p34[0x10]; V offset; u8 p50[0xB78]; Man *man; } Body;
 typedef struct { s32 p0; Body *body; u8 p8[0x10]; V pos; u8 p24[0x20]; f32 ang; u8 p48[0x36]; u8 side; } Obj;
 typedef struct { V start; V end; V dir; V p24; V p30; V p3C; u8 p48[0x10]; V hit; f32 p64; f32 riseRate; u8 p6C[0x14]; s16 index; u8 p82[6]; f32 ang; f32 len; } SweepState;
-u8 func_80002624(void *, s32);
+u8 objHasFlagBits(void *, s32);
 f32 wrapAngleDeg(f32);
 f32 cosRad(f32);
 f32 sinRad(f32);
@@ -28,7 +28,7 @@ V sweepHitBodyCylinder(Obj *o, SweepState *sweep) {
     out.x = -1.0f;
     m = o->body;
     bottomY = m->bottomY;
-    if (func_80002624(m->man, 0x10)) {
+    if (objHasFlagBits(m->man, 0x10)) {
         radiusSq = 225.0f;
         reach = 150.0f;
         n = 10;

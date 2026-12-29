@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x; f32 y; f32 z; } Vecf;
 typedef struct { s16 x; s16 y; s16 z; } Vecs;
 typedef struct { u8 pad0[0x18]; Vecf pos; u8 pad24[0x20]; f32 angle; } Obj;
@@ -44,4 +44,3 @@ void setEntryBounds(Entry *entry, Box *box) {
     box->y0 -= box->cy;
     box->y1 += box->h;
 }
-

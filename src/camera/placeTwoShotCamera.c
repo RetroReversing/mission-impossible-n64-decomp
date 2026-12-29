@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V;
 typedef struct { u8 p0[0x18]; s16 x, y, z; } Info;
 typedef struct { s32 p0; Info *info; u8 p8[0x10]; V at; u8 p24[0x20]; f32 yaw; u8 p48[0xC]; u32 dist; } Actor;
@@ -111,4 +111,3 @@ camState.fov = 55.0f;
 camFlags |= 2;
 return 1;
 }
-

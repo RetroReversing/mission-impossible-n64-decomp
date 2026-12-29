@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0, w1; } Packet;
 typedef struct { s32 m[4][4]; } FixMtx;
 typedef struct { u8 a[8]; u8 l[16]; } Light1;

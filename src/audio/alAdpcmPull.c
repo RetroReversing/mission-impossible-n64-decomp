@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alAdpcmPull in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CCC0 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAdpcmPull in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
@@ -4236,12 +4236,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocSynParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeUsToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7963,14 +7963,14 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 static
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 
 Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 
 s32
 alLoadParam(void *filter, s32 paramID, void *param);
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 
 
@@ -8017,7 +8017,7 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
     byteCount = frames * 9 ;
 
     if (looped) {
-        cmdList = _decodeChunk(cmdList, filt, tailSamples, byteCount, *outp, prevSample, filt->first);
+        cmdList = decodeChunk(cmdList, filt, tailSamples, byteCount, *outp, prevSample, filt->first);
 
         if (filt->lastsam)
             *outp += (filt->lastsam << 1);
@@ -8045,7 +8045,7 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
             if (tailSamples < 0) tailSamples = 0;
             frames = (tailSamples + 16 - 1) >> 4 ;
             byteCount = frames * 9 ;
-            cmdList = _decodeChunk(cmdList, filt, tailSamples, byteCount, loopOutAddr, prevSample, filt->first | 0x02);
+            cmdList = decodeChunk(cmdList, filt, tailSamples, byteCount, loopOutAddr, prevSample, filt->first | 0x02);
 
             {   Acmd *_a = (Acmd *) cmdList++ ;   _a->words.w0 = ((unsigned int) (((unsigned int)( 10  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   loopOutAddr+(filt->lastsam << 1)  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;   _a->words.w1 = ((unsigned int) (((unsigned int)(   bufEnd  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   sampleCount << 1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;   } ;
         }
@@ -8070,7 +8070,7 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
 
     if ((overSamples - (overSamples & 0xf)) < outCount) {
         decoded = 1;
-        cmdList = _decodeChunk(cmdList, filt, sampleCount - overSamples, byteCount, *outp, prevSample, filt->first);
+        cmdList = decodeChunk(cmdList, filt, sampleCount - overSamples, byteCount, *outp, prevSample, filt->first);
 
         if (filt->lastsam)
             *outp += (filt->lastsam << 1);
@@ -8096,4 +8096,3 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
 
     return cmdList;
 }
-

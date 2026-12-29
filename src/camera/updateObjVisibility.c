@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
-void func_8000EC48(f32 *, f32 *, f32 *);
+#include "common.h"
+
+void getViewOrigin(f32 *, f32 *, f32 *);
 s32 moveBlocked(f32 *, f32 *, s32);
 
 /* Tests nine points spread over the object's bounding box (its corners, edge midpoint and centre)
@@ -20,7 +20,7 @@ s32 moveBlocked(f32 *, f32 *, s32);
     boxMax[0] = *(u16 *) (p + 0x3C) + 0xA;
     boxMax[1] = *(u16 *) (p + 0x3E) + 0xF;
     boxMax[2] = *(u16 *) (p + 0x40) + 0xA;
-    func_8000EC48(&eye[0], &eye[1], &eye[2]);
+    getViewOrigin(&eye[0], &eye[1], &eye[2]);
     probe[0] = boxMin[0];
     probe[1] = boxMin[1];
     probe[2] = boxMin[2];

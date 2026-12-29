@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 x0, y0, x1, y1;
     u16 id;
@@ -14,7 +14,7 @@ typedef struct {
     s32 f24;
 } Path;
 typedef struct { f32 ox; s32 p1; f32 oz; s32 p2[3]; s32 w; s32 h; s32 size; s32 count; u8 *cells; } Grid;
-extern Grid pathGrid;
+extern Grid pathGridOriginX;
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
 extern u8 blockedMask;
@@ -40,7 +40,7 @@ extern Node *D_8009386C;
 extern Node *D_80093870;
 extern s32 D_800A8CD0;
 extern s32 D_800A984C;
-Node *func_80008EB0(s32);
+Node *getPathNode(s32);
 f64 sqrt(f64);
 
 /* A* search on the path grid from the request's start cell to goal cell. On success it writes the
@@ -54,7 +54,7 @@ s32 findPathAStar(Path *req, s32 goalX, s32 goalY, s32 *len, s32 unused, u16 *ou
 
     pathSearchGen++;
     goalKey = goalX + goalY * pathGridWidth;
-    D_80093860 = func_80008EB0(req->x0 + req->y0 * pathGridWidth);
+    D_80093860 = getPathNode(req->x0 + req->y0 * pathGridWidth);
     if (D_80093860 == NULL) {
         *len = 0;
         return 0;
@@ -102,8 +102,8 @@ s32 findPathAStar(Path *req, s32 goalX, s32 goalY, s32 *len, s32 unused, u16 *ou
             if (nx < 0 || nx >= pathGridWidth) continue;
             ny = cy + pathNeighbourDirs[i].y;
             if (ny < 0 || ny >= pathGridHeight) continue;
-            if (pathGrid.cells[nx + ny * pathGridWidth] & blockedMask) continue;
-            D_80093870 = func_80008EB0(nx + ny * pathGridWidth);
+            if (pathGridOriginX.cells[nx + ny * pathGridWidth] & blockedMask) continue;
+            D_80093870 = getPathNode(nx + ny * pathGridWidth);
             if (D_80093870 == NULL) {
                 *len = 0;
                 return 0;
@@ -166,4 +166,3 @@ s32 findPathAStar(Path *req, s32 goalX, s32 goalY, s32 *len, s32 unused, u16 *ou
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } S3;
 typedef struct { S3 *m0; s16 m4; s16 m6; s32 m8; s32 mC; } Sub;
@@ -24,9 +24,9 @@ f32 sqrtf(f32);
 void objClearFlags(void *, s32);
 void objSetPosition(void *, void *);
 void turnToAngle(void *, s16, s16);
-void func_80003E4C(void *, void *, s16);
+void objSetMoveTarget(void *, void *, s16);
 f32 atan2Rad(f32, f32);
-f32 func_800684CC(f32, f32, f32);
+f32 vec3LengthSq(f32, f32, f32);
 void *taskAlloc(s32);
 void memset(void *, s32, s32);
 
@@ -60,7 +60,7 @@ void initEntityPath(Ent *ent, Hdr *hdr, s32 animArg) {
             d.x = seg->m0[i].x - seg->m0[i - 1].x;
             d.y = seg->m0[i].y - seg->m0[i - 1].y;
             d.z = seg->m0[i].z - seg->m0[i - 1].z;
-            seg->m8 += sqrtf(func_800684CC(d.x, d.y, d.z));
+            seg->m8 += sqrtf(vec3LengthSq(d.x, d.y, d.z));
             if (i == 1) {
                 first = seg->m8;
             }
@@ -78,7 +78,7 @@ void initEntityPath(Ent *ent, Hdr *hdr, s32 animArg) {
         }
         objSetPosition(ent, &a);
         seg->mC = 100;
-        func_80003E4C(ent, &seg->m0[1], first * seg->mC / seg->m8);
+        objSetMoveTarget(ent, &seg->m0[1], first * seg->mC / seg->m8);
     } else {
         if (ent->path == NULL) {
             route = taskAlloc(sizeof(Path));
@@ -119,4 +119,3 @@ void initEntityPath(Ent *ent, Hdr *hdr, s32 animArg) {
         route->obj = -1;
     }
 }
-

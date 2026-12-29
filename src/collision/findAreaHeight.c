@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x0; s16 y; s16 z0; s16 x1; s16 z1; u8 type; u8 pad; f32 slope; } Area;
 extern u32 areaCount;
 extern Area *areaTable;
@@ -82,4 +82,3 @@ s32 findAreaHeight(s32 x, s32 z, s32 maxY, s32 radius) {
     }
     return result;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _pullSubFrame in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _pullSubFrame in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009D2C0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
@@ -41,11 +41,11 @@ typedef struct {
 typedef struct { u32 w0; u32 w1; } Acmd;
 
 extern s32 osVirtualToPhysical(void *);
-extern void func_800778B0(void *, void *, s32);
-extern s16 _getRate(f64, f64, s32, u16 *);
-extern s16 D_8008F290[];
-extern u8 D_80093320[];
-extern u8 D_80093324[];
+extern void debugAssertFail(void *, void *, s32);
+extern s16 computeRampRate(f64, f64, s32, u16 *);
+extern s16 panGainTable[];
+extern u8 assertModuleTag[];
+extern u8 assertFileName[];
 
 /* Pulls one sub-frame of envelope-mixed audio from the source filter, then appends RSP
    commands that set the left/right volume ramps and the wet/dry mix for this frame. */
@@ -59,7 +59,7 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
         return cmd;
     }
     if (!source) {
-        func_800778B0(D_80093320, D_80093324, 368);
+        debugAssertFail(assertModuleTag, assertFileName, 368);
     }
     cmd = (*(Acmd *(*)(void *, s16 *, s32, s32, Acmd *))source->handler)(source, inp, outCount, sampleOffset, cmd);
 
@@ -76,10 +76,10 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
 
     if (envMix->first) {
         envMix->first = 0;
-        envMix->ltgt = (envMix->volume * D_8008F290[envMix->pan]) >> 15;
-        envMix->lratm = _getRate((f64)envMix->cvolL, (f64)envMix->ltgt, envMix->segEnd, &envMix->lratl);
-        envMix->rtgt = (envMix->volume * D_8008F290[128 - envMix->pan - 1]) >> 15;
-        envMix->rratm = _getRate((f64)envMix->cvolR, (f64)envMix->rtgt, envMix->segEnd, &envMix->rratl);
+        envMix->ltgt = (envMix->volume * panGainTable[envMix->pan]) >> 15;
+        envMix->lratm = computeRampRate((f64)envMix->cvolL, (f64)envMix->ltgt, envMix->segEnd, &envMix->lratl);
+        envMix->rtgt = (envMix->volume * panGainTable[128 - envMix->pan - 1]) >> 15;
+        envMix->rratm = computeRampRate((f64)envMix->cvolR, (f64)envMix->rtgt, envMix->segEnd, &envMix->rratl);
         {
             Acmd *c = cmd++;
             c->w0 = 0x09060000 | (u16)envMix->cvolL;

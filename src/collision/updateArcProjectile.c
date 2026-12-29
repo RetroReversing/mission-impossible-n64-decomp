@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { s16 x, index, z; } Cell;
 typedef struct {
@@ -141,4 +141,3 @@ void updateArcProjectile(Obj *o, f32 dt) {
     }
     objSetPosition(o, &b);
 }
-

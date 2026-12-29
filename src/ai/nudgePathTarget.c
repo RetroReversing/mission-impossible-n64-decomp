@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 x0, y0, x1, y1;
     u16 id;
@@ -14,7 +14,7 @@ typedef struct {
     s32 f24;
 } Path;
 typedef struct { f32 ox; s32 p1; f32 oz; s32 p2[3]; s32 w; s32 h; s32 size; s32 count; u8 *cells; } Grid;
-extern Grid pathGrid;
+extern Grid pathGridOriginX;
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
 extern u8 blockedMask;
@@ -32,7 +32,7 @@ s32 nudgePathTarget(Path *path) {
     targetX = path->x1;
     cellIdx = targetX + targetY * pathGridWidth;
     bestCost = 0x7FFFFFFF;
-    if (!(pathGrid.cells[cellIdx] & blockedMask)) return 1;
+    if (!(pathGridOriginX.cells[cellIdx] & blockedMask)) return 1;
     for (radius = 1; radius < 2; radius++) {
         minX = targetX - radius > 0 ? targetX - radius : 1;
         maxX = pathGridWidth - 1 <= targetX + radius ? pathGridWidth - 1 : targetX + radius;
@@ -42,7 +42,7 @@ s32 nudgePathTarget(Path *path) {
             for (cellY = minY; cellY <= maxY; cellY++) {
                 if (cellX == targetX && cellY == targetY) continue;
                 cellIdx = cellX + cellY * pathGridWidth;
-                if (pathGrid.cells[cellIdx] & blockedMask) continue;
+                if (pathGridOriginX.cells[cellIdx] & blockedMask) continue;
                 cost = pathCellCost(cellX, cellY, path->x1, path->y1, path);
                 if (cost < bestCost) {
                     bestCost = cost;
@@ -53,7 +53,7 @@ s32 nudgePathTarget(Path *path) {
         }
     }
     if (bestCost != 0x7FFFFFFF) return 1;
-    if (!(pathGrid.cells[cellIdx] & blockedMask)) return 1;
+    if (!(pathGridOriginX.cells[cellIdx] & blockedMask)) return 1;
     for (radius = 1; radius < 2; radius++) {
         minX = targetX - radius > 0 ? targetX - radius : 1;
         maxX = pathGridWidth - 1 <= targetX + radius ? pathGridWidth - 1 : targetX + radius;
@@ -63,7 +63,7 @@ s32 nudgePathTarget(Path *path) {
             for (cellY = minY; cellY <= maxY; cellY++) {
                 if (cellX == targetX && cellY == targetY) continue;
                 cellIdx = cellX + cellY * pathGridWidth;
-                if (pathGrid.cells[cellIdx] & blockedMask) continue;
+                if (pathGridOriginX.cells[cellIdx] & blockedMask) continue;
                 cost = cellDistSq(path->x0, path->y0, cellX, cellY);
                 if (cost < bestCost) {
                     bestCost = cost;

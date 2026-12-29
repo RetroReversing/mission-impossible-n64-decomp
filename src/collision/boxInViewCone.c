@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } Vec3;
-f32 func_800684CC(f32, f32, f32);
+f32 vec3LengthSq(f32, f32, f32);
 extern f32 viewConeThreshold;
 extern Vec3 viewOrigin;
 
@@ -23,7 +23,7 @@ s32 boxInViewCone(s32 flags, Vec3 *lo, Vec3 *hi, Vec3 *dir) {
     v.x = lo->x - viewOrigin.x;
     v.y = lo->y - viewOrigin.y;
     v.z = lo->z - viewOrigin.z;
-    d = func_800684CC(v.x, v.y, v.z);
+    d = vec3LengthSq(v.x, v.y, v.z);
     dot = v.x * dir->x + v.y * dir->y + v.z * dir->z;
     if (dot > 0.0f) {
         if (dot * dot >= k * d) {
@@ -33,7 +33,7 @@ s32 boxInViewCone(s32 flags, Vec3 *lo, Vec3 *hi, Vec3 *dir) {
     v.x = lo->x - viewOrigin.x;
     v.y = hi->y - viewOrigin.y;
     v.z = lo->z - viewOrigin.z;
-    d = func_800684CC(v.x, v.y, v.z);
+    d = vec3LengthSq(v.x, v.y, v.z);
     dot = v.x * dir->x + v.y * dir->y + v.z * dir->z;
     if (dot > 0.0f) {
         if (dot * dot >= k * d) {
@@ -43,7 +43,7 @@ s32 boxInViewCone(s32 flags, Vec3 *lo, Vec3 *hi, Vec3 *dir) {
     v.x = hi->x - viewOrigin.x;
     v.y = lo->y - viewOrigin.y;
     v.z = hi->z - viewOrigin.z;
-    d = func_800684CC(v.x, v.y, v.z);
+    d = vec3LengthSq(v.x, v.y, v.z);
     dot = v.x * dir->x + v.y * dir->y + v.z * dir->z;
     if (dot > 0.0f) {
         if (dot * dot >= k * d) {
@@ -53,7 +53,7 @@ s32 boxInViewCone(s32 flags, Vec3 *lo, Vec3 *hi, Vec3 *dir) {
     v.x = hi->x - viewOrigin.x;
     v.y = hi->y - viewOrigin.y;
     v.z = hi->z - viewOrigin.z;
-    d = func_800684CC(v.x, v.y, v.z);
+    d = vec3LengthSq(v.x, v.y, v.z);
     dot = v.x * dir->x + v.y * dir->y + v.z * dir->z;
     if (dot > 0.0f) {
         if (dot * dot >= k * d) {
@@ -63,7 +63,7 @@ s32 boxInViewCone(s32 flags, Vec3 *lo, Vec3 *hi, Vec3 *dir) {
     v.x = lo->x - viewOrigin.x;
     v.y = lo->y - viewOrigin.y;
     v.z = hi->z - viewOrigin.z;
-    d = func_800684CC(v.x, v.y, v.z);
+    d = vec3LengthSq(v.x, v.y, v.z);
     dot = v.x * dir->x + v.y * dir->y + v.z * dir->z;
     if (dot > 0.0f) {
         if (dot * dot >= k * d) {
@@ -73,7 +73,7 @@ s32 boxInViewCone(s32 flags, Vec3 *lo, Vec3 *hi, Vec3 *dir) {
     v.x = lo->x - viewOrigin.x;
     v.y = hi->y - viewOrigin.y;
     v.z = hi->z - viewOrigin.z;
-    d = func_800684CC(v.x, v.y, v.z);
+    d = vec3LengthSq(v.x, v.y, v.z);
     dot = v.x * dir->x + v.y * dir->y + v.z * dir->z;
     if (dot > 0.0f) {
         if (dot * dot >= k * d) {
@@ -83,7 +83,7 @@ s32 boxInViewCone(s32 flags, Vec3 *lo, Vec3 *hi, Vec3 *dir) {
     v.x = hi->x - viewOrigin.x;
     v.y = lo->y - viewOrigin.y;
     v.z = lo->z - viewOrigin.z;
-    d = func_800684CC(v.x, v.y, v.z);
+    d = vec3LengthSq(v.x, v.y, v.z);
     dot = v.x * dir->x + v.y * dir->y + v.z * dir->z;
     if (dot > 0.0f) {
         if (dot * dot >= k * d) {
@@ -93,7 +93,7 @@ s32 boxInViewCone(s32 flags, Vec3 *lo, Vec3 *hi, Vec3 *dir) {
     v.x = hi->x - viewOrigin.x;
     v.y = hi->y - viewOrigin.y;
     v.z = lo->z - viewOrigin.z;
-    d = func_800684CC(v.x, v.y, v.z);
+    d = vec3LengthSq(v.x, v.y, v.z);
     dot = v.x * dir->x + v.y * dir->y + v.z * dir->z;
     if (dot > 0.0f) {
         if (dot * dot >= k * d) {

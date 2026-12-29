@@ -1,18 +1,18 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Cmd;
 typedef struct { u32 unk0; u32 dl; } Mesh;
 typedef struct { Mesh *body; u8 pad4[4]; Mesh *extra; u16 extraId; u8 padE[2]; Mesh *flash; u16 flashId; u8 pad16[0x46]; u8 unk5C; u8 alpha; u8 ready; u8 cur; u8 pad60[0x68]; u8 buf[2][0x580]; } Anim;
 typedef struct { s32 unk0; Anim *anim; u8 pad8[0xB]; u8 unk13; } Obj;
 void func_80076B40(void *, s32);
-u8 func_80046C78(void);
-void func_80053BA0(void *, u16);
-u8 func_80053AFC(void *);
-u8 func_8003C348(s32);
+u8 isDrawEnabled(void);
+void resetAnimTrack(void *, u16);
+u8 isAnimSlotUnset(void *);
+u8 testPlayerFlag(s32);
 void drawShooterSight(Cmd **);
-void func_80056C24(Cmd **, Anim *);
-extern Cmd D_8008AC48[];
-extern Cmd D_8008ACC0[];
+void drawObjShadow(Cmd **, Anim *);
+extern Cmd animObjDlStateOffUnset[];
+extern Cmd animObjDlStateOffSet[];
 extern Cmd D_8008AD38[];
 extern Cmd D_8008ADB0[];
 #define EMIT(a, b) { Cmd *_cmd = dl++; _cmd->w0 = (a); _cmd->w1 = (u32) (b); }
@@ -29,12 +29,12 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
         func_80076B40(anim->cur ? anim->buf[1] : first, 0x580);
         EMIT(0xBC002806, anim->cur ? anim->buf[1] : first);
         if (anim->flashId != 0xFFFF && anim->flash != NULL) {
-            if (!func_80046C78()) {
+            if (!isDrawEnabled()) {
                 EMIT(0xB7000000, 0x205);
                 EMIT(0xB6000000, 0x33000);
                 EMIT(0xE7000000, 0);
                 EMIT(0xBA001402, 0);
-                EMIT(0xBC002C06, D_8008AC48);
+                EMIT(0xBC002C06, animObjDlStateOffUnset);
             } else {
                 EMIT(0xB7000000, 0x10205);
                 EMIT(0xB6000000, 0x23000);
@@ -45,26 +45,26 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
             EMIT(0xFB000000, 0xFF);
             EMIT(0xBC000406, anim->flash);
             EMIT(0x06000000, anim->flash->dl);
-            func_80053BA0(anim, 0xFFFF);
+            resetAnimTrack(anim, 0xFFFF);
         }
         EMIT(0xBC000406, anim->body);
-        if (!func_80046C78()) {
+        if (!isDrawEnabled()) {
             EMIT(0xB7000000, 0x1205);
             EMIT(0xB6000000, 0x30000);
             EMIT(0xE7000000, 0);
             EMIT(0xBA001402, 0);
-            if (func_80053AFC(anim)) {
-                EMIT(0xBC002C06, D_8008AC48);
+            if (isAnimSlotUnset(anim)) {
+                EMIT(0xBC002C06, animObjDlStateOffUnset);
             } else {
                 EMIT(0xFB000000, anim->alpha);
-                EMIT(0xBC002C06, D_8008ACC0);
+                EMIT(0xBC002C06, animObjDlStateOffSet);
             }
         } else {
             EMIT(0xB7000000, 0x11205);
             EMIT(0xB6000000, 0x20000);
             EMIT(0xE7000000, 0);
             EMIT(0xBA001402, 0x100000);
-            if (func_80053AFC(anim)) {
+            if (isAnimSlotUnset(anim)) {
                 EMIT(0xBC002C06, D_8008AD38);
             } else {
                 EMIT(0xFB000000, anim->alpha);
@@ -78,13 +78,12 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
             EMIT(0xBC000406, anim->extra);
             EMIT(0x06000000, anim->extra->dl);
         }
-        if (func_8003C348(0x100000) && obj->unk13 == 0 && anim->alpha == 0xFF) {
+        if (testPlayerFlag(0x100000) && obj->unk13 == 0 && anim->alpha == 0xFF) {
             drawShooterSight(&dl);
         }
         if (anim->unk5C != 0) {
-            func_80056C24(&dl, anim);
+            drawObjShadow(&dl, anim);
         }
         *dlPtr = dl;
     }
 }
-

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
-s16 coss(s32);
-s16 sins(s32);
+#include "common.h"
+
+s16 cosAngle(s32);
+s16 sinAngle(s32);
 
 static inline f32 cosine(f32 radians) {
     u16 angle;
@@ -13,7 +13,7 @@ static inline f32 cosine(f32 radians) {
         radians -= 6.283185307179586;
     }
     angle = radians * 65535.0 * 0.15915494309189535;
-    return coss(angle) * (1.0 / 32767.0);
+    return cosAngle(angle) * (1.0 / 32767.0);
 }
 
 static inline f32 sine(f32 radians) {
@@ -26,7 +26,7 @@ static inline f32 sine(f32 radians) {
         radians -= 6.283185307179586;
     }
     angle = radians * 65535.0 * 0.15915494309189535;
-    return sins(angle) * (1.0 / 32767.0);
+    return sinAngle(angle) * (1.0 / 32767.0);
 }
 
 /* Rotates the 2D vector (*x, *y) counterclockwise by degrees, writing the result back through the pointers. */

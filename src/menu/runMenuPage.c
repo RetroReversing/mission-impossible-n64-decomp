@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Msg {
     u16 key;
     u8 flags;
@@ -15,121 +15,120 @@ typedef struct Msg {
 extern Msg D_8008A4E8[];
 extern Msg D_8008A894;
 extern Msg menuItems[];
-extern s16 D_8008AC28;
+extern s16 scriptLatchValue;
 extern u8 menuButtonLatch;
-extern u8 lastMenuPart;
-extern u8 lastMenuSel;
-void func_80027324(void);
-u16 func_80027394(void);
-void func_800273AC(s16);
-s8 func_8003B1A8(s32);
-void func_80046910(u8);
-void func_80046A34(s8);
-s8 func_80047CF8(Msg *, u8, s32);
-u8 func_80049870(void);
-s8 func_8004F214(s16);
-u8 func_8004F908(void);
-void func_80050E74(void);
-void func_8005200C(void);
+extern u8 menuPartIndex;
+extern u8 menuSelIndex;
+void resetMenuCursor(void);
+u16 getMenuCursor(void);
+void setMenuCursor(s16);
+s8 runMenuChoice(s32);
+void setMenuActive(u8);
+void setMenuPageFlag(s8);
+s8 runStage(Msg *, u8, s32);
+u8 runMenuSequence(void);
+s8 selectMenuSubItem(s16);
+u8 saveMenuCursor(void);
+void runMenuBlipSelect(void);
+void runScrollingText(void);
 void runMenuTitleScreen(s16, s16);
 
 /* Runs the sub-items of the current menu entry in turn, dispatching each one to
  * its handler, until the player leaves the page. */
 u8 runMenuPage(s32 unused, u8 inputMode, s16 *stepCount) {
-    s16 sub = lastMenuPart;
-    u8 item = lastMenuSel;
+    s16 sub = menuPartIndex;
+    u8 item = menuSelIndex;
     u8 sfxPlayed = 0;
     s16 result;
     s32 pairIdx;
 
-    func_80046A34(1);
+    setMenuPageFlag(1);
     if (menuItems[item].unk4 != 0 && sub == 0) {
-        func_80047CF8(&menuItems[item], 1, 0);
-        func_80046A34(1);
+        runStage(&menuItems[item], 1, 0);
+        setMenuPageFlag(1);
     }
-    if (!func_80049870()) {
+    if (!runMenuSequence()) {
         return 0;
     }
-    func_80027324();
+    resetMenuCursor();
 loop:
     if (menuItems[item].u.subs[sub].unk4 != 0 && menuItems[item].u.subs[sub].unk8 != 0) {
         if (menuItems[item].u.subs[sub].flags & 0x80) {
-            func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 0);
-            func_8004F214(sub);
+            runStage(&menuItems[item].u.subs[sub], inputMode, 0);
+            selectMenuSubItem(sub);
         } else {
-            func_80046910(menuItems[item].u.subs[sub].u.b[3]);
+            setMenuActive(menuItems[item].u.subs[sub].u.b[3]);
             if (menuItems[item].u.subs[sub].flags & 0x60) {
-                result = func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 1);
+                result = runStage(&menuItems[item].u.subs[sub], inputMode, 1);
             } else {
                 if (sfxPlayed) {
-                    func_8003B1A8(2);
+                    runMenuChoice(2);
                 }
                 sfxPlayed = 1;
-                result = func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 3);
+                result = runStage(&menuItems[item].u.subs[sub], inputMode, 3);
             }
             if (result == 0) {
                 runMenuTitleScreen(0, item);
                 menuButtonLatch = 1;
-                func_80046A34(1);
+                setMenuPageFlag(1);
                 return 0;
             }
             if (result == 1) {
-                if (func_80027394()) {
-                    switch (D_8008AC28) { case 0: pairIdx = item*2; break; case 1: pairIdx = item*2+1; break; case -1: default: pairIdx = -1; break; }
+                if (getMenuCursor()) {
+                    switch (scriptLatchValue) { case 0: pairIdx = item*2; break; case 1: pairIdx = item*2+1; break; case -1: default: pairIdx = -1; break; }
                     if (pairIdx != -1 && D_8008A4E8[pairIdx].unk4 != 0 && D_8008A4E8[pairIdx].unk8 != 0) {
-                        func_80047CF8(&D_8008A4E8[pairIdx], 1, 0);
+                        runStage(&D_8008A4E8[pairIdx], 1, 0);
                     }
                     runMenuTitleScreen(1, item);
                 } else {
                     pairIdx = item * 2 + 1;
-                    if (D_8008AC28 == 2 && D_8008A4E8[pairIdx].unk4 != 0 && D_8008A4E8[pairIdx].unk8 != 0) {
-                        func_80047CF8(&D_8008A4E8[pairIdx], 1, 0);
+                    if (scriptLatchValue == 2 && D_8008A4E8[pairIdx].unk4 != 0 && D_8008A4E8[pairIdx].unk8 != 0) {
+                        runStage(&D_8008A4E8[pairIdx], 1, 0);
                     }
-                    func_80050E74();
+                    runMenuBlipSelect();
                 }
                 menuButtonLatch = 1;
-                func_80046A34(1);
+                setMenuPageFlag(1);
                 return 0;
             }
             if (result == 2) {
-                result = func_8004F214(sub);
-                func_8004F908();
+                result = selectMenuSubItem(sub);
+                saveMenuCursor();
                 if (result & 8) {
                     sub++;
                     (*stepCount)++;
-                    func_80046A34(0);
-                    func_80047CF8(&menuItems[item].u.subs[sub], inputMode, 0);
+                    setMenuPageFlag(0);
+                    runStage(&menuItems[item].u.subs[sub], inputMode, 0);
                 }
                 if (result & 4) {
                     menuButtonLatch = 1;
-                    func_80046A34(1);
-                    func_8005200C();
+                    setMenuPageFlag(1);
+                    runScrollingText();
                     menuButtonLatch = 1;
-                    func_80047CF8(&D_8008A894, 1, 1);
+                    runStage(&D_8008A894, 1, 1);
                     menuButtonLatch = 1;
-                    func_80046A34(1);
+                    setMenuPageFlag(1);
                     return 0;
                 }
                 if (result & 2) {
                     runMenuTitleScreen(2, item);
-                    func_80046A34(1);
-                    lastMenuSel = item + 1;
-                    lastMenuPart = 0;
+                    setMenuPageFlag(1);
+                    menuSelIndex = item + 1;
+                    menuPartIndex = 0;
                     menuButtonLatch = 1;
                     return *stepCount == sub;
                 }
             }
-            func_800273AC(func_80027394());
+            setMenuCursor(getMenuCursor());
         }
         (*stepCount)++;
         sub++;
         if (!(menuItems[item].u.subs[sub].flags & 0xE0)) {
-            lastMenuPart = sub;
+            menuPartIndex = sub;
         }
-        func_80046A34(0);
+        setMenuPageFlag(0);
         goto loop;
     }
     menuButtonLatch = 1;
     return 0;
 }
-

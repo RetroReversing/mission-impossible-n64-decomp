@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 b[7]; } Ent;
 typedef struct { u8 pad[0x10]; Ent *envs; } EnvBank;
 typedef struct { u8 pad[0x28]; f32 *detune; void **waves; } WaveBank;
@@ -67,7 +67,7 @@ typedef struct {
 } Chan;
 typedef u8 *(*Cmd)(Chan *, u8 *);
 void func_800709DC(Chan *);
-void func_80070C38(Chan *);
+void resetVolumeRamp(Chan *);
 void func_800706D8(Chan *, s32);
 void func_800737B0(void *, Voice *, s16, s32);
 void func_80073600(void *, Voice *);
@@ -176,7 +176,7 @@ loop:
                 func_800709DC(chan);
             }
             if (chan->fCC != 0) {
-                func_80070C38(chan);
+                resetVolumeRamp(chan);
             }
             wave = chan->fA6;
             if (chan->fCF == 0) {
@@ -210,4 +210,3 @@ loop:
         func_80073600(audioSynth, &audioVoices[i]);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef s32 OSMesg_;
 typedef struct OSMesgQueue_s OSMesgQueue_;
 typedef struct OSTimer_s OSTimer_;
@@ -31,4 +31,3 @@ extern OSMesg_ eepromMsg;
     }
     return status;
 }
-

@@ -1,0 +1,4 @@
+#include "common.h"
+
+typedef struct { s16 x, y, z; } Tri16; extern Tri16 D_80093EE2;
+/* Copies the stored aim offset vector into out and returns it. */ Tri16 *getAimOffset(Tri16 *out) { *out = D_80093EE2; return out; }

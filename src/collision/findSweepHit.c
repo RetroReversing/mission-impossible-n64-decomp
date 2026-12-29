@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_1853f30838ba3d2bec8b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V;
 typedef struct { s16 x0, y0, z0, x1, y1, z1; u16 flags; } Box;
 typedef struct { V start; V target; V nearest; V hitDist; u8 p30[0x1C]; V stop; V hitPoint; u8 p64[0x18]; u16 area; u16 box; u16 side; } Sweep;
 static inline f32 fabs_(f32 x) { if (x < 0.0f) { return -x; } return x; }
 extern Box *collisionBoxes;
 extern s16 **areaBoxLists;
-void buildSweepBounds(Sweep *sweep);
+void computeSweepBounds(Sweep *sweep);
 V sweepHitBoxFace(Box *box, Sweep *sweep);
-V func_80024FAC(Box *box, Sweep *sweep);
+V sweepHitBoxTop(Box *box, Sweep *sweep);
 u16 collectAreaBoxes(Sweep *sweep, u16 *out, u8 all);
 
 /* Tests a move sweep against nearby collision boxes. With anyHit set it returns 1 on the first hit;
@@ -21,7 +21,7 @@ u8 findSweepHit(u8 anyHit, Sweep *sweep, u8 wideSearch, u8 checkSlopes) {
     f32 d;
 
     hit = 0;
-    buildSweepBounds(sweep);
+    computeSweepBounds(sweep);
     if (wideSearch || checkSlopes) {
         numAreas = collectAreaBoxes(sweep, areas, 1);
     } else {
@@ -81,7 +81,7 @@ u8 findSweepHit(u8 anyHit, Sweep *sweep, u8 wideSearch, u8 checkSlopes) {
                 if (sweep->start.z > collisionBoxes[*entry].z1 && sweep->target.z > collisionBoxes[*entry].z1) continue;
                 if (sweep->start.y < collisionBoxes[*entry].y0 && sweep->target.y < collisionBoxes[*entry].y0) continue;
                 if (sweep->start.y > collisionBoxes[*entry].y0 && sweep->target.y > collisionBoxes[*entry].y0) continue;
-                sweep->hitDist = func_80024FAC(&collisionBoxes[*entry], sweep);
+                sweep->hitDist = sweepHitBoxTop(&collisionBoxes[*entry], sweep);
                 if (sweep->hitDist.x == -1.0f) continue;
                 if (sweep->hitDist.x < sweep->nearest.x && sweep->hitDist.z < sweep->nearest.z) {
                     if (anyHit) return 1;
@@ -104,4 +104,3 @@ u8 findSweepHit(u8 anyHit, Sweep *sweep, u8 wideSearch, u8 checkSlopes) {
     }
     return hit;
 }
-

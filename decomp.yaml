@@ -1,0 +1,12 @@
+name: MISSION IMPOSSIBLE
+platform: n64
+versions:
+- name: original
+  fullname: MISSION IMPOSSIBLE
+  sha1: 7546d5df1fc93fed8205a066f1333fd7dd50c1e1
+  paths:
+    target: baserom.z64
+    build_dir: build
+    asm: asm
+    nonmatchings: asm/nonmatchings
+    compiled_target: build/game.z64

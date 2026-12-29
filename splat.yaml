@@ -48,6 +48,12 @@ segments:
   - - 4176
     - c
     - main
+  - - 223540
+    - c
+    - main_036934
+  - - 223588
+    - c
+    - main_036964
   - - 543328
     - rodata
     - main_data_84A60
