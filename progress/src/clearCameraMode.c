@@ -16,7 +16,7 @@ extern s16 camModeId;
 extern f32 viewOrigin, viewOriginY, viewOriginZ;
 extern Act *camLimitRecs;
 extern Act *camTargets;
-extern Act *D_800BAC74;
+extern Act *camTargetB;
 extern u8 camUseOverride;
 void setObjLinkedSlot(Act *, s32);
 void resetIdleActors(void);
@@ -57,7 +57,7 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
         if (arg0 == 0x400) {
             if (D_800BAB8C == 0) {
                 setObjLinkedSlot(camTargets, 0xFF);
-                setObjLinkedSlot(D_800BAC74, 0xFF);
+                setObjLinkedSlot(camTargetB, 0xFF);
             } else {
                 resetIdleActors();
             }

@@ -2,7 +2,7 @@
 s32 moveBlocked();
 extern char camSnapX[];
 extern s32 camTargets;
-extern s32 D_800BAC74;
+extern s32 camTargetB;
 
 /* Returns 1 if the camera's snap point cannot see one of three nearby points: a point 0x98 bytes before it, or the points at +0x18 of the two camera targets. */
 s32 isCamSnapBlocked(void) {
@@ -13,7 +13,7 @@ s32 isCamSnapBlocked(void) {
     } else if (moveBlocked(camSnapX, camTargets + 0x18, 1) & 0xFF) {
         blocked = 1;
     } else {
-        blocked = (moveBlocked(camSnapX, D_800BAC74 + 0x18, 1) & 0xFF) != 0;
+        blocked = (moveBlocked(camSnapX, camTargetB + 0x18, 1) & 0xFF) != 0;
     }
     return blocked;
 }

@@ -20,7 +20,7 @@ s32 taskAlloc(s32);                             /* extern */
 M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
 extern s32 particleNext;
 extern s32 particleCount;
-extern s8 D_80093AE6;
+extern s8 radarMtxSlot;
 extern s32 D_80093BE0;
 extern s32 D_80093BE4;
 extern s32 particlePool;
@@ -35,5 +35,5 @@ extern s32 particlePool;
     D_80093BE0 = taskAlloc(particleCount << 6);
     D_80093BE4 = taskAlloc(particleCount << 6);
     particleNext = 0;
-    D_80093AE6 = 0;
+    radarMtxSlot = 0;
 }

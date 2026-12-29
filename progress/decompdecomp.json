@@ -1,7 +1,7 @@
 {
- "format": 2,
- "saved_at": 1798374505.765283,
- "revision": 2887,
+ "format": 3,
+ "saved_at": 1798571290.942283,
+ "revision": 2894,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,19 +303,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "406664:2147887240": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "getTaskFieldB2Addr",
-   "vram": 2147887240
   }
  },
  "instructions": "",
@@ -332,8 +319,7 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h",
-  "main": "common_main.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -2702,6 +2688,11 @@
   "getMenuFont": {
    "vram": 2147704060,
    "matched_by": "autopilot",
+   "readable": true
+  },
+  "freeMenuFontCache": {
+   "vram": 2147704116,
+   "matched_by": "manual-4a406957a0704012",
    "readable": true
   },
   "getHudFont": {
@@ -8040,8 +8031,7 @@
   "alRaw16Pull": {
    "vram": 2147988868,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/audio/alRaw16Pull.c"
+   "readable": true
   },
   "alLoadParam": {
    "vram": 2147989792,
@@ -11358,6 +11348,12 @@
    "name": "getMenuFont",
    "vram": 2147704060,
    "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "freeMenuFontCache",
+   "vram": 2147704116,
+   "size": 48,
    "status": "open"
   },
   {
@@ -21599,6 +21595,12 @@
    "kind": "func"
   },
   {
+   "name": "freeMenuFontCache",
+   "address": 2147704116,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "getHudFont",
    "address": 2147704164,
    "size": 56,
@@ -30269,6 +30271,18 @@
    "kind": "data"
   },
   {
+   "name": "scAssertTag",
+   "address": 2148086368,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "scSourceFileName",
+   "address": 2148086372,
+   "size": 9,
+   "kind": "string"
+  },
+  {
    "name": "modWrapLimit",
    "address": 2148086936,
    "size": 8,
@@ -30569,6 +30583,12 @@
    "kind": "bss"
   },
   {
+   "name": "radarMtxSlot",
+   "address": 2148088550,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "puffVtxA",
    "address": 2148088552,
    "size": 4,
@@ -30793,6 +30813,24 @@
   {
    "name": "equippedWeaponId",
    "address": 2148089228,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "shooterBoneAngle",
+   "address": 2148089232,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "shooterLimbBend",
+   "address": 2148089236,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "shooterTiltSetting",
+   "address": 2148089240,
    "size": 4,
    "kind": "bss"
   },
@@ -31099,6 +31137,12 @@
   {
    "name": "cameras",
    "address": 2148123760,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camOffsetZ",
+   "address": 2148123768,
    "size": 4,
    "kind": "bss"
   },
@@ -31585,6 +31629,12 @@
   {
    "name": "sampleAddrTable",
    "address": 2148151652,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "soundPriorityTable",
+   "address": 2148151656,
    "size": 4,
    "kind": "bss"
   },
@@ -32429,6 +32479,12 @@
    "kind": "bss"
   },
   {
+   "name": "camFollowTargetRec",
+   "address": 2148248448,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "camMtxSide",
    "address": 2148248452,
    "size": 1,
@@ -32447,9 +32503,33 @@
    "kind": "bss"
   },
   {
+   "name": "camFaceTargetBlock",
+   "address": 2148248456,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "camLookAroundToggle",
+   "address": 2148248457,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
    "name": "scriptByteVar",
    "address": 2148248458,
    "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "camObjFollowFlag",
+   "address": 2148248459,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "camLastFrameCount",
+   "address": 2148248464,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -32467,6 +32547,12 @@
   {
    "name": "camPathTable",
    "address": 2148248472,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camYawFreeFlag",
+   "address": 2148248476,
    "size": 4,
    "kind": "bss"
   },
@@ -32507,8 +32593,32 @@
    "kind": "bss"
   },
   {
+   "name": "camDefaultViewX",
+   "address": 2148248508,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camDefaultViewY",
+   "address": 2148248512,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camDefaultViewZ",
+   "address": 2148248516,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "trailHistory",
    "address": 2148248520,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camTrailCount",
+   "address": 2148248640,
    "size": 4,
    "kind": "bss"
   },
@@ -32545,6 +32655,12 @@
   {
    "name": "camTargets",
    "address": 2148248688,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "camTargetB",
+   "address": 2148248692,
    "size": 4,
    "kind": "bss"
   },
@@ -32841,12 +32957,12 @@
   {
    "address": 2147484416,
    "type": "s32",
-   "source": "match"
+   "source": "sdk"
   },
   {
    "address": 2147484440,
-   "type": "s32",
-   "source": "match"
+   "type": "u32",
+   "source": "sdk"
   },
   {
    "address": 2148023904,
@@ -33421,11 +33537,6 @@
   {
    "address": 2148047145,
    "type": "s8",
-   "source": "match"
-  },
-  {
-   "address": 2148047152,
-   "type": "M2C_UNK",
    "source": "match"
   },
   {
@@ -34300,13 +34411,13 @@
   },
   {
    "address": 2148070416,
-   "type": "s32",
-   "source": "match"
+   "type": "__OSViContext *",
+   "source": "sdk"
   },
   {
    "address": 2148070420,
-   "type": "s32 *",
-   "source": "match"
+   "type": "__OSViContext *",
+   "source": "sdk"
   },
   {
    "address": 2148070464,
@@ -34341,11 +34452,6 @@
   {
    "address": 2148074720,
    "type": "char[]",
-   "source": "match"
-  },
-  {
-   "address": 2148074976,
-   "type": "M2C_UNK",
    "source": "match"
   },
   {
@@ -34820,13 +34926,13 @@
   },
   {
    "address": 2148086368,
-   "type": "char[]",
-   "source": "match"
+   "type": "char[3]",
+   "source": "agent"
   },
   {
    "address": 2148086372,
    "type": "char[]",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148086560,
@@ -34881,26 +34987,6 @@
   {
    "address": 2148086976,
    "type": "float",
-   "source": "match"
-  },
-  {
-   "address": 2148087008,
-   "type": "M2C_UNK",
-   "source": "match"
-  },
-  {
-   "address": 2148087012,
-   "type": "M2C_UNK",
-   "source": "match"
-  },
-  {
-   "address": 2148087024,
-   "type": "M2C_UNK",
-   "source": "match"
-  },
-  {
-   "address": 2148087028,
-   "type": "M2C_UNK",
    "source": "match"
   },
   {
@@ -35231,7 +35317,7 @@
   {
    "address": 2148088550,
    "type": "u8",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148088552,
@@ -35521,17 +35607,17 @@
   {
    "address": 2148089232,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148089236,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148089240,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148089244,
@@ -36026,7 +36112,7 @@
   {
    "address": 2148123768,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148123772,
@@ -36089,18 +36175,8 @@
    "source": "match"
   },
   {
-   "address": 2148129984,
-   "type": "M2C_UNK",
-   "source": "match"
-  },
-  {
    "address": 2148130008,
    "type": "s32",
-   "source": "match"
-  },
-  {
-   "address": 2148130016,
-   "type": "M2C_UNK",
    "source": "match"
   },
   {
@@ -36475,8 +36551,8 @@
   },
   {
    "address": 2148151656,
-   "type": "s32",
-   "source": "match"
+   "type": "s32 *",
+   "source": "agent"
   },
   {
    "address": 2148151660,
@@ -37325,8 +37401,8 @@
   },
   {
    "address": 2148248448,
-   "type": "s32",
-   "source": "match"
+   "type": "Obj80 *",
+   "source": "agent"
   },
   {
    "address": 2148248452,
@@ -37351,12 +37427,12 @@
   {
    "address": 2148248456,
    "type": "s8",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148248457,
    "type": "s8",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148248458,
@@ -37366,7 +37442,7 @@
   {
    "address": 2148248459,
    "type": "u8",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148248460,
@@ -37376,7 +37452,7 @@
   {
    "address": 2148248464,
    "type": "s32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148248468,
@@ -37396,7 +37472,7 @@
   {
    "address": 2148248476,
    "type": "s16",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148248484,
@@ -37429,9 +37505,29 @@
    "source": "match"
   },
   {
+   "address": 2148248508,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148248512,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148248516,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
    "address": 2148248520,
    "type": "Trail",
    "source": "match"
+  },
+  {
+   "address": 2148248640,
+   "type": "s16",
+   "source": "agent"
   },
   {
    "address": 2148248644,
@@ -37465,8 +37561,8 @@
   },
   {
    "address": 2148248692,
-   "type": "s32",
-   "source": "match"
+   "type": "void *",
+   "source": "agent"
   },
   {
    "address": 2148248776,
@@ -37629,14 +37725,9 @@
    "source": "match"
   },
   {
-   "address": 2148249712,
-   "type": "M2C_UNK",
-   "source": "match"
-  },
-  {
    "address": 2148250144,
-   "type": "char[]",
-   "source": "match"
+   "type": "OSMesgQueue",
+   "source": "sdk"
   },
   {
    "address": 2148250168,
@@ -37650,6 +37741,16 @@
   }
  ],
  "global_descriptions": [
+  {
+   "address": 2147484416,
+   "description": "N64 video standard set by IPL3 boot code (0 = PAL, 1 = NTSC, 2 = MPAL).",
+   "polished": true
+  },
+  {
+   "address": 2147484440,
+   "description": "Installed RDRAM size in bytes (0x00400000 = 4 MiB standard, 0x00800000 = 8 MiB Expansion Pak).",
+   "polished": true
+  },
   {
    "address": 2148069424,
    "description": "libultra PI (cartridge DMA) device manager state and queues.",
@@ -37696,8 +37797,58 @@
    "polished": true
   },
   {
+   "address": 2148070416,
+   "description": "Pointer to the active libultra VI context currently being scanned out.",
+   "polished": true
+  },
+  {
+   "address": 2148070420,
+   "description": "Pointer to the pending libultra VI context swapped in on the next vertical retrace.",
+   "polished": true
+  },
+  {
    "address": 2148070464,
    "description": "libultra lookup table of standard NTSC/PAL/MPAL/FPAL Video Interface mode configurations.",
+   "polished": true
+  },
+  {
+   "address": 2148086368,
+   "description": "Three-byte string constant \"EX\" (with NUL terminator), the short tag passed as the first argument to debugAssertFail in the SDK scheduler (__scHandleRDP, __scAppendList, __scHandleRSP, __scTaskComplete). It is read-only ROM data and is never written at runtime. Paired with the string at the next address (D_80093264, the file name) for the file and line of a failed scheduler assertion.",
+   "polished": true
+  },
+  {
+   "address": 2148086372,
+   "description": "NUL-terminated source file name string \"sched.c\" (the scheduler's source file, used as the file argument to debugAssertFail). Constant, never written at runtime. Passed with the scAssertTag \"EX\" tag and a line number in the scheduler's assert calls (__scHandleRDP, __scAppendList, __scHandleRSP, __scTaskComplete).",
+   "polished": true
+  },
+  {
+   "address": 2148088550,
+   "description": "Index (0 or 1) of the matrix slot to use for the current radar blip / particle matrix. drawRadarBlipAnim and drawRadarBlipSprites write each blip's matrix into p->mtx[radarMtxSlot] and point the display list at it, so the two-entry matrix buffer is double-buffered; buildCameraMatrices reads it to pick the matching display-list target (D_80093BE8 from D_80093BE0). initParticles resets it to 0. Changes once per frame. Writers and toggle site not fully traced in this session.",
+   "polished": true
+  },
+  {
+   "address": 2148089232,
+   "description": "Float angle value (in radians-scale units, roughly eye yaw offset times PI/8 * 0.011) written by updateShooterPlayer and read through getTableFloat by updateBoneTree, so it drives the shooter's bone/aim pose. Set to 0 by resetPlayerShooter and setCameraPathActive. Written each frame while the shooter aims; exact unit meaning not fully confirmed.",
+   "polished": true
+  },
+  {
+   "address": 2148089236,
+   "description": "Shooter (player aiming character) limb bend setting, f32 angle in radians-scale units. updateShooterPlayer sets it to 0 when the stick is in normal steer mode or in the first-person/recentred modes, and sets it from shooterBoneAngle (D_80093D90) when aim (test 0x80000 path, weapon id other than 0xB) is active. getLimbBendLoSetting returns it for updateBoneTree to copy into limbBendLo. Reset to 0 in resetPlayerShooter and setCameraPathActive. Changes every frame while the shooter is controlled.",
+   "polished": true
+  },
+  {
+   "address": 2148089240,
+   "description": "Shooter tilt angle setting in degrees (f32, 0 at reset). updateShooterPlayer loads it from a float table (D_800893CC) one entry per step, using index counter D_80093EFC, when the 0x20 event test fires; a 0.0 table entry ends the sequence. getTiltAngleSetting returns it, and updateBoneTree copies it into tiltAngle for live models. Zeroed by resetPlayerShooter and setCameraPathActive. Changes on the 0x20 event, not every frame.",
+   "polished": true
+  },
+  {
+   "address": 2148123768,
+   "description": "Z component of a camera offset (f32 world units) for camera slot 0. It is one field of a per-camera record: the Y offset sits at D_8009C474 (camOffsetY) and the Z offset here, both indexed by camera id times 0x168 bytes (see cameraSetOffset, which writes Y = xy[1] and Z = z for the chosen camera). Records for all cameras live in this table with that stride. Set by cameraSetOffset when a camera's offset is changed; not per frame. Whether the value is a relative offset or an absolute point was not",
+   "polished": true
+  },
+  {
+   "address": 2148151656,
+   "description": "Pointer to the per-sound priority table (one s32 per sound or sample index), set in audioInit from the audio config (config->f24). allocVoice, allocAudioVoice, pickVoiceAndStart and startVoiceForSound read soundPriorityTable[soundId] (or sampleIndex) to get a voice's priority; a voice is only stolen by a sound of higher priority. Set once at audio init and never changed during play.",
    "polished": true
   },
   {
@@ -37741,6 +37892,61 @@
    "polished": true
   },
   {
+   "address": 2148248448,
+   "description": "Pointer (4 bytes, zero at boot) to the object record that the default follow camera tracks. The record's fields used by the camera are x (s16 position), z (s16 position) and h (f32 height above the target's feet). updateObjCam and resetCameraView read them to aim the camera at the target; updateFollowCam and updateCameraByMode use the same target through camTarget. Set by camera setup code (cameraSetTarget) when a target is chosen, and cleared to zero by cameraReset. Null means no follow target:",
+   "polished": true
+  },
+  {
+   "address": 2148248456,
+   "description": "Camera flag, 0 or 1. Set to 1 in camAddMode/startCamMode when mode bit 1 is added while the camera mode is 0 (idle start). Cleared to 0 in cameraReset. While it is 1, updateCameraMode skips camFaceNearestTarget when starting the default follow mode, so the camera does not snap to the nearest target. Changes only on camera mode start and reset.",
+   "polished": true
+  },
+  {
+   "address": 2148248457,
+   "description": "Look-around toggle for the camera (s8, 0 or 1; 0 at reset). updateCameraLookInput flips it on each press of the 0x20 button (in camera mode bit 1 when not in the transition state); when it is 1 the camera stops auto-following and the look-around and stick logic takes over. updateObjCam and updateCameraByMode check it (together with camFaceTargetBlock == 1) to choose between the auto-follow and free-look paths. Cleared to 0 by cameraReset. It changes only on button presses, not per frame.",
+   "polished": true
+  },
+  {
+   "address": 2148248459,
+   "description": "Camera flag (0 or nonzero), cleared by cameraReset. Only read when camMode == 0: nonzero makes updateCameraView run the object-follow camera (updateObjCam) and makes camEaseToTarget snap the eye Y height instead of easing it. Set by camera/script code to switch the default camera to follow an object.",
+   "polished": true
+  },
+  {
+   "address": 2148248464,
+   "description": "Frame counter value (from getFrameCount) recorded the last time the camera update ran. Set in applyCameraMode and in the transition path of updateCameraByMode (the per-frame catch-up loop). divideByFrameDelta subtracts it from the current frame count to get the number of elapsed frames (PAL frames scaled by 1.2) and scales camera easing and speed by that. Written on every camera update; zero at boot.",
+   "polished": true
+  },
+  {
+   "address": 2148248476,
+   "description": "Camera yaw mode flag (s16, 0 at boot). Read in cameraRotateXZ: when 0, the camera yaw is re-snapped every call to the camera target's heading + 180 degrees; when nonzero, the snap happens only in the follow-style camera modes (mode bits 0x20 below 0x40, or 0x100 below 0x200). So 0 means yaw is locked to the target, nonzero means yaw is free-running except in follow modes. Writer not yet identified (not written in updateObjCam, updateCamera, updateFollowCam, applyCameraMode or updateCameraByMode)",
+   "polished": true
+  },
+  {
+   "address": 2148248508,
+   "description": "X component of the default camera view origin, one of three f32 values (camDefaultViewX/Y/Z, at +0/+4/+8 from here). In camera mode 0, resetCameraView copies them into viewOrigin and camSnapX (the snapped camera origin) after placing the camera behind the actor. Not a per-frame position; it is only read on camera reset. Exact writer not confirmed in this session (bss, zero at boot).",
+   "polished": true
+  },
+  {
+   "address": 2148248512,
+   "description": "Y component of the default camera view origin (middle of camDefaultViewX/Y/Z, which are contiguous f32s). In camera mode 0, resetCameraView copies it into viewOriginY and camRailParam on camera reset. Only read on reset, not updated per frame. Exact writer not confirmed (bss, zero at boot).",
+   "polished": true
+  },
+  {
+   "address": 2148248516,
+   "description": "Z component of the default camera view origin (third of camDefaultViewX/Y/Z, contiguous f32s). In camera mode 0, resetCameraView copies them into viewOrigin/camSnapX/camRailParam/camSnapZ after placing the camera above the target. Only read on camera reset, not updated per frame. Exact writer not confirmed (bss, zero at boot).",
+   "polished": true
+  },
+  {
+   "address": 2148248640,
+   "description": "Number of points in the camera trail (s16 in the low halfword; the upper halfword is not known to be used). buildCamTrail sets it to 1 at the start, adds one point per wall or floor hit along the eye-to-target sweep (capped at 3 trail points before the end), then appends the target point as the last entry. moveCameraAlongPath walks these points to place the camera look point. Changes every frame the camera trail is rebuilt. Verified against buildCamTrail.",
+   "polished": true
+  },
+  {
+   "address": 2148248692,
+   "description": "Second camera target actor pointer (the \"to\" actor), stored as camTargets.b (offset 4 of the camTargets record that starts at 0x800BAC70, where camTargets.a is the \"from\" actor). Written by setCameraTargets(mode, from, to), which also calls setObjLinkedSlot on both actors and sets camNeedsUpdate. Read by pickUnblockedCamFraming and placeTwoShotCamera when framing a two-actor camera shot. NULL/unused outside those shots. Holds an actor object address (not a number).",
+   "polished": true
+  },
+  {
    "address": 2148249312,
    "description": "libultra OS event table mapping OS_EVENT_* IDs to message queues and messages.",
    "polished": true
@@ -37748,6 +37954,11 @@
   {
    "address": 2148249488,
    "description": "64-byte PIF RAM command/response buffer used for Controller Pak (PFS) I/O.",
+   "polished": true
+  },
+  {
+   "address": 2148250144,
+   "description": "libultra mutex message queue serializing access to the Serial Interface (PIF).",
    "polished": true
   }
  ],
@@ -37851,6 +38062,7 @@
   "alResamplePull": "audio",
   "alSaveNew": "audio",
   "alSaveParam": "audio",
+  "alSavePull": "audio",
   "alSynAddPlayer": "audio",
   "alSynAllocFX": "audio",
   "alSynAllocVoice": "audio",
@@ -38023,6 +38235,7 @@
   "countSoundVoices": "audio",
   "countTableEntries": "disk",
   "countVoicesMatching": "audio",
+  "debugAssertFail": "os",
   "debugPrint": "ai/script",
   "decayCamPointFlags": "camera",
   "decodeChunk": "audio",
@@ -38146,6 +38359,7 @@
   "freeItemBuffers": "disk",
   "freeMenuDataBlock": "hud",
   "freeMenuEntries": "menu",
+  "freeMenuFontCache": "menu",
   "freeMenuTaskHandle": "menu",
   "freeMenuTasks": "menu",
   "freeMessageFonts": "gfx",
@@ -38172,6 +38386,7 @@
   "freeTaskTable": "os",
   "freeTaskTableData": "ai",
   "fxSetParamIfType1": "audio",
+  "gameMain": "os",
   "getActiveRectFlags": "collision",
   "getActiveSlotItem": "ai",
   "getActiveWeaponId": "ai",
@@ -38482,6 +38697,7 @@
   "loadCollisionArea": "collision",
   "loadCurrentSlot": "save",
   "loadFont": "gfx",
+  "loadInfoTextBank": "disk",
   "loadMenuEntries": "menu",
   "loadMenuTextBank": "menu",
   "loadPakEntryByName": "disk",
@@ -38867,6 +39083,7 @@
   "scriptOtherActorUpdateMotion": "ai/script",
   "scriptOtherActorValueZero": "ai/script",
   "scriptPairActorCheckDone": "ai/script",
+  "scriptPlaceActorOnSpot": "ai/script",
   "scriptPlaceAtSpawn": "ai",
   "scriptPlaceOnSurface": "ai",
   "scriptPlayInteractorAnim": "ai/script",
@@ -41756,6 +41973,15 @@
     "evidence": "exact relocation-normalized SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
     "at": 1797208517.69767
    }
+  }
+ ],
+ "recovered": [
+  {
+   "name": "freeMenuFontCache",
+   "rom_offset": 223540,
+   "vram": 2147704116,
+   "size": 48,
+   "sha256": "7964523ba63f407ccbf43cbea61c93e5686d6413c5ed585ab882ed4d0094468e"
   }
  ]
 }

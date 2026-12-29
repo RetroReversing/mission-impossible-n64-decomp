@@ -14,9 +14,9 @@ extern s32 D_80093D74;
 extern s32 D_80093D78;
 extern f32 D_80093D84;
 extern s32 D_80093D88;
-extern s32 D_80093D90;
-extern s32 D_80093D94;
-extern s32 D_80093D98;
+extern s32 shooterBoneAngle;
+extern s32 shooterLimbBend;
+extern s32 shooterTiltSetting;
 extern s32 shooterPitch;
 extern s32 sightSway;
 extern s32 D_80093EB0;
@@ -44,9 +44,9 @@ void setCameraPathActive(s16 active) {
             applyWeaponSettings();
         }
         objClearFlags(player, 0x200);
-        D_80093D90 = 0;
-        D_80093D94 = 0;
-        D_80093D98 = 0;
+        shooterBoneAngle = 0;
+        shooterLimbBend = 0;
+        shooterTiltSetting = 0;
         shooterPitch = 0;
         gShooterVelocity = 0;
         D_80093D74 = 0;

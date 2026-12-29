@@ -25,7 +25,7 @@ extern s32 audioVoiceCount;
 extern Voice *audioVoices;
 extern Chan *audioChans;
 extern s32 sampleAddrTable;
-extern s32 D_800A3168;
+extern s32 soundPriorityTable;
 extern s32 audioFrameRate;
 extern s32 audioFrameUsec;
 extern s32 nextVoiceId;
@@ -46,7 +46,7 @@ s32 audioInit(Config *config) {
     amDmaDisabled = config->f0;
     audioVoiceCount = config->channels;
     sampleAddrTable = config->f20;
-    D_800A3168 = config->f24;
+    soundPriorityTable = config->f24;
     if (osTvType == 0) {
         audioFrameRate = 50;
     } else {

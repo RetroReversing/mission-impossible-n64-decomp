@@ -21,7 +21,7 @@ void guLookAtF(FMtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void guMtxCatF(FMtx *, FMtx *, FMtx *);
 void guMtxIdentF(FMtx *);
 extern s32 particleCount;
-extern u8 D_80093AE6;
+extern u8 radarMtxSlot;
 extern s32 D_80093BE0;
 extern s32 D_80093BE4;
 extern s32 D_80093BE8;
@@ -50,7 +50,7 @@ void buildCameraMatrices(Packet **arg0) {
         g->w0 = 0xBC003806;
         g->w1 = D_80093BE8;
     }
-    if (D_80093AE6 != 0) {
+    if (radarMtxSlot != 0) {
         D_80093BE8 = D_80093BE0;
     } else {
         D_80093BE8 = D_80093BE4;
@@ -89,5 +89,5 @@ void buildCameraMatrices(Packet **arg0) {
         }
     }
     *arg0 = gfx;
-    D_80093AE6 ^= 1;
+    radarMtxSlot ^= 1;
 }

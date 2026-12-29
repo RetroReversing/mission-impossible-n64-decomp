@@ -17,8 +17,8 @@ extern f32 countScale;
 extern u16 camMode;
 extern f32 viewFovDeg;
 extern s8 stickAimMode;
-extern u8 D_800BAB88;
-extern u8 D_800BAB89;
+extern u8 camFaceTargetBlock;
+extern u8 camLookAroundToggle;
 extern f32 viewOrigin;
 extern f32 viewOriginY;
 extern f32 viewOriginZ;
@@ -55,7 +55,7 @@ static inline void startCamMode(s16 arg0) {
         }
     }
     if (arg0 == 1 && camMode == 0) {
-        D_800BAB88 = 1;
+        camFaceTargetBlock = 1;
     }
     stickAimMode = 0;
     p = &camMode;
@@ -99,7 +99,7 @@ void updateCameraMode(void) {
             u16 *p = &camMode;
             if (*p < 0x40) {
                 setPlayerFlags(4);
-                if ((*p == 1 || *p == 3) && testPlayerFlag(2) && D_800BAB89 == 0 && D_800BAB88 != 1) {
+                if ((*p == 1 || *p == 3) && testPlayerFlag(2) && camLookAroundToggle == 0 && camFaceTargetBlock != 1) {
                     camFaceNearestTarget();
                 }
                 startCamMode(0x20);

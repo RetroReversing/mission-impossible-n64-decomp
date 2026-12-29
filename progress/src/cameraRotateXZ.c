@@ -21,12 +21,12 @@ M2C_UNK rotateVec2Deg(f32, f32 *, f32 *);           /* extern */
 extern struct { f32 value; } camYaw;
 extern u16 camMode;
 extern void *camTarget;
-extern s16 D_800BAB9C;
+extern s16 camYawFreeFlag;
 
 /* Writes (x, y) rotated by the camera yaw to outX/outY. In follow modes the yaw is first set from the target's heading. */ void cameraRotateXZ(f32 *outX, f32 *outY, f32 x, f32 y) {
     f32 targetYaw;
 
-    if ((D_800BAB9C == 0) || ((camMode & 0x20) && ((u16) camMode < 0x40U)) || ((camMode & 0x100) && ((u16) camMode < 0x200U))) {
+    if ((camYawFreeFlag == 0) || ((camMode & 0x20) && ((u16) camMode < 0x40U)) || ((camMode & 0x100) && ((u16) camMode < 0x200U))) {
         targetYaw = M2C_FIELD(camTarget, f32 *, 0x44) + 180.0f;
         camYaw.value = targetYaw;
         camYaw.value = wrapAngleDeg(targetYaw);

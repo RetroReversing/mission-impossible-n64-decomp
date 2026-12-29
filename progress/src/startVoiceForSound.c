@@ -1,7 +1,7 @@
 s32 startVoice(void *, s32, s32, s32, s32);
 extern s32 audioVoiceCount;
 extern void *audioChans;
-extern s32 D_800A3168;
+extern s32 soundPriorityTable;
 
 /* Starts a sound on a free voice. If none is free, it takes the playing voice with the lowest time value, as long as that voice has a lower priority than this sound. Returns 0 when no voice is taken. */
 s32 startVoiceForSound(s32 soundId) {
@@ -14,7 +14,7 @@ s32 startVoiceForSound(s32 soundId) {
     s32 voiceTime;
 
     voice = audioChans;
-    priority = *(s32 *)((soundId * 4) + D_800A3168);
+    priority = *(s32 *)((soundId * 4) + soundPriorityTable);
     index = 0;
     limit = priority + 1;
     if (audioVoiceCount > 0) {

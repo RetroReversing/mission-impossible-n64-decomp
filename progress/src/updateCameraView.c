@@ -23,7 +23,7 @@ extern f32 camYaw;
 extern s16 scriptValue;
 extern u16 camMode;
 extern u8 camMtxSide;
-extern u8 D_800BAB8B;
+extern u8 camObjFollowFlag;
 extern f32 viewOrigin;
 extern s32 viewOriginY;
 extern f32 viewOriginZ;
@@ -58,7 +58,7 @@ block_7:
             }
         } else {
             if (camMode == 0) {
-                if (D_800BAB8B != 0) {
+                if (camObjFollowFlag != 0) {
                     updateObjCam(scriptValue, scriptPointX, scriptPointY, scriptPointZ);
                     moved = 1;
                 }

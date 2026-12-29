@@ -31,8 +31,8 @@ s32 __scSchedule(void *, s32 *, s32 *, s32);        /* extern */
 M2C_UNK __scTaskComplete(void *, void *);           /* extern */
 M2C_UNK debugAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 s32 osSpTaskYielded(void *);                        /* extern */
-extern M2C_UNK D_80093260;
-extern M2C_UNK D_80093264;
+extern M2C_UNK scAssertTag;
+extern M2C_UNK scSourceFileName;
 
 typedef struct { unsigned char pad[628]; void * value; } __repair_field_274;
 /* Handles the RSP done interrupt for the scheduler: completes or queues the finished graphics task, then schedules and runs the next SP/DP task. */ void __scHandleRSP(void *arg0) {
@@ -44,7 +44,7 @@ typedef struct { unsigned char pad[628]; void * value; } __repair_field_274;
     spTask = 0;
     dpTask = 0;
     if (((__repair_field_274 *)arg0)->value == NULL) {
-        debugAssertFail(&D_80093260, &D_80093264, 0x110);
+        debugAssertFail(&scAssertTag, &scSourceFileName, 0x110);
     }
     task = ((__repair_field_274 *)arg0)->value;
     ((__repair_field_274 *)arg0)->value = NULL;

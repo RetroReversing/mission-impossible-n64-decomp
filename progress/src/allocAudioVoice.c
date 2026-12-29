@@ -2,7 +2,7 @@ typedef struct { s32 f0; u8 p4[0xC]; s32 f10; u8 p14[0x30]; s32 f44; u8 p48[0x56
 s32 startVoice(AudioVoice *, s32, s32, s32, s32);
 extern s32 audioVoiceCount;
 extern AudioVoice *audioChans;
-extern s32 *D_800A3168;
+extern s32 *soundPriorityTable;
 extern AudioVoice *voiceDefaultParam;
 extern AudioVoice *D_800A3184;
 
@@ -23,7 +23,7 @@ s32 allocAudioVoice(AudioVoice *newDefaults, s32 sampleIndex, s32 volume, s32 pa
     }
     pri = priority;
     if (pri == -1) {
-        pri = D_800A3168[sampleIndex];
+        pri = soundPriorityTable[sampleIndex];
     }
     if (reuse != 0) {
         for (i = 0, voice = audioChans; i < audioVoiceCount; i++, voice++) {

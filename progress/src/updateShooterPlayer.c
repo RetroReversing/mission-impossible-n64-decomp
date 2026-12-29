@@ -105,9 +105,9 @@ extern u16 D_80093D80;
 extern f32 D_80093D84;
 extern f32 D_80093D88;
 extern u16 equippedWeaponId;
-extern f32 D_80093D90;
-extern f32 D_80093D94;
-extern f32 D_80093D98;
+extern f32 shooterBoneAngle;
+extern f32 shooterLimbBend;
+extern f32 shooterTiltSetting;
 extern u16 D_80093ED8;
 extern u32 playerRecoverFrame;
 extern u8 shooterAnimMask;
@@ -304,15 +304,15 @@ void updateShooterPlayer(s16 arg0) {
             }
         }
         if (test(0x80000)) {
-            D_80093D94 = 0.0f;
-            D_80093D90 = (D_80093EE2.y - 180) * PI / 8.0 * 0.011;
+            shooterLimbBend = 0.0f;
+            shooterBoneAngle = (D_80093EE2.y - 180) * PI / 8.0 * 0.011;
         } else {
             if (curWeaponId != 0xB) {
                 if (test(1)) {
-                    D_80093D94 = D_80093D90 = (D_80093EE2.y - (195.0f - getViewFovDeg())) * PI / 8.0 * (getViewFovDeg() + 5.0f) / 3600.0;
+                    shooterLimbBend = shooterBoneAngle = (D_80093EE2.y - (195.0f - getViewFovDeg())) * PI / 8.0 * (getViewFovDeg() + 5.0f) / 3600.0;
                 } else {
-                    D_80093D90 = (D_80093EE2.y - 120) * PI / 8.0 * getViewFovDeg() / 3300.0;
-                    D_80093D94 = 0.0f;
+                    shooterBoneAngle = (D_80093EE2.y - 120) * PI / 8.0 * getViewFovDeg() / 3300.0;
+                    shooterLimbBend = 0.0f;
                 }
             }
             if ((getMenuDirsHeld() & 2) && !getMenuState()) {
@@ -331,8 +331,8 @@ void updateShooterPlayer(s16 arg0) {
         if (getStickAimMode() == 0) {
             D_80093EE2.x = 0xA0;
             D_80093EE2.y = 0x78;
-            D_80093D90 = 0.0f;
-            D_80093D94 = 0.0f;
+            shooterBoneAngle = 0.0f;
+            shooterLimbBend = 0.0f;
             D_80093D88 = 0.0f;
             if (!test(0x30000)) {
                 s8 k = stickX / 10;
@@ -349,8 +349,8 @@ void updateShooterPlayer(s16 arg0) {
         } else {
             D_80093EE2.x = 0xA0;
             D_80093EE2.y = 0x78;
-            D_80093D90 = 0.0f;
-            D_80093D94 = 0.0f;
+            shooterBoneAngle = 0.0f;
+            shooterLimbBend = 0.0f;
             absStickY = __builtin_abs(stickY);
             absStickX = __builtin_abs(stickX);
             turnLevel = MAX(absStickX, absStickY);
@@ -433,8 +433,8 @@ void updateShooterPlayer(s16 arg0) {
         }
     }
     if (test(0x20)) {
-        D_80093D98 = D_800893CC[D_80093EFC++];
-        if (D_80093D98 == 0.0f) {
+        shooterTiltSetting = D_800893CC[D_80093EFC++];
+        if (shooterTiltSetting == 0.0f) {
             playerFlags &= ~0x20;
         } else {
             startRumble(0);
@@ -476,13 +476,13 @@ void updateShooterPlayer(s16 arg0) {
                 }
                 playerFlags |= 0x20;
             } else {
-                if (D_80093D98 >= 0.0f) {
+                if (shooterTiltSetting >= 0.0f) {
                     D_80093EFC = 8;
                 } else {
                     D_80093EFC = 0;
                 }
             }
-            D_80093D98 = D_800893CC[D_80093EFC++];
+            shooterTiltSetting = D_800893CC[D_80093EFC++];
         }
     }
     if (test(0x40000)) {

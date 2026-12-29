@@ -9,4 +9,4 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | Segment | In the file | In memory | Size | Overlay slot | Functions | Matched |
 | --- | --- | --- | --- | --- | --- | --- |
 | `entry` | `0x00001000` | `0x80000400` | 80 bytes |  | 0 | 0 |
-| `main` | `0x00001050` | `0x80000450` | 603,120 bytes |  | 1,695: `func_80000450`, `func_800004F0`, `func_80000724`, `func_800007BC`, `func_800017E8`, … | 1,596 |
+| `main` | `0x00001050` | `0x80000450` | 603,120 bytes |  | 1,696: [updateObjTurn](../progress/src/updateObjTurn.c "[[updateObjTurn]]"), [updateObjMove](../progress/src/updateObjMove.c "[[updateObjMove]]"), [updateObjGroundOffset](../progress/src/updateObjGroundOffset.c "[[updateObjGroundOffset]]"), [updateObjPhysics](../progress/src/updateObjPhysics.c "[[updateObjPhysics]]"), [updateObjDisplay](../progress/src/updateObjDisplay.c "[[updateObjDisplay]]"), … | 1,601 |

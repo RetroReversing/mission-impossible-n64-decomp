@@ -2,7 +2,7 @@ typedef struct { s32 f0; u8 p4[0xC]; s32 f10; u8 p14[0x30]; s32 f44; u8 p48[0x56
 s32 startVoice(V *, s32, s32, s32, s32);
 extern s32 audioVoiceCount;
 extern V *audioChans;
-extern s32 *D_800A3168;
+extern s32 *soundPriorityTable;
 extern V *voiceDefaultParam;
 extern V *D_800A3184;
 
@@ -10,7 +10,7 @@ extern V *D_800A3184;
 s32 allocVoice(V *paramOverride, s32 soundId) {
     V *voice; V *best; s32 i; s32 pri; s32 low; s32 r;
     if (paramOverride != 0 && paramOverride->f10 < 0) { voiceDefaultParam = paramOverride; }
-    voice = audioChans; pri = D_800A3168[soundId]; low = pri + 1;
+    voice = audioChans; pri = soundPriorityTable[soundId]; low = pri + 1;
     for (i = 0; i < audioVoiceCount; i++, voice++) {
         if (voice->f0 == 0) { r = startVoice(voice, soundId, 0x80, 0x80, pri); goto out; }
         if (voice->f9E != 0 && voice->f44 < low) { low = voice->f44; best = voice; }

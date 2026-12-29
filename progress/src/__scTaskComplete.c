@@ -16,8 +16,8 @@ s32 debugAssertFail();
 s32 osSendMesg();
 s32 osViBlack();
 s32 osViSwapBuffer();
-extern char D_80093260[];
-extern char D_80093264[];
+extern char scAssertTag[];
+extern char scSourceFileName[];
 extern s32 D_8008F0AC;
 
 /* Finishes a scheduler task once the RCP is done with it: sends its completion message and, for a graphics task that swaps buffers, shows its framebuffer. Returns 1 when the task completed, 0 while it is still busy. */
@@ -25,7 +25,7 @@ s32 __scTaskComplete(s32 sc, OSScTask *task) {
 
     if (!(task->state & 3)) {
         if (task->msgQ == NULL) {
-            debugAssertFail(D_80093260, D_80093264, 0x178);
+            debugAssertFail(scAssertTag, scSourceFileName, 0x178);
         }
         osSendMesg(task->msgQ, task->msg, 1);
         if (task->listType == 1) {

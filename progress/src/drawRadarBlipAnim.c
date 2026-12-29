@@ -42,7 +42,7 @@ void mtxSetTranslate(FMtx *, f32, f32, f32);
 void guMtxF2L(FMtx *, MtxL *);
 void osWritebackDCache(void *, s32);
 u32 getFrameCount(void);
-extern u8 D_80093AE6;
+extern u8 radarMtxSlot;
 extern Vtx *D_80093BE8;
 extern s32 D_80093BF0;
 extern FMtx camViewMtx;
@@ -188,9 +188,9 @@ static inline void rotate(Rec *p, FMtx *rot) {
         PKT(0xBA000E02, 0x8000);
     }
     mtxSetTranslate(&m, p->x, p->y + p->yoff, p->z);
-    guMtxF2L(&m, &p->mtx[D_80093AE6]);
-    PKT(0x01040040, (u32) &p->mtx[D_80093AE6] - 0x80000000);
-    osWritebackDCache(&p->mtx[D_80093AE6], 0x40);
+    guMtxF2L(&m, &p->mtx[radarMtxSlot]);
+    PKT(0x01040040, (u32) &p->mtx[radarMtxSlot] - 0x80000000);
+    osWritebackDCache(&p->mtx[radarMtxSlot], 0x40);
     for (i = 0; i < n; i++) {
         radarGetBlipEntry(p->id, i, &tex);
         sz = p->size;

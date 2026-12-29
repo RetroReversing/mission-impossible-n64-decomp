@@ -27,8 +27,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK debugAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_80093260;
-extern M2C_UNK D_80093264;
+extern M2C_UNK scAssertTag;
+extern M2C_UNK scSourceFileName;
 
 /* Appends a scheduler task to the tail of its type's list (type 2 has its own list and sets a flag), then clears its link. */ /* Appends a scheduler task to the audio (type 2) or graphics tail list and clears its link. */ void __scAppendList(void *sched, M2C_UNK *task) {
     M2C_UNK *audioTail;
@@ -37,7 +37,7 @@ extern M2C_UNK D_80093264;
 
     taskType = M2C_FIELD(task, s32 *, 0x10);
     if ((u32) (taskType - 1) >= 2U) {
-        debugAssertFail(&D_80093260, &D_80093264, 0x19C);
+        debugAssertFail(&scAssertTag, &scSourceFileName, 0x19C);
     }
     if (taskType == 2) {
         audioTail = M2C_FIELD(sched, M2C_UNK **, 0x26C);

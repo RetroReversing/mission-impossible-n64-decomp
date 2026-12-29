@@ -2,7 +2,7 @@
 /* identical to soundPickVoice in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 startVoice(u8 *arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4);
 #define startVoice ((s32 (*)(u8 *, s32, s32, s32, s32))startVoice)
-extern s32 *D_800A3168;
+extern s32 *soundPriorityTable;
 extern u8 *audioChans;
 extern s32 audioVoiceCount;
 
@@ -28,7 +28,7 @@ extern s32 audioVoiceCount;
   bestPriority = requestedPriority;
   if (bestPriority == (-1))
   {
-    bestPriority = D_800A3168[soundId];
+    bestPriority = soundPriorityTable[soundId];
   }
   minVal = bestPriority + 1;
   if (reuseSameSound)

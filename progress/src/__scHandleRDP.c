@@ -16,8 +16,8 @@ M2C_UNK __scExec(void *, s32, s32);                 /* extern */
 s32 __scSchedule(void *, s32 *, s32 *, s32);        /* extern */
 M2C_UNK __scTaskComplete(void *, void *);           /* extern */
 M2C_UNK debugAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_80093260;
-extern M2C_UNK D_80093264;
+extern M2C_UNK scAssertTag;
+extern M2C_UNK scSourceFileName;
 
 typedef struct { unsigned char pad[632]; void * value; } __repair_field_278;
 /* Handles the RDP-done interrupt: marks the finished task complete, then schedules and runs the next
@@ -31,10 +31,10 @@ void __scHandleRDP(void *sched) {
     nextTask = 0;
     nextArg = 0;
     if (((__repair_field_278 *)sched)->value == NULL) {
-        debugAssertFail(&D_80093260, &D_80093264, 0x13D);
+        debugAssertFail(&scAssertTag, &scSourceFileName, 0x13D);
     }
     if (M2C_FIELD(((__repair_field_278 *)sched)->value, s32 *, 0x10) != 1) {
-        debugAssertFail(&D_80093260, &D_80093264, 0x13E);
+        debugAssertFail(&scAssertTag, &scSourceFileName, 0x13E);
     }
     task = ((__repair_field_278 *)sched)->value;
     ((__repair_field_278 *)sched)->value = NULL;

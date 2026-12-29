@@ -5,9 +5,9 @@ extern u16 camMode;
 extern u8 scriptByteVar;
 extern s16 scriptValue;
 extern f32 savedViewX, savedViewY, savedViewZ, scriptPointX, scriptPointY, scriptPointZ;
-extern f32 viewOrigin, viewOriginY, viewOriginZ, camSnapX, camRailParam, camSnapZ, D_800BABBC, D_800BABC0, D_800BABC4;
+extern f32 viewOrigin, viewOriginY, viewOriginZ, camSnapX, camRailParam, camSnapZ, camDefaultViewX, camDefaultViewY, camDefaultViewZ;
 extern Pos7C *camTarget;
-extern Obj80 *D_800BAB80;
+extern Obj80 *camFollowTargetRec;
 s32 findAreaHeight(s32, s32, s32, s32);
 void camEaseToTarget(s32, f32, f32, f32);
 void updateObjCam(s16, f32, f32, f32);
@@ -16,18 +16,18 @@ void updateObjCam(s16, f32, f32, f32);
     viewDist = 1.0f;
     if (camMode == 0) {
         if (scriptByteVar != 0) {
-            camEaseToTarget(0, D_800BAB80->x, findAreaHeight(camTarget->x, camTarget->z, camTarget->y, 10) + D_800BAB80->h + 155.0f, D_800BAB80->z);
+            camEaseToTarget(0, camFollowTargetRec->x, findAreaHeight(camTarget->x, camTarget->z, camTarget->y, 10) + camFollowTargetRec->h + 155.0f, camFollowTargetRec->z);
         } else {
-            camEaseToTarget(0, D_800BAB80->x, camTarget->y + D_800BAB80->h + 70.0f, D_800BAB80->z);
+            camEaseToTarget(0, camFollowTargetRec->x, camTarget->y + camFollowTargetRec->h + 70.0f, camFollowTargetRec->z);
         }
         updateObjCam(scriptValue, scriptPointX, scriptPointY, scriptPointZ);
-        viewOrigin = camSnapX = D_800BABBC;
-        viewOriginY = camRailParam = D_800BABC0;
-        viewOriginZ = camSnapZ = D_800BABC4;
+        viewOrigin = camSnapX = camDefaultViewX;
+        viewOriginY = camRailParam = camDefaultViewY;
+        viewOriginZ = camSnapZ = camDefaultViewZ;
     } else {
         viewOrigin = camSnapX = savedViewX;
         viewOriginY = camRailParam = savedViewY;
         viewOriginZ = camSnapZ = savedViewZ;
-        camEaseToTarget(0, D_800BAB80->x, *(f32 *)((s8 *)camTarget + 0x1C) + 70.0f, D_800BAB80->z);
+        camEaseToTarget(0, camFollowTargetRec->x, *(f32 *)((s8 *)camTarget + 0x1C) + 70.0f, camFollowTargetRec->z);
     }
 }
