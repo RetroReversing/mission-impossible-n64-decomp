@@ -20,8 +20,8 @@ extern s16 D_80089B66;
 extern s16 D_80089B98;
 extern s16 D_80089BBC;
 extern s16 D_80089BC2;
-extern s16 D_80089BC8;
-extern s16 D_80089BCE;
+extern s16 entryMenuCursorBlipId;
+extern s16 entryMenuBgBlipIdC;
 extern s32 menuTitles;
 extern u8 menuSelIndex;
 
@@ -35,12 +35,12 @@ extern u8 menuSelIndex;
     dl = beginFrameDl();
     gfxClearZBuffer(&dl);
     gfxClearColorBuffer(&dl);
-    drawBlip(&dl, D_80089BCE, 0xFF);
+    drawBlip(&dl, entryMenuBgBlipIdC, 0xFF);
     drawBlip(&dl, D_80089BBC, 0xFF);
     drawBlip(&dl, D_80089BC2, 0xFF);
     rowOffset = selected * 6;
-    setBlipPos(D_80089BC8, *(s16 *)((u8 *)&D_80089B3E + rowOffset), *(s16 *)((u8 *)&D_80089B40 + rowOffset));
-    drawBlip(&dl, D_80089BC8, 0xFF);
+    setBlipPos(entryMenuCursorBlipId, *(s16 *)((u8 *)&D_80089B3E + rowOffset), *(s16 *)((u8 *)&D_80089B40 + rowOffset));
+    drawBlip(&dl, entryMenuCursorBlipId, 0xFF);
     drawBlip(&dl, *(s16 *)((u8 *)&D_80089B98 + rowOffset), 0xFF);
     row = 0;
     if (D_80089B60 != 0) {

@@ -1,7 +1,0 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 equipWeapon();
-s32 scriptStackTop();
-
-/* Script opcode handler: equips the weapon id from the script stack immediately, skipping the equip animation. */ void scriptEquipWeaponInstant(s32 unused, s32 stack) {
-    equipWeapon(scriptStackTop(stack, 2) & 0xFFFF, 1);
-}

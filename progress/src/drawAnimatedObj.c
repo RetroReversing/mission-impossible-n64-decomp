@@ -9,10 +9,10 @@ u8 isAnimSlotUnset(void *);
 u8 testPlayerFlag(s32);
 void drawShooterSight(Cmd **);
 void drawObjShadow(Cmd **, Anim *);
-extern Cmd D_8008AC48[];
-extern Cmd D_8008ACC0[];
-extern Cmd D_8008AD38[];
-extern Cmd D_8008ADB0[];
+extern Cmd animObjDlStateOffUnset[];
+extern Cmd animObjDlStateOffSet[];
+extern Cmd animObjDlStateOnUnset[];
+extern Cmd animObjDisplayCmds[];
 #define EMIT(a, b) { Cmd *_cmd = dl++; _cmd->w0 = (a); _cmd->w1 = (u32) (b); }
 
 /* Draws an animated object: copies the ready pose buffer into place, then emits
@@ -32,13 +32,13 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
                 EMIT(0xB6000000, 0x33000);
                 EMIT(0xE7000000, 0);
                 EMIT(0xBA001402, 0);
-                EMIT(0xBC002C06, D_8008AC48);
+                EMIT(0xBC002C06, animObjDlStateOffUnset);
             } else {
                 EMIT(0xB7000000, 0x10205);
                 EMIT(0xB6000000, 0x23000);
                 EMIT(0xE7000000, 0);
                 EMIT(0xBA001402, 0x100000);
-                EMIT(0xBC002C06, D_8008AD38);
+                EMIT(0xBC002C06, animObjDlStateOnUnset);
             }
             EMIT(0xFB000000, 0xFF);
             EMIT(0xBC000406, anim->flash);
@@ -52,10 +52,10 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
             EMIT(0xE7000000, 0);
             EMIT(0xBA001402, 0);
             if (isAnimSlotUnset(anim)) {
-                EMIT(0xBC002C06, D_8008AC48);
+                EMIT(0xBC002C06, animObjDlStateOffUnset);
             } else {
                 EMIT(0xFB000000, anim->alpha);
-                EMIT(0xBC002C06, D_8008ACC0);
+                EMIT(0xBC002C06, animObjDlStateOffSet);
             }
         } else {
             EMIT(0xB7000000, 0x11205);
@@ -63,10 +63,10 @@ void drawAnimatedObj(Cmd **dlPtr, Obj *obj) {
             EMIT(0xE7000000, 0);
             EMIT(0xBA001402, 0x100000);
             if (isAnimSlotUnset(anim)) {
-                EMIT(0xBC002C06, D_8008AD38);
+                EMIT(0xBC002C06, animObjDlStateOnUnset);
             } else {
                 EMIT(0xFB000000, anim->alpha);
-                EMIT(0xBC002C06, D_8008ADB0);
+                EMIT(0xBC002C06, animObjDisplayCmds);
             }
         }
         if (anim->body != NULL) {

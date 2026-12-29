@@ -1,8 +1,8 @@
 typedef struct { s16 id; s16 x; s16 y; } Icon;
 typedef struct { s32 w[8]; } Save;
 extern Icon saveScreenIcons[];
-extern Icon D_80089D2C[];
-extern void (*D_8008A030)(void);
+extern Icon saveSlotBlipIcons[];
+extern void (*saveSlotDoneCallback)(void);
 extern u8 menuButtonLatch;
 u16 playSoundAt(u16, void *, u16);
 void setMusicTrack(u16);
@@ -56,14 +56,14 @@ static inline u8 released(void) {
     err = 0;
     slot = 0;
     if (!resetSaveSlotState()) {
-        if (D_8008A030 != NULL) {
-            D_8008A030();
+        if (saveSlotDoneCallback != NULL) {
+            saveSlotDoneCallback();
         }
         return;
     }
     showMenuBlips(saveScreenIcons);
     ask = 0;
-    showMenuBlips(D_80089D2C);
+    showMenuBlips(saveSlotBlipIcons);
     no = 1;
     loadSaveSlots();
     copying = 0;
@@ -141,10 +141,10 @@ static inline u8 released(void) {
             applySettingsSlot();
             waitGfxTaskAcks();
             hideMenuBlips(saveScreenIcons);
-            hideMenuBlips(D_80089D2C);
+            hideMenuBlips(saveSlotBlipIcons);
             menuButtonLatch = 1;
-            if (D_8008A030 != NULL) {
-                D_8008A030();
+            if (saveSlotDoneCallback != NULL) {
+                saveSlotDoneCallback();
             }
             menu = 0;
             item = 0;

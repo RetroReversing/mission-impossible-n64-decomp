@@ -23,8 +23,8 @@ s32 textWidth();
 s32 drawText();
 s32 setCurFont();
 s32 getFirstPadButtons();
-extern char D_80089C98[];
-extern char D_8008A020[];
+extern char promptScreenBlips[];
+extern char promptScreenHandlers[];
 extern char menuStageRef[];
 extern s8 menuButtonLatch;
 
@@ -54,7 +54,7 @@ void runPromptScreen(void) {
     setTextColorRgba(0xA, 0xA, 0xA, 1);
     timerStart(2, 0x1F4);
     timerStart(1, 5);
-    showMenuBlips(D_80089C98);
+    showMenuBlips(promptScreenBlips);
 loop_1:
     setCurFont(getTitleFont());
     setCurFont(getDefaultFont());
@@ -80,10 +80,10 @@ block_5:
     if (getFirstPadButtons() & 0x9000) {
         playSoundAt(7, 0, 0);
         waitGfxTaskAcks();
-        hideMenuBlips(D_80089C98);
+        hideMenuBlips(promptScreenBlips);
         menuButtonLatch = 1;
-        if (*(s32 (**)())(D_8008A020 + choice) != NULL) {
-            (*(s32 (**)())(D_8008A020 + choice))();
+        if (*(s32 (**)())(promptScreenHandlers + choice) != NULL) {
+            (*(s32 (**)())(promptScreenHandlers + choice))();
         }
         alpha = 0x50;
         silenceIdleVoices();

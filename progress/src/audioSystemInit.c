@@ -19,14 +19,14 @@ void initSoundBank(s32, s32);
 extern u8 D_94440[];
 extern u8 D_2FE2A0[];
 extern u8 textArchiveRomStart[];
-extern u8 D_8008BC94[];
+extern u8 audioRecordPtrTable[];
 extern u8 D_8008BF3C[];
 extern s32 audioWorkBuf;
 extern Config audioConfig;
 extern void *audioBank;
 extern s32 D_800938CC;
 extern s32 D_800938D0;
-extern s32 D_800938D4;
+extern s32 musicBankHandle;
 extern s32 D_800938D8;
 extern void *sfxBank;
 extern s32 sfxWorkBuffer;
@@ -61,7 +61,7 @@ void audioSystemInit(void) {
 
     audioBank = loadArchive(D_94440, D_94440 + 0x269E60);
     sfxBank = loadArchive(D_2FE2A0, textArchiveRomStart);
-    D_800938D4 = loadBank(audioBank, 3);
+    musicBankHandle = loadBank(audioBank, 3);
     D_800938D8 = getBankInfo(audioBank, 2)->unkC;
     D_800938CC = loadBank(audioBank, 1);
     D_800938D0 = getBankInfo(audioBank, 0)->unkC;
@@ -70,7 +70,7 @@ void audioSystemInit(void) {
     audioConfig.unk0 = 0;
     audioConfig.unk4 = 0x18;
     audioConfig.unk8 = getScheduler();
-    audioConfig.unk20 = D_8008BC94;
+    audioConfig.unk20 = audioRecordPtrTable;
     audioConfig.unk24 = D_8008BF3C;
     audioConfig.unk28 = 0x100;
     audioConfig.unk2C = 0x5622;
@@ -88,7 +88,7 @@ void audioSystemInit(void) {
         taskRealloc(audioWorkBuf, size);
     }
     max = 0;
-    initSoundBank(D_800938D4, D_800938D8);
+    initSoundBank(musicBankHandle, D_800938D8);
     waitForNextFrame();
     waitForNextFrame();
     setPairLevels(7, 7);

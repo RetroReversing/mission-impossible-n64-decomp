@@ -70,7 +70,7 @@ void func_800706D8(Chan *, s32);
 void func_800737B0(void *, Voice *, s16, s32);
 void func_80073600(void *, Voice *);
 void func_80073870(void *, Voice *, u8);
-extern Cmd D_8008E730[];
+extern Cmd seqCommandHandlers[];
 extern Voice *audioVoices;
 extern s32 audioFrameUsec;
 extern u8 audioSynth[];
@@ -124,7 +124,7 @@ void updateSeqChannel(Chan *chan, s32 i) {
 loop:
         byte = *seqPtr;
         if (byte >= 0x80) {
-            seqPtr = D_8008E730[byte & 0x7F](chan, seqPtr + 1);
+            seqPtr = seqCommandHandlers[byte & 0x7F](chan, seqPtr + 1);
             if (seqPtr != 0) goto loop;
         }
     }

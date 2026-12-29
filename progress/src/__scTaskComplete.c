@@ -18,7 +18,7 @@ s32 osViBlack();
 s32 osViSwapBuffer();
 extern char scAssertTag[];
 extern char scSourceFileName[];
-extern s32 D_8008F0AC;
+extern s32 scScreenBlackPending;
 
 /* Finishes a scheduler task once the RCP is done with it: sends its completion message and, for a graphics task that swaps buffers, shows its framebuffer. Returns 1 when the task completed, 0 while it is still busy. */
 s32 __scTaskComplete(s32 sc, OSScTask *task) {
@@ -30,9 +30,9 @@ s32 __scTaskComplete(s32 sc, OSScTask *task) {
         osSendMesg(task->msgQ, task->msg, 1);
         if (task->listType == 1) {
             if ((task->flags & 0x60) == 0x60) {
-                if (D_8008F0AC != 0) {
+                if (scScreenBlackPending != 0) {
                     osViBlack(0);
-                    D_8008F0AC = 0;
+                    scScreenBlackPending = 0;
                 }
                 osViSwapBuffer(task->framebuffer);
             }

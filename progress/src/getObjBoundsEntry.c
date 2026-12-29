@@ -1,6 +1,0 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 objBoundsTable;
-
-/* Returns the 12-byte bounds entry at objBoundsTable for the index stored at *index. */ s32 getObjBoundsEntry(s32 *index) {
-    return objBoundsTable + (*index * 0xC);
-}
