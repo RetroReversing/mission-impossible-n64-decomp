@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798571290.942283,
- "revision": 2894,
+ "saved_at": 1798571566.442996,
+ "revision": 2896,
  "title": "MISSION IMPOSSIBLE",
  "platform": "n64",
  "game": {
@@ -303,6 +303,19 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
+  },
+  "223540:2147704116": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "freeMenuFontCache",
+   "vram": 2147704116
   }
  },
  "instructions": "",
@@ -319,7 +332,8 @@
   "local_source_1267015352639": "common_local_source_1267015352639.h",
   "local_source_1267015353054": "common_local_source_1267015353054.h",
   "local_source_1267015353551": "common_local_source_1267015353551.h",
-  "local_source_1267015354002": "common_local_source_1267015354002.h"
+  "local_source_1267015354002": "common_local_source_1267015354002.h",
+  "main_036934": "common_main_036934.h"
  },
  "functions": {
   "updateObjTurn": {
@@ -28981,6 +28995,12 @@
    "kind": "data"
   },
   {
+   "name": "soundSourceVolume",
+   "address": 2148033077,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "musicToggle",
    "address": 2148033078,
    "size": 1,
@@ -30175,6 +30195,12 @@
    "kind": "data"
   },
   {
+   "name": "strInteractorAccessError",
+   "address": 2148082400,
+   "size": 85,
+   "kind": "string"
+  },
+  {
    "name": "sScriptStackOverflowMsg",
    "address": 2148084040,
    "size": 112,
@@ -30931,6 +30957,12 @@
    "kind": "bss"
   },
   {
+   "name": "shooterHoldCount",
+   "address": 2148089576,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "screenShakeOn",
    "address": 2148089584,
    "size": 2,
@@ -31681,6 +31713,12 @@
    "kind": "bss"
   },
   {
+   "name": "soundBankBase",
+   "address": 2148151684,
+   "size": 8204,
+   "kind": "bss"
+  },
+  {
    "name": "amDma",
    "address": 2148159888,
    "size": 4,
@@ -32101,6 +32139,12 @@
    "kind": "bss"
   },
   {
+   "name": "saveMenuStrId2",
+   "address": 2148178040,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "roomVisibilityBit",
    "address": 2148178072,
    "size": 8,
@@ -32265,6 +32309,12 @@
   {
    "name": "prevRectCount",
    "address": 2148247800,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "shotFromPlayerFlag",
+   "address": 2148247802,
    "size": 2,
    "kind": "bss"
   },
@@ -32527,6 +32577,12 @@
    "kind": "bss"
   },
   {
+   "name": "camIdleSweepPending",
+   "address": 2148248460,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "camLastFrameCount",
    "address": 2148248464,
    "size": 4,
@@ -32551,7 +32607,7 @@
    "kind": "bss"
   },
   {
-   "name": "camYawFreeFlag",
+   "name": "camSweepKind",
    "address": 2148248476,
    "size": 4,
    "kind": "bss"
@@ -32841,6 +32897,12 @@
   {
    "name": "pairActorB",
    "address": 2148248868,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "pairActorSavedWord",
+   "address": 2148248872,
    "size": 4,
    "kind": "bss"
   },
