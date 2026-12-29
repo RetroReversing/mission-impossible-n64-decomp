@@ -14,343 +14,343 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 
 | Layout | Fields | At least | Read in two ways | Used by |
 | --- | --- | --- | --- | --- |
-| `S_spawnTask_arg0` | 14 | 204 bytes | 0 | 95: [spawnTask](../progress/src/spawnTask.c "[[spawnTask]]"), [getActorTaskSlot](../progress/src/getActorTaskSlot.c "[[getActorTaskSlot]]"), [getActorTaskEntry](../progress/src/getActorTaskEntry.c "[[getActorTaskEntry]]"), [scriptSetActorValue](../progress/src/scriptSetActorValue.c "[[scriptSetActorValue]]"), [scriptMoveActorToSpot](../progress/src/scriptMoveActorToSpot.c "[[scriptMoveActorToSpot]]"), … |
-| `S_updateObjMove_arg0` | 39 | 127 bytes | 0 | 81: [updateObjMove](../progress/src/updateObjMove.c "[[updateObjMove]]"), [updateObjPhysics](../progress/src/updateObjPhysics.c "[[updateObjPhysics]]"), [updateObjDisplay](../progress/src/updateObjDisplay.c "[[updateObjDisplay]]"), [updateObjects](../src/ai/updateObjects.c "[[updateObjects]]"), [setActorFlags](../progress/src/setActorFlags.c "[[setActorFlags]]"), … |
-| `S_applyRootMotion_arg0` | 83 | 3,020 bytes | 10 | 66: [updateObjPhysics](../progress/src/updateObjPhysics.c "[[updateObjPhysics]]"), [updateObjDisplay](../progress/src/updateObjDisplay.c "[[updateObjDisplay]]"), [drawAnimatedObj](../src/gfx/drawAnimatedObj.c "[[drawAnimatedObj]]"), [updateObjects](../src/ai/updateObjects.c "[[updateObjects]]"), [refreshActorVisibility](../progress/src/refreshActorVisibility.c "[[refreshActorVisibility]]"), … |
-| `S_viewOrigin` | 8 | 158 bytes | 0 | 42: [camSaveViewOrigin](../progress/src/camSaveViewOrigin.c "[[camSaveViewOrigin]]"), [setViewOrigin](../progress/src/setViewOrigin.c "[[setViewOrigin]]"), [getViewOrigin](../progress/src/getViewOrigin.c "[[getViewOrigin]]"), [updateCamYaw](../progress/src/updateCamYaw.c "[[updateCamYaw]]"), [getCamLookVec](../src/main/getCamLookVec.c "[[getCamLookVec]]"), … |
-| `S_camMode` | 2 | 43 bytes | 0 | 33: [getCamMode](../progress/src/getCamMode.c "[[getCamMode]]"), [isCamMode20To21](../progress/src/isCamMode20To21.c "[[isCamMode20To21]]"), [camIsBit3ModeFree](../progress/src/camIsBit3ModeFree.c "[[camIsBit3ModeFree]]"), [camSaveViewOrigin](../progress/src/camSaveViewOrigin.c "[[camSaveViewOrigin]]"), [cameraReset](../progress/src/cameraReset.c "[[cameraReset]]"), … |
-| `S_updateSeqChannel_arg0` | 89 | 216 bytes | 0 | 32: [audioInit](../src/audio/audioInit.c "[[audioInit]]"), [startSongVoices](../progress/src/startSongVoices.c "[[startSongVoices]]"), [startVoiceForSound](../progress/src/startVoiceForSound.c "[[startVoiceForSound]]"), [pickVoiceAndStart](../progress/src/pickVoiceAndStart.c "[[pickVoiceAndStart]]"), [setVoiceFade](../progress/src/setVoiceFade.c "[[setVoiceFade]]"), … |
-| `S_viewFovDeg` | 4 | 80 bytes | 0 | 23: [getViewFovDeg](../progress/src/getViewFovDeg.c "[[getViewFovDeg]]"), [cameraReset](../progress/src/cameraReset.c "[[cameraReset]]"), [camAddMode](../progress/src/camAddMode.c "[[camAddMode]]"), [camSetPathPoint](../progress/src/camSetPathPoint.c "[[camSetPathPoint]]"), [setCamFollowGoal](../progress/src/setCamFollowGoal.c "[[setCamFollowGoal]]"), … |
-| `S_audioSynth` | 19 | 76 bytes | 0 | 20: [alSynNew](../src/main/alSynNew.c "[[alSynNew]]"), [alAudioFrame](../src/main/alAudioFrame.c "[[alAudioFrame]]"), [allocSynParam](../progress/src/allocSynParam.c "[[allocSynParam]]"), [linkAudioNode](../progress/src/linkAudioNode.c "[[linkAudioNode]]"), [\_collectPVoices](../src/main/_collectPVoices.c "[[_collectPVoices]]"), … |
-| `S_D_000BAA88` | 108 | 236 bytes | 13 | 18: [drawAnimatedObj](../src/gfx/drawAnimatedObj.c "[[drawAnimatedObj]]"), [drawModelObj](../progress/src/drawModelObj.c "[[drawModelObj]]"), [appendObjDisplayList](../progress/src/appendObjDisplayList.c "[[appendObjDisplayList]]"), [freeObjData](../progress/src/freeObjData.c "[[freeObjData]]"), [updateBoneTree](../progress/src/updateBoneTree.c "[[updateBoneTree]]"), … |
-| `S_pathCellFlagGrid_0` | 2 | 2 bytes | 0 | 18: [updateObjPhysics](../progress/src/updateObjPhysics.c "[[updateObjPhysics]]"), [objSetPosition](../src/main/objSetPosition.c "[[objSetPosition]]"), [keepEntityAtRange](../progress/src/keepEntityAtRange.c "[[keepEntityAtRange]]"), [pathCellFlags](../src/main/pathCellFlags.c "[[pathCellFlags]]"), [setPathCellFlags](../progress/src/setPathCellFlags.c "[[setPathCellFlags]]"), … |
-| `S_drawEntryBoxes_ret` | 165 | 704 bytes | 0 | 17: [drawAnimatedObj](../src/gfx/drawAnimatedObj.c "[[drawAnimatedObj]]"), [drawModelObj](../progress/src/drawModelObj.c "[[drawModelObj]]"), [appendObjDisplayList](../progress/src/appendObjDisplayList.c "[[appendObjDisplayList]]"), [updateCameraMatrices](../src/camera/updateCameraMatrices.c "[[updateCameraMatrices]]"), [drawPartQuad](../progress/src/drawPartQuad.c "[[drawPartQuad]]"), … |
-| `S_D_8008A4E8` | 8 | 23 bytes | 0 | 17: [runStage](../progress/src/runStage.c "[[runStage]]"), [isLastMenuItemSpecial](../progress/src/isLastMenuItemSpecial.c "[[isLastMenuItemSpecial]]"), [runMenuLoop](../src/menu/runMenuLoop.c "[[runMenuLoop]]"), [runMenuPage](../src/menu/runMenuPage.c "[[runMenuPage]]"), [drawSaveSlotScreen](../progress/src/drawSaveSlotScreen.c "[[drawSaveSlotScreen]]"), … |
-| `S_camSnapX` | 5 | 200 bytes | 0 | 17: [cameraReset](../progress/src/cameraReset.c "[[cameraReset]]"), [clearCameraMode](../src/camera/clearCameraMode.c "[[clearCameraMode]]"), [updateCameraOcclusion](../progress/src/updateCameraOcclusion.c "[[updateCameraOcclusion]]"), [setCameraRail](../progress/src/setCameraRail.c "[[setCameraRail]]"), [startCameraPath](../progress/src/startCameraPath.c "[[startCameraPath]]"), … |
-| `S_camState` | 8 | 168 bytes | 0 | 16: [updateCamYaw](../progress/src/updateCamYaw.c "[[updateCamYaw]]"), [getCamLookVec](../src/main/getCamLookVec.c "[[getCamLookVec]]"), [clearCameraMode](../src/camera/clearCameraMode.c "[[clearCameraMode]]"), [pickUnblockedCamFraming](../progress/src/pickUnblockedCamFraming.c "[[pickUnblockedCamFraming]]"), [cameraUpdateView](../progress/src/cameraUpdateView.c "[[cameraUpdateView]]"), … |
-| `S_setCacheStamp_arg0` | 3 | 12 bytes | 0 | 16: [setCacheStamp](../progress/src/setCacheStamp.c "[[setCacheStamp]]"), [ageCacheEntries](../progress/src/ageCacheEntries.c "[[ageCacheEntries]]"), [cacheFindSlot](../src/main/cacheFindSlot.c "[[cacheFindSlot]]"), [cacheEvictStale](../progress/src/cacheEvictStale.c "[[cacheEvictStale]]"), [cacheClearEntries](../progress/src/cacheClearEntries.c "[[cacheClearEntries]]"), … |
-| `S_pathGridOriginX` | 4 | 16 bytes | 0 | 15: [loadPathGrid](../progress/src/loadPathGrid.c "[[loadPathGrid]]"), [pathCellCost](../src/main/pathCellCost.c "[[pathCellCost]]"), [pathCellsBlocked](../progress/src/pathCellsBlocked.c "[[pathCellsBlocked]]"), [cellDistSq](../src/main/cellDistSq.c "[[cellDistSq]]"), [pathCellContains](../progress/src/pathCellContains.c "[[pathCellContains]]"), … |
-| `S_freeRadarBlip_ret` | 4 | 12 bytes | 0 | 15: [expireRadarBlips](../progress/src/expireRadarBlips.c "[[expireRadarBlips]]"), [releaseRadarBlips](../progress/src/releaseRadarBlips.c "[[releaseRadarBlips]]"), [radarLoadBlip](../progress/src/radarLoadBlip.c "[[radarLoadBlip]]"), [freeRadarBlip](../progress/src/freeRadarBlip.c "[[freeRadarBlip]]"), [radarTouchBlip](../progress/src/radarTouchBlip.c "[[radarTouchBlip]]"), … |
-| `S_camDesiredX` | 2 | 156 bytes | 0 | 15: [getCamDesiredPos](../progress/src/getCamDesiredPos.c "[[getCamDesiredPos]]"), [startCameraPath](../progress/src/startCameraPath.c "[[startCameraPath]]"), [placeTwoShotCamera](../src/camera/placeTwoShotCamera.c "[[placeTwoShotCamera]]"), [camStepTracks](../progress/src/camStepTracks.c "[[camStepTracks]]"), [camApplyTrackDeltas](../progress/src/camApplyTrackDeltas.c "[[camApplyTrackDeltas]]"), … |
-| `S_D_000BA988` | 14 | 40 bytes | 6 | 14: [initItemBounds](../progress/src/initItemBounds.c "[[initItemBounds]]"), [initObjShape](../progress/src/initObjShape.c "[[initObjShape]]"), [getNodeVisibility](../progress/src/getNodeVisibility.c "[[getNodeVisibility]]"), [collideNodeCollectAreas](../progress/src/collideNodeCollectAreas.c "[[collideNodeCollectAreas]]"), [numberTreeLeaves](../progress/src/numberTreeLeaves.c "[[numberTreeLeaves]]"), … |
-| `S_setCameraRail_arg0` | 6 | 100 bytes | 0 | 14: [setCameraRail](../progress/src/setCameraRail.c "[[setCameraRail]]"), [cameraSetTarget](../progress/src/cameraSetTarget.c "[[cameraSetTarget]]"), [snapCameraToRail](../src/camera/snapCameraToRail.c "[[snapCameraToRail]]"), [resetCameraView](../progress/src/resetCameraView.c "[[resetCameraView]]"), [cameraRotateXZ](../progress/src/cameraRotateXZ.c "[[cameraRotateXZ]]"), … |
+| `S_spawnTask_arg0` | 14 | 204 bytes | 0 | 95: [spawnTask](../src/ai/spawnTask.c "[[spawnTask]]"), [getActorTaskSlot](../src/ai/getActorTaskSlot.c "[[getActorTaskSlot]]"), [getActorTaskEntry](../src/ai/getActorTaskEntry.c "[[getActorTaskEntry]]"), [scriptSetActorValue](../src/ai/script/scriptSetActorValue.c "[[scriptSetActorValue]]"), [scriptMoveActorToSpot](../src/ai/scriptMoveActorToSpot.c "[[scriptMoveActorToSpot]]"), … |
+| `S_updateObjMove_arg0` | 39 | 127 bytes | 0 | 81: [updateObjMove](../src/gfx/updateObjMove.c "[[updateObjMove]]"), [updateObjPhysics](../src/ai/updateObjPhysics.c "[[updateObjPhysics]]"), [updateObjDisplay](../src/gfx/updateObjDisplay.c "[[updateObjDisplay]]"), [updateObjects](../src/ai/updateObjects.c "[[updateObjects]]"), [setActorFlags](../src/ai/setActorFlags.c "[[setActorFlags]]"), … |
+| `S_applyRootMotion_arg0` | 83 | 3,020 bytes | 10 | 66: [updateObjPhysics](../src/ai/updateObjPhysics.c "[[updateObjPhysics]]"), [updateObjDisplay](../src/gfx/updateObjDisplay.c "[[updateObjDisplay]]"), [drawAnimatedObj](../src/gfx/drawAnimatedObj.c "[[drawAnimatedObj]]"), [updateObjects](../src/ai/updateObjects.c "[[updateObjects]]"), [refreshActorVisibility](../src/ai/refreshActorVisibility.c "[[refreshActorVisibility]]"), … |
+| `S_viewOrigin` | 8 | 158 bytes | 0 | 42: [camSaveViewOrigin](../src/camera/camSaveViewOrigin.c "[[camSaveViewOrigin]]"), [setViewOrigin](../src/camera/setViewOrigin.c "[[setViewOrigin]]"), [getViewOrigin](../src/camera/getViewOrigin.c "[[getViewOrigin]]"), [updateCamYaw](../src/camera/updateCamYaw.c "[[updateCamYaw]]"), [getCamLookVec](../src/camera/getCamLookVec.c "[[getCamLookVec]]"), … |
+| `S_camMode` | 2 | 43 bytes | 0 | 33: [getCamMode](../src/camera/getCamMode.c "[[getCamMode]]"), [isCamMode20To21](../src/camera/isCamMode20To21.c "[[isCamMode20To21]]"), [camIsBit3ModeFree](../src/camera/camIsBit3ModeFree.c "[[camIsBit3ModeFree]]"), [camSaveViewOrigin](../src/camera/camSaveViewOrigin.c "[[camSaveViewOrigin]]"), [cameraReset](../src/camera/cameraReset.c "[[cameraReset]]"), … |
+| `S_updateSeqChannel_arg0` | 89 | 216 bytes | 0 | 32: [audioInit](../src/audio/audioInit.c "[[audioInit]]"), [startSongVoices](../src/audio/startSongVoices.c "[[startSongVoices]]"), [startVoiceForSound](../src/audio/startVoiceForSound.c "[[startVoiceForSound]]"), [pickVoiceAndStart](../src/audio/pickVoiceAndStart.c "[[pickVoiceAndStart]]"), [setVoiceFade](../src/audio/setVoiceFade.c "[[setVoiceFade]]"), … |
+| `S_viewFovDeg` | 4 | 80 bytes | 0 | 23: [getViewFovDeg](../src/camera/getViewFovDeg.c "[[getViewFovDeg]]"), [cameraReset](../src/camera/cameraReset.c "[[cameraReset]]"), [camAddMode](../src/camera/camAddMode.c "[[camAddMode]]"), [camSetPathPoint](../src/camera/camSetPathPoint.c "[[camSetPathPoint]]"), [setCamFollowGoal](../src/camera/setCamFollowGoal.c "[[setCamFollowGoal]]"), … |
+| `S_audioSynth` | 19 | 76 bytes | 0 | 20: [alSynNew](../src/audio/alSynNew.c "[[alSynNew]]"), [alAudioFrame](../src/audio/alAudioFrame.c "[[alAudioFrame]]"), [allocSynParam](../src/audio/allocSynParam.c "[[allocSynParam]]"), [linkAudioNode](../src/audio/linkAudioNode.c "[[linkAudioNode]]"), [\_collectPVoices](../src/audio/_collectPVoices.c "[[_collectPVoices]]"), … |
+| `S_D_000BAA88` | 108 | 236 bytes | 13 | 18: [drawAnimatedObj](../src/gfx/drawAnimatedObj.c "[[drawAnimatedObj]]"), [drawModelObj](../src/gfx/drawModelObj.c "[[drawModelObj]]"), [appendObjDisplayList](../src/gfx/appendObjDisplayList.c "[[appendObjDisplayList]]"), [freeObjData](../src/ai/freeObjData.c "[[freeObjData]]"), [updateBoneTree](../src/ai/anim/updateBoneTree.c "[[updateBoneTree]]"), … |
+| `S_pathCellFlagGrid_0` | 2 | 2 bytes | 0 | 18: [updateObjPhysics](../src/ai/updateObjPhysics.c "[[updateObjPhysics]]"), [objSetPosition](../src/ai/objSetPosition.c "[[objSetPosition]]"), [keepEntityAtRange](../src/ai/keepEntityAtRange.c "[[keepEntityAtRange]]"), [pathCellFlags](../src/ai/path/pathCellFlags.c "[[pathCellFlags]]"), [setPathCellFlags](../src/ai/path/setPathCellFlags.c "[[setPathCellFlags]]"), … |
+| `S_drawEntryBoxes_ret` | 165 | 704 bytes | 0 | 17: [drawAnimatedObj](../src/gfx/drawAnimatedObj.c "[[drawAnimatedObj]]"), [drawModelObj](../src/gfx/drawModelObj.c "[[drawModelObj]]"), [appendObjDisplayList](../src/gfx/appendObjDisplayList.c "[[appendObjDisplayList]]"), [updateCameraMatrices](../src/camera/updateCameraMatrices.c "[[updateCameraMatrices]]"), [drawPartQuad](../src/gfx/drawPartQuad.c "[[drawPartQuad]]"), … |
+| `S_D_8008A4E8` | 8 | 23 bytes | 0 | 17: [runStage](../src/menu/runStage.c "[[runStage]]"), [isLastMenuItemSpecial](../src/menu/isLastMenuItemSpecial.c "[[isLastMenuItemSpecial]]"), [runMenuLoop](../src/menu/runMenuLoop.c "[[runMenuLoop]]"), [runMenuPage](../src/menu/runMenuPage.c "[[runMenuPage]]"), [drawSaveSlotScreen](../src/menu/drawSaveSlotScreen.c "[[drawSaveSlotScreen]]"), … |
+| `S_camSnapX` | 5 | 200 bytes | 0 | 17: [cameraReset](../src/camera/cameraReset.c "[[cameraReset]]"), [clearCameraMode](../src/camera/clearCameraMode.c "[[clearCameraMode]]"), [updateCameraOcclusion](../src/camera/updateCameraOcclusion.c "[[updateCameraOcclusion]]"), [setCameraRail](../src/camera/setCameraRail.c "[[setCameraRail]]"), [startCameraPath](../src/camera/startCameraPath.c "[[startCameraPath]]"), … |
+| `S_camState` | 8 | 168 bytes | 0 | 16: [updateCamYaw](../src/camera/updateCamYaw.c "[[updateCamYaw]]"), [getCamLookVec](../src/camera/getCamLookVec.c "[[getCamLookVec]]"), [clearCameraMode](../src/camera/clearCameraMode.c "[[clearCameraMode]]"), [pickUnblockedCamFraming](../src/camera/pickUnblockedCamFraming.c "[[pickUnblockedCamFraming]]"), [cameraUpdateView](../src/camera/cameraUpdateView.c "[[cameraUpdateView]]"), … |
+| `S_setCacheStamp_arg0` | 3 | 12 bytes | 0 | 16: [setCacheStamp](../src/disk/setCacheStamp.c "[[setCacheStamp]]"), [ageCacheEntries](../src/disk/ageCacheEntries.c "[[ageCacheEntries]]"), [cacheFindSlot](../src/disk/cacheFindSlot.c "[[cacheFindSlot]]"), [cacheEvictStale](../src/disk/cacheEvictStale.c "[[cacheEvictStale]]"), [cacheClearEntries](../src/disk/cacheClearEntries.c "[[cacheClearEntries]]"), … |
+| `S_pathGridOriginX` | 4 | 16 bytes | 0 | 15: [loadPathGrid](../src/ai/loadPathGrid.c "[[loadPathGrid]]"), [pathCellCost](../src/ai/pathCellCost.c "[[pathCellCost]]"), [pathCellsBlocked](../src/ai/pathCellsBlocked.c "[[pathCellsBlocked]]"), [cellDistSq](../src/ai/cellDistSq.c "[[cellDistSq]]"), [pathCellContains](../src/ai/pathCellContains.c "[[pathCellContains]]"), … |
+| `S_freeRadarBlip_ret` | 4 | 12 bytes | 0 | 15: [expireRadarBlips](../src/menu/expireRadarBlips.c "[[expireRadarBlips]]"), [releaseRadarBlips](../src/hud/releaseRadarBlips.c "[[releaseRadarBlips]]"), [radarLoadBlip](../src/hud/radarLoadBlip.c "[[radarLoadBlip]]"), [freeRadarBlip](../src/hud/freeRadarBlip.c "[[freeRadarBlip]]"), [radarTouchBlip](../src/hud/radarTouchBlip.c "[[radarTouchBlip]]"), … |
+| `S_camDesiredX` | 2 | 156 bytes | 0 | 15: [getCamDesiredPos](../src/camera/getCamDesiredPos.c "[[getCamDesiredPos]]"), [startCameraPath](../src/camera/startCameraPath.c "[[startCameraPath]]"), [placeTwoShotCamera](../src/camera/placeTwoShotCamera.c "[[placeTwoShotCamera]]"), [camStepTracks](../src/camera/camStepTracks.c "[[camStepTracks]]"), [camApplyTrackDeltas](../src/camera/camApplyTrackDeltas.c "[[camApplyTrackDeltas]]"), … |
+| `S_D_000BA988` | 14 | 40 bytes | 6 | 14: [initItemBounds](../src/gfx/initItemBounds.c "[[initItemBounds]]"), [initObjShape](../src/ai/initObjShape.c "[[initObjShape]]"), [getNodeVisibility](../src/collision/getNodeVisibility.c "[[getNodeVisibility]]"), [collideNodeCollectAreas](../src/collision/collideNodeCollectAreas.c "[[collideNodeCollectAreas]]"), [numberTreeLeaves](../src/collision/numberTreeLeaves.c "[[numberTreeLeaves]]"), … |
+| `S_setCameraRail_arg0` | 6 | 100 bytes | 0 | 14: [setCameraRail](../src/camera/setCameraRail.c "[[setCameraRail]]"), [cameraSetTarget](../src/camera/cameraSetTarget.c "[[cameraSetTarget]]"), [snapCameraToRail](../src/camera/snapCameraToRail.c "[[snapCameraToRail]]"), [resetCameraView](../src/camera/resetCameraView.c "[[resetCameraView]]"), [cameraRotateXZ](../src/camera/cameraRotateXZ.c "[[cameraRotateXZ]]"), … |
 | `S_padSlots` | 13 | 102 bytes | 0 | 12: `osPfsInitPak`, `osMotorStop`, `osMotorStart`, `osMotorInit`, `__osRepairPackId`, … |
-| `S_stepInteractorOpcode_arg0` | 9 | 192 bytes | 0 | 12: [stepInteractorOpcode](../progress/src/stepInteractorOpcode.c "[[stepInteractorOpcode]]"), [actorTestState](../progress/src/actorTestState.c "[[actorTestState]]"), [getInteractorId](../progress/src/getInteractorId.c "[[getInteractorId]]"), [latchTaskRequest](../progress/src/latchTaskRequest.c "[[latchTaskRequest]]"), [getTaskRequest](../progress/src/getTaskRequest.c "[[getTaskRequest]]"), … |
-| `S_objHitsArea_arg0` | 7 | 16 bytes | 0 | 12: [findAreaHeight](../src/collision/findAreaHeight.c "[[findAreaHeight]]"), [floorHeightAt](../src/main/floorHeightAt.c "[[floorHeightAt]]"), [areaHeightAt](../src/main/areaHeightAt.c "[[areaHeightAt]]"), [updateRoomVisibility](../progress/src/updateRoomVisibility.c "[[updateRoomVisibility]]"), [collideNodeCollectAreas](../progress/src/collideNodeCollectAreas.c "[[collideNodeCollectAreas]]"), … |
-| `S_camFlags` | 2 | 184 bytes | 0 | 12: [camAddMode](../progress/src/camAddMode.c "[[camAddMode]]"), [clearCameraMode](../src/camera/clearCameraMode.c "[[clearCameraMode]]"), [startCameraPath](../progress/src/startCameraPath.c "[[startCameraPath]]"), [cameraSetTarget](../progress/src/cameraSetTarget.c "[[cameraSetTarget]]"), [placeTwoShotCamera](../src/camera/placeTwoShotCamera.c "[[placeTwoShotCamera]]"), … |
-| `S___osRunningThread_0` | 60 | 432 bytes | 0 | 11: [osGetThreadPri](../progress/src/osGetThreadPri.c "[[osGetThreadPri]]"), [osJamMesg](../src/main/osJamMesg.c "[[osJamMesg]]"), [osRecvMesg](../src/main/osRecvMesg.c "[[osRecvMesg]]"), [osSendMesg](../src/main/osSendMesg.c "[[osSendMesg]]"), [osSetThreadPri](../src/main/osSetThreadPri.c "[[osSetThreadPri]]"), … |
-| `S___osViContext` | 11 | 48 bytes | 0 | 10: [osViSetSpecialFeatures](../src/main/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]"), [osViBlack](../src/main/osViBlack.c "[[osViBlack]]"), [\_\_osViInit](../src/main/__osViInit.c "[[__osViInit]]"), [readViCurrCounter](../progress/src/readViCurrCounter.c "[[readViCurrCounter]]"), [readViNextCounter](../progress/src/readViNextCounter.c "[[readViNextCounter]]"), … |
-| `S_drawSlotQuads_arg1` | 24 | 42 bytes | 0 | 9: [drawSlotEffects](../progress/src/drawSlotEffects.c "[[drawSlotEffects]]"), [drawSlotQuads](../progress/src/drawSlotQuads.c "[[drawSlotQuads]]"), [findFreeSlot](../progress/src/findFreeSlot.c "[[findFreeSlot]]"), [addWallPair](../src/collision/addWallPair.c "[[addWallPair]]"), [addCollisionSlots](../src/collision/addCollisionSlots.c "[[addCollisionSlots]]"), … |
-| `S_camObjFollowFlag` | 10 | 183 bytes | 0 | 9: [cameraReset](../progress/src/cameraReset.c "[[cameraReset]]"), [camEaseToTarget](../progress/src/camEaseToTarget.c "[[camEaseToTarget]]"), [updateFollowCam](../progress/src/updateFollowCam.c "[[updateFollowCam]]"), [updateObjCam](../progress/src/updateObjCam.c "[[updateObjCam]]"), [applyCameraMode](../progress/src/applyCameraMode.c "[[applyCameraMode]]"), … |
-| `S_soundSlots` | 3 | 12 bytes | 0 | 9: [pauseSoundSlots](../progress/src/pauseSoundSlots.c "[[pauseSoundSlots]]"), [resumeSoundSlots](../progress/src/resumeSoundSlots.c "[[resumeSoundSlots]]"), [isSoundPlayingForObj](../progress/src/isSoundPlayingForObj.c "[[isSoundPlayingForObj]]"), [updateSoundSlots](../progress/src/updateSoundSlots.c "[[updateSoundSlots]]"), [playSoundAt](../progress/src/playSoundAt.c "[[playSoundAt]]"), … |
-| `S_camDefaultViewX` | 3 | 12 bytes | 0 | 9: [placeTwoShotCamera](../src/camera/placeTwoShotCamera.c "[[placeTwoShotCamera]]"), [pickUnblockedCamFraming](../progress/src/pickUnblockedCamFraming.c "[[pickUnblockedCamFraming]]"), [resetCameraView](../progress/src/resetCameraView.c "[[resetCameraView]]"), [updateCameraLookInput](../progress/src/updateCameraLookInput.c "[[updateCameraLookInput]]"), [updateObjCam](../progress/src/updateObjCam.c "[[updateObjCam]]"), … |
-| `S_checkAttackHit_arg2` | 3 | 12 bytes | 0 | 9: [checkAttackHit](../progress/src/checkAttackHit.c "[[checkAttackHit]]"), [slideActorInCollision](../progress/src/slideActorInCollision.c "[[slideActorInCollision]]"), [boxOverlapsXZ](../progress/src/boxOverlapsXZ.c "[[boxOverlapsXZ]]"), [collectNearbyAreas](../progress/src/collectNearbyAreas.c "[[collectNearbyAreas]]"), [updateActorProximity](../src/collision/updateActorProximity.c "[[updateActorProximity]]"), … |
-| `S_camTrackState_0` | 16 | 46 bytes | 0 | 8: [clearCameraMode](../src/camera/clearCameraMode.c "[[clearCameraMode]]"), [startCameraPath](../progress/src/startCameraPath.c "[[startCameraPath]]"), [getCamTrackDirection](../progress/src/getCamTrackDirection.c "[[getCamTrackDirection]]"), [camComputeTrackStep](../progress/src/camComputeTrackStep.c "[[camComputeTrackStep]]"), [camStepTracks](../progress/src/camStepTracks.c "[[camStepTracks]]"), … |
-| `S_stopPathing_arg1` | 14 | 40 bytes | 2 | 8: [planEntityPath](../src/ai/planEntityPath.c "[[planEntityPath]]"), [updateEntityPath](../progress/src/updateEntityPath.c "[[updateEntityPath]]"), [updatePathFollower](../src/ai/updatePathFollower.c "[[updatePathFollower]]"), [chaseActorAlongPath](../progress/src/chaseActorAlongPath.c "[[chaseActorAlongPath]]"), [followActorPath](../progress/src/followActorPath.c "[[followActorPath]]"), … |
-| `S___scMain_arg0` | 9 | 644 bytes | 0 | 8: [\_\_scMain](../src/main/__scMain.c "[[__scMain]]"), [\_\_scHandleRetrace](../src/main/__scHandleRetrace.c "[[__scHandleRetrace]]"), [\_\_scHandleRSP](../src/main/__scHandleRSP.c "[[__scHandleRSP]]"), [\_\_scHandleRDP](../src/main/__scHandleRDP.c "[[__scHandleRDP]]"), [\_\_scAppendList](../src/main/__scAppendList.c "[[__scAppendList]]"), … |
-| `S_planEntityPath_arg0` | 6 | 72 bytes | 0 | 8: [planEntityPath](../src/ai/planEntityPath.c "[[planEntityPath]]"), [updateEntityPath](../progress/src/updateEntityPath.c "[[updateEntityPath]]"), [updatePathFollower](../src/ai/updatePathFollower.c "[[updatePathFollower]]"), [chaseActorAlongPath](../progress/src/chaseActorAlongPath.c "[[chaseActorAlongPath]]"), [followActorPath](../progress/src/followActorPath.c "[[followActorPath]]"), … |
-| `S_camSetLimitRecs_arg0` | 6 | 88 bytes | 0 | 8: [camSetLimitRecs](../progress/src/camSetLimitRecs.c "[[camSetLimitRecs]]"), [addCamAngleLimit](../progress/src/addCamAngleLimit.c "[[addCamAngleLimit]]"), [beginCameraTransition](../progress/src/beginCameraTransition.c "[[beginCameraTransition]]"), [setCameraTargets](../progress/src/setCameraTargets.c "[[setCameraTargets]]"), [placeTwoShotCamera](../src/camera/placeTwoShotCamera.c "[[placeTwoShotCamera]]"), … |
+| `S_stepInteractorOpcode_arg0` | 9 | 192 bytes | 0 | 12: [stepInteractorOpcode](../src/ai/script/stepInteractorOpcode.c "[[stepInteractorOpcode]]"), [actorTestState](../src/ai/actorTestState.c "[[actorTestState]]"), [getInteractorId](../src/ai/script/getInteractorId.c "[[getInteractorId]]"), [latchTaskRequest](../src/ai/script/latchTaskRequest.c "[[latchTaskRequest]]"), [getTaskRequest](../src/ai/script/getTaskRequest.c "[[getTaskRequest]]"), … |
+| `S_objHitsArea_arg0` | 7 | 16 bytes | 0 | 12: [findAreaHeight](../src/collision/findAreaHeight.c "[[findAreaHeight]]"), [floorHeightAt](../src/collision/floorHeightAt.c "[[floorHeightAt]]"), [areaHeightAt](../src/collision/areaHeightAt.c "[[areaHeightAt]]"), [updateRoomVisibility](../src/collision/updateRoomVisibility.c "[[updateRoomVisibility]]"), [collideNodeCollectAreas](../src/collision/collideNodeCollectAreas.c "[[collideNodeCollectAreas]]"), … |
+| `S_camFlags` | 2 | 184 bytes | 0 | 12: [camAddMode](../src/camera/camAddMode.c "[[camAddMode]]"), [clearCameraMode](../src/camera/clearCameraMode.c "[[clearCameraMode]]"), [startCameraPath](../src/camera/startCameraPath.c "[[startCameraPath]]"), [cameraSetTarget](../src/camera/cameraSetTarget.c "[[cameraSetTarget]]"), [placeTwoShotCamera](../src/camera/placeTwoShotCamera.c "[[placeTwoShotCamera]]"), … |
+| `S___osRunningThread_0` | 60 | 432 bytes | 0 | 11: [osGetThreadPri](../src/os/osGetThreadPri.c "[[osGetThreadPri]]"), [osJamMesg](../src/disk/osJamMesg.c "[[osJamMesg]]"), [osRecvMesg](../src/disk/osRecvMesg.c "[[osRecvMesg]]"), [osSendMesg](../src/os/osSendMesg.c "[[osSendMesg]]"), [osSetThreadPri](../src/os/osSetThreadPri.c "[[osSetThreadPri]]"), … |
+| `S___osViContext` | 11 | 48 bytes | 0 | 10: [osViSetSpecialFeatures](../src/gfx/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]"), [osViBlack](../src/os/osViBlack.c "[[osViBlack]]"), [\_\_osViInit](../src/os/__osViInit.c "[[__osViInit]]"), [readViCurrCounter](../src/os/readViCurrCounter.c "[[readViCurrCounter]]"), [readViNextCounter](../src/os/readViNextCounter.c "[[readViNextCounter]]"), … |
+| `S_drawSlotQuads_arg1` | 24 | 42 bytes | 0 | 9: [drawSlotEffects](../src/collision/drawSlotEffects.c "[[drawSlotEffects]]"), [drawSlotQuads](../src/collision/drawSlotQuads.c "[[drawSlotQuads]]"), [findFreeSlot](../src/ai/findFreeSlot.c "[[findFreeSlot]]"), [addWallPair](../src/collision/addWallPair.c "[[addWallPair]]"), [addCollisionSlots](../src/collision/addCollisionSlots.c "[[addCollisionSlots]]"), … |
+| `S_camObjFollowFlag` | 10 | 183 bytes | 0 | 9: [cameraReset](../src/camera/cameraReset.c "[[cameraReset]]"), [camEaseToTarget](../src/camera/camEaseToTarget.c "[[camEaseToTarget]]"), [updateFollowCam](../src/camera/updateFollowCam.c "[[updateFollowCam]]"), [updateObjCam](../src/camera/updateObjCam.c "[[updateObjCam]]"), [applyCameraMode](../src/camera/applyCameraMode.c "[[applyCameraMode]]"), … |
+| `S_soundSlots` | 3 | 12 bytes | 0 | 9: [pauseSoundSlots](../src/audio/pauseSoundSlots.c "[[pauseSoundSlots]]"), [resumeSoundSlots](../src/audio/resumeSoundSlots.c "[[resumeSoundSlots]]"), [isSoundPlayingForObj](../src/audio/isSoundPlayingForObj.c "[[isSoundPlayingForObj]]"), [updateSoundSlots](../src/audio/updateSoundSlots.c "[[updateSoundSlots]]"), [playSoundAt](../src/audio/playSoundAt.c "[[playSoundAt]]"), … |
+| `S_camDefaultViewX` | 3 | 12 bytes | 0 | 9: [placeTwoShotCamera](../src/camera/placeTwoShotCamera.c "[[placeTwoShotCamera]]"), [pickUnblockedCamFraming](../src/camera/pickUnblockedCamFraming.c "[[pickUnblockedCamFraming]]"), [resetCameraView](../src/camera/resetCameraView.c "[[resetCameraView]]"), [updateCameraLookInput](../src/camera/updateCameraLookInput.c "[[updateCameraLookInput]]"), [updateObjCam](../src/camera/updateObjCam.c "[[updateObjCam]]"), … |
+| `S_checkAttackHit_arg2` | 3 | 12 bytes | 0 | 9: [checkAttackHit](../src/collision/checkAttackHit.c "[[checkAttackHit]]"), [slideActorInCollision](../src/collision/slideActorInCollision.c "[[slideActorInCollision]]"), [boxOverlapsXZ](../src/collision/boxOverlapsXZ.c "[[boxOverlapsXZ]]"), [collectNearbyAreas](../src/collision/collectNearbyAreas.c "[[collectNearbyAreas]]"), [updateActorProximity](../src/collision/updateActorProximity.c "[[updateActorProximity]]"), … |
+| `S_camTrackState_0` | 16 | 46 bytes | 0 | 8: [clearCameraMode](../src/camera/clearCameraMode.c "[[clearCameraMode]]"), [startCameraPath](../src/camera/startCameraPath.c "[[startCameraPath]]"), [getCamTrackDirection](../src/camera/getCamTrackDirection.c "[[getCamTrackDirection]]"), [camComputeTrackStep](../src/camera/camComputeTrackStep.c "[[camComputeTrackStep]]"), [camStepTracks](../src/camera/camStepTracks.c "[[camStepTracks]]"), … |
+| `S_stopPathing_arg1` | 14 | 40 bytes | 2 | 8: [planEntityPath](../src/ai/planEntityPath.c "[[planEntityPath]]"), [updateEntityPath](../src/ai/updateEntityPath.c "[[updateEntityPath]]"), [updatePathFollower](../src/ai/updatePathFollower.c "[[updatePathFollower]]"), [chaseActorAlongPath](../src/ai/path/chaseActorAlongPath.c "[[chaseActorAlongPath]]"), [followActorPath](../src/ai/path/followActorPath.c "[[followActorPath]]"), … |
+| `S___scMain_arg0` | 9 | 644 bytes | 0 | 8: [\_\_scMain](../src/gfx/__scMain.c "[[__scMain]]"), [\_\_scHandleRetrace](../src/gfx/__scHandleRetrace.c "[[__scHandleRetrace]]"), [\_\_scHandleRSP](../src/gfx/__scHandleRSP.c "[[__scHandleRSP]]"), [\_\_scHandleRDP](../src/gfx/__scHandleRDP.c "[[__scHandleRDP]]"), [\_\_scAppendList](../src/gfx/__scAppendList.c "[[__scAppendList]]"), … |
+| `S_planEntityPath_arg0` | 6 | 72 bytes | 0 | 8: [planEntityPath](../src/ai/planEntityPath.c "[[planEntityPath]]"), [updateEntityPath](../src/ai/updateEntityPath.c "[[updateEntityPath]]"), [updatePathFollower](../src/ai/updatePathFollower.c "[[updatePathFollower]]"), [chaseActorAlongPath](../src/ai/path/chaseActorAlongPath.c "[[chaseActorAlongPath]]"), [followActorPath](../src/ai/path/followActorPath.c "[[followActorPath]]"), … |
+| `S_camSetLimitRecs_arg0` | 6 | 88 bytes | 0 | 8: [camSetLimitRecs](../src/camera/camSetLimitRecs.c "[[camSetLimitRecs]]"), [addCamAngleLimit](../src/camera/addCamAngleLimit.c "[[addCamAngleLimit]]"), [beginCameraTransition](../src/camera/beginCameraTransition.c "[[beginCameraTransition]]"), [setCameraTargets](../src/camera/setCameraTargets.c "[[setCameraTargets]]"), [placeTwoShotCamera](../src/camera/placeTwoShotCamera.c "[[placeTwoShotCamera]]"), … |
 | `S___osPfsPifRam` | 6 | 41 bytes | 2 | 8: `osMotorStop`, `osMotorStart`, `__osContRamRead`, `__osPackRamReadData`, `__osContRamWrite`, … |
-| `S_freeRadarBlip_ret_0` | 3 | 8 bytes | 0 | 8: [radarTouchBlip](../progress/src/radarTouchBlip.c "[[radarTouchBlip]]"), [radarCenterBlip](../progress/src/radarCenterBlip.c "[[radarCenterBlip]]"), [radarGetBlipEntry](../progress/src/radarGetBlipEntry.c "[[radarGetBlipEntry]]"), [getRadarBlipSlotData](../progress/src/getRadarBlipSlotData.c "[[getRadarBlipSlotData]]"), [radarBlipFlags](../progress/src/radarBlipFlags.c "[[radarBlipFlags]]"), … |
-| `S___scTaskComplete_arg1` | 9 | 88 bytes | 0 | 7: [\_\_scHandleRSP](../src/main/__scHandleRSP.c "[[__scHandleRSP]]"), [\_\_scHandleRDP](../src/main/__scHandleRDP.c "[[__scHandleRDP]]"), [\_\_scTaskComplete](../src/main/__scTaskComplete.c "[[__scTaskComplete]]"), [\_\_scAppendList](../src/main/__scAppendList.c "[[__scAppendList]]"), `__scExec`, … |
-| `S_setInteractorField_ret` | 8 | 16 bytes | 1 | 7: [setInteractorField](../progress/src/setInteractorField.c "[[setInteractorField]]"), [getInteractorVar](../progress/src/getInteractorVar.c "[[getInteractorVar]]"), [stepInteractorOpcode](../progress/src/stepInteractorOpcode.c "[[stepInteractorOpcode]]"), [requestInteractorState](../progress/src/requestInteractorState.c "[[requestInteractorState]]"), [checkMethodAccess](../progress/src/checkMethodAccess.c "[[checkMethodAccess]]"), … |
-| `S_camPathTable_0` | 6 | 24 bytes | 0 | 7: [camSetPathPoint](../progress/src/camSetPathPoint.c "[[camSetPathPoint]]"), [startCamPathSegment](../progress/src/startCamPathSegment.c "[[startCamPathSegment]]"), [setCameraRail](../progress/src/setCameraRail.c "[[setCameraRail]]"), [startCameraPath](../progress/src/startCameraPath.c "[[startCameraPath]]"), [loadCamPathBank](../progress/src/loadCamPathBank.c "[[loadCamPathBank]]"), … |
-| `S_camYawFreeFlag` | 6 | 166 bytes | 0 | 7: [cameraRotateXZ](../progress/src/cameraRotateXZ.c "[[cameraRotateXZ]]"), [updateFollowCam](../progress/src/updateFollowCam.c "[[updateFollowCam]]"), [updateObjCam](../progress/src/updateObjCam.c "[[updateObjCam]]"), [applyCameraMode](../progress/src/applyCameraMode.c "[[applyCameraMode]]"), [updateCameraByMode](../progress/src/updateCameraByMode.c "[[updateCameraByMode]]"), … |
-| `S_alSynAllocVoice_arg1` | 6 | 28 bytes | 0 | 7: [alSynAllocVoice](../src/main/alSynAllocVoice.c "[[alSynAllocVoice]]"), [alSynStopVoice](../src/main/alSynStopVoice.c "[[alSynStopVoice]]"), [alSynStartVoice](../src/main/alSynStartVoice.c "[[alSynStartVoice]]"), [alSynSetPitch](../src/main/alSynSetPitch.c "[[alSynSetPitch]]"), [alSynSetVol](../src/main/alSynSetVol.c "[[alSynSetVol]]"), … |
-| `S_weaponRecords` | 4 | 14 bytes | 0 | 7: [applyWeaponSettings](../src/collision/applyWeaponSettings.c "[[applyWeaponSettings]]"), [updateShooterPlayer](../progress/src/updateShooterPlayer.c "[[updateShooterPlayer]]"), [addRadarSlot](../progress/src/addRadarSlot.c "[[addRadarSlot]]"), [updateRadarSlots](../progress/src/updateRadarSlots.c "[[updateRadarSlots]]"), [rebuildSlotRings](../progress/src/rebuildSlotRings.c "[[rebuildSlotRings]]"), … |
-| `S_findSweepHit_arg1` | 35 | 144 bytes | 0 | 6: [findSweepHit](../src/collision/findSweepHit.c "[[findSweepHit]]"), [computeSweepBounds](../progress/src/computeSweepBounds.c "[[computeSweepBounds]]"), [sweepHitBoxFace](../src/collision/sweepHitBoxFace.c "[[sweepHitBoxFace]]"), [sweepHitBoxTop](../progress/src/sweepHitBoxTop.c "[[sweepHitBoxTop]]"), [objHitsArea](../src/collision/objHitsArea.c "[[objHitsArea]]"), … |
-| `S_addRadarSlot_arg1` | 3 | 108 bytes | 0 | 6: [addRadarSlot](../progress/src/addRadarSlot.c "[[addRadarSlot]]"), [updateRadarSlots](../progress/src/updateRadarSlots.c "[[updateRadarSlots]]"), [rebuildSlotRings](../progress/src/rebuildSlotRings.c "[[rebuildSlotRings]]"), [drawWeaponMenu](../progress/src/drawWeaponMenu.c "[[drawWeaponMenu]]"), [updateSelectedSlot](../src/camera/updateSelectedSlot.c "[[updateSelectedSlot]]"), … |
-| `S_stopPathing_arg1_C` | 2 | 4 bytes | 0 | 6: [planEntityPath](../src/ai/planEntityPath.c "[[planEntityPath]]"), [updateEntityPath](../progress/src/updateEntityPath.c "[[updateEntityPath]]"), [updatePathFollower](../src/ai/updatePathFollower.c "[[updatePathFollower]]"), [chaseActorAlongPath](../progress/src/chaseActorAlongPath.c "[[chaseActorAlongPath]]"), [followActorPath](../progress/src/followActorPath.c "[[followActorPath]]"), … |
-| `S_drawAnimatedObj_arg1` | 39 | 200 bytes | 0 | 5: [drawAnimatedObj](../src/gfx/drawAnimatedObj.c "[[drawAnimatedObj]]"), [drawPartByFlags](../progress/src/drawPartByFlags.c "[[drawPartByFlags]]"), [drawPartQuad](../progress/src/drawPartQuad.c "[[drawPartQuad]]"), [addDepthSortEntry](../src/camera/addDepthSortEntry.c "[[addDepthSortEntry]]"), [drawDepthSorted](../progress/src/drawDepthSorted.c "[[drawDepthSorted]]") |
-| `S_setCurFont_arg0` | 8 | 16 bytes | 0 | 5: [textWidth](../progress/src/textWidth.c "[[textWidth]]"), [wrappedTextHeight](../progress/src/wrappedTextHeight.c "[[wrappedTextHeight]]"), [drawWrappedText](../progress/src/drawWrappedText.c "[[drawWrappedText]]"), [drawText](../src/main/drawText.c "[[drawText]]"), [setCurFont](../progress/src/setCurFont.c "[[setCurFont]]") |
-| `S_boxOverlapsXZ_arg1` | 7 | 14 bytes | 0 | 5: [slideActorInCollision](../progress/src/slideActorInCollision.c "[[slideActorInCollision]]"), [boxOverlapsXZ](../progress/src/boxOverlapsXZ.c "[[boxOverlapsXZ]]"), [boxOverlapsSlope](../progress/src/boxOverlapsSlope.c "[[boxOverlapsSlope]]"), [findSweepHit](../src/collision/findSweepHit.c "[[findSweepHit]]"), [sweepHitBoxFace](../src/collision/sweepHitBoxFace.c "[[sweepHitBoxFace]]") |
-| `S_getObjBoundsEntry_ret` | 6 | 12 bytes | 0 | 5: [calcObjShapeRadius](../progress/src/calcObjShapeRadius.c "[[calcObjShapeRadius]]"), [updateObjBounds](../progress/src/updateObjBounds.c "[[updateObjBounds]]"), [setObjBoundsBox](../progress/src/setObjBoundsBox.c "[[setObjBoundsBox]]"), [initObjShape](../progress/src/initObjShape.c "[[initObjShape]]"), [setObjBoundsType](../progress/src/setObjBoundsType.c "[[setObjBoundsType]]") |
-| `S_taskSlots` | 2 | 8 bytes | 0 | 5: [clearTaskSlot](../progress/src/clearTaskSlot.c "[[clearTaskSlot]]"), [initTaskTable](../progress/src/initTaskTable.c "[[initTaskTable]]"), [freeTaskTable](../progress/src/freeTaskTable.c "[[freeTaskTable]]"), [setTaskEntry](../progress/src/setTaskEntry.c "[[setTaskEntry]]"), [getTaskSlotCount](../progress/src/getTaskSlotCount.c "[[getTaskSlotCount]]") |
+| `S_freeRadarBlip_ret_0` | 3 | 8 bytes | 0 | 8: [radarTouchBlip](../src/hud/radarTouchBlip.c "[[radarTouchBlip]]"), [radarCenterBlip](../src/hud/radarCenterBlip.c "[[radarCenterBlip]]"), [radarGetBlipEntry](../src/hud/radarGetBlipEntry.c "[[radarGetBlipEntry]]"), [getRadarBlipSlotData](../src/hud/getRadarBlipSlotData.c "[[getRadarBlipSlotData]]"), [radarBlipFlags](../src/hud/radarBlipFlags.c "[[radarBlipFlags]]"), … |
+| `S___scTaskComplete_arg1` | 9 | 88 bytes | 0 | 7: [\_\_scHandleRSP](../src/gfx/__scHandleRSP.c "[[__scHandleRSP]]"), [\_\_scHandleRDP](../src/gfx/__scHandleRDP.c "[[__scHandleRDP]]"), [\_\_scTaskComplete](../src/gfx/__scTaskComplete.c "[[__scTaskComplete]]"), [\_\_scAppendList](../src/gfx/__scAppendList.c "[[__scAppendList]]"), `__scExec`, … |
+| `S_setInteractorField_ret` | 8 | 16 bytes | 1 | 7: [setInteractorField](../src/ai/setInteractorField.c "[[setInteractorField]]"), [getInteractorVar](../src/ai/getInteractorVar.c "[[getInteractorVar]]"), [stepInteractorOpcode](../src/ai/script/stepInteractorOpcode.c "[[stepInteractorOpcode]]"), [requestInteractorState](../src/ai/script/requestInteractorState.c "[[requestInteractorState]]"), [checkMethodAccess](../src/ai/checkMethodAccess.c "[[checkMethodAccess]]"), … |
+| `S_camPathTable_0` | 6 | 24 bytes | 0 | 7: [camSetPathPoint](../src/camera/camSetPathPoint.c "[[camSetPathPoint]]"), [startCamPathSegment](../src/camera/startCamPathSegment.c "[[startCamPathSegment]]"), [setCameraRail](../src/camera/setCameraRail.c "[[setCameraRail]]"), [startCameraPath](../src/camera/startCameraPath.c "[[startCameraPath]]"), [loadCamPathBank](../src/camera/loadCamPathBank.c "[[loadCamPathBank]]"), … |
+| `S_camYawFreeFlag` | 6 | 166 bytes | 0 | 7: [cameraRotateXZ](../src/camera/cameraRotateXZ.c "[[cameraRotateXZ]]"), [updateFollowCam](../src/camera/updateFollowCam.c "[[updateFollowCam]]"), [updateObjCam](../src/camera/updateObjCam.c "[[updateObjCam]]"), [applyCameraMode](../src/camera/applyCameraMode.c "[[applyCameraMode]]"), [updateCameraByMode](../src/camera/updateCameraByMode.c "[[updateCameraByMode]]"), … |
+| `S_alSynAllocVoice_arg1` | 6 | 28 bytes | 0 | 7: [alSynAllocVoice](../src/audio/alSynAllocVoice.c "[[alSynAllocVoice]]"), [alSynStopVoice](../src/audio/alSynStopVoice.c "[[alSynStopVoice]]"), [alSynStartVoice](../src/audio/alSynStartVoice.c "[[alSynStartVoice]]"), [alSynSetPitch](../src/audio/alSynSetPitch.c "[[alSynSetPitch]]"), [alSynSetVol](../src/audio/alSynSetVol.c "[[alSynSetVol]]"), … |
+| `S_weaponRecords` | 4 | 14 bytes | 0 | 7: [applyWeaponSettings](../src/collision/applyWeaponSettings.c "[[applyWeaponSettings]]"), [updateShooterPlayer](../src/ai/updateShooterPlayer.c "[[updateShooterPlayer]]"), [addRadarSlot](../src/camera/addRadarSlot.c "[[addRadarSlot]]"), [updateRadarSlots](../src/menu/updateRadarSlots.c "[[updateRadarSlots]]"), [rebuildSlotRings](../src/menu/rebuildSlotRings.c "[[rebuildSlotRings]]"), … |
+| `S_findSweepHit_arg1` | 35 | 144 bytes | 0 | 6: [findSweepHit](../src/collision/findSweepHit.c "[[findSweepHit]]"), [computeSweepBounds](../src/collision/computeSweepBounds.c "[[computeSweepBounds]]"), [sweepHitBoxFace](../src/collision/sweepHitBoxFace.c "[[sweepHitBoxFace]]"), [sweepHitBoxTop](../src/collision/sweepHitBoxTop.c "[[sweepHitBoxTop]]"), [objHitsArea](../src/collision/objHitsArea.c "[[objHitsArea]]"), … |
+| `S_addRadarSlot_arg1` | 3 | 108 bytes | 0 | 6: [addRadarSlot](../src/camera/addRadarSlot.c "[[addRadarSlot]]"), [updateRadarSlots](../src/menu/updateRadarSlots.c "[[updateRadarSlots]]"), [rebuildSlotRings](../src/menu/rebuildSlotRings.c "[[rebuildSlotRings]]"), [drawWeaponMenu](../src/menu/drawWeaponMenu.c "[[drawWeaponMenu]]"), [updateSelectedSlot](../src/camera/updateSelectedSlot.c "[[updateSelectedSlot]]"), … |
+| `S_stopPathing_arg1_C` | 2 | 4 bytes | 0 | 6: [planEntityPath](../src/ai/planEntityPath.c "[[planEntityPath]]"), [updateEntityPath](../src/ai/updateEntityPath.c "[[updateEntityPath]]"), [updatePathFollower](../src/ai/updatePathFollower.c "[[updatePathFollower]]"), [chaseActorAlongPath](../src/ai/path/chaseActorAlongPath.c "[[chaseActorAlongPath]]"), [followActorPath](../src/ai/path/followActorPath.c "[[followActorPath]]"), … |
+| `S_drawAnimatedObj_arg1` | 39 | 200 bytes | 0 | 5: [drawAnimatedObj](../src/gfx/drawAnimatedObj.c "[[drawAnimatedObj]]"), [drawPartByFlags](../src/gfx/drawPartByFlags.c "[[drawPartByFlags]]"), [drawPartQuad](../src/gfx/drawPartQuad.c "[[drawPartQuad]]"), [addDepthSortEntry](../src/camera/addDepthSortEntry.c "[[addDepthSortEntry]]"), [drawDepthSorted](../src/camera/drawDepthSorted.c "[[drawDepthSorted]]") |
+| `S_setCurFont_arg0` | 8 | 16 bytes | 0 | 5: [textWidth](../src/gfx/textWidth.c "[[textWidth]]"), [wrappedTextHeight](../src/gfx/wrappedTextHeight.c "[[wrappedTextHeight]]"), [drawWrappedText](../src/gfx/drawWrappedText.c "[[drawWrappedText]]"), [drawText](../src/gfx/drawText.c "[[drawText]]"), [setCurFont](../src/gfx/setCurFont.c "[[setCurFont]]") |
+| `S_boxOverlapsXZ_arg1` | 7 | 14 bytes | 0 | 5: [slideActorInCollision](../src/collision/slideActorInCollision.c "[[slideActorInCollision]]"), [boxOverlapsXZ](../src/collision/boxOverlapsXZ.c "[[boxOverlapsXZ]]"), [boxOverlapsSlope](../src/collision/boxOverlapsSlope.c "[[boxOverlapsSlope]]"), [findSweepHit](../src/collision/findSweepHit.c "[[findSweepHit]]"), [sweepHitBoxFace](../src/collision/sweepHitBoxFace.c "[[sweepHitBoxFace]]") |
+| `S_getObjBoundsEntry_ret` | 6 | 12 bytes | 0 | 5: [calcObjShapeRadius](../src/collision/calcObjShapeRadius.c "[[calcObjShapeRadius]]"), [updateObjBounds](../src/collision/updateObjBounds.c "[[updateObjBounds]]"), [setObjBoundsBox](../src/gfx/setObjBoundsBox.c "[[setObjBoundsBox]]"), [initObjShape](../src/ai/initObjShape.c "[[initObjShape]]"), [setObjBoundsType](../src/collision/setObjBoundsType.c "[[setObjBoundsType]]") |
+| `S_taskSlots` | 2 | 8 bytes | 0 | 5: [clearTaskSlot](../src/ai/clearTaskSlot.c "[[clearTaskSlot]]"), [initTaskTable](../src/ai/initTaskTable.c "[[initTaskTable]]"), [freeTaskTable](../src/os/freeTaskTable.c "[[freeTaskTable]]"), [setTaskEntry](../src/ai/setTaskEntry.c "[[setTaskEntry]]"), [getTaskSlotCount](../src/ai/anim/getTaskSlotCount.c "[[getTaskSlotCount]]") |
 | `S__Putfld_arg0` | 15 | 53 bytes | 1 | 4: `_Putfld`, `_Litob`, `_Ldtob`, `_Genld` |
-| `S_osViModeTable` | 13 | 60 bytes | 0 | 4: [osViSetSpecialFeatures](../src/main/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]"), [\_\_osViInit](../src/main/__osViInit.c "[[__osViInit]]"), [osViSetMode](../src/main/osViSetMode.c "[[osViSetMode]]"), `__osViSwapContext` |
-| `S_resolveActorBoxCollision_arg1` | 11 | 172 bytes | 0 | 4: [collectNearbyObjs](../progress/src/collectNearbyObjs.c "[[collectNearbyObjs]]"), [checkActorBoxHits](../progress/src/checkActorBoxHits.c "[[checkActorBoxHits]]"), [resolveActorBoxCollision](../progress/src/resolveActorBoxCollision.c "[[resolveActorBoxCollision]]"), [collideActorWithBox](../progress/src/collideActorWithBox.c "[[collideActorWithBox]]") |
-| `S_findPathAStar_arg0` | 10 | 28 bytes | 0 | 4: [findPathAStar](../src/ai/findPathAStar.c "[[findPathAStar]]"), [findPathRoute](../src/main/findPathRoute.c "[[findPathRoute]]"), [nudgeRoutePoints](../progress/src/nudgeRoutePoints.c "[[nudgeRoutePoints]]"), [smoothPathRoute](../progress/src/smoothPathRoute.c "[[smoothPathRoute]]") |
-| `S_linkAudioNode_arg0` | 10 | 28 bytes | 0 | 4: [alSynNew](../src/main/alSynNew.c "[[alSynNew]]"), [allocSynParam](../progress/src/allocSynParam.c "[[allocSynParam]]"), [linkAudioNode](../progress/src/linkAudioNode.c "[[linkAudioNode]]"), [alEnvmixerPull](../src/audio/alEnvmixerPull.c "[[alEnvmixerPull]]") |
-| `S_eepromTimer` | 8 | 32 bytes | 0 | 4: [osSetTimer](../src/main/osSetTimer.c "[[osSetTimer]]"), `__osTimerServicesInit`, [\_\_osTimerInterrupt](../src/main/__osTimerInterrupt.c "[[__osTimerInterrupt]]"), [\_\_osInsertTimer](../src/main/__osInsertTimer.c "[[__osInsertTimer]]") |
-| `S_collectVisibleActors_arg0` | 7 | 72 bytes | 0 | 4: [collectVisibleActors](../progress/src/collectVisibleActors.c "[[collectVisibleActors]]"), [getObjField0C](../progress/src/getObjField0C.c "[[getObjField0C]]"), [scriptNextActorTask](../progress/src/scriptNextActorTask.c "[[scriptNextActorTask]]"), [scriptCollectInteractor](../progress/src/scriptCollectInteractor.c "[[scriptCollectInteractor]]") |
-| `S_clampCameraToWall_arg1` | 7 | 14 bytes | 0 | 4: [clampCameraToWall](../src/camera/clampCameraToWall.c "[[clampCameraToWall]]"), [getCamWallSide](../progress/src/getCamWallSide.c "[[getCamWallSide]]"), [setCamTrailWallPoints](../progress/src/setCamTrailWallPoints.c "[[setCamTrailWallPoints]]"), [addCamWallTrail](../progress/src/addCamWallTrail.c "[[addCamWallTrail]]") |
-| `S_getItemBoundsSlot_arg0` | 7 | 16 bytes | 0 | 4: [getItemBoundsSlot](../progress/src/getItemBoundsSlot.c "[[getItemBoundsSlot]]"), [spawnBoxSmallPuffGrid](../progress/src/spawnBoxSmallPuffGrid.c "[[spawnBoxSmallPuffGrid]]"), [spawnBoxPuffs](../progress/src/spawnBoxPuffs.c "[[spawnBoxPuffs]]"), [spawnObjEffect](../progress/src/spawnObjEffect.c "[[spawnObjEffect]]") |
-| `S_D_80095BC0` | 7 | 16 bytes | 0 | 4: [applyShotHit](../progress/src/applyShotHit.c "[[applyShotHit]]"), [setEntryBounds](../src/collision/setEntryBounds.c "[[setEntryBounds]]"), [drawEntryBoxes](../progress/src/drawEntryBoxes.c "[[drawEntryBoxes]]"), [drawEntryBoxGroup](../progress/src/drawEntryBoxGroup.c "[[drawEntryBoxGroup]]") |
-| `S_alFxPull_arg0` | 6 | 37 bytes | 0 | 4: [alFxPull](../src/audio/alFxPull.c "[[alFxPull]]"), [\_loadOutputBuffer](../src/main/_loadOutputBuffer.c "[[_loadOutputBuffer]]"), [\_loadBuffer](../src/main/_loadBuffer.c "[[_loadBuffer]]"), [\_saveBuffer](../src/main/_saveBuffer.c "[[_saveBuffer]]") |
-| `S_camSetPathPoint_arg0` | 5 | 36 bytes | 0 | 4: [camSetPathPoint](../progress/src/camSetPathPoint.c "[[camSetPathPoint]]"), [setCamFollowGoal](../progress/src/setCamFollowGoal.c "[[setCamFollowGoal]]"), [applyCameraMode](../progress/src/applyCameraMode.c "[[applyCameraMode]]"), [updateCameraByMode](../progress/src/updateCameraByMode.c "[[updateCameraByMode]]") |
-| `S_spawnBoxSmallPuffGrid_arg0` | 5 | 36 bytes | 0 | 4: [spawnBoxSmallPuffGrid](../progress/src/spawnBoxSmallPuffGrid.c "[[spawnBoxSmallPuffGrid]]"), [spawnBoxPuffs](../progress/src/spawnBoxPuffs.c "[[spawnBoxPuffs]]"), [spawnObjEffect](../progress/src/spawnObjEffect.c "[[spawnObjEffect]]"), [blastNearbyActors](../progress/src/blastNearbyActors.c "[[blastNearbyActors]]") |
-| `S_initSoundBank_arg0` | 5 | 48 bytes | 0 | 4: [MusBankStartSong](../src/main/MusBankStartSong.c "[[MusBankStartSong]]"), [allocVoice](../progress/src/allocVoice.c "[[allocVoice]]"), [allocAudioVoice](../progress/src/allocAudioVoice.c "[[allocAudioVoice]]"), [relocateSoundBank](../progress/src/relocateSoundBank.c "[[relocateSoundBank]]") |
-| `S_setCameraSnapTarget_arg1` | 4 | 72 bytes | 0 | 4: [snapCameraToTarget](../progress/src/snapCameraToTarget.c "[[snapCameraToTarget]]"), [updateShooterAim](../progress/src/updateShooterAim.c "[[updateShooterAim]]"), [setSightAndAimObjs](../progress/src/setSightAndAimObjs.c "[[setSightAndAimObjs]]"), [updateShooterControl](../progress/src/updateShooterControl.c "[[updateShooterControl]]") |
-| `S_gShooterVelocity` | 3 | 12 bytes | 0 | 4: [updateObjPhysics](../progress/src/updateObjPhysics.c "[[updateObjPhysics]]"), [setCameraPathActive](../progress/src/setCameraPathActive.c "[[setCameraPathActive]]"), [resetPlayerShooter](../progress/src/resetPlayerShooter.c "[[resetPlayerShooter]]"), [updateShooterPlayer](../progress/src/updateShooterPlayer.c "[[updateShooterPlayer]]") |
-| `S_savedMoveVec` | 3 | 12 bytes | 0 | 4: [setCameraPathActive](../progress/src/setCameraPathActive.c "[[setCameraPathActive]]"), [resetPlayerShooter](../progress/src/resetPlayerShooter.c "[[resetPlayerShooter]]"), [getSavedMoveVec](../progress/src/getSavedMoveVec.c "[[getSavedMoveVec]]"), [updateShooterControl](../progress/src/updateShooterControl.c "[[updateShooterControl]]") |
-| `S_loadMenuEntries_ret` | 3 | 3 bytes | 0 | 4: [checkMenuEntries](../progress/src/checkMenuEntries.c "[[checkMenuEntries]]"), [menuEntriesEmpty](../progress/src/menuEntriesEmpty.c "[[menuEntriesEmpty]]"), [drawOptionMenu](../src/menu/drawOptionMenu.c "[[drawOptionMenu]]"), [countMenuEntriesForMode](../progress/src/countMenuEntriesForMode.c "[[countMenuEntriesForMode]]") |
-| `S_pairActorA` | 2 | 8 bytes | 0 | 4: [startActorPairCam](../progress/src/startActorPairCam.c "[[startActorPairCam]]"), [pairActorCheckDone](../progress/src/pairActorCheckDone.c "[[pairActorCheckDone]]"), [applyCameraMode](../progress/src/applyCameraMode.c "[[applyCameraMode]]"), [updateCameraByMode](../progress/src/updateCameraByMode.c "[[updateCameraByMode]]") |
-| `S_isWithinAimCone_arg1` | 18 | 130 bytes | 0 | 3: [isWithinAimCone](../progress/src/isWithinAimCone.c "[[isWithinAimCone]]"), [traceRayToBox](../progress/src/traceRayToBox.c "[[traceRayToBox]]"), [snapAimToActor](../progress/src/snapAimToActor.c "[[snapAimToActor]]") |
-| `S_osEPiRawStartDma_arg0` | 18 | 96 bytes | 0 | 3: [osEPiRawStartDma](../src/main/osEPiRawStartDma.c "[[osEPiRawStartDma]]"), [\_\_osLeoInterrupt](../src/disk/__osLeoInterrupt.c "[[__osLeoInterrupt]]"), [\_\_osLeoAbnormalResume](../src/main/__osLeoAbnormalResume.c "[[__osLeoAbnormalResume]]") |
-| `S__loadOutputBuffer_arg1` | 11 | 40 bytes | 0 | 3: [alFxPull](../src/audio/alFxPull.c "[[alFxPull]]"), [\_loadOutputBuffer](../src/main/_loadOutputBuffer.c "[[_loadOutputBuffer]]"), [runModulator](../progress/src/runModulator.c "[[runModulator]]") |
-| `S_amInit_arg1` | 7 | 36 bytes | 0 | 3: [amInit](../src/audio/amInit.c "[[amInit]]"), [alSynNew](../src/main/alSynNew.c "[[alSynNew]]"), `alFxNew` |
-| `S_initHeap_ret` | 6 | 28 bytes | 0 | 3: [initHeap](../progress/src/initHeap.c "[[initHeap]]"), [taskAlloc](../src/main/taskAlloc.c "[[taskAlloc]]"), [heapLargestFree](../progress/src/heapLargestFree.c "[[heapLargestFree]]") |
-| `S_pointInRect_arg2` | 5 | 14 bytes | 0 | 3: [pointInRect](../progress/src/pointInRect.c "[[pointInRect]]"), [collectActiveRects](../progress/src/collectActiveRects.c "[[collectActiveRects]]"), [getActorRectFlags](../progress/src/getActorRectFlags.c "[[getActorRectFlags]]") |
-| `S_startSongVoices_arg0` | 5 | 20 bytes | 0 | 3: [startSongVoices](../progress/src/startSongVoices.c "[[startSongVoices]]"), [updateSeqChannel](../src/audio/updateSeqChannel.c "[[updateSeqChannel]]"), [pickVoiceSlot](../progress/src/pickVoiceSlot.c "[[pickVoiceSlot]]") |
-| `S_amDmaBufs_0` | 5 | 20 bytes | 0 | 3: [amInit](../src/audio/amInit.c "[[amInit]]"), [amDmaGetPhysAddr](../progress/src/amDmaGetPhysAddr.c "[[amDmaGetPhysAddr]]"), [clearAudioDmaQueue](../progress/src/clearAudioDmaQueue.c "[[clearAudioDmaQueue]]") |
-| `S_alSaveNew_arg0` | 5 | 28 bytes | 0 | 3: [alAudioFrame](../src/main/alAudioFrame.c "[[alAudioFrame]]"), [alSaveNew](../src/main/alSaveNew.c "[[alSaveNew]]"), [alSaveParam](../src/main/alSaveParam.c "[[alSaveParam]]") |
-| `S_setCameraTargets_arg2` | 4 | 72 bytes | 0 | 3: [updateCameraOcclusion](../progress/src/updateCameraOcclusion.c "[[updateCameraOcclusion]]"), [placeTwoShotCamera](../src/camera/placeTwoShotCamera.c "[[placeTwoShotCamera]]"), [pickUnblockedCamFraming](../progress/src/pickUnblockedCamFraming.c "[[pickUnblockedCamFraming]]") |
-| `S_setSightAndAimObjs_arg0` | 4 | 72 bytes | 0 | 3: [updateShooterAim](../progress/src/updateShooterAim.c "[[updateShooterAim]]"), [setSightAndAimObjs](../progress/src/setSightAndAimObjs.c "[[setSightAndAimObjs]]"), [updateShooterControl](../progress/src/updateShooterControl.c "[[updateShooterControl]]") |
+| `S_osViModeTable` | 13 | 60 bytes | 0 | 4: [osViSetSpecialFeatures](../src/gfx/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]"), [\_\_osViInit](../src/os/__osViInit.c "[[__osViInit]]"), [osViSetMode](../src/os/osViSetMode.c "[[osViSetMode]]"), `__osViSwapContext` |
+| `S_resolveActorBoxCollision_arg1` | 11 | 172 bytes | 0 | 4: [collectNearbyObjs](../src/collision/collectNearbyObjs.c "[[collectNearbyObjs]]"), [checkActorBoxHits](../src/collision/checkActorBoxHits.c "[[checkActorBoxHits]]"), [resolveActorBoxCollision](../src/collision/resolveActorBoxCollision.c "[[resolveActorBoxCollision]]"), [collideActorWithBox](../src/collision/collideActorWithBox.c "[[collideActorWithBox]]") |
+| `S_findPathAStar_arg0` | 10 | 28 bytes | 0 | 4: [findPathAStar](../src/ai/findPathAStar.c "[[findPathAStar]]"), [findPathRoute](../src/ai/findPathRoute.c "[[findPathRoute]]"), [nudgeRoutePoints](../src/ai/nudgeRoutePoints.c "[[nudgeRoutePoints]]"), [smoothPathRoute](../src/ai/smoothPathRoute.c "[[smoothPathRoute]]") |
+| `S_linkAudioNode_arg0` | 10 | 28 bytes | 0 | 4: [alSynNew](../src/audio/alSynNew.c "[[alSynNew]]"), [allocSynParam](../src/audio/allocSynParam.c "[[allocSynParam]]"), [linkAudioNode](../src/audio/linkAudioNode.c "[[linkAudioNode]]"), [alEnvmixerPull](../src/audio/alEnvmixerPull.c "[[alEnvmixerPull]]") |
+| `S_eepromTimer` | 8 | 32 bytes | 0 | 4: [osSetTimer](../src/os/osSetTimer.c "[[osSetTimer]]"), `__osTimerServicesInit`, [\_\_osTimerInterrupt](../src/gfx/__osTimerInterrupt.c "[[__osTimerInterrupt]]"), [\_\_osInsertTimer](../src/os/__osInsertTimer.c "[[__osInsertTimer]]") |
+| `S_collectVisibleActors_arg0` | 7 | 72 bytes | 0 | 4: [collectVisibleActors](../src/ai/collectVisibleActors.c "[[collectVisibleActors]]"), [getObjField0C](../src/ai/getObjField0C.c "[[getObjField0C]]"), [scriptNextActorTask](../src/ai/scriptNextActorTask.c "[[scriptNextActorTask]]"), [scriptCollectInteractor](../src/ai/script/scriptCollectInteractor.c "[[scriptCollectInteractor]]") |
+| `S_clampCameraToWall_arg1` | 7 | 14 bytes | 0 | 4: [clampCameraToWall](../src/camera/clampCameraToWall.c "[[clampCameraToWall]]"), [getCamWallSide](../src/camera/getCamWallSide.c "[[getCamWallSide]]"), [setCamTrailWallPoints](../src/camera/setCamTrailWallPoints.c "[[setCamTrailWallPoints]]"), [addCamWallTrail](../src/camera/addCamWallTrail.c "[[addCamWallTrail]]") |
+| `S_getItemBoundsSlot_arg0` | 7 | 16 bytes | 0 | 4: [getItemBoundsSlot](../src/gfx/getItemBoundsSlot.c "[[getItemBoundsSlot]]"), [spawnBoxSmallPuffGrid](../src/gfx/spawnBoxSmallPuffGrid.c "[[spawnBoxSmallPuffGrid]]"), [spawnBoxPuffs](../src/gfx/spawnBoxPuffs.c "[[spawnBoxPuffs]]"), [spawnObjEffect](../src/gfx/spawnObjEffect.c "[[spawnObjEffect]]") |
+| `S_D_80095BC0` | 7 | 16 bytes | 0 | 4: [applyShotHit](../src/collision/applyShotHit.c "[[applyShotHit]]"), [setEntryBounds](../src/collision/setEntryBounds.c "[[setEntryBounds]]"), [drawEntryBoxes](../src/gfx/drawEntryBoxes.c "[[drawEntryBoxes]]"), [drawEntryBoxGroup](../src/gfx/drawEntryBoxGroup.c "[[drawEntryBoxGroup]]") |
+| `S_alFxPull_arg0` | 6 | 37 bytes | 0 | 4: [alFxPull](../src/audio/alFxPull.c "[[alFxPull]]"), [\_loadOutputBuffer](../src/audio/_loadOutputBuffer.c "[[_loadOutputBuffer]]"), [\_loadBuffer](../src/audio/_loadBuffer.c "[[_loadBuffer]]"), [\_saveBuffer](../src/audio/_saveBuffer.c "[[_saveBuffer]]") |
+| `S_camSetPathPoint_arg0` | 5 | 36 bytes | 0 | 4: [camSetPathPoint](../src/camera/camSetPathPoint.c "[[camSetPathPoint]]"), [setCamFollowGoal](../src/camera/setCamFollowGoal.c "[[setCamFollowGoal]]"), [applyCameraMode](../src/camera/applyCameraMode.c "[[applyCameraMode]]"), [updateCameraByMode](../src/camera/updateCameraByMode.c "[[updateCameraByMode]]") |
+| `S_spawnBoxSmallPuffGrid_arg0` | 5 | 36 bytes | 0 | 4: [spawnBoxSmallPuffGrid](../src/gfx/spawnBoxSmallPuffGrid.c "[[spawnBoxSmallPuffGrid]]"), [spawnBoxPuffs](../src/gfx/spawnBoxPuffs.c "[[spawnBoxPuffs]]"), [spawnObjEffect](../src/gfx/spawnObjEffect.c "[[spawnObjEffect]]"), [blastNearbyActors](../src/ai/blastNearbyActors.c "[[blastNearbyActors]]") |
+| `S_initSoundBank_arg0` | 5 | 48 bytes | 0 | 4: [MusBankStartSong](../src/audio/MusBankStartSong.c "[[MusBankStartSong]]"), [allocVoice](../src/audio/allocVoice.c "[[allocVoice]]"), [allocAudioVoice](../src/audio/allocAudioVoice.c "[[allocAudioVoice]]"), [relocateSoundBank](../src/audio/relocateSoundBank.c "[[relocateSoundBank]]") |
+| `S_setCameraSnapTarget_arg1` | 4 | 72 bytes | 0 | 4: [snapCameraToTarget](../src/camera/snapCameraToTarget.c "[[snapCameraToTarget]]"), [updateShooterAim](../src/ai/updateShooterAim.c "[[updateShooterAim]]"), [setSightAndAimObjs](../src/ai/setSightAndAimObjs.c "[[setSightAndAimObjs]]"), [updateShooterControl](../src/ai/updateShooterControl.c "[[updateShooterControl]]") |
+| `S_gShooterVelocity` | 3 | 12 bytes | 0 | 4: [updateObjPhysics](../src/ai/updateObjPhysics.c "[[updateObjPhysics]]"), [setCameraPathActive](../src/camera/setCameraPathActive.c "[[setCameraPathActive]]"), [resetPlayerShooter](../src/ai/resetPlayerShooter.c "[[resetPlayerShooter]]"), [updateShooterPlayer](../src/ai/updateShooterPlayer.c "[[updateShooterPlayer]]") |
+| `S_savedMoveVec` | 3 | 12 bytes | 0 | 4: [setCameraPathActive](../src/camera/setCameraPathActive.c "[[setCameraPathActive]]"), [resetPlayerShooter](../src/ai/resetPlayerShooter.c "[[resetPlayerShooter]]"), [getSavedMoveVec](../src/ai/getSavedMoveVec.c "[[getSavedMoveVec]]"), [updateShooterControl](../src/ai/updateShooterControl.c "[[updateShooterControl]]") |
+| `S_loadMenuEntries_ret` | 3 | 3 bytes | 0 | 4: [checkMenuEntries](../src/menu/checkMenuEntries.c "[[checkMenuEntries]]"), [menuEntriesEmpty](../src/menu/menuEntriesEmpty.c "[[menuEntriesEmpty]]"), [drawOptionMenu](../src/menu/drawOptionMenu.c "[[drawOptionMenu]]"), [countMenuEntriesForMode](../src/menu/countMenuEntriesForMode.c "[[countMenuEntriesForMode]]") |
+| `S_pairActorA` | 2 | 8 bytes | 0 | 4: [startActorPairCam](../src/camera/startActorPairCam.c "[[startActorPairCam]]"), [pairActorCheckDone](../src/camera/pairActorCheckDone.c "[[pairActorCheckDone]]"), [applyCameraMode](../src/camera/applyCameraMode.c "[[applyCameraMode]]"), [updateCameraByMode](../src/camera/updateCameraByMode.c "[[updateCameraByMode]]") |
+| `S_isWithinAimCone_arg1` | 18 | 130 bytes | 0 | 3: [isWithinAimCone](../src/collision/isWithinAimCone.c "[[isWithinAimCone]]"), [traceRayToBox](../src/collision/traceRayToBox.c "[[traceRayToBox]]"), [snapAimToActor](../src/collision/snapAimToActor.c "[[snapAimToActor]]") |
+| `S_osEPiRawStartDma_arg0` | 18 | 96 bytes | 0 | 3: [osEPiRawStartDma](../src/disk/osEPiRawStartDma.c "[[osEPiRawStartDma]]"), [\_\_osLeoInterrupt](../src/disk/__osLeoInterrupt.c "[[__osLeoInterrupt]]"), [\_\_osLeoAbnormalResume](../src/disk/__osLeoAbnormalResume.c "[[__osLeoAbnormalResume]]") |
+| `S__loadOutputBuffer_arg1` | 11 | 40 bytes | 0 | 3: [alFxPull](../src/audio/alFxPull.c "[[alFxPull]]"), [\_loadOutputBuffer](../src/audio/_loadOutputBuffer.c "[[_loadOutputBuffer]]"), [runModulator](../src/audio/runModulator.c "[[runModulator]]") |
+| `S_amInit_arg1` | 7 | 36 bytes | 0 | 3: [amInit](../src/audio/amInit.c "[[amInit]]"), [alSynNew](../src/audio/alSynNew.c "[[alSynNew]]"), `alFxNew` |
+| `S_initHeap_ret` | 6 | 28 bytes | 0 | 3: [initHeap](../src/disk/initHeap.c "[[initHeap]]"), [taskAlloc](../src/disk/taskAlloc.c "[[taskAlloc]]"), [heapLargestFree](../src/disk/heapLargestFree.c "[[heapLargestFree]]") |
+| `S_pointInRect_arg2` | 5 | 14 bytes | 0 | 3: [pointInRect](../src/collision/pointInRect.c "[[pointInRect]]"), [collectActiveRects](../src/collision/collectActiveRects.c "[[collectActiveRects]]"), [getActorRectFlags](../src/collision/getActorRectFlags.c "[[getActorRectFlags]]") |
+| `S_startSongVoices_arg0` | 5 | 20 bytes | 0 | 3: [startSongVoices](../src/audio/startSongVoices.c "[[startSongVoices]]"), [updateSeqChannel](../src/audio/updateSeqChannel.c "[[updateSeqChannel]]"), [pickVoiceSlot](../src/audio/pickVoiceSlot.c "[[pickVoiceSlot]]") |
+| `S_amDmaBufs_0` | 5 | 20 bytes | 0 | 3: [amInit](../src/audio/amInit.c "[[amInit]]"), [amDmaGetPhysAddr](../src/audio/amDmaGetPhysAddr.c "[[amDmaGetPhysAddr]]"), [clearAudioDmaQueue](../src/audio/clearAudioDmaQueue.c "[[clearAudioDmaQueue]]") |
+| `S_alSaveNew_arg0` | 5 | 28 bytes | 0 | 3: [alAudioFrame](../src/audio/alAudioFrame.c "[[alAudioFrame]]"), [alSaveNew](../src/audio/alSaveNew.c "[[alSaveNew]]"), [alSaveParam](../src/audio/alSaveParam.c "[[alSaveParam]]") |
+| `S_setCameraTargets_arg2` | 4 | 72 bytes | 0 | 3: [updateCameraOcclusion](../src/camera/updateCameraOcclusion.c "[[updateCameraOcclusion]]"), [placeTwoShotCamera](../src/camera/placeTwoShotCamera.c "[[placeTwoShotCamera]]"), [pickUnblockedCamFraming](../src/camera/pickUnblockedCamFraming.c "[[pickUnblockedCamFraming]]") |
+| `S_setSightAndAimObjs_arg0` | 4 | 72 bytes | 0 | 3: [updateShooterAim](../src/ai/updateShooterAim.c "[[updateShooterAim]]"), [setSightAndAimObjs](../src/ai/setSightAndAimObjs.c "[[setSightAndAimObjs]]"), [updateShooterControl](../src/ai/updateShooterControl.c "[[updateShooterControl]]") |
 | `S___osEepPifRam` | 3 | 60 bytes | 0 | 3: `__osPackEepReadData`, `__osPackEepWriteData`, `__osEepStatus` |
-| `S_clampCameraToWall_arg2` | 2 | 12 bytes | 0 | 3: [clampCameraToWall](../src/camera/clampCameraToWall.c "[[clampCameraToWall]]"), [setCamTrailWallPoints](../progress/src/setCamTrailWallPoints.c "[[setCamTrailWallPoints]]"), [addCamWallTrail](../progress/src/addCamWallTrail.c "[[addCamWallTrail]]") |
-| `S_D_80093EE2` | 2 | 6 bytes | 0 | 3: [getAimOffset](../progress/src/getAimOffset.c "[[getAimOffset]]"), [resetPlayerShooter](../progress/src/resetPlayerShooter.c "[[resetPlayerShooter]]"), [updateShooterPlayer](../progress/src/updateShooterPlayer.c "[[updateShooterPlayer]]") |
-| `S_sightAnchor` | 2 | 4 bytes | 0 | 3: [updateObjPhysics](../progress/src/updateObjPhysics.c "[[updateObjPhysics]]"), [setSightTarget](../progress/src/setSightTarget.c "[[setSightTarget]]"), [updateShooterControl](../progress/src/updateShooterControl.c "[[updateShooterControl]]") |
-| `S_scriptStackPush_arg0` | 2 | 156 bytes | 0 | 3: [scriptStackPush](../progress/src/scriptStackPush.c "[[scriptStackPush]]"), [scriptPopValue](../progress/src/scriptPopValue.c "[[scriptPopValue]]"), [scriptPopStack](../progress/src/scriptPopStack.c "[[scriptPopStack]]") |
-| `S_D_800A5194` | 2 | 8 bytes | 0 | 3: [amDmaGetPhysAddr](../progress/src/amDmaGetPhysAddr.c "[[amDmaGetPhysAddr]]"), [initAudioDriveAndGetLoader](../src/main/initAudioDriveAndGetLoader.c "[[initAudioDriveAndGetLoader]]"), [clearAudioDmaQueue](../progress/src/clearAudioDmaQueue.c "[[clearAudioDmaQueue]]") |
-| `S_audioPlayer` | 2 | 20 bytes | 0 | 3: [audioInit](../src/audio/audioInit.c "[[audioInit]]"), [\_\_nextSampleTime](../src/main/__nextSampleTime.c "[[__nextSampleTime]]"), [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]") |
-| `S_puffPool_0` | 33 | 200 bytes | 0 | 2: [spawnPuff](../progress/src/spawnPuff.c "[[spawnPuff]]"), [updatePuffs](../progress/src/updatePuffs.c "[[updatePuffs]]") |
+| `S_clampCameraToWall_arg2` | 2 | 12 bytes | 0 | 3: [clampCameraToWall](../src/camera/clampCameraToWall.c "[[clampCameraToWall]]"), [setCamTrailWallPoints](../src/camera/setCamTrailWallPoints.c "[[setCamTrailWallPoints]]"), [addCamWallTrail](../src/camera/addCamWallTrail.c "[[addCamWallTrail]]") |
+| `S_D_80093EE2` | 2 | 6 bytes | 0 | 3: [getAimOffset](../src/ai/getAimOffset.c "[[getAimOffset]]"), [resetPlayerShooter](../src/ai/resetPlayerShooter.c "[[resetPlayerShooter]]"), [updateShooterPlayer](../src/ai/updateShooterPlayer.c "[[updateShooterPlayer]]") |
+| `S_sightAnchor` | 2 | 4 bytes | 0 | 3: [updateObjPhysics](../src/ai/updateObjPhysics.c "[[updateObjPhysics]]"), [setSightTarget](../src/collision/setSightTarget.c "[[setSightTarget]]"), [updateShooterControl](../src/ai/updateShooterControl.c "[[updateShooterControl]]") |
+| `S_scriptStackPush_arg0` | 2 | 156 bytes | 0 | 3: [scriptStackPush](../src/ai/script/scriptStackPush.c "[[scriptStackPush]]"), [scriptPopValue](../src/ai/script/scriptPopValue.c "[[scriptPopValue]]"), [scriptPopStack](../src/ai/script/scriptPopStack.c "[[scriptPopStack]]") |
+| `S_D_800A5194` | 2 | 8 bytes | 0 | 3: [amDmaGetPhysAddr](../src/audio/amDmaGetPhysAddr.c "[[amDmaGetPhysAddr]]"), [initAudioDriveAndGetLoader](../src/audio/initAudioDriveAndGetLoader.c "[[initAudioDriveAndGetLoader]]"), [clearAudioDmaQueue](../src/audio/clearAudioDmaQueue.c "[[clearAudioDmaQueue]]") |
+| `S_audioPlayer` | 2 | 20 bytes | 0 | 3: [audioInit](../src/audio/audioInit.c "[[audioInit]]"), [\_\_nextSampleTime](../src/audio/__nextSampleTime.c "[[__nextSampleTime]]"), [alSynAddPlayer](../src/audio/alSynAddPlayer.c "[[alSynAddPlayer]]") |
+| `S_puffPool_0` | 33 | 200 bytes | 0 | 2: [spawnPuff](../src/gfx/spawnPuff.c "[[spawnPuff]]"), [updatePuffs](../src/gfx/updatePuffs.c "[[updatePuffs]]") |
 | `S_alEnvmixerPull_arg0` | 21 | 76 bytes | 0 | 2: [alEnvmixerPull](../src/audio/alEnvmixerPull.c "[[alEnvmixerPull]]"), [\_pullSubFrame](../src/audio/_pullSubFrame.c "[[_pullSubFrame]]") |
-| `S_drawRadarBlipAnim_arg1` | 20 | 184 bytes | 0 | 2: [drawRadarBlipAnim](../progress/src/drawRadarBlipAnim.c "[[drawRadarBlipAnim]]"), [drawRadarBlipSprites](../progress/src/drawRadarBlipSprites.c "[[drawRadarBlipSprites]]") |
-| `S_spawnParticle_ret` | 19 | 184 bytes | 0 | 2: [spawnParticle](../progress/src/spawnParticle.c "[[spawnParticle]]"), [buildCameraMatrices](../progress/src/buildCameraMatrices.c "[[buildCameraMatrices]]") |
-| `S_osCreateThread_arg0` | 18 | 304 bytes | 0 | 2: [osCreateThread](../src/main/osCreateThread.c "[[osCreateThread]]"), [osDestroyThread](../src/main/osDestroyThread.c "[[osDestroyThread]]") |
-| `S_audioConfig` | 16 | 64 bytes | 0 | 2: [audioSystemInit](../progress/src/audioSystemInit.c "[[audioSystemInit]]"), [audioInit](../src/audio/audioInit.c "[[audioInit]]") |
-| `S_faceActorToward_arg0` | 15 | 127 bytes | 0 | 2: [faceActorToward](../progress/src/faceActorToward.c "[[faceActorToward]]"), [blastNearbyActors](../progress/src/blastNearbyActors.c "[[blastNearbyActors]]") |
-| `S_startEntityMove_arg0` | 14 | 88 bytes | 0 | 2: [startEntityMove](../progress/src/startEntityMove.c "[[startEntityMove]]"), [keepEntityAtRange](../progress/src/keepEntityAtRange.c "[[keepEntityAtRange]]") |
-| `S_sightVerts` | 13 | 246 bytes | 0 | 2: [setSightTarget](../progress/src/setSightTarget.c "[[setSightTarget]]"), [drawShooterSight](../src/gfx/drawShooterSight.c "[[drawShooterSight]]") |
-| `S_alAdpcmPull_arg0` | 13 | 72 bytes | 0 | 2: [alAdpcmPull](../src/audio/alAdpcmPull.c "[[alAdpcmPull]]"), [decodeChunk](../progress/src/decodeChunk.c "[[decodeChunk]]") |
-| `S_scheduler` | 10 | 640 bytes | 0 | 2: [osCreateScheduler](../src/main/osCreateScheduler.c "[[osCreateScheduler]]"), [osScAddClient](../src/main/osScAddClient.c "[[osScAddClient]]") |
-| `S_decodeChunk_arg0` | 10 | 40 bytes | 0 | 2: [alAdpcmPull](../src/audio/alAdpcmPull.c "[[alAdpcmPull]]"), [decodeChunk](../progress/src/decodeChunk.c "[[decodeChunk]]") |
-| `S_getPathNode_ret` | 9 | 24 bytes | 0 | 2: [findPathAStar](../src/ai/findPathAStar.c "[[findPathAStar]]"), [getPathNode](../progress/src/getPathNode.c "[[getPathNode]]") |
-| `S_saveSlots` | 9 | 32 bytes | 0 | 2: [writeAndVerifySave](../progress/src/writeAndVerifySave.c "[[writeAndVerifySave]]"), [loadSaveSlot](../src/save/loadSaveSlot.c "[[loadSaveSlot]]") |
-| `S_screenToRay_arg2` | 7 | 140 bytes | 0 | 2: [screenToRay](../src/camera/screenToRay.c "[[screenToRay]]"), [makeShotRay](../progress/src/makeShotRay.c "[[makeShotRay]]") |
-| `S_freeObjBuffersCallback_arg0` | 6 | 24 bytes | 0 | 2: [loadArchive](../progress/src/loadArchive.c "[[loadArchive]]"), [freeObjBuffers](../progress/src/freeObjBuffers.c "[[freeObjBuffers]]") |
-| `S_findActorBelow_arg0` | 4 | 36 bytes | 0 | 2: [findActorBelow](../progress/src/findActorBelow.c "[[findActorBelow]]"), [scriptGetSupportTaskId](../progress/src/scriptGetSupportTaskId.c "[[scriptGetSupportTaskId]]") |
-| `S_D_80093BC0` | 4 | 16 bytes | 0 | 2: [guLookAtHiliteF](../src/gfx/guLookAtHiliteF.c "[[guLookAtHiliteF]]"), [drawPartQuad](../progress/src/drawPartQuad.c "[[drawPartQuad]]") |
-| `S_modelMtx` | 4 | 60 bytes | 0 | 2: [drawWorldScene](../progress/src/drawWorldScene.c "[[drawWorldScene]]"), [mtxSetTranslate](../src/main/mtxSetTranslate.c "[[mtxSetTranslate]]") |
-| `S_audioHeap` | 4 | 16 bytes | 0 | 2: [audioInit](../src/audio/audioInit.c "[[audioInit]]"), [alHeapInit](../src/main/alHeapInit.c "[[alHeapInit]]") |
-| `S_getAnimRootMotion_arg1` | 3 | 12 bytes | 0 | 2: [getAnimRootMotion](../src/ai/getAnimRootMotion.c "[[getAnimRootMotion]]"), [applyRootMotion](../progress/src/applyRootMotion.c "[[applyRootMotion]]") |
-| `S_savedSoundSlots` | 3 | 12 bytes | 0 | 2: [pauseSoundSlots](../progress/src/pauseSoundSlots.c "[[pauseSoundSlots]]"), [resumeSoundSlots](../progress/src/resumeSoundSlots.c "[[resumeSoundSlots]]") |
-| `S_getActorCellFlags_arg0` | 3 | 6 bytes | 0 | 2: [getActorCellFlags](../progress/src/getActorCellFlags.c "[[getActorCellFlags]]"), [worldToCell](../src/main/worldToCell.c "[[worldToCell]]") |
-| `S_alAuxBusNew_arg0` | 3 | 32 bytes | 0 | 2: [alAuxBusNew](../src/main/alAuxBusNew.c "[[alAuxBusNew]]"), [alSynCommandAppend](../progress/src/alSynCommandAppend.c "[[alSynCommandAppend]]") |
-| `S_alMainBusNew_arg0` | 3 | 32 bytes | 0 | 2: [alMainBusNew](../src/main/alMainBusNew.c "[[alMainBusNew]]"), [synAppendCommandValue](../progress/src/synAppendCommandValue.c "[[synAppendCommandValue]]") |
+| `S_drawRadarBlipAnim_arg1` | 20 | 184 bytes | 0 | 2: [drawRadarBlipAnim](../src/hud/drawRadarBlipAnim.c "[[drawRadarBlipAnim]]"), [drawRadarBlipSprites](../src/hud/drawRadarBlipSprites.c "[[drawRadarBlipSprites]]") |
+| `S_spawnParticle_ret` | 19 | 184 bytes | 0 | 2: [spawnParticle](../src/gfx/spawnParticle.c "[[spawnParticle]]"), [buildCameraMatrices](../src/gfx/buildCameraMatrices.c "[[buildCameraMatrices]]") |
+| `S_osCreateThread_arg0` | 18 | 304 bytes | 0 | 2: [osCreateThread](../src/os/osCreateThread.c "[[osCreateThread]]"), [osDestroyThread](../src/os/osDestroyThread.c "[[osDestroyThread]]") |
+| `S_audioConfig` | 16 | 64 bytes | 0 | 2: [audioSystemInit](../src/audio/audioSystemInit.c "[[audioSystemInit]]"), [audioInit](../src/audio/audioInit.c "[[audioInit]]") |
+| `S_faceActorToward_arg0` | 15 | 127 bytes | 0 | 2: [faceActorToward](../src/collision/faceActorToward.c "[[faceActorToward]]"), [blastNearbyActors](../src/ai/blastNearbyActors.c "[[blastNearbyActors]]") |
+| `S_startEntityMove_arg0` | 14 | 88 bytes | 0 | 2: [startEntityMove](../src/camera/startEntityMove.c "[[startEntityMove]]"), [keepEntityAtRange](../src/ai/keepEntityAtRange.c "[[keepEntityAtRange]]") |
+| `S_sightVerts` | 13 | 246 bytes | 0 | 2: [setSightTarget](../src/collision/setSightTarget.c "[[setSightTarget]]"), [drawShooterSight](../src/gfx/drawShooterSight.c "[[drawShooterSight]]") |
+| `S_alAdpcmPull_arg0` | 13 | 72 bytes | 0 | 2: [alAdpcmPull](../src/audio/alAdpcmPull.c "[[alAdpcmPull]]"), [decodeChunk](../src/audio/decodeChunk.c "[[decodeChunk]]") |
+| `S_scheduler` | 10 | 640 bytes | 0 | 2: [osCreateScheduler](../src/gfx/osCreateScheduler.c "[[osCreateScheduler]]"), [osScAddClient](../src/os/osScAddClient.c "[[osScAddClient]]") |
+| `S_decodeChunk_arg0` | 10 | 40 bytes | 0 | 2: [alAdpcmPull](../src/audio/alAdpcmPull.c "[[alAdpcmPull]]"), [decodeChunk](../src/audio/decodeChunk.c "[[decodeChunk]]") |
+| `S_getPathNode_ret` | 9 | 24 bytes | 0 | 2: [findPathAStar](../src/ai/findPathAStar.c "[[findPathAStar]]"), [getPathNode](../src/ai/path/getPathNode.c "[[getPathNode]]") |
+| `S_saveSlots` | 9 | 32 bytes | 0 | 2: [writeAndVerifySave](../src/save/writeAndVerifySave.c "[[writeAndVerifySave]]"), [loadSaveSlot](../src/save/loadSaveSlot.c "[[loadSaveSlot]]") |
+| `S_screenToRay_arg2` | 7 | 140 bytes | 0 | 2: [screenToRay](../src/camera/screenToRay.c "[[screenToRay]]"), [makeShotRay](../src/collision/makeShotRay.c "[[makeShotRay]]") |
+| `S_freeObjBuffersCallback_arg0` | 6 | 24 bytes | 0 | 2: [loadArchive](../src/disk/loadArchive.c "[[loadArchive]]"), [freeObjBuffers](../src/disk/freeObjBuffers.c "[[freeObjBuffers]]") |
+| `S_findActorBelow_arg0` | 4 | 36 bytes | 0 | 2: [findActorBelow](../src/collision/findActorBelow.c "[[findActorBelow]]"), [scriptGetSupportTaskId](../src/ai/scriptGetSupportTaskId.c "[[scriptGetSupportTaskId]]") |
+| `S_D_80093BC0` | 4 | 16 bytes | 0 | 2: [guLookAtHiliteF](../src/gfx/guLookAtHiliteF.c "[[guLookAtHiliteF]]"), [drawPartQuad](../src/gfx/drawPartQuad.c "[[drawPartQuad]]") |
+| `S_modelMtx` | 4 | 60 bytes | 0 | 2: [drawWorldScene](../src/gfx/drawWorldScene.c "[[drawWorldScene]]"), [mtxSetTranslate](../src/math/mtxSetTranslate.c "[[mtxSetTranslate]]") |
+| `S_audioHeap` | 4 | 16 bytes | 0 | 2: [audioInit](../src/audio/audioInit.c "[[audioInit]]"), [alHeapInit](../src/audio/alHeapInit.c "[[alHeapInit]]") |
+| `S_getAnimRootMotion_arg1` | 3 | 12 bytes | 0 | 2: [getAnimRootMotion](../src/ai/getAnimRootMotion.c "[[getAnimRootMotion]]"), [applyRootMotion](../src/ai/applyRootMotion.c "[[applyRootMotion]]") |
+| `S_savedSoundSlots` | 3 | 12 bytes | 0 | 2: [pauseSoundSlots](../src/audio/pauseSoundSlots.c "[[pauseSoundSlots]]"), [resumeSoundSlots](../src/audio/resumeSoundSlots.c "[[resumeSoundSlots]]") |
+| `S_getActorCellFlags_arg0` | 3 | 6 bytes | 0 | 2: [getActorCellFlags](../src/collision/getActorCellFlags.c "[[getActorCellFlags]]"), [worldToCell](../src/collision/worldToCell.c "[[worldToCell]]") |
+| `S_alAuxBusNew_arg0` | 3 | 32 bytes | 0 | 2: [alAuxBusNew](../src/audio/alAuxBusNew.c "[[alAuxBusNew]]"), [alSynCommandAppend](../src/audio/alSynCommandAppend.c "[[alSynCommandAppend]]") |
+| `S_alMainBusNew_arg0` | 3 | 32 bytes | 0 | 2: [alMainBusNew](../src/audio/alMainBusNew.c "[[alMainBusNew]]"), [synAppendCommandValue](../src/audio/synAppendCommandValue.c "[[synAppendCommandValue]]") |
 | `S__Putfld_ret` | 3 | 3 bytes | 0 | 2: `_Putfld`, `_Ldtob` |
-| `S_getActorTaskRef_arg0` | 2 | 96 bytes | 0 | 2: [getActorTaskRef](../progress/src/getActorTaskRef.c "[[getActorTaskRef]]"), [scriptFindActorTask](../progress/src/scriptFindActorTask.c "[[scriptFindActorTask]]") |
-| `S_applyRootMotion_ret` | 2 | 8 bytes | 0 | 2: [getAnimBankScale](../progress/src/getAnimBankScale.c "[[getAnimBankScale]]"), [getAnimBankValue](../progress/src/getAnimBankValue.c "[[getAnimBankValue]]") |
-| `S_entryMenuItems` | 2 | 6 bytes | 0 | 2: [drawEntryMenu](../progress/src/drawEntryMenu.c "[[drawEntryMenu]]"), [runEntryMenu](../src/menu/runEntryMenu.c "[[runEntryMenu]]") |
-| `S_menuSelTable` | 2 | 4 bytes | 0 | 2: [menuCountItems](../progress/src/menuCountItems.c "[[menuCountItems]]"), [moveMenuCursor](../src/menu/moveMenuCursor.c "[[moveMenuCursor]]") |
-| `S_radarMap` | 2 | 6 bytes | 0 | 2: [setRadarTarget](../progress/src/setRadarTarget.c "[[setRadarTarget]]"), [drawRadar](../src/hud/drawRadar.c "[[drawRadar]]") |
-| `S_setObjAnimField1E_arg0` | 2 | 19 bytes | 0 | 2: [setObjAnimField1E](../progress/src/setObjAnimField1E.c "[[setObjAnimField1E]]"), [scriptRestartObjAnim](../progress/src/scriptRestartObjAnim.c "[[scriptRestartObjAnim]]") |
-| `S_setAnimField1E_arg0` | 2 | 36 bytes | 0 | 2: [setAnimField1E](../progress/src/setAnimField1E.c "[[setAnimField1E]]"), [scriptRestartObjAnim](../progress/src/scriptRestartObjAnim.c "[[scriptRestartObjAnim]]") |
-| `S_depthSortList` | 2 | 10 bytes | 0 | 2: [addDepthSortEntry](../src/camera/addDepthSortEntry.c "[[addDepthSortEntry]]"), [drawDepthSorted](../progress/src/drawDepthSorted.c "[[drawDepthSorted]]") |
-| `S_cordicAtanTable` | 2 | 8 bytes | 0 | 2: [cordicAtanVectoring](../progress/src/cordicAtanVectoring.c "[[cordicAtanVectoring]]"), [cordicSinCos](../progress/src/cordicSinCos.c "[[cordicSinCos]]") |
-| `S_playAnim_arg0` | 40 | 3,020 bytes | 0 | 1: [playAnim](../src/main/playAnim.c "[[playAnim]]") |
-| `S_startVoice_arg0` | 34 | 204 bytes | 0 | 1: [startVoice](../progress/src/startVoice.c "[[startVoice]]") |
-| `S_resetVoice_arg0` | 30 | 204 bytes | 0 | 1: [resetVoice](../progress/src/resetVoice.c "[[resetVoice]]") |
+| `S_getActorTaskRef_arg0` | 2 | 96 bytes | 0 | 2: [getActorTaskRef](../src/collision/getActorTaskRef.c "[[getActorTaskRef]]"), [scriptFindActorTask](../src/ai/scriptFindActorTask.c "[[scriptFindActorTask]]") |
+| `S_applyRootMotion_ret` | 2 | 8 bytes | 0 | 2: [getAnimBankScale](../src/ai/anim/getAnimBankScale.c "[[getAnimBankScale]]"), [getAnimBankValue](../src/ai/anim/getAnimBankValue.c "[[getAnimBankValue]]") |
+| `S_entryMenuItems` | 2 | 6 bytes | 0 | 2: [drawEntryMenu](../src/menu/drawEntryMenu.c "[[drawEntryMenu]]"), [runEntryMenu](../src/menu/runEntryMenu.c "[[runEntryMenu]]") |
+| `S_menuSelTable` | 2 | 4 bytes | 0 | 2: [menuCountItems](../src/menu/menuCountItems.c "[[menuCountItems]]"), [moveMenuCursor](../src/menu/moveMenuCursor.c "[[moveMenuCursor]]") |
+| `S_radarMap` | 2 | 6 bytes | 0 | 2: [setRadarTarget](../src/hud/setRadarTarget.c "[[setRadarTarget]]"), [drawRadar](../src/hud/drawRadar.c "[[drawRadar]]") |
+| `S_setObjAnimField1E_arg0` | 2 | 19 bytes | 0 | 2: [setObjAnimField1E](../src/ai/anim/setObjAnimField1E.c "[[setObjAnimField1E]]"), [scriptRestartObjAnim](../src/ai/scriptRestartObjAnim.c "[[scriptRestartObjAnim]]") |
+| `S_setAnimField1E_arg0` | 2 | 36 bytes | 0 | 2: [setAnimField1E](../src/ai/anim/setAnimField1E.c "[[setAnimField1E]]"), [scriptRestartObjAnim](../src/ai/scriptRestartObjAnim.c "[[scriptRestartObjAnim]]") |
+| `S_depthSortList` | 2 | 10 bytes | 0 | 2: [addDepthSortEntry](../src/camera/addDepthSortEntry.c "[[addDepthSortEntry]]"), [drawDepthSorted](../src/camera/drawDepthSorted.c "[[drawDepthSorted]]") |
+| `S_cordicAtanTable` | 2 | 8 bytes | 0 | 2: [cordicAtanVectoring](../src/math/cordicAtanVectoring.c "[[cordicAtanVectoring]]"), [cordicSinCos](../src/audio/cordicSinCos.c "[[cordicSinCos]]") |
+| `S_playAnim_arg0` | 40 | 3,020 bytes | 0 | 1: [playAnim](../src/ai/playAnim.c "[[playAnim]]") |
+| `S_startVoice_arg0` | 34 | 204 bytes | 0 | 1: [startVoice](../src/audio/startVoice.c "[[startVoice]]") |
+| `S_resetVoice_arg0` | 30 | 204 bytes | 0 | 1: [resetVoice](../src/audio/resetVoice.c "[[resetVoice]]") |
 | `S_updateAndDrawPart_arg1` | 23 | 196 bytes | 0 | 1: [updateAndDrawPart](../src/gfx/updateAndDrawPart.c "[[updateAndDrawPart]]") |
-| `S_gfxState` | 22 | 224 bytes | 0 | 1: [submitGfxTask](../progress/src/submitGfxTask.c "[[submitGfxTask]]") |
-| `S_amBuildFrame_arg0` | 21 | 96 bytes | 0 | 1: [amBuildFrame](../progress/src/amBuildFrame.c "[[amBuildFrame]]") |
-| `S_type2465` | 20 | 80 bytes | 0 | 1: [runStage](../progress/src/runStage.c "[[runStage]]") |
-| `S_alEnvmixerNew_arg0` | 18 | 76 bytes | 0 | 1: [alEnvmixerNew](../src/main/alEnvmixerNew.c "[[alEnvmixerNew]]") |
+| `S_gfxState` | 22 | 224 bytes | 0 | 1: [submitGfxTask](../src/gfx/submitGfxTask.c "[[submitGfxTask]]") |
+| `S_amBuildFrame_arg0` | 21 | 96 bytes | 0 | 1: [amBuildFrame](../src/audio/amBuildFrame.c "[[amBuildFrame]]") |
+| `S_type2465` | 20 | 80 bytes | 0 | 1: [runStage](../src/menu/runStage.c "[[runStage]]") |
+| `S_alEnvmixerNew_arg0` | 18 | 76 bytes | 0 | 1: [alEnvmixerNew](../src/audio/alEnvmixerNew.c "[[alEnvmixerNew]]") |
 | `S_D_80089FF6` | 17 | 36 bytes | 0 | 1: [runKeyPromptPage](../src/menu/runKeyPromptPage.c "[[runKeyPromptPage]]") |
-| `S_actorInitTask_arg0` | 17 | 3,020 bytes | 0 | 1: [actorInitTask](../progress/src/actorInitTask.c "[[actorInitTask]]") |
-| `S_advanceStreamEntry_arg0` | 17 | 289 bytes | 0 | 1: [advanceStreamEntry](../progress/src/advanceStreamEntry.c "[[advanceStreamEntry]]") |
-| `S_initSegment_arg0` | 16 | 144 bytes | 0 | 1: [initSegment](../progress/src/initSegment.c "[[initSegment]]") |
+| `S_actorInitTask_arg0` | 17 | 3,020 bytes | 0 | 1: [actorInitTask](../src/ai/actorInitTask.c "[[actorInitTask]]") |
+| `S_advanceStreamEntry_arg0` | 17 | 289 bytes | 0 | 1: [advanceStreamEntry](../src/audio/advanceStreamEntry.c "[[advanceStreamEntry]]") |
+| `S_initSegment_arg0` | 16 | 144 bytes | 0 | 1: [initSegment](../src/collision/initSegment.c "[[initSegment]]") |
 | `S_guLookAtHiliteF_arg0` | 16 | 64 bytes | 0 | 1: [guLookAtHiliteF](../src/gfx/guLookAtHiliteF.c "[[guLookAtHiliteF]]") |
-| `S_makeRotYMtxF_arg0` | 16 | 64 bytes | 0 | 1: [makeRotYMtxF](../src/main/makeRotYMtxF.c "[[makeRotYMtxF]]") |
-| `S_makeYRotMatrix_arg0` | 16 | 64 bytes | 0 | 1: [makeYRotMatrix](../progress/src/makeYRotMatrix.c "[[makeYRotMatrix]]") |
-| `S_initObjState_arg0` | 16 | 64 bytes | 0 | 1: [initObjState](../progress/src/initObjState.c "[[initObjState]]") |
+| `S_makeRotYMtxF_arg0` | 16 | 64 bytes | 0 | 1: [makeRotYMtxF](../src/gfx/makeRotYMtxF.c "[[makeRotYMtxF]]") |
+| `S_makeYRotMatrix_arg0` | 16 | 64 bytes | 0 | 1: [makeYRotMatrix](../src/gfx/makeYRotMatrix.c "[[makeYRotMatrix]]") |
+| `S_initObjState_arg0` | 16 | 64 bytes | 0 | 1: [initObjState](../src/math/initObjState.c "[[initObjState]]") |
 | `S_lookAtMtx` | 16 | 64 bytes | 0 | 1: [guLookAtF](../src/camera/guLookAtF.c "[[guLookAtF]]") |
-| `S_seqPushCallFrame_arg0` | 15 | 289 bytes | 0 | 1: [seqPushCallFrame](../progress/src/seqPushCallFrame.c "[[seqPushCallFrame]]") |
-| `S_actorStartMove_arg0` | 12 | 116 bytes | 0 | 1: [actorStartMove](../progress/src/actorStartMove.c "[[actorStartMove]]") |
-| `S_lerpObjMovePos_arg0` | 12 | 3,020 bytes | 0 | 1: [lerpObjMovePos](../progress/src/lerpObjMovePos.c "[[lerpObjMovePos]]") |
-| `S_D_800B99B0` | 12 | 54 bytes | 0 | 1: [drawObjShadow](../progress/src/drawObjShadow.c "[[drawObjShadow]]") |
-| `S_seqLoadEnvelope_arg0` | 12 | 193 bytes | 0 | 1: [seqLoadEnvelope](../progress/src/seqLoadEnvelope.c "[[seqLoadEnvelope]]") |
+| `S_seqPushCallFrame_arg0` | 15 | 289 bytes | 0 | 1: [seqPushCallFrame](../src/audio/seqPushCallFrame.c "[[seqPushCallFrame]]") |
+| `S_actorStartMove_arg0` | 12 | 116 bytes | 0 | 1: [actorStartMove](../src/ai/actorStartMove.c "[[actorStartMove]]") |
+| `S_lerpObjMovePos_arg0` | 12 | 3,020 bytes | 0 | 1: [lerpObjMovePos](../src/ai/lerpObjMovePos.c "[[lerpObjMovePos]]") |
+| `S_D_800B99B0` | 12 | 54 bytes | 0 | 1: [drawObjShadow](../src/gfx/drawObjShadow.c "[[drawObjShadow]]") |
+| `S_seqLoadEnvelope_arg0` | 12 | 193 bytes | 0 | 1: [seqLoadEnvelope](../src/audio/seqLoadEnvelope.c "[[seqLoadEnvelope]]") |
 | `S_guMtxXFMF_arg0` | 12 | 60 bytes | 0 | 1: `guMtxXFMF` |
-| `S_objSetMoveTarget_arg0` | 11 | 64 bytes | 0 | 1: [objSetMoveTarget](../progress/src/objSetMoveTarget.c "[[objSetMoveTarget]]") |
-| `S_type2626` | 11 | 18 bytes | 0 | 1: [resetMenuState](../progress/src/resetMenuState.c "[[resetMenuState]]") |
-| `S_seqReadEnvelope_arg0` | 11 | 193 bytes | 0 | 1: [seqReadEnvelope](../progress/src/seqReadEnvelope.c "[[seqReadEnvelope]]") |
+| `S_objSetMoveTarget_arg0` | 11 | 64 bytes | 0 | 1: [objSetMoveTarget](../src/ai/objSetMoveTarget.c "[[objSetMoveTarget]]") |
+| `S_type2626` | 11 | 18 bytes | 0 | 1: [resetMenuState](../src/menu/resetMenuState.c "[[resetMenuState]]") |
+| `S_seqReadEnvelope_arg0` | 11 | 193 bytes | 0 | 1: [seqReadEnvelope](../src/audio/seqReadEnvelope.c "[[seqReadEnvelope]]") |
 | `S_alFxNew_arg0_20` | 11 | 40 bytes | 0 | 1: `alFxNew` |
 | `S___osRepairPackId_arg2` | 11 | 32 bytes | 0 | 1: `__osRepairPackId` |
 | `S_setEntryBounds_arg1` | 10 | 30 bytes | 0 | 1: [setEntryBounds](../src/collision/setEntryBounds.c "[[setEntryBounds]]") |
-| `S_setBoxFromPos_arg1` | 10 | 30 bytes | 0 | 1: [setBoxFromPos](../progress/src/setBoxFromPos.c "[[setBoxFromPos]]") |
-| `S_type2552` | 10 | 40 bytes | 0 | 1: [runMenuHeaderStage](../progress/src/runMenuHeaderStage.c "[[runMenuHeaderStage]]") |
-| `S_clearStageState_arg0` | 10 | 28 bytes | 0 | 1: [clearStageState](../progress/src/clearStageState.c "[[clearStageState]]") |
+| `S_setBoxFromPos_arg1` | 10 | 30 bytes | 0 | 1: [setBoxFromPos](../src/gfx/setBoxFromPos.c "[[setBoxFromPos]]") |
+| `S_type2552` | 10 | 40 bytes | 0 | 1: [runMenuHeaderStage](../src/menu/runMenuHeaderStage.c "[[runMenuHeaderStage]]") |
+| `S_clearStageState_arg0` | 10 | 28 bytes | 0 | 1: [clearStageState](../src/ai/script/clearStageState.c "[[clearStageState]]") |
 | `S_sweepHitBodyCylinder_arg2` | 9 | 140 bytes | 0 | 1: [sweepHitBodyCylinder](../src/collision/sweepHitBodyCylinder.c "[[sweepHitBodyCylinder]]") |
-| `S_objPlaceAtSpawn_arg1` | 9 | 64 bytes | 0 | 1: [objPlaceAtSpawn](../progress/src/objPlaceAtSpawn.c "[[objPlaceAtSpawn]]") |
-| `S_mtxFromAngles_arg0` | 9 | 44 bytes | 0 | 1: [mtxFromAngles](../progress/src/mtxFromAngles.c "[[mtxFromAngles]]") |
-| `S_mtxSetRotation2D_arg0` | 9 | 44 bytes | 0 | 1: [mtxSetRotation2D](../progress/src/mtxSetRotation2D.c "[[mtxSetRotation2D]]") |
-| `S_mtxMakeRotateX_arg0` | 9 | 44 bytes | 0 | 1: [mtxMakeRotateX](../progress/src/mtxMakeRotateX.c "[[mtxMakeRotateX]]") |
-| `S_mtxMakeRotateZ_arg0` | 9 | 44 bytes | 0 | 1: [mtxMakeRotateZ](../progress/src/mtxMakeRotateZ.c "[[mtxMakeRotateZ]]") |
+| `S_objPlaceAtSpawn_arg1` | 9 | 64 bytes | 0 | 1: [objPlaceAtSpawn](../src/collision/objPlaceAtSpawn.c "[[objPlaceAtSpawn]]") |
+| `S_mtxFromAngles_arg0` | 9 | 44 bytes | 0 | 1: [mtxFromAngles](../src/gfx/mtxFromAngles.c "[[mtxFromAngles]]") |
+| `S_mtxSetRotation2D_arg0` | 9 | 44 bytes | 0 | 1: [mtxSetRotation2D](../src/math/mtxSetRotation2D.c "[[mtxSetRotation2D]]") |
+| `S_mtxMakeRotateX_arg0` | 9 | 44 bytes | 0 | 1: [mtxMakeRotateX](../src/math/mtxMakeRotateX.c "[[mtxMakeRotateX]]") |
+| `S_mtxMakeRotateZ_arg0` | 9 | 44 bytes | 0 | 1: [mtxMakeRotateZ](../src/math/mtxMakeRotateZ.c "[[mtxMakeRotateZ]]") |
 | `S_drawParticle_arg1` | 9 | 195 bytes | 0 | 1: [drawParticle](../src/gfx/drawParticle.c "[[drawParticle]]") |
-| `S_type3408` | 9 | 100 bytes | 0 | 1: [scriptAttachActor](../progress/src/scriptAttachActor.c "[[scriptAttachActor]]") |
-| `S_alLoadParam_arg0` | 9 | 72 bytes | 0 | 1: [alLoadParam](../src/main/alLoadParam.c "[[alLoadParam]]") |
+| `S_type3408` | 9 | 100 bytes | 0 | 1: [scriptAttachActor](../src/ai/scriptAttachActor.c "[[scriptAttachActor]]") |
+| `S_alLoadParam_arg0` | 9 | 72 bytes | 0 | 1: [alLoadParam](../src/audio/alLoadParam.c "[[alLoadParam]]") |
 | `S_bcopy_arg0` | 9 | 32 bytes | 0 | 1: `bcopy` |
 | `S_bcopy_arg1` | 9 | 32 bytes | 0 | 1: `bcopy` |
-| `S_collectNearbyAreas_arg0` | 8 | 60 bytes | 0 | 1: [collectNearbyAreas](../progress/src/collectNearbyAreas.c "[[collectNearbyAreas]]") |
-| `S_pathBoxSetBlocked_arg0` | 8 | 172 bytes | 0 | 1: [pathBoxSetBlocked](../progress/src/pathBoxSetBlocked.c "[[pathBoxSetBlocked]]") |
-| `S_updateObjBounds_arg0` | 8 | 172 bytes | 0 | 1: [updateObjBounds](../progress/src/updateObjBounds.c "[[updateObjBounds]]") |
-| `S_applyShotHit_arg2` | 8 | 140 bytes | 0 | 1: [applyShotHit](../progress/src/applyShotHit.c "[[applyShotHit]]") |
-| `S_type2621` | 8 | 32 bytes | 0 | 1: [runSaveSlotMenu](../progress/src/runSaveSlotMenu.c "[[runSaveSlotMenu]]") |
-| `S_type2622` | 8 | 32 bytes | 0 | 1: [runSaveSlotMenu](../progress/src/runSaveSlotMenu.c "[[runSaveSlotMenu]]") |
-| `S_alResampleNew_arg0` | 8 | 52 bytes | 0 | 1: [alResampleNew](../src/main/alResampleNew.c "[[alResampleNew]]") |
+| `S_collectNearbyAreas_arg0` | 8 | 60 bytes | 0 | 1: [collectNearbyAreas](../src/collision/collectNearbyAreas.c "[[collectNearbyAreas]]") |
+| `S_pathBoxSetBlocked_arg0` | 8 | 172 bytes | 0 | 1: [pathBoxSetBlocked](../src/ai/path/pathBoxSetBlocked.c "[[pathBoxSetBlocked]]") |
+| `S_updateObjBounds_arg0` | 8 | 172 bytes | 0 | 1: [updateObjBounds](../src/collision/updateObjBounds.c "[[updateObjBounds]]") |
+| `S_applyShotHit_arg2` | 8 | 140 bytes | 0 | 1: [applyShotHit](../src/collision/applyShotHit.c "[[applyShotHit]]") |
+| `S_type2621` | 8 | 32 bytes | 0 | 1: [runSaveSlotMenu](../src/menu/runSaveSlotMenu.c "[[runSaveSlotMenu]]") |
+| `S_type2622` | 8 | 32 bytes | 0 | 1: [runSaveSlotMenu](../src/menu/runSaveSlotMenu.c "[[runSaveSlotMenu]]") |
+| `S_alResampleNew_arg0` | 8 | 52 bytes | 0 | 1: [alResampleNew](../src/audio/alResampleNew.c "[[alResampleNew]]") |
 | `S_alRaw16Pull_arg0` | 8 | 72 bytes | 0 | 1: [alRaw16Pull](../src/audio/alRaw16Pull.c "[[alRaw16Pull]]") |
-| `S_turnToAngle_arg0` | 7 | 76 bytes | 0 | 1: [turnToAngle](../src/main/turnToAngle.c "[[turnToAngle]]") |
-| `S_stepAnim_arg0` | 7 | 22 bytes | 0 | 1: [stepAnim](../progress/src/stepAnim.c "[[stepAnim]]") |
+| `S_turnToAngle_arg0` | 7 | 76 bytes | 0 | 1: [turnToAngle](../src/ai/turnToAngle.c "[[turnToAngle]]") |
+| `S_stepAnim_arg0` | 7 | 22 bytes | 0 | 1: [stepAnim](../src/ai/stepAnim.c "[[stepAnim]]") |
 | `S_addCollisionSlots_arg0` | 7 | 14 bytes | 0 | 1: [addCollisionSlots](../src/collision/addCollisionSlots.c "[[addCollisionSlots]]") |
 | `S_drawBoxQuad_arg2` | 7 | 20 bytes | 0 | 1: [drawBoxQuad](../src/gfx/drawBoxQuad.c "[[drawBoxQuad]]") |
-| `S_type2627` | 7 | 18 bytes | 0 | 1: [applySettingsSlot](../progress/src/applySettingsSlot.c "[[applySettingsSlot]]") |
+| `S_type2627` | 7 | 18 bytes | 0 | 1: [applySettingsSlot](../src/menu/applySettingsSlot.c "[[applySettingsSlot]]") |
 | `S_engineTaskOp_arg0` | 7 | 32 bytes | 0 | 1: [engineTaskOp](../src/ai/engineTaskOp.c "[[engineTaskOp]]") |
-| `S_seqReadEnvelope_arg1` | 7 | 7 bytes | 0 | 1: [seqReadEnvelope](../progress/src/seqReadEnvelope.c "[[seqReadEnvelope]]") |
-| `S_decodePosStream_arg0` | 7 | 158 bytes | 0 | 1: [decodePosStream](../src/main/decodePosStream.c "[[decodePosStream]]") |
+| `S_seqReadEnvelope_arg1` | 7 | 7 bytes | 0 | 1: [seqReadEnvelope](../src/audio/seqReadEnvelope.c "[[seqReadEnvelope]]") |
+| `S_decodePosStream_arg0` | 7 | 158 bytes | 0 | 1: [decodePosStream](../src/audio/decodePosStream.c "[[decodePosStream]]") |
 | `S_D_800A9528` | 7 | 64 bytes | 0 | 1: `osMotorInit` |
 | `S_D_800BADE0` | 7 | 64 bytes | 0 | 1: `osMotorInit` |
-| `S_osPiStartDma_arg0` | 7 | 24 bytes | 0 | 1: [osPiStartDma](../src/main/osPiStartDma.c "[[osPiStartDma]]") |
+| `S_osPiStartDma_arg0` | 7 | 24 bytes | 0 | 1: [osPiStartDma](../src/os/osPiStartDma.c "[[osPiStartDma]]") |
 | `S_alFxNew_arg0` | 7 | 44 bytes | 0 | 1: `alFxNew` |
 | `S_type5246` | 7 | 48 bytes | 0 | 1: `alFxNew` |
-| `S_alResamplePull_arg0` | 7 | 40 bytes | 0 | 1: [alResamplePull](../src/main/alResamplePull.c "[[alResamplePull]]") |
-| `S_appendObjDisplayList_arg1` | 6 | 72 bytes | 0 | 1: [appendObjDisplayList](../progress/src/appendObjDisplayList.c "[[appendObjDisplayList]]") |
-| `S_keepEntityAtRange_arg1` | 6 | 88 bytes | 0 | 1: [keepEntityAtRange](../progress/src/keepEntityAtRange.c "[[keepEntityAtRange]]") |
-| `S_cacheFreeSlot_ret` | 6 | 16 bytes | 0 | 1: [cacheFreeSlot](../src/main/cacheFreeSlot.c "[[cacheFreeSlot]]") |
-| `S_sweepHitBoxTop_arg1` | 6 | 14 bytes | 0 | 1: [sweepHitBoxTop](../progress/src/sweepHitBoxTop.c "[[sweepHitBoxTop]]") |
-| `S_emitBoxVertices_arg1` | 6 | 12 bytes | 0 | 1: [emitBoxVertices](../progress/src/emitBoxVertices.c "[[emitBoxVertices]]") |
+| `S_alResamplePull_arg0` | 7 | 40 bytes | 0 | 1: [alResamplePull](../src/audio/alResamplePull.c "[[alResamplePull]]") |
+| `S_appendObjDisplayList_arg1` | 6 | 72 bytes | 0 | 1: [appendObjDisplayList](../src/gfx/appendObjDisplayList.c "[[appendObjDisplayList]]") |
+| `S_keepEntityAtRange_arg1` | 6 | 88 bytes | 0 | 1: [keepEntityAtRange](../src/ai/keepEntityAtRange.c "[[keepEntityAtRange]]") |
+| `S_cacheFreeSlot_ret` | 6 | 16 bytes | 0 | 1: [cacheFreeSlot](../src/disk/cacheFreeSlot.c "[[cacheFreeSlot]]") |
+| `S_sweepHitBoxTop_arg1` | 6 | 14 bytes | 0 | 1: [sweepHitBoxTop](../src/collision/sweepHitBoxTop.c "[[sweepHitBoxTop]]") |
+| `S_emitBoxVertices_arg1` | 6 | 12 bytes | 0 | 1: [emitBoxVertices](../src/collision/emitBoxVertices.c "[[emitBoxVertices]]") |
 | `S_addWallPair_arg0` | 6 | 14 bytes | 0 | 1: [addWallPair](../src/collision/addWallPair.c "[[addWallPair]]") |
-| `S_applyShotHit_arg1` | 6 | 15 bytes | 0 | 1: [applyShotHit](../progress/src/applyShotHit.c "[[applyShotHit]]") |
-| `S_radarUpdateBlip_arg0` | 6 | 30 bytes | 0 | 1: [radarUpdateBlip](../progress/src/radarUpdateBlip.c "[[radarUpdateBlip]]") |
-| `S_pointInBox_arg1` | 6 | 14 bytes | 0 | 1: [pointInBox](../progress/src/pointInBox.c "[[pointInBox]]") |
+| `S_applyShotHit_arg1` | 6 | 15 bytes | 0 | 1: [applyShotHit](../src/collision/applyShotHit.c "[[applyShotHit]]") |
+| `S_radarUpdateBlip_arg0` | 6 | 30 bytes | 0 | 1: [radarUpdateBlip](../src/gfx/radarUpdateBlip.c "[[radarUpdateBlip]]") |
+| `S_pointInBox_arg1` | 6 | 14 bytes | 0 | 1: [pointInBox](../src/collision/pointInBox.c "[[pointInBox]]") |
 | `S_type2687` | 6 | 24 bytes | 0 | 1: [runSelectMenu](../src/menu/runSelectMenu.c "[[runSelectMenu]]") |
-| `S_readSoolHeader_arg0` | 6 | 28 bytes | 0 | 1: [readSoolHeader](../progress/src/readSoolHeader.c "[[readSoolHeader]]") |
+| `S_readSoolHeader_arg0` | 6 | 28 bytes | 0 | 1: [readSoolHeader](../src/disk/readSoolHeader.c "[[readSoolHeader]]") |
 | `S_type3069` | 6 | 176 bytes | 0 | 1: [checkActorSight](../src/ai/checkActorSight.c "[[checkActorSight]]") |
 | `S_type3075` | 6 | 176 bytes | 0 | 1: [checkSightCondition](../src/ai/checkSightCondition.c "[[checkSightCondition]]") |
-| `S_decodePosStream_arg1` | 6 | 6 bytes | 0 | 1: [decodePosStream](../src/main/decodePosStream.c "[[decodePosStream]]") |
-| `S_guPerspectiveF_arg0` | 6 | 64 bytes | 0 | 1: [guPerspectiveF](../src/main/guPerspectiveF.c "[[guPerspectiveF]]") |
-| `S_osCreateMesgQueue_arg0` | 6 | 24 bytes | 0 | 1: [osCreateMesgQueue](../src/main/osCreateMesgQueue.c "[[osCreateMesgQueue]]") |
+| `S_decodePosStream_arg1` | 6 | 6 bytes | 0 | 1: [decodePosStream](../src/audio/decodePosStream.c "[[decodePosStream]]") |
+| `S_guPerspectiveF_arg0` | 6 | 64 bytes | 0 | 1: [guPerspectiveF](../src/gfx/guPerspectiveF.c "[[guPerspectiveF]]") |
+| `S_osCreateMesgQueue_arg0` | 6 | 24 bytes | 0 | 1: [osCreateMesgQueue](../src/os/osCreateMesgQueue.c "[[osCreateMesgQueue]]") |
 | `S_D_800A8CD8` | 6 | 288 bytes | 0 | 1: `func_80079CB0` |
-| `S_alLowPassSetCutoff_arg0` | 6 | 48 bytes | 0 | 1: [alLowPassSetCutoff](../progress/src/alLowPassSetCutoff.c "[[alLowPassSetCutoff]]") |
-| `S_alLoadNew_arg0` | 6 | 72 bytes | 0 | 1: [alLoadNew](../src/main/alLoadNew.c "[[alLoadNew]]") |
-| `S_alEnvmixerParam_arg0` | 6 | 76 bytes | 0 | 1: [alEnvmixerParam](../src/main/alEnvmixerParam.c "[[alEnvmixerParam]]") |
-| `S_initAudioObj_arg0` | 6 | 20 bytes | 0 | 1: [initAudioObj](../progress/src/initAudioObj.c "[[initAudioObj]]") |
-| `S_alResampleParam_arg0` | 6 | 52 bytes | 0 | 1: [alResampleParam](../src/main/alResampleParam.c "[[alResampleParam]]") |
-| `S__filterBuffer_arg3` | 6 | 24 bytes | 0 | 1: [\_filterBuffer](../src/main/_filterBuffer.c "[[_filterBuffer]]") |
+| `S_alLowPassSetCutoff_arg0` | 6 | 48 bytes | 0 | 1: [alLowPassSetCutoff](../src/audio/alLowPassSetCutoff.c "[[alLowPassSetCutoff]]") |
+| `S_alLoadNew_arg0` | 6 | 72 bytes | 0 | 1: [alLoadNew](../src/audio/alLoadNew.c "[[alLoadNew]]") |
+| `S_alEnvmixerParam_arg0` | 6 | 76 bytes | 0 | 1: [alEnvmixerParam](../src/audio/alEnvmixerParam.c "[[alEnvmixerParam]]") |
+| `S_initAudioObj_arg0` | 6 | 20 bytes | 0 | 1: [initAudioObj](../src/audio/initAudioObj.c "[[initAudioObj]]") |
+| `S_alResampleParam_arg0` | 6 | 52 bytes | 0 | 1: [alResampleParam](../src/audio/alResampleParam.c "[[alResampleParam]]") |
+| `S__filterBuffer_arg3` | 6 | 24 bytes | 0 | 1: [\_filterBuffer](../src/audio/_filterBuffer.c "[[_filterBuffer]]") |
 | `S___osRepairPackId_arg1` | 6 | 28 bytes | 0 | 1: `__osRepairPackId` |
-| `S_updateObjTurn_arg0` | 5 | 80 bytes | 0 | 1: [updateObjTurn](../progress/src/updateObjTurn.c "[[updateObjTurn]]") |
-| `S_updateObjGroundOffset_arg0` | 5 | 100 bytes | 0 | 1: [updateObjGroundOffset](../progress/src/updateObjGroundOffset.c "[[updateObjGroundOffset]]") |
-| `S_drawModelObj_arg1` | 5 | 72 bytes | 0 | 1: [drawModelObj](../progress/src/drawModelObj.c "[[drawModelObj]]") |
-| `S_objSetPosition_arg0` | 5 | 36 bytes | 0 | 1: [objSetPosition](../src/main/objSetPosition.c "[[objSetPosition]]") |
-| `S_setObjVelocity_arg0` | 5 | 64 bytes | 0 | 1: [setObjVelocity](../progress/src/setObjVelocity.c "[[setObjVelocity]]") |
+| `S_updateObjTurn_arg0` | 5 | 80 bytes | 0 | 1: [updateObjTurn](../src/gfx/updateObjTurn.c "[[updateObjTurn]]") |
+| `S_updateObjGroundOffset_arg0` | 5 | 100 bytes | 0 | 1: [updateObjGroundOffset](../src/ai/updateObjGroundOffset.c "[[updateObjGroundOffset]]") |
+| `S_drawModelObj_arg1` | 5 | 72 bytes | 0 | 1: [drawModelObj](../src/gfx/drawModelObj.c "[[drawModelObj]]") |
+| `S_objSetPosition_arg0` | 5 | 36 bytes | 0 | 1: [objSetPosition](../src/ai/objSetPosition.c "[[objSetPosition]]") |
+| `S_setObjVelocity_arg0` | 5 | 64 bytes | 0 | 1: [setObjVelocity](../src/ai/setObjVelocity.c "[[setObjVelocity]]") |
 | `S_getAnimRootMotion_arg0` | 5 | 24 bytes | 0 | 1: [getAnimRootMotion](../src/ai/getAnimRootMotion.c "[[getAnimRootMotion]]") |
-| `S_startPathSearch_arg0` | 5 | 20 bytes | 0 | 1: [startPathSearch](../progress/src/startPathSearch.c "[[startPathSearch]]") |
-| `S_boxOverlapsSlopeZ_arg0` | 5 | 36 bytes | 0 | 1: [boxOverlapsSlopeZ](../progress/src/boxOverlapsSlopeZ.c "[[boxOverlapsSlopeZ]]") |
-| `S_boxOverlapsSlopeZ_arg1` | 5 | 14 bytes | 0 | 1: [boxOverlapsSlopeZ](../progress/src/boxOverlapsSlopeZ.c "[[boxOverlapsSlopeZ]]") |
-| `S_boxOverlapsSlope_arg0` | 5 | 32 bytes | 0 | 1: [boxOverlapsSlope](../progress/src/boxOverlapsSlope.c "[[boxOverlapsSlope]]") |
-| `S_findActorBelow_ret` | 5 | 36 bytes | 0 | 1: [findActorBelow](../progress/src/findActorBelow.c "[[findActorBelow]]") |
+| `S_startPathSearch_arg0` | 5 | 20 bytes | 0 | 1: [startPathSearch](../src/ai/startPathSearch.c "[[startPathSearch]]") |
+| `S_boxOverlapsSlopeZ_arg0` | 5 | 36 bytes | 0 | 1: [boxOverlapsSlopeZ](../src/collision/boxOverlapsSlopeZ.c "[[boxOverlapsSlopeZ]]") |
+| `S_boxOverlapsSlopeZ_arg1` | 5 | 14 bytes | 0 | 1: [boxOverlapsSlopeZ](../src/collision/boxOverlapsSlopeZ.c "[[boxOverlapsSlopeZ]]") |
+| `S_boxOverlapsSlope_arg0` | 5 | 32 bytes | 0 | 1: [boxOverlapsSlope](../src/collision/boxOverlapsSlope.c "[[boxOverlapsSlope]]") |
+| `S_findActorBelow_ret` | 5 | 36 bytes | 0 | 1: [findActorBelow](../src/collision/findActorBelow.c "[[findActorBelow]]") |
 | `S_type2104` | 5 | 127 bytes | 0 | 1: [fireWeapon](../src/collision/fireWeapon.c "[[fireWeapon]]") |
-| `S_relocateSpotList_arg0` | 5 | 32 bytes | 0 | 1: [relocateSpotList](../progress/src/relocateSpotList.c "[[relocateSpotList]]") |
-| `S_D_800920C8` | 5 | 15 bytes | 0 | 1: [runMenuHeaderStage](../progress/src/runMenuHeaderStage.c "[[runMenuHeaderStage]]") |
+| `S_relocateSpotList_arg0` | 5 | 32 bytes | 0 | 1: [relocateSpotList](../src/collision/relocateSpotList.c "[[relocateSpotList]]") |
+| `S_D_800920C8` | 5 | 15 bytes | 0 | 1: [runMenuHeaderStage](../src/menu/runMenuHeaderStage.c "[[runMenuHeaderStage]]") |
 | `S_selectMenuItems` | 5 | 26 bytes | 0 | 1: [runSelectMenu](../src/menu/runSelectMenu.c "[[runSelectMenu]]") |
 | `S_menuInfoIcons` | 5 | 26 bytes | 0 | 1: [runMenuInfoScreen](../src/menu/runMenuInfoScreen.c "[[runMenuInfoScreen]]") |
-| `S_pickObjStateValue_arg0` | 5 | 180 bytes | 0 | 1: [pickObjStateValue](../progress/src/pickObjStateValue.c "[[pickObjStateValue]]") |
-| `S_type3099` | 5 | 127 bytes | 0 | 1: [scriptSpawnShot](../progress/src/scriptSpawnShot.c "[[scriptSpawnShot]]") |
-| `S_type3234` | 5 | 36 bytes | 0 | 1: [scriptMoveActorToSpot](../progress/src/scriptMoveActorToSpot.c "[[scriptMoveActorToSpot]]") |
-| `S_type3237` | 5 | 36 bytes | 0 | 1: [scriptPlaceActorOnSpot](../progress/src/scriptPlaceActorOnSpot.c "[[scriptPlaceActorOnSpot]]") |
-| `S_type3563` | 5 | 36 bytes | 0 | 1: [scriptSnapActorHeight](../progress/src/scriptSnapActorHeight.c "[[scriptSnapActorHeight]]") |
-| `S_copyArchiveEntry_arg2` | 5 | 20 bytes | 0 | 1: [copyArchiveEntry](../progress/src/copyArchiveEntry.c "[[copyArchiveEntry]]") |
-| `S_resetVoiceFields_arg0` | 5 | 160 bytes | 0 | 1: [resetVoiceFields](../progress/src/resetVoiceFields.c "[[resetVoiceFields]]") |
-| `S_playSoundOpcode_arg0` | 5 | 182 bytes | 0 | 1: [playSoundOpcode](../progress/src/playSoundOpcode.c "[[playSoundOpcode]]") |
-| `S_type4792` | 5 | 16 bytes | 0 | 1: [alSynStartVoice](../src/main/alSynStartVoice.c "[[alSynStartVoice]]") |
-| `S_type4804` | 5 | 20 bytes | 0 | 1: [alSynSetVol](../src/main/alSynSetVol.c "[[alSynSetVol]]") |
+| `S_pickObjStateValue_arg0` | 5 | 180 bytes | 0 | 1: [pickObjStateValue](../src/ai/pickObjStateValue.c "[[pickObjStateValue]]") |
+| `S_type3099` | 5 | 127 bytes | 0 | 1: [scriptSpawnShot](../src/ai/scriptSpawnShot.c "[[scriptSpawnShot]]") |
+| `S_type3234` | 5 | 36 bytes | 0 | 1: [scriptMoveActorToSpot](../src/ai/scriptMoveActorToSpot.c "[[scriptMoveActorToSpot]]") |
+| `S_type3237` | 5 | 36 bytes | 0 | 1: [scriptPlaceActorOnSpot](../src/ai/script/scriptPlaceActorOnSpot.c "[[scriptPlaceActorOnSpot]]") |
+| `S_type3563` | 5 | 36 bytes | 0 | 1: [scriptSnapActorHeight](../src/ai/scriptSnapActorHeight.c "[[scriptSnapActorHeight]]") |
+| `S_copyArchiveEntry_arg2` | 5 | 20 bytes | 0 | 1: [copyArchiveEntry](../src/disk/copyArchiveEntry.c "[[copyArchiveEntry]]") |
+| `S_resetVoiceFields_arg0` | 5 | 160 bytes | 0 | 1: [resetVoiceFields](../src/audio/resetVoiceFields.c "[[resetVoiceFields]]") |
+| `S_playSoundOpcode_arg0` | 5 | 182 bytes | 0 | 1: [playSoundOpcode](../src/audio/playSoundOpcode.c "[[playSoundOpcode]]") |
+| `S_type4792` | 5 | 16 bytes | 0 | 1: [alSynStartVoice](../src/audio/alSynStartVoice.c "[[alSynStartVoice]]") |
+| `S_type4804` | 5 | 20 bytes | 0 | 1: [alSynSetVol](../src/audio/alSynSetVol.c "[[alSynSetVol]]") |
 | `S___osDevMgrMain_arg0` | 5 | 28 bytes | 0 | 1: [\_\_osDevMgrMain](../src/disk/__osDevMgrMain.c "[[__osDevMgrMain]]") |
-| `S_osJamMesg_arg0` | 5 | 24 bytes | 0 | 1: [osJamMesg](../src/main/osJamMesg.c "[[osJamMesg]]") |
-| `S_osRecvMesg_arg0` | 5 | 24 bytes | 0 | 1: [osRecvMesg](../src/main/osRecvMesg.c "[[osRecvMesg]]") |
-| `S_osSendMesg_arg0` | 5 | 24 bytes | 0 | 1: [osSendMesg](../src/main/osSendMesg.c "[[osSendMesg]]") |
-| `S_alLoadParam_arg2` | 5 | 20 bytes | 0 | 1: [alLoadParam](../src/main/alLoadParam.c "[[alLoadParam]]") |
+| `S_osJamMesg_arg0` | 5 | 24 bytes | 0 | 1: [osJamMesg](../src/disk/osJamMesg.c "[[osJamMesg]]") |
+| `S_osRecvMesg_arg0` | 5 | 24 bytes | 0 | 1: [osRecvMesg](../src/disk/osRecvMesg.c "[[osRecvMesg]]") |
+| `S_osSendMesg_arg0` | 5 | 24 bytes | 0 | 1: [osSendMesg](../src/os/osSendMesg.c "[[osSendMesg]]") |
+| `S_alLoadParam_arg2` | 5 | 20 bytes | 0 | 1: [alLoadParam](../src/audio/alLoadParam.c "[[alLoadParam]]") |
 | `S_setObjRotation_arg2` | 4 | 16 bytes | 0 | 1: [setObjRotation](../src/ai/setObjRotation.c "[[setObjRotation]]") |
-| `S_type305` | 4 | 16 bytes | 0 | 1: [loadPathGrid](../progress/src/loadPathGrid.c "[[loadPathGrid]]") |
+| `S_type305` | 4 | 16 bytes | 0 | 1: [loadPathGrid](../src/ai/loadPathGrid.c "[[loadPathGrid]]") |
 | `S_nudgePathTarget_arg0` | 4 | 8 bytes | 0 | 1: [nudgePathTarget](../src/ai/nudgePathTarget.c "[[nudgePathTarget]]") |
-| `S_boxOverlapsXZ_arg0` | 4 | 36 bytes | 0 | 1: [boxOverlapsXZ](../progress/src/boxOverlapsXZ.c "[[boxOverlapsXZ]]") |
-| `S_collectNearbyAreas_arg1` | 4 | 8 bytes | 0 | 1: [collectNearbyAreas](../progress/src/collectNearbyAreas.c "[[collectNearbyAreas]]") |
-| `S_collideActorWithBox_arg0` | 4 | 100 bytes | 0 | 1: [collideActorWithBox](../progress/src/collideActorWithBox.c "[[collideActorWithBox]]") |
-| `S_calcObjShapeRadius_arg0` | 4 | 28 bytes | 0 | 1: [calcObjShapeRadius](../progress/src/calcObjShapeRadius.c "[[calcObjShapeRadius]]") |
-| `S_type1525` | 4 | 12 bytes | 0 | 1: [initStageSystems](../progress/src/initStageSystems.c "[[initStageSystems]]") |
-| `S_camViewMtx` | 4 | 16 bytes | 0 | 1: [drawRadarBlipAnim](../progress/src/drawRadarBlipAnim.c "[[drawRadarBlipAnim]]") |
-| `S_areaBank_0` | 4 | 20 bytes | 0 | 1: [loadAreaData](../progress/src/loadAreaData.c "[[loadAreaData]]") |
-| `S_setBoxFromPos_arg0` | 4 | 15 bytes | 0 | 1: [setBoxFromPos](../progress/src/setBoxFromPos.c "[[setBoxFromPos]]") |
-| `S_type2519` | 4 | 9 bytes | 0 | 1: [drawSaveSlotScreen](../progress/src/drawSaveSlotScreen.c "[[drawSaveSlotScreen]]") |
-| `S_type2527` | 4 | 9 bytes | 0 | 1: [drawSaveSlotDetails](../progress/src/drawSaveSlotDetails.c "[[drawSaveSlotDetails]]") |
+| `S_boxOverlapsXZ_arg0` | 4 | 36 bytes | 0 | 1: [boxOverlapsXZ](../src/collision/boxOverlapsXZ.c "[[boxOverlapsXZ]]") |
+| `S_collectNearbyAreas_arg1` | 4 | 8 bytes | 0 | 1: [collectNearbyAreas](../src/collision/collectNearbyAreas.c "[[collectNearbyAreas]]") |
+| `S_collideActorWithBox_arg0` | 4 | 100 bytes | 0 | 1: [collideActorWithBox](../src/collision/collideActorWithBox.c "[[collideActorWithBox]]") |
+| `S_calcObjShapeRadius_arg0` | 4 | 28 bytes | 0 | 1: [calcObjShapeRadius](../src/collision/calcObjShapeRadius.c "[[calcObjShapeRadius]]") |
+| `S_type1525` | 4 | 12 bytes | 0 | 1: [initStageSystems](../src/collision/initStageSystems.c "[[initStageSystems]]") |
+| `S_camViewMtx` | 4 | 16 bytes | 0 | 1: [drawRadarBlipAnim](../src/hud/drawRadarBlipAnim.c "[[drawRadarBlipAnim]]") |
+| `S_areaBank_0` | 4 | 20 bytes | 0 | 1: [loadAreaData](../src/collision/loadAreaData.c "[[loadAreaData]]") |
+| `S_setBoxFromPos_arg0` | 4 | 15 bytes | 0 | 1: [setBoxFromPos](../src/gfx/setBoxFromPos.c "[[setBoxFromPos]]") |
+| `S_type2519` | 4 | 9 bytes | 0 | 1: [drawSaveSlotScreen](../src/menu/drawSaveSlotScreen.c "[[drawSaveSlotScreen]]") |
+| `S_type2527` | 4 | 9 bytes | 0 | 1: [drawSaveSlotDetails](../src/menu/drawSaveSlotDetails.c "[[drawSaveSlotDetails]]") |
 | `S_type2690` | 4 | 16 bytes | 0 | 1: [runMenuInfoScreen](../src/menu/runMenuInfoScreen.c "[[runMenuInfoScreen]]") |
-| `S_type2715` | 4 | 9 bytes | 0 | 1: [setStartingUnlocks](../progress/src/setStartingUnlocks.c "[[setStartingUnlocks]]") |
+| `S_type2715` | 4 | 9 bytes | 0 | 1: [setStartingUnlocks](../src/menu/setStartingUnlocks.c "[[setStartingUnlocks]]") |
 | `S_type3062` | 4 | 176 bytes | 0 | 1: [getRefDistance](../src/ai/getRefDistance.c "[[getRefDistance]]") |
 | `S_type3073` | 4 | 72 bytes | 0 | 1: [checkActorSight](../src/ai/checkActorSight.c "[[checkActorSight]]") |
 | `S_type3079` | 4 | 72 bytes | 0 | 1: [checkSightCondition](../src/ai/checkSightCondition.c "[[checkSightCondition]]") |
-| `S_type3235` | 4 | 12 bytes | 0 | 1: [scriptMoveActorToSpot](../progress/src/scriptMoveActorToSpot.c "[[scriptMoveActorToSpot]]") |
-| `S_type3641` | 4 | 36 bytes | 0 | 1: [scriptSnapActorToFloor](../progress/src/scriptSnapActorToFloor.c "[[scriptSnapActorToFloor]]") |
-| `S_type3658` | 4 | 64 bytes | 0 | 1: [scriptStopInteractorActor](../progress/src/scriptStopInteractorActor.c "[[scriptStopInteractorActor]]") |
-| `S_heapTrimBlock_arg0` | 4 | 16 bytes | 0 | 1: [heapTrimBlock](../progress/src/heapTrimBlock.c "[[heapTrimBlock]]") |
-| `S_gfxDlBuf_0` | 4 | 16 bytes | 0 | 1: [beginFrameDl](../src/main/beginFrameDl.c "[[beginFrameDl]]") |
-| `S_submitGfxTask_arg0` | 4 | 16 bytes | 0 | 1: [submitGfxTask](../progress/src/submitGfxTask.c "[[submitGfxTask]]") |
-| `S_audioApplyGroupParam_arg0` | 4 | 160 bytes | 0 | 1: [audioApplyGroupParam](../progress/src/audioApplyGroupParam.c "[[audioApplyGroupParam]]") |
-| `S_readSpinEffectParams_arg0` | 4 | 216 bytes | 0 | 1: [readSpinEffectParams](../progress/src/readSpinEffectParams.c "[[readSpinEffectParams]]") |
-| `S_readLfoParams_arg0` | 4 | 216 bytes | 0 | 1: [readLfoParams](../progress/src/readLfoParams.c "[[readLfoParams]]") |
-| `S_type4773` | 4 | 20 bytes | 0 | 1: [alSynAllocVoice](../src/main/alSynAllocVoice.c "[[alSynAllocVoice]]") |
-| `S_type4799` | 4 | 16 bytes | 0 | 1: [alSynSetPitch](../src/main/alSynSetPitch.c "[[alSynSetPitch]]") |
-| `S_type4811` | 4 | 16 bytes | 0 | 1: [alSynSetFXMix](../src/main/alSynSetFXMix.c "[[alSynSetFXMix]]") |
-| `S_type4816` | 4 | 16 bytes | 0 | 1: [alSynSetPan](../src/main/alSynSetPan.c "[[alSynSetPan]]") |
-| `S_guScaleF_arg0` | 4 | 64 bytes | 0 | 1: [guScaleF](../src/main/guScaleF.c "[[guScaleF]]") |
-| `S_osContGetReadData_arg0` | 4 | 5 bytes | 0 | 1: [osContGetReadData](../src/main/osContGetReadData.c "[[osContGetReadData]]") |
-| `S_D_80093390` | 4 | 16 bytes | 0 | 1: [computeRampRate](../progress/src/computeRampRate.c "[[computeRampRate]]") |
-| `S_type5416` | 4 | 16 bytes | 0 | 1: [\_loadOutputBuffer](../src/main/_loadOutputBuffer.c "[[_loadOutputBuffer]]") |
-| `S__filterBuffer_arg0` | 4 | 48 bytes | 0 | 1: [\_filterBuffer](../src/main/_filterBuffer.c "[[_filterBuffer]]") |
+| `S_type3235` | 4 | 12 bytes | 0 | 1: [scriptMoveActorToSpot](../src/ai/scriptMoveActorToSpot.c "[[scriptMoveActorToSpot]]") |
+| `S_type3641` | 4 | 36 bytes | 0 | 1: [scriptSnapActorToFloor](../src/ai/scriptSnapActorToFloor.c "[[scriptSnapActorToFloor]]") |
+| `S_type3658` | 4 | 64 bytes | 0 | 1: [scriptStopInteractorActor](../src/ai/script/scriptStopInteractorActor.c "[[scriptStopInteractorActor]]") |
+| `S_heapTrimBlock_arg0` | 4 | 16 bytes | 0 | 1: [heapTrimBlock](../src/disk/heapTrimBlock.c "[[heapTrimBlock]]") |
+| `S_gfxDlBuf_0` | 4 | 16 bytes | 0 | 1: [beginFrameDl](../src/gfx/beginFrameDl.c "[[beginFrameDl]]") |
+| `S_submitGfxTask_arg0` | 4 | 16 bytes | 0 | 1: [submitGfxTask](../src/gfx/submitGfxTask.c "[[submitGfxTask]]") |
+| `S_audioApplyGroupParam_arg0` | 4 | 160 bytes | 0 | 1: [audioApplyGroupParam](../src/audio/audioApplyGroupParam.c "[[audioApplyGroupParam]]") |
+| `S_readSpinEffectParams_arg0` | 4 | 216 bytes | 0 | 1: [readSpinEffectParams](../src/audio/readSpinEffectParams.c "[[readSpinEffectParams]]") |
+| `S_readLfoParams_arg0` | 4 | 216 bytes | 0 | 1: [readLfoParams](../src/audio/readLfoParams.c "[[readLfoParams]]") |
+| `S_type4773` | 4 | 20 bytes | 0 | 1: [alSynAllocVoice](../src/audio/alSynAllocVoice.c "[[alSynAllocVoice]]") |
+| `S_type4799` | 4 | 16 bytes | 0 | 1: [alSynSetPitch](../src/audio/alSynSetPitch.c "[[alSynSetPitch]]") |
+| `S_type4811` | 4 | 16 bytes | 0 | 1: [alSynSetFXMix](../src/audio/alSynSetFXMix.c "[[alSynSetFXMix]]") |
+| `S_type4816` | 4 | 16 bytes | 0 | 1: [alSynSetPan](../src/audio/alSynSetPan.c "[[alSynSetPan]]") |
+| `S_guScaleF_arg0` | 4 | 64 bytes | 0 | 1: [guScaleF](../src/math/guScaleF.c "[[guScaleF]]") |
+| `S_osContGetReadData_arg0` | 4 | 5 bytes | 0 | 1: [osContGetReadData](../src/os/osContGetReadData.c "[[osContGetReadData]]") |
+| `S_D_80093390` | 4 | 16 bytes | 0 | 1: [computeRampRate](../src/audio/computeRampRate.c "[[computeRampRate]]") |
+| `S_type5416` | 4 | 16 bytes | 0 | 1: [\_loadOutputBuffer](../src/audio/_loadOutputBuffer.c "[[_loadOutputBuffer]]") |
+| `S__filterBuffer_arg0` | 4 | 48 bytes | 0 | 1: [\_filterBuffer](../src/audio/_filterBuffer.c "[[_filterBuffer]]") |
 | `S_bzero_arg0` | 4 | 16 bytes | 0 | 1: `bzero` |
 | `S__Ldunscale_arg1` | 4 | 8 bytes | 0 | 1: `_Ldunscale` |
 | `S_lldiv_arg0` | 4 | 16 bytes | 0 | 1: `lldiv` |
-| `S_memCompare_arg0` | 4 | 7 bytes | 0 | 1: [memCompare](../progress/src/memCompare.c "[[memCompare]]") |
-| `S_memCompare_arg1` | 4 | 7 bytes | 0 | 1: [memCompare](../progress/src/memCompare.c "[[memCompare]]") |
-| `S_memset_arg0` | 4 | 7 bytes | 0 | 1: [memset](../progress/src/memset.c "[[memset]]") |
-| `S_copyObjPosition_arg0` | 3 | 36 bytes | 0 | 1: [copyObjPosition](../progress/src/copyObjPosition.c "[[copyObjPosition]]") |
-| `S_copyObjPosition_arg1` | 3 | 12 bytes | 0 | 1: [copyObjPosition](../progress/src/copyObjPosition.c "[[copyObjPosition]]") |
-| `S_objSetPosition_arg1` | 3 | 12 bytes | 0 | 1: [objSetPosition](../src/main/objSetPosition.c "[[objSetPosition]]") |
-| `S_setObjHeading_arg0` | 3 | 72 bytes | 0 | 1: [setObjHeading](../progress/src/setObjHeading.c "[[setObjHeading]]") |
-| `S_objSetMoveTarget_arg1` | 3 | 6 bytes | 0 | 1: [objSetMoveTarget](../progress/src/objSetMoveTarget.c "[[objSetMoveTarget]]") |
-| `S_startEntityMove_arg1` | 3 | 6 bytes | 0 | 1: [startEntityMove](../progress/src/startEntityMove.c "[[startEntityMove]]") |
-| `S_actorStartMove_arg1` | 3 | 6 bytes | 0 | 1: [actorStartMove](../progress/src/actorStartMove.c "[[actorStartMove]]") |
-| `S_getBoneEuler_arg2` | 3 | 12 bytes | 0 | 1: [getBoneEuler](../progress/src/getBoneEuler.c "[[getBoneEuler]]") |
-| `S_updateBoneTree_arg2` | 3 | 12 bytes | 0 | 1: [updateBoneTree](../progress/src/updateBoneTree.c "[[updateBoneTree]]") |
-| `S_pathInsertCell_arg0` | 3 | 20 bytes | 0 | 1: [pathInsertCell](../progress/src/pathInsertCell.c "[[pathInsertCell]]") |
+| `S_memCompare_arg0` | 4 | 7 bytes | 0 | 1: [memCompare](../src/save/memCompare.c "[[memCompare]]") |
+| `S_memCompare_arg1` | 4 | 7 bytes | 0 | 1: [memCompare](../src/save/memCompare.c "[[memCompare]]") |
+| `S_memset_arg0` | 4 | 7 bytes | 0 | 1: [memset](../src/save/memset.c "[[memset]]") |
+| `S_copyObjPosition_arg0` | 3 | 36 bytes | 0 | 1: [copyObjPosition](../src/ai/copyObjPosition.c "[[copyObjPosition]]") |
+| `S_copyObjPosition_arg1` | 3 | 12 bytes | 0 | 1: [copyObjPosition](../src/ai/copyObjPosition.c "[[copyObjPosition]]") |
+| `S_objSetPosition_arg1` | 3 | 12 bytes | 0 | 1: [objSetPosition](../src/ai/objSetPosition.c "[[objSetPosition]]") |
+| `S_setObjHeading_arg0` | 3 | 72 bytes | 0 | 1: [setObjHeading](../src/ai/setObjHeading.c "[[setObjHeading]]") |
+| `S_objSetMoveTarget_arg1` | 3 | 6 bytes | 0 | 1: [objSetMoveTarget](../src/ai/objSetMoveTarget.c "[[objSetMoveTarget]]") |
+| `S_startEntityMove_arg1` | 3 | 6 bytes | 0 | 1: [startEntityMove](../src/camera/startEntityMove.c "[[startEntityMove]]") |
+| `S_actorStartMove_arg1` | 3 | 6 bytes | 0 | 1: [actorStartMove](../src/ai/actorStartMove.c "[[actorStartMove]]") |
+| `S_getBoneEuler_arg2` | 3 | 12 bytes | 0 | 1: [getBoneEuler](../src/ai/getBoneEuler.c "[[getBoneEuler]]") |
+| `S_updateBoneTree_arg2` | 3 | 12 bytes | 0 | 1: [updateBoneTree](../src/ai/anim/updateBoneTree.c "[[updateBoneTree]]") |
+| `S_pathInsertCell_arg0` | 3 | 20 bytes | 0 | 1: [pathInsertCell](../src/ai/pathInsertCell.c "[[pathInsertCell]]") |
 | `S_planEntityPath_arg1` | 3 | 12 bytes | 0 | 1: [planEntityPath](../src/ai/planEntityPath.c "[[planEntityPath]]") |
-| `S_vec3Length_arg0` | 3 | 12 bytes | 0 | 1: [vec3Length](../progress/src/vec3Length.c "[[vec3Length]]") |
-| `S_getSoundVolumeAndPan_arg0` | 3 | 36 bytes | 0 | 1: [getSoundVolumeAndPan](../progress/src/getSoundVolumeAndPan.c "[[getSoundVolumeAndPan]]") |
-| `S_type662` | 3 | 12 bytes | 0 | 1: [cacheCreateTable](../progress/src/cacheCreateTable.c "[[cacheCreateTable]]") |
-| `S_getCamDesiredPos_arg0` | 3 | 12 bytes | 0 | 1: [getCamDesiredPos](../progress/src/getCamDesiredPos.c "[[getCamDesiredPos]]") |
+| `S_vec3Length_arg0` | 3 | 12 bytes | 0 | 1: [vec3Length](../src/math/vec3Length.c "[[vec3Length]]") |
+| `S_getSoundVolumeAndPan_arg0` | 3 | 36 bytes | 0 | 1: [getSoundVolumeAndPan](../src/audio/getSoundVolumeAndPan.c "[[getSoundVolumeAndPan]]") |
+| `S_type662` | 3 | 12 bytes | 0 | 1: [cacheCreateTable](../src/disk/cacheCreateTable.c "[[cacheCreateTable]]") |
+| `S_getCamDesiredPos_arg0` | 3 | 12 bytes | 0 | 1: [getCamDesiredPos](../src/camera/getCamDesiredPos.c "[[getCamDesiredPos]]") |
 | `S_boxInViewCone_arg1` | 3 | 12 bytes | 0 | 1: [boxInViewCone](../src/collision/boxInViewCone.c "[[boxInViewCone]]") |
 | `S_boxInViewCone_arg3` | 3 | 12 bytes | 0 | 1: [boxInViewCone](../src/collision/boxInViewCone.c "[[boxInViewCone]]") |
 | `S_boxInViewCone_arg2` | 3 | 12 bytes | 0 | 1: [boxInViewCone](../src/collision/boxInViewCone.c "[[boxInViewCone]]") |
-| `S_collisionBank_0` | 3 | 16 bytes | 0 | 1: [loadCollisionArea](../progress/src/loadCollisionArea.c "[[loadCollisionArea]]") |
-| `S_getActorBounds_arg1` | 3 | 12 bytes | 0 | 1: [getActorBounds](../progress/src/getActorBounds.c "[[getActorBounds]]") |
-| `S_updateActorPathCell_arg0` | 3 | 122 bytes | 0 | 1: [updateActorPathCell](../progress/src/updateActorPathCell.c "[[updateActorPathCell]]") |
-| `S_traceRayToBox_arg0` | 3 | 12 bytes | 0 | 1: [traceRayToBox](../progress/src/traceRayToBox.c "[[traceRayToBox]]") |
+| `S_collisionBank_0` | 3 | 16 bytes | 0 | 1: [loadCollisionArea](../src/collision/loadCollisionArea.c "[[loadCollisionArea]]") |
+| `S_getActorBounds_arg1` | 3 | 12 bytes | 0 | 1: [getActorBounds](../src/collision/getActorBounds.c "[[getActorBounds]]") |
+| `S_updateActorPathCell_arg0` | 3 | 122 bytes | 0 | 1: [updateActorPathCell](../src/ai/updateActorPathCell.c "[[updateActorPathCell]]") |
+| `S_traceRayToBox_arg0` | 3 | 12 bytes | 0 | 1: [traceRayToBox](../src/collision/traceRayToBox.c "[[traceRayToBox]]") |
 | `S_sweepHitBodyCylinder_arg0` | 3 | 12 bytes | 0 | 1: [sweepHitBodyCylinder](../src/collision/sweepHitBodyCylinder.c "[[sweepHitBodyCylinder]]") |
 | `S_sweepHitBoxFace_arg0` | 3 | 12 bytes | 0 | 1: [sweepHitBoxFace](../src/collision/sweepHitBoxFace.c "[[sweepHitBoxFace]]") |
-| `S_sweepHitBoxTop_arg0` | 3 | 12 bytes | 0 | 1: [sweepHitBoxTop](../progress/src/sweepHitBoxTop.c "[[sweepHitBoxTop]]") |
-| `S_initSegment_arg1` | 3 | 12 bytes | 0 | 1: [initSegment](../progress/src/initSegment.c "[[initSegment]]") |
-| `S_initSegment_arg2` | 3 | 12 bytes | 0 | 1: [initSegment](../progress/src/initSegment.c "[[initSegment]]") |
+| `S_sweepHitBoxTop_arg0` | 3 | 12 bytes | 0 | 1: [sweepHitBoxTop](../src/collision/sweepHitBoxTop.c "[[sweepHitBoxTop]]") |
+| `S_initSegment_arg1` | 3 | 12 bytes | 0 | 1: [initSegment](../src/collision/initSegment.c "[[initSegment]]") |
+| `S_initSegment_arg2` | 3 | 12 bytes | 0 | 1: [initSegment](../src/collision/initSegment.c "[[initSegment]]") |
 | `S_moveBlocked_arg0` | 3 | 12 bytes | 0 | 1: [moveBlocked](../src/collision/moveBlocked.c "[[moveBlocked]]") |
 | `S_moveBlocked_arg1` | 3 | 12 bytes | 0 | 1: [moveBlocked](../src/collision/moveBlocked.c "[[moveBlocked]]") |
 | `S_resolveSweepPosition_arg1` | 3 | 12 bytes | 0 | 1: [resolveSweepPosition](../src/collision/resolveSweepPosition.c "[[resolveSweepPosition]]") |
 | `S_resolveSweepPosition_arg2` | 3 | 12 bytes | 0 | 1: [resolveSweepPosition](../src/collision/resolveSweepPosition.c "[[resolveSweepPosition]]") |
 | `S_resolveSweepPosition_arg3` | 3 | 12 bytes | 0 | 1: [resolveSweepPosition](../src/collision/resolveSweepPosition.c "[[resolveSweepPosition]]") |
-| `S_setObjBoundsBox_arg1` | 3 | 6 bytes | 0 | 1: [setObjBoundsBox](../progress/src/setObjBoundsBox.c "[[setObjBoundsBox]]") |
-| `S_setObjBoundsBox_arg2` | 3 | 6 bytes | 0 | 1: [setObjBoundsBox](../progress/src/setObjBoundsBox.c "[[setObjBoundsBox]]") |
-| `S_puffVtxA_0` | 3 | 15 bytes | 0 | 1: [partInit](../progress/src/partInit.c "[[partInit]]") |
-| `S_spawnEffectParticles_arg0` | 3 | 6 bytes | 0 | 1: [spawnEffectParticles](../progress/src/spawnEffectParticles.c "[[spawnEffectParticles]]") |
-| `S_spawnParticle_arg3` | 3 | 3 bytes | 0 | 1: [spawnParticle](../progress/src/spawnParticle.c "[[spawnParticle]]") |
-| `S_sweepAreaHit_arg0` | 3 | 12 bytes | 0 | 1: [sweepAreaHit](../src/main/sweepAreaHit.c "[[sweepAreaHit]]") |
-| `S_sweepAreaHit_arg1` | 3 | 12 bytes | 0 | 1: [sweepAreaHit](../src/main/sweepAreaHit.c "[[sweepAreaHit]]") |
-| `S_addEffectSlot_arg0` | 3 | 36 bytes | 0 | 1: [addEffectSlot](../progress/src/addEffectSlot.c "[[addEffectSlot]]") |
-| `S_particleTint` | 3 | 3 bytes | 0 | 1: [spawnObjParticle](../progress/src/spawnObjParticle.c "[[spawnObjParticle]]") |
-| `S_optionBlips` | 3 | 14 bytes | 0 | 1: [runOptionMenu](../progress/src/runOptionMenu.c "[[runOptionMenu]]") |
-| `S_setSightTarget_arg0` | 3 | 6 bytes | 0 | 1: [setSightTarget](../progress/src/setSightTarget.c "[[setSightTarget]]") |
-| `S_getSavedMoveVec_arg0` | 3 | 12 bytes | 0 | 1: [getSavedMoveVec](../progress/src/getSavedMoveVec.c "[[getSavedMoveVec]]") |
-| `S_pointInBox_arg0` | 3 | 12 bytes | 0 | 1: [pointInBox](../progress/src/pointInBox.c "[[pointInBox]]") |
-| `S_type2630` | 3 | 14 bytes | 0 | 1: [syncSlotSettings](../progress/src/syncSlotSettings.c "[[syncSlotSettings]]") |
-| `S_type2632` | 3 | 11 bytes | 0 | 1: [refreshMenuUnlocks](../progress/src/refreshMenuUnlocks.c "[[refreshMenuUnlocks]]") |
-| `S_showMenuBlips_arg0` | 3 | 6 bytes | 0 | 1: [showMenuBlips](../progress/src/showMenuBlips.c "[[showMenuBlips]]") |
+| `S_setObjBoundsBox_arg1` | 3 | 6 bytes | 0 | 1: [setObjBoundsBox](../src/gfx/setObjBoundsBox.c "[[setObjBoundsBox]]") |
+| `S_setObjBoundsBox_arg2` | 3 | 6 bytes | 0 | 1: [setObjBoundsBox](../src/gfx/setObjBoundsBox.c "[[setObjBoundsBox]]") |
+| `S_puffVtxA_0` | 3 | 15 bytes | 0 | 1: [partInit](../src/gfx/partInit.c "[[partInit]]") |
+| `S_spawnEffectParticles_arg0` | 3 | 6 bytes | 0 | 1: [spawnEffectParticles](../src/gfx/spawnEffectParticles.c "[[spawnEffectParticles]]") |
+| `S_spawnParticle_arg3` | 3 | 3 bytes | 0 | 1: [spawnParticle](../src/gfx/spawnParticle.c "[[spawnParticle]]") |
+| `S_sweepAreaHit_arg0` | 3 | 12 bytes | 0 | 1: [sweepAreaHit](../src/collision/sweepAreaHit.c "[[sweepAreaHit]]") |
+| `S_sweepAreaHit_arg1` | 3 | 12 bytes | 0 | 1: [sweepAreaHit](../src/collision/sweepAreaHit.c "[[sweepAreaHit]]") |
+| `S_addEffectSlot_arg0` | 3 | 36 bytes | 0 | 1: [addEffectSlot](../src/collision/addEffectSlot.c "[[addEffectSlot]]") |
+| `S_particleTint` | 3 | 3 bytes | 0 | 1: [spawnObjParticle](../src/collision/spawnObjParticle.c "[[spawnObjParticle]]") |
+| `S_optionBlips` | 3 | 14 bytes | 0 | 1: [runOptionMenu](../src/menu/runOptionMenu.c "[[runOptionMenu]]") |
+| `S_setSightTarget_arg0` | 3 | 6 bytes | 0 | 1: [setSightTarget](../src/collision/setSightTarget.c "[[setSightTarget]]") |
+| `S_getSavedMoveVec_arg0` | 3 | 12 bytes | 0 | 1: [getSavedMoveVec](../src/ai/getSavedMoveVec.c "[[getSavedMoveVec]]") |
+| `S_pointInBox_arg0` | 3 | 12 bytes | 0 | 1: [pointInBox](../src/collision/pointInBox.c "[[pointInBox]]") |
+| `S_type2630` | 3 | 14 bytes | 0 | 1: [syncSlotSettings](../src/menu/syncSlotSettings.c "[[syncSlotSettings]]") |
+| `S_type2632` | 3 | 11 bytes | 0 | 1: [refreshMenuUnlocks](../src/menu/refreshMenuUnlocks.c "[[refreshMenuUnlocks]]") |
+| `S_showMenuBlips_arg0` | 3 | 6 bytes | 0 | 1: [showMenuBlips](../src/menu/showMenuBlips.c "[[showMenuBlips]]") |
 | `S_menuScreenModels` | 3 | 6 bytes | 0 | 1: [runMenuTitleScreen](../src/menu/runMenuTitleScreen.c "[[runMenuTitleScreen]]") |
-| `S_getObjStateByte_arg0` | 3 | 176 bytes | 0 | 1: [getObjStateByte](../progress/src/getObjStateByte.c "[[getObjStateByte]]") |
-| `S_setShortVec3_arg0` | 3 | 134 bytes | 0 | 1: [setShortVec3](../progress/src/setShortVec3.c "[[setShortVec3]]") |
+| `S_getObjStateByte_arg0` | 3 | 176 bytes | 0 | 1: [getObjStateByte](../src/ai/getObjStateByte.c "[[getObjStateByte]]") |
+| `S_setShortVec3_arg0` | 3 | 134 bytes | 0 | 1: [setShortVec3](../src/math/setShortVec3.c "[[setShortVec3]]") |
 | `S_radarAddBody_arg0` | 3 | 36 bytes | 0 | 1: [drawRadar](../src/hud/drawRadar.c "[[drawRadar]]") |
 | `S_type3054` | 3 | 176 bytes | 0 | 1: [getRefDistance](../src/ai/getRefDistance.c "[[getRefDistance]]") |
 | `S_type3059` | 3 | 176 bytes | 0 | 1: [getRefDistance](../src/ai/getRefDistance.c "[[getRefDistance]]") |
@@ -361,59 +361,59 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type3072` | 3 | 8 bytes | 0 | 1: [checkActorSight](../src/ai/checkActorSight.c "[[checkActorSight]]") |
 | `S_type3076` | 3 | 36 bytes | 0 | 1: [checkSightCondition](../src/ai/checkSightCondition.c "[[checkSightCondition]]") |
 | `S_type3080` | 3 | 8 bytes | 0 | 1: [checkSightCondition](../src/ai/checkSightCondition.c "[[checkSightCondition]]") |
-| `S_type3121` | 3 | 36 bytes | 0 | 1: [scriptGetObjFloorHeight](../progress/src/scriptGetObjFloorHeight.c "[[scriptGetObjFloorHeight]]") |
-| `S_initStageTask_arg0` | 3 | 18 bytes | 0 | 1: [initStageTask](../progress/src/initStageTask.c "[[initStageTask]]") |
-| `S_type3268` | 3 | 76 bytes | 0 | 1: [scriptResetInteractorActor](../progress/src/scriptResetInteractorActor.c "[[scriptResetInteractorActor]]") |
-| `S_type3410` | 3 | 36 bytes | 0 | 1: [scriptAttachActor](../progress/src/scriptAttachActor.c "[[scriptAttachActor]]") |
-| `S_type3467` | 3 | 8 bytes | 0 | 1: [scriptSpawnEffect](../progress/src/scriptSpawnEffect.c "[[scriptSpawnEffect]]") |
-| `S_type3569` | 3 | 36 bytes | 0 | 1: [scriptPlaceOnSurface](../progress/src/scriptPlaceOnSurface.c "[[scriptPlaceOnSurface]]") |
-| `S_type3578` | 3 | 8 bytes | 0 | 1: [scriptSetSightSpot](../progress/src/scriptSetSightSpot.c "[[scriptSetSightSpot]]") |
-| `S_type3622` | 3 | 8 bytes | 0 | 1: [scriptStartMoveToSpot](../progress/src/scriptStartMoveToSpot.c "[[scriptStartMoveToSpot]]") |
-| `S_type3629` | 3 | 8 bytes | 0 | 1: [scriptMoveActorToSpotPos](../progress/src/scriptMoveActorToSpotPos.c "[[scriptMoveActorToSpotPos]]") |
-| `S_offsetObjectPosition_arg0` | 3 | 60 bytes | 0 | 1: [offsetObjectPosition](../src/main/offsetObjectPosition.c "[[offsetObjectPosition]]") |
-| `S_vec3Cross_arg1` | 3 | 12 bytes | 0 | 1: [vec3Cross](../progress/src/vec3Cross.c "[[vec3Cross]]") |
-| `S_vec3Cross_arg2` | 3 | 12 bytes | 0 | 1: [vec3Cross](../progress/src/vec3Cross.c "[[vec3Cross]]") |
-| `S_vec3Cross_arg0` | 3 | 12 bytes | 0 | 1: [vec3Cross](../progress/src/vec3Cross.c "[[vec3Cross]]") |
-| `S_getEntryHandle_arg0` | 3 | 12 bytes | 0 | 1: [getEntryHandle](../progress/src/getEntryHandle.c "[[getEntryHandle]]") |
-| `S_findNamedEntry_arg0` | 3 | 12 bytes | 0 | 1: [findNamedEntry](../progress/src/findNamedEntry.c "[[findNamedEntry]]") |
-| `S_dmaReadNamedEntry_arg0` | 3 | 12 bytes | 0 | 1: [dmaReadNamedEntry](../progress/src/dmaReadNamedEntry.c "[[dmaReadNamedEntry]]") |
-| `S_loadPakEntryByName_arg0` | 3 | 12 bytes | 0 | 1: [loadPakEntryByName](../progress/src/loadPakEntryByName.c "[[loadPakEntryByName]]") |
-| `S_loadBankByName_arg0` | 3 | 12 bytes | 0 | 1: [loadBankByName](../progress/src/loadBankByName.c "[[loadBankByName]]") |
-| `S_readFlagAndCopyPos_arg0` | 3 | 177 bytes | 0 | 1: [readFlagAndCopyPos](../progress/src/readFlagAndCopyPos.c "[[readFlagAndCopyPos]]") |
-| `S_readSpinEffectParams_arg1` | 3 | 3 bytes | 0 | 1: [readSpinEffectParams](../progress/src/readSpinEffectParams.c "[[readSpinEffectParams]]") |
-| `S_readLfoParams_arg1` | 3 | 3 bytes | 0 | 1: [readLfoParams](../progress/src/readLfoParams.c "[[readLfoParams]]") |
-| `S_readObjStateBytes_arg1` | 3 | 3 bytes | 0 | 1: [readObjStateBytes](../progress/src/readObjStateBytes.c "[[readObjStateBytes]]") |
-| `S_readObjStateBytes_arg0` | 3 | 209 bytes | 0 | 1: [readObjStateBytes](../progress/src/readObjStateBytes.c "[[readObjStateBytes]]") |
-| `S_readBendRange_arg0` | 3 | 112 bytes | 0 | 1: [readBendRange](../progress/src/readBendRange.c "[[readBendRange]]") |
+| `S_type3121` | 3 | 36 bytes | 0 | 1: [scriptGetObjFloorHeight](../src/ai/script/scriptGetObjFloorHeight.c "[[scriptGetObjFloorHeight]]") |
+| `S_initStageTask_arg0` | 3 | 18 bytes | 0 | 1: [initStageTask](../src/ai/initStageTask.c "[[initStageTask]]") |
+| `S_type3268` | 3 | 76 bytes | 0 | 1: [scriptResetInteractorActor](../src/ai/scriptResetInteractorActor.c "[[scriptResetInteractorActor]]") |
+| `S_type3410` | 3 | 36 bytes | 0 | 1: [scriptAttachActor](../src/ai/scriptAttachActor.c "[[scriptAttachActor]]") |
+| `S_type3467` | 3 | 8 bytes | 0 | 1: [scriptSpawnEffect](../src/gfx/scriptSpawnEffect.c "[[scriptSpawnEffect]]") |
+| `S_type3569` | 3 | 36 bytes | 0 | 1: [scriptPlaceOnSurface](../src/ai/scriptPlaceOnSurface.c "[[scriptPlaceOnSurface]]") |
+| `S_type3578` | 3 | 8 bytes | 0 | 1: [scriptSetSightSpot](../src/ai/scriptSetSightSpot.c "[[scriptSetSightSpot]]") |
+| `S_type3622` | 3 | 8 bytes | 0 | 1: [scriptStartMoveToSpot](../src/ai/scriptStartMoveToSpot.c "[[scriptStartMoveToSpot]]") |
+| `S_type3629` | 3 | 8 bytes | 0 | 1: [scriptMoveActorToSpotPos](../src/ai/scriptMoveActorToSpotPos.c "[[scriptMoveActorToSpotPos]]") |
+| `S_offsetObjectPosition_arg0` | 3 | 60 bytes | 0 | 1: [offsetObjectPosition](../src/ai/offsetObjectPosition.c "[[offsetObjectPosition]]") |
+| `S_vec3Cross_arg1` | 3 | 12 bytes | 0 | 1: [vec3Cross](../src/math/vec3Cross.c "[[vec3Cross]]") |
+| `S_vec3Cross_arg2` | 3 | 12 bytes | 0 | 1: [vec3Cross](../src/math/vec3Cross.c "[[vec3Cross]]") |
+| `S_vec3Cross_arg0` | 3 | 12 bytes | 0 | 1: [vec3Cross](../src/math/vec3Cross.c "[[vec3Cross]]") |
+| `S_getEntryHandle_arg0` | 3 | 12 bytes | 0 | 1: [getEntryHandle](../src/disk/getEntryHandle.c "[[getEntryHandle]]") |
+| `S_findNamedEntry_arg0` | 3 | 12 bytes | 0 | 1: [findNamedEntry](../src/disk/findNamedEntry.c "[[findNamedEntry]]") |
+| `S_dmaReadNamedEntry_arg0` | 3 | 12 bytes | 0 | 1: [dmaReadNamedEntry](../src/disk/dmaReadNamedEntry.c "[[dmaReadNamedEntry]]") |
+| `S_loadPakEntryByName_arg0` | 3 | 12 bytes | 0 | 1: [loadPakEntryByName](../src/disk/loadPakEntryByName.c "[[loadPakEntryByName]]") |
+| `S_loadBankByName_arg0` | 3 | 12 bytes | 0 | 1: [loadBankByName](../src/disk/loadBankByName.c "[[loadBankByName]]") |
+| `S_readFlagAndCopyPos_arg0` | 3 | 177 bytes | 0 | 1: [readFlagAndCopyPos](../src/audio/readFlagAndCopyPos.c "[[readFlagAndCopyPos]]") |
+| `S_readSpinEffectParams_arg1` | 3 | 3 bytes | 0 | 1: [readSpinEffectParams](../src/audio/readSpinEffectParams.c "[[readSpinEffectParams]]") |
+| `S_readLfoParams_arg1` | 3 | 3 bytes | 0 | 1: [readLfoParams](../src/audio/readLfoParams.c "[[readLfoParams]]") |
+| `S_readObjStateBytes_arg1` | 3 | 3 bytes | 0 | 1: [readObjStateBytes](../src/audio/readObjStateBytes.c "[[readObjStateBytes]]") |
+| `S_readObjStateBytes_arg0` | 3 | 209 bytes | 0 | 1: [readObjStateBytes](../src/audio/readObjStateBytes.c "[[readObjStateBytes]]") |
+| `S_readBendRange_arg0` | 3 | 112 bytes | 0 | 1: [readBendRange](../src/audio/readBendRange.c "[[readBendRange]]") |
 | `S_amInit_arg3` | 3 | 12 bytes | 0 | 1: [amInit](../src/audio/amInit.c "[[amInit]]") |
 | `S_D_800A9288_0` | 3 | 120 bytes | 0 | 1: [amInit](../src/audio/amInit.c "[[amInit]]") |
 | `S_alHeapDBAlloc_arg2` | 3 | 12 bytes | 0 | 1: `alHeapDBAlloc` |
-| `S_alSynAllocVoice_arg2` | 3 | 5 bytes | 0 | 1: [alSynAllocVoice](../src/main/alSynAllocVoice.c "[[alSynAllocVoice]]") |
-| `S_type4774` | 3 | 10 bytes | 0 | 1: [alSynAllocVoice](../src/main/alSynAllocVoice.c "[[alSynAllocVoice]]") |
-| `S_type4787` | 3 | 10 bytes | 0 | 1: [alSynStopVoice](../src/main/alSynStopVoice.c "[[alSynStopVoice]]") |
+| `S_alSynAllocVoice_arg2` | 3 | 5 bytes | 0 | 1: [alSynAllocVoice](../src/audio/alSynAllocVoice.c "[[alSynAllocVoice]]") |
+| `S_type4774` | 3 | 10 bytes | 0 | 1: [alSynAllocVoice](../src/audio/alSynAllocVoice.c "[[alSynAllocVoice]]") |
+| `S_type4787` | 3 | 10 bytes | 0 | 1: [alSynStopVoice](../src/audio/alSynStopVoice.c "[[alSynStopVoice]]") |
 | `S_guMtxL2F_arg1` | 3 | 36 bytes | 0 | 1: `guMtxL2F` |
-| `S_guTranslateF_arg0` | 3 | 60 bytes | 0 | 1: [guTranslateF](../src/main/guTranslateF.c "[[guTranslateF]]") |
+| `S_guTranslateF_arg0` | 3 | 60 bytes | 0 | 1: [guTranslateF](../src/math/guTranslateF.c "[[guTranslateF]]") |
 | `S___osEepStatus_arg1` | 3 | 4 bytes | 0 | 1: `__osEepStatus` |
-| `S___osContGetInitData_arg1` | 3 | 4 bytes | 0 | 1: [\_\_osContGetInitData](../progress/src/__osContGetInitData.c "[[__osContGetInitData]]") |
-| `S___osPfsGetOneChannelData_arg1` | 3 | 4 bytes | 0 | 1: [\_\_osPfsGetOneChannelData](../src/main/__osPfsGetOneChannelData.c "[[__osPfsGetOneChannelData]]") |
-| `S___osPfsGetInitData_arg1` | 3 | 4 bytes | 0 | 1: [\_\_osPfsGetInitData](../progress/src/__osPfsGetInitData.c "[[__osPfsGetInitData]]") |
+| `S___osContGetInitData_arg1` | 3 | 4 bytes | 0 | 1: [\_\_osContGetInitData](../src/os/__osContGetInitData.c "[[__osContGetInitData]]") |
+| `S___osPfsGetOneChannelData_arg1` | 3 | 4 bytes | 0 | 1: [\_\_osPfsGetOneChannelData](../src/os/__osPfsGetOneChannelData.c "[[__osPfsGetOneChannelData]]") |
+| `S___osPfsGetInitData_arg1` | 3 | 4 bytes | 0 | 1: [\_\_osPfsGetInitData](../src/os/__osPfsGetInitData.c "[[__osPfsGetInitData]]") |
 | `S___osEnqueueThread_arg1` | 3 | 12 bytes | 0 | 1: `__osEnqueueThread` |
 | `S_type5245` | 3 | 40 bytes | 0 | 1: `alFxNew` |
-| `S_alEnvmixerParam_arg2` | 3 | 76 bytes | 0 | 1: [alEnvmixerParam](../src/main/alEnvmixerParam.c "[[alEnvmixerParam]]") |
+| `S_alEnvmixerParam_arg2` | 3 | 76 bytes | 0 | 1: [alEnvmixerParam](../src/audio/alEnvmixerParam.c "[[alEnvmixerParam]]") |
 | `S___osCheckPackId_arg1` | 3 | 32 bytes | 0 | 1: `__osCheckPackId` |
-| `S___osPfsSelectBank_arg0` | 3 | 102 bytes | 0 | 1: [\_\_osPfsSelectBank](../src/main/__osPfsSelectBank.c "[[__osPfsSelectBank]]") |
-| `S_initInodeCache_arg1` | 3 | 513 bytes | 0 | 1: [initInodeCache](../progress/src/initInodeCache.c "[[initInodeCache]]") |
-| `S_countInodeCopies_arg2` | 3 | 258 bytes | 0 | 1: [countInodeCopies](../progress/src/countInodeCopies.c "[[countInodeCopies]]") |
+| `S___osPfsSelectBank_arg0` | 3 | 102 bytes | 0 | 1: [\_\_osPfsSelectBank](../src/disk/__osPfsSelectBank.c "[[__osPfsSelectBank]]") |
+| `S_initInodeCache_arg1` | 3 | 513 bytes | 0 | 1: [initInodeCache](../src/save/initInodeCache.c "[[initInodeCache]]") |
+| `S_countInodeCopies_arg2` | 3 | 258 bytes | 0 | 1: [countInodeCopies](../src/save/countInodeCopies.c "[[countInodeCopies]]") |
 | `S_D_80093708` | 3 | 3 bytes | 0 | 1: `_Ldtob` |
-| `S_strcpy_arg0` | 3 | 5 bytes | 0 | 1: [strcpy](../src/main/strcpy.c "[[strcpy]]") |
-| `S_updateObjAnimProgress_arg0` | 2 | 80 bytes | 0 | 1: [updateObjAnimProgress](../progress/src/updateObjAnimProgress.c "[[updateObjAnimProgress]]") |
-| `S_actorInRect_arg0` | 2 | 36 bytes | 0 | 1: [actorInRect](../progress/src/actorInRect.c "[[actorInRect]]") |
-| `S_isObjInRect_arg0` | 2 | 36 bytes | 0 | 1: [isObjInRect](../progress/src/isObjInRect.c "[[isObjInRect]]") |
-| `S_setObjLinkedSlot_arg0` | 2 | 22 bytes | 0 | 1: [setObjLinkedSlot](../progress/src/setObjLinkedSlot.c "[[setObjLinkedSlot]]") |
-| `S_resumeActiveInteractor_arg0` | 2 | 24 bytes | 0 | 1: [resumeActiveInteractor](../progress/src/resumeActiveInteractor.c "[[resumeActiveInteractor]]") |
-| `S_releaseActorResource_arg0` | 2 | 19 bytes | 0 | 1: [releaseActorResource](../progress/src/releaseActorResource.c "[[releaseActorResource]]") |
-| `S_loadActorBank_arg0` | 2 | 19 bytes | 0 | 1: [loadActorBank](../progress/src/loadActorBank.c "[[loadActorBank]]") |
-| `S_getBoneEuler_arg0` | 2 | 22 bytes | 0 | 1: [getBoneEuler](../progress/src/getBoneEuler.c "[[getBoneEuler]]") |
+| `S_strcpy_arg0` | 3 | 5 bytes | 0 | 1: [strcpy](../src/os/strcpy.c "[[strcpy]]") |
+| `S_updateObjAnimProgress_arg0` | 2 | 80 bytes | 0 | 1: [updateObjAnimProgress](../src/gfx/updateObjAnimProgress.c "[[updateObjAnimProgress]]") |
+| `S_actorInRect_arg0` | 2 | 36 bytes | 0 | 1: [actorInRect](../src/ai/actorInRect.c "[[actorInRect]]") |
+| `S_isObjInRect_arg0` | 2 | 36 bytes | 0 | 1: [isObjInRect](../src/ai/isObjInRect.c "[[isObjInRect]]") |
+| `S_setObjLinkedSlot_arg0` | 2 | 22 bytes | 0 | 1: [setObjLinkedSlot](../src/ai/setObjLinkedSlot.c "[[setObjLinkedSlot]]") |
+| `S_resumeActiveInteractor_arg0` | 2 | 24 bytes | 0 | 1: [resumeActiveInteractor](../src/ai/resumeActiveInteractor.c "[[resumeActiveInteractor]]") |
+| `S_releaseActorResource_arg0` | 2 | 19 bytes | 0 | 1: [releaseActorResource](../src/ai/releaseActorResource.c "[[releaseActorResource]]") |
+| `S_loadActorBank_arg0` | 2 | 19 bytes | 0 | 1: [loadActorBank](../src/ai/loadActorBank.c "[[loadActorBank]]") |
+| `S_getBoneEuler_arg0` | 2 | 22 bytes | 0 | 1: [getBoneEuler](../src/ai/getBoneEuler.c "[[getBoneEuler]]") |
 
 The 400 most used of 514 layouts.
 

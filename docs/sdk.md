@@ -10,7 +10,7 @@ Code that came with the console's SDK or another library, not written for this g
 | --- | --- | --- | --- |
 | libultra |  | 36: `guLookAtHilite`, `guLookAt`, `guPerspective`, `osContSetCh`, `osEepromProbe`, … | 14,636 bytes |
 | libultra C library | libultra 2.0J–2.0L | 10: `alLink`, `alUnlink`, `alHeapDBAlloc`, `memcpy`, `alAuxBusPull`, … | 1,020 bytes |
-| libc |  | 9: `strchr`, [proutSprintf](../src/main/proutSprintf.c "[[proutSprintf]]"), `_Printf`, `_Putfld`, `_Litob`, … | 6,356 bytes |
+| libc |  | 9: `strchr`, [proutSprintf](../src/os/proutSprintf.c "[[proutSprintf]]"), `_Printf`, `_Putfld`, `_Litob`, … | 6,356 bytes |
 | libultra handwritten assembly | libultra 2.0I–2.0L | 8: `__osRestoreInt`, `osGetCount`, `__osGetSR`, `__osProbeTLB`, `__osSetCompare`, … | 368 bytes |
 | libultra C library | libultra 2.0H | 4: `guMtxL2F`, `__osContAddressCrc`, `__osContDataCrc`, `__osSumcalc` | 396 bytes |
 | libultra C library | libultra 2.0J | 3: `guMtxF2L`, `guMtxIdentF`, `guMtxIdent` | 472 bytes |
@@ -27,7 +27,7 @@ Code that came with the console's SDK or another library, not written for this g
 | libultra handwritten assembly | scheduler priority enqueue | 1: `__osEnqueueThread` | 72 bytes |
 | libultra handwritten assembly | scheduler queue pop | 1: `__osPopThread` | 16 bytes |
 | naudio |  | 1: `alFxNew` | 1,176 bytes |
-| SDK |  | 1: [decodeChunk](../progress/src/decodeChunk.c "[[decodeChunk]]") | 376 bytes |
+| SDK |  | 1: [decodeChunk](../src/audio/decodeChunk.c "[[decodeChunk]]") | 376 bytes |
 | libultra handwritten assembly | overlap-aware scheduled copy | 1: `bcopy` | 796 bytes |
 | libultra handwritten assembly | period and modern GNU assemblers | 1: `bzero` | 160 bytes |
 | libultra handwritten assembly | scheduled instruction cache invalidation | 1: `osInvalICache` | 116 bytes |
@@ -65,7 +65,7 @@ None recognised.
 | `0x80076830` | `strchr` | `strchr` | libc | Returns a pointer to the first occurrence of a character in a string, or NULL. | Its name |
 | `0x80076870` | `strlen` | `strlen` | libultra C library | Returns the length of a NUL-terminated string. | Exact bytes |
 | `0x80076894` | `memcpy` | `memcpy` | libultra C library | Copies a given number of bytes from source to destination and returns the destination. | Exact bytes |
-| `0x80076918` | [proutSprintf](../src/main/proutSprintf.c "[[proutSprintf]]") | `proutSprintf` | libc | Output callback for sprintf: copies formatted characters into the destination string. | Its name |
+| `0x80076918` | [proutSprintf](../src/os/proutSprintf.c "[[proutSprintf]]") | `proutSprintf` | libc | Output callback for sprintf: copies formatted characters into the destination string. | Its name |
 | `0x80076950` | `osInvalDCache` | `osInvalDCache` | libultra handwritten assembly | Invalidates the data cache lines covering a memory range, discarding their contents, typically before reading DMA'd data. | Exact bytes |
 | `0x80076A00` | `__osDisableInt` | `__osDisableInt` | libultra handwritten assembly | Disables interrupts and returns the previous interrupt state. | Exact bytes |
 | `0x80076A20` | `__osRestoreInt` | `__osRestoreInt` | libultra handwritten assembly |  | Exact bytes |
@@ -93,7 +93,7 @@ None recognised.
 | `0x8007A464` | `__osPopThread` | `__osPopThread` | libultra handwritten assembly |  | Exact bytes |
 | `0x8007A600` | `osInitialize` | `osInitialize` | libultra | Boot-time OS initialisation: sets up exception vectors, the FPU, PI access and boot globals such as osTvType and osMemSize. | Its name |
 | `0x8007A9B4` | `alFxNew` | `alFxNew` | naudio | Initialises an effects unit (reverb, chorus, flange, echo) from a configuration. | Its name |
-| `0x8007BACC` | [decodeChunk](../progress/src/decodeChunk.c "[[decodeChunk]]") | `decodeChunk` | SDK | ADPCM decoder helper: emits the audio commands that DMA and decode one chunk of compressed samples. | Its name |
+| `0x8007BACC` | [decodeChunk](../src/audio/decodeChunk.c "[[decodeChunk]]") | `decodeChunk` | SDK | ADPCM decoder helper: emits the audio commands that DMA and decode one chunk of compressed samples. | Its name |
 | `0x8007BC50` | `alAuxBusPull` | `alAuxBusPull` | libultra C library | Auxiliary bus pull: mixes the output of its sources into the bus buffer. | Exact bytes |
 | `0x8007C760` | `_ldexpf` | `_ldexpf` | libultra C library | Multiplies a float by a power of two (ldexp for float). | Exact bytes |
 | `0x8007CAB0` | `alMainBusPull` | `alMainBusPull` | libultra C library | Main bus pull: mixes its sources into the main output buffer. | Exact bytes |

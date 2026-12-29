@@ -8,12 +8,12 @@ The compiler and flags each function is built with today. Matched functions are 
 
 | Compiler | Flags | Functions | Matched |
 | --- | --- | --- | --- |
-| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2` | 1,673: [updateObjTurn](../progress/src/updateObjTurn.c "[[updateObjTurn]]"), [updateObjMove](../progress/src/updateObjMove.c "[[updateObjMove]]"), [updateObjGroundOffset](../progress/src/updateObjGroundOffset.c "[[updateObjGroundOffset]]"), [updateObjPhysics](../progress/src/updateObjPhysics.c "[[updateObjPhysics]]"), [updateObjDisplay](../progress/src/updateObjDisplay.c "[[updateObjDisplay]]"), … | 1,578 |
-| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1` | 15: [setInfoPosB](../progress/src/setInfoPosB.c "[[setInfoPosB]]"), [cordicAtanVectoring](../progress/src/cordicAtanVectoring.c "[[cordicAtanVectoring]]"), [atan](../progress/src/atan.c "[[atan]]"), [strToInt](../progress/src/strToInt.c "[[strToInt]]"), [memCompare](../progress/src/memCompare.c "[[memCompare]]"), … | 15 |
-| KMC GCC 2.7.2 | `-G8 -mips3 -mgp32 -mfp32 -O2` | 4: [setRangeSquared](../progress/src/setRangeSquared.c "[[setRangeSquared]]"), [setShooterValueSq](../progress/src/setShooterValueSq.c "[[setShooterValueSq]]"), [vec3LengthSq](../progress/src/vec3LengthSq.c "[[vec3LengthSq]]"), [gfxClearColorBuffer](../progress/src/gfxClearColorBuffer.c "[[gfxClearColorBuffer]]") | 4 |
-| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2` | 2: [acquirePiAccess](../progress/src/acquirePiAccess.c "[[acquirePiAccess]]"), [\_\_osSiGetAccess](../progress/src/__osSiGetAccess.c "[[__osSiGetAccess]]") | 2 |
-| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2 -fno-builtin` | 1: [guPerspectiveF](../src/main/guPerspectiveF.c "[[guPerspectiveF]]") | 1 |
-| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1 -ffast-math` | 1: [atan2](../src/main/atan2.c "[[atan2]]") | 1 |
+| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2` | 1,673: [updateObjTurn](../src/gfx/updateObjTurn.c "[[updateObjTurn]]"), [updateObjMove](../src/gfx/updateObjMove.c "[[updateObjMove]]"), [updateObjGroundOffset](../src/ai/updateObjGroundOffset.c "[[updateObjGroundOffset]]"), [updateObjPhysics](../src/ai/updateObjPhysics.c "[[updateObjPhysics]]"), [updateObjDisplay](../src/gfx/updateObjDisplay.c "[[updateObjDisplay]]"), … | 1,578 |
+| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1` | 15: [setInfoPosB](../src/ai/setInfoPosB.c "[[setInfoPosB]]"), [cordicAtanVectoring](../src/math/cordicAtanVectoring.c "[[cordicAtanVectoring]]"), [atan](../src/math/atan.c "[[atan]]"), [strToInt](../src/save/strToInt.c "[[strToInt]]"), [memCompare](../src/save/memCompare.c "[[memCompare]]"), … | 15 |
+| KMC GCC 2.7.2 | `-G8 -mips3 -mgp32 -mfp32 -O2` | 4: [setRangeSquared](../src/math/setRangeSquared.c "[[setRangeSquared]]"), [setShooterValueSq](../src/ai/setShooterValueSq.c "[[setShooterValueSq]]"), [vec3LengthSq](../src/math/vec3LengthSq.c "[[vec3LengthSq]]"), [gfxClearColorBuffer](../src/gfx/gfxClearColorBuffer.c "[[gfxClearColorBuffer]]") | 4 |
+| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2` | 2: [acquirePiAccess](../src/os/acquirePiAccess.c "[[acquirePiAccess]]"), [\_\_osSiGetAccess](../src/os/__osSiGetAccess.c "[[__osSiGetAccess]]") | 2 |
+| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2 -fno-builtin` | 1: [guPerspectiveF](../src/gfx/guPerspectiveF.c "[[guPerspectiveF]]") | 1 |
+| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1 -ffast-math` | 1: [atan2](../src/math/atan2.c "[[atan2]]") | 1 |
 
 ## Habits that rule a compiler out
 
