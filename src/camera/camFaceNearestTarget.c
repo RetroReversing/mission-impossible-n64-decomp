@@ -8,7 +8,7 @@ s32 objHasStatusBit1(void *);
 void setObjHeading(void *, f32);
 f32 wrapAngleDeg(f32);
 f32 atan2Rad(f32, f32);
-extern f64 D_800913F0;
+extern f64 kPiDoubleCopy16;
 extern void *camTarget;
 
 /* Turns the camera's follow target to face the nearest eligible actor within 200 units
@@ -44,7 +44,7 @@ take:
         actorPtr++;
     }
     if (best != NULL && (s32) bestKey <= 0x0134FD8F) {
-        heading = (f32) -((f64) (atan2Rad(M2C_FIELD(camTarget, f32 *, 0x20) - M2C_FIELD(best, f32 *, 0x20), M2C_FIELD(camTarget, f32 *, 0x18) - M2C_FIELD(best, f32 *, 0x18)) * 180.0f) / D_800913F0) - 85.0f;
+        heading = (f32) -((f64) (atan2Rad(M2C_FIELD(camTarget, f32 *, 0x20) - M2C_FIELD(best, f32 *, 0x20), M2C_FIELD(camTarget, f32 *, 0x18) - M2C_FIELD(best, f32 *, 0x18)) * 180.0f) / kPiDoubleCopy16) - 85.0f;
         wrapAngleDeg(heading);
         setObjHeading(camTarget, heading);
     }

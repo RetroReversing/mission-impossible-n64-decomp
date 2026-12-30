@@ -22,7 +22,7 @@ void drawText(s32 *, s16, s16, u8 *, s32);
 void setCurFont(Font_ *);
 u32 strlen(u8 *);
 extern s8 menuButtonLatch;
-extern u8 D_80092138[];
+extern u8 emptyWrapText[];
 
 /* Shows the text block from loadScrollTextBank as a scrolling list: it rises from the bottom of
  * the screen one pixel per frame until the last line leaves the top. Lines ending in ':'
@@ -47,7 +47,7 @@ void runScrollingText(void) {
     do {
         dlPtr = beginFrameDl();
         gfxClearColorBuffer(&dlPtr);
-        drawWrappedText(&dlPtr, 0, 0, D_80092138);
+        drawWrappedText(&dlPtr, 0, 0, emptyWrapText);
         for (i = 0; i < lineCount; i++) {
             u8 *s = lines[i];
             u16 halfWidth = textWidth(s) / 2;

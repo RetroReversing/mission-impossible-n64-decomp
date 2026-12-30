@@ -17,21 +17,21 @@ extern s32 gfxYieldDataAligned;
 extern u8 gfxInitDone;
 extern s32 gfxFb0;
 extern s32 gfxFb1;
-extern s32 gfxZBuf;
+extern s32 gfxZBufAddr;
 extern s32 gfxTaskBufPtr;
 extern s32 gfxFbBlock;
 extern s8 gfxTaskIdx;
 extern volatile u8 gfxTaskAck0[];
 extern s8 gfxTaskAck1;
 extern s32 gfxDlBuf;
-extern s32 gfxDlBufB;
+extern s32 gfxDlBufferB;
 extern u8 gfxThread[];
 extern u8 data_800A1F50[];
 extern u8 gfxThreadStack[];
 extern u8 gfxMsgQueue[];
 extern u8 gfxMsgBuf[];
 extern s16 gfxTaskMsgs;
-extern s16 D_800A2748;
+extern s16 gfxTaskMsg1Type;
 extern void gfxThreadMain(void);
 
 /* One-time graphics setup: sizes and allocates the framebuffers, Z buffer,
@@ -66,16 +66,16 @@ void gfxInit(void) {
     fbAligned = (gfxTaskBufPtr + 0x3F) & ~0x3F;
     gfxFb0 = fbAligned;
     gfxFb1 = fbAligned + fbSize;
-    gfxZBuf = (gfxFbBlock + 0x3F) & ~0x3F;
+    gfxZBufAddr = (gfxFbBlock + 0x3F) & ~0x3F;
     dlAlloc = taskAlloc(gfxDlEntryCount[0] * 0x10);
     gfxDlBuf = dlAlloc;
     gfxTaskIdx = 0;
     gfxTaskAck0[0] = 0;
     gfxTaskAck1 = 0;
-    gfxDlBufB = dlAlloc + (gfxDlEntryCount[0] * 8);
+    gfxDlBufferB = dlAlloc + (gfxDlEntryCount[0] * 8);
     if (gfxInitDone == 0) {
         gfxTaskMsgs = 0x64;
-        D_800A2748 = 0x65;
+        gfxTaskMsg1Type = 0x65;
         osCreateMesgQueue(gfxMsgQueue, (s32) gfxMsgBuf, 2);
         osCreateThread(data_800A1F50, 9, gfxThreadMain, 0, gfxThreadStack, 0xF);
         osStartThread(gfxThread);

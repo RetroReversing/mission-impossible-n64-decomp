@@ -17,7 +17,7 @@ typedef struct { f32 ox; s32 p1; f32 oz; s32 p2[3]; s32 w; s32 h; s32 size; s32 
 extern Grid pathGridOriginX;
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
-extern u8 blockedMask;
+extern u8 pathBlockedMask;
 static inline s32 blocked(u16 x, u16 y) {
     return pathGridOriginX.cells[x + y * pathGridWidth] & 0x1E;
 }

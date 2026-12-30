@@ -5,8 +5,8 @@ f32 wrapAngleDeg(f32);
 f32 atan2Rad(f32, f32);
 f32 sinRad(f32);
 s32 rotateVec2Deg(f32, f32 *, f32 *);
-extern f64 D_800915B8;
-extern f64 D_800915C0;
+extern f64 kPiDoubleIsWithinAimCone;
+extern f64 kAngle180DoubleIsWithinAimCone;
 
 /* Returns 1 if the target at targetPos is in range of the shooter and inside its aim cone,
  * so a shot can be fired at it. Range is 50 units for plain objects, or the object's own
@@ -65,8 +65,8 @@ s32 isWithinAimCone(void *shooter, void *targetPos, f32 *facing, s32 mode) {
         return 1;
     }
     bearing = atan2Rad(work[0], work[2]) * 180.0f;
-    pi = D_800915B8;
-    angleSin = sinRad((f32) (((f64) wrapAngleDeg(wrapAngleDeg((f32) ((f64) bearing / pi)) - *facing) * pi) / D_800915C0));
+    pi = kPiDoubleIsWithinAimCone;
+    angleSin = sinRad((f32) (((f64) wrapAngleDeg(wrapAngleDeg((f32) ((f64) bearing / pi)) - *facing) * pi) / kAngle180DoubleIsWithinAimCone));
     if (maxDistSq < distSq * angleSin * angleSin) {
         return 0;
     }

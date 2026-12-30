@@ -17,7 +17,7 @@ void *taskAlloc(s32);              /* malloc */
 void huft_free(struct huft *);
 extern u32 scratchPoolUsed;          /* bytes used of the static table pool */
 extern u8 scratchPool[];         /* the pool */
-extern u32 huftSortedSyms[];        /* v[N_MAX] */
+extern u32 huftSortedSymbols[];        /* v[N_MAX] */
 
 /* Builds an inflate Huffman decoding table from code lengths b[0..n-1]: sets *t to the table
    and *m to the lookup bits. Returns 0 if the code is complete, 1 if incomplete, 2 if
@@ -85,10 +85,10 @@ s32 huftBuild(u32 *b, u32 n, u32 s, u16 *d, u16 *e, struct huft **t, s32 *m, u8 
     codeIdx = 0;
     do {
         if ((len = *symPtr++) != 0)
-            huftSortedSyms[offs[len]++] = codeIdx;
+            huftSortedSymbols[offs[len]++] = codeIdx;
     } while (++codeIdx < n);
     offs[0] = codeIdx = 0;
-    symPtr = huftSortedSyms;
+    symPtr = huftSortedSymbols;
     level = -1;
     bitsUsed = levelBits[-1] = 0;
     tableStack[0] = (struct huft *)0;
@@ -136,7 +136,7 @@ s32 huftBuild(u32 *b, u32 n, u32 s, u16 *d, u16 *e, struct huft **t, s32 *m, u8 
                 }
             }
             entry.b = (uch)(curLen - bitsUsed);
-            if (symPtr >= huftSortedSyms + n)
+            if (symPtr >= huftSortedSymbols + n)
                 entry.e = 99;
             else if (*symPtr < s) {
                 entry.e = (uch)(*symPtr < 256 ? 16 : 15);

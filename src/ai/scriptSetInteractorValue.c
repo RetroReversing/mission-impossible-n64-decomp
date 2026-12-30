@@ -22,7 +22,7 @@ s32 getActor(void *); /* matched callee */
 int getInteractorList(char *); /* matched callee */
 void *findInteractor(s32, s16);                      /* extern */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
-extern f64 D_80092650;
+extern f64 kF64Hundred_ActorSpeedScale;
 
 /* Script command: sets the value of the interactor whose id is on the script stack, scaled by 1/100. */
 void scriptSetInteractorValue(void *obj, M2C_UNK script) {
@@ -31,6 +31,6 @@ void scriptSetInteractorValue(void *obj, M2C_UNK script) {
 
     interactors = getInteractorList(M2C_FIELD(obj, s8 **, 0xAC));
     actor = getActor(findInteractor(interactors, scriptStackTop(script, 2)));
-    setActorSpeed(M2C_FIELD(actor, M2C_UNK **, 4), (f32) ((f64) (f32) scriptStackTop(script, 3) / D_80092650));
+    setActorSpeed(M2C_FIELD(actor, M2C_UNK **, 4), (f32) ((f64) (f32) scriptStackTop(script, 3) / kF64Hundred_ActorSpeedScale));
 }
 

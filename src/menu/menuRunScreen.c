@@ -10,7 +10,7 @@ s32 resetMenuCursor(void);
 s32 runStage(s32, s32, s32);
 s32 hideMenuBlips(s32);
 s32 waitGfxTaskAcks(void);
-extern s32 menuHeaderIcon;
+extern s32 menuHeaderIcons;
 extern s32 menuItemIcons[];
 extern s32 menuDefs;
 
@@ -25,7 +25,7 @@ void menuRunScreen(s16 menuIndex, s16 itemIndex) {
     setLastMenuPart((s8)itemIndex);
     i = 0;
     waitGfxTaskAcks();
-    hideMenuBlips((s32)&menuHeaderIcon);
+    hideMenuBlips((s32)&menuHeaderIcons);
     for (i = 0; i < 5; i++) {
         hideMenuBlips(menuItemIcons[i]);
     }

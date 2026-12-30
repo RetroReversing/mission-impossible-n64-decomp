@@ -14,7 +14,7 @@ typedef struct Msg {
     struct Msg *subs;
 } Msg;
 extern Rect16 settingsRects[];
-extern Icon settingsIcons[];
+extern Icon settingsMenuBlips[];
 extern Ent8 settingsItems[];
 extern Msg menuItems[];
 extern u8 menuPartIndex;
@@ -61,11 +61,11 @@ static inline u16 itemText(s32 menu, s32 item) { return menuItems[menu].subs[ite
     msg = -1;
     gfxClearZBuffer(&g);
     gfxClearColorBuffer(&g);
-    drawBlip(&g, settingsIcons[16].id, 0xFF);
-    drawBlip(&g, settingsIcons[17].id, 0xFF);
-    drawBlip(&g, settingsIcons[6].id, 0xFF);
-    setBlipPos(settingsIcons[7].id, settingsRects[selIndex].x0, settingsRects[selIndex].y0);
-    drawBlip(&g, settingsIcons[7].id, 0xFF);
+    drawBlip(&g, settingsMenuBlips[16].id, 0xFF);
+    drawBlip(&g, settingsMenuBlips[17].id, 0xFF);
+    drawBlip(&g, settingsMenuBlips[6].id, 0xFF);
+    setBlipPos(settingsMenuBlips[7].id, settingsRects[selIndex].x0, settingsRects[selIndex].y0);
+    drawBlip(&g, settingsMenuBlips[7].id, 0xFF);
     pollPadButtons();
     keys = getMenuDirsHeld();
     if (keys & 0x10) {

@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
 #line 1 "func.c"
 extern s32 pathGridWidth;
-extern f64 D_80091268;
+extern f64 kPathNeighborAngleLimit;
 extern u8 *pathCellFlagGrid;
 
 /* Returns the path cell next to cell in the 45-degree direction given by angle (degrees),
@@ -49,7 +49,7 @@ s32 getPathNeighbor(u16 cell, f32 angle, s32 flagMask) {
         }
         return -1;
     }
-    if (D_80091268 <= (f64) angle) {
+    if (kPathNeighborAngleLimit <= (f64) angle) {
         s32 rowCell;
         rowCell = (u16) cell - pathGridWidth;
         if (pathCellFlagGrid[rowCell] & flagMask) {

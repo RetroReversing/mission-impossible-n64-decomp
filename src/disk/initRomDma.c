@@ -21,7 +21,7 @@ void osCreateMesgQueue(void *, s32, s32); /* matched callee */
 s32 taskAlloc(s32);                             /* extern */
 M2C_UNK osCreatePiManager(M2C_UNK, M2C_UNK *, s32, s32); /* extern */
 extern M2C_UNK romDmaQueue;
-extern s32 romDmaDoneMsg;
+extern s32 romDmaDoneMsgSlot;
 extern M2C_UNK romPiCmdQueue;
 extern s32 romPiMsgBuf;
 
@@ -33,7 +33,7 @@ s32 initRomDma(s32 msgCount) {
     romPiMsgBuf = msgBuf;
     if (msgBuf != 0) {
         osCreatePiManager(0x96, &romPiCmdQueue, msgBuf, msgCount);
-        osCreateMesgQueue(&romDmaQueue, (s32) &romDmaDoneMsg, 1);
+        osCreateMesgQueue(&romDmaQueue, (s32) &romDmaDoneMsgSlot, 1);
     }
-    return romDmaDoneMsg != 0;
+    return romDmaDoneMsgSlot != 0;
 }

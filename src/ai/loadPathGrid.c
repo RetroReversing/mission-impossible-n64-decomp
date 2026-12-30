@@ -10,7 +10,7 @@ extern s32 pathGridHeight;
 extern void *pathNodes;
 extern void *pathNodeIndex;
 extern s32 aiSightRange;
-extern s8 blockedMask;
+extern s8 pathBlockedMask;
 extern Grid pathGridOriginX;
 extern s32 pathMaxNodes;
 extern s32 pathMaxStep;
@@ -31,7 +31,7 @@ void loadPathGrid(s32 bankId) {
     pathGridWidth = pathGridOriginX.w;
     pathGridHeight = pathGridOriginX.h;
     aiSightRange = pathGridOriginX.size * pathGridOriginX.size;
-    blockedMask = 0x2A;
+    pathBlockedMask = 0x2A;
     if (pathGridOriginX.size >= 0x3D) pathMaxStep = 4; else pathMaxStep = 8;
     taskPoolFree(base);
 }

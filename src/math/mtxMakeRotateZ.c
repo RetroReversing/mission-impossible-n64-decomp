@@ -21,15 +21,15 @@ extern f32 m2c_fbits;
 f32 cosRad(f32);                             /* extern */
 f32 sinRad(f32);                             /* extern */
 M2C_UNK guMtxIdentF(void *);                        /* extern */
-extern f64 D_800917A0;
-extern f64 D_800917A8;
+extern f64 kPiDoubleMtxMakeRotateZ;
+extern f64 kAngle180DoubleMtxMakeRotateZ;
 
 /* Builds a matrix that rotates about the Z axis by the given angle in degrees. */ void mtxMakeRotateZ(void *mtx, f32 degrees) {
     f32 rad;
     f32 cosine;
     f32 sine;
 
-    rad = (f32) (((f64) degrees * D_800917A0) / D_800917A8);
+    rad = (f32) (((f64) degrees * kPiDoubleMtxMakeRotateZ) / kAngle180DoubleMtxMakeRotateZ);
     sine = sinRad(rad);
     cosine = cosRad(rad);
     guMtxIdentF(mtx);

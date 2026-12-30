@@ -5,8 +5,8 @@ typedef struct { u16 m0; u16 m2; u16 m4; s16 m6; s16 m8; s16 mA; s16 mC; u16 mE;
 typedef struct { s16 id; s16 pad[2]; } Item;
 typedef struct { u8 pad[0x44]; f32 m44; } Body;
 typedef struct { u8 pad[0xBC8]; Body *mBC8; } Disp;
-extern Item selectMenuItems[];
-extern s16 D_80089DF2;
+extern Item selectMenuBlips[];
+extern s16 selectMenuIconBlip;
 extern u8 menuButtonLatch;
 typedef struct { f32 x, y, z; } Vec;
 extern Vec cameras;
@@ -65,7 +65,7 @@ static inline u8 ready(void) {
 }
 
 /* Runs the select menu until the player confirms or cancels. arg0 == 1 shows the icon from
- * D_80089DF2 instead of the item list; arg0 == 2 returns the pressed buttons on confirm.
+ * selectMenuIconBlip instead of the item list; arg0 == 2 returns the pressed buttons on confirm.
  * Returns 1 when a choice ends the menu, else the pressed buttons (arg0 == 2) or 0. */
 s32 runSelectMenu(s16 arg0) {
     Info *item;
@@ -91,7 +91,7 @@ s32 runSelectMenu(s16 arg0) {
     setGfxClearColor(1);
     arg0 = 0;
     moveMenuCursor(&arg0, &item, 1, 1);
-    showMenuBlips(selectMenuItems);
+    showMenuBlips(selectMenuBlips);
     finished = 0;
     count = menuCountItems(1);
     timerStart(1, 4);
@@ -113,10 +113,10 @@ s32 runSelectMenu(s16 arg0) {
             gfxClearZBuffer(&dl);
             gfxClearColorBuffer(&dl);
             emitCameraMatrices(&dl, 0, 0, &scale, 0, 0, 60.0f);
-            drawBlip(&dl, selectMenuItems[0].id, 0xFF);
-            drawBlip(&dl, selectMenuItems[1].id, 0xFF);
-            drawBlip(&dl, selectMenuItems[2].id, 0xFF);
-            drawSlotPips(&dl, selectMenuItems[3].id, count, selectMenuItems[4].id, arg0);
+            drawBlip(&dl, selectMenuBlips[0].id, 0xFF);
+            drawBlip(&dl, selectMenuBlips[1].id, 0xFF);
+            drawBlip(&dl, selectMenuBlips[2].id, 0xFF);
+            drawSlotPips(&dl, selectMenuBlips[3].id, count, selectMenuBlips[4].id, arg0);
             PKT(dl, 0xED0A8164, 0x1C02E8);
             buildModelDl(&dl, dispObj);
             if (fade >= 0xA) {
@@ -134,7 +134,7 @@ s32 runSelectMenu(s16 arg0) {
             setTextColor(0x54, 0x74, 0xFE);
             setTextAlpha(~fade);
             if (iconMode) {
-                drawBlip(&dl, D_80089DF2, 0xFF);
+                drawBlip(&dl, selectMenuIconBlip, 0xFF);
             } else {
                 scrollTextBox(&dl, addMenuOffset(textHandle, item->m10), &scrollPos, 0x79, 0x59, 0x99, 0x54);
                 PKT(dl, 0xED000000, 0x5003C0);
@@ -151,7 +151,7 @@ s32 runSelectMenu(s16 arg0) {
                     waitGfxTaskAcks();
                     freeActorWithBody(dispObj);
                     freeMenuTasks(textHandle);
-                    hideMenuBlips(selectMenuItems);
+                    hideMenuBlips(selectMenuBlips);
                     freeCachesForHeap();
                     return 1;
                 }
@@ -161,7 +161,7 @@ s32 runSelectMenu(s16 arg0) {
                     waitGfxTaskAcks();
                     freeActorWithBody(dispObj);
                     freeMenuTasks(textHandle);
-                    hideMenuBlips(selectMenuItems);
+                    hideMenuBlips(selectMenuBlips);
                     freeCachesForHeap();
                     if (returnPad) {
                         return pressed;

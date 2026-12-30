@@ -20,8 +20,8 @@ extern f32 m2c_fbits;
 
 void alSynSetPitch(void *, void *, f32); /* matched callee */
 f32 approxSpecialFunc(f32); /* matched callee */
-extern f64 D_80092F70;
-extern f64 D_80092F78;
+extern f64 f64SemitoneToOctave;
+extern f64 f64PitchMaxClamp;
 extern s32 audioVoices;
 extern M2C_UNK audioSynth;
 
@@ -62,8 +62,8 @@ typedef struct {
     pitch += pitchDelta + ((Rec_func_800708C8_arg0 *) voice)->m20;
     if (pitch != (((Rec_func_800708C8_arg0 *) voice)->m24)) {
         (((Rec_func_800708C8_arg0 *) voice)->m24) = pitch;
-        pitch = approxSpecialFunc((f32) ((f64) pitch * D_80092F70));
-        if (D_80092F78 < (f64) pitch) {
+        pitch = approxSpecialFunc((f32) ((f64) pitch * f64SemitoneToOctave));
+        if (f64PitchMaxClamp < (f64) pitch) {
             pitch = 2.0f;
             (((Rec_func_800708C8_arg0 *) voice)->mB3) = 0;
         }

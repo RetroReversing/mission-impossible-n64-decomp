@@ -23,7 +23,7 @@ M2C_UNK getControllerStick(M2C_UNK, s8 *, s8 *);         /* extern */
 u16 getFirstPadButtons();                                /* extern */
 extern s32 osTvType;
 extern u16 menuDirsHeld;
-extern s16 menuDirsPressed;
+extern s16 menuButtonsPressed;
 extern u32 menuRepeatFrame;
 
 /* Reads the stick each frame into menu direction bits (held and newly pressed); a direction stays repeat-blocked for a short time after it changes. */ void pollMenuDirections(void) {
@@ -55,6 +55,6 @@ extern u32 menuRepeatFrame;
     }
     prevHeld = menuDirsHeld;
     menuDirsHeld = held;
-    menuDirsPressed = held & ~prevHeld;
+    menuButtonsPressed = held & ~prevHeld;
 }
 

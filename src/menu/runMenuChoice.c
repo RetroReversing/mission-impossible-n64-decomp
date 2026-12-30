@@ -17,7 +17,7 @@ s32 submitGfxTask(s32);
 s32 waitGfxTaskAcks(void);
 s32 gfxClearColorBuffer(s32 *);
 s32 setCurFont(s32);
-extern s32 menuBlipX0;
+extern s32 descMenuBlips;
 
 /* Runs a menu until a button is pressed or the idle timer runs out, then animates it out.
  * Returns 1 for confirm, -1 for back (mode 2 only) and 0 for cancel or timeout. */
@@ -34,7 +34,7 @@ s8 runMenuChoice(s16 mode) {
     phase = 0;
     selection = 0;
     anim = 0;
-    showMenuBlips(&menuBlipX0);
+    showMenuBlips(&descMenuBlips);
     setCurFont(getDefaultFont());
     timerStart(2, 500);
     while (1) {
@@ -65,7 +65,7 @@ s8 runMenuChoice(s16 mode) {
     }
     waitGfxTaskAcks();
     setMenuButtonLatch(1);
-    hideMenuBlips(&menuBlipX0);
+    hideMenuBlips(&descMenuBlips);
     freeMenuTasks(menu);
     return result;
 }

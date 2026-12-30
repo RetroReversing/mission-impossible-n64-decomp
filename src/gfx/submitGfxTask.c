@@ -28,7 +28,7 @@ void *getSchedCmdQueue(void);
 s32 osSendMesg(void *, void *, s32);
 void osWritebackDCache(void *, s32);
 extern u8 rspBootUcodeImage[];
-extern u8 D_80083F30[];
+extern u8 gfxUcodeText[];
 extern u8 *gfxOutputBuffer;
 extern void *gfxYieldDataAligned;
 extern u32 gfxMaxDlWords;
@@ -61,7 +61,7 @@ void submitGfxTask(Gfx_ *dl) {
     task->list.type = 1;
     task->list.flags = 0;
     task->list.ucode_boot = rspBootUcodeImage;
-    task->list.ucode_boot_size = (s32) D_80083F30 - (s32) rspBootUcodeImage;
+    task->list.ucode_boot_size = (s32) gfxUcodeText - (s32) rspBootUcodeImage;
     task->list.ucode = gfxBufferPtr0;
     task->list.ucode_data = gfxBufferPtr1;
     task->list.ucode_data_size = 0x800;

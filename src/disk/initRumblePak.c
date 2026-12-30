@@ -28,7 +28,7 @@ extern M2C_UNK padMsgQueue;
 extern M2C_UNK padSyncQueue;
 extern M2C_UNK padSlots;
 extern u8 rumblePakMask;
-extern M2C_UNK rumbleInitResult;
+extern M2C_UNK rumblePakInitResult;
 
 /* Initialises the rumble pak on a controller channel if the rumble mask has it and it exists, syncing with the pad thread around the setup. */ void initRumblePak(s32 channel) {
     M2C_UNK msg;
@@ -41,7 +41,7 @@ extern M2C_UNK rumbleInitResult;
             osRecvMesg(&padSyncQueue, &msg, 1);
         }
         motor = (void *)((idx * 0x68)); motor = (void *)((char *)motor + (s32)(&padSlots));
-        *(&rumbleInitResult + idx) = osMotorInit(&padMsgQueue, motor, idx);
+        *(&rumblePakInitResult + idx) = osMotorInit(&padMsgQueue, motor, idx);
         osMotorStop(motor);
         if (padSyncEnabled != 0) {
             osSendMesg(&padSyncQueue, 0, 0);

@@ -21,9 +21,9 @@ extern f32 m2c_fbits;
 M2C_UNK updateShooterAim(M2C_UNK);                     /* extern */
 extern void *shooterObj;
 extern void *sightObj;
-extern f32 sightAngle;
-extern void *aimObj;
-extern f32 aimAngle;
+extern f32 shooterSightPitch;
+extern void *shooterAimMarkerObj;
+extern f32 shooterAimPitch;
 
 typedef struct {
     char pad0[0x18];
@@ -57,9 +57,9 @@ typedef struct {
     (((Rec_func_8003D7C8_arg1 *) aim)->m44) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m44);
     (((Rec_func_8003D7C8_arg1 *) aim)->m18) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m18);
     sightObj = sight;
-    aimObj = aim;
-    sightAngle = 85.0f;
-    aimAngle = 85.0f;
+    shooterAimMarkerObj = aim;
+    shooterSightPitch = 85.0f;
+    shooterAimPitch = 85.0f;
     (((Rec_func_8003D7C8_arg1 *) aim)->m20) = (f32) (((Rec_func_8003D7C8_D_80093D58 *) shooterObj)->m20);
     updateShooterAim(0);
 }

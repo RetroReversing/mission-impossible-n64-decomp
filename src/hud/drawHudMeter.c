@@ -19,9 +19,9 @@ extern u8 menuCursorMax;
 extern u8 timerRunning;
 extern s16 hudMeterFrame;
 extern u8 hudMeterCycleDone;
-extern s16 D_80093A80;
-extern s16 D_80093A82;
-extern s16 D_80093A84;
+extern s16 hudMeterTargetX;
+extern s16 hudMeterPrevPos;
+extern s16 hudMeterDrawX;
 extern u32 messageExpireFrame;
 extern u32 timerBaseFrame;
 
@@ -81,13 +81,13 @@ void drawHudMeter(void *arg0) {
     drawFillRect(arg0, 0x3C, 0xDA, 0x123, 0xDC, 0xFF, 0, 0, 0x4B);
     if (testPlayerFlag(0x20) || objHasFlagBits(getPlayer(), 0x40) || hudMeterCycleDone == 0) {
         hudMeterCycleDone = 0;
-        D_80093A80 = getMenuCursor() * 231 / menuCursorMax;
-        offset = D_80093A82 - D_80093A80;
+        hudMeterTargetX = getMenuCursor() * 231 / menuCursorMax;
+        offset = hudMeterPrevPos - hudMeterTargetX;
         offset = hudMeterFrame * (offset / 4) - 0x3C;
-        D_80093A84 = D_80093A82 - offset;
-        drawRadarBlip(arg0, 0x39, 0x3C, 0xD9, D_80093A84, 0xDD, 0xFF);
+        hudMeterDrawX = hudMeterPrevPos - offset;
+        drawRadarBlip(arg0, 0x39, 0x3C, 0xD9, hudMeterDrawX, 0xDD, 0xFF);
         radarLoadBlip(hudMeterFrame + 0x6F);
-        setBlipPos(hudMeterFrame + 0x6F, D_80093A84 - 8, 0xD2);
+        setBlipPos(hudMeterFrame + 0x6F, hudMeterDrawX - 8, 0xD2);
         drawBlip(arg0, hudMeterFrame + 0x6F, 0xFF);
         if (osTvType != 0) {
             ticks = (getFrameCount() - timerBaseFrame) / 6;
@@ -99,16 +99,16 @@ void drawHudMeter(void *arg0) {
             if (hudMeterFrame >= 4) {
                 hudMeterFrame = 0;
                 hudMeterCycleDone = 1;
-                D_80093A82 = D_80093A80;
+                hudMeterPrevPos = hudMeterTargetX;
             }
             timerBaseFrame = getFrameCount();
             timerRunning = 1;
         }
     } else {
-        D_80093A82 = D_80093A80 = getMenuCursor() * 231 / menuCursorMax;
-        drawRadarBlip(arg0, 0x39, 0x3C, 0xD9, (s16)(D_80093A80 + 0x3C), 0xDD, 0xFF);
+        hudMeterPrevPos = hudMeterTargetX = getMenuCursor() * 231 / menuCursorMax;
+        drawRadarBlip(arg0, 0x39, 0x3C, 0xD9, (s16)(hudMeterTargetX + 0x3C), 0xDD, 0xFF);
         radarLoadBlip(hudMeterFrame + 0x15);
-        setBlipPos(hudMeterFrame + 0x15, D_80093A80 + 0x34, 0xD3);
+        setBlipPos(hudMeterFrame + 0x15, hudMeterTargetX + 0x34, 0xD3);
         drawBlip(arg0, hudMeterFrame + 0x15, 0xFF);
         if (osTvType != 0) {
             ticks = (getFrameCount() - timerBaseFrame) / 6;

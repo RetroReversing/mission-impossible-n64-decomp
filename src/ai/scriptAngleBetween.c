@@ -24,7 +24,7 @@ int getInteractorList(char *); /* matched callee */
 f32 wrapAngleDeg(f32); /* matched callee */
 s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 f32 atan2Rad(f32, f32);                        /* extern */
-extern f64 D_800922D0;
+extern f64 kF64Pi_AngleDegrees;
 
 /* Script command helper: returns the heading in degrees, wrapped, from the object at stack top-3 to the object at
  * stack top-2, measured on the x/z plane. */
@@ -39,5 +39,5 @@ s16 scriptAngleBetween(void *owner, M2C_UNK scriptStack) {
     actorA = getActor((void *)findInteractor(interactorList, (s32) scriptStackTop(scriptStack, 2)));
     interactorListB = getInteractorList(M2C_FIELD(owner, s8 **, 0xAC));
     temp_v0 = (void *)getActor((void *)findInteractor(interactorListB, (s32) scriptStackTop(scriptStack, 3)));
-    return (s16) (s32) wrapAngleDeg((f32) ((f64) (atan2Rad(M2C_FIELD(actorA, f32 *, 0x18) - M2C_FIELD(temp_v0, f32 *, 0x18), M2C_FIELD(actorA, f32 *, 0x20) - M2C_FIELD(temp_v0, f32 *, 0x20)) * 180.0f) / D_800922D0));
+    return (s16) (s32) wrapAngleDeg((f32) ((f64) (atan2Rad(M2C_FIELD(actorA, f32 *, 0x18) - M2C_FIELD(temp_v0, f32 *, 0x18), M2C_FIELD(actorA, f32 *, 0x20) - M2C_FIELD(temp_v0, f32 *, 0x20)) * 180.0f) / kF64Pi_AngleDegrees));
 }

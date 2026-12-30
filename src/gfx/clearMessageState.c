@@ -29,14 +29,14 @@ extern s32 messageSrc;
 extern s8 timedMessageActive;
 extern s32 subtitleExpireFrame;
 extern s32 timedMessageExpire;
-extern s32 subtitleText;
+extern s32 subtitleTextPtr;
 
 /* Switches back to the debug font and clears the subtitle and message state. The
  * font data itself is left loaded (see resetMessageState). */
 void clearMessageState(void) {
     setCurFont(debugFont);
     messageSrc = 0;
-    subtitleText = 0;
+    subtitleTextPtr = 0;
     subtitleNext = 0;
     timedMessageActive = 0;
     subtitleExpireFrame = 0;

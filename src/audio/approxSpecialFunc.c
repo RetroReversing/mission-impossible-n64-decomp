@@ -17,20 +17,20 @@
 /* identical to func_800CFC98 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FD10C in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in approxSpecialFunc in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern f64 D_80092F88;
-extern f64 D_80092F90;
-extern f64 D_80092F98;
-extern f64 D_80092FA0;
-extern f64 D_80092FA8;
-extern f64 D_80092FB0;
-extern f64 D_80092FB8;
-extern f64 D_80092FC0;
-extern f64 D_80092FC8;
-extern f64 D_80092FD0;
-extern f64 D_80092FD8;
-extern f64 D_80092FE0;
-extern f64 D_80092FE8;
-extern f64 D_80092FF0;
+extern f64 f64Ln2Approx;
+extern f64 f64ExpSeriesCoef2;
+extern f64 f64ApproxSpecialCoef3;
+extern f64 f64ApproxDenomX4Coef;
+extern f64 f64ApproxSpecialOne;
+extern f64 f64ApproxSpecialCoef5;
+extern f64 f64ApproxDenomX6Coef;
+extern f64 f64Ln2ApproxAlt;
+extern f64 f64ExpSeriesCoef2Alt;
+extern f64 f64ApproxPolyX3Coef;
+extern f64 f64ApproxPolyX4Coef;
+extern f64 f64ApproxPolyOne;
+extern f64 f64ApproxPolyX5Coef;
+extern f64 f64ApproxPolyX6Coef;
 /* Approximates a special function of x with polynomials: returns 1 at x == 0, a degree-6 polynomial
  * in x for x > 0, and 1 / (degree-6 polynomial in |x|) for x < 0. */
 /* Polynomial approximation of a special function: 1 at x == 0, a degree-6 polynomial for x > 0, and 1 / polynomial(|x|) for x < 0. */ /* Polynomial approximation of a special function: 1 at x == 0, a degree-6 polynomial for x > 0, and 1 / polynomial(|x|) for x < 0. */ f32 approxSpecialFunc(f32 x)
@@ -44,13 +44,13 @@ extern f64 D_80092FF0;
   if (x > 0.0f)
   {
     x2 = x * x;
-    return x * D_80092FC0 + D_80092FE0 + x2 * D_80092FC8 + (x2 * x) * D_80092FD0
-         + (x2 * x2) * D_80092FD8 + ((x2 * x2) * x) * D_80092FE8 + ((x2 * x2) * x2) * D_80092FF0;
+    return x * f64Ln2ApproxAlt + f64ApproxPolyOne + x2 * f64ExpSeriesCoef2Alt + (x2 * x) * f64ApproxPolyX3Coef
+         + (x2 * x2) * f64ApproxPolyX4Coef + ((x2 * x2) * x) * f64ApproxPolyX5Coef + ((x2 * x2) * x2) * f64ApproxPolyX6Coef;
   }
   x = -x;
   x2 = x * x;
   x4 = x2 * x2;
-  return D_80092FA8 / (x * D_80092F88 + D_80092FA8 + x2 * D_80092F90 + (x2 * x) * D_80092F98
-         + x4 * D_80092FA0 + (x4 * x) * D_80092FB0 + (x4 * x2) * D_80092FB8);
+  return f64ApproxSpecialOne / (x * f64Ln2Approx + f64ApproxSpecialOne + x2 * f64ExpSeriesCoef2 + (x2 * x) * f64ApproxSpecialCoef3
+         + x4 * f64ApproxDenomX4Coef + (x4 * x) * f64ApproxSpecialCoef5 + (x4 * x2) * f64ApproxDenomX6Coef);
 }
 

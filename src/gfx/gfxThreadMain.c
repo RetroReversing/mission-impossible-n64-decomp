@@ -8,14 +8,14 @@ extern s8 gfxFrameDone;
 extern volatile u8 gfxTaskAck0[];
 extern u8 gfxTaskAck1;
 extern volatile s32 gfxFrameCount;
-extern s32 gfxScClient;
+extern s32 gfxSchedClient;
 extern s32 gfxMsgQueue;
 
 /* GFX thread entry point: registers with the scheduler, then handles graphics
  * messages forever (frame count, task acknowledgements and the done callback). */
 void gfxThreadMain(void) {
     s16 *msg = NULL;
-    osScAddClient(getScheduler(), &gfxScClient, (s32) &gfxMsgQueue);
+    osScAddClient(getScheduler(), &gfxSchedClient, (s32) &gfxMsgQueue);
     for (;;) {
         osRecvMesg(&gfxMsgQueue, &msg, 1);
         switch (*msg) {

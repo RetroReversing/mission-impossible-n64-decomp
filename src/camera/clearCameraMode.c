@@ -5,8 +5,8 @@ typedef struct { Vec3F at; u8 pad0C[0x8C]; Vec3F eye; } CamView;
 typedef struct { u16 *a; u16 *b; } CamPath;
 typedef struct { s32 unk0; s32 unk4; } Act;
 extern CamPath *camTrackState;
-extern f64 D_80091350;
-extern f64 D_80091358;
+extern f64 kPiDoubleCopy11;
+extern f64 kCamYawOffset270Double;
 extern u16 camFlags;
 extern u16 camFollowSuppressFlags;
 extern f32 camState, camPosY, camPosZ;
@@ -51,7 +51,7 @@ static inline u8 pred_b(void) { if ((camMode & 8) && camMode < 0x10 && camUseOve
                 camState = camDesiredX.at.x;
                 camPosY = camDesiredX.at.y;
                 camPosZ = camDesiredX.at.z;
-                camYaw = wrapAngleDeg(atan2Rad(camDesiredX.eye.z - camDesiredX.at.z, camDesiredX.at.x - camDesiredX.eye.x) * 180.0f / D_80091350 + D_80091358);
+                camYaw = wrapAngleDeg(atan2Rad(camDesiredX.eye.z - camDesiredX.at.z, camDesiredX.at.x - camDesiredX.eye.x) * 180.0f / kPiDoubleCopy11 + kCamYawOffset270Double);
                 taskPoolFree(camTrackState);
             }
             camTrackState = NULL;

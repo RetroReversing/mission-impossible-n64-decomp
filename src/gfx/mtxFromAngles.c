@@ -21,8 +21,8 @@ extern f32 m2c_fbits;
 f32 cosRad(f32);                             /* extern */
 f32 sinRad(f32);                             /* extern */
 M2C_UNK guMtxIdentF(void *);                        /* extern */
-extern f64 D_80091770;
-extern f64 D_80091778;
+extern f64 kPiDoubleMtxFromAngles;
+extern f64 kF64Deg180MtxFromAngles;
 
 /* Builds a 4x4 rotation matrix from two angles (in the game's angle units), with the angles converted to radians first. */ void mtxFromAngles(void *mtx, f32 angleX, f32 angleY) {
     f32 radX;
@@ -32,8 +32,8 @@ extern f64 D_80091778;
     f32 cosX;
     f32 sinX;
 
-    radX = (f32) (((f64) angleX * D_80091770) / D_80091778);
-    radY = (f32) (((f64) angleY * D_80091770) / D_80091778);
+    radX = (f32) (((f64) angleX * kPiDoubleMtxFromAngles) / kF64Deg180MtxFromAngles);
+    radY = (f32) (((f64) angleY * kPiDoubleMtxFromAngles) / kF64Deg180MtxFromAngles);
     sinX = sinRad(radX);
     cosX = cosRad(radX);
     sinY = sinRad(radY);

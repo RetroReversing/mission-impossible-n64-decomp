@@ -14,16 +14,16 @@ extern u8 padSyncEnabled;
 extern u8 padMsgQueue[];
 extern PadRec padData[];
 extern u8 padSyncQueue[];
-extern u8 D_800A2B98[];
-extern u8 D_800A2BA0[];
+extern u8 padSyncMsgBuf[];
+extern u8 motorThreadBlock[];
 extern u8 motorThreadStarted;
 extern PfsRec padSlots[];
 extern u8 rumblePakMask;
 extern u8 badPakMask;
 extern u8 pakInitDone;
-extern s32 rumbleInitResult[];
+extern s32 rumblePakInitResult[];
 extern u8 rumbleMsgQ[];
-extern u8 D_800A3128[];
+extern u8 rumbleMsgBuf[];
 extern void pakStatusThread(void *);
 
 /* Initialises the controller paks once: detects each pad's pak, starts rumble paks, records the masks of rumble and bad paks, and starts the motor thread if needed. */ void initControllerPaks(void) {
@@ -34,7 +34,7 @@ extern void pakStatusThread(void *);
     s32 result;
 
     if (pakInitDone == 0) {
-        osCreateMesgQueue(padSyncQueue, D_800A2B98, 1);
+        osCreateMesgQueue(padSyncQueue, padSyncMsgBuf, 1);
         osSendMesg(padSyncQueue, 0, 0);
     }
     padSyncEnabled = 1;
@@ -44,16 +44,16 @@ extern void pakStatusThread(void *);
     for (i = 0, padBit = 1; i < numControllers; i++, padBit <<= 1) {
         if (padData[i].errno == 0) {
             result = osPfsInitPak(padMsgQueue, &padSlots[i], i);
-            rumbleInitResult[i] = result;
+            rumblePakInitResult[i] = result;
             if (result == 0 || (result != 1 && result != 0xA && result != 0xB)) {
                 badPakMask = padBit | badPakMask;
             } else {
-                prevErr = rumbleInitResult[i];
-                rumbleInitResult[i] = osMotorInit(padMsgQueue, &padSlots[i], i);
-                if (rumbleInitResult[i] == 0) {
+                prevErr = rumblePakInitResult[i];
+                rumblePakInitResult[i] = osMotorInit(padMsgQueue, &padSlots[i], i);
+                if (rumblePakInitResult[i] == 0) {
                     rumblePakMask = padBit | rumblePakMask;
                 } else if (prevErr == 0xA) {
-                    rumbleInitResult[i] = prevErr;
+                    rumblePakInitResult[i] = prevErr;
                     badPakMask = padBit | badPakMask;
                 }
             }
@@ -63,9 +63,9 @@ extern void pakStatusThread(void *);
         osSendMesg(padSyncQueue, 0, 0);
     }
     if ((rumblePakMask != 0) && (motorThreadStarted == 0)) {
-        osCreateMesgQueue(rumbleMsgQ, D_800A3128, 1);
-        osCreateThread(D_800A2BA0, 8, pakStatusThread, 0, &motorThreadStarted, 0xA);
-        osStartThread(D_800A2BA0);
+        osCreateMesgQueue(rumbleMsgQ, rumbleMsgBuf, 1);
+        osCreateThread(motorThreadBlock, 8, pakStatusThread, 0, &motorThreadStarted, 0xA);
+        osStartThread(motorThreadBlock);
         motorThreadStarted = 1;
     }
     pakInitDone = 1;

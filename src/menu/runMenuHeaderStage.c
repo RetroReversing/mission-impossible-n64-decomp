@@ -11,7 +11,7 @@ typedef struct Msg {
     s32 unkC;
     struct Msg *subs;
 } Msg;
-extern Icon menuHeaderIcon[];
+extern Icon menuHeaderIcons[];
 extern Icon *menuItemIcons[];
 extern s16 menuIconFrame;
 extern u32 menuIconNextTick;
@@ -66,9 +66,9 @@ u8 runMenuHeaderStage(Msg *items, s16 itemIdx, s16 subY, u8 subFlags, u8 *first)
         menuOpenTick = 0;
         playSoundAt(0x50, 0, 0);
     }
-    drawBlip(&dl, menuHeaderIcon[5].id, 0xFF);
-    drawBlip(&dl, menuHeaderIcon[6].id, 0xFF);
-    drawBlip(&dl, menuHeaderIcon[7].id, 0xFF);
+    drawBlip(&dl, menuHeaderIcons[5].id, 0xFF);
+    drawBlip(&dl, menuHeaderIcons[6].id, 0xFF);
+    drawBlip(&dl, menuHeaderIcons[7].id, 0xFF);
     switch (menuOpenStage) {
     case 0:
         if (menuOpenStep < 2 || itemIdx > menuFindNextItem(items)) {
@@ -89,14 +89,14 @@ u8 runMenuHeaderStage(Msg *items, s16 itemIdx, s16 subY, u8 subFlags, u8 *first)
                 finished = 0;
             } else if (menuOpenStep == 2) {
                 OPENING(0xCC, 0x4A, 0x10C, 0xA8);
-                drawBlip(&dl, menuHeaderIcon[8].id, 0xFF);
+                drawBlip(&dl, menuHeaderIcons[8].id, 0xFF);
                 drawMenuBox(&dl, 0xCC, 0x4A, 0x10C, 0xA8, 0x1E, 0x1E, 0xFF, 0xF);
                 PKT(0xED000000, 0x5003C0);
                 if (menuOpenTick++ >= 3) {
                     menuOpenStep++;
                 }
             } else if (menuOpenStep > 2) {
-                drawBlip(&dl, menuHeaderIcon[8].id, 0xFF);
+                drawBlip(&dl, menuHeaderIcons[8].id, 0xFF);
                 drawMenuBox(&dl, 0xCC, 0x4A, 0x10C, 0xA8, 0x1E, 0x1E, 0xFF, 0xF);
                 menuOpenStep = 50;
             }
@@ -107,7 +107,7 @@ u8 runMenuHeaderStage(Msg *items, s16 itemIdx, s16 subY, u8 subFlags, u8 *first)
         break;
     case 1:
         OPENING(0xCC, 0x4A, 0x10C, 0xA8);
-        drawBlip(&dl, menuHeaderIcon[itemIdx].id, 0xFF);
+        drawBlip(&dl, menuHeaderIcons[itemIdx].id, 0xFF);
         OPENING(0x32, 0x4B, 0xC1, 0xA6);
         drawFillRect(&dl, 0x32, 0x4B, 0xC1, 0xA6, 0, 0, 0, 0xAA);
         PKT(0xED000000, 0x5003C0);
@@ -117,7 +117,7 @@ u8 runMenuHeaderStage(Msg *items, s16 itemIdx, s16 subY, u8 subFlags, u8 *first)
         }
         break;
     default:
-        drawBlip(&dl, menuHeaderIcon[n].id, 0xFF);
+        drawBlip(&dl, menuHeaderIcons[n].id, 0xFF);
         drawFillRect(&dl, 0x32, 0x4B, 0xC1, 0xA6, 0, 0, 0, 0xAA);
         break;
     }

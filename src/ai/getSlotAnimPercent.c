@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80092140;
+extern f64 kF64Hundred_SlotAnimPercent;
 extern s32 animInfos;
 
 /* Finds the object slot whose id matches slotId and returns its animation progress as a 0-100 percent, mirrored when the slot's direction is negative. Returns -1 if no slot matches. */ s16 getSlotAnimPercent(void *obj, s32 slotId) {
@@ -46,10 +46,10 @@ extern s32 animInfos;
     {
         slot = obj + 0xA8;
 block_6:
-        percent = (f32) (((f64) M2C_FIELD(slot, f32 *, 0xC) * D_80092140) / (f64) (f32) (M2C_FIELD(((M2C_FIELD(slot, u16 *, 4) * 0xC) + animInfos), u16 *, 2) - 1));
+        percent = (f32) (((f64) M2C_FIELD(slot, f32 *, 0xC) * kF64Hundred_SlotAnimPercent) / (f64) (f32) (M2C_FIELD(((M2C_FIELD(slot, u16 *, 4) * 0xC) + animInfos), u16 *, 2) - 1));
         if (M2C_FIELD(slot, f32 *, 8) < 0.0f)
         {
-            percent = (f32) (D_80092140 - (f64) percent);
+            percent = (f32) (kF64Hundred_SlotAnimPercent - (f64) percent);
         }
         result = (s16) (s32) percent;
     }

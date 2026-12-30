@@ -15,7 +15,7 @@ s32 waitGfxTaskAcks(void);
 void getControllerStick(s32, s8 *, s8 *);
 u16 getFirstPadButtons(void);
 extern s32 osTvType;
-extern s32 settingsIcons;
+extern s32 settingsMenuBlips;
 extern SettingsItem settingsItems[];
 extern u8 menuButtonLatch;
 
@@ -59,7 +59,7 @@ u8 runSettingsMenu(void) {
     }
     sel = 0;
     a = 0;
-    showMenuBlips(&settingsIcons);
+    showMenuBlips(&settingsMenuBlips);
     dirs = 0;
     time = getFrameCount();
     held = 0;
@@ -153,7 +153,7 @@ u8 runSettingsMenu(void) {
     }
     menuButtonLatch = 1;
     waitGfxTaskAcks();
-    hideMenuBlips(&settingsIcons);
+    hideMenuBlips(&settingsMenuBlips);
     return result;
 }
 

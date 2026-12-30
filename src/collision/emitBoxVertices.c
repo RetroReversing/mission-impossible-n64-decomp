@@ -2,11 +2,11 @@
 #line 1 "func.c"
 typedef struct { s16 x0, y0, z0, x1, y1, z1; } Box;
 typedef struct { s16 pos[3]; u16 flag; s16 uv[2]; u8 color[4]; } Vertex;
-extern s32 boxVertCount;
+extern s32 slotVertCount;
 
 /* Writes the eight corners of box as vertices, starting at *vertPtr, with texture
  * coordinates for each face. *vertPtr itself is not changed. Counts the vertices in
- * boxVertCount. */
+ * slotVertCount. */
 void emitBoxVertices(Vertex **vertPtr, Box *box) {
     Vertex *v = *vertPtr;
 
@@ -16,7 +16,7 @@ void emitBoxVertices(Vertex **vertPtr, Box *box) {
     v->flag = 0;
     v->uv[0] = 0;
     v->uv[1] = 0x3E0;
-    boxVertCount++;
+    slotVertCount++;
     v++;
 
     v->pos[0] = box->x1;
@@ -25,7 +25,7 @@ void emitBoxVertices(Vertex **vertPtr, Box *box) {
     v->flag = 0;
     v->uv[0] = 0x3E0;
     v->uv[1] = 0x3E0;
-    boxVertCount++;
+    slotVertCount++;
     v++;
 
     v->pos[0] = box->x1;
@@ -34,7 +34,7 @@ void emitBoxVertices(Vertex **vertPtr, Box *box) {
     v->flag = 0;
     v->uv[0] = 0x3E0;
     v->uv[1] = 0;
-    boxVertCount++;
+    slotVertCount++;
     v++;
 
     v->pos[0] = box->x0;
@@ -43,7 +43,7 @@ void emitBoxVertices(Vertex **vertPtr, Box *box) {
     v->flag = 0;
     v->uv[0] = 0;
     v->uv[1] = 0;
-    boxVertCount++;
+    slotVertCount++;
     v++;
 
     v->pos[0] = box->x0;
@@ -52,7 +52,7 @@ void emitBoxVertices(Vertex **vertPtr, Box *box) {
     v->flag = 0;
     v->uv[0] = 0x3E0;
     v->uv[1] = 0x3E0;
-    boxVertCount++;
+    slotVertCount++;
     v++;
 
     v->pos[0] = box->x1;
@@ -61,7 +61,7 @@ void emitBoxVertices(Vertex **vertPtr, Box *box) {
     v->flag = 0;
     v->uv[0] = 0;
     v->uv[1] = 0x3E0;
-    boxVertCount++;
+    slotVertCount++;
     v++;
 
     v->pos[0] = box->x1;
@@ -70,7 +70,7 @@ void emitBoxVertices(Vertex **vertPtr, Box *box) {
     v->flag = 0;
     v->uv[0] = 0;
     v->uv[1] = 0;
-    boxVertCount++;
+    slotVertCount++;
     v++;
 
     v->pos[0] = box->x0;
@@ -79,6 +79,6 @@ void emitBoxVertices(Vertex **vertPtr, Box *box) {
     v->flag = 0;
     v->uv[0] = 0x3E0;
     v->uv[1] = 0;
-    boxVertCount++;
+    slotVertCount++;
     v++;
 }

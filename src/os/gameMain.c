@@ -42,13 +42,13 @@ M2C_UNK gfxInit();                            /* extern */
 M2C_UNK initControllers(M2C_UNK);                     /* extern */
 M2C_UNK initControllerPaks();                            /* extern */
 extern s32 osTvType;
-extern M2C_UNK D_80083F30;
+extern M2C_UNK gfxUcodeText;
 extern M2C_UNK gfxInitDl;
-extern M2C_UNK D_800905E0;
+extern M2C_UNK gGfxBuffer1;
 extern M2C_UNK haltGame;
 
 /* Game entry point: brings up the video, graphics, controllers, audio and animation systems in order, then runs the prompt screen loop forever. */ void gameMain(void) {
-    setGfxBufferPtrs((s32) &D_80083F30, (s32) &D_800905E0);
+    setGfxBufferPtrs((s32) &gfxUcodeText, (s32) &gGfxBuffer1);
     setRomDmaMaxChunk(0x4000);
     initRomDma(0xC8);
     initScheduler((-(osTvType == 2) & 0x1E) | 2, 1);

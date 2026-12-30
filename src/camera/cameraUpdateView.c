@@ -22,8 +22,8 @@ f32 tanRadians(f32);                             /* extern */
 M2C_UNK normalizeVec3(void *);                      /* extern */
 extern u8 aspectRatioIdx;
 extern u8 cachedAspectRatioIdx;
-extern f64 D_800913C0;
-extern f64 D_800913C8;
+extern f64 kPiDoubleCopy15;
+extern f64 kAngle180DoubleCopy4;
 extern f32 camState;
 extern f32 camPosY;
 extern f32 camPosZ;
@@ -41,7 +41,7 @@ extern f32 viewOriginZ;
     f32 coneScale;
 
     if ((viewFovDeg != cachedViewFovDeg) || (cachedAspectRatioIdx != aspectRatioIdx)) {
-        tanHalfFovSq = tanRadians((f32) (((f64) (viewFovDeg / 2.0f) * D_800913C0) / D_800913C8));
+        tanHalfFovSq = tanRadians((f32) (((f64) (viewFovDeg / 2.0f) * kPiDoubleCopy15) / kAngle180DoubleCopy4));
         coneScale = 2.7777777f;
         tanHalfFovSq = tanHalfFovSq * tanHalfFovSq;
         if (aspectRatioIdx != 0) {

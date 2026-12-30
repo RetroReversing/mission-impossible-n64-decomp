@@ -9,7 +9,7 @@ extern s16 scriptValue;
 extern s16 camMode;
 extern f32 viewFovDeg;
 extern f32 cachedViewFovDeg;
-extern f32 D_800BAB68;
+extern f32 viewFovSavedDeg;
 extern f32 scriptFloatReg;
 extern f32 viewDist;
 extern f32 secondaryRange;
@@ -49,7 +49,7 @@ void cameraReset(void) {
     cachedViewFovDeg = zero;
     camRailParam = 100.0f;
     viewOriginY = 100.0f;
-    D_800BAB68 = 55.0f;
+    viewFovSavedDeg = 55.0f;
     viewFovDeg = 55.0f;
     viewDist = 1.0f;
     secondaryRange = 55.0f;

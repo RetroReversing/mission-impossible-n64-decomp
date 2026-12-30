@@ -4,7 +4,7 @@ typedef struct { f32 x, y, z, w; } Quat;
 float cosf(float);
 float sinf(float);
 void getBoneEuler(s32, u16, f32 *);
-extern f32 tiltAngle;
+extern f32 boneTiltAngle;
 
 static inline void quatSetZ(Quat *q, f32 angle) {
     f32 half = angle * 0.5;
@@ -61,7 +61,7 @@ static inline void quatRotZ(Quat *out, f32 angle) {
 }
 
 f32 fastArccos(f32);
-extern f64 D_800911C8;
+extern f64 kSlerpNearlyParallelEpsilon;
 
 /* Builds a bone's rotation quaternion from the Euler angles in two animation frames (arg0 and arg1) and spherically interpolates between them by arg3 into arg4. Bones 5-8 and 10-13 get the tilt angle applied first. */ void slerpBoneRotation(s32 arg0, s32 arg1, u16 arg2, f32 arg3, Quat *arg4) {
     f32 rot[3];
@@ -75,11 +75,11 @@ extern f64 D_800911C8;
     u8 flip;
 
     getBoneEuler(arg0, arg2, rot);
-    if (tiltAngle != 0.0f && arg2 >= 10 && arg2 < 14) {
-        quatSetZ(&a, (tiltAngle < 0.0f) ? tiltAngle : -tiltAngle);
+    if (boneTiltAngle != 0.0f && arg2 >= 10 && arg2 < 14) {
+        quatSetZ(&a, (boneTiltAngle < 0.0f) ? boneTiltAngle : -boneTiltAngle);
         quatRotX(&a, rot[0]);
-    } else if (tiltAngle != 0.0f && arg2 >= 5 && arg2 < 9) {
-        quatSetZ(&a, (tiltAngle < 0.0f) ? -tiltAngle : tiltAngle);
+    } else if (boneTiltAngle != 0.0f && arg2 >= 5 && arg2 < 9) {
+        quatSetZ(&a, (boneTiltAngle < 0.0f) ? -boneTiltAngle : boneTiltAngle);
         quatRotX(&a, rot[0]);
     } else {
         quatSetX(&a, rot[0]);
@@ -87,11 +87,11 @@ extern f64 D_800911C8;
     quatRotY(&a, rot[1]);
     quatRotZ(&a, rot[2]);
     getBoneEuler(arg1, arg2, rot);
-    if (tiltAngle != 0.0f && arg2 >= 10 && arg2 < 14) {
-        quatSetZ(&b, (tiltAngle < 0.0f) ? tiltAngle : -tiltAngle);
+    if (boneTiltAngle != 0.0f && arg2 >= 10 && arg2 < 14) {
+        quatSetZ(&b, (boneTiltAngle < 0.0f) ? boneTiltAngle : -boneTiltAngle);
         quatRotX(&b, rot[0]);
-    } else if (tiltAngle != 0.0f && arg2 >= 5 && arg2 < 9) {
-        quatSetZ(&b, (tiltAngle < 0.0f) ? -tiltAngle : tiltAngle);
+    } else if (boneTiltAngle != 0.0f && arg2 >= 5 && arg2 < 9) {
+        quatSetZ(&b, (boneTiltAngle < 0.0f) ? -boneTiltAngle : boneTiltAngle);
         quatRotX(&b, rot[0]);
     } else {
         quatSetX(&b, rot[0]);
@@ -104,7 +104,7 @@ extern f64 D_800911C8;
         flip = 1;
         dot = -dot;
     }
-    if (__builtin_fabs(dot - 1.0f) > D_800911C8) {
+    if (__builtin_fabs(dot - 1.0f) > kSlerpNearlyParallelEpsilon) {
         theta = fastArccos(dot);
         inv = 1.0f / sinf(theta);
         s1 = arg3;

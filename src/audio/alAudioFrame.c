@@ -3326,7 +3326,7 @@ typedef struct {
     ALSynth     drvr;
 } ALGlobals;
 
-extern ALGlobals *audioInitialized;
+extern ALGlobals *audioGlobals;
 
 void    alInit(ALGlobals *glob, ALSynConfig *c);
 void    alClose(ALGlobals *glob);
@@ -4293,7 +4293,7 @@ static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
 {
     ALPlayer    *player;
     ALFilter    *outFilter;
-    ALSynth     *synth = &audioInitialized->drvr;
+    ALSynth     *synth = &audioGlobals->drvr;
     s16         tmp = 0;
     Acmd        *cmdEnd = cmdList;
     Acmd        *cmdPtr;

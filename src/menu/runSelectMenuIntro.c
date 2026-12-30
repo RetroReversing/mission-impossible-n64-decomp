@@ -10,7 +10,7 @@ void drawFillRect(void *, s16, s16, s16, s16, u8, u8, u8, u8);
 void drawMenuBox(void *, s16, s16, s16, s16, u8, u8, u8, u8);
 void drawBlip(void *, s16, u8);
 extern s16 menuBlipTable;
-extern s16 D_80089F3E;
+extern s16 selectMenuIntroBlipA;
 extern s16 D_80089F44;
 extern s16 D_80089F4A;
 extern s16 D_80089F50;
@@ -22,7 +22,7 @@ s32 runSelectMenuIntro(void *dl) {
     case 1:
         drawMenuBox(dl, 0, 0, 0x140, 0xF0, 0, 0, MAX(0xC8 - selectMenuSlide, 0), selectMenuSlide);
         selectMenuSlide += 0xA;
-        drawBlip(dl, D_80089F3E, 0xFF);
+        drawBlip(dl, selectMenuIntroBlipA, 0xFF);
         drawBlip(dl, D_80089F44, 0xFF);
         drawBlip(dl, D_80089F4A, 0xFF);
         drawBlip(dl, D_80089F50, 0xFF);
@@ -33,7 +33,7 @@ s32 runSelectMenuIntro(void *dl) {
         break;
     case 2:
         drawFillRect(dl, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
-        drawBlip(dl, D_80089F3E, 0xFF);
+        drawBlip(dl, selectMenuIntroBlipA, 0xFF);
         drawBlip(dl, D_80089F44, 0xFF);
         drawBlip(dl, D_80089F4A, 0xFF);
         drawBlip(dl, D_80089F50, 0xFF);
@@ -47,7 +47,7 @@ s32 runSelectMenuIntro(void *dl) {
     case 3:
         drawFillRect(dl, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
         drawBlip(dl, menuBlipTable, 0xFF);
-        drawBlip(dl, D_80089F3E, 0xFF);
+        drawBlip(dl, selectMenuIntroBlipA, 0xFF);
         drawBlip(dl, D_80089F44, 0xFF);
         drawBlip(dl, D_80089F4A, 0xFF);
         drawBlip(dl, D_80089F50, 0xFF);
@@ -60,7 +60,7 @@ s32 runSelectMenuIntro(void *dl) {
         drawFillRect(dl, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
         drawBlip(dl, menuBlipTable, 0xFF);
         if (runSelectMenuTitle(dl)) {
-            drawBlip(dl, D_80089F3E, 0xFF);
+            drawBlip(dl, selectMenuIntroBlipA, 0xFF);
             drawBlip(dl, D_80089F44, 0xFF);
             drawBlip(dl, D_80089F4A, 0xFF);
             drawBlip(dl, D_80089F50, 0xFF);
@@ -68,7 +68,7 @@ s32 runSelectMenuIntro(void *dl) {
             selectMenuSlide = 0x60;
             return 1;
         }
-        drawBlip(dl, D_80089F3E, 0xFF);
+        drawBlip(dl, selectMenuIntroBlipA, 0xFF);
         drawBlip(dl, D_80089F44, 0xFF);
         drawBlip(dl, D_80089F4A, 0xFF);
         drawBlip(dl, D_80089F50, 0xFF);

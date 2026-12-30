@@ -3,7 +3,7 @@
 void drawBlip(s32, s16, u8);
 s32 drawMenuDescription(s32, s32, s16 *, u8);
 void drawMenuBox(s32, s16, s16, s16, s16, u8, u8, u8, u8);
-extern s16 menuBlipX0;
+extern s16 descMenuBlips;
 extern s16 menuBlipX1;
 extern s16 menuBlipX2;
 
@@ -11,20 +11,20 @@ extern s16 menuBlipX2;
 s32 runMenuDescription(s32 gfxCtx, s32 menuId, s16 *state, s16 *text, u8 *timer) {
     switch (*state) {
     case 0:
-        drawBlip(gfxCtx, menuBlipX0, 0xFF);
+        drawBlip(gfxCtx, descMenuBlips, 0xFF);
         drawBlip(gfxCtx, menuBlipX1, 0xFF);
         drawBlip(gfxCtx, menuBlipX2, 0xFF);
 drawMenuDescription(gfxCtx, menuId, text, *timer);
         if (*timer > 0x80) { (*state)++; }
         (*timer)++; break;
     case 1:
-        drawBlip(gfxCtx, menuBlipX0, 0xFF);
+        drawBlip(gfxCtx, descMenuBlips, 0xFF);
         drawBlip(gfxCtx, menuBlipX1, 0xFF);
         drawBlip(gfxCtx, menuBlipX2, 0xFF);
 drawMenuDescription(gfxCtx, menuId, text, 0x80);
         break;
     case 5:
-        drawBlip(gfxCtx, menuBlipX0, 0xFF);
+        drawBlip(gfxCtx, descMenuBlips, 0xFF);
         drawBlip(gfxCtx, menuBlipX1, 0xFF);
         drawBlip(gfxCtx, menuBlipX2, 0xFF);
 drawMenuDescription(gfxCtx, menuId, text, *timer);

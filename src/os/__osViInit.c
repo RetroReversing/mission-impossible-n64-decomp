@@ -76,16 +76,16 @@ typedef struct { s32 unk0; s32 unk4; } R8;
 typedef struct { s16 unk0; s16 pad2; s32 pad4; R8 *unk8; s32 unkC; } V;
 extern s32 osTvType;
 extern u8 __osViContext[];
-extern s16 D_8008F3B2;
-extern s32 D_8008F3B4;
-extern s16 D_8008F3E2;
+extern s16 viCurrRetraceCount;
+extern s32 viInitSentinel;
+extern s16 viNextRetraceCount;
 extern s32 D_8008F3E4;
 extern V *D_8008F3E8;
 extern u8 *__osViCurr;
 extern V *__osViNext;
-extern u8 D_800901C0[];
-extern u8 D_80090210[];
-extern u8 D_80090170[];
+extern u8 osViModeNtsc[];
+extern u8 osViModeTableMpal[];
+extern u8 viModeTableNtsc[];
 extern s32 __osViSwapContext(void);
 extern void bzero(void *, s32);
 
@@ -93,16 +93,16 @@ extern void bzero(void *, s32);
     bzero(__osViContext, 0x60);
     __osViCurr = __osViContext;
     __osViNext = (V *)(__osViContext + 0x30);
-    D_8008F3E2 = 1;
-    D_8008F3B2 = 1;
+    viNextRetraceCount = 1;
+    viCurrRetraceCount = 1;
     D_8008F3E4 = 0x80000000;
-    D_8008F3B4 = 0x80000000;
+    viInitSentinel = 0x80000000;
     if (osTvType == 0) {
-        D_8008F3E8 = (V *)D_800901C0;
+        D_8008F3E8 = (V *)osViModeNtsc;
     } else if (osTvType == 2) {
-        D_8008F3E8 = (V *)D_80090210;
+        D_8008F3E8 = (V *)osViModeTableMpal;
     } else {
-        D_8008F3E8 = (V *)D_80090170;
+        D_8008F3E8 = (V *)viModeTableNtsc;
     }
     __osViNext->unk0 = 0x20;
     __osViNext->unkC = __osViNext->unk8->unk4;

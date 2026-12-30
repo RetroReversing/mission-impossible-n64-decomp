@@ -10,8 +10,8 @@ typedef struct Msg {
     struct Msg *subs;
 } Msg;
 typedef struct { s16 id; s16 x; s16 y; } Icon;
-extern s16 menuResult;
-extern Icon menuHeaderIcon[];
+extern s16 cheatInputLength;
+extern Icon menuHeaderIcons[];
 extern Icon *menuItemIcons[];
 extern Msg menuItems[];
 extern u8 menuButtonLatch;
@@ -62,7 +62,7 @@ void runMenuLoop(void) {
     s16 t;
 
     count = 0;
-    menuResult = 0;
+    cheatInputLength = 0;
     redraw = 1;
     sel = menuFindNextItem(menuItems);
     if (sel == 5) {
@@ -76,7 +76,7 @@ void runMenuLoop(void) {
         while (menuItems[n].key != 0) {
             n++;
         }
-        showMenuBlips(menuHeaderIcon);
+        showMenuBlips(menuHeaderIcons);
         for (i = 0; i < 5; i++) {
             showMenuBlips(menuItemIcons[i]);
         }
@@ -114,7 +114,7 @@ void runMenuLoop(void) {
                         menuButtonLatch = 1;
                     } else {
                         waitGfxTaskAcks();
-                        hideMenuBlips(menuHeaderIcon);
+                        hideMenuBlips(menuHeaderIcons);
                         menuButtonLatch = 1;
                         for (i = 0; i < 5; i++) {
                             hideMenuBlips(menuItemIcons[i]);
@@ -154,7 +154,7 @@ void runMenuLoop(void) {
             runMenuHeaderStage(menuItems, sel, part, level, &redraw);
         }
         waitGfxTaskAcks();
-        hideMenuBlips(menuHeaderIcon);
+        hideMenuBlips(menuHeaderIcons);
         for (i = 0; i < 5; i++) {
             hideMenuBlips(menuItemIcons[i]);
         }

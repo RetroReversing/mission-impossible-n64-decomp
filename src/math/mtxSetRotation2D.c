@@ -21,15 +21,15 @@ extern f32 m2c_fbits;
 f32 cosRad(f32);                             /* extern */
 f32 sinRad(f32);                             /* extern */
 M2C_UNK guMtxIdentF(void *);                        /* extern */
-extern f64 D_80091780;
-extern f64 D_80091788;
+extern f64 kPiDoubleMtxSetRotation2D;
+extern f64 kAngle180DoubleMtxSetRotation2D;
 
 /* Sets mtx to an identity matrix with a rotation of the given degrees in its top-left 2x2 block. */ void mtxSetRotation2D(void *mtx, f32 degrees) {
     f32 radians;
     f32 cosine;
     f32 sine;
 
-    radians = (f32) (((f64) degrees * D_80091780) / D_80091788);
+    radians = (f32) (((f64) degrees * kPiDoubleMtxSetRotation2D) / kAngle180DoubleMtxSetRotation2D);
     sine = sinRad(radians);
     cosine = cosRad(radians);
     guMtxIdentF(mtx);

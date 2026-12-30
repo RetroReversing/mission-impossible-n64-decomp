@@ -45,9 +45,9 @@ void osWritebackDCache(void *, s32);
 void guLookAtHiliteF(void *, LookAt *, Hilite *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u32 partQuadStateDL[];
 extern u32 puffQuadMainDL[];
-extern MtxL D_80093B00[];
-extern LookAt D_80093B80[];
-extern Hilite D_80093BC0[];
+extern MtxL puffMtxPool[];
+extern LookAt puffLookAt[];
+extern Hilite puffHilite[];
 extern s8 puffDlState;
 extern u8 puffMtxSlot;
 extern Vert *vertBuf;
@@ -96,11 +96,11 @@ void drawPartQuad(Cmd **dlPtr, Part *part) {
     s16 offY;
     f32 rxRad, ryRad;
 
-    lookAtHilite(&D_80093B00[puffMtxSlot], &D_80093B80[puffMtxSlot], &D_80093BC0[puffMtxSlot], 0, 0, 1.0f, 0, 0, 0, 0, 1.0f, 0, 0, 0, 1.0f, 0, 0, 1.0f, 0x20, 0x20);
-    { Cmd *p = dl++; p->w0 = 0xBC003806; p->w1 = (u32) &D_80093B80[puffMtxSlot]; }
-    { Cmd *p = dl++; p->w0 = 0x03840010; p->w1 = (u32) &D_80093B80[puffMtxSlot]; }
-    { Cmd *p = dl++; p->w0 = 0x03820010; p->w1 = (u32) ((u8 *) &D_80093B80[puffMtxSlot] + 0x10); }
-    { Cmd *p = dl++; p->w0 = 0xF2000000 | ((D_80093BC0 + puffMtxSlot)->x1 & 0xFFF) << 12 | ((D_80093BC0 + puffMtxSlot)->y1 & 0xFFF); p->w1 = (((D_80093BC0 + puffMtxSlot)->x1 + 0x7C) & 0xFFF) << 12 | (((D_80093BC0 + puffMtxSlot)->y1 + 0x7C) & 0xFFF); }
+    lookAtHilite(&puffMtxPool[puffMtxSlot], &puffLookAt[puffMtxSlot], &puffHilite[puffMtxSlot], 0, 0, 1.0f, 0, 0, 0, 0, 1.0f, 0, 0, 0, 1.0f, 0, 0, 1.0f, 0x20, 0x20);
+    { Cmd *p = dl++; p->w0 = 0xBC003806; p->w1 = (u32) &puffLookAt[puffMtxSlot]; }
+    { Cmd *p = dl++; p->w0 = 0x03840010; p->w1 = (u32) &puffLookAt[puffMtxSlot]; }
+    { Cmd *p = dl++; p->w0 = 0x03820010; p->w1 = (u32) ((u8 *) &puffLookAt[puffMtxSlot] + 0x10); }
+    { Cmd *p = dl++; p->w0 = 0xF2000000 | ((puffHilite + puffMtxSlot)->x1 & 0xFFF) << 12 | ((puffHilite + puffMtxSlot)->y1 & 0xFFF); p->w1 = (((puffHilite + puffMtxSlot)->x1 + 0x7C) & 0xFFF) << 12 | (((puffHilite + puffMtxSlot)->y1 + 0x7C) & 0xFFF); }
     puffDlState = 1;
     { Cmd *p = dl++; p->w0 = 0x06000000; p->w1 = (u32) puffQuadMainDL; }
     { Cmd *p = dl++; p->w0 = 0x06000000; p->w1 = (u32) partQuadStateDL; }

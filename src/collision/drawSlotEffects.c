@@ -26,7 +26,7 @@ extern Slot *slotPool;
 extern s32 slotScratchPoolA;
 extern s32 slotBufferB;
 extern s32 activeSlotVtxBuf;
-extern s32 boxVertCount;
+extern s32 slotVertCount;
 extern u8 slotBufferToggle;
 
 #define TV(a, b) (osTvType ? (a) : (b))
@@ -40,7 +40,7 @@ extern u8 slotBufferToggle;
     Slot *p = slotPool;
     s32 i;
 
-    boxVertCount = 0;
+    slotVertCount = 0;
     if (slotBufferToggle) {
         activeSlotVtxBuf = slotScratchPoolA;
     } else {

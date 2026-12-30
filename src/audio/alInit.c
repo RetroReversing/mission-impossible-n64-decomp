@@ -73,11 +73,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alSynNew();                            /* extern */
-extern s32 audioInitialized;
+extern s32 audioGlobals;
 
 /* Initializes the audio library once: stores the init value and creates the synth on the first call. */ void alInit(s32 initValue) {
-    if (audioInitialized == 0) {
-        audioInitialized = initValue;
+    if (audioGlobals == 0) {
+        audioGlobals = initValue;
         alSynNew();
     }
 }

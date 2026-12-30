@@ -68,8 +68,8 @@
 /* identical to runModulator in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800482EC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to runModulator in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-extern f64 modWrapLimit;
-extern f64 modWrapPeriod;
+extern f64 kModWrapLimit;
+extern f64 kModWrapPeriod;
 extern f64 modUnit;
 /* Advances a modulator's phase (+0x14) by rate (+0x10) times step, wraps it into the range the triangle uses, and returns depth (+0x1C) times the triangle value. */ f32 runModulator(void *mod, s32 step)
 {
@@ -79,11 +79,11 @@ extern f64 modUnit;
   f64 wrapLimit;
   phase = (*((f32 *) (((char *) mod) + 0x14))) + ((*((f32 *) (((char *) mod) + 0x10))) * ((f32) step));
   phaseD = (f64) phase;
-  wrapLimit = modWrapLimit;
+  wrapLimit = kModWrapLimit;
   *((f32 *) (((char *) mod) + 0x14)) = phase;
   if (wrapLimit < phaseD)
   {
-    phase = (f32) (phaseD - modWrapPeriod);
+    phase = (f32) (phaseD - kModWrapPeriod);
   }
   triangle = phase;
   *((f32 *) (((char *) mod) + 0x14)) = phase;

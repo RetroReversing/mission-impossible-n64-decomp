@@ -3,21 +3,21 @@
 s32 osVirtualToPhysical();
 s32 debugAssertFail();
 s32 spIsDmaBusy();
-extern char D_800936B0[];
-extern char D_800936B4[];
+extern char assertModuleTagSpRawDma[];
+extern char gSpRawDmaSourceFileName[];
 
 /* Starts a raw DMA between RDRAM and the RSP's memory. direction 0 reads RDRAM into RSP memory, otherwise
  * RSP memory is written to RDRAM. Each address and length must be 8-byte aligned. Returns -1 if a DMA is
  * already busy. */
 s32 __osSpRawStartDma(s32 direction, s32 spMemAddr, s32 dramAddr, s32 length) {
     if (spMemAddr & 7) {
-        debugAssertFail(D_800936B0, D_800936B4, 0x3A);
+        debugAssertFail(assertModuleTagSpRawDma, gSpRawDmaSourceFileName, 0x3A);
     }
     if (dramAddr & 7) {
-        debugAssertFail(D_800936B0, D_800936B4, 0x3B);
+        debugAssertFail(assertModuleTagSpRawDma, gSpRawDmaSourceFileName, 0x3B);
     }
     if (length & 7) {
-        debugAssertFail(D_800936B0, D_800936B4, 0x3C);
+        debugAssertFail(assertModuleTagSpRawDma, gSpRawDmaSourceFileName, 0x3C);
     }
     if (spIsDmaBusy() != 0) {
         return -1;

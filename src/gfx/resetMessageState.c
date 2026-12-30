@@ -32,14 +32,14 @@ extern s32 subtitleFont;
 extern s32 subtitleExpireFrame;
 extern s32 timedMessageExpire;
 extern s32 messageFont;
-extern s32 subtitleText;
+extern s32 subtitleTextPtr;
 
 /* Reloads the subtitle and message fonts, then clears the subtitle and timed-message state. */ void resetMessageState(void) {
     subtitleFont = loadFont(5);
     messageFont = loadFont(6);
     setCurFont(debugFont);
     messageSrc = 0;
-    subtitleText = 0;
+    subtitleTextPtr = 0;
     subtitleNext = 0;
     timedMessageActive = 0;
     subtitleExpireFrame = 0;

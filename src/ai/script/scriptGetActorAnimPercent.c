@@ -26,10 +26,10 @@ s16 scriptStackTop(M2C_UNK, M2C_UNK);                /* extern */
 
 /* Script command: returns the animation percent of the actor from the script's interactor list, selected by the stack index. */ s16 scriptGetActorAnimPercent(void *interactor, M2C_UNK stack) {
     s32 actor;
-    s32 actorList;
+    s32 actorListBase;
 
-    actorList = getInteractorList(M2C_FIELD(interactor, s8 **, 0xAC));
-    actor = getActor(findInteractor(actorList, scriptStackTop(stack, 2)));
+    actorListBase = getInteractorList(M2C_FIELD(interactor, s8 **, 0xAC));
+    actor = getActor(findInteractor(actorListBase, scriptStackTop(stack, 2)));
     return getSlotAnimPercent(M2C_FIELD(actor, s32 *, 4), scriptStackTop(stack, 3) & 0xFFFF);
 }
 

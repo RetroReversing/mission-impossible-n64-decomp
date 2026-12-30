@@ -2,8 +2,8 @@
 #line 1 "func.c"
 f32 sinRad(f32);
 s32 rotateVec2Deg(f32, f32 *, f32 *);
-extern f64 D_80092128;
-extern f64 D_80092130;
+extern f64 kF64Pi_CameraSetOffset;
+extern f64 kF64Deg180_CameraSetOffset;
 extern f32 cameras;
 extern f32 D_8009C474;
 extern f32 camOffsetZ;
@@ -17,7 +17,7 @@ extern f32 camOffsetZ;
     xy[0] = 0;
     z = distF;
     rotateVec2Deg((f32) yaw, xy, &z);
-    xy[1] = distF * sinRad((f32) (((f64) pitch * D_80092128) / D_80092130));
+    xy[1] = distF * sinRad((f32) (((f64) pitch * kF64Pi_CameraSetOffset) / kF64Deg180_CameraSetOffset));
     *(f32 *)((s8 *)&cameras + ((cam & 0xFFFF) * 0x168)) = xy[0];
     *(f32 *)((s8 *)&D_8009C474 + ((cam & 0xFFFF) * 0x168)) = xy[1];
     *(f32 *)((s8 *)&camOffsetZ + ((cam & 0xFFFF) * 0x168)) = z;

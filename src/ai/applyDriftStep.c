@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80091C60;
-extern f64 D_80091C68;
+extern f64 kF64TwoPow32_ApplyDriftX;
+extern f64 driftWrapOffsetZ;
 extern f32 driftStepX;
 extern f32 driftStepZ;
 
@@ -29,12 +29,12 @@ extern f32 driftStepZ;
 
     xFrames = (f64) dt;
     if (dt < 0) {
-        xFrames += D_80091C60;
+        xFrames += kF64TwoPow32_ApplyDriftX;
     }
     zFrames = (f64) dt;
     M2C_FIELD(vel, f32 *, 0) = (f32) (M2C_FIELD(vel, f32 *, 0) + (driftStepX * (f32) xFrames));
     if (dt < 0) {
-        zFrames += D_80091C68;
+        zFrames += driftWrapOffsetZ;
     }
     M2C_FIELD(vel, f32 *, 8) = (f32) (M2C_FIELD(vel, f32 *, 8) + (driftStepZ * (f32) zFrames));
 }

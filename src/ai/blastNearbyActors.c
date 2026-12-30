@@ -13,7 +13,7 @@ typedef struct { u8 p0[0x12]; union { u16 h; u8 b; } u; u8 p14[4]; V301C0 pos; u
 /* Affects each live actor within radius of source: sets its falloff percent, rumbles or turns it toward source, and resets its state. */ void blastNearbyActors(O301C0 *source, s32 radius) {
     V301C0 origin;
     s32 idx;
-    O301C0 **actorList;
+    O301C0 **actorListBase;
     O301C0 *actor;
     f32 radiusSq;
     f32 dx;
@@ -24,9 +24,9 @@ typedef struct { u8 p0[0x12]; union { u16 h; u8 b; } u; u8 p14[4]; V301C0 pos; u
     origin.z = source->pos.z;
     if (radius != 0) {
         radiusSq = radius * radius;
-        actorList = (O301C0 **) getActorList();
-        for (idx = 0; idx < getActorCount(); actorList++, idx++) {
-            actor = *actorList;
+        actorListBase = (O301C0 **) getActorList();
+        for (idx = 0; idx < getActorCount(); actorListBase++, idx++) {
+            actor = *actorListBase;
             if (actor->u.b < 2 && !(objHasFlagBits(actor, 2) & 0xFF) && actor->f68 != 0xFFFF && actor != source) {
                 dx = actor->pos.x - origin.x;
                 dz = actor->pos.z - origin.z;

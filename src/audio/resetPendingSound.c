@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK silenceIdleVoices();                            /* extern */
-extern u16 defaultSoundId;
+extern u16 loadedSfxId;
 extern u16 defaultSoundParam;
-extern u8 defaultSoundVol;
+extern u8 defaultSoundVolume;
 extern u16 pendingSoundId;
 extern u16 pendingSoundParam;
 extern u8 pendingSoundVol;
 
 /* Silences the idle voices, then loads the default id, parameter and volume into the pending sound. */ void resetPendingSound(void) {
     silenceIdleVoices();
-    pendingSoundId = defaultSoundId;
+    pendingSoundId = loadedSfxId;
     pendingSoundParam = defaultSoundParam;
-    pendingSoundVol = defaultSoundVol;
+    pendingSoundVol = defaultSoundVolume;
 }
 

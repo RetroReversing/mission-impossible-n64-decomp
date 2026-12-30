@@ -141,16 +141,16 @@ extern s16 splitTolerance;
 extern s16 splitWidth;
 extern u16 bankParamB;
 extern u16 bankParamA;
-extern u8 entryInitial0;
+extern u8 entryFogR;
 extern u8 entryInitial1;
-extern u8 entryInitial2;
+extern u8 entryFogB;
 extern u8 triggerFlag;
 extern s16 pendingImageWaitSecs;
 extern s32 debugFont;
 extern s32 loadedArchive;
 extern s32 sceneTable;
 extern u8 pendingParamsFlag;
-extern s16 D_800B9948;
+extern s16 pendingImageY;
 extern s16 pendingImageX;
 extern s8 stageActiveFlag;
 extern s16 pendingImageId;
@@ -270,9 +270,9 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
         u8 fogG = sceneBase->fog.c.g;
         u8 fogB = sceneBase->fog.c.b;
 
-        entryInitial0 = fogR;
+        entryFogR = fogR;
         entryInitial1 = fogG;
-        entryInitial2 = fogB;
+        entryFogB = fogB;
     }
     pollMenuButtons();
     menuResetFadeWithFlags(0);
@@ -299,7 +299,7 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
         updateSoundSlots();
         updateSoundVolumeAndPan();
         expireRadarBlips();
-        setGfxClearColor(((entryInitial0 << 8) & 0xF800) | ((entryInitial1 << 3) & 0x7C0) | ((entryInitial2 >> 2) & 0x3E) | 1);
+        setGfxClearColor(((entryFogR << 8) & 0xF800) | ((entryInitial1 << 3) & 0x7C0) | ((entryFogB >> 2) & 0x3E) | 1);
         dl = beginFrameDl();
         frame = getFrameCount();
         while (lastFrame + 1 >= frame) {
@@ -324,7 +324,7 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
         CMD(dl, 0xB6000000, 0x20000);
         CMD(dl, 0xBC001006, (u32) sceneBase - 0x80000000);
         if (drawEnabledFlag != 0) {
-            CMD(dl, 0xF8000000, (entryInitial0 << 24) | (entryInitial1 << 16) | (entryInitial2 << 8) | 0xFF);
+            CMD(dl, 0xF8000000, (entryFogR << 24) | (entryInitial1 << 16) | (entryFogB << 8) | 0xFF);
             CMD(dl, 0xBC000008, ((128000 / (bankParamB - bankParamA)) << 16) | (((500 - bankParamA) * 256 / (bankParamB - bankParamA)) & 0xFFFF));
         }
         queueRumble(0);
@@ -362,7 +362,7 @@ s32 runStage(StageRef *stageRef, s32 unkArg1, s8 stageFlags) {
             waitGfxTaskAcks();
             saveFrameCount();
             initRumblePak(0);
-            showImageScreen(pendingImageId, pendingImageWaitSecs, 1, pendingImageX, D_800B9948);
+            showImageScreen(pendingImageId, pendingImageWaitSecs, 1, pendingImageX, pendingImageY);
             pendingParamsFlag = 0;
             pollMenuButtons();
             restoreFrameCount();

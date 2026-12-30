@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
 #line 1 "func.c"
-extern f64 D_80091910;
+extern f64 kF64Deg157_5_AngleToDirFlags;
 
 /* Maps an angle in degrees to one of eight direction bits; 0x8 for north-ish (around 0), then clockwise-ordered bits by 45-degree sectors. */ s32 angleToDirFlags(f32 angleDeg) {
     s32 var_v0;
@@ -17,7 +17,7 @@ extern f64 D_80091910;
     if (angleDeg >= 202.5f) {
         return 1;
     }
-    if (D_80091910 <= (f64) angleDeg) {
+    if (kF64Deg157_5_AngleToDirFlags <= (f64) angleDeg) {
         return 0x80;
     }
     if (angleDeg >= 112.5f) {

@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 s32 loadFont(M2C_UNK);                         /* extern */
-extern s32 menuDataBlock;
+extern s32 defaultFontHandle;
 
 /* Returns the default font (font 0), loading it on first use and caching the handle. */ s32 getDefaultFont(void) {
-    if (menuDataBlock == 0) {
-        menuDataBlock = loadFont(0);
+    if (defaultFontHandle == 0) {
+        defaultFontHandle = loadFont(0);
     }
-    return menuDataBlock;
+    return defaultFontHandle;
 }
 

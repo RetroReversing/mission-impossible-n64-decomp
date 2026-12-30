@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
 #line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
-extern unsigned char sceneBufFlip;
+extern unsigned char sceneBufIndex;
 void getViewOrigin();
 f32 getCamYaw();
 void resetDepthSort();
@@ -20,7 +20,7 @@ s32 walkSplitTree();
 s32 makeRotYMtxF(f32 *, f32);
 extern s32 sceneSplitTree;
 extern f32 modelMtx;
-extern f32 D_80096058;
+extern f32 modelMtxSnapshot;
 extern f32 D_8009605C;
 extern f32 D_80096038;
 extern char modelMtxBuf[];
@@ -41,12 +41,12 @@ void drawWorldScene(Gfx **dl) {
     getViewOrigin(&viewX, &viewY, &viewZ);
     yaw = getCamYaw();
     updateClipModes((f64) yaw);
-    sceneBufFlip = (u8) (sceneBufFlip ^ 1);
+    sceneBufIndex = (u8) (sceneBufIndex ^ 1);
     makeRotYMtxF(&modelMtx, yaw - 180.0f);
     cursor = (s32 *) modelMtxBuf;
-    D_80096058 = modelMtx;
+    modelMtxSnapshot = modelMtx;
     D_8009605C = D_80096038;
-    if (sceneBufFlip != 0) {
+    if (sceneBufIndex != 0) {
         cursor = (s32 *) (modelMtxBuf + 0x3200);
     }
     modelMtxCursor = cursor;

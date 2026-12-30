@@ -21,15 +21,15 @@ extern f32 m2c_fbits;
 f32 cosRad(f32);                             /* extern */
 f32 sinRad(f32);                             /* extern */
 M2C_UNK guMtxIdentF(void *);                        /* extern */
-extern f64 D_80091790;
-extern f64 D_80091798;
+extern f64 kPiDoubleMtxMakeRotateX;
+extern f64 kAngle180DoubleMtxMakeRotateX;
 
 /* Builds a 4x4 matrix that rotates about the X axis by angleDeg degrees: identity with the Y/Z rows set to cos/sin. */ void mtxMakeRotateX(void *mtx, f32 angleDeg) {
     f32 angleRad;
     f32 sinA;
     f32 cosA;
 
-    angleRad = (f32) (((f64) angleDeg * D_80091790) / D_80091798);
+    angleRad = (f32) (((f64) angleDeg * kPiDoubleMtxMakeRotateX) / kAngle180DoubleMtxMakeRotateX);
     sinA = sinRad(angleRad);
     cosA = cosRad(angleRad);
     guMtxIdentF(mtx);

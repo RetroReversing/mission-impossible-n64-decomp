@@ -12,8 +12,8 @@ f32 atan2Rad(f32, f32);
 s32 guLookAtF(void *, s32, s32, s32, f32, f32, f32, s32, f32, s32);
 s32 guMtxF2L();
 s32 osWritebackDCache();
-extern f64 D_80091538;
-extern f64 D_80091540;
+extern f64 kPiDoubleUpdateCameraView;
+extern f64 kAngle270DoubleUpdateCameraView;
 extern char camMtxBuf[];
 extern f32 camState;
 extern f32 camPosY;
@@ -38,7 +38,7 @@ extern s32 camFollowObj;
 
     if ((camMode & 0x400) && ((u16) camMode < 0x800U)) {
         beginCameraTransition();
-        camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - camPosZ, camState - viewOrigin) * 180.0f) / D_80091538) + D_80091540));
+        camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - camPosZ, camState - viewOrigin) * 180.0f) / kPiDoubleUpdateCameraView) + kAngle270DoubleUpdateCameraView));
         moved = 1;
     } else if (camMode & 0x100) {
         if ((u16) camMode < 0x200U) {

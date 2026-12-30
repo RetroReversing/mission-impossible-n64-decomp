@@ -48,18 +48,18 @@ extern f32 m2c_fbits;
 
 M2C_UNK debugAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 s32 siIsBusy();                                /* extern */
-extern M2C_UNK D_800934E0;
-extern M2C_UNK D_800934E4;
+extern M2C_UNK assertModuleTagSi;
+extern M2C_UNK gSiReadWordSourceFileName;
 extern M2C_UNK D_A0000000;
 
 /* Reads one word from a physical address through the uncached segment into *dest. Returns -1 without reading if the serial interface is busy, else 0. */ s32 siReadWordChecked(s32 address, s32 *dest) {
     
 
     if (address & 3) {
-        debugAssertFail(&D_800934E0, &D_800934E4, 0x33);
+        debugAssertFail(&assertModuleTagSi, &gSiReadWordSourceFileName, 0x33);
     }
     if (dest == NULL) {
-        debugAssertFail(&D_800934E0, &D_800934E4, 0x34);
+        debugAssertFail(&assertModuleTagSi, &gSiReadWordSourceFileName, 0x34);
     }
     if (siIsBusy() != 0) {
         return -1;

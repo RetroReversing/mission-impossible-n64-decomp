@@ -40,8 +40,8 @@ void guMtxF2L(f32 (*)[4], FixMtx *);
 extern u16 animBankIndex;
 extern f32 limbBendHi;
 extern f32 limbBendLo;
-extern f32 tiltAngle;
-extern f32 bodyPitch;
+extern f32 boneTiltAngle;
+extern f32 bodyPitchAngle;
 
 static inline void quatPreX(Quat *out, f32 angle) {
     f32 half = angle * 0.5;
@@ -142,13 +142,13 @@ void updateBoneTree(Model *model, u16 boneIdx, Vec *origin) {
         if (!(*(Owner **)((u8 *)model + 0xBC8))->dead) {
             limbBendHi = getTableFloat();
             limbBendLo = getLimbBendLoSetting();
-            tiltAngle = getTiltAngleSetting();
-            bodyPitch = getShooterPitch();
+            boneTiltAngle = getTiltAngleSetting();
+            bodyPitchAngle = getShooterPitch();
         } else {
             limbBendHi = 0.0f;
             limbBendLo = 0.0f;
-            tiltAngle = 0.0f;
-            bodyPitch = 0.0f;
+            boneTiltAngle = 0.0f;
+            bodyPitchAngle = 0.0f;
         }
     }
     child = model->skel->bones[boneIdx].child;
@@ -158,8 +158,8 @@ void updateBoneTree(Model *model, u16 boneIdx, Vec *origin) {
     } else {
         setObjRotation(model->fromPose, boneIdx, &rot);
     }
-    if (bodyPitch != 0.0f) {
-        quatPreX(&rot, bodyPitch);
+    if (bodyPitchAngle != 0.0f) {
+        quatPreX(&rot, bodyPitchAngle);
     }
     quatPreY(&rot, (*(Owner **)((u8 *)model + 0xBC8))->yaw * 0.017453292519943295);
     quatToMtx(&rot, m);

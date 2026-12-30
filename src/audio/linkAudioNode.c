@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *audioInitialized;
+extern void *audioGlobals;
 
 /**
- * Pushes an audio node onto the list head at audioInitialized+0x2C.
+ * Pushes an audio node onto the list head at audioGlobals+0x2C.
  */
 void linkAudioNode(M2C_UNK *node) {
     void *__repair_link_base;
 
-    __repair_link_base = audioInitialized;
+    __repair_link_base = audioGlobals;
     *node = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
     M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = node;
 }

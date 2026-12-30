@@ -3,7 +3,7 @@
 typedef struct { u8 (*fn)(s32); u16 text; } Entry;
 typedef struct { s16 id; s16 pad[2]; } Item;
 extern Entry entryMenuItems[];
-extern Item D_80089B98[];
+extern Item entryMenuRowBlips[];
 extern u8 menuButtonLatch;
 s32 getTitleFont(void);
 s32 getDefaultFont(void);
@@ -47,7 +47,7 @@ static inline u8 ready(void) {
     subChoice = 1; setCurFont(getTitleFont());  setCurFont(getDefaultFont());
     setTextAlpha(0xFF);
     setTextColorRgba(0xA, 0xA, 0xA, 1);
-    showMenuBlips(D_80089B98);
+    showMenuBlips(entryMenuRowBlips);
     selIndex = 0;
     textId = loadMenuTextBank();
     while (1) {
@@ -55,7 +55,7 @@ static inline u8 ready(void) {
             if (ready()) {
                 if ((getFirstPadButtons() & 0x1000) || (getFirstPadButtons() & 0x4000)) {
                     waitGfxTaskAcks();
-                    hideMenuBlips(D_80089B98);
+                    hideMenuBlips(entryMenuRowBlips);
                     freeMenuTasks(textId);
                     freeMenuTaskHandle();
                     freeMenuDataBlock();
@@ -68,13 +68,13 @@ static inline u8 ready(void) {
                     if (action != NULL) {
                         waitGfxTaskAcks();
                         freeMenuTasks(textId);
-                        hideMenuBlips(D_80089B98);
+                        hideMenuBlips(entryMenuRowBlips);
                         if (action(0)) {
                             freeMenuTaskHandle();
                             freeMenuDataBlock();
                             return 0;
                         }
-                        showMenuBlips(D_80089B98);
+                        showMenuBlips(entryMenuRowBlips);
                         textId = loadMenuTextBank();
                     } else {
                         inSubmenu = 1;
@@ -91,7 +91,7 @@ static inline u8 ready(void) {
                     
                     if (subChoice == 0) {
                         waitGfxTaskAcks();
-                        hideMenuBlips(D_80089B98);
+                        hideMenuBlips(entryMenuRowBlips);
                         freeMenuTasks(textId);
                         freeMenuTaskHandle();
                         freeMenuDataBlock();

@@ -31,11 +31,11 @@ extern Model *shooterModel;
 extern f32 shooterPitch;
 extern SVec sightAnchor;
 extern Vec sightSway;
-extern f32 shooterYawVel;
+extern f32 shooterYawVelocity;
 extern Obj *sightObj;
-extern f32 sightAngle;
-extern Obj *aimObj;
-extern f32 aimAngle;
+extern f32 shooterSightPitch;
+extern Obj *shooterAimMarkerObj;
+extern f32 shooterAimPitch;
 extern s32 playerFlags;
 extern Vec savedMoveVec;
 
@@ -64,7 +64,7 @@ void updateShooterControl(s8 stickX, s8 stickY, u32 frameDelta) {
     u16 animId;
     u8 aimHeld;
 
-    if (sightObj != NULL && aimObj != NULL) {
+    if (sightObj != NULL && shooterAimMarkerObj != NULL) {
         id0 = shooterModel->id0;
         id1 = shooterModel->id1;
         dt = frameDelta;
@@ -81,12 +81,12 @@ void updateShooterControl(s8 stickX, s8 stickY, u32 frameDelta) {
         }
         if (test(0x80)) {
             if (buttons & 0x30) {
-                aimObj->angle = shooterObj->angle;
-                aimAngle = shooterPitch * 180.0f / 3.14159265358979323846;
-                if (aimAngle < -85.0f) {
-                    aimAngle = -85.0f;
-                } else if (aimAngle > 85.0f) {
-                    aimAngle = 85.0f;
+                shooterAimMarkerObj->angle = shooterObj->angle;
+                shooterAimPitch = shooterPitch * 180.0f / 3.14159265358979323846;
+                if (shooterAimPitch < -85.0f) {
+                    shooterAimPitch = -85.0f;
+                } else if (shooterAimPitch > 85.0f) {
+                    shooterAimPitch = 85.0f;
                 }
                 setObjLinkedSlot(shooterObj, 0x64);
                 storeScriptFloat(0x32);
@@ -99,15 +99,15 @@ void updateShooterControl(s8 stickX, s8 stickY, u32 frameDelta) {
                     sightObj->angle = wrapAngleDeg(sightObj->angle + 2.0f * dt);
                 }
                 if (buttons & 0x404) {
-                    sightAngle -= 2.0f * dt;
-                    if (sightAngle < -85.0f) {
-                        sightAngle = -85.0f;
+                    shooterSightPitch -= 2.0f * dt;
+                    if (shooterSightPitch < -85.0f) {
+                        shooterSightPitch = -85.0f;
                     }
                 }
                 if (buttons & 0x808) {
-                    sightAngle += 2.0f * dt;
-                    if (sightAngle > 85.0f) {
-                        sightAngle = 85.0f;
+                    shooterSightPitch += 2.0f * dt;
+                    if (shooterSightPitch > 85.0f) {
+                        shooterSightPitch = 85.0f;
                     }
                 }
                 setObjLinkedSlot(shooterObj, 0xFF);
@@ -129,7 +129,7 @@ void updateShooterControl(s8 stickX, s8 stickY, u32 frameDelta) {
             savedMoveVec.y -= savedMoveVec.y * 0.08 * dt;
         }
         yaw = shooterObj->angle * 3.14159265358979323846 / 180.0;
-        yawVel = shooterYawVel;
+        yawVel = shooterYawVelocity;
         if (turnDir != 0) {
             yawVel -= turnDir * dt * 0.09817477042468103 / 64.0;
             if (yawVel > 0.09817477042468103) {
@@ -141,8 +141,8 @@ void updateShooterControl(s8 stickX, s8 stickY, u32 frameDelta) {
             yawVel -= yawVel * 0.02 * dt;
         }
         yaw += yawVel;
-        yawChange = yawVel - shooterYawVel;
-        shooterYawVel = yawVel;
+        yawChange = yawVel - shooterYawVelocity;
+        shooterYawVelocity = yawVel;
         shooterObj->angle = wrapAngleDeg(yaw * 180.0f / 3.14159265358979323846);
         pitch = shooterPitch;
         if (pitchDir != 0) {

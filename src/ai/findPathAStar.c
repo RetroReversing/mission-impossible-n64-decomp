@@ -17,7 +17,7 @@ typedef struct { f32 ox; s32 p1; f32 oz; s32 p2[3]; s32 w; s32 h; s32 size; s32 
 extern Grid pathGridOriginX;
 extern s32 pathGridWidth;
 extern s32 pathGridHeight;
-extern u8 blockedMask;
+extern u8 pathBlockedMask;
 typedef struct Node {
     u8 flags;
     u8 gen;
@@ -34,12 +34,12 @@ extern Dir pathNeighbourDirs[];
 extern s32 pathNeighbourCosts[];
 extern s32 pathSearchGen;
 extern Node *D_80093860;
-extern Node *D_80093864;
-extern Node *D_80093868;
-extern Node *D_8009386C;
-extern Node *D_80093870;
-extern s32 D_800A8CD0;
-extern s32 D_800A984C;
+extern Node *pathScanNode;
+extern Node *pathOpenInsertPrev;
+extern Node *pathCurrentNode;
+extern Node *pathNeighbourNode;
+extern s32 pathNodesExpanded;
+extern s32 pathOpenListSteps;
 Node *getPathNode(s32);
 f64 sqrt(f64);
 
@@ -73,94 +73,94 @@ s32 findPathAStar(Path *req, s32 goalX, s32 goalY, s32 *len, s32 unused, u16 *ou
             *len = 0;
             return 0;
         }
-        D_8009386C = D_80093860;
-        D_800A8CD0++;
+        pathCurrentNode = D_80093860;
+        pathNodesExpanded++;
         D_80093860 = D_80093860->next;
         if (D_80093860 != NULL) {
             D_80093860->prev = NULL;
         }
-        D_8009386C->flags |= 2;
-        D_8009386C->flags &= ~1;
-        if (D_8009386C->key == goalKey) {
-            D_80093864 = D_8009386C;
-            *len = D_8009386C->depth + 1;
+        pathCurrentNode->flags |= 2;
+        pathCurrentNode->flags &= ~1;
+        if (pathCurrentNode->key == goalKey) {
+            pathScanNode = pathCurrentNode;
+            *len = pathCurrentNode->depth + 1;
             if (*len >= 0x100) {
                 *len = 0;
                 return 0;
             }
-            for (i = D_8009386C->depth; D_80093864 != NULL; i--) {
-                out[i] = D_80093864->key;
-                D_80093864 = D_80093864->parent;
+            for (i = pathCurrentNode->depth; pathScanNode != NULL; i--) {
+                out[i] = pathScanNode->key;
+                pathScanNode = pathScanNode->parent;
             }
-            out[D_8009386C->depth] = req->cell;
+            out[pathCurrentNode->depth] = req->cell;
             return (s32)out;
         }
-        cy = D_8009386C->key / pathGridWidth;
-        cx = D_8009386C->key % pathGridWidth;
+        cy = pathCurrentNode->key / pathGridWidth;
+        cx = pathCurrentNode->key % pathGridWidth;
         for (i = 0; i < 8; i++) {
             nx = cx + pathNeighbourDirs[i].x;
             if (nx < 0 || nx >= pathGridWidth) continue;
             ny = cy + pathNeighbourDirs[i].y;
             if (ny < 0 || ny >= pathGridHeight) continue;
-            if (pathGridOriginX.cells[nx + ny * pathGridWidth] & blockedMask) continue;
-            D_80093870 = getPathNode(nx + ny * pathGridWidth);
-            if (D_80093870 == NULL) {
+            if (pathGridOriginX.cells[nx + ny * pathGridWidth] & pathBlockedMask) continue;
+            pathNeighbourNode = getPathNode(nx + ny * pathGridWidth);
+            if (pathNeighbourNode == NULL) {
                 *len = 0;
                 return 0;
             }
-            gCost = D_8009386C->g + pathNeighbourCosts[i];
+            gCost = pathCurrentNode->g + pathNeighbourCosts[i];
             hCost = (s32)sqrt((nx - goalX) * (nx - goalX) + (ny - goalY) * (ny - goalY)) * 5;
-            if (D_80093870->gen == pathSearchGen) {
-                if (D_80093870->flags & 1) {
-                    if (gCost >= D_80093870->g) continue;
-                    D_80093870->g = gCost;
-                    D_80093870->parent = D_8009386C;
-                    D_80093870->depth = D_8009386C->depth + 1;
-                    if (D_80093870->prev != NULL) {
-                        D_80093870->prev->next = D_80093870->next;
+            if (pathNeighbourNode->gen == pathSearchGen) {
+                if (pathNeighbourNode->flags & 1) {
+                    if (gCost >= pathNeighbourNode->g) continue;
+                    pathNeighbourNode->g = gCost;
+                    pathNeighbourNode->parent = pathCurrentNode;
+                    pathNeighbourNode->depth = pathCurrentNode->depth + 1;
+                    if (pathNeighbourNode->prev != NULL) {
+                        pathNeighbourNode->prev->next = pathNeighbourNode->next;
                     } else {
                         D_80093860 = NULL;
                     }
-                    if (D_80093870->next != NULL) {
-                        D_80093870->next->prev = D_80093870->prev;
+                    if (pathNeighbourNode->next != NULL) {
+                        pathNeighbourNode->next->prev = pathNeighbourNode->prev;
                     }
-                } else if (D_80093870->flags & 2) {
+                } else if (pathNeighbourNode->flags & 2) {
                     continue;
                 }
             } else {
-                D_80093870->gen = pathSearchGen;
-                D_80093870->g = gCost;
-                D_80093870->parent = D_8009386C;
-                D_80093870->depth = D_8009386C->depth + 1;
-                D_80093870->h = hCost;
-                D_80093870->flags |= 1;
-                D_80093870->flags &= ~2;
+                pathNeighbourNode->gen = pathSearchGen;
+                pathNeighbourNode->g = gCost;
+                pathNeighbourNode->parent = pathCurrentNode;
+                pathNeighbourNode->depth = pathCurrentNode->depth + 1;
+                pathNeighbourNode->h = hCost;
+                pathNeighbourNode->flags |= 1;
+                pathNeighbourNode->flags &= ~2;
             }
             if (D_80093860 == NULL) {
-                D_80093860 = D_80093870;
+                D_80093860 = pathNeighbourNode;
                 D_80093860->next = NULL;
                 D_80093860->prev = NULL;
             } else {
-                D_80093864 = D_80093860;
-                D_80093868 = NULL;
-                while (D_80093864 != NULL) {
-                    D_800A984C++;
-                    if (D_80093864->g + D_80093864->h >= D_80093870->g + D_80093870->h) break;
-                    D_80093868 = D_80093864;
-                    D_80093864 = D_80093864->next;
+                pathScanNode = D_80093860;
+                pathOpenInsertPrev = NULL;
+                while (pathScanNode != NULL) {
+                    pathOpenListSteps++;
+                    if (pathScanNode->g + pathScanNode->h >= pathNeighbourNode->g + pathNeighbourNode->h) break;
+                    pathOpenInsertPrev = pathScanNode;
+                    pathScanNode = pathScanNode->next;
                 }
-                if (D_80093868 != NULL) {
-                    D_80093870->next = D_80093868->next;
-                    if (D_80093870->next != NULL) {
-                        D_80093870->next->prev = D_80093870;
+                if (pathOpenInsertPrev != NULL) {
+                    pathNeighbourNode->next = pathOpenInsertPrev->next;
+                    if (pathNeighbourNode->next != NULL) {
+                        pathNeighbourNode->next->prev = pathNeighbourNode;
                     }
-                    D_80093868->next = D_80093870;
-                    D_80093870->prev = D_80093868;
+                    pathOpenInsertPrev->next = pathNeighbourNode;
+                    pathNeighbourNode->prev = pathOpenInsertPrev;
                 } else {
-                    D_80093870->next = D_80093860;
-                    D_80093870->prev = NULL;
-                    D_80093860->prev = D_80093870;
-                    D_80093860 = D_80093870;
+                    pathNeighbourNode->next = D_80093860;
+                    pathNeighbourNode->prev = NULL;
+                    D_80093860->prev = pathNeighbourNode;
+                    D_80093860 = pathNeighbourNode;
                 }
             }
         }

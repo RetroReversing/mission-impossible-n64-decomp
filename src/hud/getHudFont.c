@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 s32 loadFont(M2C_UNK);                         /* extern */
-extern s32 stageTimerBlock;
+extern s32 hudFontHandle;
 
 /* Returns the HUD font (font 2), loading it on first use and caching the handle. */ s32 getHudFont(void) {
-    if (stageTimerBlock == 0) {
-        stageTimerBlock = loadFont(2);
+    if (hudFontHandle == 0) {
+        hudFontHandle = loadFont(2);
     }
-    return stageTimerBlock;
+    return hudFontHandle;
 }
 

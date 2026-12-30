@@ -49,13 +49,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK debugAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 s32 siIsBusy();                                /* extern */
-extern M2C_UNK D_800934F0;
-extern M2C_UNK D_800934F4;
+extern M2C_UNK assertModuleTagSiWrite;
+extern M2C_UNK gSiWriteWordSourceFileName;
 extern M2C_UNK D_A0000000;
 
 /* Writes one word to a serial interface (PIF) address, failing with -1 if the interface is busy. The address must be word aligned. */ s32 siWriteWordChecked(s32 addr, s32 value) {
     if (addr & 3) {
-        debugAssertFail(&D_800934F0, &D_800934F4, 0x34);
+        debugAssertFail(&assertModuleTagSiWrite, &gSiWriteWordSourceFileName, 0x34);
     }
     if (siIsBusy() != 0) {
         return -1;

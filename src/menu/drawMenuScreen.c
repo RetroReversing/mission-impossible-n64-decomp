@@ -3,10 +3,10 @@
 typedef struct { s16 a, b, c; } Tri;
 typedef struct { u16 id; u8 flags; u8 pad[5]; } Item;
 extern Tri mainMenuState[];
-extern Tri D_80089BE0[];
+extern Tri pairSecondBlipTable[];
 extern Tri D_80089C18[];
 extern Tri D_80089C50[];
-extern Tri D_80089C8C;
+extern Tri menuCursorBlip;
 extern Item mainMenuRows[];
 s32 beginFrameDl(void);
 void gfxClearZBuffer(s32 *);
@@ -39,15 +39,15 @@ void drawMenuScreen(u16 selected) {
     drawBlip(&dl, mainMenuState[2].a, 0xFF);
     drawTitleText(&dl, 0x12B);
     for (i = 1; i <= getPairSecondSetting(); i++) {
-        setBlipPos(D_80089BE0[i].a, D_80089BE0[i].b, D_80089BE0[i].c);
-        drawBlip(&dl, D_80089BE0[i].a, 0xFF);
+        setBlipPos(pairSecondBlipTable[i].a, pairSecondBlipTable[i].b, pairSecondBlipTable[i].c);
+        drawBlip(&dl, pairSecondBlipTable[i].a, 0xFF);
     }
     for (i = 1; i <= getPairFirstSetting(); i++) {
         setBlipPos(D_80089C18[i].a, D_80089C18[i].b, D_80089C18[i].c);
         drawBlip(&dl, D_80089C18[i].a, 0xFF);
     }
-    setBlipPos(D_80089C8C.a, D_80089C50[selected].b, D_80089C50[selected].c);
-    drawBlip(&dl, D_80089C8C.a, 0xFF);
+    setBlipPos(menuCursorBlip.a, D_80089C50[selected].b, D_80089C50[selected].c);
+    drawBlip(&dl, menuCursorBlip.a, 0xFF);
     for (i = 0; i < mainMenuRows[i].id; i++) {
         if (i == selected) {
             setTextAlpha(0xFF);

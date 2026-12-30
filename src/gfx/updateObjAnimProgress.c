@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80091138;
+extern f64 kU32WrapOffset;
 extern s32 objFrameTime;
 
 /* Advances the object's animation progress by the frames elapsed since its last update, divided by the animation length. Times wrap at 30 frames. */
@@ -33,7 +33,7 @@ void updateObjAnimProgress(void *obj) {
         frameDelta = objFrameTime - M2C_FIELD(obj, s32 *, 0x4C);
         elapsed = (f64) frameDelta;
         if (frameDelta < 0) {
-            elapsed += D_80091138;
+            elapsed += kU32WrapOffset;
         }
         M2C_FIELD(anim, f32 *, 0x20) = (f32) (M2C_FIELD(anim, f32 *, 0x20) + ((f32) elapsed / (f32) length));
     }

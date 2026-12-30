@@ -33,7 +33,7 @@ extern s32 subtitleFont;
 extern u32 subtitleExpireFrame;
 extern u32 timedMessageExpire;
 extern s32 messageFont;
-extern M2C_UNK *subtitleText;
+extern M2C_UNK *subtitleTextPtr;
 extern s8 subtitleFlags;
 extern M2C_UNK subtitleLine;
 
@@ -49,9 +49,9 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
     s16 boxW;
     s16 boxW2;
 
-    if (subtitleText != NULL) {
+    if (subtitleTextPtr != NULL) {
         if ((u32) subtitleExpireFrame < getFrameCount()) {
-            subtitleText = NULL;
+            subtitleTextPtr = NULL;
             subtitleShown = 0;
         } else {
             setCurFont(debugFont);
@@ -60,9 +60,9 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
             setTextColorRgba(5, 5, 5, 0x80);
             if ((u16) subtitleHeight >= 0xDU) {
                 setTextBoxRect(0x1E, 0x28, 0x104, (subtitleHeight + 4) & 0xFFFF);
-                drawWrappedText(dlPtr, 0, 0, subtitleText);
+                drawWrappedText(dlPtr, 0, 0, subtitleTextPtr);
             } else {
-                drawText(dlPtr, 0x20, 0x32, subtitleText, 1);
+                drawText(dlPtr, 0x20, 0x32, subtitleTextPtr, 1);
             }
             { gfx = (*(Gfx **) dlPtr);
                 gRawWords(gfx++, 0xED000000, 0x5003C0);

@@ -12,7 +12,7 @@ extern s32 osTvType;
 typedef struct { Hit e[50]; s16 n; s16 next; } Decals;
 typedef struct { Hit e[7]; s16 n; s16 next; } Flashes;
 extern Decals decalRing;
-extern Flashes boxEntries;
+extern Flashes shotFlashRing;
 void spawnPuff(void *, f32, f32, s16, s16, s32);
 void spawnObjEffect(Obj *, s32, s16, s16, s16);
 void *spawnParticle(s16, s16, S3 *, Trio *, s16, f32, s16, s16, s8);
@@ -193,18 +193,18 @@ void applyShotHit(Obj *shooter, Hit *hit, R *ray, f32 maxDist) {
         }
     }
     if (hit->side & 0xF0) {
-        boxEntries.e[boxEntries.next].x = hit->x;
-        boxEntries.e[boxEntries.next].y = hit->y;
-        boxEntries.e[boxEntries.next].z = hit->z;
-        boxEntries.e[boxEntries.next].side = hit->side;
-        boxEntries.e[boxEntries.next].area = hit->area;
-        boxEntries.e[boxEntries.next].obj = hit->obj;
-        boxEntries.e[boxEntries.next].frame = 0;
-        if (++boxEntries.next == 7) {
-            boxEntries.next = 0;
+        shotFlashRing.e[shotFlashRing.next].x = hit->x;
+        shotFlashRing.e[shotFlashRing.next].y = hit->y;
+        shotFlashRing.e[shotFlashRing.next].z = hit->z;
+        shotFlashRing.e[shotFlashRing.next].side = hit->side;
+        shotFlashRing.e[shotFlashRing.next].area = hit->area;
+        shotFlashRing.e[shotFlashRing.next].obj = hit->obj;
+        shotFlashRing.e[shotFlashRing.next].frame = 0;
+        if (++shotFlashRing.next == 7) {
+            shotFlashRing.next = 0;
         }
-        if (boxEntries.n < 7) {
-            boxEntries.n++;
+        if (shotFlashRing.n < 7) {
+            shotFlashRing.n++;
         }
         if (hit->side & 0x40) {
             return;

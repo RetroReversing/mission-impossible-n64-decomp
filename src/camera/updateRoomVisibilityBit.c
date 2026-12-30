@@ -2,7 +2,7 @@
 #line 1 "func.c"
 f32 getCamYaw(void);
 f32 wrapAngleDeg(f32);
-extern f64 D_80091918;
+extern f64 kF64Angle157_5Deg_UpdateRoomVisibilityBit;
 extern s8 roomVisibilityBit;
 
 /* Sets roomVisibilityBit from the camera's facing: the view is split into eight 45-degree
@@ -23,7 +23,7 @@ void updateRoomVisibilityBit(void) {
         bit = 8;
     } else if (angle >= 202.5f) {
         bit = 4;
-    } else if (angle >= D_80091918) {
+    } else if (angle >= kF64Angle157_5Deg_UpdateRoomVisibilityBit) {
         bit = 2;
     } else if (angle >= 112.5f) {
         bit = 1;

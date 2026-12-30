@@ -12,8 +12,8 @@ typedef struct Msg {
         u8 b[4];
     } u;
 } Msg;
-extern Msg D_8008A4E8[];
-extern Msg D_8008A894;
+extern Msg menuItemStagePairs[];
+extern Msg menuCloseStage;
 extern Msg menuItems[];
 extern s16 scriptLatchValue;
 extern u8 menuButtonLatch;
@@ -76,14 +76,14 @@ loop:
             if (result == 1) {
                 if (getMenuCursor()) {
                     switch (scriptLatchValue) { case 0: pairIdx = item*2; break; case 1: pairIdx = item*2+1; break; case -1: default: pairIdx = -1; break; }
-                    if (pairIdx != -1 && D_8008A4E8[pairIdx].unk4 != 0 && D_8008A4E8[pairIdx].unk8 != 0) {
-                        runStage(&D_8008A4E8[pairIdx], 1, 0);
+                    if (pairIdx != -1 && menuItemStagePairs[pairIdx].unk4 != 0 && menuItemStagePairs[pairIdx].unk8 != 0) {
+                        runStage(&menuItemStagePairs[pairIdx], 1, 0);
                     }
                     runMenuTitleScreen(1, item);
                 } else {
                     pairIdx = item * 2 + 1;
-                    if (scriptLatchValue == 2 && D_8008A4E8[pairIdx].unk4 != 0 && D_8008A4E8[pairIdx].unk8 != 0) {
-                        runStage(&D_8008A4E8[pairIdx], 1, 0);
+                    if (scriptLatchValue == 2 && menuItemStagePairs[pairIdx].unk4 != 0 && menuItemStagePairs[pairIdx].unk8 != 0) {
+                        runStage(&menuItemStagePairs[pairIdx], 1, 0);
                     }
                     runMenuBlipSelect();
                 }
@@ -105,7 +105,7 @@ loop:
                     setMenuPageFlag(1);
                     runScrollingText();
                     menuButtonLatch = 1;
-                    runStage(&D_8008A894, 1, 1);
+                    runStage(&menuCloseStage, 1, 1);
                     menuButtonLatch = 1;
                     setMenuPageFlag(1);
                     return 0;

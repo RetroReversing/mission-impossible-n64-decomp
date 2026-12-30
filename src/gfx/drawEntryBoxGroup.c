@@ -16,7 +16,7 @@ typedef struct { u32 w0; u32 w1; } Gfx;
 extern u8 boxVtxFlip;
 extern Gfx boxDlStart[];
 extern Gfx boxDlEnd[];
-extern Entry boxEntries[];
+extern Entry shotFlashRing[];
 extern s16 boxEntryCount;
 extern u8 *roomVisible;
 u8 objHasFlags(Obj *, s32);
@@ -44,7 +44,7 @@ void drawEntryBoxGroup(Gfx **gfxp) {
     boxVtxFlip ^= 1;
     { Gfx *g = dl++; g->w0 = 0x06000000; g->w1 = (u32) boxDlStart; }
     *gfxp = dl;
-    entry = boxEntries;
+    entry = shotFlashRing;
     for (index = 0; index < boxEntryCount; index++, entry++) {
         if (entry->frame < 6) {
             box.id = entry->frame + 0x2D;

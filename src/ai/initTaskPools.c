@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 s32 taskAlloc(s32);                             /* extern */
 M2C_UNK memset(s32, M2C_UNK, s32);           /* extern */
 extern s32 taskPool;
-extern s32 actorList;
+extern s32 actorListBase;
 extern s16 taskCount;
 extern s16 maxTaskCount;
 extern s16 actorCount;
@@ -34,7 +34,7 @@ void initTaskPools(s16 count) {
 
     poolBytes = (s32) (count << 0x10) >> 9;
     taskPool = taskAlloc(poolBytes);
-    actorList = taskAlloc(0x2A8);
+    actorListBase = taskAlloc(0x2A8);
     memset(taskPool, 0, poolBytes);
     taskCount = 0;
     actorCount = 0;

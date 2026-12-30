@@ -6,7 +6,7 @@ u8 hasActiveSpecialSlot(void);
 extern u16 activeWeaponSlot;
 typedef struct { u16 f0; u16 pad[7]; } Row16;
 extern Row16 weaponSlotTable[];
-extern Row16 slotItem[];
+extern Row16 slotItemRecords[];
 static inline u8 isSubtitleItem(u16 c) {
     s32 r = 0;
     if (c == 0x29 || c == 0x69 || c == 0x79 || c == 0x8D || c == 0xA3 || c == 0xF || c == 0xB3 || c == 0xA4) {
@@ -20,7 +20,7 @@ static inline u8 isSubtitleItem(u16 c) {
 void showActiveSlotSubtitle(void) {
     u16 t;
 
-    if (isSubtitleItem(slotItem[activeWeaponSlot].f0)) {
+    if (isSubtitleItem(slotItemRecords[activeWeaponSlot].f0)) {
         t = weaponSlotTable[activeWeaponSlot].f0;
         if (t == 0) {
             if (hasActiveSpecialSlot()) {
@@ -29,7 +29,7 @@ void showActiveSlotSubtitle(void) {
                 showSubtitle(getString(0x5CB));
             }
         } else if (t == 5) {
-            if (slotItem[activeWeaponSlot].f0 != 0xB3) {
+            if (slotItemRecords[activeWeaponSlot].f0 != 0xB3) {
                 showSubtitle(getString(0x5E6));
             }
         }

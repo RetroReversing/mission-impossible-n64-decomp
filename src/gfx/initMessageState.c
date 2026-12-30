@@ -30,7 +30,7 @@ extern s32 messageSrc;
 extern s8 timedMessageActive;
 extern s32 subtitleExpireFrame;
 extern s32 timedMessageExpire;
-extern s32 subtitleText;
+extern s32 subtitleTextPtr;
 
 /* Clears the message and subtitle state, and loads font 0 as the debug font. */
 void initMessageState(void) {
@@ -40,7 +40,7 @@ void initMessageState(void) {
     debugFont = font;
     setCurFont(font);
     messageSrc = 0;
-    subtitleText = 0;
+    subtitleTextPtr = 0;
     subtitleNext = 0;
     timedMessageActive = 0;
     subtitleExpireFrame = 0;

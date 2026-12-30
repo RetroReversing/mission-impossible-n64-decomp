@@ -24,9 +24,9 @@ s32 archiveReadEntry(s32, s32, s32);                   /* extern */
 M2C_UNK setVoiceFade(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK setVoiceChannelsByOwner(s32, M2C_UNK);                /* extern */
 M2C_UNK setSoundVolume(s32, M2C_UNK);                /* extern */
-extern u16 defaultSoundId;
+extern u16 loadedSfxId;
 extern u16 defaultSoundParam;
-extern s8 defaultSoundVol;
+extern s8 defaultSoundVolume;
 extern u8 animSpeedDouble;
 extern void *musicBankHandle;
 extern s32 sfxBank;
@@ -39,7 +39,7 @@ extern s32 soundHandle;
 /* Switches the music to trackId. Stops the playing song first, and starts the new one once its bank is loaded. Does nothing if the track is already set. */ void setMusicTrack(u16 trackId) {
     s32 songHandle;
 
-    (*(u8 *)&defaultSoundVol) = 0x80;
+    (*(u8 *)&defaultSoundVolume) = 0x80;
     if (defaultSoundParam != 0xFFFF) {
         if (countVoicesMatching(2) & 0xFFFF) {
             setVoiceFade(2, 0);
@@ -52,7 +52,7 @@ extern s32 soundHandle;
         defaultSoundParam = 0xFFFF;
         D_800938EC = 0;
     }
-    if (defaultSoundId != (trackId & 0xFFFF)) {
+    if (loadedSfxId != (trackId & 0xFFFF)) {
         if (countVoicesMatching(2) & 0xFFFF) {
             setVoiceFade(2, 0);
             do {
@@ -61,11 +61,11 @@ extern s32 soundHandle;
         }
         musicOwner = 0;
         soundHandle = 0;
-        defaultSoundId = trackId;
+        loadedSfxId = trackId;
         loadedSoundBuf = sfxWorkBuffer;
         if (!(archiveReadEntry(sfxBank, trackId & 0xFFFF, sfxWorkBuffer) & 0xFF)) {
             musicOwner = 0;
-            defaultSoundId = 0xFFFF;
+            loadedSfxId = 0xFFFF;
             loadedSoundBuf = 0;
             return;
         }

@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK freeObjData(s32);                         /* extern */
 M2C_UNK taskPoolFree(s32);                         /* extern */
 extern s32 taskPool;
-extern s32 actorList;
+extern s32 actorListBase;
 extern s16 taskCount;
 
 /* Frees each task's object data, then the task pool, and the actor list. Each pointer is cleared once freed. */
@@ -41,9 +41,9 @@ void freeTaskPools(void) {
         taskPoolFree(taskPool);
         taskPool = 0;
     }
-    if (actorList != 0) {
-        taskPoolFree(actorList);
-        actorList = 0;
+    if (actorListBase != 0) {
+        taskPoolFree(actorListBase);
+        actorListBase = 0;
     }
 }
 

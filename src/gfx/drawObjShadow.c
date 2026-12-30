@@ -5,10 +5,10 @@ typedef struct { u32 w0, w1; } Cmd;
 typedef struct { s16 x, y, z; } Pos;
 typedef struct { u8 pad0[0x1C]; f32 height; } Body;
 typedef struct { u8 pad0[0x18]; Pos feet[5]; u8 pad36[0xC]; s16 ground; u8 pad44[0x19]; u8 alpha; u8 pad5E[0xB6A]; Body *body; } Obj;
-extern Vertex *shadowVertPtr;
+extern Vertex *shadowVertCursor;
 extern Vertex D_800BA8B0[];
-extern u8 D_8008C480[];
-extern u8 D_8008C3F0[];
+extern u8 shadowDisplayCmdsAlt[];
+extern u8 shadowDisplayCmds[];
 s32 floorHeightAt(s32, s32, s32);
 u8 isDrawEnabled(void);
 void func_80076B40(void *, s32);
@@ -31,7 +31,7 @@ static inline s16 groundAt(Obj *o, s16 x, s16 z) {
 /* Emits a ground shadow quad centred on the object's feet, using the shadow texture (two variants). */
 void drawObjShadow(Cmd **displayList, Obj *obj) {
     Cmd *g = *displayList;
-    Vertex *v = shadowVertPtr;
+    Vertex *v = shadowVertCursor;
     f32 sumX;
     f32 sumZ;
     u16 i;
@@ -53,15 +53,15 @@ void drawObjShadow(Cmd **displayList, Obj *obj) {
     v->x = x + 25; v->y = y; v->z = z - 25; v++;
     v->x = x - 25; v->y = y; v->z = z + 25; v++;
     v->x = x + 25; v->y = y; v->z = z + 25; v++;
-    func_80076B40(shadowVertPtr, 0x40);
-    PKT(0xBC002006, shadowVertPtr);
+    func_80076B40(shadowVertCursor, 0x40);
+    PKT(0xBC002006, shadowVertCursor);
     PKT(0xFA000000, obj->alpha);
     if (isDrawEnabled()) {
-        PKT(0x06000000, D_8008C480);
+        PKT(0x06000000, shadowDisplayCmdsAlt);
     } else {
-        PKT(0x06000000, D_8008C3F0);
+        PKT(0x06000000, shadowDisplayCmds);
     }
-    shadowVertPtr = (v < D_800BA8B0) ? v : D_800BA8B0 - 0xF0;
+    shadowVertCursor = (v < D_800BA8B0) ? v : D_800BA8B0 - 0xF0;
     *displayList = g;
 }
 

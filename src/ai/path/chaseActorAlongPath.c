@@ -22,7 +22,7 @@ extern s32 pathMaxNodes;
 extern s32 pathGridWidth;
 extern s32 pathSearchGen;
 extern s32 pathMaxLen;
-extern u8 blockedMask;
+extern u8 pathBlockedMask;
 extern u8 *pathCellFlagGrid;
 extern f32 pathGridOriginX;
 extern f32 pathGridOriginZ;
@@ -120,7 +120,7 @@ void chaseActorAlongPath(Ent *actor) {
         return;
     }
     curCell = pathCellIndexAt(&actor->pos);
-    if (blockedMask & 0x20) {
+    if (pathBlockedMask & 0x20) {
         step = -1;
     } else {
         step = getPathNeighbor(curCell, actor->angle, 2);
@@ -134,7 +134,7 @@ void chaseActorAlongPath(Ent *actor) {
         || ((!isInCone(90.0f, selfPos.x, selfPos.z, actor->angle, getObjX((void *)getPlayer()), getObjZ((void *)getPlayer()))
         || !(playerDist < aiSightRange)) && step == -1)) {
         if (path->f24 != -1) {
-            if (!(blockedMask & 0x20)) {
+            if (!(pathBlockedMask & 0x20)) {
                 if (getPathNeighbor(curCell, actor->angle, 8) != -1) {
                     return;
                 }

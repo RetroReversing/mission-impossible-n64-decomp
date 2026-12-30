@@ -79,10 +79,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80093060;
-extern f64 D_80093068;
+extern f64 f64MicrosPerSecond;
+extern f64 f64HalfRoundBias;
 
 /* Converts a time in microseconds to a sample count at the synth's output rate (field +0x44), rounded and aligned down to a multiple of 16 samples. */ s32 timeUsToSamples(void *synth, s32 timeUs) {
-    return (s32) (f32) (((f64) ((f32) timeUs * (f32) M2C_FIELD(synth, s32 *, 0x44)) / D_80093060) + D_80093068) & ~0xF;
+    return (s32) (f32) (((f64) ((f32) timeUs * (f32) M2C_FIELD(synth, s32 *, 0x44)) / f64MicrosPerSecond) + f64HalfRoundBias) & ~0xF;
 }
 

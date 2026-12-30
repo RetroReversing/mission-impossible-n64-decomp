@@ -6,7 +6,7 @@ extern void *areaBank;
 extern void *roomVisibilityMasks;
 extern s32 nodeAreaLists;
 extern s32 nodeLeafTotal;
-extern s32 D_80093CE0;
+extern s32 areaNodeTotal;
 extern s32 areaCount;
 extern s32 roomVisible;
 extern void *areaTable;
@@ -29,7 +29,7 @@ extern void *areaTable;
     roomVisibilityMasks = (void *)(masksOffset + (s32)bank);
     areaCount = areaTotal;
     nodeLeafTotal = leafTotal;
-    D_80093CE0 = nodeTotal;
+    areaNodeTotal = nodeTotal;
     roomVisible = taskAlloc(areaTotal, leafTotal, nodeTotal);
 }
 

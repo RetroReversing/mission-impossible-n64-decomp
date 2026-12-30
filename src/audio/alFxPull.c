@@ -55,8 +55,8 @@ typedef struct {
     u8 section_count;
 } ALFx;
 
-extern char D_80093450[];
-extern char D_80093454[];
+extern char assertModuleTagFx[];
+extern char assertFileNameReverb[];
 void debugAssertFail(char *, char *, s32);
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
@@ -74,7 +74,7 @@ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
     ALDelay *delay;
 
     if (!source) {
-        debugAssertFail(D_80093450, D_80093454, 76);
+        debugAssertFail(assertModuleTagFx, assertFileNameReverb, 76);
     }
     cmd = (*source->handler)(source, outp, outCount, sampleOffset, p);
 

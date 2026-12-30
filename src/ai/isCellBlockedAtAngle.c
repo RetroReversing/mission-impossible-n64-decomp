@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
 #line 1 "func.c"
 extern s32 pathGridWidth;
-extern f64 D_80091260;
+extern f64 kCellBlockedAngleThreshold;
 extern u8 *pathCellFlagGrid;
 
 /* Returns 1 if the cell, or the neighbouring cells on the side facing angle (degrees, 0-360), has any flag in mask. */
@@ -44,7 +44,7 @@ s32 isCellBlockedAtAngle(u16 cell, f32 angle, u8 mask) {
         }
         return 0;
     }
-    if (angle >= D_80091260) {
+    if (angle >= kCellBlockedAngleThreshold) {
         if ((pathCellFlagGrid[cell - pathGridWidth - 1] & mask) || (pathCellFlagGrid[cell - pathGridWidth] & mask) || (pathCellFlagGrid[cell - pathGridWidth + 1] & mask)) {
             return 1;
         }

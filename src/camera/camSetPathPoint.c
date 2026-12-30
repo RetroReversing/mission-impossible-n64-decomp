@@ -6,7 +6,7 @@ extern u16 camMode;
 extern u8 camUseOverride;
 extern f32 camGoalX, camGoalY, camGoalZ;
 extern s16 camPointFlags;
-extern s32 camTargetAux, camSnapFlag;
+extern s32 camTargetCachedWord, camSnapFlag;
 extern void *camFollowObj;
 extern CamPathTable *camPathTable;
 void *getPlayer(void);
@@ -33,7 +33,7 @@ void camSetPathPoint(void *target, s16 pointIdx, s16 flagsOverride, u8 useOverri
     { s16 *q = &camPointFlags; if (*q & 4) { camSnapFlag = 1; *q = 3; } else { camSnapFlag = 0; } }
     { void **r = &camFollowObj; *r = target;
     if (((u8 *)target)[0x12] == 0) {
-        camTargetAux = *(s32 *)((s8 *)camFollowObj + 4);
+        camTargetCachedWord = *(s32 *)((s8 *)camFollowObj + 4);
     }
     camUseOverride = useOverride;
     if (!((camMode & 0x20) && camMode < 0x40 && *r == getPlayer())) {

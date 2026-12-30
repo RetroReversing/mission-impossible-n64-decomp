@@ -3,7 +3,7 @@
 s32 getFirstPadButtons();
 extern char menuButtonMaps[];
 extern u16 menuDirsHeld;
-extern s16 menuDirsPressed;
+extern s16 menuButtonsPressed;
 extern u16 menuButtonMapIndex;
 
 /* Reads the pad buttons and maps each one through the active button layout (menuButtonMaps, row
@@ -32,5 +32,5 @@ void pollMenuButtons(void) {
     } while ((u32)(bitIndex & 0xFFFF) < 0x10U);
     prevHeld = menuDirsHeld;
     menuDirsHeld = mapped;
-    menuDirsPressed = mapped & ~prevHeld;
+    menuButtonsPressed = mapped & ~prevHeld;
 }

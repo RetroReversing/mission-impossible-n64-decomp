@@ -26,12 +26,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 stageTimerBlock;
+extern s32 hudFontHandle;
 
 /* Frees the stage timer's task-pool block if one is held, then clears its handle. */ void freeStageTimerBlock(void) {
-    if (stageTimerBlock != 0) {
-        taskPoolFree(stageTimerBlock);
-        stageTimerBlock = 0;
+    if (hudFontHandle != 0) {
+        taskPoolFree(hudFontHandle);
+        hudFontHandle = 0;
     }
 }
 

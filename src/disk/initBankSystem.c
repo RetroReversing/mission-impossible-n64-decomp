@@ -23,7 +23,7 @@ s8 *loadArchive(M2C_UNK *, M2C_UNK *);            /* extern */
 extern s32 osTvType;
 extern s32 bankSlots;
 extern s8 *bankDataBase;
-extern s16 bankEntryCount;
+extern s16 bankArchiveEntryCount;
 extern M2C_UNK D_801470;
 extern M2C_UNK D_82A280;
 
@@ -34,7 +34,7 @@ void initBankSystem(void) {
 
     archive = loadArchive(&D_801470, &D_82A280);
     bankDataBase = archive;
-    bankEntryCount = getBankEntryCount(archive);
+    bankArchiveEntryCount = getBankEntryCount(archive);
     cacheSize = 0xBB8;
     if (osTvType != 0) {
         cacheSize = 0xE10;

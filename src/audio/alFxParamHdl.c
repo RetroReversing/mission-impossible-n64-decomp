@@ -18,9 +18,9 @@ typedef struct AlFxBank {
     AlFxParam *params;
 } AlFxBank;
 
-extern u8 *audioInitialized;
-extern f64 D_80093480;
-extern f64 D_80093488;
+extern u8 *audioGlobals;
+extern f64 f64FxParamRatioDivisor;
+extern f64 f64SpanWrapAdd;
 
 void alLowPassSetCutoff(void *);
 
@@ -50,14 +50,14 @@ s32 alFxParamHdl(AlFxBank *bank, s32 fxId, s32 *src) {
         bank->params[fxId].unkC = val;
         break;
     case 5:
-        bank->params[fxId].rate = (f32)((f64)((f32)val / 1000.0f) * 2.0 / (f64)*(s32 *)(audioInitialized + 0x44));
+        bank->params[fxId].rate = (f32)((f64)((f32)val / 1000.0f) * 2.0 / (f64)*(s32 *)(audioGlobals + 0x44));
         break;
     case 6: {
-        f64 ratio = (f64)(f32)val / D_80093480;
+        f64 ratio = (f64)(f32)val / f64FxParamRatioDivisor;
         s32 span = bank->params[fxId].end - bank->params[fxId].start;
         f64 spanD = (f64)span;
         if (span < 0) {
-            spanD += D_80093488;
+            spanD += f64SpanWrapAdd;
         }
         bank->params[fxId].decay = (f32)(ratio * spanD);
         break;

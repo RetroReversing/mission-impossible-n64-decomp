@@ -5,7 +5,7 @@ typedef struct { u16 count; u16 flags; s32 off[1]; } Hdr;
 typedef struct { Hdr *h; s32 time; u16 x; u16 y; } RadarBlip;
 extern RadarBlip *radarBlipSlots;
 extern s32 radarDotPoolPos;
-extern u64 radarDotPool[];
+extern u64 radarDotColorRing[];
 
 #define PKT(p, a, b) { Gfx *_g = (p); _g->w0 = (a); _g->w1 = (b); }
 #define SHL(v, s, w) (((u32)(v) & ((1 << (w)) - 1)) << (s))
@@ -27,7 +27,7 @@ extern u64 radarDotPool[];
     SETTILE(p, f, s, (((w) * lb) + 7) >> 3, 0, 0); \
     SETTILESIZE(p, w, h); }
 
-/* Emits display-list commands that draw one solid-colour radar dot at a blip's position, using a small rotating colour buffer from radarDotPool. */ void drawRadarDot(Gfx **gfxp, s16 id, s16 x, s16 y, u16 color, s16 alpha) {
+/* Emits display-list commands that draw one solid-colour radar dot at a blip's position, using a small rotating colour buffer from radarDotColorRing. */ void drawRadarDot(Gfx **gfxp, s16 id, s16 x, s16 y, u16 color, s16 alpha) {
     Gfx *gfx;
     u16 *colorBuf;
     RadarBlip *blip;
@@ -35,7 +35,7 @@ extern u64 radarDotPool[];
     u16 dotH = 2;
     u16 dotW;
 
-    colorBuf = (u16 *)&radarDotPool[radarDotPoolPos];
+    colorBuf = (u16 *)&radarDotColorRing[radarDotPoolPos];
     radarDotPoolPos += 2;
     if (radarDotPoolPos >= 0x28) {
         radarDotPoolPos = 0;

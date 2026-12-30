@@ -25,8 +25,8 @@ f32 wrapAngleDeg(f32); /* matched callee */
 void *getPlayer();
 f32 atan2Rad(f32, f32);                        /* extern */
 s32 rotateVec2Deg(f32, void *, void *);         /* extern */
-extern f64 D_80091470;
-extern f64 D_80091478;
+extern f64 kPiDoubleSnapCamera;
+extern f64 kAngle270DoubleSnapCamera;
 extern f32 camState;
 extern f32 camPosY;
 extern f32 camPosZ;
@@ -66,7 +66,7 @@ extern f32 camTargetHi;
     M2C_FIELD(viewFovDeg, f32 *, 0x44) += M2C_FIELD(camTargetObj, f32 *, 0x18);
     do { viewOriginY += M2C_FIELD(camTargetObj, f32 *, 0x1C); M2C_FIELD(viewFovDeg, f32 *, 0x4C) += M2C_FIELD(camTargetObj, f32 *, 0x20); } while (0);
     }
-    camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - camPosZ, camState - viewOrigin) * 180.0f) / D_80091470) + D_80091478));
+    camYaw = wrapAngleDeg((f32) (((f64) (atan2Rad(viewOriginZ - camPosZ, camState - viewOrigin) * 180.0f) / kPiDoubleSnapCamera) + kAngle270DoubleSnapCamera));
 }
 
 

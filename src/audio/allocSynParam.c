@@ -53,17 +53,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *audioInitialized;
+extern void *audioGlobals;
 
-/* Pops the first parameter block off the free list at audioInitialized+0x2C and returns it, or NULL if the list is empty. */ M2C_UNK *allocSynParam(void) {
+/* Pops the first parameter block off the free list at audioGlobals+0x2C and returns it, or NULL if the list is empty. */ M2C_UNK *allocSynParam(void) {
     M2C_UNK *head;
     M2C_UNK *param;
 
-    head = M2C_FIELD(audioInitialized, M2C_UNK **, 0x2C);
+    head = M2C_FIELD(audioGlobals, M2C_UNK **, 0x2C);
     param = NULL;
     if (head != NULL) {
         param = head;
-        M2C_FIELD(audioInitialized, M2C_UNK **, 0x2C) = (M2C_UNK *) *param;
+        M2C_FIELD(audioGlobals, M2C_UNK **, 0x2C) = (M2C_UNK *) *param;
         *param = NULL;
     }
     return param;

@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
 #line 1 "func.c"
 /* identical to osEPiRawStartDma in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
-extern u8 *D_8008F050[]; extern s32 D_A4600000; extern s32 osVirtualToPhysical(void*);
+extern u8 *piDomainLastRecord[]; extern s32 D_A4600000; extern s32 osVirtualToPhysical(void*);
 
 #define PI_DRAM_ADDR      0xa4600000
 #define PI_CART_ADDR      0xa4600004
@@ -19,7 +19,7 @@ extern u8 *D_8008F050[]; extern s32 D_A4600000; extern s32 osVirtualToPhysical(v
 
 /* Starts a PI (cartridge) DMA of size bytes between dramAddr and the cart. dev is the device
  * record: its domain is at +9, the timing bytes at +5..+8 and the cart address at +12. The
- * domain's last record is cached in D_8008F050 and its timing registers are only rewritten
+ * domain's last record is cached in piDomainLastRecord and its timing registers are only rewritten
  * when a byte changed. direction 0 writes to the cart, 1 reads from it. Returns 0, or -1 for
  * a bad direction. */
 s32 osEPiRawStartDma(u8 *dev, s32 direction, s32 cartOffset, void *dramAddr, s32 size) {
@@ -31,7 +31,7 @@ s32 osEPiRawStartDma(u8 *dev, s32 direction, s32 cartOffset, void *dramAddr, s32
         do {} while (*(volatile u32 *)PI_STATUS & 3);
     }
     domain = dev[9];
-    old = D_8008F050[domain];
+    old = piDomainLastRecord[domain];
     if (old != dev) {
         if (domain == 0) {
             if (old[5] != dev[5]) *(volatile u32 *)PI_DOM1_LAT = dev[5];
@@ -58,7 +58,7 @@ s32 osEPiRawStartDma(u8 *dev, s32 direction, s32 cartOffset, void *dramAddr, s32
 writeTiming:
         *reg = (u32)old;
 done:
-        D_8008F050[domain] = dev;
+        piDomainLastRecord[domain] = dev;
     }
     *(volatile u32 *)PI_DRAM_ADDR = osVirtualToPhysical(dramAddr);
     *(volatile u32 *)PI_CART_ADDR = (*(u32 *)(dev + 12) | cartOffset) & 0x1fffffff;

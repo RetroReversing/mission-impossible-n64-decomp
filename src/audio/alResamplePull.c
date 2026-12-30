@@ -4772,7 +4772,7 @@ typedef u32 OSPageMask;
  
 
 extern void		osMapTLB(s32, OSPageMask, void *, u32, u32, s32);
-extern void		D_80091E80(void);
+extern void		kF64Pow2_32_UpdateShooterPlayer(void);
 extern void		osUnmapTLB(s32);
 extern void		D_800CFA70(void);
 extern void		osSetTLBASID(s32);

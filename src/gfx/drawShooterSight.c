@@ -5,18 +5,18 @@ typedef struct { s16 x; s16 y; s16 z; u16 flag; s16 s; s16 t; u8 r; u8 g; u8 b; 
 typedef struct { char pad0[0x18]; f32 x; f32 y; f32 z; } Obj;
 #define PKT(a, b) { Packet *_g = gfx++; _g->w0 = (u32)(a); _g->w1 = (u32)(b); }
 extern Obj *shooterObj;
-extern Vert sightVerts[];
-extern u8 sightBufSlot;
+extern Vert sightVertBuf[];
+extern u8 sightVertexHalf;
 void osWritebackDCache(void *, s32);
 
 /* Draws the shooter's aim marker: a small square on the ground around the
    shooter, rebuilt into the vertex buffer half that is not in use this frame
-   (sightBufSlot alternates), then appends the display list commands for it. */
+   (sightVertexHalf alternates), then appends the display list commands for it. */
 void drawShooterSight(Packet **arg0) {
     Packet *gfx = *arg0;
-    Vert *verts = sightVerts;
+    Vert *verts = sightVertBuf;
 
-    if (sightBufSlot != 0) {
+    if (sightVertexHalf != 0) {
         verts += 8;
     }
     verts[4].x = shooterObj->x - 1.0f;
@@ -31,7 +31,7 @@ void drawShooterSight(Packet **arg0) {
     verts[5].z = shooterObj->z - 1.0f;
     verts[6].z = shooterObj->z - 1.0f;
     verts[7].z = shooterObj->z + 1.0f;
-    sightBufSlot ^= 1;
+    sightVertexHalf ^= 1;
     osWritebackDCache(verts, 0x80);
     PKT(0xBA001402, 0);
     PKT(0xB900031D, 0x552078);

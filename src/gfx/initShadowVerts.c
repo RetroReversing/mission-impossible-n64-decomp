@@ -1,10 +1,10 @@
 #include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
 #line 1 "func.c"
-extern void *shadowVertPtr;
+extern void *shadowVertCursor;
 extern char D_800B99B0[];
 extern char shadowVertBuf[];
 
-/* Fills the shadow vertex buffer with 60 groups of four 16-byte quads, each vertex carrying 0 or the shadow size, then points shadowVertPtr at it. */
+/* Fills the shadow vertex buffer with 60 groups of four 16-byte quads, each vertex carrying 0 or the shadow size, then points shadowVertCursor at it. */
 void initShadowVerts(void) {
     u8 *p;
     s32 i;
@@ -28,5 +28,5 @@ void initShadowVerts(void) {
         p += 16;
         i++;
     } while ((u16)i < 0x3C);
-    shadowVertPtr = D_800B99B0;
+    shadowVertCursor = D_800B99B0;
 }

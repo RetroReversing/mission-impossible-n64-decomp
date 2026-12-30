@@ -67,12 +67,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK zeroAudioWord();                            /* extern */
-extern s32 audioInitialized;
+extern s32 audioGlobals;
 
-/* Shuts down audio if it was initialised: runs the audio teardown callee, then clears the audioInitialized flag. */ void alClose(void) {
-    if (audioInitialized != 0) {
+/* Shuts down audio if it was initialised: runs the audio teardown callee, then clears the audioGlobals flag. */ void alClose(void) {
+    if (audioGlobals != 0) {
         zeroAudioWord();
-        audioInitialized = 0;
+        audioGlobals = 0;
     }
 }
 

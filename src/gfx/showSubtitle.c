@@ -9,7 +9,7 @@ extern s32 osTvType;
 extern s32 debugFont;
 extern u16 subtitleHeight;
 extern s32 subtitleExpireFrame;
-extern s8 *subtitleText;
+extern s8 *subtitleTextPtr;
 
 /* Sets the subtitle to show. In '~' ... '~' spans the letters are shifted to the
  * alternate glyph range, and '$' becomes a line break. Empty text clears the subtitle.
@@ -35,19 +35,19 @@ void showSubtitle(s8 *text) {
         }
     }
     if ((*(u8 *) text == 0) || ((strlen(text) == 1) && (*(u8 *) text == 0xA))) {
-        subtitleText = NULL;
+        subtitleTextPtr = NULL;
         subtitleExpireFrame = 0;
     } else {
-        subtitleText = text;
+        subtitleTextPtr = text;
         setCurFont(debugFont);
         setTextBoxRect(0x1E, 0x28, 0x104, 0x64);
         subtitleHeight = wrappedTextHeight(0, text);
         if (subtitleHeight == 0) {
-            subtitleText = NULL;
+            subtitleTextPtr = NULL;
             subtitleExpireFrame = 0;
         } else {
             subtitleExpireFrame = getFrameCount() + ((osTvType != 0) ? 0x12C : 0xFA);
-            subtitleExpireFrame += strlen(subtitleText) * 2;
+            subtitleExpireFrame += strlen(subtitleTextPtr) * 2;
         }
     }
 }

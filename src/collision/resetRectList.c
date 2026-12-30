@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 rectList;
+extern s32 rectListPtr;
 extern u16 prevRectIds;
 extern s16 prevRectCount;
 
@@ -26,8 +26,8 @@ extern s16 prevRectCount;
 void resetRectList(void) {
     prevRectCount = 0;
     prevRectIds = 0xFFFF;
-    if (rectList != 0) {
-        taskPoolFree(rectList);
-        rectList = 0;
+    if (rectListPtr != 0) {
+        taskPoolFree(rectListPtr);
+        rectListPtr = 0;
     }
 }

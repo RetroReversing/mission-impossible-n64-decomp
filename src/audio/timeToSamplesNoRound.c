@@ -79,10 +79,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80093050;
-extern f64 D_80093058;
+extern f64 f64MicrosecondsPerSecond;
+extern f64 f64Half;
 
 /* Converts a time in microseconds to a sample count at the rate stored at state+0x44, adding 0.5 before truncation so the result is rounded to nearest. */ s32 timeToSamplesNoRound(void *state, s32 timeUs) {
-    return (s32) (f32) (((f64) ((f32) timeUs * (f32) M2C_FIELD(state, s32 *, 0x44)) / D_80093050) + D_80093058);
+    return (s32) (f32) (((f64) ((f32) timeUs * (f32) M2C_FIELD(state, s32 *, 0x44)) / f64MicrosecondsPerSecond) + f64Half);
 }
 

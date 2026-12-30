@@ -20,7 +20,7 @@ s32 submitGfxTask(s32);
 s32 waitGfxTaskAcks(void);
 s32 gfxClearColorBuffer(s32 *);
 s32 setCurFont(s32);
-extern s16 optionBlips[];
+extern s16 optionMenuBlips[];
 
 /* Runs an option menu until the player confirms or cancels. For timed menus (timed != 0) it also advances the highlight each timer tick and finishes when every option has been shown. Returns 1 on confirm or timeout, 0 on cancel. */
 s32 runOptionMenu(s16 timed) {
@@ -36,7 +36,7 @@ s32 runOptionMenu(s16 timed) {
         setMenuButtonLatch(1);
         return 0;
     }
-    showMenuBlips(optionBlips);
+    showMenuBlips(optionMenuBlips);
     setCurFont(getDefaultFont());
     setTextAlpha(0xDC);
     optionCount = countMenuEntriesForMode();
@@ -46,9 +46,9 @@ s32 runOptionMenu(s16 timed) {
         pollPadButtons();
         frameDl = beginFrameDl();
         gfxClearColorBuffer(&frameDl);
-        drawBlip(&frameDl, optionBlips[0], 0xFF);
-        drawBlip(&frameDl, optionBlips[3], 0xFF);
-        drawBlip(&frameDl, optionBlips[6], 0xFF);
+        drawBlip(&frameDl, optionMenuBlips[0], 0xFF);
+        drawBlip(&frameDl, optionMenuBlips[3], 0xFF);
+        drawBlip(&frameDl, optionMenuBlips[6], 0xFF);
         drawOptionMenu(&frameDl, optionCount, current);
         submitGfxTask(frameDl);
         if (timed != 0 && timerExpired(0)) {
@@ -70,7 +70,7 @@ s32 runOptionMenu(s16 timed) {
         }
     }
     waitGfxTaskAcks();
-    hideMenuBlips(optionBlips);
+    hideMenuBlips(optionMenuBlips);
     if (timed != 0) {
         freeMenuDataBlock();
     }

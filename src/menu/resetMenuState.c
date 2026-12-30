@@ -20,7 +20,7 @@ s8 getSoundSetting(void);
 void toggleSoundSetting(s32);
 
 typedef struct B4 { u16 a; u16 b; } B4;
-extern B4 D_80092124;
+extern B4 sMenuStateDefaultTag;
 /* Clears the flags on every menu item and sub-item, then resets the menu state block to its defaults. */ void resetMenuState(void) {
     u8 *menuState;
     s16 i;
@@ -55,6 +55,6 @@ extern B4 D_80092124;
         toggleSoundSetting(0);
     }
     menuState[0x10] = getSoundSetting();
-    *(B4 *)(menuState + 0x12) = D_80092124;
+    *(B4 *)(menuState + 0x12) = sMenuStateDefaultTag;
 }
 

@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
 #line 1 "func.c"
 extern s32 pathGridWidth;
-extern f64 D_80091270;
+extern f64 kPathHeadingThreshold;
 extern s32 pathCellFlagGrid;
 
 #define BYTE_AT(i) (*((u8 *)pathCellFlagGrid + (i)))
@@ -44,7 +44,7 @@ extern s32 pathCellFlagGrid;
         }
         return -1;
     }
-    if ((f64)heading >= D_80091270) {
+    if ((f64)heading >= kPathHeadingThreshold) {
         cellMinusW = (cell & 0xFFFF) - pathGridWidth;
         if (BYTE_AT(cellMinusW) & flagMask) {
             return cellMinusW;

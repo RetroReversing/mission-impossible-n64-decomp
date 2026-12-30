@@ -1,8 +1,8 @@
 #include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
 #line 1 "func.c"
 extern u32 D_80000308;
-extern char D_80093514[];
-extern char D_80093518[];
+extern char assertModuleTagPi[];
+extern char gPiRawReadSourceFileName[];
 s32 debugAssertFail(void *, void *, s32);
 
 /* Reads one 32-bit word from cartridge ROM at romOffset (relative to D_80000308) through the
@@ -16,7 +16,7 @@ s32 osPiRawReadIo(s32 romOffset, s32 *dst)
   dstWord = dst;
   if (dstWord == NULL)
   {
-    debugAssertFail(D_80093514, D_80093518, 0x3D);
+    debugAssertFail(assertModuleTagPi, gPiRawReadSourceFileName, 0x3D);
   }
   while ((*((vu32 *) 0xA4600010)) & 3)
   {

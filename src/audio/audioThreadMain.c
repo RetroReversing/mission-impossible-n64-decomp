@@ -12,7 +12,7 @@ void handleAudioUnderrun();
 void alClose();
 extern void *amSched;
 extern u32 amFrameCount;
-extern void *amLastInfo;
+extern void *amPrevFrameInfo;
 
 /* Audio thread entry: registers with the scheduler, then services frame messages (build and queue the next audio frame, or wait for an underrun reply) until it gets the shutdown message, and closes the audio library. */ void audioThreadMain(void *threadArg) {
     s32 done = 0;
@@ -24,10 +24,10 @@ extern void *amLastInfo;
         osRecvMesg(&D_800A9288.frameQ, &msg, 1);
         switch (msg->gen.type) {
         case 1:
-            if (amBuildFrame(D_800A9288.info[amFrameCount % 3], amLastInfo)) {
+            if (amBuildFrame(D_800A9288.info[amFrameCount % 3], amPrevFrameInfo)) {
                 osRecvMesg(&D_800A9288.replyQ, &msg, 1);
                 handleAudioUnderrun(msg->done.info);
-                amLastInfo = msg->done.info;
+                amPrevFrameInfo = msg->done.info;
             }
             break;
         case 4:

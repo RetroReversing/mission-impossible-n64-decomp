@@ -20,7 +20,7 @@ typedef struct {
     s32 wave_list;
 } MusPtrBank;
 
-extern f64 musDetuneScale;
+extern f64 kMusDetuneDivisor;
 void relocateOffsetTable(s32 *p, s32 a, s32 n);
 void osWritebackDCacheAll(void);
 
@@ -51,7 +51,7 @@ void relocateSoundBank(s32 bankPtr, s32 waveBase) {
     relocateOffsetTable((s32 *)ADDR_OF(bank->wave_list), bankPtr, bank->count);
     i = 0;
     if (bank->count > 0) {
-        scale = musDetuneScale;
+        scale = kMusDetuneDivisor;
         do {
             entry = bank->detune + i * 4;
             {

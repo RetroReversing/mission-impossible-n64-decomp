@@ -7,7 +7,7 @@ void objClearFlags(s32, s32);
 void applyWeaponSettings(void);
 void queueRumble(s32);
 extern s16 camPathActive;
-extern s32 idleTimer;
+extern s32 shooterIdleFrames;
 extern s16 idleStage;
 extern s32 camPathStartFrame;
 extern f32 shooterSpeedBoost;
@@ -23,12 +23,12 @@ extern s32 shooterPitch;
 extern s32 sightSway;
 extern s32 D_80093EB0;
 extern s32 D_80093EB4;
-extern s32 shooterYawVel;
+extern s32 shooterYawVelocity;
 extern s32 savedMoveVec;
 extern s32 D_80093EC0;
 extern s32 D_80093EC4;
 extern s32 shooterHoldCount;
-extern s16 screenShakeOn;
+extern s16 fireRumbleOn;
 extern s32 playerFlags;
 extern s32 pathCellFlagGrid;
 
@@ -66,14 +66,14 @@ void setCameraPathActive(s16 active) {
             savedMoveVec = 0;
             D_80093EC0 = 0;
             D_80093EC4 = 0;
-            shooterYawVel = 0;
+            shooterYawVelocity = 0;
         }
         queueRumble(0);
         shooterHoldCount = 0;
-        screenShakeOn = 0;
+        fireRumbleOn = 0;
         ((u8 *) pathCellFlagGrid)[*(u16 *) (getPlayer() + 0x78)] &= 0xFE;
     }
-    idleTimer = 0;
+    shooterIdleFrames = 0;
     idleStage = 0;
     shooterCamYawDelta = 0;
     playerFlags &= ~0x10000;

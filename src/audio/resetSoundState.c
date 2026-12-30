@@ -2,7 +2,7 @@
 #line 1 "func.c"
 s32 countVoicesMatching(s32);
 void setVoiceFade(s32, s32);
-extern u16 defaultSoundId;
+extern u16 loadedSfxId;
 extern u16 defaultSoundParam;
 extern s32 loadedSoundBuf;
 extern s32 musicOwner;
@@ -22,7 +22,7 @@ void resetSoundState(void) {
     musicOwner = 0;
     soundHandle = 0;
     loadedSoundBuf = 0;
-    defaultSoundId = 0xFFFF;
+    loadedSfxId = 0xFFFF;
     musicOwner = 0;
     pendingSoundId = 0xFFFF;
     pendingSoundVol = 0x80;

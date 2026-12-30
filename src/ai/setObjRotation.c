@@ -4,7 +4,7 @@ typedef struct { f32 x, y, z, w; } Quat;
 float cosf(float);
 float sinf(float);
 void getBoneEuler(s32, u16, f32 *);
-extern f32 tiltAngle;
+extern f32 boneTiltAngle;
 
 static inline void quatSetZ(Quat *q, f32 angle) {
     f32 half = angle * 0.5;
@@ -67,11 +67,11 @@ void setObjRotation(s32 obj, u16 type, Quat *out) {
     f32 rot[3];
 
     getBoneEuler(obj, type, rot);
-    if (tiltAngle != 0.0f && type >= 10 && type < 14) {
-        quatSetZ(out, (tiltAngle < 0.0f) ? tiltAngle : -tiltAngle);
+    if (boneTiltAngle != 0.0f && type >= 10 && type < 14) {
+        quatSetZ(out, (boneTiltAngle < 0.0f) ? boneTiltAngle : -boneTiltAngle);
         quatRotX(out, rot[0]);
-    } else if (tiltAngle != 0.0f && type >= 5 && type < 9) {
-        quatSetZ(out, (tiltAngle < 0.0f) ? -tiltAngle : tiltAngle);
+    } else if (boneTiltAngle != 0.0f && type >= 5 && type < 9) {
+        quatSetZ(out, (boneTiltAngle < 0.0f) ? -boneTiltAngle : boneTiltAngle);
         quatRotX(out, rot[0]);
     } else {
         quatSetX(out, rot[0]);

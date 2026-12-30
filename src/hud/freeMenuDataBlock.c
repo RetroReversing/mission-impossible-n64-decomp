@@ -26,12 +26,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK taskPoolFree(s32);                         /* extern */
-extern s32 menuDataBlock;
+extern s32 defaultFontHandle;
 
 /* Frees the menu data block if one is held, then clears its handle. */ void freeMenuDataBlock(void) {
-    if (menuDataBlock != 0) {
-        taskPoolFree(menuDataBlock);
-        menuDataBlock = 0;
+    if (defaultFontHandle != 0) {
+        taskPoolFree(defaultFontHandle);
+        defaultFontHandle = 0;
     }
 }
 

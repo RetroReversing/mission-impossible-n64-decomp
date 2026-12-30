@@ -2,7 +2,7 @@
 #line 1 "func.c"
 /* identical to func_8002EFE0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in ctrlTrackAdvance in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern f64 D_80092F80;
+extern f64 f64EnvCodeCenter;
 
 /* Stream state for a run-length coded control track. cur/end are in 0x100-per-tick
    time units. data points at the next code byte; count is the ticks left on the
@@ -39,7 +39,7 @@ typedef struct S88 {
         if (remaining == 0) {
             code = *track->data++;
             if (code >= 0x80) {
-                sample = (f32)((f64)(f32)(code & 0x7f) - D_80092F80);
+                sample = (f32)((f64)(f32)(code & 0x7f) - f64EnvCodeCenter);
                 codePtr = track->data;
                 track->data = codePtr + 1;
                 track->result = sample;
@@ -56,7 +56,7 @@ typedef struct S88 {
                     track->count = code + 2;
                 }
             } else {
-                sample = (f32)((f64)(f32)code - D_80092F80);
+                sample = (f32)((f64)(f32)code - f64EnvCodeCenter);
                 track->count = 1;
                 track->result = sample;
                 track->value = sample * track->scale;

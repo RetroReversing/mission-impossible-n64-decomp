@@ -38,13 +38,13 @@ extern s16 emptySlotRingPos;
 extern s16 liveSlotRingPos;
 extern u16 lastActiveSlot;
 extern u8 stageByte;
-extern s16 D_8008941E;
+extern s16 weaponHudFadeLevel;
 extern s16 weaponMenuFocusEmpty;
 extern s16 stageCamTrackToggle;
 extern s16 stageCamTrackApplied;
 extern u16 activeWeaponSlot;
-extern u16 D_80093F12[3];
-extern u16 D_80093F18[3];
+extern u16 weaponMenuEmptyRow[3];
+extern u16 weaponMenuLiveRow[3];
 extern u8 menuRestartReq;
 extern u16 emptySlotRingLen;
 extern Slot weaponRecords[];
@@ -130,7 +130,7 @@ void drawWeaponMenu(s32 dl) {
     } else if (menuState != 0) {
         if (getButtonsPressed() & 2) {
             menuResetFrame = getFrameCount();
-            D_8008941E = 0xFF;
+            weaponHudFadeLevel = 0xFF;
             menuState = 0;
             liveSlotRingPos = 0;
             weaponMenuFocusEmpty = 1;
@@ -168,14 +168,14 @@ void drawWeaponMenu(s32 dl) {
                         resumeActiveInteractor(weaponRecords[selectedSlot].obj, weaponRecords[selectedSlot].obj->id);
                         liveSlotRingPos = 0;
                         menuResetFrame = getFrameCount();
-                        D_8008941E = 0xFF;
+                        weaponHudFadeLevel = 0xFF;
                         menuState = 0;
                         weaponMenuFocusEmpty = 1;
                     } else {
                         liveSlotRingPos = 0;
                         lastActiveSlot = activeWeaponSlot = selectedSlot;
                         menuResetFrame = getFrameCount();
-                        D_8008941E = 0xFF;
+                        weaponHudFadeLevel = 0xFF;
                         weaponMenuFocusEmpty = 1;
                         menuState = 0;
                         if (weaponRecords[lastActiveSlot].kind == 0x19) {
@@ -203,58 +203,58 @@ void drawWeaponMenu(s32 dl) {
                     }
                 } else {
                     menuResetFrame = getFrameCount();
-                    D_8008941E = 0xFF;
+                    weaponHudFadeLevel = 0xFF;
                     menuState = 0;
                     liveSlotRingPos = 0;
                     weaponMenuFocusEmpty = 1;
                 }
             }
         }
-        D_80093F12[1] = emptySlotRing[emptySlotRingPos];
+        weaponMenuEmptyRow[1] = emptySlotRing[emptySlotRingPos];
         if (emptySlotRingPos == 0) {
-            D_80093F12[0] = emptySlotRing[emptySlotRingLen - 1];
+            weaponMenuEmptyRow[0] = emptySlotRing[emptySlotRingLen - 1];
         } else {
-            D_80093F12[0] = emptySlotRing[emptySlotRingPos - 1];
+            weaponMenuEmptyRow[0] = emptySlotRing[emptySlotRingPos - 1];
         }
         if (emptySlotRingPos >= emptySlotRingLen - 1) {
-            D_80093F12[2] = emptySlotRing[0];
+            weaponMenuEmptyRow[2] = emptySlotRing[0];
         } else {
-            D_80093F12[2] = emptySlotRing[emptySlotRingPos + 1];
+            weaponMenuEmptyRow[2] = emptySlotRing[emptySlotRingPos + 1];
         }
-        D_80093F18[1] = liveSlotRing[liveSlotRingPos];
+        weaponMenuLiveRow[1] = liveSlotRing[liveSlotRingPos];
         if (liveSlotRingPos == 0) {
-            D_80093F18[0] = liveSlotRing[liveSlotRingLen - 1];
+            weaponMenuLiveRow[0] = liveSlotRing[liveSlotRingLen - 1];
         } else {
-            D_80093F18[0] = liveSlotRing[liveSlotRingPos - 1];
+            weaponMenuLiveRow[0] = liveSlotRing[liveSlotRingPos - 1];
         }
         if (liveSlotRingPos >= liveSlotRingLen - 1) {
-            D_80093F18[2] = liveSlotRing[0];
+            weaponMenuLiveRow[2] = liveSlotRing[0];
         } else {
-            D_80093F18[2] = liveSlotRing[liveSlotRingPos + 1];
+            weaponMenuLiveRow[2] = liveSlotRing[liveSlotRingPos + 1];
         }
         if (liveSlotRingLen != 0) {
             n = (liveSlotRingLen < 3) ? liveSlotRingLen : 3;
             for (i = 0; i < n; i++) {
-                radarLoadBlip(weaponRecords[D_80093F18[i]].icon);
+                radarLoadBlip(weaponRecords[weaponMenuLiveRow[i]].icon);
                 pos = 0xAD - (n - i) * 32;
-                setBlipPos(weaponRecords[D_80093F18[i]].icon, 0x103, pos);
-                if (D_80093F18[i] == selectedSlot) {
+                setBlipPos(weaponRecords[weaponMenuLiveRow[i]].icon, 0x103, pos);
+                if (weaponMenuLiveRow[i] == selectedSlot) {
                     setBlipPos(0x67, 0x103, pos);
                     drawBlip(dl, 0x67, 0x7F);
-                    drawBlip(dl, weaponRecords[D_80093F18[i]].icon, 0xFF);
+                    drawBlip(dl, weaponRecords[weaponMenuLiveRow[i]].icon, 0xFF);
                     setTextColor(0xD2, 0xD2, 0xD2);
                 } else {
                     setBlipPos(2, 0x103, pos);
                     drawBlip(dl, 2, 0x7F);
-                    drawBlip(dl, weaponRecords[D_80093F18[i]].icon, 0x7F);
+                    drawBlip(dl, weaponRecords[weaponMenuLiveRow[i]].icon, 0x7F);
                     setTextColor(0x96, 0x96, 0x96);
                 }
-                if (weaponRecords[D_80093F18[i]].count < 100) {
-                    sprintf(buf, "%02d", weaponRecords[D_80093F18[i]].count);
+                if (weaponRecords[weaponMenuLiveRow[i]].count < 100) {
+                    sprintf(buf, "%02d", weaponRecords[weaponMenuLiveRow[i]].count);
                 } else {
                     strcpy(buf, "99");
                 }
-                if (weaponRecords[D_80093F18[i]].count != 0) {
+                if (weaponRecords[weaponMenuLiveRow[i]].count != 0) {
                     drawText(dl, 0x103, 0xCD - (n - i) * 32, buf, 0);
                 }
             }
@@ -262,27 +262,27 @@ void drawWeaponMenu(s32 dl) {
         if (emptySlotRingLen != 0) {
             n = (emptySlotRingLen < 3) ? emptySlotRingLen : 3;
             for (i = 0; i < n; i++) {
-                radarLoadBlip(weaponRecords[D_80093F12[i]].icon);
+                radarLoadBlip(weaponRecords[weaponMenuEmptyRow[i]].icon);
                 pos = 0xFE - (n - i) * 32;
-                setBlipPos(weaponRecords[D_80093F12[i]].icon, pos, 0xB2);
-                if (D_80093F12[i] == selectedSlot) {
+                setBlipPos(weaponRecords[weaponMenuEmptyRow[i]].icon, pos, 0xB2);
+                if (weaponMenuEmptyRow[i] == selectedSlot) {
                     setBlipPos(0x67, pos, 0xB2);
                     drawBlip(dl, 0x67, 0x7F);
-                    drawBlip(dl, weaponRecords[D_80093F12[i]].icon, 0xFF);
+                    drawBlip(dl, weaponRecords[weaponMenuEmptyRow[i]].icon, 0xFF);
                     setTextColor(0xD2, 0xD2, 0xD2);
                 } else {
                     setBlipPos(2, pos, 0xB2);
                     drawBlip(dl, 2, 0x7F);
-                    drawBlip(dl, weaponRecords[D_80093F12[i]].icon, 0x7F);
+                    drawBlip(dl, weaponRecords[weaponMenuEmptyRow[i]].icon, 0x7F);
                     setTextColor(0x96, 0x96, 0x96);
                 }
-                if (weaponRecords[D_80093F12[i]].count < 100) {
-                    sprintf(buf, "%02d", weaponRecords[D_80093F12[i]].count);
+                if (weaponRecords[weaponMenuEmptyRow[i]].count < 100) {
+                    sprintf(buf, "%02d", weaponRecords[weaponMenuEmptyRow[i]].count);
                 } else {
                     strcpy(buf, "99");
                 }
-                if (weaponRecords[D_80093F12[i]].count != 0) {
-                    kind = weaponRecords[D_80093F12[i]].kind;
+                if (weaponRecords[weaponMenuEmptyRow[i]].count != 0) {
+                    kind = weaponRecords[weaponMenuEmptyRow[i]].kind;
                     if (kind != 0x19 && kind != 0x26 && kind != 0x36 && kind != 0x34) {
                         drawText(dl, 0x100 - (n - i) * 32, 0xD0, buf, 0);
                     }
@@ -292,7 +292,7 @@ void drawWeaponMenu(s32 dl) {
     } else {
         if (menuRestartReq != 0) {
             menuResetFrame = getFrameCount();
-            D_8008941E = 0xFF;
+            weaponHudFadeLevel = 0xFF;
             menuState = 0;
             liveSlotRingPos = 0;
             weaponMenuFocusEmpty = 1;
@@ -303,16 +303,16 @@ void drawWeaponMenu(s32 dl) {
             menuState = 1;
         }
         if (!testPlayerFlag(0x80000)) {
-            if (D_8008941E > 0x4B) {
+            if (weaponHudFadeLevel > 0x4B) {
                 if (elapsed(5)) {
-                    D_8008941E -= 5;
+                    weaponHudFadeLevel -= 5;
                 }
                 radarLoadBlip(0x21);
                 setBlipPos(0x21, 0x103, 0xB2);
-                drawBlip(dl, 0x21, D_8008941E - 0x4B);
+                drawBlip(dl, 0x21, weaponHudFadeLevel - 0x4B);
                 radarLoadBlip(weaponRecords[lastActiveSlot].icon);
                 setBlipPos(weaponRecords[lastActiveSlot].icon, 0x103, 0xB2);
-                drawBlip(dl, weaponRecords[lastActiveSlot].icon, D_8008941E);
+                drawBlip(dl, weaponRecords[lastActiveSlot].icon, weaponHudFadeLevel);
             }
             if (weaponRecords[lastActiveSlot].count < 100) {
                 sprintf(buf, "%02d", weaponRecords[lastActiveSlot].count);

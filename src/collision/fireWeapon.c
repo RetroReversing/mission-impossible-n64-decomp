@@ -24,7 +24,7 @@ extern s32 osTvType;
 extern u8 D_80089373;
 extern void *shooterObj;
 extern u16 weaponPower;
-extern s16 screenShakeOn;
+extern s16 fireRumbleOn;
 extern s32 playerFlags;
 extern u32 nextShoutFrame;
 
@@ -111,9 +111,9 @@ void fireWeapon(u16 weapon) {
         playSoundAt(sound, origin, 0);
         if (shake) {
             startRumble(0);
-            screenShakeOn = 1;
+            fireRumbleOn = 1;
         } else {
-            screenShakeOn = 0;
+            fireRumbleOn = 0;
         }
         if (!mounted) {
             objSetFlags(shooterObj, 0x200);

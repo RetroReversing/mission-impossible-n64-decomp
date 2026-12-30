@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
 #line 1 "func.c"
 extern s64 cordicAtanTable[];
-extern f64 cordicFixedOne;
+extern f64 kCordicFixedOne;
 extern f64 fix64ToDouble(s64);
 
 /* CORDIC vectoring-mode arctangent: drives y toward zero and accumulates the angle in z.
@@ -22,5 +22,5 @@ void cordicAtanVectoring(s64 xin, s64 yin, f64 *out) {
         x = next;
         i++;
     } while (i < 52);
-    *out = fix64ToDouble(z) / cordicFixedOne;
+    *out = fix64ToDouble(z) / kCordicFixedOne;
 }

@@ -10,7 +10,7 @@ extern u8 padSyncEnabled;
 extern u8 padSyncQueue[];
 extern PfsRec padSlots[];
 extern u8 rumbleChannels[];
-extern s32 rumbleInitResult[];
+extern s32 rumblePakInitResult[];
 extern u8 rumbleMsgQ[];
 static inline void lockPads(void) {
     s32 dummy;
@@ -28,14 +28,14 @@ static inline void lockPads(void) {
         osRecvMesg(rumbleMsgQ, &request, 1);
         lockPads();
         if (request->on == 1) {
-            rumbleInitResult[request->chan] = func_800759C0(&padSlots[request->chan]);
-            if (rumbleInitResult[request->chan] == 0) {
+            rumblePakInitResult[request->chan] = func_800759C0(&padSlots[request->chan]);
+            if (rumblePakInitResult[request->chan] == 0) {
                 rumbleChannels[request->chan] = 1;
             } else {
                 rumbleChannels[request->chan] = 0;
             }
         } else {
-            rumbleInitResult[request->chan] = func_80075830(&padSlots[request->chan]);
+            rumblePakInitResult[request->chan] = func_80075830(&padSlots[request->chan]);
             rumbleChannels[request->chan] = 0;
         }
         if (padSyncEnabled != 0) { osSendMesg(padSyncQueue, 0, 0); }

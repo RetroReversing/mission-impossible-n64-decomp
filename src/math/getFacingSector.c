@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_12f5c6091cbb66ba4851.h"
 #line 1 "func.c"
-extern f64 D_80092030;
-extern f64 D_80092038;
-extern f64 D_80092040;
-extern f64 D_80092048;
+extern f64 kF64_45_GetFacingSector;
+extern f64 kF64Deg360_GetFacingSector;
+extern f64 kF64Deg90_GetFacingSector;
+extern f64 kF64Deg180_GetFacingSector;
 
 /* Returns 1 if the angle (degrees) is within 45 degrees of 0, 2 if it is within 45 degrees of 180, otherwise 0. */ s32 getFacingSector(f64 angle) {
     f64 origAngle;
@@ -13,8 +13,8 @@ extern f64 D_80092048;
 
     origAngle = angle;
     angle = angle + 45.0;
-    if (angle >= D_80092038) {
-        angle -= D_80092038;
+    if (angle >= kF64Deg360_GetFacingSector) {
+        angle -= kF64Deg360_GetFacingSector;
     }
     aboveMin = 1;
     if (!(angle >= 0.0)) {
@@ -28,10 +28,10 @@ extern f64 D_80092048;
     if (!(!(aboveMin & belowMax))) {
         return sector;
     }
-    angle = (origAngle - D_80092048);
+    angle = (origAngle - kF64Deg180_GetFacingSector);
     angle += 45.0;
-    if (angle >= D_80092038) {
-        angle -= D_80092038;
+    if (angle >= kF64Deg360_GetFacingSector) {
+        angle -= kF64Deg360_GetFacingSector;
     }
     aboveMin = 1;
     if (!(angle >= 0.0)) {
