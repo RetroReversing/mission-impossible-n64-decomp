@@ -25,7 +25,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_000BAA88` | 108 | 236 bytes | 13 | 18: [drawAnimatedObj](../src/gfx/drawAnimatedObj.c "[[drawAnimatedObj]]"), [drawModelObj](../src/gfx/drawModelObj.c "[[drawModelObj]]"), [appendObjDisplayList](../src/gfx/appendObjDisplayList.c "[[appendObjDisplayList]]"), [freeObjData](../src/ai/freeObjData.c "[[freeObjData]]"), [updateBoneTree](../src/ai/anim/updateBoneTree.c "[[updateBoneTree]]"), … |
 | `S_pathCellFlagGrid_0` | 2 | 2 bytes | 0 | 18: [updateObjPhysics](../src/ai/updateObjPhysics.c "[[updateObjPhysics]]"), [objSetPosition](../src/ai/objSetPosition.c "[[objSetPosition]]"), [keepEntityAtRange](../src/ai/keepEntityAtRange.c "[[keepEntityAtRange]]"), [pathCellFlags](../src/ai/path/pathCellFlags.c "[[pathCellFlags]]"), [setPathCellFlags](../src/ai/path/setPathCellFlags.c "[[setPathCellFlags]]"), … |
 | `S_drawEntryBoxes_ret` | 165 | 704 bytes | 0 | 17: [drawAnimatedObj](../src/gfx/drawAnimatedObj.c "[[drawAnimatedObj]]"), [drawModelObj](../src/gfx/drawModelObj.c "[[drawModelObj]]"), [appendObjDisplayList](../src/gfx/appendObjDisplayList.c "[[appendObjDisplayList]]"), [updateCameraMatrices](../src/camera/updateCameraMatrices.c "[[updateCameraMatrices]]"), [drawPartQuad](../src/gfx/drawPartQuad.c "[[drawPartQuad]]"), … |
-| `S_D_8008A4E8` | 8 | 23 bytes | 0 | 17: [runStage](../src/menu/runStage.c "[[runStage]]"), [isLastMenuItemSpecial](../src/menu/isLastMenuItemSpecial.c "[[isLastMenuItemSpecial]]"), [runMenuLoop](../src/menu/runMenuLoop.c "[[runMenuLoop]]"), [runMenuPage](../src/menu/runMenuPage.c "[[runMenuPage]]"), [drawSaveSlotScreen](../src/menu/drawSaveSlotScreen.c "[[drawSaveSlotScreen]]"), … |
+| `S_menuItemStagePairs` | 8 | 23 bytes | 0 | 17: [runStage](../src/menu/runStage.c "[[runStage]]"), [isLastMenuItemSpecial](../src/menu/isLastMenuItemSpecial.c "[[isLastMenuItemSpecial]]"), [runMenuLoop](../src/menu/runMenuLoop.c "[[runMenuLoop]]"), [runMenuPage](../src/menu/runMenuPage.c "[[runMenuPage]]"), [drawSaveSlotScreen](../src/menu/drawSaveSlotScreen.c "[[drawSaveSlotScreen]]"), … |
 | `S_camSnapX` | 5 | 200 bytes | 0 | 17: [cameraReset](../src/camera/cameraReset.c "[[cameraReset]]"), [clearCameraMode](../src/camera/clearCameraMode.c "[[clearCameraMode]]"), [updateCameraOcclusion](../src/camera/updateCameraOcclusion.c "[[updateCameraOcclusion]]"), [setCameraRail](../src/camera/setCameraRail.c "[[setCameraRail]]"), [startCameraPath](../src/camera/startCameraPath.c "[[startCameraPath]]"), … |
 | `S_camState` | 8 | 168 bytes | 0 | 16: [updateCamYaw](../src/camera/updateCamYaw.c "[[updateCamYaw]]"), [getCamLookVec](../src/camera/getCamLookVec.c "[[getCamLookVec]]"), [clearCameraMode](../src/camera/clearCameraMode.c "[[clearCameraMode]]"), [pickUnblockedCamFraming](../src/camera/pickUnblockedCamFraming.c "[[pickUnblockedCamFraming]]"), [cameraUpdateView](../src/camera/cameraUpdateView.c "[[cameraUpdateView]]"), … |
 | `S_setCacheStamp_arg0` | 3 | 12 bytes | 0 | 16: [setCacheStamp](../src/disk/setCacheStamp.c "[[setCacheStamp]]"), [ageCacheEntries](../src/disk/ageCacheEntries.c "[[ageCacheEntries]]"), [cacheFindSlot](../src/disk/cacheFindSlot.c "[[cacheFindSlot]]"), [cacheEvictStale](../src/disk/cacheEvictStale.c "[[cacheEvictStale]]"), [cacheClearEntries](../src/disk/cacheClearEntries.c "[[cacheClearEntries]]"), … |
@@ -55,7 +55,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S___scTaskComplete_arg1` | 9 | 88 bytes | 0 | 7: [\_\_scHandleRSP](../src/gfx/__scHandleRSP.c "[[__scHandleRSP]]"), [\_\_scHandleRDP](../src/gfx/__scHandleRDP.c "[[__scHandleRDP]]"), [\_\_scTaskComplete](../src/gfx/__scTaskComplete.c "[[__scTaskComplete]]"), [\_\_scAppendList](../src/gfx/__scAppendList.c "[[__scAppendList]]"), `__scExec`, … |
 | `S_setInteractorField_ret` | 8 | 16 bytes | 1 | 7: [setInteractorField](../src/ai/setInteractorField.c "[[setInteractorField]]"), [getInteractorVar](../src/ai/getInteractorVar.c "[[getInteractorVar]]"), [stepInteractorOpcode](../src/ai/script/stepInteractorOpcode.c "[[stepInteractorOpcode]]"), [requestInteractorState](../src/ai/script/requestInteractorState.c "[[requestInteractorState]]"), [checkMethodAccess](../src/ai/checkMethodAccess.c "[[checkMethodAccess]]"), … |
 | `S_camPathTable_0` | 6 | 24 bytes | 0 | 7: [camSetPathPoint](../src/camera/camSetPathPoint.c "[[camSetPathPoint]]"), [startCamPathSegment](../src/camera/startCamPathSegment.c "[[startCamPathSegment]]"), [setCameraRail](../src/camera/setCameraRail.c "[[setCameraRail]]"), [startCameraPath](../src/camera/startCameraPath.c "[[startCameraPath]]"), [loadCamPathBank](../src/camera/loadCamPathBank.c "[[loadCamPathBank]]"), … |
-| `S_camYawFreeFlag` | 6 | 166 bytes | 0 | 7: [cameraRotateXZ](../src/camera/cameraRotateXZ.c "[[cameraRotateXZ]]"), [updateFollowCam](../src/camera/updateFollowCam.c "[[updateFollowCam]]"), [updateObjCam](../src/camera/updateObjCam.c "[[updateObjCam]]"), [applyCameraMode](../src/camera/applyCameraMode.c "[[applyCameraMode]]"), [updateCameraByMode](../src/camera/updateCameraByMode.c "[[updateCameraByMode]]"), … |
+| `S_camSweepKind` | 6 | 166 bytes | 0 | 7: [cameraRotateXZ](../src/camera/cameraRotateXZ.c "[[cameraRotateXZ]]"), [updateFollowCam](../src/camera/updateFollowCam.c "[[updateFollowCam]]"), [updateObjCam](../src/camera/updateObjCam.c "[[updateObjCam]]"), [applyCameraMode](../src/camera/applyCameraMode.c "[[applyCameraMode]]"), [updateCameraByMode](../src/camera/updateCameraByMode.c "[[updateCameraByMode]]"), … |
 | `S_alSynAllocVoice_arg1` | 6 | 28 bytes | 0 | 7: [alSynAllocVoice](../src/audio/alSynAllocVoice.c "[[alSynAllocVoice]]"), [alSynStopVoice](../src/audio/alSynStopVoice.c "[[alSynStopVoice]]"), [alSynStartVoice](../src/audio/alSynStartVoice.c "[[alSynStartVoice]]"), [alSynSetPitch](../src/audio/alSynSetPitch.c "[[alSynSetPitch]]"), [alSynSetVol](../src/audio/alSynSetVol.c "[[alSynSetVol]]"), … |
 | `S_weaponRecords` | 4 | 14 bytes | 0 | 7: [applyWeaponSettings](../src/collision/applyWeaponSettings.c "[[applyWeaponSettings]]"), [updateShooterPlayer](../src/ai/updateShooterPlayer.c "[[updateShooterPlayer]]"), [addRadarSlot](../src/camera/addRadarSlot.c "[[addRadarSlot]]"), [updateRadarSlots](../src/menu/updateRadarSlots.c "[[updateRadarSlots]]"), [rebuildSlotRings](../src/menu/rebuildSlotRings.c "[[rebuildSlotRings]]"), … |
 | `S_findSweepHit_arg1` | 35 | 144 bytes | 0 | 6: [findSweepHit](../src/collision/findSweepHit.c "[[findSweepHit]]"), [computeSweepBounds](../src/collision/computeSweepBounds.c "[[computeSweepBounds]]"), [sweepHitBoxFace](../src/collision/sweepHitBoxFace.c "[[sweepHitBoxFace]]"), [sweepHitBoxTop](../src/collision/sweepHitBoxTop.c "[[sweepHitBoxTop]]"), [objHitsArea](../src/collision/objHitsArea.c "[[objHitsArea]]"), … |
@@ -75,7 +75,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_collectVisibleActors_arg0` | 7 | 72 bytes | 0 | 4: [collectVisibleActors](../src/ai/collectVisibleActors.c "[[collectVisibleActors]]"), [getObjField0C](../src/ai/getObjField0C.c "[[getObjField0C]]"), [scriptNextActorTask](../src/ai/scriptNextActorTask.c "[[scriptNextActorTask]]"), [scriptCollectInteractor](../src/ai/script/scriptCollectInteractor.c "[[scriptCollectInteractor]]") |
 | `S_clampCameraToWall_arg1` | 7 | 14 bytes | 0 | 4: [clampCameraToWall](../src/camera/clampCameraToWall.c "[[clampCameraToWall]]"), [getCamWallSide](../src/camera/getCamWallSide.c "[[getCamWallSide]]"), [setCamTrailWallPoints](../src/camera/setCamTrailWallPoints.c "[[setCamTrailWallPoints]]"), [addCamWallTrail](../src/camera/addCamWallTrail.c "[[addCamWallTrail]]") |
 | `S_getItemBoundsSlot_arg0` | 7 | 16 bytes | 0 | 4: [getItemBoundsSlot](../src/gfx/getItemBoundsSlot.c "[[getItemBoundsSlot]]"), [spawnBoxSmallPuffGrid](../src/gfx/spawnBoxSmallPuffGrid.c "[[spawnBoxSmallPuffGrid]]"), [spawnBoxPuffs](../src/gfx/spawnBoxPuffs.c "[[spawnBoxPuffs]]"), [spawnObjEffect](../src/gfx/spawnObjEffect.c "[[spawnObjEffect]]") |
-| `S_D_80095BC0` | 7 | 16 bytes | 0 | 4: [applyShotHit](../src/collision/applyShotHit.c "[[applyShotHit]]"), [setEntryBounds](../src/collision/setEntryBounds.c "[[setEntryBounds]]"), [drawEntryBoxes](../src/gfx/drawEntryBoxes.c "[[drawEntryBoxes]]"), [drawEntryBoxGroup](../src/gfx/drawEntryBoxGroup.c "[[drawEntryBoxGroup]]") |
+| `S_decalRing` | 7 | 16 bytes | 0 | 4: [applyShotHit](../src/collision/applyShotHit.c "[[applyShotHit]]"), [setEntryBounds](../src/collision/setEntryBounds.c "[[setEntryBounds]]"), [drawEntryBoxes](../src/gfx/drawEntryBoxes.c "[[drawEntryBoxes]]"), [drawEntryBoxGroup](../src/gfx/drawEntryBoxGroup.c "[[drawEntryBoxGroup]]") |
 | `S_alFxPull_arg0` | 6 | 37 bytes | 0 | 4: [alFxPull](../src/audio/alFxPull.c "[[alFxPull]]"), [\_loadOutputBuffer](../src/audio/_loadOutputBuffer.c "[[_loadOutputBuffer]]"), [\_loadBuffer](../src/audio/_loadBuffer.c "[[_loadBuffer]]"), [\_saveBuffer](../src/audio/_saveBuffer.c "[[_saveBuffer]]") |
 | `S_camSetPathPoint_arg0` | 5 | 36 bytes | 0 | 4: [camSetPathPoint](../src/camera/camSetPathPoint.c "[[camSetPathPoint]]"), [setCamFollowGoal](../src/camera/setCamFollowGoal.c "[[setCamFollowGoal]]"), [applyCameraMode](../src/camera/applyCameraMode.c "[[applyCameraMode]]"), [updateCameraByMode](../src/camera/updateCameraByMode.c "[[updateCameraByMode]]") |
 | `S_spawnBoxSmallPuffGrid_arg0` | 5 | 36 bytes | 0 | 4: [spawnBoxSmallPuffGrid](../src/gfx/spawnBoxSmallPuffGrid.c "[[spawnBoxSmallPuffGrid]]"), [spawnBoxPuffs](../src/gfx/spawnBoxPuffs.c "[[spawnBoxPuffs]]"), [spawnObjEffect](../src/gfx/spawnObjEffect.c "[[spawnObjEffect]]"), [blastNearbyActors](../src/ai/blastNearbyActors.c "[[blastNearbyActors]]") |
@@ -84,7 +84,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_gShooterVelocity` | 3 | 12 bytes | 0 | 4: [updateObjPhysics](../src/ai/updateObjPhysics.c "[[updateObjPhysics]]"), [setCameraPathActive](../src/camera/setCameraPathActive.c "[[setCameraPathActive]]"), [resetPlayerShooter](../src/ai/resetPlayerShooter.c "[[resetPlayerShooter]]"), [updateShooterPlayer](../src/ai/updateShooterPlayer.c "[[updateShooterPlayer]]") |
 | `S_savedMoveVec` | 3 | 12 bytes | 0 | 4: [setCameraPathActive](../src/camera/setCameraPathActive.c "[[setCameraPathActive]]"), [resetPlayerShooter](../src/ai/resetPlayerShooter.c "[[resetPlayerShooter]]"), [getSavedMoveVec](../src/ai/getSavedMoveVec.c "[[getSavedMoveVec]]"), [updateShooterControl](../src/ai/updateShooterControl.c "[[updateShooterControl]]") |
 | `S_loadMenuEntries_ret` | 3 | 3 bytes | 0 | 4: [checkMenuEntries](../src/menu/checkMenuEntries.c "[[checkMenuEntries]]"), [menuEntriesEmpty](../src/menu/menuEntriesEmpty.c "[[menuEntriesEmpty]]"), [drawOptionMenu](../src/menu/drawOptionMenu.c "[[drawOptionMenu]]"), [countMenuEntriesForMode](../src/menu/countMenuEntriesForMode.c "[[countMenuEntriesForMode]]") |
-| `S_pairActorA` | 2 | 8 bytes | 0 | 4: [startActorPairCam](../src/camera/startActorPairCam.c "[[startActorPairCam]]"), [pairActorCheckDone](../src/camera/pairActorCheckDone.c "[[pairActorCheckDone]]"), [applyCameraMode](../src/camera/applyCameraMode.c "[[applyCameraMode]]"), [updateCameraByMode](../src/camera/updateCameraByMode.c "[[updateCameraByMode]]") |
+| `S_pairActorFirst` | 2 | 8 bytes | 0 | 4: [startActorPairCam](../src/camera/startActorPairCam.c "[[startActorPairCam]]"), [pairActorCheckDone](../src/camera/pairActorCheckDone.c "[[pairActorCheckDone]]"), [applyCameraMode](../src/camera/applyCameraMode.c "[[applyCameraMode]]"), [updateCameraByMode](../src/camera/updateCameraByMode.c "[[updateCameraByMode]]") |
 | `S_isWithinAimCone_arg1` | 18 | 130 bytes | 0 | 3: [isWithinAimCone](../src/collision/isWithinAimCone.c "[[isWithinAimCone]]"), [traceRayToBox](../src/collision/traceRayToBox.c "[[traceRayToBox]]"), [snapAimToActor](../src/collision/snapAimToActor.c "[[snapAimToActor]]") |
 | `S_osEPiRawStartDma_arg0` | 18 | 96 bytes | 0 | 3: [osEPiRawStartDma](../src/disk/osEPiRawStartDma.c "[[osEPiRawStartDma]]"), [\_\_osLeoInterrupt](../src/disk/__osLeoInterrupt.c "[[__osLeoInterrupt]]"), [\_\_osLeoAbnormalResume](../src/disk/__osLeoAbnormalResume.c "[[__osLeoAbnormalResume]]") |
 | `S__loadOutputBuffer_arg1` | 11 | 40 bytes | 0 | 3: [alFxPull](../src/audio/alFxPull.c "[[alFxPull]]"), [\_loadOutputBuffer](../src/audio/_loadOutputBuffer.c "[[_loadOutputBuffer]]"), [runModulator](../src/audio/runModulator.c "[[runModulator]]") |
@@ -98,10 +98,10 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_setSightAndAimObjs_arg0` | 4 | 72 bytes | 0 | 3: [updateShooterAim](../src/ai/updateShooterAim.c "[[updateShooterAim]]"), [setSightAndAimObjs](../src/ai/setSightAndAimObjs.c "[[setSightAndAimObjs]]"), [updateShooterControl](../src/ai/updateShooterControl.c "[[updateShooterControl]]") |
 | `S___osEepPifRam` | 3 | 60 bytes | 0 | 3: `__osPackEepReadData`, `__osPackEepWriteData`, `__osEepStatus` |
 | `S_clampCameraToWall_arg2` | 2 | 12 bytes | 0 | 3: [clampCameraToWall](../src/camera/clampCameraToWall.c "[[clampCameraToWall]]"), [setCamTrailWallPoints](../src/camera/setCamTrailWallPoints.c "[[setCamTrailWallPoints]]"), [addCamWallTrail](../src/camera/addCamWallTrail.c "[[addCamWallTrail]]") |
-| `S_D_80093EE2` | 2 | 6 bytes | 0 | 3: [getAimOffset](../src/ai/getAimOffset.c "[[getAimOffset]]"), [resetPlayerShooter](../src/ai/resetPlayerShooter.c "[[resetPlayerShooter]]"), [updateShooterPlayer](../src/ai/updateShooterPlayer.c "[[updateShooterPlayer]]") |
+| `S_shooterAimOffset` | 2 | 6 bytes | 0 | 3: [getAimOffset](../src/ai/getAimOffset.c "[[getAimOffset]]"), [resetPlayerShooter](../src/ai/resetPlayerShooter.c "[[resetPlayerShooter]]"), [updateShooterPlayer](../src/ai/updateShooterPlayer.c "[[updateShooterPlayer]]") |
 | `S_sightAnchor` | 2 | 4 bytes | 0 | 3: [updateObjPhysics](../src/ai/updateObjPhysics.c "[[updateObjPhysics]]"), [setSightTarget](../src/collision/setSightTarget.c "[[setSightTarget]]"), [updateShooterControl](../src/ai/updateShooterControl.c "[[updateShooterControl]]") |
 | `S_scriptStackPush_arg0` | 2 | 156 bytes | 0 | 3: [scriptStackPush](../src/ai/script/scriptStackPush.c "[[scriptStackPush]]"), [scriptPopValue](../src/ai/script/scriptPopValue.c "[[scriptPopValue]]"), [scriptPopStack](../src/ai/script/scriptPopStack.c "[[scriptPopStack]]") |
-| `S_D_800A5194` | 2 | 8 bytes | 0 | 3: [amDmaGetPhysAddr](../src/audio/amDmaGetPhysAddr.c "[[amDmaGetPhysAddr]]"), [initAudioDriveAndGetLoader](../src/audio/initAudioDriveAndGetLoader.c "[[initAudioDriveAndGetLoader]]"), [clearAudioDmaQueue](../src/audio/clearAudioDmaQueue.c "[[clearAudioDmaQueue]]") |
+| `S_amDmaActiveListHead` | 2 | 8 bytes | 0 | 3: [amDmaGetPhysAddr](../src/audio/amDmaGetPhysAddr.c "[[amDmaGetPhysAddr]]"), [initAudioDriveAndGetLoader](../src/audio/initAudioDriveAndGetLoader.c "[[initAudioDriveAndGetLoader]]"), [clearAudioDmaQueue](../src/audio/clearAudioDmaQueue.c "[[clearAudioDmaQueue]]") |
 | `S_audioPlayer` | 2 | 20 bytes | 0 | 3: [audioInit](../src/audio/audioInit.c "[[audioInit]]"), [\_\_nextSampleTime](../src/audio/__nextSampleTime.c "[[__nextSampleTime]]"), [alSynAddPlayer](../src/audio/alSynAddPlayer.c "[[alSynAddPlayer]]") |
 | `S_puffPool_0` | 33 | 200 bytes | 0 | 2: [spawnPuff](../src/gfx/spawnPuff.c "[[spawnPuff]]"), [updatePuffs](../src/gfx/updatePuffs.c "[[updatePuffs]]") |
 | `S_alEnvmixerPull_arg0` | 21 | 76 bytes | 0 | 2: [alEnvmixerPull](../src/audio/alEnvmixerPull.c "[[alEnvmixerPull]]"), [\_pullSubFrame](../src/audio/_pullSubFrame.c "[[_pullSubFrame]]") |
@@ -111,7 +111,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_audioConfig` | 16 | 64 bytes | 0 | 2: [audioSystemInit](../src/audio/audioSystemInit.c "[[audioSystemInit]]"), [audioInit](../src/audio/audioInit.c "[[audioInit]]") |
 | `S_faceActorToward_arg0` | 15 | 127 bytes | 0 | 2: [faceActorToward](../src/collision/faceActorToward.c "[[faceActorToward]]"), [blastNearbyActors](../src/ai/blastNearbyActors.c "[[blastNearbyActors]]") |
 | `S_startEntityMove_arg0` | 14 | 88 bytes | 0 | 2: [startEntityMove](../src/camera/startEntityMove.c "[[startEntityMove]]"), [keepEntityAtRange](../src/ai/keepEntityAtRange.c "[[keepEntityAtRange]]") |
-| `S_sightVerts` | 13 | 246 bytes | 0 | 2: [setSightTarget](../src/collision/setSightTarget.c "[[setSightTarget]]"), [drawShooterSight](../src/gfx/drawShooterSight.c "[[drawShooterSight]]") |
+| `S_sightVertBuf` | 13 | 246 bytes | 0 | 2: [setSightTarget](../src/collision/setSightTarget.c "[[setSightTarget]]"), [drawShooterSight](../src/gfx/drawShooterSight.c "[[drawShooterSight]]") |
 | `S_alAdpcmPull_arg0` | 13 | 72 bytes | 0 | 2: [alAdpcmPull](../src/audio/alAdpcmPull.c "[[alAdpcmPull]]"), [decodeChunk](../src/audio/decodeChunk.c "[[decodeChunk]]") |
 | `S_scheduler` | 10 | 640 bytes | 0 | 2: [osCreateScheduler](../src/gfx/osCreateScheduler.c "[[osCreateScheduler]]"), [osScAddClient](../src/os/osScAddClient.c "[[osScAddClient]]") |
 | `S_decodeChunk_arg0` | 10 | 40 bytes | 0 | 2: [alAdpcmPull](../src/audio/alAdpcmPull.c "[[alAdpcmPull]]"), [decodeChunk](../src/audio/decodeChunk.c "[[decodeChunk]]") |
@@ -120,7 +120,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_screenToRay_arg2` | 7 | 140 bytes | 0 | 2: [screenToRay](../src/camera/screenToRay.c "[[screenToRay]]"), [makeShotRay](../src/collision/makeShotRay.c "[[makeShotRay]]") |
 | `S_freeObjBuffersCallback_arg0` | 6 | 24 bytes | 0 | 2: [loadArchive](../src/disk/loadArchive.c "[[loadArchive]]"), [freeObjBuffers](../src/disk/freeObjBuffers.c "[[freeObjBuffers]]") |
 | `S_findActorBelow_arg0` | 4 | 36 bytes | 0 | 2: [findActorBelow](../src/collision/findActorBelow.c "[[findActorBelow]]"), [scriptGetSupportTaskId](../src/ai/scriptGetSupportTaskId.c "[[scriptGetSupportTaskId]]") |
-| `S_D_80093BC0` | 4 | 16 bytes | 0 | 2: [guLookAtHiliteF](../src/gfx/guLookAtHiliteF.c "[[guLookAtHiliteF]]"), [drawPartQuad](../src/gfx/drawPartQuad.c "[[drawPartQuad]]") |
+| `S_puffHilite` | 4 | 16 bytes | 0 | 2: [guLookAtHiliteF](../src/gfx/guLookAtHiliteF.c "[[guLookAtHiliteF]]"), [drawPartQuad](../src/gfx/drawPartQuad.c "[[drawPartQuad]]") |
 | `S_modelMtx` | 4 | 60 bytes | 0 | 2: [drawWorldScene](../src/gfx/drawWorldScene.c "[[drawWorldScene]]"), [mtxSetTranslate](../src/math/mtxSetTranslate.c "[[mtxSetTranslate]]") |
 | `S_audioHeap` | 4 | 16 bytes | 0 | 2: [audioInit](../src/audio/audioInit.c "[[audioInit]]"), [alHeapInit](../src/audio/alHeapInit.c "[[alHeapInit]]") |
 | `S_getAnimRootMotion_arg1` | 3 | 12 bytes | 0 | 2: [getAnimRootMotion](../src/ai/getAnimRootMotion.c "[[getAnimRootMotion]]"), [applyRootMotion](../src/ai/applyRootMotion.c "[[applyRootMotion]]") |
@@ -198,7 +198,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_seqReadEnvelope_arg1` | 7 | 7 bytes | 0 | 1: [seqReadEnvelope](../src/audio/seqReadEnvelope.c "[[seqReadEnvelope]]") |
 | `S_decodePosStream_arg0` | 7 | 158 bytes | 0 | 1: [decodePosStream](../src/audio/decodePosStream.c "[[decodePosStream]]") |
 | `S_D_800A9528` | 7 | 64 bytes | 0 | 1: `osMotorInit` |
-| `S_D_800BADE0` | 7 | 64 bytes | 0 | 1: `osMotorInit` |
+| `S_rumbleWriteBlocks` | 7 | 64 bytes | 0 | 1: `osMotorInit` |
 | `S_osPiStartDma_arg0` | 7 | 24 bytes | 0 | 1: [osPiStartDma](../src/os/osPiStartDma.c "[[osPiStartDma]]") |
 | `S_alFxNew_arg0` | 7 | 44 bytes | 0 | 1: `alFxNew` |
 | `S_type5246` | 7 | 48 bytes | 0 | 1: `alFxNew` |
@@ -219,7 +219,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_decodePosStream_arg1` | 6 | 6 bytes | 0 | 1: [decodePosStream](../src/audio/decodePosStream.c "[[decodePosStream]]") |
 | `S_guPerspectiveF_arg0` | 6 | 64 bytes | 0 | 1: [guPerspectiveF](../src/gfx/guPerspectiveF.c "[[guPerspectiveF]]") |
 | `S_osCreateMesgQueue_arg0` | 6 | 24 bytes | 0 | 1: [osCreateMesgQueue](../src/os/osCreateMesgQueue.c "[[osCreateMesgQueue]]") |
-| `S_D_800A8CD8` | 6 | 288 bytes | 0 | 1: `func_80079CB0` |
+| `S_excRegSaveFrame` | 6 | 288 bytes | 0 | 1: `func_80079CB0` |
 | `S_alLowPassSetCutoff_arg0` | 6 | 48 bytes | 0 | 1: [alLowPassSetCutoff](../src/audio/alLowPassSetCutoff.c "[[alLowPassSetCutoff]]") |
 | `S_alLoadNew_arg0` | 6 | 72 bytes | 0 | 1: [alLoadNew](../src/audio/alLoadNew.c "[[alLoadNew]]") |
 | `S_alEnvmixerParam_arg0` | 6 | 76 bytes | 0 | 1: [alEnvmixerParam](../src/audio/alEnvmixerParam.c "[[alEnvmixerParam]]") |
@@ -240,8 +240,8 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_findActorBelow_ret` | 5 | 36 bytes | 0 | 1: [findActorBelow](../src/collision/findActorBelow.c "[[findActorBelow]]") |
 | `S_type2104` | 5 | 127 bytes | 0 | 1: [fireWeapon](../src/collision/fireWeapon.c "[[fireWeapon]]") |
 | `S_relocateSpotList_arg0` | 5 | 32 bytes | 0 | 1: [relocateSpotList](../src/collision/relocateSpotList.c "[[relocateSpotList]]") |
-| `S_D_800920C8` | 5 | 15 bytes | 0 | 1: [runMenuHeaderStage](../src/menu/runMenuHeaderStage.c "[[runMenuHeaderStage]]") |
-| `S_selectMenuItems` | 5 | 26 bytes | 0 | 1: [runSelectMenu](../src/menu/runSelectMenu.c "[[runSelectMenu]]") |
+| `S_accessDeniedText` | 5 | 15 bytes | 0 | 1: [runMenuHeaderStage](../src/menu/runMenuHeaderStage.c "[[runMenuHeaderStage]]") |
+| `S_selectMenuBlips` | 5 | 26 bytes | 0 | 1: [runSelectMenu](../src/menu/runSelectMenu.c "[[runSelectMenu]]") |
 | `S_menuInfoIcons` | 5 | 26 bytes | 0 | 1: [runMenuInfoScreen](../src/menu/runMenuInfoScreen.c "[[runMenuInfoScreen]]") |
 | `S_pickObjStateValue_arg0` | 5 | 180 bytes | 0 | 1: [pickObjStateValue](../src/ai/pickObjStateValue.c "[[pickObjStateValue]]") |
 | `S_type3099` | 5 | 127 bytes | 0 | 1: [scriptSpawnShot](../src/ai/scriptSpawnShot.c "[[scriptSpawnShot]]") |
@@ -291,7 +291,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type4816` | 4 | 16 bytes | 0 | 1: [alSynSetPan](../src/audio/alSynSetPan.c "[[alSynSetPan]]") |
 | `S_guScaleF_arg0` | 4 | 64 bytes | 0 | 1: [guScaleF](../src/math/guScaleF.c "[[guScaleF]]") |
 | `S_osContGetReadData_arg0` | 4 | 5 bytes | 0 | 1: [osContGetReadData](../src/os/osContGetReadData.c "[[osContGetReadData]]") |
-| `S_D_80093390` | 4 | 16 bytes | 0 | 1: [computeRampRate](../src/audio/computeRampRate.c "[[computeRampRate]]") |
+| `S_gRampLog2Table` | 4 | 16 bytes | 0 | 1: [computeRampRate](../src/audio/computeRampRate.c "[[computeRampRate]]") |
 | `S_type5416` | 4 | 16 bytes | 0 | 1: [\_loadOutputBuffer](../src/audio/_loadOutputBuffer.c "[[_loadOutputBuffer]]") |
 | `S__filterBuffer_arg0` | 4 | 48 bytes | 0 | 1: [\_filterBuffer](../src/audio/_filterBuffer.c "[[_filterBuffer]]") |
 | `S_bzero_arg0` | 4 | 16 bytes | 0 | 1: `bzero` |
@@ -341,7 +341,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_sweepAreaHit_arg1` | 3 | 12 bytes | 0 | 1: [sweepAreaHit](../src/collision/sweepAreaHit.c "[[sweepAreaHit]]") |
 | `S_addEffectSlot_arg0` | 3 | 36 bytes | 0 | 1: [addEffectSlot](../src/collision/addEffectSlot.c "[[addEffectSlot]]") |
 | `S_particleTint` | 3 | 3 bytes | 0 | 1: [spawnObjParticle](../src/collision/spawnObjParticle.c "[[spawnObjParticle]]") |
-| `S_optionBlips` | 3 | 14 bytes | 0 | 1: [runOptionMenu](../src/menu/runOptionMenu.c "[[runOptionMenu]]") |
+| `S_optionMenuBlips` | 3 | 14 bytes | 0 | 1: [runOptionMenu](../src/menu/runOptionMenu.c "[[runOptionMenu]]") |
 | `S_setSightTarget_arg0` | 3 | 6 bytes | 0 | 1: [setSightTarget](../src/collision/setSightTarget.c "[[setSightTarget]]") |
 | `S_getSavedMoveVec_arg0` | 3 | 12 bytes | 0 | 1: [getSavedMoveVec](../src/ai/getSavedMoveVec.c "[[getSavedMoveVec]]") |
 | `S_pointInBox_arg0` | 3 | 12 bytes | 0 | 1: [pointInBox](../src/collision/pointInBox.c "[[pointInBox]]") |
@@ -404,7 +404,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S___osPfsSelectBank_arg0` | 3 | 102 bytes | 0 | 1: [\_\_osPfsSelectBank](../src/disk/__osPfsSelectBank.c "[[__osPfsSelectBank]]") |
 | `S_initInodeCache_arg1` | 3 | 513 bytes | 0 | 1: [initInodeCache](../src/save/initInodeCache.c "[[initInodeCache]]") |
 | `S_countInodeCopies_arg2` | 3 | 258 bytes | 0 | 1: [countInodeCopies](../src/save/countInodeCopies.c "[[countInodeCopies]]") |
-| `S_D_80093708` | 3 | 3 bytes | 0 | 1: `_Ldtob` |
+| `S_gFloatNanString` | 3 | 3 bytes | 0 | 1: `_Ldtob` |
 | `S_strcpy_arg0` | 3 | 5 bytes | 0 | 1: [strcpy](../src/os/strcpy.c "[[strcpy]]") |
 | `S_updateObjAnimProgress_arg0` | 2 | 80 bytes | 0 | 1: [updateObjAnimProgress](../src/gfx/updateObjAnimProgress.c "[[updateObjAnimProgress]]") |
 | `S_actorInRect_arg0` | 2 | 36 bytes | 0 | 1: [actorInRect](../src/ai/actorInRect.c "[[actorInRect]]") |
@@ -1016,7 +1016,7 @@ typedef struct S_drawEntryBoxes_ret {
 ```
 
 ```c
-typedef struct S_D_8008A4E8 {
+typedef struct S_menuItemStagePairs {
     /* 0x00 */ u16 unk_00; /* 14 functions */
     /* 0x02 */ u8 unk_02; /* 11 functions */
     /* 0x03 */ u8 unk_03[0x1];
@@ -1024,10 +1024,10 @@ typedef struct S_D_8008A4E8 {
     /* 0x08 */ s32 unk_08; /* 2 functions */
     /* 0x0C */ u16 unk_0C; /* 1 function */
     /* 0x0E */ u8 unk_0E[0x2];
-    /* 0x10 */ struct S_D_8008A4E8 *unk_10; /* 1 function */
+    /* 0x10 */ struct S_menuItemStagePairs *unk_10; /* 1 function */
     /* 0x14 */ u16 unk_14; /* 1 function */
     /* 0x16 */ u8 unk_16; /* 1 function */
-} S_D_8008A4E8; /* at least 0x17 bytes */
+} S_menuItemStagePairs; /* at least 0x17 bytes */
 ```
 
 ```c
@@ -1483,7 +1483,7 @@ typedef struct S_camPathTable_0 {
 ```
 
 ```c
-typedef struct S_camYawFreeFlag {
+typedef struct S_camSweepKind {
     /* 0x00 */ s16 unk_00; /* 6 functions */
     /* 0x02 */ u8 unk_02[0x1E];
     /* 0x20 */ f32 unk_20; /* 1 function */
@@ -1494,7 +1494,7 @@ typedef struct S_camYawFreeFlag {
     /* 0x70 */ f32 unk_70; /* 1 function */
     /* 0x74 */ u8 unk_74[0x30];
     /* 0xA4 */ s16 unk_A4; /* 1 function */
-} S_camYawFreeFlag; /* at least 0xA6 bytes */
+} S_camSweepKind; /* at least 0xA6 bytes */
 ```
 
 ```c
@@ -1813,16 +1813,16 @@ typedef struct S_getItemBoundsSlot_arg0 {
 ```
 
 ```c
-typedef struct S_D_80095BC0 {
+typedef struct S_decalRing {
     /* 0x00 */ s16 unk_00; /* 4 functions */
     /* 0x02 */ u16 unk_02; /* 3 functions */
     /* 0x04 */ s16 unk_04; /* 3 functions */
     /* 0x06 */ u8 unk_06[0x2];
-    /* 0x08 */ struct S_D_80095BC0_8 *unk_08; /* 3 functions */
+    /* 0x08 */ struct S_decalRing_8 *unk_08; /* 3 functions */
     /* 0x0C */ s16 unk_0C; /* 2 functions */
     /* 0x0E */ u8 unk_0E; /* 3 functions */
     /* 0x0F */ s8 unk_0F; /* 1 function */
-} S_D_80095BC0; /* at least 0x10 bytes */
+} S_decalRing; /* at least 0x10 bytes */
 ```
 
 ```c
@@ -1911,10 +1911,10 @@ typedef struct S_loadMenuEntries_ret {
 ```
 
 ```c
-typedef struct S_pairActorA {
+typedef struct S_pairActorFirst {
     /* 0x00 */ struct S_updateObjMove_arg0 *unk_00; /* 4 functions */
     /* 0x04 */ struct S_updateObjMove_arg0 *unk_04; /* 1 function */
-} S_pairActorA; /* at least 0x8 bytes */
+} S_pairActorFirst; /* at least 0x8 bytes */
 ```
 
 ```c
@@ -2103,11 +2103,11 @@ typedef struct S_clampCameraToWall_arg2 {
 ```
 
 ```c
-typedef struct S_D_80093EE2 {
+typedef struct S_shooterAimOffset {
     /* 0x00 */ s16 unk_00; /* 2 functions */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s16 unk_04; /* 1 function */
-} S_D_80093EE2; /* at least 0x6 bytes */
+} S_shooterAimOffset; /* at least 0x6 bytes */
 ```
 
 ```c
@@ -2126,10 +2126,10 @@ typedef struct S_scriptStackPush_arg0 {
 ```
 
 ```c
-typedef struct S_D_800A5194 {
+typedef struct S_amDmaActiveListHead {
     /* 0x00 */ struct S_amDmaBufs_0 *unk_00; /* 3 functions */
     /* 0x04 */ struct S_amDmaBufs_0 *unk_04; /* 1 function */
-} S_D_800A5194; /* at least 0x8 bytes */
+} S_amDmaActiveListHead; /* at least 0x8 bytes */
 ```
 
 ```c
@@ -2365,7 +2365,7 @@ typedef struct S_startEntityMove_arg0 {
 ```
 
 ```c
-typedef struct S_sightVerts {
+typedef struct S_sightVertBuf {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0xBE];
     /* 0xC0 */ s16 unk_C0; /* 1 function */
@@ -2383,7 +2383,7 @@ typedef struct S_sightVerts {
     /* 0xF0 */ s16 unk_F0; /* 1 function */
     /* 0xF2 */ s16 unk_F2; /* 1 function */
     /* 0xF4 */ s16 unk_F4; /* 1 function */
-} S_sightVerts; /* at least 0xF6 bytes */
+} S_sightVertBuf; /* at least 0xF6 bytes */
 ```
 
 ```c
@@ -2411,7 +2411,7 @@ typedef struct S_scheduler {
     /* 0x02 */ u8 unk_02[0x1E];
     /* 0x20 */ s16 unk_20; /* 1 function */
     /* 0x22 */ u8 unk_22[0x23E];
-    /* 0x260 */ struct S_gfxScClient *unk_260; /* 2 functions */
+    /* 0x260 */ struct S_gfxSchedClient *unk_260; /* 2 functions */
     /* 0x264 */ s32 unk_264; /* 1 function */
     /* 0x268 */ s32 unk_268; /* 1 function */
     /* 0x26C */ s32 unk_26C; /* 1 function */
@@ -2502,12 +2502,12 @@ typedef struct S_findActorBelow_arg0 {
 ```
 
 ```c
-typedef struct S_D_80093BC0 {
+typedef struct S_puffHilite {
     /* 0x00 */ f32 unk_00; /* 2 functions */
     /* 0x04 */ f32 unk_04; /* 2 functions */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_D_80093BC0; /* at least 0x10 bytes */
+} S_puffHilite; /* at least 0x10 bytes */
 ```
 
 ```c
@@ -2854,7 +2854,7 @@ typedef struct S_gfxState {
     /* 0x48 */ s32 unk_48; /* 1 function */
     /* 0x4C */ s32 unk_4C; /* 1 function */
     /* 0x50 */ s32 unk_50; /* 1 function */
-    /* 0x54 */ struct S_D_800A2728 *unk_54; /* 1 function */
+    /* 0x54 */ struct S_gfxTaskMsgs *unk_54; /* 1 function */
     /* 0x58 */ u8 unk_58[0x78];
     /* 0xD0 */ s32 unk_D0; /* 1 function */
     /* 0xD4 */ u8 unk_D4[0x8];
@@ -3884,7 +3884,7 @@ typedef struct S_D_800A9528 {
 ```
 
 ```c
-typedef struct S_D_800BADE0 {
+typedef struct S_rumbleWriteBlocks {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -3894,7 +3894,7 @@ typedef struct S_D_800BADE0 {
     /* 0x29 */ u8 unk_29[0xF];
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ s32 unk_3C; /* 1 function */
-} S_D_800BADE0; /* at least 0x40 bytes */
+} S_rumbleWriteBlocks; /* at least 0x40 bytes */
 ```
 
 ```c
@@ -4160,7 +4160,7 @@ typedef struct S_osCreateMesgQueue_arg0 {
 ```
 
 ```c
-typedef struct S_D_800A8CD8 {
+typedef struct S_excRegSaveFrame {
     /* 0x00 */ u8 unk_00[0x18];
     /* 0x18 */ s32 unk_18; /* 1 function */
     /* 0x1C */ u8 unk_1C[0x4];
@@ -4171,7 +4171,7 @@ typedef struct S_D_800A8CD8 {
     /* 0x68 */ u64 unk_68; /* 1 function */
     /* 0x70 */ u8 unk_70[0xA8];
     /* 0x118 */ u64 unk_118; /* 1 function */
-} S_D_800A8CD8; /* at least 0x120 bytes */
+} S_excRegSaveFrame; /* at least 0x120 bytes */
 ```
 
 ```c
@@ -4430,17 +4430,17 @@ typedef struct S_relocateSpotList_arg0 {
 ```
 
 ```c
-typedef struct S_D_800920C8 {
+typedef struct S_accessDeniedText {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s16 unk_0C; /* 1 function */
     /* 0x0E */ s8 unk_0E; /* 1 function */
-} S_D_800920C8; /* at least 0xF bytes */
+} S_accessDeniedText; /* at least 0xF bytes */
 ```
 
 ```c
-typedef struct S_selectMenuItems {
+typedef struct S_selectMenuBlips {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x4];
     /* 0x06 */ s16 unk_06; /* 1 function */
@@ -4450,7 +4450,7 @@ typedef struct S_selectMenuItems {
     /* 0x12 */ s16 unk_12; /* 1 function */
     /* 0x14 */ u8 unk_14[0x4];
     /* 0x18 */ s16 unk_18; /* 1 function */
-} S_selectMenuItems; /* at least 0x1A bytes */
+} S_selectMenuBlips; /* at least 0x1A bytes */
 ```
 
 ```c
@@ -4992,12 +4992,12 @@ typedef struct S_osContGetReadData_arg0 {
 ```
 
 ```c
-typedef struct S_D_80093390 {
+typedef struct S_gRampLog2Table {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_D_80093390; /* at least 0x10 bytes */
+} S_gRampLog2Table; /* at least 0x10 bytes */
 ```
 
 ```c
@@ -5415,13 +5415,13 @@ typedef struct S_particleTint {
 ```
 
 ```c
-typedef struct S_optionBlips {
+typedef struct S_optionMenuBlips {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x4];
     /* 0x06 */ s16 unk_06; /* 1 function */
     /* 0x08 */ u8 unk_08[0x4];
     /* 0x0C */ s16 unk_0C; /* 1 function */
-} S_optionBlips; /* at least 0xE bytes */
+} S_optionMenuBlips; /* at least 0xE bytes */
 ```
 
 ```c
@@ -5984,11 +5984,11 @@ typedef struct S_countInodeCopies_arg2 {
 ```
 
 ```c
-typedef struct S_D_80093708 {
+typedef struct S_gFloatNanString {
     /* 0x00 */ s8 unk_00; /* 1 function */
     /* 0x01 */ s8 unk_01; /* 1 function */
     /* 0x02 */ s8 unk_02; /* 1 function */
-} S_D_80093708; /* at least 0x3 bytes */
+} S_gFloatNanString; /* at least 0x3 bytes */
 ```
 
 ```c
